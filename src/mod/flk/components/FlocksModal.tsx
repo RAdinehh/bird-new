@@ -34,6 +34,7 @@ import type { Invoice, InvoiceItem } from '../../tra/types';
 import type { HatchResult, EggEntry } from '../../inc/store';
 import type { Hall, Zone } from '../../hal/store';
 import type { useBreedStandard } from '../../../shr/hooks/useBreedStandard';
+import { detectConceptId } from '../../../shr/icons/detect';
 
 type BreedStd = ReturnType<typeof useBreedStandard>;
 type Fmt = ReturnType<typeof useFormat>;
@@ -68,6 +69,16 @@ export interface FlocksModalProps {
   onArchive?: () => void;
   onRestore?: () => void;
   saving?: boolean;
+}
+
+function resolveBirdIcon(rawText: string): string {
+  const t = rawText.toLowerCase();
+  const concept = detectConceptId(t);
+  if (t.includes('duck') || concept === 'water') return 'duck';
+  if (t.includes('turkey') || t.includes('بوقلمون')) return 'turkey';
+  if (t.includes('quail') || t.includes('بلدرچین')) return 'quail';
+  if (t.includes('goose') || t.includes('غاز')) return '🦢';
+  return 'chicken';
 }
 
 export default function FlocksModal(props: FlocksModalProps) {
@@ -161,7 +172,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             options={[
               { value: 'layer', label: 'تخم‌گذار', icon: '🥚' },
               { value: 'broiler', label: 'گوشتی', icon: '🥩' },
-              { value: 'breeder', label: 'مادر', icon: '🐣' },
+              { value: 'breeder', label: 'مادر', icon: '🐓' },
             ]}
             onChange={async (val: string) => {
             const newType = val as 'layer' | 'broiler' | 'breeder';
@@ -222,15 +233,11 @@ export default function FlocksModal(props: FlocksModalProps) {
           <SmartSelect
             value={form.birdId}
             onChange={v => !isSourceLinked && setForm(f => ({ ...f, birdId: v, breedId: '' }))}
-            options={birds.map(c => {
-              const t = `${c.name || ''} ${(c as any).birdKind || ''}`.toLowerCase();
-              let icon = 'chicken';
-              if (t.includes('اردک') || t.includes('duck')) icon = 'duck';
-              else if (t.includes('بوقلمون') || t.includes('turkey')) icon = 'turkey';
-              else if (t.includes('بلدرچین') || t.includes('quail')) icon = 'quail';
-              else if (t.includes('غاز') || t.includes('goose')) icon = '🦢';
-              return { value: c.id, label: c.name, icon };
-            })}
+            options={birds.map(c => ({
+              value: c.id,
+              label: c.name,
+              icon: resolveBirdIcon(`${c.name || ''} ${(c as any).birdKind || ''}`),
+            }))}
             placeholder="— انتخاب —"
             modalTitle="انتخاب پرنده"
             disabled={isSourceLinked}

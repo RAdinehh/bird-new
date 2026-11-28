@@ -4,7 +4,7 @@ export const ICON_KEYS = [
   'hall', 'zone',
   'feeder', 'drinker', 'litter',
   'ventilation', 'water_system', 'power', 'scale',
-  'feeder_chain', 'feeder_tube', 'feeder_bucket', 'feeder_tray',
+  'feeder_chain', 'feeder_tube', 'feeder_bucket', 'feeder_tray', 'sorghum', 'rye', 'oats', 'millet', 'rice_grain', 'ddgs', 'cottonseed_meal', 'legumes', 'flaxseed', 'meat_bone_meal', 'multivitamin', 'enzyme_probiotic', 'phosphorus_calcium', 'trace_minerals', 'concentrate', 'herbal_distillate', 'herbal_oil', 'herbal_powder', 'herbal_extract', 'chick_guard', 'alarm_system', 'egg_nest', 'manure_belt', 'transport_crate',
   'drinker_cup', 'drinker_hanging', 'drinker_fountain', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
   'chicken', 'duck', 'turkey', 'egg', 'fertile_egg', 'incubator', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',

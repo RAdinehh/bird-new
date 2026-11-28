@@ -118,7 +118,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             options={breeds.map((b) => {
               const purposeMap: Record<string, string> = {
                 layer: "🥚 تخم‌گذار",
-                breeder: "🐣 مادر",
+                breeder: "🐓 مادر",
                 broiler: "🍗 گوشتی",
                 ornamental: "🌸 زینتی",
               };

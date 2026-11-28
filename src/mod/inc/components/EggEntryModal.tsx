@@ -361,7 +361,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 modalTitle="انتخاب نژاد"
                 options={breedsForBird.map((b: any) => {
                   const purposeMap: Record<string, string> = { layer: 'تخم‌گذار', breeder: 'مادر', broiler: 'گوشتی', ornamental: 'تزئینی' };
-                  const iconMap: Record<string, string> = { layer: '🥚', breeder: '🐣', broiler: '🥩', ornamental: '🦚' };
+                  const iconMap: Record<string, string> = { layer: '🥚', breeder: '🐓', broiler: '🥩', ornamental: '🦚' };
                   const purposes = b.purposes || [];
                   const sub = purposes.map((p: string) => purposeMap[p] || p).join('، ');
                   return { value: b.id, label: b.name, subtitle: sub || undefined, icon: iconMap[purposes[0]] || '🧬' };

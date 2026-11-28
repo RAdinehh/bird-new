@@ -78,7 +78,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             options={[
               { value: 'layer', label: 'تخم‌گذار', icon: '🥚' },
               { value: 'broiler', label: 'گوشتی', icon: '🥩' },
-              { value: 'breeder', label: 'مادر', icon: '🐣' },
+              { value: 'breeder', label: 'مادر', icon: '🐓' },
             ]}
             onChange={v => setForm({ ...form, type: v })}
           />

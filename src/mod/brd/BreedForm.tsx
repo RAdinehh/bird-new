@@ -1,4 +1,5 @@
 import { OptionIcon } from '../../shr/components/OptionIcon';
+import { detectConceptId } from '../../shr/icons/detect';
 import { useFormat } from '../../shr/units/useFormat';
 import { useEffect, useState } from 'react';
 import { useForm, Controller, useWatch } from 'react-hook-form';
@@ -36,7 +37,7 @@ export const EMPTY_BREED_FORM: BreedFormData = {
 
 const PURPOSE_OPTIONS = [
   { key: 'layer',      label: 'تخم‌گذار', icon: '🥚' },
-  { key: 'breeder',    label: 'مادر',     icon: '🐣' },
+  { key: 'breeder',    label: 'مادر',     icon: '🐓' },
   { key: 'broiler',    label: 'گوشتی',    icon: '🥩' },
   { key: 'ornamental', label: 'تزئینی',   icon: '🦚' },
 ];
@@ -202,7 +203,8 @@ export default function BreedForm({
                 options={birds.map((c: any) => {
                   const k = c.birdKind || c.kind || c.type || '';
                         const n = c.name || '';
-                        const icon = (k === 'duck' || n.includes('اردک')) ? 'duck' : (k === 'turkey' || n.includes('بوقلمون')) ? 'turkey' : (k === 'quail' || n.includes('بلدرچین')) ? 'quail' : 'chicken';
+                        const detectedKind = detectConceptId(n);
+                        const icon = (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'chicken' : 'chicken';
                         return { value: c.id, label: c.name, icon };
                 })}
                 placeholder="— انتخاب —"

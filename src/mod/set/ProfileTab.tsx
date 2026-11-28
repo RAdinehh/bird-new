@@ -44,7 +44,7 @@ export default function ProfileTab() {
               onChange={e => updateSection('user', { role: e.target.value })}
             >
               <option value="owner">👤 مالک</option>
-              <option value="manager"><OptionIcon icon="manager" size={16} /> مدیر</option>
+              <option value="manager">👨‍💼 مدیر</option>
               <option value="worker">👷 کارگر</option>
             </Select>
           </Field>
@@ -84,8 +84,8 @@ export default function ProfileTab() {
               onChange={e => updateSection('farm', { type: e.target.value })}
             >
               <option value="layer">🥚 تخم‌گذار</option>
-              <option value="broiler">🍗 گوشتی</option>
-              <option value="breeder">🐣 مادر</option>
+              <option value="broiler">🥩 گوشتی</option>
+              <option value="breeder">🐓 مادر</option>
               <option value="hatchery">🐣 جوجه‌کشی</option>
               <option value="mixed">🔀 مخلوط</option>
             </Select>
