@@ -147,7 +147,7 @@ export default function ProfileTab() {
       </SettingsGroup>
 
       {/* ═══ اطلاعات بانکی ═══ */}
-      <SettingsGroup icon="💳" title="اطلاعات بانکی" subtitle={bankSummary} tone="purple">
+      <SettingsGroup icon="cash" title="اطلاعات بانکی" subtitle={bankSummary} tone="purple">
         <div style={{
           fontSize: 'var(--fs-xs)',
           color: 'var(--muted)',
@@ -193,7 +193,7 @@ export default function ProfileTab() {
       </SettingsGroup>
 
       {/* ═══ امنیت ═══ */}
-      <SettingsGroup icon="🔐" title="امنیت"
+      <SettingsGroup icon="safety" title="امنیت"
         subtitle={security.pinEnabled ? 'قفل با PIN فعال' : 'قفل غیرفعال'}
         tone="danger"
       >

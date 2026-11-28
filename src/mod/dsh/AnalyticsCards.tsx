@@ -234,7 +234,7 @@ export default function AnalyticsCards({
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
-                    icon={profit >= 0 ? 'profit_trend' : 'alert_warning'}
+                    icon={profit >= 0 ? 'profit_trend' : 'alert_important'}
                   label={profit >= 0 ? 'سود ماه' : 'زیان ماه'}
                     value={Math.abs(profit)}
                     unit="تومان"

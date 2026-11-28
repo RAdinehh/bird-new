@@ -118,6 +118,11 @@ export const EQUIP_LABELS: Record<string, { name: string; icon: string }> = {
   bucket:      { name: 'سطل', icon: 'bucket' },
   // جانبی
   camera: { name: 'دوربین', icon: 'camera' },
+  chick_guard: { name: 'محافظ جوجه', icon: 'chick_guard' },
+  alarm_system: { name: 'سیستم هشدار', icon: 'alarm_system' },
+  egg_nest: { name: 'لانه تخم‌گذاری', icon: 'egg_nest' },
+  manure_belt: { name: 'نوار کودکش', icon: 'manure_belt' },
+  transport_crate: { name: 'سبد حمل طیور', icon: 'transport_crate' },
   sensor: { name: 'سنسور', icon: 'sensor' },
   scale:  { name: 'ترازو', icon: 'scale' },
   // سازگاری با داده‌های قدیمی

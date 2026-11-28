@@ -117,7 +117,7 @@ export default function ModulesTab() {
           featureKey="vaccine"
         />
         <FeatureToggle
-          icon="🌿"
+          icon="herbal"
           title="دارو (گیاهی + شیمیایی)"
           desc="داروها: فرم ثبت روزانه، هشدار انقضا"
           featureKey="medicine"

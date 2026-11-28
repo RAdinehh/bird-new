@@ -171,7 +171,7 @@ export default function FlockReportPage() {
             <StatCard icon="egg" label="نرخ تخم‌گذاری" value={fmt.code(d.avgHenDay.toFixed(1)) + '٪'} color="info" />
             <StatCard icon="feed" label="دان مصرفی" value={fmt.num(d.totalFeed) + ' kg'} color="warn" />
             {d.avgBroken > 0 ? <StatCard icon="broken_egg" label="شکسته" value={fmt.code(d.avgBroken.toFixed(1)) + '٪'} color="warn" /> : null}
-            <StatCard icon="📋" label="رکوردها" value={fmt.count(d.productionsCount + d.logsCount)} color="accent" />
+            <StatCard icon="daily_log" label="رکوردها" value={fmt.count(d.productionsCount + d.logsCount)} color="accent" />
           </div>
         </div>
       ))}
