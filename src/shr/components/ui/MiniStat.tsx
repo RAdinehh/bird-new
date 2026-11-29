@@ -1,3 +1,4 @@
+import { OptionIcon } from '../OptionIcon';
 import { getGlobalFormat } from '../../units/useFormat';
 import { toFa } from '../../utils/fa';
 
@@ -5,6 +6,7 @@ type KpiColorKey = 'accent' | 'warn' | 'danger' | 'info';
 
 interface MiniStatProps {
   label: string;
+  icon?: string;
   value: number | string;
   suffix?: string;
   color?: KpiColorKey | string;
@@ -21,7 +23,7 @@ function resolveSoft(color: KpiColorKey | string): string {
   return `var(--${color}-soft)`;
 }
 
-export function MiniStat({ label, value, suffix = '', color = 'accent', noFormat, variant = 'box' }: MiniStatProps) {
+export function MiniStat({ icon, label, value, suffix = '', color = 'accent', noFormat, variant = 'box' }: MiniStatProps) {
   const fg = resolveColor(color);
 
   if (variant === 'plain') {
@@ -30,7 +32,7 @@ export function MiniStat({ label, value, suffix = '', color = 'accent', noFormat
       : String(value);
     return (
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{label}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={15} /><span>{label}</span></span> : label}</div>
         <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: fg, fontVariantNumeric: 'tabular-nums' }}>{display}</div>
       </div>
     );
@@ -49,7 +51,7 @@ export function MiniStat({ label, value, suffix = '', color = 'accent', noFormat
       alignItems: 'center', justifyContent: 'center', gap: 2,
     }}>
       <div style={{ fontSize: 11, color: fg, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {label}
+        {icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={15} /><span>{label}</span></span> : label}
       </div>
       <div style={{ fontSize: 'clamp(13px, 3.5vw, 16px)', fontWeight: 800, color: fg, fontVariantNumeric: 'tabular-nums', lineHeight: 1.15, wordBreak: 'break-word' }}>
         {display}{suffix}

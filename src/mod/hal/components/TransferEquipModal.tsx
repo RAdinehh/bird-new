@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * TransferEquipModal — جابجایی تجهیز بین سالن‌ها و بخش‌ها (Odoo standard)
  */
@@ -65,7 +66,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
     <Modal
       open={open}
       onClose={handleClose}
-      title={`🔀 جابجایی: ${equipment.name}`}
+      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_update_sync" size={18} /><span>جابجایی: {equipment.name}</span></span>}
       footer={
         <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
           <Btn
@@ -117,7 +118,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
               modalTitle="انتخاب بخش مقصد"
               options={zonesForTarget
                 .filter((z) => !(isSameHall && z.id === equipment.zoneId))
-                .map((z) => ({ value: String(z.id), label: String(z.name), icon: 'zone' }))}
+                .map((z) => ({ value: String(z.id), label: String(z.name), icon: 'hall_zones' }))}
               onChange={(val: string) => setToZoneId(val)}
             />
           </Field>

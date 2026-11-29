@@ -33,7 +33,7 @@ export default function TopAlerts({
   const [showUpcoming, setShowUpcoming] = useState(false);
   return (
     <>
-            {/* 🚨 هشدارهای تجمیعی */}
+            {/* هشدارهای تجمیعی */}
             {aggregatedAlerts.length > 0 && (
               <div style={{
                 background: 'var(--card)',
@@ -80,7 +80,7 @@ export default function TopAlerts({
             {upcomingDues.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  ⏰ سرسیدهای نزدیک ({fmt.count(upcomingDues.length)})
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={15} /><span>سررسیدهای نزدیک ({fmt.count(upcomingDues.length)})</span></span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {upcomingDues.map(({ inv, days }) => {
@@ -122,7 +122,7 @@ export default function TopAlerts({
             {pendingChecks.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="bank" size={15} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="pay_check" size={15} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {pendingChecks.map(({ inv, pay }) => {

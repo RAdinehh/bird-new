@@ -272,7 +272,7 @@ export default function GroupsPage({ open, onClose }: Props) {
                    node.type === 'season' ? 'var(--warn)' : 'var(--purple)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18,
             flexShrink: 0,
-          }}><OptionIcon icon="folder" size={16} /></div>
+          }}><OptionIcon icon={TYPE_ICON_MAP[node.type] || "folder"} size={18} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{node.name}</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2, display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
@@ -408,7 +408,7 @@ export default function GroupsPage({ open, onClose }: Props) {
               options={(Object.keys(TYPE_LABEL) as FlockGroupType[]).map(t => ({
                 value: t,
                 label: TYPE_LABEL[t],
-                icon: t === 'smart' ? 'stats' : 'folder',
+                icon: TYPE_ICON_MAP[t] || 'folder',
               }))}
               onChange={v => setForm({ ...form, type: v as FlockGroupType })}
             />

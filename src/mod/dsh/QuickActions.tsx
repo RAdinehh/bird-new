@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SectionTitle } from './cards';
 import { OptionIcon } from '../../shr/components/OptionIcon';
+import { isValidIconKey } from '../../shr/icons/AppIcons';
 import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
 
 function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
@@ -20,7 +21,7 @@ function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: s
         cursor: 'pointer'
       }}
     >
-      <OptionIcon icon={typeof icon === 'string' ? resolveSemanticIconKey(icon) : icon} size={22} />
+      <OptionIcon icon={typeof icon === 'string' ? (isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)) : icon} size={22} />
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text)', marginTop: 4, fontWeight: 600 }}>
         {label}
       </div>
@@ -32,7 +33,7 @@ export default function QuickActions() {
   const nav = useNavigate();
   return (
     <>
-      <SectionTitle icon="stats">دسترسی سریع</SectionTitle>
+      <SectionTitle icon="ui_modules_grid">دسترسی سریع</SectionTitle>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 4 }}>
         <QuickAction icon="chicken" label="پرنده و نژاد" onClick={() => nav('/brd')} />
         <QuickAction icon="hall" label="سالن‌ها" onClick={() => nav('/hal')} />

@@ -57,7 +57,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
             const isOccupied = z.used > 0 || z.isCurrent;
             return (
               <div key={z.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', fontWeight: z.isCurrent ? 700 : 500 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="zone" size={13} /> {z.name}{isOccupied ? ' (اشغال)' : ''}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall_zones" size={13} /> {z.name}{isOccupied ? ' (اشغال)' : ''}</span>
                 <span style={{ display: 'flex', gap: 'var(--sp-3)', flexShrink: 0 }}>
                   {z.used > 0 ? (
                     <>

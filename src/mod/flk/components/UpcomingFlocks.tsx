@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * UpcomingFlocks — گله‌های نزدیک به شروع تخم‌گذاری
  * طراحی: رینگ دایره‌ای + responsive (۱-۳ تک‌ستونه • ۴+ دو‌ستونه)
@@ -90,7 +91,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
     }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-        <span style={{ fontSize: 'var(--fs-sm)' }} aria-hidden>⏳</span>
+        <OptionIcon icon="expiring_soon" size={16} />
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)', flex: 1 }}>
           نزدیک به شروع تخم‌گذاری
         </span>

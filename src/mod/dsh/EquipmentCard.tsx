@@ -96,9 +96,9 @@ export default function EquipmentCard({ nav }: Props) {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 8 }}>
-        <MiniStat label="فعال" value={stats.active} suffix="" color="accent" />
-        <MiniStat label="تعمیر" value={stats.repair} suffix="" color="warn" />
-        <MiniStat label="اسقاط" value={stats.scrapped} suffix="" color="danger" />
+        <MiniStat icon="equip_healthy" label="فعال" value={stats.active} suffix="" color="accent" />
+        <MiniStat icon="hand_tools" label="تعمیر" value={stats.repair} suffix="" color="warn" />
+        <MiniStat icon="equip_broken" label="اسقاط" value={stats.scrapped} suffix="" color="danger" />
       </div>
 
       {stats.broken > 0 && (
@@ -117,7 +117,7 @@ export default function EquipmentCard({ nav }: Props) {
           color: 'var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          ⏰ {fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="expiring_soon" size={15} /><span>{fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)</span></span>
         </div>
       )}
 

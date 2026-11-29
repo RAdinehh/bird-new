@@ -113,7 +113,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                 paddingBottom: 6,
                 marginBottom: 6,
               }}>
-                📅 {getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="cal_today" size={14} /><span>{getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}</span></span>
               </div>
 
               {/* wrapper کل گروه */}

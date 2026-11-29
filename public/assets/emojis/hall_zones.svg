@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="hzRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="hzLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="hzMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+    <linearGradient id="hzRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <!-- سقف شیبدار یکپارچه سالن -->
+  <path d="M12 50 L64 20 L116 50 L109 58 L64 32 L19 58 Z" fill="url(#hzRoof)" stroke="#0C4A6E" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- بخش اول سالن (چپ) -->
+  <path d="M18 56 L47 41 L47 104 L22 104 C19.8 104 18 102.2 18 100 Z" fill="url(#hzLeft)" stroke="#0284C7" stroke-width="2.5"/>
+  <!-- بخش دوم سالن (وسط) -->
+  <rect x="49" y="41" width="30" height="63" fill="url(#hzMid)" stroke="#059669" stroke-width="2.5"/>
+  <!-- بخش سوم سالن (راست) -->
+  <path d="M81 41 L110 56 L110 100 C110 102.2 108.2 104 106 104 L81 104 Z" fill="url(#hzRight)" stroke="#D97706" stroke-width="2.5"/>
+  <!-- نشان‌گرهای داخلی هر ۳ بخش -->
+  <rect x="25" y="66" width="14" height="8" rx="3" fill="#0284C7" opacity="0.75"/>
+  <rect x="57" y="66" width="14" height="8" rx="3" fill="#059669" opacity="0.75"/>
+  <rect x="89" y="66" width="14" height="8" rx="3" fill="#D97706" opacity="0.75"/>
+</svg>

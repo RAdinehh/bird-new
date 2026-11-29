@@ -89,7 +89,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         marginBottom: 12,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <span style={{ fontSize: 18 }}>{TYPE_ICON[group.type]}</span>
+          <OptionIcon icon={TYPE_ICON[group.type]} size={20} />
           <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{group.name}</span>
           <span style={{ fontSize: 10, background: 'var(--card)', padding: '1px 6px', borderRadius: 4, color: 'var(--muted)' }}>
             {TYPE_LABEL[group.type]}
@@ -118,14 +118,14 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         </div>
 
         <div style={{ display: 'flex', gap: 12, marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
-          <span>💰 هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
-          <span>📈 فروش: <b>{fmtMoney(kpi.totalRevenue)}</b></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="cash" size={14} /> هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="profit_trend" size={14} /> فروش: <b>{fmtMoney(kpi.totalRevenue)}</b></span>
         </div>
         {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
           <div style={{ display: 'flex', gap: 12, marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
             <span>♂ نر: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalMale)}</b></span>
             <span>♀ ماده: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalFemale)}</b></span>
-            {kpi.totalUnknown > 0 && <span>❓ نامشخص: <b style={{ color: 'var(--muted)' }}>{fmt.count(kpi.totalUnknown)}</b></span>}
+            {kpi.totalUnknown > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon='alert_info' size={13} /> نامشخص: <b style={{ color: 'var(--muted)' }}>{fmt.count(kpi.totalUnknown)}</b></span>}
           </div>
         )}
       </div>
@@ -214,9 +214,9 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                       ♀️ {fmtPerBird(f.profitPerFemale)}
                     </span>
                   )}
-                  <span>🎂 {fmt.count(f.ageDays)} روز</span>
-                  <span>💰 {fmtMoney(f.cost)}</span>
-                  <span>📈 {fmtMoney(f.revenue)}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={13} /> {fmt.count(f.ageDays)} روز</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cash" size={13} /> {fmtMoney(f.cost)}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="profit_trend" size={13} /> {fmtMoney(f.revenue)}</span>
                   <span style={{ color: fTone, fontWeight: 700 }}>{f.profit >= 0 ? '+' : ''}{fmtMoney(f.profit)}</span>
                 </div>
               </div>

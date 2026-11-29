@@ -71,7 +71,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                             background: 'var(--accent-soft)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             fontSize: 'var(--fs-md)', flexShrink: 0
-                          }}><OptionIcon icon="chicken" size={22} /></div>
+                          }}><OptionIcon icon={f.type === "layer" ? "farm_layer" : f.type === "broiler" ? "farm_broiler" : f.type === "breeder" ? "farm_breeder" : "flock"} size={22} /></div>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{
                               fontSize: 'var(--fs-base)', fontWeight: 700,
@@ -88,7 +88,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                               <span style={{ color: 'var(--border)' }}>|</span>
                               <span>{fmt.day(age)} روز</span>
                               <span style={{ color: 'var(--border)' }}>|</span>
-                              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="chicken" size={14} /><span>{fmt.count(flockCount)}</span></span>
+                              <span>{fmt.count(flockCount)} قطعه</span>
                               {flockHenDay > 0 && (<>
                                 <span style={{ color: 'var(--border)' }}>|</span>
                                 <span>{fmt.code(flockHenDay.toFixed(0))}٪</span>

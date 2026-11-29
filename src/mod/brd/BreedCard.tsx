@@ -30,14 +30,14 @@ interface Props {
 }
 
 /** ردیف استاندارد label/value */
-function StatRow({ label, value }: { label: string; value: React.ReactNode }) {
+function StatRow({ icon, label, value }: { icon?: string; label: string; value: React.ReactNode }) {
   return (
     <div style={{
       display: 'flex', justifyContent: 'space-between',
       fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)',
       background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',
     }}>
-      <span style={{ color: 'var(--muted)' }}>{label}:</span>
+      <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon ? <OptionIcon icon={icon} size={14} /> : null}<span>{label}:</span></span>
       <span style={{ fontWeight: 600 }}>{value}</span>
     </div>
   );
@@ -54,30 +54,30 @@ function getRelevantFields(stdData: any, purposes: string[]): Array<{ icon: stri
   // 🥚 layer/breeder
   if (hasLayer) {
     if (stdData.biology?.cullDay) {
-      fields.push({ icon: '', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });
+      fields.push({ icon: 'cal_all', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });
     }
     if (stdData.biology?.layingStartDay) {
-      fields.push({ icon: '', label: 'شروع تخم', value: `روز ${getGlobalFormat().count(stdData.biology.layingStartDay)}` });
+      fields.push({ icon: 'date', label: 'شروع تخم', value: `روز ${getGlobalFormat().count(stdData.biology.layingStartDay)}` });
     }
     if (stdData.production?.eggsPerYear) {
-      fields.push({ icon: '', label: 'تخم/سال', value: getGlobalFormat().count(stdData.production.eggsPerYear) });
+      fields.push({ icon: 'egg', label: 'تخم/سال', value: getGlobalFormat().count(stdData.production.eggsPerYear) });
     }
     if (stdData.production?.fertilityPct) {
-      fields.push({ icon: '', label: 'باروری', value: `${getGlobalFormat().num(stdData.production.fertilityPct)}٪` });
+      fields.push({ icon: 'fertile_egg', label: 'باروری', value: `${getGlobalFormat().num(stdData.production.fertilityPct)}٪` });
     }
   }
 
   // 🍗 broiler
   if (hasBroiler) {
     if (stdData.biology?.cullDay && !hasLayer) {
-      fields.push({ icon: '', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });
+      fields.push({ icon: 'cal_all', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });
     }
     if (stdData.growth?.finalWeightG) {
-      fields.push({ icon: '', label: 'وزن بلوغ', value: `${getGlobalFormat().num(stdData.growth.finalWeightG / 1000)} کیلو` });
+      fields.push({ icon: 'weighing', label: 'وزن بلوغ', value: `${getGlobalFormat().num(stdData.growth.finalWeightG / 1000)} کیلو` });
     }
     if (stdData.growth?.weightByAge?.length) {
       const last = stdData.growth.weightByAge[stdData.growth.weightByAge.length - 1];
-      if (last?.adgG) fields.push({ icon: '', label: 'ADG', value: `${getGlobalFormat().num(last.adgG)} گرم` });
+      if (last?.adgG) fields.push({ icon: 'profit_trend', label: 'ADG', value: `${getGlobalFormat().num(last.adgG)} گرم` });
     }
     if (stdData.mortalityTotalPct) {
       fields.push({ icon: 'mortality', label: 'تلفات', value: `${getGlobalFormat().num(stdData.mortalityTotalPct)}٪` });
@@ -140,11 +140,11 @@ export default function BreedCard({
  {relevantFields.length >0 && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>
- <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مشخصات
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /><span>مشخصات</span></span>
  </div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
  {relevantFields.map((f, i) =>(
- <StatRow key={i} label={f.icon ? `${f.icon} ${f.label}` : f.label} value={f.value} />
+ <StatRow key={i} icon={f.icon} label={f.label} value={f.value} />
  ))}
  </div>
  </>

@@ -106,7 +106,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                 fontSize: 12, fontWeight: 700, color: 'var(--accent)',
               }}
             >
-              {TYPE_ICON[g.type]} {g.name}
+              <OptionIcon icon={TYPE_ICON[g.type]} size={14} /> {g.name}
               <button
                 type="button"
                 onClick={() => removeGroup(id)}
@@ -143,7 +143,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                 <th style={{ textAlign: 'right', padding: 6, color: 'var(--muted)', fontWeight: 600 }}>KPI</th>
                 {kpis.map(({ group }) => (
                   <th key={group!.id} style={{ textAlign: 'center', padding: 6, color: 'var(--accent)', fontWeight: 700 }}>
-                    {TYPE_ICON[group!.type]} {group!.name}
+                    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4 }}><OptionIcon icon={TYPE_ICON[group!.type]} size={14} /><span>{group!.name}</span></span>
                   </th>
                 ))}
               </tr>

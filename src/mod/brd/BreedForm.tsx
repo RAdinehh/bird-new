@@ -39,7 +39,7 @@ const PURPOSE_OPTIONS = [
   { key: 'layer',      label: 'تخم‌گذار', icon: 'farm_layer' },
   { key: 'breeder',    label: 'مادر',     icon: 'farm_breeder' },
   { key: 'broiler',    label: 'گوشتی',    icon: 'farm_broiler' },
-  { key: 'ornamental', label: 'تزئینی',   icon: 'chicken' },
+  { key: 'ornamental', label: 'تزئینی',   icon: 'ornamental' },
 ];
 
 const BreedFormSchema = z.object({
@@ -279,7 +279,7 @@ export default function BreedForm({
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
             {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={15} /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={15} /> روز {fmt.day(std.biology.layingStartDay)}</div>}
+            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={15} /> روز {fmt.day(std.biology.layingStartDay)}</div>}
             {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={15} /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
             {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={15} /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
             {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={15} /> هچ {fmt.num(std.production.hatchabilityPct)}٪</div>}

@@ -27,7 +27,7 @@ const DEAL_TYPE_LABEL: Record<string, string> = {
   own: 'مالکیت',
   partnership: 'شراکتی',
   consignment: 'امانی',
-  rent: '📋 اجاره‌ای',
+  rent: 'اجاره‌ای',
   barter: 'تهاتر',
 };
 
@@ -244,8 +244,8 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 modalTitle="انتخاب دوره اجاره"
                 options={[
                   { value: 'monthly', label: 'ماهانه', icon: 'cal_30' },
-                  { value: 'season', label: 'فصلی', icon: 'cal_30' },
-                  { value: 'total', label: 'کل دوره', icon: 'clock' },
+                  { value: 'season', label: 'فصلی', icon: 'cal_3m' },
+                  { value: 'total', label: 'کل دوره', icon: 'cal_all' },
                 ]}
                 onChange={(v: string) => setForm({ ...form, rentPeriod: v })}
               />

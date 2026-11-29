@@ -516,7 +516,7 @@ export default function FlockCard(props: FlockCardProps) {
  <button
  type="button"
  onClick={() =>setUnmergeOpen(true)}
- title="بازگردانی گله"
+ title="بازگردانی گله" aria-label="بازگردانی گله"
  style={{
  width: 28, height: 28,
  background: 'var(--btn-bg)',

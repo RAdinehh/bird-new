@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * ZonesPage — بخش‌های سالن
  */
@@ -301,7 +302,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
     <PageContainer>
       <HelpBanner
         id="hal-zones-intro"
-        icon="zone"
+        icon="hall_zones"
         title="راهنمای بخش‌های سالن"
         description="هر بخش یا سالنک را در زیرمجموعهٔ سالن مربوط تعریف کنید تا ظرفیت، تجهیزات و عملیات هر قسمت به‌صورت مستقل قابل پیگیری باشد."
         tone="info"
@@ -360,7 +361,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
             fontWeight: 600,
             lineHeight: 1.7,
           }}>
-            <div style={{ marginBottom: 4, fontWeight: 700 }}>⚠️ مجموع بخش‌ها بیشتر از ظرفیت سالن ئه</div>
+            <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={14} /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
             {offenders.map(o => (
               <div key={o.hall.name}>
                 · سالن <b>{o.hall.name}</b>: ظرفیت {fmt.count(o.hall.capacity || 0)} — بخش‌ها {fmt.count(o.sum)}

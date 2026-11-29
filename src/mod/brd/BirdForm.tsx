@@ -163,7 +163,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
             <StatBox icon="wheat" label="بومی" value={toFa(`${stats.native} نژاد`)} />
             <StatBox icon="hall" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
             {stats.fancy > 0 && (
-              <StatBox icon="chicken" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
+              <StatBox icon="ornamental" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
             )}
           </div>
         </div>

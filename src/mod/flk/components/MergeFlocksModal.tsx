@@ -146,7 +146,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
     const msg = enabledGroups.length === 1
       ? `${fmt.count(toMerge[0].groupSize)} گله در «${toMerge[0].target.name}» ادغام می‌شود.`
       : `${fmt.count(enabledGroups.length)} گروه (${fmt.count(totalFlocks)} گله) ادغام می‌شود.`;
-    const ok = await showConfirmAsync('تأیید ادغام', msg + ' از طریق 🔓 بازگردانی قابل بازگشت است.', { confirmText: 'ادغام' });
+    const ok = await showConfirmAsync('تأیید ادغام', msg + ' از طریق بازگردانی قابل بازگشت است.', { confirmText: 'ادغام' });
     if (!ok) return;
     try {
       for (const m of toMerge) onMergeGroup(m.targetId, m.sourceIds);

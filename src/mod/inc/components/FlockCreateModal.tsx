@@ -104,7 +104,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             disabled={!form.hallId}
             placeholder="— انتخاب بخش —"
             modalTitle="انتخاب بخش"
-            options={zones.filter(z => !form.hallId || z.hallId === form.hallId).map(z => ({ value: z.id, label: z.name, icon: 'zone' }))}
+            options={zones.filter(z => !form.hallId || z.hallId === form.hallId).map(z => ({ value: z.id, label: z.name, icon: 'hall_zones' }))}
             onChange={v => setForm({ ...form, zoneId: v })}
           />
         </Field>

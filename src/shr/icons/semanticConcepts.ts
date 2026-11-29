@@ -294,3 +294,57 @@ export function resolveSemanticIconKey(input?: string | null): string {
 
   return cleaned;
 }
+
+
+/**
+ * واژه‌نامه قطعی و یکتای واژه‌های فارسی به کلید مرجع ایموجی
+ * تضمین می‌کند یک واژه/مفهوم در کل نرم‌افزار همیشه دقیقاً یک ایموجی واحد بگیرد.
+ */
+export const EXACT_TERM_ICON_MAP: Record<string, string> = {
+  'امروز': 'cal_today',
+  'روزانه': 'cal_today',
+  'هفتگی': 'cal_7',
+  '۷ روز': 'cal_7',
+  '۱۵ روز': 'cal_15',
+  'دوهفتگی': 'cal_15',
+  'ماهانه': 'cal_30',
+  '۳۰ روز': 'cal_30',
+  'فصلی': 'cal_3m',
+  'فصل': 'cal_3m',
+  '۹۰ روز': 'cal_90',
+  '۳ ماهه': 'cal_3m',
+  '۶ ماهه': 'cal_6m',
+  'سالانه': 'cal_all',
+  'کل دوره': 'cal_all',
+  'تاریخ': 'date',
+  'تاریخ‌ها': 'date',
+  'تخم‌گذار': 'farm_layer',
+  'گوشتی': 'farm_broiler',
+  'مادر': 'farm_breeder',
+  'زینتی': 'ornamental',
+  'تزئینی': 'ornamental',
+  'نژادی': 'breed',
+  'نژاد': 'breed',
+  'هم‌دوره': 'flocks_group',
+  'مزرعه': 'hall',
+  'سالن': 'hall',
+  'بخش': 'hall_zones',
+  'بخش‌ها': 'hall_zones',
+  'بخش سالن': 'hall_zones',
+  'مالک': 'contact_user',
+  'مالکیت': 'deal_own',
+  'شراکتی': 'deal_partnership',
+  'امانی': 'deal_consignment',
+  'تهاتری': 'deal_barter',
+  'اجاره‌ای': 'deal_rental',
+  'هوشمند': 'gear_config',
+  'سفارشی': 'folder',
+};
+
+export function resolveTermIcon(label?: string, explicitIcon?: string): string | undefined {
+  if (label) {
+    const clean = label.trim().replace(/[‌\u200c]/g, '‌');
+    if (EXACT_TERM_ICON_MAP[clean]) return EXACT_TERM_ICON_MAP[clean];
+  }
+  return explicitIcon;
+}

@@ -1,3 +1,4 @@
+import { resolveTermIcon } from '../icons/semanticConcepts';
 /**
  * SmartSelect.tsx — انتخاب‌گر یکپارچه روی SelectSheetShell (بدون منوی بومی اندروید)
  *

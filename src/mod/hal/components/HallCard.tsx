@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HallCard — کارت نمایش یک سالن (با محاسبات هوشمند)
  */
@@ -118,7 +119,7 @@ export default function HallCard(props: HallCardProps) {
           };
           const it = map[st];
           if (!it) return null;
-          return <Tag tone={it.tone}>{it.icon} {it.label}</Tag>;
+          return <Tag tone={it.tone}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={it.icon} size={13} /><span>{it.label}</span></span></Tag>;
         })()}
         {zoneCount > 0 ? <Tag tone="blue">{fmt.int(zoneCount)} بخش</Tag> : null}
         {hallFlocks.length > 0 ? <Tag tone="green">{fmt.int(hallFlocks.length)} گله</Tag> : null}

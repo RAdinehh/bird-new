@@ -1,8 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="64,14 10,54 118,54" fill="#2563EB" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
-      <rect x="20" y="54" width="88" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="5"/>
-      <rect x="48" y="72" width="32" height="44" rx="4" fill="#1D4ED8" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
-      <circle cx="64" cy="39" r="10" fill="#93C5FD" stroke="#1E40AF" stroke-width="3"/>
-  </g>
+  <defs>
+    <linearGradient id="shedRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="shedBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <!-- بدنه اصلی سالن/سوله -->
+  <path d="M18 58 L64 24 L110 58 L110 102 C110 105 107.5 107.5 104.5 107.5 L23.5 107.5 C20.5 107.5 18 105 18 102 Z" fill="url(#shedBody)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+  <!-- سقف شیبدار مشخص سالن -->
+  <path d="M12 62 L64 21 L116 62 L109 70 L64 34 L19 70 Z" fill="url(#shedRoof)" stroke="#0C4A6E" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- درگاه بزرگ سالن -->
+  <path d="M34 107.5 L34 72 C34 66 52 66 52 72 L52 107.5 Z" fill="#0F172A" opacity="0.82"/>
+  <line x1="43" y1="68" x2="43" y2="107.5" stroke="#94A3B8" stroke-width="2.5"/>
+  <!-- هواکش‌های دیواری کنار سالن -->
+  <rect x="64" y="68" width="14" height="14" rx="3" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+  <rect x="85" y="68" width="14" height="14" rx="3" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+  <rect x="64" y="88" width="35" height="10" rx="3" fill="#64748B" opacity="0.35"/>
 </svg>

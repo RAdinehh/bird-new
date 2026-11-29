@@ -79,7 +79,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
               onChange={v => setForm((f) => ({ ...f, zoneId: v }))}
               parentValue={form.hallId}
               parentLabel="سالن"
-              options={zones.filter((z: Zone) => z.hallId === form.hallId).map((z: Zone) => ({ value: z.id, label: z.name, icon: 'zone' }))}
+              options={zones.filter((z: Zone) => z.hallId === form.hallId).map((z: Zone) => ({ value: z.id, label: z.name, icon: 'hall_zones' }))}
               emptyListMessage="این سالن هنوز بخشی ندارد — از تب «بخش‌ها» اضافه کنید"
               emptyMode="select"
               placeholder="— بدون بخش —"

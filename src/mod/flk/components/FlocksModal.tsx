@@ -326,7 +326,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             onChange={v => setForm(f => ({ ...f, zoneId: v }))}
             parentValue={form.hallId}
             parentLabel="سالن"
-            options={zonesForHall.map(z => ({ value: z.id, label: z.name, icon: 'zone' }))}
+            options={zonesForHall.map(z => ({ value: z.id, label: z.name, icon: 'hall_zones' }))}
             emptyListMessage="این سالن هنوز بخشی ندارد — از تب «بخش‌ها» اضافه کنید"
             emptyMode="select"
             placeholder="— بدون بخش —"

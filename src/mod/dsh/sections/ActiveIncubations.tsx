@@ -67,7 +67,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                             {fmt.count(e.count || 0)} تخم — {bird?.name || '—'}
                           </div>
                           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>
-                            {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="chick" size={14} /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="lock" size={14} /> Lock-down</span> : fmt.day(days) + ' روز مانده'}
+                            {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={14} /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={14} /> قرنطینه هچ</span> : fmt.day(days) + ' روز مانده'}
                           </div>
                         </div>
                         {window ? <Tag tone="purple">هچ</Tag> : locked ? <Tag tone="amber">قفل</Tag> : <Tag tone="blue">{fmt.day(days)} روز</Tag>}

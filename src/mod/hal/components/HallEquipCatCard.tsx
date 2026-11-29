@@ -73,7 +73,7 @@ export default function HallEquipCatCard({ cat, count, tone, pct, onClick }: Pro
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
         }}>{label}</span>
-        <span style={{ fontSize: 'var(--fs-md)', flexShrink: 0 }}>{TONE_EMOJI[tone]}</span>
+        <span style={{ width: 9, height: 9, borderRadius: '50%', background: toneColor, flexShrink: 0 }} />
       </div>
 
       {/* نوار پیشرفت */}

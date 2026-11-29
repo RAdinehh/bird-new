@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * SexingWidget.tsx — کارت «🕐 زمان تفکیک» در Dashboard
  * فاز ۷.۱ — نمای گله‌های breeder unsplit که به sexingAge رسیده‌اند
@@ -65,7 +66,7 @@ export default function SexingWidget({ nav, activeFlocks }: Props) {
               minWidth: 90,
             }}>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: `var(--${it.color})` }}>
-                {it.icon} {fmt.count(it.count)}
+                {it.icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}><OptionIcon icon={it.icon} size={16} /><span>{fmt.count(it.count)}</span></span> : fmt.count(it.count)}
               </div>
               <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>{it.label}</div>
             </div>

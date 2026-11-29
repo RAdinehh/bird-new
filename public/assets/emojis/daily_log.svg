@@ -1,5 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">📒</text>
-  </g>
+  <defs>
+    <linearGradient id="logCover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="logPage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+  <!-- جلد و برگ دفترچه ثبت روزانه با ابعاد استاندارد 104x104 -->
+  <rect x="20" y="14" width="88" height="102" rx="16" fill="url(#logCover)" stroke="#065F46" stroke-width="3"/>
+  <rect x="28" y="22" width="72" height="86" rx="10" fill="url(#logPage)"/>
+  <!-- گیره بالای تخته ثبت -->
+  <rect x="44" y="10" width="40" height="16" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+  <!-- خطوط چک‌لیست روزانه -->
+  <circle cx="42" cy="46" r="5" fill="#10B981"/>
+  <rect x="54" y="42" width="34" height="8" rx="4" fill="#64748B"/>
+  <circle cx="42" cy="66" r="5" fill="#10B981"/>
+  <rect x="54" y="62" width="34" height="8" rx="4" fill="#64748B"/>
+  <circle cx="42" cy="86" r="5" fill="#F59E0B"/>
+  <rect x="54" y="82" width="24" height="8" rx="4" fill="#94A3B8"/>
 </svg>

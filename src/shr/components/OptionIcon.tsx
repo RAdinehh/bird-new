@@ -2,7 +2,6 @@ import React from 'react';
 import { AppIcon, isValidIconKey } from '../icons/AppIcons';
 import { CONCEPT_REGISTRY, type ConceptId } from '../icons/concepts';
 import { detectConcept } from '../icons/detect';
-import { EMOJI_BY_ICON_KEY as ICON_KEY_TO_EMOJI } from './uiIconRegistry';
 
 interface OptionIconProps {
   icon?: string | React.ReactNode;
@@ -78,7 +77,7 @@ export function OptionIcon({
     const trimmed = icon.trim() === '🐦' ? 'quail' : icon.trim();
     if (!trimmed) return null;
 
-    const directEmoji = ICON_KEY_TO_EMOJI[trimmed];
+    const directEmoji = '';
     const isRawKeyLike = /^[a-z0-9_-]+$/i.test(trimmed);
 
     // اگر کلید مستقیم SVG وجود دارد و ترجیح روی SVG است یا ایموجی مستقیم تعریف نشده

@@ -159,13 +159,13 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>✏️</button>
+                  }}><OptionIcon icon="edit" size={15} /></button>
                   <button type="button" onClick={() => removeEquip(e.id, e.name)} aria-label="حذف" style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)',
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>🗑️</button>
+                  }}><OptionIcon icon="delete" size={15} /></button>
                 </div>
               ))}
             </div>

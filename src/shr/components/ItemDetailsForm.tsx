@@ -211,7 +211,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     const parts: string[] = [];
     if (parentHall) parts.push(parentHall.name);
     if (z.capacity) parts.push(`ظرفیت ${getGlobalFormat().count(z.capacity)} قطعه`);
-    return { value: z.id, label: z.name, icon: 'zone' };
+    return { value: z.id, label: z.name, icon: 'hall_zones' };
   });
 
   const birdObj = birds.find(b => b.id === item.birdId);

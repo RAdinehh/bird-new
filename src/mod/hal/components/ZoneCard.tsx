@@ -36,7 +36,7 @@ export default function ZoneCard({
       ms={ms}
       accent="purple"
       index={fmt.count(index + 1)}
-      iconEmoji="zone"
+      iconEmoji="hall_zones"
       title={z.name}
       subtitle=""
       isOpen={isOpen}

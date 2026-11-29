@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="ornBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="ornWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- پرهای تاج زینتی -->
+  <circle cx="52" cy="18" r="5" fill="#F59E0B"/>
+  <circle cx="64" cy="15" r="5.5" fill="#EC4899"/>
+  <circle cx="76" cy="19" r="5" fill="#F59E0B"/>
+  <path d="M54 22 L58 34 M64 20 L64 33 M74 23 L70 34" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+  <!-- بدن و دم پرنده زینتی -->
+  <path d="M24 88 C16 74 20 56 34 52 C26 42 32 30 44 36 C48 28 60 26 70 32 C82 38 86 52 84 64 L104 58 L92 74 C98 84 90 100 72 104 L46 104 C34 104 28 96 24 88 Z" fill="url(#ornBody)"/>
+  <!-- بال طلایی زینتی -->
+  <path d="M46 64 C56 56 72 60 76 72 C70 84 54 86 44 78 C40 74 41 68 46 64 Z" fill="url(#ornWing)"/>
+  <!-- منقار و چشم -->
+  <path d="M82 44 L96 48 L82 53 Z" fill="#F59E0B"/>
+  <circle cx="74" cy="44" r="3.5" fill="#FFFFFF"/>
+  <circle cx="75" cy="44" r="1.8" fill="#1E293B"/>
+  <!-- پاها -->
+  <path d="M54 104 L54 115 M48 115 L60 115 M68 104 L68 115 M62 115 L74 115" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

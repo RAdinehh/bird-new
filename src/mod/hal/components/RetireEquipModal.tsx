@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * RetireEquipModal — فروش یا اسقاط تجهیز (SAP standard + اتصال به معاملات)
  */
@@ -80,7 +81,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
     <Modal
       open={open}
       onClose={handleClose}
-      title={`🔚 خروج تجهیز: ${equipment.name}`}
+      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={18} /><span>خروج تجهیز: {equipment.name}</span></span>}
       footer={
         <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
           <Btn
@@ -106,7 +107,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
             style={{ flex: 1 }}
             disabled={!canSave}
           >
-            {reason === 'scrap' ? 'تایید اسقاط' : '💰 ثبت فروش'}
+            {reason === 'scrap' ? 'تایید اسقاط' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_sales" size={15} /><span>ثبت فروش</span></span>}
           </Btn>
           <Btn onClick={handleClose} style={{ flex: 1 }}>لغو</Btn>
         </div>
@@ -116,7 +117,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
         <Grid2>
           <Field label="نوع خروج" required>
             <Select value={reason} onChange={e => setReason(e.target.value as 'sale' | 'scrap')}>
-              <option value="sale">💰 فروش (با مبلغ)</option>
+              <option value="sale">فروش (با مبلغ)</option>
               <option value="scrap">اسقاط (بدون مبلغ)</option>
             </Select>
           </Field>
@@ -226,7 +227,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
             paddingTop: 6,
             marginTop: 2,
           }}>
-            <span style={{ fontWeight: 700 }}>{isProfit ? '✅ سود:' : isLoss ? '❌ ضرر:' : '⚖️ سربه‌سر:'}</span>
+            <span style={{ fontWeight: 700 }}>{isProfit ? 'سود:' : isLoss ? 'ضرر:' : 'سربه‌سر:'}</span>
             <b style={{
               color: isProfit ? 'var(--accent)' : isLoss ? 'var(--danger)' : 'var(--muted)',
               fontSize: 'var(--fs-md)',

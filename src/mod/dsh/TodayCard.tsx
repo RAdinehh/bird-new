@@ -263,7 +263,7 @@ export default function TodayCard({
               onClick={() => nav('/dlg')}
             />
             <KpiCard
-              icon="water" label="رطوبت سالن"
+              icon="humidity" label="رطوبت سالن"
               value={humidToday}
               unit={humidToday > 0 ? '٪' : 'ثبت نشده'}
               color={humidToday > 70 ? 'warn' : 'info'}

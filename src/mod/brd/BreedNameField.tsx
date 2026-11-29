@@ -46,7 +46,7 @@ interface Props {
 const CATEGORY_GROUPS: Record<string, { label: string; icon: string; order: number }> = {
   native:     { label: 'بومی',    icon: 'grain', order: 1 },
   industrial: { label: 'صنعتی',   icon: 'hall', order: 2 },
-  fancy:      { label: 'تزئینی',  icon: 'chicken', order: 3 },
+  fancy:      { label: 'تزئینی',  icon: 'ornamental', order: 3 },
 };
 
 const KIND_EMOJI: Record<string, string> = {

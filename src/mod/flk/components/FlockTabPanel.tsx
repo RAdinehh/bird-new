@@ -124,7 +124,7 @@ export default function FlockTabPanel({
         const flock = flocks.find(x => x.id === ids[0]);
         if (withRefs.length > 0) {
           await showConfirmAsync(
-            '⛔ حذف کامل مجاز نیست',
+            'حذف کامل مجاز نیست',
             `گله «${flock?.name || ''}» دارای سابقه (فاکتور، هچ یا ثبت روزانه) است.\n\nطبق استانداردهای سیستم، حذف کامل گله‌های دارای سابقه ممنوع است تا داده‌های مالی و آماری خراب نشوند.\n\nلطفاً از دکمه «آرشیو» برای انتقال آن به بایگانی استفاده کنید.`,
             { confirmText: 'متوجه شدم', danger: true }
           );
@@ -137,7 +137,7 @@ export default function FlockTabPanel({
         // حالت چندگله
         if (withRefs.length > 0) {
           await showConfirmAsync(
-            '⛔ حذف کامل مجاز نیست',
+            'حذف کامل مجاز نیست',
             `از ${getGlobalFormat().count(ids.length)} گله انتخاب شده، ${getGlobalFormat().count(withRefs.length)} گله دارای سابقه (فاکتور، هچ یا ثبت روزانه) هستند.\n\nطبق استانداردهای سیستم، حذف کامل گله‌های دارای سابقه ممنوع است تا داده‌های مالی و آماری خراب نشوند.\n\nلطفاً از دکمه «آرشیو» برای انتقال آن‌ها به بایگانی استفاده کنید.`,
             { confirmText: 'متوجه شدم', danger: true }
           );
@@ -456,7 +456,7 @@ export default function FlockTabPanel({
                   const refs = hasRefs(f.id);
                   const msg = refs
                     ? '«' + f.name + '» توی بخش‌های دیگه (dlg/egg/tra) ارجاع داره.\n\n' +
-                      '⚠️ حذف این گله باعث می‌شه داده‌های ارجاعی یتیم بشن.\n\n' +
+                      'حذف این گله باعث می‌شه داده‌های ارجاعی یتیم بشن.\n\n' +
                       'پیشنهاد: آرشیو کن (به‌جای حذف).'
                     : 'این گله حذف شود؟';
                   const ok = await showConfirmAsync(

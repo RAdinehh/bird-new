@@ -61,6 +61,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
     onClose();
   };
 
+  const getBirdKind = (id?: string): string => { const b = (useBrd.getState().birds || []).find((x: { id: string }) => x.id === id); return (b && Reflect.get(b, 'birdKind') as string) || 'chicken'; };
   const getBirdName = (id?: string): string | undefined => {
     if (!id) return undefined;
     return (useBrd.getState().birds || []).find((b: { id: string; name: string }) => b.id === id)?.name;
@@ -132,7 +133,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
                 {/* ردیف ۲: نوع پرنده + نژاد + شماره فاکتور */}
                 <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                   <span style={{ color: 'var(--text)', fontWeight: 600 }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="bird" size={16} />{birdName || '—'}</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={getBirdKind(firstBird.birdId)} size={16} />{birdName || '—'}</span>
                   </span>
                   {breedName && <span>· {breedName}</span>}
                   {inv.number && <span>· #{inv.number}</span>}
