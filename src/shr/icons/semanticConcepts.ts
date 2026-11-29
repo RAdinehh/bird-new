@@ -224,7 +224,7 @@ export function canonicalizeTerm(text?: string | null): string {
 
 
 const EXTRA_ICON_MAP: Record<string, string> = {
-  '🧬': 'genetics',
+  '🧬': 'breed',
   '🌾': 'grain',
   '🏭': 'hall',
   '🦚': 'chicken',
@@ -232,10 +232,10 @@ const EXTRA_ICON_MAP: Record<string, string> = {
   '🐓': 'chicken',
   '🐣': 'hatch',
   '🐥': 'hatch',
-  '🦆': 'chicken',
-  '🦃': 'chicken',
-  '🐦': 'chicken',
-  '🦢': 'chicken',
+  '🦆': 'duck',
+  '🦃': 'turkey',
+  '🐦': 'quail',
+  '🦢': 'goose',
   '🥩': 'meat',
   '🍗': 'meat',
   '🥚': 'egg',

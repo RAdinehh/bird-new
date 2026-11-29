@@ -7,8 +7,8 @@ export const ICON_KEYS = [
   'feeder_chain', 'feeder_tube', 'feeder_bucket', 'feeder_tray', 'sorghum', 'rye', 'oats', 'millet', 'rice_grain', 'ddgs', 'cottonseed_meal', 'legumes', 'flaxseed', 'meat_bone_meal', 'multivitamin', 'enzyme_probiotic', 'phosphorus_calcium', 'trace_minerals', 'concentrate', 'herbal_distillate', 'herbal_oil', 'herbal_powder', 'herbal_extract', 'chick_guard', 'alarm_system', 'egg_nest', 'manure_belt', 'transport_crate',
   'drinker_cup', 'drinker_hanging', 'drinker_fountain', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
-  'chicken', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
-  'hatch', 'feed', 'invoice', 'meds',
+  'bird', 'chicken', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
+  'hatch', 'feed', 'invoice', 'deal_consignment', 'deal_partnership', 'deal_barter', 'deal_rental', 'pay_cash', 'pay_card', 'pay_check', 'meds',
   'mortality', 'water', 'stats', 'flock', 'flocks_group',
   'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'compare_scale', 'cal_3m', 'excel_export', 'unknown'
 ,
@@ -19,7 +19,7 @@ export const ICON_KEYS = [
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 48;
+export const ICON_ASSET_VERSION = 52;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {

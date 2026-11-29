@@ -227,7 +227,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                   if (t.includes('اردک') || t.includes('duck')) emoji = 'duck';
                   else if (t.includes('بوقلمون') || t.includes('turkey')) emoji = 'turkey';
                   else if (t.includes('بلدرچین') || t.includes('quail')) emoji = 'quail';
-                  else if (t.includes('غاز') || t.includes('goose')) emoji = '🦢';
+                  else if (t.includes('غاز') || t.includes('goose')) emoji = 'goose';
                   return { value: b.id, label: b.name, icon: emoji };
                 })}
                 placeholder="— انتخاب —"
@@ -258,7 +258,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                     if (t.includes('اردک') || t.includes('duck')) return 'duck';
                     if (t.includes('بوقلمون') || t.includes('turkey')) return 'turkey';
                     if (t.includes('بلدرچین') || t.includes('quail')) return 'quail';
-                    if (t.includes('غاز') || t.includes('goose')) return '🦢';
+                    if (t.includes('غاز') || t.includes('goose')) return 'goose';
                     if (parentBird) return 'chicken';
                     return '🧬';
                   })(),

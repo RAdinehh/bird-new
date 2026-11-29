@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- بدن و سر پرنده عام (بدون تاج یا ویژگی خاص یک گونه) -->
+    <path d="M36 42 C38 26 58 24 66 38 C74 50 92 52 110 42 C106 58 98 66 94 76 C88 94 70 102 52 102 C34 102 26 88 30 68 C32 58 34 50 36 42 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="4.5"/>
+    <!-- بال ساده روی بدن -->
+    <path d="M52 62 C66 56 82 62 84 74 C76 84 58 84 52 62 Z" fill="#0284C7" stroke="#0369A1" stroke-width="3.2"/>
+    <!-- نوک ساده و خنثی -->
+    <polygon points="35,40 19,45 35,50" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+    <!-- چشم -->
+    <circle cx="46" cy="40" r="3.8" fill="#0F172A"/>
+    <circle cx="45" cy="39" r="1.1" fill="#FFFFFF"/>
+    <!-- پاها -->
+    <path d="M54 102 L54 115 M46 115 L62 115 M70 101 L70 115 M62 115 L78 115" fill="none" stroke="#B45309" stroke-width="3.8"/>
+  </g>
+</svg>

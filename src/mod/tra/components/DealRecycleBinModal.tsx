@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
 /**
@@ -115,7 +116,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
             const badgeColor = isUrgent ? 'var(--danger)' : 'var(--warn)';
             const goodsText = (deal.goods || []).map(g => g.name).filter(Boolean).slice(0, 2).join('، ') || '—';
             const typeLabel = DEAL_LABEL[deal.type] || deal.type;
-            const typeEmoji = deal.type === 'consignment' ? '📦' : deal.type === 'partnership' ? '🤝' : deal.type === 'barter' ? '🔄' : '📋';
+            const typeEmoji = deal.type === 'consignment' ? 'deal_consignment' : deal.type === 'partnership' ? 'deal_partnership' : deal.type === 'barter' ? 'deal_barter' : 'deal_rental';
             const statusLabel = deal.status === 'settled' ? '✓ تسویه‌شده' : deal.status === 'cancelled' ? '✕ لغو‌شده' : '● باز';
 
             return (
@@ -123,7 +124,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                 {/* ردیف ۱: تیتر + بج */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontSize: 16 }}>{typeEmoji}</span>
+                    <OptionIcon icon={typeEmoji} size={18} />
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
                       {partyName} — {typeLabel}
                     </div>

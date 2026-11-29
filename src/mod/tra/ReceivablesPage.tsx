@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { Tag } from '../../shr/components/ui';
 /**
@@ -233,13 +234,13 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* سوییچ نوع — فشرده */}
       <div style={{ display: 'flex', gap: 6, marginBottom: 4 }}>
         <button onClick={() => setKind('sale')} style={tab(kind === 'sale')}>
-          📥 مطالبات
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={16} /> مطالبات</span>
         </button>
         <button onClick={() => setKind('purchase')} style={tab(kind === 'purchase')}>
-          📤 بدهی
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={16} /> بدهی</span>
         </button>
         <button onClick={() => setKind('deal')} style={tab(kind === 'deal')}>
-          🤝 معاملات
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={16} /> معاملات</span>
         </button>
       </div>
 

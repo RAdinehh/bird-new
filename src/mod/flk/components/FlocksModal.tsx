@@ -77,7 +77,7 @@ function resolveBirdIcon(rawText: string): string {
   if (t.includes('duck') || concept === 'water') return 'duck';
   if (t.includes('turkey') || t.includes('بوقلمون')) return 'turkey';
   if (t.includes('quail') || t.includes('بلدرچین')) return 'quail';
-  if (t.includes('goose') || t.includes('غاز')) return '🦢';
+  if (t.includes('goose') || t.includes('غاز')) return 'goose';
   return 'chicken';
 }
 

@@ -8,7 +8,7 @@ import { useState, useMemo , useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
 import { useTra, DEAL_LABEL, type Deal, type DealType, type SettlementType, type DealGood, type DealDelivery, type DealSale, type DealPayment, type Settlement } from './store';
 
-const DEAL_ICON: Record<DealType, string> = { consignment: '📦', partnership: '🤝', barter: '🔄', conditional: '📝' };
+const DEAL_ICON: Record<string, string> = { consignment: 'deal_consignment', partnership: 'deal_partnership', barter: 'deal_barter', rental: 'deal_rental' };
 import { generateDealNumber, calcDealCommission, getTodayJalali, dealAgingLevel } from './calc';
 import { Row, SectionTitle, chip } from './helpers';
 import { useNavigate } from 'react-router-dom';
@@ -807,7 +807,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 }
                 setForm(f => ({ ...f, ...updates }));
               }}>
-              {(Object.keys(DEAL_LABEL) as DealType[]).map(t => <option key={t} value={t}>{`${DEAL_ICON[t]} ${DEAL_LABEL[t]}`}</option>)}
+              {(Object.keys(DEAL_LABEL) as DealType[]).map(t => <option key={t} value={t}>{DEAL_LABEL[t]}</option>)}
             </Select>
           </Field>
         </Grid2>

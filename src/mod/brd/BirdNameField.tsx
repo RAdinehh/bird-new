@@ -53,10 +53,10 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
       opts.push({
         value: 'species:' + sp.kind,
         label: sp.nameFa,
-        icon: ['chicken', 'duck', 'turkey', 'quail', 'goose'].includes(sp.kind) ? sp.kind : (sp.icon || 'unknown'),
+        icon: ['chicken', 'duck', 'turkey', 'quail', 'goose'].includes(sp.kind) ? sp.kind : (sp.icon || 'bird'),
         group: sp.builtIn ? 'builtin' : 'custom',
         groupLabel: sp.builtIn ? 'پرنده‌های اصلی' : 'پرنده‌های سفارشی',
-        groupIcon: sp.builtIn ? 'chicken' : 'trophy',
+        groupIcon: sp.builtIn ? 'bird' : 'trophy',
       });
     }
 
