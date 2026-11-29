@@ -84,8 +84,8 @@ export function getWhsMovesConfig(ctx: { items: Item[] }): FilterConfig<Movement
         key: 'type', label: 'نوع', kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'in', label: 'ورود', icon: '📥' },
-          { value: 'out', label: 'خروج', icon: '📤' },
+          { value: 'in', label: 'ورود', icon: 'export_doc' },
+          { value: 'out', label: 'خروج', icon: 'inventory' },
         ],
         getValue: (m: Movement) => m.type,
       },

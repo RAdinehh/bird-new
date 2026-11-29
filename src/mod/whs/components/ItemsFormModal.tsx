@@ -239,8 +239,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                       modalTitle="شرایط نگهداری"
                       options={[
                         { value: 'room', label: 'دمای اتاق', icon: 'climate' },
-                        { value: 'fridge', label: 'یخچال (۲-۸°)', icon: '🧊' },
-                        { value: 'freezer', label: 'فریزر', icon: '❄️' },
+                        { value: 'fridge', label: 'یخچال (۲-۸°)', icon: 'climate' },
+                        { value: 'freezer', label: 'فریزر', icon: 'water' },
                       ]}
                       onChange={v => setForm({ ...form, storage: v })}
                     />
@@ -319,8 +319,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   placeholder="— انتخاب —"
                   modalTitle="نوع دان"
                   options={[
-                    { value: 'starter', label: 'آغازین (Starter)', icon: '🐣' },
-                    { value: 'grower', label: 'میانی (Grower)', icon: '🐥' },
+                    { value: 'starter', label: 'آغازین (Starter)', icon: 'hatch' },
+                    { value: 'grower', label: 'میانی (Grower)', icon: 'hatch' },
                     { value: 'finisher', label: 'پایانی (Finisher)', icon: 'chicken' },
                   ]}
                   onChange={v => setForm({ ...form, feedType: v })}
@@ -415,9 +415,9 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   value={form.equipmentStatus}
                   modalTitle="وضعیت تجهیز"
                   options={[
-                    { value: 'active', label: 'فعال', icon: '✅' },
+                    { value: 'active', label: 'فعال', icon: 'other' },
                     { value: 'repair', label: 'در تعمیر', icon: 'hand_tools' },
-                    { value: 'scrapped', label: 'اسقاط', icon: '❌' },
+                    { value: 'scrapped', label: 'اسقاط', icon: 'x' },
                   ]}
                   onChange={v => setForm({ ...form, equipmentStatus: v })}
                 />

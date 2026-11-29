@@ -61,7 +61,7 @@ export default function SellModal(props: SellModalProps) {
             value={form.buyerId}
             placeholder="— انتخاب خریدار —"
             modalTitle="انتخاب خریدار"
-            options={customers.map(c => ({ value: c.id, label: c.name, icon: '👤' }))}
+            options={customers.map(c => ({ value: c.id, label: c.name, icon: 'contact_user' }))}
             onChange={v => setForm({ ...form, buyerId: v })}
           />
         )}

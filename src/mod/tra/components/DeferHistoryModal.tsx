@@ -61,7 +61,7 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
       </div>
 
       {list.length === 0 ? (
-        <Empty icon="📭" title="تاریخچه‌ای وجود ندارد" desc="تاکنون تعویقی ثبت نشده است." />
+        <Empty icon="archive_box" title="تاریخچه‌ای وجود ندارد" desc="تاکنون تعویقی ثبت نشده است." />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {list.slice().reverse().map((d, idx) => {

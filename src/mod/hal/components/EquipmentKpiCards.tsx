@@ -6,6 +6,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
+import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 
 interface Props {
   total: number;
@@ -43,7 +44,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
           background: soft, color,
           overflow: 'hidden',
           flexShrink: 0,
-        }}><OptionIcon icon={icon} size={16} /></span>
+        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={16} /> : icon}</span>
         <span style={{
           fontSize: 'var(--fs-2xs)',
           opacity: 0.9,
@@ -84,7 +85,7 @@ export default function EquipmentKpiCards({ total, categories, totalValue, needR
       gap: 'var(--sp-2)',
     }}>
       <KpiCard
-        icon="🔧"
+        icon="equipment"
         label="کل تجهیزات"
         value={`${fmt.count(total)} مورد در ${fmt.count(categories)} دسته`}
         tone="accent"
@@ -96,7 +97,7 @@ export default function EquipmentKpiCards({ total, categories, totalValue, needR
         tone="accent"
       />
       <KpiCard
-        icon={needRepair > 0 ? '🔴' : '🟢'}
+        icon={needRepair > 0 ? 'alert_critical' : 'equipment'}
         label="نیاز به سرویس"
         value={fmt.count(needRepair)}
         tone={needRepair > 0 ? 'danger' : 'accent'}

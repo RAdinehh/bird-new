@@ -14,9 +14,9 @@ import { getAgeDays, type Flock } from '../../flk/store';
 import type { DailyLog } from '../store';
 
 const TYPE_LABEL: Record<string, { icon: string; label: string }> = {
-  layer:   { icon: '🥚', label: 'تخم‌گذار' },
-  broiler: { icon: '🍗', label: 'گوشتی' },
-  breeder: { icon: '🧬', label: 'مادر' },
+  layer:   { icon: 'farm_layer', label: 'تخم‌گذار' },
+  broiler: { icon: 'farm_broiler', label: 'گوشتی' },
+  breeder: { icon: 'farm_breeder', label: 'مادر' },
 };
 
 const ACCENT_MAP: Record<string, 'accent' | 'warn' | 'purple'> = {
@@ -91,7 +91,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
           </div>
         )}
         {items.map(({ flock, existingLogs, deathsToday, breed, age, alive }) => {
-          const typeInfo = TYPE_LABEL[flock.type] || { icon: '🐔', label: flock.type };
+          const typeInfo = TYPE_LABEL[flock.type] || { icon: 'chicken', label: flock.type };
           const showBreed = !!breed && breed !== flock.name;
           const hasLogs = existingLogs.length > 0;
           const isExpanded = expandedFlockId === flock.id;

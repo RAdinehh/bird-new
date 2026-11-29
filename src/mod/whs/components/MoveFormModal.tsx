@@ -59,8 +59,8 @@ export default function MoveFormModal(props: Props) {
               value={form.type}
               modalTitle="نوع عملیات"
               options={[
-                { value: 'in', label: 'ورود به انبار', icon: '📥' },
-                { value: 'out', label: 'خروج از انبار', icon: '📤' },
+                { value: 'in', label: 'ورود به انبار', icon: 'export_doc' },
+                { value: 'out', label: 'خروج از انبار', icon: 'inventory' },
               ]}
               onChange={v => {
                 const newType = v as MovementType;
@@ -159,7 +159,7 @@ export default function MoveFormModal(props: Props) {
                     subtitle: c.roles.length > 0
                       ? c.roles.map((r) => r === 'customer' ? 'مشتری' : r === 'supplier' ? 'فروشنده' : 'کارگر').join('، ')
                       : undefined,
-                    icon: '👤',
+                    icon: 'contact_user',
                 }))}
                   placeholder={partyRequired ? `— انتخاب ${partyLabel} —` : '— بدون مخاطب —'}
                   modalTitle={`انتخاب ${partyLabel}`}

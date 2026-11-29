@@ -37,7 +37,7 @@ export default function StorageDebugTab() {
   if (!stats || !stats.ok) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
-        <SettingsGroup icon="⚠️" title="خطا در خواندن" tone="danger" defaultOpen persist={false}>
+        <SettingsGroup icon="alert_important" title="خطا در خواندن" tone="danger" defaultOpen persist={false}>
           <Row l="پیام" v={stats?.error ?? 'نامشخص'} warn />
           <Btn onClick={() => void load()}>تلاش دوباره</Btn>
         </SettingsGroup>
@@ -51,7 +51,7 @@ export default function StorageDebugTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
 
-      <SettingsGroup icon="📊" title="خلاصهٔ ذخیره‌سازی" tone="accent" defaultOpen persist={false}>
+      <SettingsGroup icon="stats" title="خلاصهٔ ذخیره‌سازی" tone="accent" defaultOpen persist={false}>
         <RowGrid>
           <MiniStat label="حجم کل IDB" value={fmtBytes(stats.dbBytes)} color="accent" />
           <MiniStat label="حجم pm-dlg" value={fmtBytes(stats.dlgBytes)} color="info" />
@@ -61,7 +61,7 @@ export default function StorageDebugTab() {
         <Btn onClick={() => void load()}>🔄 بازخوانی</Btn>
       </SettingsGroup>
 
-      <SettingsGroup icon="📅" title="تفکیک بر اساس سال" tone="info" persist={false}>
+      <SettingsGroup icon="cal_30" title="تفکیک بر اساس سال" tone="info" persist={false}>
         {years.length === 0 ? (
           <Row l="نتیجه" v="لاگی نیست" />
         ) : (
@@ -81,7 +81,7 @@ export default function StorageDebugTab() {
         </RowGrid>
       </SettingsGroup>
 
-      <SettingsGroup icon="🔒" title="لاگ‌های حساس (نباید آرشیو شوند)" tone="warn" persist={false}>
+      <SettingsGroup icon="safety" title="لاگ‌های حساس (نباید آرشیو شوند)" tone="warn" persist={false}>
         <RowGrid>
           <Row l="دارای اصلاحات" v={fmt.count(stats.withCorrections)} warn={stats.withCorrections > 0} />
           <Row l="دارای تلفات" v={fmt.count(stats.withDeaths)} warn={stats.withDeaths > 0} />
@@ -90,7 +90,7 @@ export default function StorageDebugTab() {
         </RowGrid>
       </SettingsGroup>
 
-      <SettingsGroup icon="🗄" title="کلیدهای IndexedDB" tone="info" persist={false}>
+      <SettingsGroup icon="storage_disk" title="کلیدهای IndexedDB" tone="info" persist={false}>
         <RowGrid>
           {stats.keys.map((k) => (
             <Row key={k.key} l={k.key} v={fmtBytes(k.bytes)} />
@@ -98,7 +98,7 @@ export default function StorageDebugTab() {
         </RowGrid>
       </SettingsGroup>
 
-      <SettingsGroup icon="💽" title="سهمیهٔ مرورگر" tone="accent" persist={false}>
+      <SettingsGroup icon="storage_disk" title="سهمیهٔ مرورگر" tone="accent" persist={false}>
         <RowGrid>
           <Row l="استفاده‌شده" v={fmt.code(stats.usageMB.toFixed(2)) + ' مگابایت'} />
           <Row l="سهمیه" v={fmt.code(stats.quotaMB.toFixed(0)) + ' مگابایت'} />

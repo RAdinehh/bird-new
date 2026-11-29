@@ -43,7 +43,7 @@ export default function MenuDrawer() {
   const sections: Section[] = [
     {
       title: 'خانه',
-      icon: '🏠',
+      icon: 'hall',
       tone: 'accent',
       items: [
         { to: '/', label: 'داشبورد', icon: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10' },
@@ -53,7 +53,7 @@ export default function MenuDrawer() {
     },
     {
       title: 'پرورش',
-      icon: '🐔',
+      icon: 'chicken',
       tone: 'accent',
       items: [
         { to: '/brd', label: 'پرنده‌ها و نژادها', icon: 'M17 9c0-2.5-2-4-4.5-4-1.5 0-2.8.7-3.5 1.8L7 6l1 2.5C6.5 10 6 12 6 14c0 2.8 2.2 5 5 5h4c2.8 0 4-1.8 4-4l2-2-4-4z' },
@@ -65,7 +65,7 @@ export default function MenuDrawer() {
     },
     {
       title: 'منابع',
-      icon: '📦',
+      icon: 'inventory',
       tone: 'info',
       items: [
         { to: '/whs', label: 'انبار', icon: 'M3 7l9-4 9 4v11l-9 4-9-4V7z M3 7l9 4 9-4 M12 11v11', badge: stockCount > 0 ? 'stock' : null },
@@ -83,7 +83,7 @@ export default function MenuDrawer() {
     },
     {
       title: 'تحلیل',
-      icon: '📊',
+      icon: 'stats',
       tone: 'purple',
       items: [
         { to: '/rep', label: 'گزارش‌ها', icon: 'M3 3v18h18 M19 9l-5 5-4-4-3 3' },

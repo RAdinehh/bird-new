@@ -6,6 +6,7 @@ import { useFlk, getAgeDays } from '../flk/store';
 import { useDlg } from '../dlg/store';
 import { applyCorrections } from '../dlg/api/applyCorrections';
 import { toFa } from '../../shr/utils/fa';
+import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
 
 export default function BenchmarkCard() {
   const fmt = useFormat();
@@ -45,7 +46,7 @@ export default function BenchmarkCard() {
     const good = lowerBetter ? cmp < 0 : cmp > 0;
     return (
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--pad-inner)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)' }}>
-        <span style={{ flex: 1, display: "inline-flex", alignItems: "center", gap: 6 }}>{icon && <OptionIcon icon={icon} size={14} />}<span>{label}</span></span>
+        <span style={{ flex: 1, display: "inline-flex", alignItems: "center", gap: 6 }}>{icon && <OptionIcon icon={resolveSemanticIconKey(icon)} size={14} />}<span>{label}</span></span>
         <span style={{ direction: 'ltr', width: 70, textAlign: 'center', fontWeight: 600 }}>{getGlobalFormat().code(active.toFixed(1))}</span>
         <span style={{ direction: 'ltr', width: 70, textAlign: 'center', color: 'var(--muted)' }}>{getGlobalFormat().code(arch.toFixed(1))}</span>
         <span style={{ direction: 'ltr', width: 70, textAlign: 'center', fontWeight: 700, color: good ? 'var(--accent)' : 'var(--danger)' }}>

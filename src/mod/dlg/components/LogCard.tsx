@@ -166,7 +166,7 @@ export default function LogCard(props: LogCardProps) {
   return (
     <ExpandableCard
       id={l.id} ms={ms} accent={accent}
-      index={fmt.count(i + 1)} iconEmoji="📋"
+      index={fmt.count(i + 1)} iconEmoji="daily_log"
       title={flock?.name || '—'}
       subtitle={`${fmt.date(l.date)}${l.entryTime ? ` • ${fmt.code(l.entryTime)}` : ''}${l.birdAgeDays !== null && l.birdAgeDays > 0 ? ` • ${fmt.num(l.birdAgeDays)} روز` : ''}${birdName ? ` • ${birdName}` : ''}`}
       isOpen={isOpen} onToggle={onToggle}

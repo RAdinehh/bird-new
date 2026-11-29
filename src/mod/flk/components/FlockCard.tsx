@@ -130,7 +130,6 @@ export default function FlockCard(props: FlockCardProps) {
                        bird?.birdKind === 'turkey' ? '🦃' :
                        bird?.birdKind === 'quail' ? '🐦' :
                        bird?.birdKind === 'goose' ? '🦢' :
-                       bird?.birdKind === 'chicken' ? '🐔' :
                        '🐔';
   const breedStd = useBreedStandard();
     const ageDays = getAgeDays(f);
@@ -282,7 +281,7 @@ export default function FlockCard(props: FlockCardProps) {
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${f.name}»`} />}
       stats={<>
         {ageDays > 0 && <span>🎂 <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} روز</b></span>}
-        {f.currentCount != null && <span>🐔 <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
+        {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
         {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600 }} title="در دست طرف">📤 <b>{fmt.int(consignmentCount)}</b></span>}
         {f.initialCount != null && f.currentCount != null && (() => {
           const events = ((f as any).events || []).filter((e: any) => !e.revoked);

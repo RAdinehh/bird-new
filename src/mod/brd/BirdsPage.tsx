@@ -203,7 +203,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
 
       <HelpBanner
         id="brd-birds-intro"
-        icon="🐔"
+        icon="chicken"
         title="پرنده‌ها"
         description="پرنده‌های اصلی (مرغ، بوقلمون، اردک، بلدرچین، غاز و...) را اینجا تعریف کنید."
         tone="info"

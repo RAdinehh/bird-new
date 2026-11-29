@@ -81,7 +81,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
       {/* تجهیزات — نسبتها */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          ⚙️ تجهیزات
+          تجهیزات
         </div>
 
         {/* دانخوری — نمایش فقط (پیچیده‌تر از فیلد تکی) */}

@@ -8,18 +8,18 @@ export interface SourceDef {
 }
 
 export const SOURCES: SourceDef[] = [
-  { id: 'flk', label: 'گله‌ها',     icon: '🐔', route: '/flk' },
-  { id: 'hal', label: 'سالن‌ها',    icon: '🏠', route: '/hal' },
-  { id: 'ctc', label: 'مخاطبین',    icon: '👥', route: '/ctc' },
-  { id: 'whs', label: 'انبار',      icon: '📦', route: '/whs' },
-  { id: 'tra', label: 'معاملات',    icon: '💰', route: '/tra' },
-  { id: 'egg', label: 'تخم‌مرغ',    icon: '🥚', route: '/egg' },
-  { id: 'inc', label: 'جوجه‌کشی',   icon: '🐣', route: '/inc' },
-  { id: 'dlg', label: 'ثبت روزانه', icon: '📝', route: '/dlg' },
-  { id: 'fed', label: 'جیره',       icon: '🌾', route: '/fed' },
-  { id: 'alt', label: 'هشدارها',    icon: '🔔', route: '/alt' },
-  { id: 'brd', label: 'پرندگان',    icon: '🐦', route: '/brd' },
-  { id: 'arc', label: 'آرشیو',      icon: '🗄', route: '/arc' },
+  { id: 'flk', label: 'گله‌ها',     icon: 'chicken', route: '/flk' },
+  { id: 'hal', label: 'سالن‌ها',    icon: 'hall', route: '/hal' },
+  { id: 'ctc', label: 'مخاطبین',    icon: 'contact_user', route: '/ctc' },
+  { id: 'whs', label: 'انبار',      icon: 'inventory', route: '/whs' },
+  { id: 'tra', label: 'معاملات',    icon: 'cash', route: '/tra' },
+  { id: 'egg', label: 'تخم‌مرغ',    icon: 'egg', route: '/egg' },
+  { id: 'inc', label: 'جوجه‌کشی',   icon: 'hatch', route: '/inc' },
+  { id: 'dlg', label: 'ثبت روزانه', icon: 'daily_log', route: '/dlg' },
+  { id: 'fed', label: 'جیره',       icon: 'grain', route: '/fed' },
+  { id: 'alt', label: 'هشدارها',    icon: 'alert_bell', route: '/alt' },
+  { id: 'brd', label: 'پرندگان',    icon: 'chicken', route: '/brd' },
+  { id: 'arc', label: 'آرشیو',      icon: 'storage_disk', route: '/arc' },
 ];
 
 /** ترتیب نمایش — مهم‌ترها اول */

@@ -105,10 +105,10 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
               value={sex}
               modalTitle="انتخاب جنسیت"
               options={[
-                { value: '', label: 'کل گله', icon: '🐥' },
-                { value: 'male', label: 'نر', icon: '🐓' },
-                { value: 'female', label: 'ماده', icon: '🐔' },
-                { value: 'mixed', label: 'مخلوط', icon: '🔀' },
+                { value: '', label: 'کل گله', icon: 'hatch' },
+                { value: 'male', label: 'نر', icon: 'chicken' },
+                { value: 'female', label: 'ماده', icon: 'chicken' },
+                { value: 'mixed', label: 'مخلوط', icon: 'other' },
               ]}
               onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
             />

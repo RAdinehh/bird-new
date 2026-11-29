@@ -39,14 +39,14 @@ interface StatementLine {
 }
 
 const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }> = {
-  invoice_sale: { icon: '🧾', label: 'فاکتور فروش', color: 'var(--info)' },
-  invoice_purchase: { icon: '🛒', label: 'فاکتور خرید', color: 'var(--info)' },
-  deal: { icon: '🤝', label: 'معامله خاص', color: 'var(--purple)' },
-  payment_cash: { icon: '💵', label: 'دریافت نقدی', color: 'var(--accent)' },
-  payment_card: { icon: '💳', label: 'دریافت کارت', color: 'var(--accent)' },
-  payment_check: { icon: '📝', label: 'دریافت چک', color: 'var(--accent)' },
-  advance: { icon: '🪙', label: 'پیش‌پرداخت', color: 'var(--accent)' },
-  refund: { icon: '↩️', label: 'عودت وجه', color: 'var(--danger)' },
+  invoice_sale: { icon: 'invoice', label: 'فاکتور فروش', color: 'var(--info)' },
+  invoice_purchase: { icon: 'cash', label: 'فاکتور خرید', color: 'var(--info)' },
+  deal: { icon: 'cash', label: 'معامله خاص', color: 'var(--purple)' },
+  payment_cash: { icon: 'cash', label: 'دریافت نقدی', color: 'var(--accent)' },
+  payment_card: { icon: 'payment_promise', label: 'دریافت کارت', color: 'var(--accent)' },
+  payment_check: { icon: 'daily_log', label: 'دریافت چک', color: 'var(--accent)' },
+  advance: { icon: 'profit_trend', label: 'پیش‌پرداخت', color: 'var(--accent)' },
+  refund: { icon: 'alert_important', label: 'عودت وجه', color: 'var(--danger)' },
 };
 
 const CHECK_INFO: Record<CheckStatus, { label: string; bg: string; color: string }> = {
@@ -445,7 +445,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
                 value: c.id,
                 label: c.name,
                 subtitle: rolesStr || undefined,
-                icon: '👤',
+                icon: 'contact_user',
               };
             })}
             onChange={val => setPartyId(val)}
@@ -507,7 +507,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
                 <div style={{ padding: '0 16px 8px' }}>
                   {day.lines.map((l, i) => {
                     const isPaymentOut = l.debit > 0 && (l.kind === 'payment_cash' || l.kind === 'payment_card' || l.kind === 'payment_check');
-                    const info = isPaymentOut ? { icon: '💸', label: 'پرداخت', color: 'var(--danger)' } : KIND_INFO[l.kind];
+                    const info = isPaymentOut ? { icon: 'cash', label: 'پرداخت', color: 'var(--danger)' } : KIND_INFO[l.kind];
                     const checkInfo = l.checkStatus ? CHECK_INFO[l.checkStatus] : null;
                     const isDebit = l.debit > 0;
                     const amount = isDebit ? l.debit : l.credit;

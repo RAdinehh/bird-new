@@ -18,8 +18,8 @@ const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", s
 export function OptionIcon({
   icon,
   concept,
-  prefer = 'emoji',
-  size = 22,
+  prefer = 'svg',
+  size = 26,
   color = 'currentColor',
   style,
 }: OptionIconProps) {
@@ -45,7 +45,7 @@ export function OptionIcon({
             ...style,
           }}
         >
-          <AppIcon name={svgKey} size={Math.round(size * 1.1)} />
+          <AppIcon name={svgKey} size={Math.round(size * 1.15)} />
         </span>
       );
     }
@@ -82,7 +82,7 @@ export function OptionIcon({
     const isRawKeyLike = /^[a-z0-9_-]+$/i.test(trimmed);
 
     // اگر کلید مستقیم SVG وجود دارد و ترجیح روی SVG است یا ایموجی مستقیم تعریف نشده
-    if (!directEmoji && (isValidIconKey(trimmed) || isRawKeyLike)) {
+    if (((prefer === 'svg' && isValidIconKey(trimmed)) || (!directEmoji && (isValidIconKey(trimmed) || isRawKeyLike)))) {
       return (
         <span
           aria-hidden="true"
@@ -98,7 +98,7 @@ export function OptionIcon({
             ...style,
           }}
         >
-          <AppIcon name={trimmed} size={Math.round(size * 1.1)} />
+          <AppIcon name={trimmed} size={Math.round(size * 1.15)} />
         </span>
       );
     }
@@ -122,7 +122,7 @@ export function OptionIcon({
               ...style,
             }}
           >
-            <AppIcon name={matched.definition.icon} size={Math.round(size * 1.1)} />
+            <AppIcon name={matched.definition.icon} size={Math.round(size * 1.15)} />
           </span>
         );
       }

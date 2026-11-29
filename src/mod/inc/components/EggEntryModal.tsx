@@ -200,11 +200,11 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             value={currentRow.dealType}
             modalTitle="نوع منبع تخم"
             options={[
-              { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: '🏠' },
-              { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: '🤝' },
-              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: '🛒' },
-              { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: '📋' },
-              { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: '📦' },
+              { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: 'hall' },
+              { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'cash' },
+              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'cash' },
+              { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: 'daily_log' },
+              { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: 'inventory' },
             ]}
             onChange={v => setCurrentRow(f => ({ ...f, dealType: v as DealType, dealData: {}, flockId: '' }))}
           />
@@ -250,7 +250,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   value={currentRow.dealData.sellerId || ''}
                   placeholder="— انتخاب —"
                   modalTitle="انتخاب فروشنده"
-                  options={suppliers.map((p) => ({ value: String(p.id), label: String(p.name), icon: '👤' }))}
+                  options={suppliers.map((p) => ({ value: String(p.id), label: String(p.name), icon: 'contact_user' }))}
                   onChange={(val: string) => setD("sellerId", val)}
                 />
             )}
@@ -263,7 +263,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               value={currentRow.dealData.partnerId || ''}
               placeholder="— انتخاب شریک —"
               modalTitle="انتخاب شریک"
-              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: '👤' }))}
+              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: 'contact_user' }))}
               onChange={(val: string) => setD('partnerId', val)}
             />
           </Field>
@@ -275,7 +275,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               value={currentRow.dealData.lessorId || ''}
               placeholder="— انتخاب اجاره‌دهنده —"
               modalTitle="انتخاب اجاره‌دهنده"
-              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: '👤' }))}
+              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: 'contact_user' }))}
               onChange={(val: string) => setD('lessorId', val)}
             />
           </Field>
@@ -287,7 +287,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               value={currentRow.dealData.consigneeId || ''}
               placeholder="— انتخاب امانت‌دار —"
               modalTitle="انتخاب امانت‌دار"
-              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: '👤' }))}
+              options={allPersons.map((p) => ({ value: String(p.id), label: String(p.name), icon: 'contact_user' }))}
               onChange={(val: string) => setD('consigneeId', val)}
             />
           </Field>
@@ -351,7 +351,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}>🥚 مشخصات تخم</div>
           <Grid2>
             <Field label="پرنده" required>
-              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => ({ value: c.id, label: c.name, icon: ['chicken', 'duck', 'turkey', 'quail'].includes(c.kind || c.id) ? (c.kind || c.id) : (c.kind === 'goose' || c.id === 'goose' ? '🦢' : (c.icon || 'chicken')) }))} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
+              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => ({ value: c.id, label: c.name, icon: ['chicken', 'duck', 'turkey', 'quail'].includes(c.kind || c.id) ? (c.kind || c.id) : 'chicken' }))} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
             </Field>
             <Field label="نژاد">
               <SmartSelect
@@ -361,10 +361,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 modalTitle="انتخاب نژاد"
                 options={breedsForBird.map((b: any) => {
                   const purposeMap: Record<string, string> = { layer: 'تخم‌گذار', breeder: 'مادر', broiler: 'گوشتی', ornamental: 'تزئینی' };
-                  const iconMap: Record<string, string> = { layer: '🥚', breeder: '🐓', broiler: '🥩', ornamental: '🦚' };
+                  const iconMap: Record<string, string> = { layer: 'farm_layer', breeder: 'farm_breeder', broiler: 'farm_broiler', ornamental: 'chicken' };
                   const purposes = b.purposes || [];
                   const sub = purposes.map((p: string) => purposeMap[p] || p).join('، ');
-                  return { value: b.id, label: b.name, subtitle: sub || undefined, icon: iconMap[purposes[0]] || '🧬' };
+                  return { value: b.id, label: b.name, subtitle: sub || undefined, icon: iconMap[purposes[0]] || 'chicken' };
                 })}
                 onChange={v => setCurrentRow(f => ({ ...f, breedId: v }))}
               />

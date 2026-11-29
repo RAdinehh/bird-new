@@ -178,7 +178,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
     <PageContainer>
       <HelpBanner
         id="egg-stats-guide"
-        icon="📊"
+        icon="stats"
         title="راهنمای آمار تولید تخم"
         description="روند تولید روزانه و تفکیک تخم‌های خوراکی، نطفه‌دار و مصرفی را در بازه‌های زمانی مختلف بررسی و مقایسه کنید."
         tone="info"
@@ -228,20 +228,20 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           )}
 
           {/* خلاصه */}
-          <StatsCard icon="📊" title={`خلاصه ${rangeLabel}`} />
+          <StatsCard icon="stats" title={`خلاصه ${rangeLabel}`} />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <KpiCard size="lg" icon="🥚" label="کل تخم" value={fmt.count(stats.total)} sub={`در ${fmt.day(coverage.days)} روز`} tone="accent" />
-            <KpiCard size="lg" icon="📅" label="میانگین روزانه" value={canAvg ? fmt.num(stats.avgHealthy) : '—'} sub={canAvg ? 'تخم سالم' : 'داده کم'} tone="info" />
-            <KpiCard size="lg" icon="⚖️" label="توده تخم" value={`${fmt.num(eggMassKg)} kg`} sub="میانگین ۶۰ گرم" tone="purple" />
+            <KpiCard size="lg" icon="egg" label="کل تخم" value={fmt.count(stats.total)} sub={`در ${fmt.day(coverage.days)} روز`} tone="accent" />
+            <KpiCard size="lg" icon="cal_30" label="میانگین روزانه" value={canAvg ? fmt.num(stats.avgHealthy) : '—'} sub={canAvg ? 'تخم سالم' : 'داده کم'} tone="info" />
+            <KpiCard size="lg" icon="weighing" label="توده تخم" value={`${fmt.num(eggMassKg)} kg`} sub="میانگین ۶۰ گرم" tone="purple" />
             <KpiCard size="lg" icon="⭐" label="نرخ نطفه‌دار" value={`${fmt.num(stats.fertilePct)}٪`} sub={`${fmt.count(stats.fertile)} تخم`} tone="purple" />
           </div>
 
           {/* کیفیت تخم */}
           <StatsCard icon="⭐" title="کیفیت تخم" extra={rangeLabel} />
           <div style={{ padding: '14px 16px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <QualityBar icon="🌱" label="نطفه‌دار" pct={stats.fertilePct} count={stats.fertile} total={stats.total} color="var(--purple)" />
-            <QualityBar icon="🥚" label="خوراکی" pct={stats.eatingPct} count={stats.eating} total={stats.total} color="var(--accent)" />
-            <QualityBar icon="💔" label="شکسته" pct={stats.brokenPct} count={stats.broken} total={stats.total} color="var(--warn)" />
+            <QualityBar icon="fertile_egg" label="نطفه‌دار" pct={stats.fertilePct} count={stats.fertile} total={stats.total} color="var(--purple)" />
+            <QualityBar icon="egg" label="خوراکی" pct={stats.eatingPct} count={stats.eating} total={stats.total} color="var(--accent)" />
+            <QualityBar icon="broken_egg" label="شکسته" pct={stats.brokenPct} count={stats.broken} total={stats.total} color="var(--warn)" />
             {stats.other > 0 && (
               <QualityBar icon="other" label="سایر" pct={stats.otherPct} count={stats.other} total={stats.total} color="var(--muted)" />
             )}
@@ -250,15 +250,15 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* روند روزانه */}
           {trend.days.length >= 2 && (
             <>
-              <StatsCard icon="📈" title="روند روزانه" extra={`${fmt.day(trend.days.length)} روز`} />
+              <StatsCard icon="profit_trend" title="روند روزانه" extra={`${fmt.day(trend.days.length)} روز`} />
               <div style={{ padding: '14px 16px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 12 }}>
 
                 {/* انتخاب نوع نمودار */}
                 <div style={{ display: 'flex', gap: 6 }}>
-                  <ChartTab active={chartType === 'bar'} onClick={() => setChartType('bar')} icon="📊" label="میله‌ای" />
-                  <ChartTab active={chartType === 'line'} onClick={() => setChartType('line')} icon="📈" label="خطی" />
-                  <ChartTab active={chartType === 'dual'} onClick={() => setChartType('dual')} icon="📉" label="دو-ستونی" />
-                  <ChartTab active={chartType === 'pie'} onClick={() => setChartType('pie')} icon="🥧" label="دایره‌ای" />
+                  <ChartTab active={chartType === 'bar'} onClick={() => setChartType('bar')} icon="stats" label="میله‌ای" />
+                  <ChartTab active={chartType === 'line'} onClick={() => setChartType('line')} icon="profit_trend" label="خطی" />
+                  <ChartTab active={chartType === 'dual'} onClick={() => setChartType('dual')} icon="stats" label="دو-ستونی" />
+                  <ChartTab active={chartType === 'pie'} onClick={() => setChartType('pie')} icon="stats" label="دایره‌ای" />
                 </div>
 
                 {/* نمودار */}
@@ -298,7 +298,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* مقایسه گله‌ها */}
           {flockRank.length >= 2 && (
             <>
-              <StatsCard icon="🏆" title="رتبه‌بندی گله‌ها" />
+              <StatsCard icon="trophy" title="رتبه‌بندی گله‌ها" />
               <div style={{ padding: '12px 14px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {flockRank.map((r, i) => {
                   const brokenPct = r.total > 0 ? Math.round((r.broken / r.total) * 1000) / 10 : 0;
@@ -324,7 +324,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* الگوی روزهای هفته */}
           {byWeekday.length >= 3 && (
             <>
-              <StatsCard icon="📆" title="الگوی روزهای هفته" />
+              <StatsCard icon="cal_30" title="الگوی روزهای هفته" />
               <div style={{ padding: '12px 14px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {byWeekday.map((d, i) => (
                   <div key={d.name} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: i === 0 ? 'var(--accent-soft)' : 'var(--input-bg)', borderRadius: 'var(--r-sm)' }}>
@@ -340,7 +340,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* بهترین روزها */}
           {dayRank.length > 0 && (
             <>
-              <StatsCard icon="🌟" title="بهترین روزها" />
+              <StatsCard icon="target" title="بهترین روزها" />
               <div style={{ padding: '12px 14px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {dayRank.map((d, i) => (
                   <div key={d.date} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)' }}>

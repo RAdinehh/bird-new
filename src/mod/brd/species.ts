@@ -23,11 +23,11 @@ export interface Species {
 }
 
 export const DEFAULT_SPECIES: Species[] = [
-  { kind: 'chicken', nameFa: 'مرغ',     nameEn: 'Chicken', icon: '🐔', builtIn: true },
-  { kind: 'duck',    nameFa: 'اردک',    nameEn: 'Duck',    icon: '🦆', builtIn: true },
-  { kind: 'turkey',  nameFa: 'بوقلمون', nameEn: 'Turkey',  icon: '🦃', builtIn: true },
-  { kind: 'quail',   nameFa: 'بلدرچین', nameEn: 'Quail',   icon: '🐦', builtIn: true },
-  { kind: 'goose',   nameFa: 'غاز',     nameEn: 'Goose',   icon: '🦢', builtIn: true },
+  { kind: 'chicken', nameFa: 'مرغ',     nameEn: 'Chicken', icon: 'chicken', builtIn: true },
+  { kind: 'duck',    nameFa: 'اردک',    nameEn: 'Duck',    icon: 'duck',    builtIn: true },
+  { kind: 'turkey',  nameFa: 'بوقلمون', nameEn: 'Turkey',  icon: 'turkey',  builtIn: true },
+  { kind: 'quail',   nameFa: 'بلدرچین', nameEn: 'Quail',   icon: 'quail',   builtIn: true },
+  { kind: 'goose',   nameFa: 'غاز',     nameEn: 'Goose',   icon: 'goose',   builtIn: true },
 ];
 
 /** پیدا کردن گونه با kind */

@@ -174,7 +174,7 @@ export default function EnvStandardsTab() {
       // species جدید — با kind یکتا
       const slug = birdName.trim().toLowerCase().replace(/\s+/g, '-');
       finalKind = 'custom-' + slug + '-' + Date.now().toString(36);
-      addSpecies({ kind: finalKind, nameFa: birdName.trim(), icon: undefined });
+      addSpecies({ kind: finalKind, nameFa: birdName.trim(), icon: 'chicken' });
     } else {
       finalKind = detectedKind;
     }
@@ -288,7 +288,7 @@ export default function EnvStandardsTab() {
           return (
           <SettingsGroup
             key={birdName}
-            icon="🐔"
+            icon="chicken"
             title={birdName}
             subtitle={`${fmt.int(breeds.length)} نژاد`}
             tone="accent"
@@ -337,7 +337,7 @@ export default function EnvStandardsTab() {
       <Btn onClick={() => setShowAddModal(true)} full>➕ افزودن نژاد جدید</Btn>
 
       {Object.keys(custom).length > 0 ? (
-        <Btn onClick={resetAll} full>↺ بازگشت همه به پیش‌فرض</Btn>
+        <Btn onClick={resetAll} full>بازگشت همه به پیش‌فرض</Btn>
       ) : null}
 
       {/* 💾 صادرات/واردات */}

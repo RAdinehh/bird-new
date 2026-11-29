@@ -210,7 +210,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
             <SmartSelect
               value={form.responsibleId || ''}
               onChange={v => setForm({...form, responsibleId: v})}
-              options={workers.map((w: Person) => ({ value: w.id, label: w.name, subtitle: w.phone, icon: '👤' }))}
+              options={workers.map((w: Person) => ({ value: w.id, label: w.name, subtitle: w.phone, icon: 'contact_user' }))}
               placeholder="— انتخاب —"
               modalTitle="انتخاب مسئول"
             />

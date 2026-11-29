@@ -146,7 +146,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
     <PageContainer>
       <HelpBanner
         id="ctc-intro"
-        icon="👥"
+        icon="contact_user"
         title="مخاطبین"
         description="مشتریان، تأمین‌کنندگان و کارگران را اینجا ثبت کنید. هر مخاطب می‌تواند نقش‌های مختلف داشته باشد."
         tone="info"

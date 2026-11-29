@@ -73,7 +73,7 @@ export default function StorageBenchTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
 
-      <SettingsGroup icon="📏" title="اندازه‌گیری" tone="accent" defaultOpen persist={false}>
+      <SettingsGroup icon="weighing" title="اندازه‌گیری" tone="accent" defaultOpen persist={false}>
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.9 }}>
           لاگ‌های واقعی خودت تکثیر می‌شوند (فقط <code>id</code> عوض می‌شود) و در دیتابیس
           آزمایشی <code>pm-bench</code> نوشته می‌شوند. داده‌های واقعی دست نمی‌خورند و
@@ -97,11 +97,11 @@ export default function StorageBenchTab() {
 
         {error && <Row l="خطا" v={error} warn />}
 
-        <Btn onClick={() => void clear()}>🗑 پاک‌سازی دیتابیس آزمایشی</Btn>
+        <Btn onClick={() => void clear()}>پاک‌سازی دیتابیس آزمایشی</Btn>
       </SettingsGroup>
 
       {last && (
-        <SettingsGroup icon="🎯" title="شاخص کلیدی" tone="warn" defaultOpen persist={false}>
+        <SettingsGroup icon="target" title="شاخص کلیدی" tone="warn" defaultOpen persist={false}>
           <RowGrid>
             <MiniStat
               label="هزینهٔ افزودن یک لاگ"
@@ -121,7 +121,7 @@ export default function StorageBenchTab() {
         </SettingsGroup>
       )}
 
-      <SettingsGroup icon="📊" title="نتایج" tone="info" defaultOpen persist={false}>
+      <SettingsGroup icon="stats" title="نتایج" tone="info" defaultOpen persist={false}>
         {rows.length === 0 ? (
           <Row l="نتیجه" v="هنوز اندازه‌گیری نشده" />
         ) : (

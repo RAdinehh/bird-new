@@ -150,7 +150,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
             gridTemplateColumns: '1fr 1fr',
             gap: 6,
           }}>
-            <StatBox icon="🧬" label="تعداد نژاد" value={toFa(`${stats.total} نژاد`)} />
+            <StatBox icon="breed" label="تعداد نژاد" value={toFa(`${stats.total} نژاد`)} />
             <StatBox
               icon="⏱"
               label="بازه سن"
@@ -160,10 +160,10 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
                   : '—'
               }
             />
-            <StatBox icon="🌾" label="بومی" value={toFa(`${stats.native} نژاد`)} />
-            <StatBox icon="🏭" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
+            <StatBox icon="grain" label="بومی" value={toFa(`${stats.native} نژاد`)} />
+            <StatBox icon="hall" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
             {stats.fancy > 0 && (
-              <StatBox icon="🦚" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
+              <StatBox icon="chicken" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
             )}
           </div>
         </div>

@@ -48,9 +48,9 @@ export default function HatchCard(props: HatchCardProps) {
                 isOpen={isOpen} onToggle={() => onToggle()}
                 badge={<Tag tone={tone}>{fmt.code(hr.toFixed(1))}٪</Tag>}
                 stats={<>
-                  <StatBox icon="📊" label="نرخ" value={fmt.code(hr.toFixed(0)) + '٪'} tone={hr >= 70 ? 'accent' : 'warn'} />
+                  <StatBox icon="stats" label="نرخ" value={fmt.code(hr.toFixed(0)) + '٪'} tone={hr >= 70 ? 'accent' : 'warn'} />
                   <Dot />
-                  <StatBox icon="🥚" label="تخم" value={fmt.count(total)} />
+                  <StatBox icon="egg" label="تخم" value={fmt.count(total)} />
                 </>}
               >
  {isComplete && <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700, padding: 'var(--pad-tight)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', textAlign: 'center'}}>تکمیل — همه تخم‌ها شمارش شدن</div>}

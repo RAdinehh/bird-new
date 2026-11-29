@@ -32,12 +32,12 @@ export const KIND_LABELS: Record<EquipmentKind, { name: string; icon: string }> 
 };
 
 export const STATUS_LABELS: Record<EquipmentStatus, { name: string; icon: string; tone: string }> = {
-  active:      { name: 'سالم',         icon: '🟢', tone: 'accent' },
-  broken:      { name: 'خراب',          icon: '🔴', tone: 'danger' },
-  maintenance: { name: 'نیاز به سرویس', icon: '🟡', tone: 'warn' },
+  active:      { name: 'سالم',         icon: 'other', tone: 'accent' },
+  broken:      { name: 'خراب',          icon: 'alert_critical', tone: 'danger' },
+  maintenance: { name: 'نیاز به سرویس', icon: 'alert_important', tone: 'warn' },
   repairing:   { name: 'در حال تعمیر',  icon: 'hand_tools', tone: 'warn' },
   retired:     { name: 'اسقاط شده',      icon: 'archive_box', tone: 'gray' },
-  archived:    { name: 'آرشیو',         icon: '📦', tone: 'gray' },
+  archived:    { name: 'آرشیو',         icon: 'inventory', tone: 'gray' },
 };
 
 export const UNIT_LABELS_EQ: Record<EquipmentUnit, string> = {

@@ -84,9 +84,9 @@ export function getArcArchiveConfig(ctx: {
         key: 'type', label: 'نوع گله', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'layer', label: 'تخم‌گذار', icon: 'egg' },
-          { value: 'broiler', label: 'گوشتی', icon: 'chicken' },
-          { value: 'breeder', label: 'مادر', icon: 'fertile_egg' },
+          { value: 'layer', label: 'تخم‌گذار', icon: 'farm_layer' },
+          { value: 'broiler', label: 'گوشتی', icon: 'farm_broiler' },
+          { value: 'breeder', label: 'مادر', icon: 'farm_breeder' },
         ],
         getValue: (f: Flock) => f.type || '',
         multi: true,

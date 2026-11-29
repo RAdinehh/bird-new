@@ -61,9 +61,9 @@ export default function CandlingCard(props: CandlingCardProps) {
       onToggle={onToggle}
       badge={<Tag tone={lossTone}>تلفات {fmt.code(lossPercent.toFixed(0))}٪</Tag>}
       stats={<>
-        <StatBox icon="🧬" label="نطفه" value={fmt.int(Math.round(fertilePercent)) + '٪'} tone="accent" />
+        <StatBox icon="genetics" label="نطفه" value={fmt.int(Math.round(fertilePercent)) + '٪'} tone="accent" />
         <Dot />
-        <StatBox icon="📊" label="کندلینگ" value={fmt.count(list.length)} />
+        <StatBox icon="stats" label="کندلینگ" value={fmt.count(list.length)} />
       </>}
     >
  {/* دکمه‌های روز */}

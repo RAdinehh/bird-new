@@ -4,7 +4,7 @@ export const CHAPTER_GROWTH_STAGES: GuideChapter = {
   id: 'growth-stages',
   group: 'stages',
   title: 'مراحل رشد و سن',
-  icon: '🐣',
+  icon: 'hatch',
   subtitle: 'اصطلاحات و سنین استاندارد صنعت مرغداری ایران',
   sections: [
     {

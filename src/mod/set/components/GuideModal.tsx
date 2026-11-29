@@ -14,7 +14,7 @@ export default function GuideModal({ open, onClose }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="📖 راهنمای کاربری"
+      title="راهنمای کاربری"
       footer={<Btn variant="primary" full onClick={onClose}>بستن</Btn>}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

@@ -228,7 +228,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
               }}
             options={contacts
               .filter(c => kind === 'sale' ? c.roles?.includes('customer') : c.roles?.includes('supplier'))
-              .map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: '👤' }))}
+              .map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: 'contact_user' }))}
             placeholder="— انتخاب —"
             modalTitle="انتخاب طرف حساب"
           />

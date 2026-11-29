@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockTabPanel — محتوای یک تب از گله‌ها (carousel)
  */
@@ -334,7 +335,7 @@ export default function FlockTabPanel({
       )}
       <HelpBanner
         id="flk-intro"
-        icon="🐔"
+        icon="flock"
         title="مدیریت گله‌ها"
         description="اینجا گله‌های فعال، تخم‌گذار و گوشتی را تعریف و مدیریت می‌کنید. با تعریف گله، امکان ثبت روزانه فعال می‌شود."
         tone="info"

@@ -11,7 +11,7 @@ interface StateProps {
   action?: ReactNode;
 }
 
-export function Empty({ icon = '📭', title, hint, action }: StateProps) {
+export function Empty({ icon = 'archive_box', title, hint, action }: StateProps) {
   return (
     <div style={{
       padding: 32, textAlign: 'center',

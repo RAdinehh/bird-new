@@ -43,13 +43,13 @@ interface Props {
 
 // ═══ گروه‌بندی بر اساس دسته‌بندی ═══
 const CATEGORY_GROUPS: Record<string, { label: string; icon: string; order: number }> = {
-  native:     { label: 'بومی',    icon: '🌾', order: 1 },
-  industrial: { label: 'صنعتی',   icon: '🏭', order: 2 },
-  fancy:      { label: 'تزئینی',  icon: '🦚', order: 3 },
+  native:     { label: 'بومی',    icon: 'grain', order: 1 },
+  industrial: { label: 'صنعتی',   icon: 'hall', order: 2 },
+  fancy:      { label: 'تزئینی',  icon: 'chicken', order: 3 },
 };
 
 const KIND_EMOJI: Record<string, string> = {
-  chicken: 'chicken', duck: 'duck', turkey: 'turkey', quail: 'quail', goose: 'duck',
+  chicken: 'chicken', duck: 'duck', turkey: 'turkey', quail: 'quail', goose: 'goose',
 };
 
 export default function BreedNameField({
@@ -112,8 +112,8 @@ export default function BreedNameField({
       }
 
       // آیکن بر اساس گونه
-      const stdKind = std.birdKind || parentKind || 'chicken';
-      const icon = KIND_EMOJI[stdKind] || '🧬';
+      const stdKind = std.birdKind || parentKind || 'breed';
+      const icon = KIND_EMOJI[stdKind] || 'breed';
 
       // گروه بر اساس دسته‌بندی (نه هدف)
       const cat = std.category || 'industrial';
@@ -262,7 +262,7 @@ export default function BreedNameField({
       hideInternalError={hideInternalError}
       emptyMessage={emptyMessage}
       emptyHint={emptyHint}
-      defaultIcon={parentKind ? (KIND_EMOJI[parentKind] || '🧬') : '🧬'}
+      defaultIcon={parentKind || 'breed'}
     />
     </>
   );

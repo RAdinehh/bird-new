@@ -111,8 +111,8 @@ export default function HallCard(props: HallCardProps) {
           type Tone = 'green' | 'gray' | 'blue' | 'warn' | 'red' | 'purple' | 'accent' | 'dim' | 'amber' | 'info' | 'danger';
           const map: Record<string, { icon: string; label: string; tone: Tone }> = {
             active:     { icon: 'stock',      label: 'فعال',      tone: 'green' },
-            empty:      { icon: '⚪', label: 'خالی',      tone: 'gray' },
-            sanitizing: { icon: '🫧', label: 'ضدعفونی',   tone: 'blue' },
+            empty:      { icon: 'hall', label: 'خالی',      tone: 'gray' },
+            sanitizing: { icon: 'cleaning', label: 'ضدعفونی',   tone: 'blue' },
             maintenance:{ icon: 'hand_tools', label: 'تعمیر',     tone: 'warn' },
             inactive:   { icon: 'archive_box',label: 'غیرفعال',   tone: 'red' },
           };

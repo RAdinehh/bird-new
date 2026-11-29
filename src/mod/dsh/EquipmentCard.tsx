@@ -86,7 +86,7 @@ export default function EquipmentCard({ nav }: Props) {
           onClick={() => nav('/whs/items')}
         />
         <KpiCard
-          icon="🔧"
+          icon="equipment"
           label="تعداد اقلام"
           value={stats.total}
           unit="قلم"

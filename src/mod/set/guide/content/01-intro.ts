@@ -4,7 +4,7 @@ export const CHAPTER_INTRO: GuideChapter = {
   id: 'intro',
   group: 'standards',
   title: 'مقدمه',
-  icon: '📖',
+  icon: 'ui_guide_book',
   subtitle: 'چرا استانداردها مهم هستند',
   sections: [
     {

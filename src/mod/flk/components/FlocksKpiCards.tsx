@@ -4,6 +4,7 @@
  */
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
+import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 
 interface Props {
   totalFlocks: number;
@@ -55,7 +56,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
             flexShrink: 0,
           }}
         >
-          <OptionIcon icon={icon} size={16} />
+          <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={16} />
         </span>
         <span
           style={{
@@ -113,7 +114,7 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
         tone="purple"
       />
       <KpiCard
-        icon="💰"
+        icon="cash"
         label="ارزش کل"
         value={fmt.money(totalValue)}
         tone="info"

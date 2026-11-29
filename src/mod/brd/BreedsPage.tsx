@@ -114,7 +114,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
       <PageContainer>
       <HelpBanner
         id="brd-breeds-intro"
-        icon="🧬"
+        icon="breed"
         title="راهنمای نژادها"
         description="نژادهای هر پرنده را ثبت کنید و در صورت نیاز به استانداردهای علمی وزن، خوراک و تولید متصل کنید تا در پایش گله مبنای مقایسه باشند."
         tone="info"
@@ -158,7 +158,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
       {undoData && <UndoBar label="حذف شد" onUndo={undoDelete} onDismiss={() => setUndoData(null)} />}
       <HelpBanner
         id="brd-breeds-intro"
-        icon="🧬"
+        icon="breed"
         title="راهنمای نژادها"
         description="نژادهای هر پرنده را ثبت کنید و در صورت نیاز به استانداردهای علمی وزن، خوراک و تولید متصل کنید تا در پایش گله مبنای مقایسه باشند."
         tone="info"

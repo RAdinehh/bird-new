@@ -55,7 +55,7 @@ export default function NotificationsTab() {
 
       {/* ═══ ۲. ساعات سکوت ═══ */}
       <SettingsGroup
-        icon="reminder"
+        icon="bell_notify"
         title="ساعات سکوت"
         subtitle={qh.enabled ? `${qh.from} تا ${qh.to}` : 'غیرفعال'}
         tone="purple"
@@ -96,7 +96,7 @@ export default function NotificationsTab() {
 
       {/* ═══ ۳. یادآور سرسید ═══ */}
       <SettingsGroup
-        icon="cal_today"
+        icon="ui_reminder_bell"
         title="یادآور سرسید"
         subtitle={`${fmt.count(activeReminders)} یادآور فعال`}
         tone="warn"

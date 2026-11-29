@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * index.tsx — تنظیمات (۵ تب اصلی)
  */
@@ -43,20 +44,20 @@ interface GroupDef {
 const GROUPS: GroupDef[] = [
   {
     label: 'تنظیمات',
-    icon: '⚙️',
+    icon: '',
     tabs: [
-      { id: 'account',       label: 'حساب کاربری',   icon: '👤' },
-      { id: 'appearance',    label: 'ظاهر و نمایش',  icon: '🎨' },
-      { id: 'config',        label: 'پیکربندی',      icon: '⚙️' },
-      { id: 'notifications', label: 'اعلان‌ها',       icon: '🔔' },
-      { id: 'system',        label: 'سیستم',          icon: '💾' },
+      { id: 'account',       label: 'حساب کاربری',   icon: 'user_account' },
+      { id: 'appearance',    label: 'ظاهر و نمایش',  icon: 'display_palette' },
+      { id: 'config',        label: 'پیکربندی',      icon: 'gear_config' },
+      { id: 'notifications', label: 'اعلان‌ها',       icon: 'bell_notify' },
+      { id: 'system',        label: 'سیستم',          icon: 'sys_storage' },
     ],
   },
   {
     label: 'راهنمای علمی',
-    icon: '📚',
+    icon: '',
     tabs: [
-      { id: 'guide', label: 'راهنمای علمی', icon: '📚' },
+      { id: 'guide', label: 'راهنمای علمی', icon: 'book_guide' },
     ],
   },
 ];
@@ -87,20 +88,20 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
   account:       [ProfileTab],
   appearance:    [AppearanceTab],
   config: [
-    { comp: EnvStandardsTab, icon: '📏', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
-    { comp: UnitsTab,        icon: '📐', title: 'واحدها و اندازه‌گیری', subtitle: 'ارز، دما، وزن، حجم، طول، مساحت', tone: 'info' },
-    { comp: ModulesTab,       icon: '🧩', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
-    { comp: HiddenOptionsTab, icon: '🗂', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
+    { comp: EnvStandardsTab, icon: 'climate', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
+    { comp: UnitsTab,        icon: 'weighing', title: 'واحدها و اندازه‌گیری', subtitle: 'ارز، دما، وزن، حجم، طول، مساحت', tone: 'info' },
+    { comp: ModulesTab,       icon: 'equipment', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
+    { comp: HiddenOptionsTab, icon: 'archive_box', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
   ],
   notifications: [NotificationsTab],
   guide: [GuideTab],
   system: [
-    { comp: BackupTab, icon: '💾', title: 'پشتیبان‌گیری',      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
-    { comp: LogsTab,   icon: '📋', title: 'لاگ عملیات',         subtitle: 'تاریخچه فعالیت‌ها و خطاها',      tone: 'info' },
-    { comp: StorageDebugTab, icon: '🔍', title: 'دیباگ ذخیره‌سازی', subtitle: 'اندازه‌گیری حجم و تعداد لاگ‌ها (موقت)', tone: 'warn' },
-    { comp: ArchiveSeedTab, icon: '🧪', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },
-    { comp: StorageBenchTab, icon: '⏱', title: 'بنچمارک ذخیره‌سازی', subtitle: 'زمان serialize و نوشتن با لاگ‌های واقعی (موقت)', tone: 'warn' },
-    { comp: AboutTab,  icon: 'ℹ️', title: 'درباره',            subtitle: 'اطلاعات برنامه، راهنما، تماس',   tone: 'purple' },
+    { comp: BackupTab, icon: 'storage_disk', title: 'پشتیبان‌گیری',      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
+    { comp: LogsTab,   icon: 'daily_log', title: 'لاگ عملیات',         subtitle: 'تاریخچه فعالیت‌ها و خطاها',      tone: 'info' },
+    { comp: StorageDebugTab, icon: 'stats', title: 'دیباگ ذخیره‌سازی', subtitle: 'اندازه‌گیری حجم و تعداد لاگ‌ها (موقت)', tone: 'warn' },
+    { comp: ArchiveSeedTab, icon: 'inventory', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },
+    { comp: StorageBenchTab, icon: 'target', title: 'بنچمارک ذخیره‌سازی', subtitle: 'زمان serialize و نوشتن با لاگ‌های واقعی (موقت)', tone: 'warn' },
+    { comp: AboutTab,  icon: 'chicken', title: 'درباره',            subtitle: 'اطلاعات برنامه، راهنما، تماس',   tone: 'purple' },
   ],
 };
 
@@ -187,7 +188,7 @@ export default function Set() {
                     gap: 4,
                   }}
                 >
-                  <span aria-hidden="true">{t.icon}</span>
+                  <span aria-hidden="true">{t.icon ? <OptionIcon icon={t.icon} prefer="svg" size={16} /> : null}</span>
                   <span>{t.label}</span>
                   {active && (
                     <div style={{

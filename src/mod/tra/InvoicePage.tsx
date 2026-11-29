@@ -457,7 +457,7 @@ return (
       )}
       <HelpBanner
         id={isPurchase ? 'purchases-intro' : 'sales-intro'}
-        icon={isPurchase ? '📥' : '📤'}
+        icon={isPurchase ? 'cash' : 'invoice'}
         title={isPurchase ? 'راهنمای خرید' : 'راهنمای فروش'}
         description={isPurchase
           ? 'فاکتورهای خرید خوراک، دارو، تجهیزات و سایر اقلام را ثبت و وضعیت پرداخت و مانده بدهی به فروشنده را پیگیری کنید؛ در صورت نیاز، خرید را به انبار یا هزینهٔ گله متصل کنید.'
@@ -527,7 +527,7 @@ return (
             <AccordionSection 
               key={group.title} 
               title={group.title} 
-              icon="📁" 
+              icon="folder" 
               summary={`${fmt.count(group.items.length)} مورد`}
               defaultOpen={true}
             >

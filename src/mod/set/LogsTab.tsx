@@ -12,11 +12,11 @@ type Tab = 'activity' | 'errors';
 
 const ACTION_LABEL: Record<string, string> = {
   add: '➕ افزودن',
-  update: '✏️ ویرایش',
-  delete: '🗑️ حذف',
-  export: '📤 خروجی',
+  update: 'ویرایش',
+  delete: 'حذف',
+  export: 'خروجی',
   import: '📥 ورودی',
-  restore: '↩️ بازگردانی',
+  restore: 'بازگردانی',
   other: '🔹 سایر',
 };
 
@@ -100,7 +100,7 @@ export default function LogsTab() {
             cursor: 'pointer',
           }}
         >
-          📋 فعالیت‌ها {auditLogs.length > 0 ? `(${fmt.count(auditLogs.length)})` : ''}
+          فعالیت‌ها {auditLogs.length > 0 ? `(${fmt.count(auditLogs.length)})` : ''}
         </button>
         <button
           type="button"
@@ -149,14 +149,14 @@ export default function LogsTab() {
             {fmt.count(currentLen)}
           </div>
         </div>
-        <div style={{ fontSize: 36 }}>{tab === 'activity' ? '📋' : (logs.length > 0 ? '⚠' : '✓')}</div>
+        <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--muted)' }}>{tab === 'activity' ? '—' : (logs.length > 0 ? '!' : 'OK')}</div>
       </div>
 
       {/* ═══ دکمه‌ها ═══ */}
       {currentLen > 0 ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           <Btn size="sm" onClick={handleExport}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📥</span> خروجی JSON</Btn>
-          <Btn size="sm" onClick={handleCopy}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📋</span> کپی همه</Btn>
+          <Btn size="sm" onClick={handleCopy}>کپی همه</Btn>
         </div>
       ) : null}
 
@@ -184,7 +184,7 @@ export default function LogsTab() {
                     key={entry.id}
                     accent={tone as any}
                     index={fmt.count(i + 1)}
-                    iconEmoji="📝"
+                    iconEmoji="daily_log"
                     title={entry.summary}
                     subtitle={entry.module + ' • ' + timeStr}
                     isOpen={isOpen}
@@ -223,7 +223,7 @@ export default function LogsTab() {
                 );
               })}
 
-              <Btn full variant="danger" onClick={() => setShowClear(true)}>🗑 پاک کردن همه فعالیت‌ها</Btn>
+              <Btn full variant="danger" onClick={() => setShowClear(true)}>پاک کردن همه فعالیت‌ها</Btn>
             </>
           )}
         </>
@@ -307,7 +307,7 @@ export default function LogsTab() {
                 );
               })}
 
-              <Btn full variant="danger" onClick={() => setShowClear(true)}>🗑 پاک کردن همه خطاها</Btn>
+              <Btn full variant="danger" onClick={() => setShowClear(true)}>پاک کردن همه خطاها</Btn>
             </>
           )}
         </>

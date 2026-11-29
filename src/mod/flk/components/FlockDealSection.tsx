@@ -134,11 +134,11 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           value={form.dealType || 'own'}
           modalTitle="انتخاب نوع مالکیت"
           options={[
-            { value: 'own', label: 'مالکیت', icon: '🏠' },
-            { value: 'partnership', label: 'شراکتی', icon: '🤝' },
-            { value: 'consignment', label: 'امانی', icon: '📦' },
-            { value: 'barter', label: 'تهاتری', icon: '🔄' },
-            { value: 'rent', label: 'اجاره‌ای', icon: '📋' },
+            { value: 'own', label: 'مالکیت', icon: 'hall' },
+            { value: 'partnership', label: 'شراکتی', icon: 'cash' },
+            { value: 'consignment', label: 'امانی', icon: 'inventory' },
+            { value: 'barter', label: 'تهاتری', icon: 'other' },
+            { value: 'rent', label: 'اجاره‌ای', icon: 'daily_log' },
           ]}
           onChange={(newType: string) => {
             const patch: any = { dealType: newType };
@@ -157,7 +157,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               value={form.partnerId || ''}
               placeholder="— انتخاب —"
               modalTitle="انتخاب شریک"
-              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: '👤' }))}
+              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, partnerId: val })}
             />
           </Field>
@@ -178,7 +178,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               value={form.consignorId || ''}
               placeholder="— انتخاب —"
               modalTitle="انتخاب امانت‌دهنده"
-              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: '👤' }))}
+              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, consignorId: val })}
             />
         </Field>
@@ -192,7 +192,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               value={form.barterPartyId || ''}
               placeholder="— انتخاب —"
               modalTitle="انتخاب طرف تهاتر"
-              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: '👤' }))}
+              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, barterPartyId: val })}
             />
             </Field>
@@ -222,7 +222,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               value={form.lessorId || ''}
               placeholder="— انتخاب —"
               modalTitle="انتخاب موجر"
-              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: '👤' }))}
+              options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, lessorId: val })}
             />
             </Field>
@@ -242,9 +242,9 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 value={form.rentPeriod || 'monthly'}
                 modalTitle="انتخاب دوره اجاره"
                 options={[
-                  { value: 'monthly', label: 'ماهانه', icon: '📅' },
-                  { value: 'season', label: 'فصلی', icon: '🗓️' },
-                  { value: 'total', label: 'کل دوره', icon: '⏳' },
+                  { value: 'monthly', label: 'ماهانه', icon: 'cal_30' },
+                  { value: 'season', label: 'فصلی', icon: 'cal_30' },
+                  { value: 'total', label: 'کل دوره', icon: 'clock' },
                 ]}
                 onChange={(v: string) => setForm({ ...form, rentPeriod: v })}
               />

@@ -47,11 +47,11 @@ export default function DeviceCard({
                 isOpen={isOpen} onToggle={onToggle}
                 badge={activeEntries > 0 ? <Tag tone="green">{fmt.count(activeEntries)} ورودی فعال</Tag> : undefined}
                 stats={<>
-                  <StatBox icon="📊" label="استفاده" value={fmt.count(totalEggs) + '/' + fmt.count(totalCap)} tone={usagePercent > 90 ? 'warn' : 'accent'} />
+                  <StatBox icon="stats" label="استفاده" value={fmt.count(totalEggs) + '/' + fmt.count(totalCap)} tone={usagePercent > 90 ? 'warn' : 'accent'} />
                   <Dot />
-                  <StatBox icon="🔄" label="ورودی" value={fmt.count(activeEntries)} />
+                  <StatBox icon="other" label="ورودی" value={fmt.count(activeEntries)} />
                   <Dot />
-                  <StatBox icon="🛠" label="تعمیر" value={fmt.count(logs.length)} />
+                  <StatBox icon="equipment" label="تعمیر" value={fmt.count(logs.length)} />
                 </>}
               >
  {caps.length >0 && (

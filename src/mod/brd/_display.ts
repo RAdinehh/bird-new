@@ -15,16 +15,16 @@ export interface KindInfo {
 }
 
 export const KIND_MAP: Record<string, KindInfo> = {
-  chicken: { emoji: '🐔', label: 'مرغ' },
+  chicken: { emoji: 'chicken', label: 'مرغ' },
   duck:    { emoji: '🦆', label: 'اردک' },
   turkey:  { emoji: '🦃', label: 'بوقلمون' },
-  quail:   { emoji: '🐦', label: 'بلدرچین' },
+  quail:   { emoji: 'quail', label: 'بلدرچین' },
   goose:   { emoji: '🦢', label: 'غاز' },
 };
 
 export function getKindInfo(kind?: string): KindInfo {
-  if (!kind) return { emoji: '🐔', label: 'پرنده' };
-  return KIND_MAP[kind] || { emoji: '🐔', label: 'پرنده' };
+  if (!kind) return { emoji: 'breed', label: 'پرنده' };
+  return KIND_MAP[kind] || { emoji: 'breed', label: 'پرنده' };
 }
 
 // ═══ purpose ═══

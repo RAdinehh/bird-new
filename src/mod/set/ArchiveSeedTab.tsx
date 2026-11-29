@@ -255,7 +255,7 @@ export default function ArchiveSeedTab() {
         logs: (dlgState.logs || []).filter((l) => !COMP_FLOCK_IDS.includes(l.flockId)),
       });
 
-      setMsg(`🗑 ${fmt.count(ids.length)} لاگ و داده‌های تستی مقایسه حذف شد`);
+      setMsg(`${fmt.count(ids.length)} لاگ و داده‌های تستی مقایسه حذف شد`);
       await refresh();
     } catch (e: any) {
       setMsg('❌ ' + (e?.message || String(e)));
@@ -266,7 +266,7 @@ export default function ArchiveSeedTab() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
-      <SettingsGroup icon="🧪" title="داده تستی آرشیو و مقایسه" tone="warn" defaultOpen persist={false}>
+      <SettingsGroup icon="gear_config" title="داده تستی آرشیو و مقایسه" tone="warn" defaultOpen persist={false}>
         <RowGrid>
           <MiniStat label="لاگ در آرشیو" value={fmt.count(count)} />
           <MiniStat label="گله‌های تستی" value={fmt.count(FLOCKS.length)} />
@@ -279,7 +279,7 @@ export default function ArchiveSeedTab() {
           <Btn disabled={busy} onClick={() => void seed(500)}>۵۰۰ لاگ</Btn>
           <Btn disabled={busy} onClick={() => void seed(2000)}>۲۰۰۰ لاگ</Btn>
           <Btn disabled={busy} onClick={() => void refresh()}>بروزرسانی شمارش</Btn>
-          <Btn disabled={busy} onClick={() => void clear()}>🗑 حذف داده تستی</Btn>
+          <Btn disabled={busy} onClick={() => void clear()}>حذف داده تستی</Btn>
         </div>
         <div style={{ marginTop: 10, fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           برای تست مقایسه روی گوشی: از <b>تنظیمات → سیستم → داده تستی آرشیو و مقایسه</b> یکی از دکمه‌های «مقایسه ۲ گله» یا «مقایسه ۳ گله + فعال» را بزنید و سپس به صفحهٔ <b>آرشیو</b> بروید.

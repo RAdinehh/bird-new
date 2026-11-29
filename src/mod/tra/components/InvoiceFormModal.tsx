@@ -243,8 +243,8 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             value={(form.isPreorder && form.category !== 'other') ? 'preorder' : 'stock'}
             modalTitle="انتخاب نوع سفارش"
             options={[
-              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? '🛒' : '🏷️' },
-              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : 'پیش‌فروش', icon: '📅' }] : []),
+              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'cash' : 'invoice' },
+              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : 'پیش‌فروش', icon: 'cal_30' }] : []),
             ]}
             onChange={v => setForm(f => ({ ...f, isPreorder: v === 'preorder' }))}
           />
@@ -262,7 +262,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
               <SmartSelect
                 value={form.partyId}
                 onChange={v => setForm(f => ({ ...f, partyId: v}))}
-                options={parties.map(cc => ({ value: cc.id, label: cc.name, subtitle: cc.phone || undefined, icon: '👤' }))} 
+                options={parties.map(cc => ({ value: cc.id, label: cc.name, subtitle: cc.phone || undefined, icon: 'contact_user' }))} 
                 placeholder={FIELD_META.category.placeholder} 
                 modalTitle={isPurchase ? 'انتخاب فروشنده' : 'انتخاب مشتری'}
                 disabled={isPartyLocked}

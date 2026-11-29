@@ -167,7 +167,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
       ) : (
         <>
           {activeFlocks.length > 0 && (
-            <SheetGroup title="گله‌های فعال" icon="🐔" count={activeFlocks.length}>
+            <SheetGroup title="گله‌های فعال" icon="chicken" count={activeFlocks.length}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 8 }}>
                 {activeFlocks.map(f => renderItem(f, false))}
               </div>
@@ -175,7 +175,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
           )}
 
           {archivedFlocks.length > 0 && (
-            <SheetGroup title="گله‌های آرشیو شده" icon="📦" count={archivedFlocks.length}>
+            <SheetGroup title="گله‌های آرشیو شده" icon="inventory" count={archivedFlocks.length}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 8 }}>
                 {archivedFlocks.map(f => renderItem(f, true))}
               </div>

@@ -97,7 +97,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
     <PageContainer>
       <HelpBanner
         id="hal-archive-guide"
-        icon="🗄"
+        icon="storage_disk"
         title="راهنمای آرشیو سالن‌ها و تجهیزات"
         description="سالن‌ها، بخش‌ها و تجهیزات بایگانی‌شده را بر اساس تب انتخابی مرور و در صورت نیاز بازیابی یا مدیریت کنید."
         tone="info"

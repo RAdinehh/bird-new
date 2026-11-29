@@ -15,12 +15,12 @@ interface Props {
 }
 
 const EVENT_TYPE_ICONS: Record<string, React.ReactNode> = {
-  daily: <OptionIcon icon="📋" size={18} />,
+  daily: <OptionIcon icon="daily_log" size={18} />,
   vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={18} />,
   herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={18} />,
   hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={18} />,
   payment: <OptionIcon icon={resolveCategoryIconKey('event', 'payment')} size={18} />,
-  finance: <OptionIcon icon="🔔" size={18} />,
+  finance: <OptionIcon icon="alert_bell" size={18} />,
 };
 
 export default function AddEventModal({ open, onClose, prefillDate }: Props) {

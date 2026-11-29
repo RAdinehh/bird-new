@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GroupReportModal.tsx — گزارش جزئیات گروه گله
  */
@@ -199,7 +200,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 11, color: 'var(--muted)' }}>
-                  <span>🐔 <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b>/{fmt.count(f.initialCount)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b>/{fmt.count(f.initialCount)}</span>
                   {f.sexRatio !== '—' && (
                     <span title="نسبت خروس به مرغ">♂️♀️ <b style={{ color: 'var(--text)' }}>{f.sexRatio}</b></span>
                   )}

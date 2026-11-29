@@ -352,7 +352,7 @@ useEffect(() => {
       )}
       <HelpBanner
         id="dlg-intro"
-        icon="📋"
+        icon="daily_log"
         title="ثبت روزانه هر گله"
         description="دما، رطوبت، دان، آب، تلفات، وزن‌کشی و تخم را ثبت کنید. برای هر گله یک ثبت جدا انجام دهید."
         tone="info"
@@ -412,7 +412,7 @@ useEffect(() => {
               <AccordionSection
                 key={g.key}
                 title={g.title}
-                icon="📁"
+                icon="folder"
                 summary={`${fmt.num(g.items.length)} ثبت`}
                 defaultOpen={true}
               >

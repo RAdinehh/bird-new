@@ -5,6 +5,7 @@ import { showToast, toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { toFa } from '../../shr/utils/fa';
 import { useHal } from '../hal/store';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 
 const KEY_LABELS: Record<string, string> = {
   'hal.equip.type.ventilation': 'تجهیزات → تهویه',
@@ -91,7 +92,7 @@ export default function HiddenOptionsTab() {
                   background: 'var(--input-bg)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 20, flexShrink: 0, opacity: .6,
-                }}>{o.icon}</span>
+                }}><OptionIcon icon={o.icon || 'inventory'} prefer="svg" size={20} /></span>
                 <span style={{ flex: 1, fontWeight: 600 }}>{o.name}</span>
                 {usageCheck(o.name) > 0 && (
                   <span style={{

@@ -155,7 +155,7 @@ export default function BackupTab() {
   };
 
   const clearAll = async () => {
-    if (!(await showConfirmAsync('تأیید', '⚠ پاک کردن همه‌ی داده‌ها — قابل بازگشت نیست. مطمئن هستید؟', { danger: true, confirmText: 'بله، ادامه' }))) return;
+    if (!(await showConfirmAsync('تأیید', 'پاک کردن همه‌ی داده‌ها — قابل بازگشت نیست. مطمئن هستید؟', { danger: true, confirmText: 'بله، ادامه' }))) return;
     if (!(await showConfirmAsync('تأیید', 'این آخرین تأیید است. تمام گله‌ها، معاملات، و تنظیمات پاک می‌شوند.', { danger: true, confirmText: 'بله، ادامه' }))) return;
     await clearAllData();
     location.reload();
@@ -194,26 +194,26 @@ export default function BackupTab() {
 
       {/* ═══ ۱. پشتیبان‌گیری ═══ */}
       <SettingsGroup
-        icon="export"
+        icon="storage_disk"
         title="پشتیبان‌گیری"
         subtitle={`حجم کل: ${formatSize(stats.totalSize)}`}
         tone="accent"
       >
         <Grid2>
           <Btn variant="primary" full onClick={handleExport}>
-            📤 دانلود JSON
+            دانلود JSON
           </Btn>
           <Btn full onClick={handleShareExport}>
-            ☁️ ارسال به Drive / OneDrive
+            ارسال به Drive / OneDrive
           </Btn>
         </Grid2>
 
         <Grid2>
           <Btn full onClick={handleExportSettings}>
-            ⚙ فقط تنظیمات
+            فقط تنظیمات
           </Btn>
           <Btn full onClick={() => { refresh(); setShowStats(true); }}>
-            📊 آمار داده‌ها
+            آمار داده‌ها
           </Btn>
         </Grid2>
 
@@ -225,13 +225,13 @@ export default function BackupTab() {
           onChange={handleFile}
         />
         <Btn full onClick={() => fileRef.current?.click()}>
-          📂 بازیابی از فایل پشتیبان
+          بازیابی از فایل پشتیبان
         </Btn>
       </SettingsGroup>
 
       {/* ═══ ۲. پشتیبان خودکار ═══ */}
       <SettingsGroup
-        icon="reminder"
+        icon="sys_storage"
         title="پشتیبان خودکار"
         subtitle={s.autoBackup.enabled ? `هر ${fmt.int(s.autoBackup.intervalHours)} ساعت` : 'غیرفعال'}
         tone="purple"
@@ -272,7 +272,7 @@ export default function BackupTab() {
       
       {/* ═══ ۲.۵ پشتیبان ابری Google Drive ═══ */}
       <SettingsGroup
-        icon="sync"
+        icon="ui_update_sync"
         title="پشتیبان ابری (Google Drive)"
         subtitle={
           driveCfg.lastSyncedAt
@@ -300,7 +300,7 @@ export default function BackupTab() {
         />
 
         <Btn full onClick={() => setShowDriveSetup(v => !v)}>
-          {showDriveSetup ? '▲ بستن تنظیمات اتصال Google Drive' : '🔑 تنظیم Google Client ID'}
+          {showDriveSetup ? '▲ بستن تنظیمات اتصال Google Drive' : 'تنظیم Google Client ID'}
         </Btn>
 
         {showDriveSetup ? (
@@ -328,7 +328,7 @@ export default function BackupTab() {
         marginTop: 'var(--sp-2)',
       }}>
         <Btn full variant="danger" onClick={() => setShowReset(true)}>
-          🗑 پاک کردن همه‌ی داده‌ها
+          پاک کردن همه‌ی داده‌ها
         </Btn>
         <div style={{
           fontSize: 'var(--fs-xs)',

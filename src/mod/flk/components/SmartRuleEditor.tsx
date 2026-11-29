@@ -117,10 +117,10 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             modalTitle="انتخاب نژاد"
             options={breeds.map((b) => {
               const purposeMap: Record<string, string> = {
-                layer: "🥚 تخم‌گذار",
-                breeder: "🐓 مادر",
-                broiler: "🍗 گوشتی",
-                ornamental: "🌸 زینتی",
+                layer: "تخم‌گذار",
+                breeder: "مادر",
+                broiler: "گوشتی",
+                ornamental: "🦚 زینتی",
               };
               const rawPurposes = Array.isArray(Reflect.get(b, "purposes"))
                 ? (Reflect.get(b, "purposes") as unknown[]).filter((x): x is string => typeof x === "string")

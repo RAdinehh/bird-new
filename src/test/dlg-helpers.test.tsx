@@ -55,7 +55,7 @@ describe('Row', () => {
 describe('FormGroup', () => {
   const make = (open = false, onToggle = vi.fn()) =>
     render(
-      <FormGroup id="g1" icon="🏠" title="تست" sub="زیرعنوان" open={open} onToggle={onToggle}>
+      <FormGroup id="g1" icon="hall" title="تست" sub="زیرعنوان" open={open} onToggle={onToggle}>
         <div>محتوا</div>
       </FormGroup>
     );
@@ -117,7 +117,7 @@ describe('FormSub', () => {
   });
 
   it('icon رندر میشه', () => {
-    render(<FormSub icon="📋" title="زیر"><div>x</div></FormSub>);
+    render(<FormSub icon="daily_log" title="زیر"><div>x</div></FormSub>);
     expect(screen.getByText('📋')).toBeInTheDocument();
   });
 
@@ -139,7 +139,7 @@ describe('FormSubFirst', () => {
 // ═══════════════════════════════════════════════
 describe('FormTabs', () => {
   const tabs = [
-    { id: 'a', label: 'تب A', icon: '🏠' },
+    { id: 'a', label: 'تب A', icon: 'hall' },
     { id: 'b', label: 'تب B' },
     { id: 'c', label: 'تب C' },
   ];

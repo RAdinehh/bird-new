@@ -39,12 +39,12 @@ const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string
 ];
 
 const TYPE_INFO: Record<FlockEventType, { icon: string; label: string; tone: string }> = {
-  add:        { icon: '➕', label: 'افزودن',  tone: 'var(--accent)' },
-  sell:       { icon: '💰', label: 'فروش',    tone: 'var(--purple)' },
+  add:        { icon: 'other', label: 'افزودن',  tone: 'var(--accent)' },
+  sell:       { icon: 'cash', label: 'فروش',    tone: 'var(--purple)' },
   death:      { icon: 'mortality', label: 'تلفات',   tone: 'var(--danger)' },
-  transfer:   { icon: '🔄', label: 'انتقال',  tone: 'var(--info)' },
-  correction: { icon: '✏️', label: 'اصلاح',   tone: 'var(--warn)' },
-  cull:       { icon: '🗑',  label: 'حذف',    tone: 'var(--warn)' },
+  transfer:   { icon: 'other', label: 'انتقال',  tone: 'var(--info)' },
+  correction: { icon: 'daily_log', label: 'اصلاح',   tone: 'var(--warn)' },
+  cull:       { icon: 'x',  label: 'حذف',    tone: 'var(--warn)' },
 };
 
 const FILTER_TYPES: FlockEventType[] = ['death', 'sell', 'correction'];
@@ -411,7 +411,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <span>
-            🐔 <b>{getGlobalFormat().count(current)}</b> زنده
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b>{getGlobalFormat().count(current)}</b> زنده</span>
             <span style={{ color: 'var(--muted)', margin: '0 6px' }}>·</span>
             <span style={{ color: 'var(--muted)' }}>اولیه {getGlobalFormat().count(initial)}</span>
           </span>
@@ -575,8 +575,8 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}>📊 خلاصه ۳۰ روز اخیر</div>
               <div style={{ padding: '8px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" size={14} /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="water" size={14} /><span>آب:</span> <b>{fmt.num(consumptionSummary.totalWaterL)} L</b></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={14} /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="water" prefer="svg" size={14} /><span>آب:</span> <b>{fmt.num(consumptionSummary.totalWaterL)} L</b></span>
                   <span style={{ color: 'var(--muted)', fontSize: 10 }}>({fmt.count(consumptionSummary.eventCount)} رویداد)</span>
                 </div>
                 {(consumptionSummary.bySex.male > 0 || consumptionSummary.bySex.female > 0) && (
@@ -624,7 +624,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       )}
       {mortalityResult && mortalityResult.cumulativePct > 0 && (
         <div>
-          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)', display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="mortality" size={14} /><span>نرخ تلفات</span></div>
+          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)', display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="mortality" prefer="svg" size={14} /><span>نرخ تلفات</span></div>
           <div style={{ padding: '8px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(mortalityResult.cumulativePct)}٪</span>

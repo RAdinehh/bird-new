@@ -64,8 +64,8 @@ export default function RestoreModal({ open, onClose, preview, previewTotalRecor
 
             <Field label="روش بازیابی">
               <Select value={mergeMode} onChange={e => setMergeMode(e.target.value as 'replace' | 'merge')}>
-                <option value="merge">➕ ادغام با داده‌های فعلی</option>
-                <option value="replace">🔁 جایگزینی کامل (پاک کردن فعلی)</option>
+                <option value="merge">ادغام با داده‌های فعلی</option>
+                <option value="replace">جایگزینی کامل (پاک کردن فعلی)</option>
               </Select>
             </Field>
 

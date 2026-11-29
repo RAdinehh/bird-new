@@ -11,6 +11,7 @@ import {
   type NumberFormat, type ThousandSep, type DateFormat,
 } from '../../../shr/units/types';
 import { Select } from '../../../shr/components/ui/Select';
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 
 const SEP_OPTIONS: ThousandSep[] = ['fa', 'en', 'space', 'dot', 'slash', 'none'];
 const DEC_OPTIONS = [0, 1, 2, 3, 4];
@@ -48,7 +49,7 @@ function UnitCard({
       minWidth: 0,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ fontSize: 16, lineHeight: 1, flexShrink: 0 }} aria-hidden="true">{icon}</span>
+        <OptionIcon icon={icon} prefer="svg" size={16} />
         <span style={{
           fontSize: 'var(--fs-xs)',
           fontWeight: 600,
@@ -237,7 +238,7 @@ export default function UnitsTab() {
           gap: 8,
         }}>
           <UnitCard
-            icon="note" label="فرمت اعداد"
+            icon="ui_numbers" label="فرمت اعداد"
             value={units.numberFormat}
             onChange={v => update({ numberFormat: v as NumberFormat })}
             options={[
@@ -254,7 +255,7 @@ export default function UnitsTab() {
             preview={fmt.num(1234.5678)}
           />
           <UnitCard
-            icon="tag" label="جداکننده هزار"
+            icon="ui_separator" label="جداکننده هزار"
             value={units.thousandSep}
             onChange={v => update({ thousandSep: v as ThousandSep })}
             options={SEP_OPTIONS.map(k => ({ v: k, l: UNIT_LABELS.thousandSep[k] }))}

@@ -4,7 +4,7 @@ export const CHAPTER_SOURCES: GuideChapter = {
   id: 'sources',
   group: 'standards',
   title: 'منابع',
-  icon: '📚',
+  icon: 'ui_guide_book',
   subtitle: 'مراجع علمی و استانداردها',
   sections: [
     {

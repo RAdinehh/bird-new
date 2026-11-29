@@ -4,6 +4,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
  */
 import type { ReactNode } from 'react';
 import { toFa } from '../../shr/utils/fa';
+import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
 
 export function SectionTitle({ children, icon }: { children: ReactNode; icon?: string }) {
   return (
@@ -14,7 +15,7 @@ export function SectionTitle({ children, icon }: { children: ReactNode; icon?: s
       color: 'var(--text)', letterSpacing: '.3px',
       display: 'flex', alignItems: 'center', gap: 6
     }}>
-      {icon ? <OptionIcon icon={icon} size={17} /> : null}
+      {icon ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={17} /> : null}
       <span>{children}</span>
     </div>
   );

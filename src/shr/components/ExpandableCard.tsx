@@ -47,7 +47,7 @@ const COLORS: Record<AccentKey, { c: string; s: string }> = {
 };
 
 export default function ExpandableCard({
-  accent = 'accent', index, icon, iconEmoji = '📋', compact = false,
+  accent = 'accent', index, icon, iconEmoji = 'daily_log', compact = false,
   title, subtitle, badge, summary, stats, isOpen, onToggle, children,
   id, ms, onTap, headerAction,
   'data-focus-id': focusId = id,

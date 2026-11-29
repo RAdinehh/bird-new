@@ -7,19 +7,19 @@ export const ICON_KEYS = [
   'feeder_chain', 'feeder_tube', 'feeder_bucket', 'feeder_tray', 'sorghum', 'rye', 'oats', 'millet', 'rice_grain', 'ddgs', 'cottonseed_meal', 'legumes', 'flaxseed', 'meat_bone_meal', 'multivitamin', 'enzyme_probiotic', 'phosphorus_calcium', 'trace_minerals', 'concentrate', 'herbal_distillate', 'herbal_oil', 'herbal_powder', 'herbal_extract', 'chick_guard', 'alarm_system', 'egg_nest', 'manure_belt', 'transport_crate',
   'drinker_cup', 'drinker_hanging', 'drinker_fountain', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
-  'chicken', 'duck', 'turkey', 'egg', 'fertile_egg', 'incubator', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
+  'chicken', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
   'hatch', 'feed', 'invoice', 'meds',
   'mortality', 'water', 'stats', 'flock', 'flocks_group',
   'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'compare_scale', 'cal_3m', 'excel_export', 'unknown'
 ,
   'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sex_male', 'sex_female', 'sex_mixed',
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
-  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager'
+  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'home', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'display_palette', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide'
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 38;
+export const ICON_ASSET_VERSION = 48;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
@@ -34,13 +34,22 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   pay_promise: 'payment_promise',
   stock: 'inventory',
   temp: 'climate',
+  home: 'hall',
   temperature: 'climate',
+  layer: 'farm_layer',
+  broiler: 'farm_broiler',
+  breeder: 'farm_breeder',
+  mixed: 'farm_mixed',
+  dual: 'farm_mixed',
+  meat: 'farm_broiler',
+  genetics: 'breed',
+  ornamental: 'chicken',
 };
 
 const INLINE_FALLBACK_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">🏷️</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7" opacity="0.55"/></svg>'
   );
 
 export function normalizeIconKey(name?: string): AppIconKey {
@@ -66,7 +75,7 @@ interface AppIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   size?: number | string;
 }
 
-export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.2em', style, onError, ...props }) => {
+export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.35em', style, onError, ...props }) => {
   const key = normalizeIconKey(name);
 
   const handleError: React.ReactEventHandler<HTMLImageElement> = (e) => {
@@ -115,6 +124,7 @@ export function getSmartIconByText(text?: string): AppIconKey {
   if (t.includes('مرغ') || t.includes('خروس') || t.includes('chicken') || t.includes('hen')) return 'chicken';
   if (t.includes('اردک') || t.includes('duck')) return 'duck';
   if (t.includes('بوقلمون') || t.includes('turkey')) return 'turkey';
+  if (t.includes('غاز') || t.includes('goose')) return 'goose';
   if (t.includes('نطفه') || t.includes('fertile')) return 'fertile_egg';
   if (t.includes('تخم') || t.includes('egg')) return 'egg';
   if (t.includes('دارو') || t.includes('واکسن') || t.includes('درمان') || t.includes('سرنگ') || t.includes('meds') || t.includes('vaccine')) return 'meds';

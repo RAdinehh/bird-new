@@ -14,16 +14,16 @@ export type EntityType =
   | 'log';
 
 const MAP: Record<EntityType, { path: string; icon: string; tab?: string }> = {
-  flock:   { path: '/flk', icon: '🐔' },
-  bird:    { path: '/brd', icon: '🐣', tab: 'birds' },
-  breed:   { path: '/brd', icon: '🧬', tab: 'breeds' },
-  hall:    { path: '/hal', icon: '🏠' },
-  zone:    { path: '/hal', icon: '📦', tab: 'zones' },
-  party:   { path: '/ctc', icon: '👤' },
+  flock:   { path: '/flk', icon: 'chicken' },
+  bird:    { path: '/brd', icon: 'hatch', tab: 'birds' },
+  breed:   { path: '/brd', icon: 'genetics', tab: 'breeds' },
+  hall:    { path: '/hal', icon: 'hall' },
+  zone:    { path: '/hal', icon: 'inventory', tab: 'zones' },
+  party:   { path: '/ctc', icon: 'contact_user' },
   invoice: { path: '/tra', icon: '📄' },
-  item:    { path: '/whs', icon: '📦' },
-  device:  { path: '/inc', icon: '🥚' },
-  log:     { path: '/dlg', icon: '📋' },
+  item:    { path: '/whs', icon: 'inventory' },
+  device:  { path: '/inc', icon: 'egg' },
+  log:     { path: '/dlg', icon: 'daily_log' },
 };
 
 export function getEntityUrl(

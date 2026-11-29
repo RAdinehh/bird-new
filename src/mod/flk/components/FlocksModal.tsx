@@ -170,9 +170,9 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.type}
             modalTitle="انتخاب نوع گله"
             options={[
-              { value: 'layer', label: 'تخم‌گذار', icon: '🥚' },
-              { value: 'broiler', label: 'گوشتی', icon: '🥩' },
-              { value: 'breeder', label: 'مادر', icon: '🐓' },
+              { value: 'layer', label: 'تخم‌گذار', icon: 'farm_layer' },
+              { value: 'broiler', label: 'گوشتی', icon: 'farm_broiler' },
+              { value: 'breeder', label: 'مادر', icon: 'farm_breeder' },
             ]}
             onChange={async (val: string) => {
             const newType = val as 'layer' | 'broiler' | 'breeder';
@@ -200,8 +200,8 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.source}
             modalTitle="انتخاب منبع گله"
             options={[
-              { value: 'purchase', label: 'خریداری', icon: '🛒' },
-              { value: 'hatch', label: 'جوجه‌کشی', icon: '🐥' },
+              { value: 'purchase', label: 'خریداری', icon: 'cash' },
+              { value: 'hatch', label: 'جوجه‌کشی', icon: 'hatch' },
             ]}
             onChange={(newSource: string) => {
             const today = todayJ();
@@ -283,7 +283,7 @@ export default function FlocksModal(props: FlocksModalProps) {
               if (t.includes('اردک') || t.includes('duck')) icon = 'duck';
               else if (t.includes('بوقلمون') || t.includes('turkey')) icon = 'turkey';
               else if (t.includes('بلدرچین') || t.includes('quail')) icon = 'quail';
-              else if (t.includes('غاز') || t.includes('goose')) icon = '🦢';
+              else if (t.includes('غاز') || t.includes('goose')) icon = 'chicken';
               return { value: b.id, label: `${b.name}${suffix}`, icon };
               })}
               emptyListMessage="این پرنده هنوز نژادی ندارد — از بخش «پرنده و نژاد» اضافه کنید"

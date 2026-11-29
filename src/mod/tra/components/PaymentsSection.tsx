@@ -33,6 +33,22 @@ interface Props {
   markTouched?: (field: string) => void;
 }
 
+const PAYMENT_KIND_META: Record<string, { emoji: string; label: string }> = {
+  regular: { emoji: '💸', label: 'پرداخت عادی' },
+  refund: { emoji: '↩️', label: 'عودت وجه' },
+};
+
+const PAYMENT_METHOD_META: Record<string, { emoji: string; label: string }> = {
+  cash: { emoji: '💵', label: 'نقدی' },
+  card: { emoji: '💳', label: 'کارت' },
+  check: { emoji: '📝', label: 'چک' },
+};
+
+function formatPaymentMethod(method?: string): string {
+  const m = PAYMENT_METHOD_META[method || 'cash'] || PAYMENT_METHOD_META.cash;
+  return `${m.emoji} ${m.label}`;
+}
+
 export default function PaymentsSection({
   form, setForm, total, paid, rem,
   expandedPaymentId, setExpandedPaymentId,
@@ -97,7 +113,7 @@ export default function PaymentsSection({
               <Grid2>
                 <Field label="نوع تسویه" help={HELP.tra.payment.paymentTerms}>
                   <Select value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
-                    <option value="cash">💵 نقدی</option>
+                    <option value="cash">{formatPaymentMethod('cash')}</option>
                     <option value="installment">📅 قسطی</option>
                     <option value="custom">✏️ توافقی</option>
                   </Select>
@@ -229,7 +245,7 @@ export default function PaymentsSection({
                 </div>
                 {form.payments.map((p, idx) => {
                   const isExpanded = expandedPaymentId === p.id;
-                  const methodLabel = p.method === 'cash' ? '💵 نقدی' : p.method === 'card' ? '💳 کارت' : '📝 چک';
+                  const methodLabel = formatPaymentMethod(p.method);
                   return (
                     <div key={p.id}
                     data-focus-id={`tra-payment-${p.id}`} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: `1px solid ${isExpanded ? 'var(--accent)' : 'var(--border)'}`, borderRadius: 'var(--r-md)', marginBottom: 8 }}>
@@ -252,17 +268,17 @@ export default function PaymentsSection({
                           <Grid2>
                             <Field label="نوع پرداخت" help={HELP.tra.payment.type}>
                               <Select value={p.type || 'regular'} onChange={e => updatePayment(p.id, { type: e.target.value as 'regular' | 'refund' })}>
-                                <option value="regular">💵 پرداخت عادی</option>
+                                <option value="regular">{`${PAYMENT_KIND_META.regular.emoji} ${PAYMENT_KIND_META.regular.label}`}</option>
                                 
                                 
-                                <option value="refund">↩️ عودت وجه</option>
+                                <option value="refund">{`${PAYMENT_KIND_META.refund.emoji} ${PAYMENT_KIND_META.refund.label}`}</option>
                               </Select>
                             </Field>
                             <Field label="روش پرداخت" help={HELP.tra.payment.method}>
                               <Select value={p.method} onChange={e => updatePayment(p.id, { method: e.target.value as 'cash' | 'card' | 'check' })}>
-                                <option value="cash">💵 نقدی</option>
-                                <option value="card">💳 کارت</option>
-                                <option value="check">📝 چک</option>
+                                <option value="cash">{formatPaymentMethod('cash')}</option>
+                                <option value="card">{formatPaymentMethod('card')}</option>
+                                <option value="check">{formatPaymentMethod('check')}</option>
                               </Select>
                             </Field>
                           </Grid2>

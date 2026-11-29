@@ -462,7 +462,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
     <PageContainer>
       <HelpBanner
         id="tra-deals-guide"
-        icon="🤝"
+        icon="cash"
         title="راهنمای معاملات و شراکت‌ها"
         description="معاملات مشارکتی یا قراردادی را با طرف‌های حساب ثبت کنید، سهم هر طرف و وضعیت تسویه را دنبال کنید و در صورت نیاز به مانده‌حساب منتقل شوید."
         tone="info"
@@ -564,7 +564,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 ms={ms}
                 accent={accent}
                 index={fmt.count(i + 1)}
-                iconEmoji={DEAL_ICON[d.type] || '🤝'}
+                iconEmoji={DEAL_ICON[d.type] || 'cash'}
                 title={`${DEAL_LABEL[d.type]} — ${d.description}`}
                 subtitle={`${party?.name || '—'} • ${fmt.date(d.date)}`}
                 isOpen={isOpen}
@@ -820,7 +820,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <SmartSelect
               value={form.partyId}
               onChange={v => setForm({...form, partyId: v})}
-              options={contacts.filter(c => c.roles?.includes('customer') || c.roles?.includes('supplier')).map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: '👤' }))}
+              options={contacts.filter(c => c.roles?.includes('customer') || c.roles?.includes('supplier')).map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: 'contact_user' }))}
               placeholder="— انتخاب —"
               modalTitle="انتخاب طرف معامله"
             />

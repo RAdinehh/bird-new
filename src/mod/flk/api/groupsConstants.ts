@@ -25,13 +25,13 @@ export const TYPE_DESC: Record<FlockGroupType, string> = {
 };
 
 export const TYPE_OPTIONS = [
-  { value: 'season', label: 'فصلی', icon: '🗓️', subtitle: 'گله‌های یه فصل' },
-  { value: 'breed', label: 'نژادی', icon: '🧬', subtitle: 'گله‌های هم‌نژاد (سن آزاد)' },
-  { value: 'cohort', label: 'هم‌دوره', icon: '👥', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
-  { value: 'farm', label: 'مزرعه', icon: '🏭', subtitle: 'گله‌های یه مزرعه' },
-  { value: 'owner', label: 'مالک', icon: '👤', subtitle: 'گله‌های یه مالک' },
-  { value: 'custom', label: 'سفارشی', icon: '📁', subtitle: 'دسته‌بندی دلخواه' },
-  { value: 'smart', label: 'هوشمند', icon: '🤖', subtitle: 'قوانین خودکار' },
+  { value: 'season', label: 'فصلی', icon: 'cal_30', subtitle: 'گله‌های یه فصل' },
+  { value: 'breed', label: 'نژادی', icon: 'genetics', subtitle: 'گله‌های هم‌نژاد (سن آزاد)' },
+  { value: 'cohort', label: 'هم‌دوره', icon: 'contact_user', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
+  { value: 'farm', label: 'مزرعه', icon: 'hall', subtitle: 'گله‌های یه مزرعه' },
+  { value: 'owner', label: 'مالک', icon: 'contact_user', subtitle: 'گله‌های یه مالک' },
+  { value: 'custom', label: 'سفارشی', icon: 'folder', subtitle: 'دسته‌بندی دلخواه' },
+  { value: 'smart', label: 'هوشمند', icon: 'gear_config', subtitle: 'قوانین خودکار' },
 ];
 
 export const TYPE_ICON_MAP: Record<FlockGroupType, string> = TYPE_OPTIONS.reduce((acc, o) => {

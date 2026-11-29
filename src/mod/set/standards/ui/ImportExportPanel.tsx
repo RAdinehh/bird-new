@@ -93,7 +93,7 @@ export default function ImportExportPanel({ onImported }: Props) {
   return (
     <>
       <SettingsGroup
-        icon="💾"
+        icon="storage_disk"
         title="پشتیبان‌گیری استانداردها"
         subtitle="صادرات و واردات فایل JSON"
         exclusiveGroup="std-sections"
@@ -248,17 +248,17 @@ function ImportPreviewModal({
         <div style={{ flex: 1, overflowY: 'auto', padding: 16 }}>
           {p.new.length > 0 && (
             <PreviewSection
-              icon="➕" title="نژادهای جدید" color="var(--accent)" items={p.new}
+              icon="other" title="نژادهای جدید" color="var(--accent)" items={p.new}
             />
           )}
           {p.updated.length > 0 && (
             <PreviewSection
-              icon="🔄" title="نژادهای به‌روزرسانی" color="var(--warn)" items={p.updated}
+              icon="other" title="نژادهای به‌روزرسانی" color="var(--warn)" items={p.updated}
             />
           )}
           {p.unchanged.length > 0 && (
             <PreviewSection
-              icon="⏸" title="بدون تغییر" color="var(--muted)" items={p.unchanged}
+              icon="other" title="بدون تغییر" color="var(--muted)" items={p.unchanged}
             />
           )}
         </div>

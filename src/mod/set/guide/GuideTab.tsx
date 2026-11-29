@@ -1,3 +1,5 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
+import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 import { useState } from 'react';
 import { PageContainer, Btn } from '../../../shr/components/ui';
 import { GUIDE_CONTENT } from './content';
@@ -5,10 +7,10 @@ import type { GuideChapter, GuideSection } from './types';
 
 function CalloutBox({ tone, text }: { tone: string; text: string }) {
   const colors: Record<string, { bg: string; color: string; icon: string }> = {
-    info:    { bg: 'rgba(2,132,199,.08)',   color: 'var(--info)',   icon: 'ℹ️' },
-    warn:    { bg: 'rgba(217,119,6,.08)',   color: 'var(--warn)',   icon: '⚠️' },
-    accent:  { bg: 'var(--accent-soft)',    color: 'var(--accent)', icon: '✅' },
-    danger:  { bg: 'rgba(220,38,38,.08)',   color: 'var(--danger)', icon: '🚨' },
+    info:    { bg: 'rgba(2,132,199,.08)',   color: 'var(--info)',   icon: 'alert_info' },
+    warn:    { bg: 'rgba(217,119,6,.08)',   color: 'var(--warn)',   icon: 'alert_important' },
+    accent:  { bg: 'var(--accent-soft)',    color: 'var(--accent)', icon: 'alert_info' },
+    danger:  { bg: 'rgba(220,38,38,.08)',   color: 'var(--danger)', icon: 'alert_critical' },
   };
   const c = colors[tone] || colors.info;
   return (
@@ -23,7 +25,7 @@ function CalloutBox({ tone, text }: { tone: string; text: string }) {
       lineHeight: 1.8,
       fontWeight: 600,
     }}>
-      <span style={{ flexShrink: 0 }}>{c.icon}</span>
+      <span style={{ flexShrink: 0 }}><OptionIcon icon={c.icon} prefer="svg" size={16} /></span>
       <span>{text}</span>
     </div>
   );
@@ -124,7 +126,7 @@ function SectionView({ section }: { section: GuideSection }) {
           paddingTop: 4,
           borderTop: '1px dashed var(--border)',
         }}>
-          📚 منبع: {section.source}
+          منبع: {section.source}
         </div>
       )}
     </div>
@@ -164,7 +166,7 @@ function ChapterView({
         gap: 10,
         marginBottom: 12,
       }}>
-        <span style={{ fontSize: 28 }}>{chapter.icon}</span>
+        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(chapter.icon || chapter.title)} prefer="svg" size={28} /></span>
         <div>
           <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, color: 'var(--text)' }}>
             {chapter.title}
@@ -217,7 +219,7 @@ export default function GuideTab() {
         background: 'var(--input-bg)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 22, flexShrink: 0,
-      }}>{ch.icon}</span>
+      }}><OptionIcon icon={resolveSemanticIconKey(ch.icon || ch.title)} prefer="svg" size={22} /></span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{ch.title}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{ch.subtitle}</div>
@@ -230,7 +232,7 @@ export default function GuideTab() {
     <PageContainer>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <AccordionSection
-          icon="📖"
+          icon="ui_guide_book"
           title="استانداردها"
           count={standardsChapters.length}
           defaultOpen
@@ -239,7 +241,7 @@ export default function GuideTab() {
         </AccordionSection>
 
         <AccordionSection
-          icon="🐣"
+          icon="hatch"
           title="مراحل رشد و سن"
           count={stagesChapters.length}
           defaultOpen
@@ -285,7 +287,7 @@ function AccordionSection({
           textAlign: 'right',
         }}
       >
-        <span style={{ fontSize: 20, lineHeight: 1 }}>{icon}</span>
+        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(icon || title)} prefer="svg" size={20} /></span>
         <span style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700 }}>
           {title}
         </span>

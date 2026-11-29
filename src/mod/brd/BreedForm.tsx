@@ -36,10 +36,10 @@ export const EMPTY_BREED_FORM: BreedFormData = {
 };
 
 const PURPOSE_OPTIONS = [
-  { key: 'layer',      label: 'تخم‌گذار', icon: '🥚' },
-  { key: 'breeder',    label: 'مادر',     icon: '🐓' },
-  { key: 'broiler',    label: 'گوشتی',    icon: '🥩' },
-  { key: 'ornamental', label: 'تزئینی',   icon: '🦚' },
+  { key: 'layer',      label: 'تخم‌گذار', icon: 'farm_layer' },
+  { key: 'breeder',    label: 'مادر',     icon: 'farm_breeder' },
+  { key: 'broiler',    label: 'گوشتی',    icon: 'farm_broiler' },
+  { key: 'ornamental', label: 'تزئینی',   icon: 'chicken' },
 ];
 
 const BreedFormSchema = z.object({
@@ -204,7 +204,7 @@ export default function BreedForm({
                   const k = c.birdKind || c.kind || c.type || '';
                         const n = c.name || '';
                         const detectedKind = detectConceptId(n);
-                        const icon = (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'chicken' : 'chicken';
+                        const icon = (k === 'goose') ? 'goose' : (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'farm_broiler' : 'chicken';
                         return { value: c.id, label: c.name, icon };
                 })}
                 placeholder="— انتخاب —"

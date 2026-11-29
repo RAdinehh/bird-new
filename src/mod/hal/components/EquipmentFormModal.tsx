@@ -166,7 +166,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
             <SmartSelect
               value={form.supplierId || ''}
               onChange={v => setForm({...form, supplierId: v})}
-              options={suppliers.map((s: Person) => ({ value: s.id, label: s.name, subtitle: s.phone, icon: '🏪' }))}
+              options={suppliers.map((s: Person) => ({ value: s.id, label: s.name, subtitle: s.phone, icon: 'contact_user' }))}
               placeholder="— انتخاب —"
               modalTitle="انتخاب تأمین‌کننده"
             />

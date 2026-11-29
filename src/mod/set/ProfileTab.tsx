@@ -11,7 +11,7 @@ import PinSetupModal from '../../shr/components/PinSetupModal';
 function Lbl({ icon, text }: { icon: string; text: string }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-      <OptionIcon icon={icon} size={15} />
+      <OptionIcon icon={icon} prefer="svg" size={15} />
       <span>{text}</span>
     </span>
   );
@@ -43,9 +43,9 @@ export default function ProfileTab() {
               value={user.role}
               onChange={e => updateSection('user', { role: e.target.value })}
             >
-              <option value="owner">👤 مالک</option>
-              <option value="manager">👨‍💼 مدیر</option>
-              <option value="worker">👷 کارگر</option>
+              <option value="owner">مالک</option>
+              <option value="manager">مدیر</option>
+              <option value="worker">کارگر</option>
             </Select>
           </Field>
         </Grid2>
@@ -83,11 +83,11 @@ export default function ProfileTab() {
               value={farm.type}
               onChange={e => updateSection('farm', { type: e.target.value })}
             >
-              <option value="layer">🥚 تخم‌گذار</option>
-              <option value="broiler">🥩 گوشتی</option>
-              <option value="breeder">🐓 مادر</option>
-              <option value="hatchery">🐣 جوجه‌کشی</option>
-              <option value="mixed">🔀 مخلوط</option>
+              <option value="layer">تخم‌گذار</option>
+              <option value="broiler">گوشتی</option>
+              <option value="breeder">مادر</option>
+              <option value="hatchery">جوجه‌کشی</option>
+              <option value="mixed">مخلوط</option>
             </Select>
           </Field>
           <Field label="شماره پروانه">

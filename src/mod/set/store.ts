@@ -270,5 +270,5 @@ export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: s
   alt: { name: 'هشدارها', desc: 'هشدارهای بحرانی و مهم', icon: 'alert_bell' },
   cal: { name: 'تقویم', desc: 'تقویم تخصصی مرغداری', icon: 'cal_30' },
   doc: { name: 'اسناد', desc: 'فایل‌ها و تصاویر', icon: 'attachment' },
-  set: { name: 'تنظیمات', desc: 'همیشه فعال', icon: 'equipment' }
+  set: { name: 'تنظیمات', desc: 'همیشه فعال', icon: 'ui_modules_grid' }
 };

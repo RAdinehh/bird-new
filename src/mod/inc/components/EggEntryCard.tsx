@@ -83,9 +83,9 @@ export default function EggEntryCard(props: EggEntryCardProps) {
       onToggle={onToggle}
       badge={<Tag tone={statusTone}>{statusLabel}</Tag>}
       stats={<>
-        <StatBox icon="⏳" label="مانده" value={fmt.day(remain) + ' روز'} tone={remain <= 3 ? 'warn' : 'default'} />
+        <StatBox icon="clock" label="مانده" value={fmt.day(remain) + ' روز'} tone={remain <= 3 ? 'warn' : 'default'} />
         <Dot />
-        <StatBox icon="📊" label="پیشرفت" value={fmt.int(Math.min(100, Math.round(age / Math.max(1, totalDays) * 100))) + '٪'} tone="accent" />
+        <StatBox icon="stats" label="پیشرفت" value={fmt.int(Math.min(100, Math.round(age / Math.max(1, totalDays) * 100))) + '٪'} tone="accent" />
       </>}
     >
  {(() =>{

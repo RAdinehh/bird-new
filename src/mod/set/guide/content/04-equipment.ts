@@ -4,7 +4,7 @@ export const CHAPTER_EQUIPMENT: GuideChapter = {
   id: 'equipment',
   group: 'standards',
   title: 'تجهیزات',
-  icon: '⚙️',
+  icon: 'equipment',
   subtitle: 'آبخوری، دانخوری، تهویه، گرمایش، روشنایی',
   sections: [
     {

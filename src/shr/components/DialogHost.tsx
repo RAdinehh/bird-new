@@ -7,9 +7,9 @@ import { playBeep, vibrate } from '../../shr/utils/audio';
 const TYPE_CONFIG: Record<DialogType, { icon: string; color: string }> = {
   alert: { icon: '⚠', color: 'warn' },
   confirm: { icon: '❓', color: 'accent' },
-  success: { icon: '✅', color: 'accent' },
+  success: { icon: 'other', color: 'accent' },
   error: { icon: '✕', color: 'danger' },
-  danger: { icon: '🚨', color: 'danger' },
+  danger: { icon: 'alert_critical', color: 'danger' },
   info: { icon: 'ℹ️', color: 'info' },
 };
 

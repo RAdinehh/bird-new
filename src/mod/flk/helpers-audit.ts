@@ -7,14 +7,14 @@ import type { FlockSexBalanceEvent } from './store';
 export type SexAuditType = FlockSexBalanceEvent['type'];
 
 export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string; tone: string }> = {
-  sexing:                 { icon: '🧬', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
+  sexing:                 { icon: 'genetics', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
   death:                  { icon: 'mortality', label: 'تلفات',               tone: 'var(--danger)' },
-  sale:                   { icon: '💰', label: 'فروش',                tone: 'var(--purple)' },
+  sale:                   { icon: 'cash', label: 'فروش',                tone: 'var(--purple)' },
   return:                 { icon: '↩️', label: 'برگشت',              tone: 'var(--info)' },
-  correction:             { icon: '✏️', label: 'اصلاح',              tone: 'var(--warn)' },
-  merge:                  { icon: '🔗', label: 'ادغام',               tone: 'var(--info)' },
-  unmerge:                { icon: '🔓', label: 'بازگردانی',          tone: 'var(--info)' },
-  pre_sexing_observation: { icon: '👁',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
+  correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
+  merge:                  { icon: 'flocks_group', label: 'ادغام',               tone: 'var(--info)' },
+  unmerge:                { icon: 'flock', label: 'بازگردانی',          tone: 'var(--info)' },
+  pre_sexing_observation: { icon: 'other',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
 };
 
 /** formatSexDelta — متن کوتاه از delta */

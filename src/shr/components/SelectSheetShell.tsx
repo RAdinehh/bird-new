@@ -20,7 +20,7 @@
  *     searchable={items.length > 5}
  *     searchNode={<SearchInput />}
  *   >
- *     <SheetGroup title="پیش‌فرض‌ها" icon="📦" count={4}>
+ *     <SheetGroup title="پیش‌فرض‌ها" icon="inventory" count={4}>
  *       <SheetItem icon="🌀" title="فن تونلی" onClick={...} />
  *     </SheetGroup>
  *   </SelectSheetShell>

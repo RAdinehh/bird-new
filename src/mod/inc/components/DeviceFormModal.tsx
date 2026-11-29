@@ -69,10 +69,10 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               value={form.status}
               modalTitle="وضعیت دستگاه"
               options={[
-                { value: 'active', label: 'فعال', icon: '✅' },
-                { value: 'idle', label: 'غیرفعال', icon: '⏸️' },
+                { value: 'active', label: 'فعال', icon: 'other' },
+                { value: 'idle', label: 'غیرفعال', icon: 'other' },
                 { value: 'maintenance', label: 'در حال تعمیر', icon: 'hand_tools' },
-                { value: 'broken', label: 'خراب', icon: '❌' },
+                { value: 'broken', label: 'خراب', icon: 'x' },
               ]}
               onChange={v => setForm({...form, status: v as DeviceStatus})}
             />
@@ -138,9 +138,9 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               value={form.turningCurrent}
               modalTitle="وضعیت چرخش"
               options={[
-                { value: 'auto', label: 'خودکار', icon: '🤖' },
-                { value: 'on', label: 'روشن', icon: '🔄' },
-                { value: 'off', label: 'قطع', icon: '⏸️' },
+                { value: 'auto', label: 'خودکار', icon: 'gear_config' },
+                { value: 'on', label: 'روشن', icon: 'other' },
+                { value: 'off', label: 'قطع', icon: 'other' },
               ]}
               onChange={v => setForm({...form, turningCurrent: v})}
             />

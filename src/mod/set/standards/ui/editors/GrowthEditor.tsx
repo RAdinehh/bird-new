@@ -21,7 +21,7 @@ export function GrowthEditor({
         >
           <FieldsGrid>
             <CompactField
-              label="⚖️ وزن"
+              label="وزن"
               value={r.weightG}
               onChange={v => update(i, { weightG: v ?? 0 })}
               unit="گرم"

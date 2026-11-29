@@ -40,7 +40,7 @@ export default function AboutTab() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)' }}>
 
       {/* ═══ ۱. درباره برنامه ═══ */}
-      <Section title="🐔 درباره‌ی برنامه">
+      <Section title="درباره‌ی برنامه">
         <div style={{
           display: 'flex',
           alignItems: 'center',
@@ -53,7 +53,7 @@ export default function AboutTab() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 28, color: '#fff', fontWeight: 700,
             flexShrink: 0,
-          }} aria-hidden="true"><OptionIcon icon="chicken" size={40} /></div>
+          }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={40} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>
               مدیریت مرغداری
@@ -67,7 +67,7 @@ export default function AboutTab() {
       </Section>
 
       {/* ═══ ۲. آمار شما (بصری) ═══ */}
-      <Section title="📊 آمار شما">
+      <Section title="آمار شما">
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -81,12 +81,12 @@ export default function AboutTab() {
       </Section>
 
       {/* ═══ ۳. راهنما و آموزش ═══ */}
-      <Section title="🎓 راهنما و آموزش">
+      <Section title="راهنما و آموزش">
         <LinkRow icon="alert_info" label={`سؤالات متداول (${fmt.count(FAQS.length)})`} onClick={() => setOpenFaq(true)} />
-        <LinkRow icon="note" label="راهنمای کاربری" onClick={() => setOpenGuide(true)} />
+        <LinkRow icon="ui_guide_book" label="راهنمای کاربری" onClick={() => setOpenGuide(true)} />
         <LinkRow icon="reminder" label="نمایش مجدد راهنماهای صفحه‌ها" onClick={resetHelpBanners} />
         <LinkRow
-          icon="🔄"
+          icon="other"
           label="بازنشانی آموزش اولیه"
           onClick={() => {
             safeStorage.remove('pm-onboarding-done');
@@ -97,16 +97,16 @@ export default function AboutTab() {
 
 
       {/* ═══ ۴. ارتباط و اطلاعات ═══ */}
-      <Section title="📞 ارتباط و اطلاعات">
-        <LinkRow icon="mail" label="ارسال بازخورد" onClick={() => showToast('ارسال بازخورد — در گام بعدی', 'info')} />
-        <LinkRow icon="search" label="بررسی بروزرسانی" onClick={() => showToast('بررسی بروزرسانی — در گام بعدی', 'info')} />
-        <LinkRow icon="doc_file" label="شرایط استفاده" onClick={() => showToast('شرایط استفاده — در گام بعدی', 'info')} />
-        <LinkRow icon="lock" label="سیاست حریم خصوصی" onClick={() => showToast('حریم خصوصی — در گام بعدی', 'info')} />
+      <Section title="ارتباط و اطلاعات">
+        <LinkRow icon="ui_feedback_mail" label="ارسال بازخورد" onClick={() => showToast('ارسال بازخورد — در گام بعدی', 'info')} />
+        <LinkRow icon="ui_update_sync" label="بررسی بروزرسانی" onClick={() => showToast('بررسی بروزرسانی — در گام بعدی', 'info')} />
+        <LinkRow icon="ui_terms_doc" label="شرایط استفاده" onClick={() => showToast('شرایط استفاده — در گام بعدی', 'info')} />
+        <LinkRow icon="ui_privacy_lock" label="سیاست حریم خصوصی" onClick={() => showToast('حریم خصوصی — در گام بعدی', 'info')} />
       </Section>
 
       {/* ═══ ۵. عملیات حساس ═══ */}
-      <Section title="⚠️ عملیات حساس">
-        <SubSection label="بازنشانی" icon="🚨" />
+      <Section title="عملیات حساس">
+        <SubSection label="بازنشانی" icon="alert_critical" />
         <Btn
           full
           variant="danger"
@@ -117,7 +117,7 @@ export default function AboutTab() {
             }
           }}
         >
-          🗑 بازنشانی تنظیمات به پیش‌فرض
+          بازنشانی تنظیمات به پیش‌فرض
         </Btn>
       </Section>
 

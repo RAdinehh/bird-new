@@ -76,9 +76,9 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             value={form.type}
             modalTitle="انتخاب نوع گله"
             options={[
-              { value: 'layer', label: 'تخم‌گذار', icon: '🥚' },
-              { value: 'broiler', label: 'گوشتی', icon: '🥩' },
-              { value: 'breeder', label: 'مادر', icon: '🐓' },
+              { value: 'layer', label: 'تخم‌گذار', icon: 'egg' },
+              { value: 'broiler', label: 'گوشتی', icon: 'meat' },
+              { value: 'breeder', label: 'مادر', icon: 'chicken' },
             ]}
             onChange={v => setForm({ ...form, type: v })}
           />

@@ -46,7 +46,7 @@ export default function AppearanceTab() {
         </Field>
       </SettingsGroup>
 
-      <SettingsGroup icon="note" title="فونت و چیدمان" subtitle={`اندازه ${fmt.int(s.fontSizePercent || 100)}٪`} tone="info">
+      <SettingsGroup icon="ui_typography" title="فونت و چیدمان" subtitle={`اندازه ${fmt.int(s.fontSizePercent || 100)}٪`} tone="info">
         {/* اسلایدر اندازه فونت — تمام عرض */}
         <div style={{
           padding: '12px 14px',
@@ -132,7 +132,7 @@ export default function AppearanceTab() {
         />
       </SettingsGroup>
 
-      <SettingsGroup icon="home" title="منوی پایین" subtitle={`${fmt.count(activeNavCount)} از ۵ جای خالی`} tone="purple">
+      <SettingsGroup icon="ui_modules_grid" title="منوی پایین" subtitle={`${fmt.count(activeNavCount)} از ۵ جای خالی`} tone="purple">
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           نوار پایین را دلخواه تنظیم کنید
         </div>
@@ -149,7 +149,7 @@ export default function AppearanceTab() {
                 color: i === 0 ? 'var(--accent)' : 'var(--dim)',
                 fontWeight: i === 0 ? 600 : 400
               }}>
-                <OptionIcon icon={m ? m.icon : undefined} size={18} />
+                <OptionIcon icon={m ? m.icon : undefined} prefer="svg" size={18} />
                 <span style={{ fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
                   {m ? m.name : '—'}
                 </span>
@@ -174,14 +174,14 @@ export default function AppearanceTab() {
                   }}
                 >
                   {slot === 0 ? (
-                    <option value="dsh"><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>🏠</span> داشبورد</option>
+                    <option value="dsh">داشبورد</option>
                   ) : (
                     <>
                       <option value="">— خالی —</option>
                       {Object.entries(MODULE_LABELS).map(([id, m]) => {
                         if (id === 'dsh') return null;
                         if (usedIds.includes(id)) return null;
-                        return <option key={id} value={id}>{m.icon} {m.name}</option>;
+                        return <option key={id} value={id}>{m.name}</option>;
                       })}
                     </>
                   )}
@@ -192,11 +192,11 @@ export default function AppearanceTab() {
         </Grid2>
 
         <Btn size="sm" full onClick={() => s.update({ bottomNav: ['dsh', 'dlg', 'inc', 'rep', 'set'] })}>
-          ↺ بازنشانی به پیش‌فرض
+          بازنشانی به پیش‌فرض
         </Btn>
       </SettingsGroup>
 
-      <SettingsGroup icon="invoice" title="چاپ" subtitle={`کاغذ ${s.printPaper}`} tone="warn">
+      <SettingsGroup icon="export_doc" title="چاپ" subtitle={`کاغذ ${s.printPaper}`} tone="warn">
         <Field label="اندازه‌ی کاغذ پیش‌فرض">
           <Select value={s.printPaper} onChange={e => s.update({ printPaper: e.target.value as any })}>
             {papers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}

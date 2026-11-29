@@ -94,7 +94,7 @@ export default function DiscardFormModal(props: Props) {
             options={[
               { value: 'rotten', label: REASON_LABELS.rotten, icon: 'rotten_egg' },
               { value: 'broken_handling', label: REASON_LABELS.broken_handling, icon: 'broken_egg' },
-              { value: 'expired', label: REASON_LABELS.expired, icon: '⏳' },
+              { value: 'expired', label: REASON_LABELS.expired, icon: 'clock' },
               { value: 'contaminated', label: REASON_LABELS.contaminated, icon: 'cause_disease' },
               { value: 'other', label: REASON_LABELS.other, icon: 'other' },
             ]}

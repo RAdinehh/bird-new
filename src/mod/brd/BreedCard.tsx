@@ -117,7 +117,7 @@ export default function BreedCard({
       id={b.id} ms={ms}
       accent="purple"
       index={fmt.count(index + 1)}
-      iconEmoji="🧬"
+      iconEmoji="breed"
       title={getBreedDisplayName(b, { customStandards, customOverrides })}
       subtitle=""
       isOpen={isOpen}
@@ -132,7 +132,7 @@ export default function BreedCard({
         </div>
       }
       stats={<>
-        <span>🐔 پرنده: {bird ? <b><EntityLink type="bird" id={bird.id} label={getBirdDisplayName(bird, { customStandards, customOverrides })} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
+        <span>پرنده: {bird ? <b><EntityLink type="bird" id={bird.id} label={getBirdDisplayName(bird, { customStandards, customOverrides })} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
         {fcrValue != null && <span>📊 FCR: <b style={{ color: 'var(--text)' }}>{fmt.num(fcrValue)}</b></span>}
       </>}
     >

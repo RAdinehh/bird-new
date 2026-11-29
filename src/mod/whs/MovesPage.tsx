@@ -238,7 +238,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
       )}
         <HelpBanner
           id="moves-intro"
-          icon="⚠️"
+          icon="alert_warning"
           title="این صفحه فقط برای اصلاح دستی است"
           description="موارد استفاده — ضایعات (دان خراب شد)، شمارش دستی، هدیه، مرجوعی. برای خرید از فروشنده یا فروش به مشتری، از بخش «معاملات» استفاده کنید."
           tone="info"
@@ -298,7 +298,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
                 ms={ms}
                 accent={accent}
                 index={fmt.count(i + 1)}
-                iconEmoji={m.type === 'in' ? '📥' : '📤'}
+                iconEmoji={m.type === 'in' ? 'export_doc' : 'inventory'}
                 title={item?.name || '—'}
                 subtitle={`${fmt.date(m.date)} • ${MOVEMENT_REASON[m.reason]}`}
                 isOpen={isOpen}

@@ -285,7 +285,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 const age = computeAgeFromHatch(h.date);
                 updateItem({ hatchId: v, source: 'hatch', flockId: h.generatedFlockId || '', birdId: f?.birdId || item.birdId, breedId: f?.breedId || item.breedId, ageDays: age, hatchDate: h.date, maleCount: h.maleCount, femaleCount: h.femaleCount, unknownCount: h.unknownCount, description: item.description || `جوجه از هچ ${h.date}` });
                 setHatchOverride(false);
-              }} options={availableHatches.map(h => ({ value: h.id, label: getGlobalFormat().date(h.date), subtitle: `${getGlobalFormat().count(h.hatched)} جوجه`, icon: '🐣' }))} placeholder={FIELD_META.hatch.origin.placeholder} modalTitle={FIELD_META.hatch.origin.modalTitle} />
+              }} options={availableHatches.map(h => ({ value: h.id, label: getGlobalFormat().date(h.date), subtitle: `${getGlobalFormat().count(h.hatched)} جوجه`, icon: 'hatch' }))} placeholder={FIELD_META.hatch.origin.placeholder} modalTitle={FIELD_META.hatch.origin.modalTitle} />
             </Field>
           ) : (
             <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
@@ -828,7 +828,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     ];
     const EQUIP_KINDS = [
       { value: 'asset', label: 'تجهیز دائمی' , icon: '⚙️' },
-      { value: 'consumable', label: 'تجهیز مصرفی' , icon: '📦' },
+      { value: 'consumable', label: 'تجهیز مصرفی' , icon: 'inventory' },
     ];
 
     return (
@@ -933,9 +933,9 @@ if (category === 'vaccine' || category === 'herbal') {
       { value: 'labor', label: 'دستمزد', icon: '👷' },
       { value: 'utilities', label: 'قبوض', icon: '⚡' },
       { value: 'transport', label: 'حمل', icon: '🚚' },
-      { value: 'maintenance', label: 'تعمیرات', icon: '🔧' },
-      { value: 'packaging', label: 'بسته‌بندی', icon: '📦' },
-      { value: 'rent', label: 'اجاره', icon: '🏠' },
+      { value: 'maintenance', label: 'تعمیرات', icon: 'equipment' },
+      { value: 'packaging', label: 'بسته‌بندی', icon: 'inventory' },
+      { value: 'rent', label: 'اجاره', icon: 'hall' },
       { value: 'other', label: 'سایر', icon: 'other' },
     ];
     const ct = String(item.costType || '');
@@ -951,7 +951,7 @@ if (category === 'vaccine' || category === 'herbal') {
     const showPeriod = ['utilities', 'labor', 'rent'].includes(ct);
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="📋" title={ct ? otherCfg.sectionTitle : 'مشخصات قلم'} />        <Grid2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="daily_log" title={ct ? otherCfg.sectionTitle : 'مشخصات قلم'} />        <Grid2>
           {isPurchase && (
             <Field label="زیرمجموعه" help={"**سوخت** گازوئیل، گاز و کپسول (هزینه جاری)\n**بستر** پوشال، کلش و خاک‌اره (ورود به انبار)\n**ضدعفونی و شست‌وشو** مواد ضدعفونی (ورود به انبار) یا شست‌وشوی مقطوع سالن\n**دامپزشکی** ویزیت دامپزشک، کالبدگشایی و آزمایش‌ها\n**دستمزد** کارگر روزمزد، ماهانه یا کنتراتی\n**قبوض** قبوض دوره‌ای با ثبت مبلغ کل\n**حمل** کرایه بار (دربستی، تنی یا کیلومتری)\n**تعمیرات** تعمیر تجهیزات و تأسیسات سالن\n**بسته‌بندی** شانه، کارتن، کیسه و رول (ورود به انبار)\n**اجاره** اجاره ماهانه یا روزانه\n**سایر** سایر اقلام و هزینه‌های متفرقه فارم"} required error={err('costType')} onTouch={touch('costType')}>
               <SmartSelect

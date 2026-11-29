@@ -206,7 +206,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
     <PageContainer>
       <HelpBanner
         id="fed-requirements-guide"
-        icon="📋"
+        icon="daily_log"
         title="راهنمای نیازهای غذایی"
         description="استانداردهای پروتئین، انرژی و مواد مغذی هر دوره و نوع پرنده را اینجا تعریف کنید تا در فرمول‌نویسی جیره ملاک محاسبه باشند."
         tone="info"
