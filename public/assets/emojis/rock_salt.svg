@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <defs>
     <linearGradient id="rs_main" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="55%" stop-color="#E2E8F0"/>
@@ -19,4 +20,5 @@
   <!-- بلورهای کوچک کنار سنگ نمک -->
   <polygon points="10,46 18,43 22,52 12,55" fill="#F8FAFC" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
   <polygon points="44,46 53,43 56,51 47,54" fill="#FFE4E6" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
 </svg>

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <defs>
     <linearGradient id="boxSide" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#E2B07E"/>
       <stop offset="100%" stop-color="#B87D4B"/>
@@ -25,4 +26,5 @@
   <!-- بج قرمز دایره‌ای با علامت صفر در گوشه -->
   <circle cx="48" cy="48" r="12" fill="url(#zeroBadge)" stroke="#FFFFFF" stroke-width="2"/>
   <ellipse cx="48" cy="48" rx="4.2" ry="6" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  </g>
 </svg>

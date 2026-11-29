@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="21" r="11" fill="#3b82f6"/><path d="M11 53c0-11 9.4-19 21-19s21 8 21 19" fill="#3b82f6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <circle cx="32" cy="21" r="11" fill="#3b82f6"/><path d="M11 53c0-11 9.4-19 21-19s21 8 21 19" fill="#3b82f6"/>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">📒</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">📒</text>
+  </g>
 </svg>

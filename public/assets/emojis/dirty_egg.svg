@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <defs>
     <linearGradient id="de_grad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FEF9C3"/>
       <stop offset="100%" stop-color="#E5D5B5"/>
@@ -13,4 +14,5 @@
   <circle cx="42" cy="43" r="3" fill="#713F12" opacity="0.85"/>
   <circle cx="25" cy="24" r="2.2" fill="#78350F" opacity="0.75"/>
   <circle cx="35" cy="49" r="2" fill="#78350F" opacity="0.75"/>
+  </g>
 </svg>

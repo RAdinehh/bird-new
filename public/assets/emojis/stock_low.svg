@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
+    <defs>
     <linearGradient id="lowBox" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#E7B98A"/>
       <stop offset="100%" stop-color="#C08552"/>
@@ -23,4 +24,5 @@
   <!-- بج کهربایی با فلش رو به پایین -->
   <circle cx="48" cy="48" r="12" fill="url(#warnBadge)" stroke="#FFFFFF" stroke-width="2"/>
   <path d="M48 42V53M43.5 49L48 53.5L52.5 49" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
