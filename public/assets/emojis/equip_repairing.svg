@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- چرخ‌دنده پس‌زمینه -->
+  <path d="M56 14 L72 14 L75 26 C80 28 84 30 88 33 L100 27 L111 38 L105 50 C108 54 110 58 112 63 L124 66 L124 82 L112 85 C110 90 108 94 105 98 L111 110 L100 121 L88 115 C84 118 80 120 75 122 L72 134" fill="none"/>
+  <circle cx="64" cy="64" r="36" fill="#dbeafe" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="64" cy="64" r="14" fill="#93c5fd" stroke="#1e293b" stroke-width="4.5"/>
+  <!-- دندانه‌های چرخ‌دنده -->
+  <rect x="58" y="16" width="12" height="12" rx="3" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+  <rect x="58" y="100" width="12" height="12" rx="3" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+  <rect x="16" y="58" width="12" height="12" rx="3" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+  <rect x="100" y="58" width="12" height="12" rx="3" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+  <!-- آچار تخت مورب -->
+  <path d="M98 22 C91 17 81 18 75 24 C71 28 70 35 72 41 L32 81 C26 79 19 80 15 84 C9 90 8 100 13 107 L23 97 L31 105 L21 115 C28 120 38 119 44 113 C48 109 49 102 47 96 L87 56 C93 58 100 57 104 53 C110 47 111 37 106 30 L96 40 L88 32 Z" fill="#f97316" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

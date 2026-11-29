@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- سینی قرمز پایه جوجه -->
+  <ellipse cx="64" cy="96" rx="44" ry="14" fill="#b91c1c" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="91" rx="41" ry="11" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+  <!-- کپسول استوانه‌ای کوچک و کوتاه مخصوص جوجه -->
+  <rect x="42" y="38" width="44" height="52" rx="18" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/>
+  <!-- سطح آب داخل کپسول -->
+  <path d="M44 64 L84 64 L84 74 C84 82 76 88 64 88 C52 88 44 82 44 74 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+  <line x1="52" y1="46" x2="52" y2="76" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -76,8 +76,8 @@ export default function MoveFormModal(props: Props) {
               modalTitle="دلیل"
               options={REASONS_BY_TYPE[form.type].map((r) => {
                 const reasonIcons: Record<string, string> = {
-                  purchase: '🛒', consumption: 'feed', sale: '💰',
-                  gift: '🎁', loss: '⚠️', adjustment: '🔄', return: '↩️'
+                  purchase: 'cart', consumption: 'feed', sale: 'cash',
+                  gift: 'other', loss: 'alert_important', adjustment: 'settings', return: 'archive_box'
                 };
                 const cleanLabel = String(MOVEMENT_REASON[r]).replace(/^[^؀-ۿa-zA-Z0-9]+s*/, '');
                 return { value: r, label: cleanLabel, icon: reasonIcons[r] || 'inventory' };

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- ورق کاغذ کرافت بازشده روی زمین -->
+  <path d="M22 86 L74 108 L112 86 L62 66 Z" fill="#e7cfa8" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- بدنه استوانه‌ای رول کاغذ کرافت -->
+  <path d="M24 54 L66 26 C78 20 94 28 100 44 C104 56 100 68 90 74 L48 102 Z" fill="#d4b07a" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- خطوط لایه کاغذ روی رول -->
+  <path d="M38 45 L78 24" stroke="#b89058" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- مقطع دایره‌ای و مغزی مقوایی رول -->
+  <ellipse cx="38" cy="78" rx="18" ry="25" transform="rotate(-24 38 78)" fill="#e7cfa8" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="38" cy="78" rx="7" ry="10" transform="rotate(-24 38 78)" fill="#5c3a21" stroke="#1e293b" stroke-width="4"/>
+</svg>

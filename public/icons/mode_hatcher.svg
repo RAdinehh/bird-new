@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- دیواره پشتی سبد توری مخصوص هچ -->
+  <rect x="18" y="48" width="92" height="22" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+  <!-- ۱) تخم نیمه‌شکسته در سمت چپ (پوسته ترک‌خورده و سر جوجه داخلش) -->
+  <path d="M24 64 C24 50 46 50 46 64 L41 61 L36 65 L31 60 Z" fill="#fef9c3" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="35" cy="66" r="7" fill="#facc15" stroke="#1e293b" stroke-width="2.8"/>
+  <circle cx="37" cy="64" r="1.6" fill="#1e293b"/>
+  <path d="M24 66 L30 63 L35 67 L40 62 L46 66 C46 76 24 76 24 66 Z" fill="#fef08a" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- ۲) جوجه اول که کامل از تخم درآمده (وسط) -->
+  <circle cx="64" cy="58" r="12" fill="#facc15" stroke="#1e293b" stroke-width="3.8"/>
+  <circle cx="67" cy="55" r="2.2" fill="#1e293b"/>
+  <polygon points="75,56 82,59 75,62" fill="#f97316" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- ۳) جوجه دوم که کامل از تخم درآمده (سمت راست) -->
+  <circle cx="94" cy="60" r="11" fill="#fde047" stroke="#1e293b" stroke-width="3.8"/>
+  <circle cx="91" cy="57" r="2.2" fill="#1e293b"/>
+  <polygon points="83,58 76,61 83,64" fill="#f97316" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- دیواره جلویی مشبک سبد مخصوص هچ (توری سفید/طوسی افقی و ثابت) -->
+  <rect x="12" y="68" width="104" height="44" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#1e293b" stroke-width="4.5"/>
+  <!-- خطوط شبکه توری سبد هچر -->
+  <line x1="28" y1="68" x2="28" y2="112" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="46" y1="68" x2="46" y2="112" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="64" y1="68" x2="64" y2="112" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="82" y1="68" x2="82" y2="112" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="100" y1="68" x2="100" y2="112" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="12" y1="83" x2="116" y2="83" stroke="#64748b" stroke-width="3.2"/>
+  <line x1="12" y1="98" x2="116" y2="98" stroke="#64748b" stroke-width="3.2"/>
+</svg>

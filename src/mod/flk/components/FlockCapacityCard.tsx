@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockCapacityCard.tsx — کارت ظرفیت سالن + breakdown بخش‌ها
  */
@@ -28,7 +29,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', marginBottom: 6, flexWrap: 'wrap' }}>
         <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>
-          {hallCapacity.ok ? '✅ ظرفیت کافیه' : '⚠️ اضافه‌بار ' + fmt.count(hallCapacity.over) + ' پرنده'}
+          {hallCapacity.ok ? 'ظرفیت کافیه' : 'اضافه‌بار ' + fmt.count(hallCapacity.over) + ' پرنده'}
         </span>
         <span style={{ opacity: 0.85 }}>سالن {hallCapacity.scopeName} · {fmt.count(hallCapacity.capacity)} ظرفیت</span>
       </div>
@@ -36,7 +37,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
       {hallCapacity.breakdown && (
         <div style={{ paddingTop: 6, borderTop: '1px dashed currentColor', display: 'flex', flexDirection: 'column', gap: 4 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', fontWeight: hallCapacity.breakdown.noZone.isCurrent ? 700 : 500 }}>
-            <span>{hallCapacity.breakdown.noZone.isCurrent ? '👉 بدون بخش' : 'بدون بخش'}</span>
+            <span>{'بدون بخش'}</span>
             <span style={{ display: 'flex', gap: 'var(--sp-3)', flexShrink: 0 }}>
               {hallCapacity.breakdown.noZone.used > 0 ? (
                 <>
@@ -56,7 +57,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
             const isOccupied = z.used > 0 || z.isCurrent;
             return (
               <div key={z.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', fontWeight: z.isCurrent ? 700 : 500 }}>
-                <span>{'📦'} {z.name}{isOccupied ? ' 🔒' : ''}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="zone" size={13} /> {z.name}{isOccupied ? ' (اشغال)' : ''}</span>
                 <span style={{ display: 'flex', gap: 'var(--sp-3)', flexShrink: 0 }}>
                   {z.used > 0 ? (
                     <>

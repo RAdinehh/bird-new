@@ -149,20 +149,20 @@ export default function ExportButtons() {
         </div>
       </div>
 
-      <h2><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📊</span> خلاصه‌ی مالی</h2>
+      <h2 style={{ display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={18} /> خلاصه‌ی مالی</h2>
       <table>
         <tr><td>فروش کل</td><td style="text-align: left;">${getGlobalFormat().money(totalSales)}</td></tr>
         <tr><td>خرید کل</td><td style="text-align: left;">${getGlobalFormat().money(totalPurchases)}</td></tr>
         <tr class="total-row"><td>سود کل</td><td style="text-align: left;">${getGlobalFormat().money(totalSales - totalPurchases)}</td></tr>
       </table>
 
-      <h2><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>🐔</span> وضعیت گله</h2>
+      <h2 style={{ display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="chicken" size={18} /> وضعیت گله</h2>
       <table>
         <tr><td>تعداد گله فعال</td><td style="text-align: left;">${getGlobalFormat().count(totalFlocks)}</td></tr>
         <tr><td>جمع پرنده</td><td style="text-align: left;">${getGlobalFormat().count(totalBirds)}</td></tr>
       </table>
 
-      <h2><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>🥚</span> تولید</h2>
+      <h2 style={{ display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={18} /> تولید</h2>
       <table>
         <tr><td>جمع تخم‌گذاری</td><td style="text-align: left;">${getGlobalFormat().count(totalEggs)} عدد</td></tr>
       </table>

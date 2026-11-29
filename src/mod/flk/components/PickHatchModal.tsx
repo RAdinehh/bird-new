@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * PickHatchModal.tsx — انتخاب هچ از inc
  * auto-fill: تعداد اولیه، تاریخ هچ، پرنده، نژاد
@@ -38,10 +39,10 @@ export default function PickHatchModal({ open, onClose, onSelect }: Props) {
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="🐣 انتخاب هچ (جوجه‌کشی)">
+    <Modal open={open} onClose={onClose} title="انتخاب هچ (جوجه‌کشی)">
       {availableHatches.length === 0 ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>🐣</div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={40} /></div>
           <div>هیچ هچ آماده‌ای پیدا نشد</div>
           <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>ابتدا از بخش جوجه‌کشی، نتیجه هچ ثبت کنید</div>
         </div>

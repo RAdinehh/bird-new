@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../shr/components/OptionIcon';
 /**
  * ImportExportPanel.tsx — پنل صادرات/واردات استانداردها
  *
@@ -103,7 +104,7 @@ export default function ImportExportPanel({ onImported }: Props) {
         {/* صادرات */}
         <div style={{ marginBottom: 12 }}>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            📤 صادرات
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_doc" size={14} /> صادرات</span>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <ActionBtn onClick={() => handleExport('all')} disabled={busy}>
@@ -121,7 +122,7 @@ export default function ImportExportPanel({ onImported }: Props) {
         {/* واردات */}
         <div>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            📥 واردات
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={14} /> واردات</span>
           </div>
           <input
             ref={fileRef}
@@ -144,7 +145,7 @@ export default function ImportExportPanel({ onImported }: Props) {
           color: 'var(--muted)',
           lineHeight: 1.7,
         }}>
-          💡 فایل JSON رو می‌تونی به هوش مصنوعی بدی و بگی نژاد جدید اضافه کنه، بعد وارد کنی.
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={14} /> فایل JSON رو می‌تونی</span> به هوش مصنوعی بدی و بگی نژاد جدید اضافه کنه، بعد وارد کنی.
         </div>
       </SettingsGroup>
 
@@ -275,13 +276,13 @@ function ImportPreviewModal({
           </div>
           <div style={{ display: 'flex', gap: 6 }}>
             <ActionBtn onClick={() => onApply('smart')} disabled={busy}>
-              ✨ هوشمند
+              هوشمند
             </ActionBtn>
             <ActionBtn onClick={() => onApply('merge')} disabled={busy} variant="outline">
-              ➕ ادغام
+              ادغام
             </ActionBtn>
             <ActionBtn onClick={() => onApply('replace')} disabled={busy} variant="outline">
-              🔄 جایگزین
+              جایگزین
             </ActionBtn>
           </div>
           <ActionBtn onClick={onCancel} disabled={busy} variant="outline">

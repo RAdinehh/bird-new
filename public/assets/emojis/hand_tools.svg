@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M34 26 L94 86" stroke="#475569" stroke-width="12" stroke-linecap="round"/><circle cx="32" cy="26" r="14" fill="#64748B" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/><circle cx="96" cy="88" r="14" fill="#64748B" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/><path d="M92 26 L34 84" stroke="#D97706" stroke-width="10" stroke-linecap="round"/><rect x="76" y="16" width="32" height="16" rx="4" transform="rotate(45 92 24)" fill="#334155" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
-  </g>
+  <!-- چکش -->
+  <path d="M36 96 L84 48" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+  <path d="M36 96 L84 48" stroke="#1e293b" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.25"/>
+  <path d="M70 28 L94 52 L104 42 C106 40 106 36 104 34 L88 18 C86 16 82 16 80 18 Z" fill="#64748b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- پیچ‌گوشتی -->
+  <path d="M94 96 L58 60" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="56,58 46,52 52,46 58,56" fill="#475569" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="78" y="80" width="32" height="16" rx="7" transform="rotate(45 94 88)" fill="#2563eb" stroke="#1e293b" stroke-width="4.5"/>
 </svg>

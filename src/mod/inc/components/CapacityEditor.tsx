@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CapacityEditor.tsx — ویرایش ظرفیت و مشخصات هر پرنده در دستگاه
  *
@@ -170,7 +171,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                     <span style={{ fontSize: 'var(--fs-md)', fontWeight: 700, flex: 1 }}>
                       {c.birdName}
                       {prof ? (
-                        <span title="از پروفایل انکوباسیون" style={{ fontSize: 10, color: 'var(--accent)', marginRight: 4 }}>🪄</span>
+                        <span title="از پروفایل انکوباسیون" style={{ marginRight: 4, display: 'inline-flex' }}><OptionIcon icon="info" size={13} /></span>
                       ) : null}
                     </span>
                     <span style={{ fontSize: 12, color: 'var(--muted)', transform: isExpanded ? 'rotate(180deg)' : 'none', transition: 'transform .2s', flexShrink: 0 }}>▼</span>
@@ -184,19 +185,19 @@ export default function CapacityEditor(props: CapacityEditorProps) {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)' as any, flexWrap: 'wrap', marginTop: 6, fontSize: 'var(--fs-sm)' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontWeight: 700 }}>🌡 ستر</span>
+                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_setter" size={14} /> ستر</span>
                       <span style={{ fontWeight: 700 }}>{fmt(c.setterTemp)}°</span>
                       <span style={{ color: 'var(--dim)', fontWeight: 600 }}>{fmt(c.setterHumidity)}٪</span>
                     </span>
                     <span style={{ color: 'var(--dim)', fontSize: 14 }}>→</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontWeight: 700 }}>🐣 هچر</span>
+                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_hatcher" size={14} /> هچر</span>
                       <span style={{ fontWeight: 700 }}>{fmt(c.hatcherTemp)}°</span>
                       <span style={{ color: 'var(--dim)', fontWeight: 600 }}>{fmt(c.hatcherHumidity)}٪</span>
                     </span>
                     <span style={{ color: 'var(--dim)', fontSize: 14 }}>·</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontWeight: 700 }}>⏱</span>
+                      <OptionIcon icon="clock" size={13} />
                       <span style={{ fontWeight: 600 }}>{fmt(c.totalDays)}/{fmt(c.lockdownDay)}</span>
                     </span>
                   </div>
@@ -216,9 +217,9 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                       borderRadius: 'var(--r-sm)',
                       cursor: 'pointer', fontFamily: 'inherit',
                       fontSize: 'var(--fs-sm)', fontWeight: 600,
-                    }}>🔄 پر کردن از پروفایل</button>
+                    }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="settings" size={14} /> پر کردن از پروفایل</span></button>
 
-                    <SectionHeader label="🌡 ستر" showReset={setterOv && !!prof} onReset={() => resetSection(c.birdName, 'setter')} />
+                    <SectionHeader label="ستر" showReset={setterOv && !!prof} onReset={() => resetSection(c.birdName, 'setter')} />
                     <Grid2>
                       <OvNumField label="دما" hint="°C" isTemp={true} defValue={d.setterTemp}
                         value={c.setterTemp} onChange={(e: any) => updateCapacityFull(c.birdName, { setterTemp: parseFloat(toEn(e.target.value)) || 0 })}
@@ -228,7 +229,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                         unit="٪" min={0} max={100} placeholder="۵۰" />
                     </Grid2>
 
-                    <SectionHeader label="🐣 هچر" showReset={hatcherOv && !!prof} onReset={() => resetSection(c.birdName, 'hatcher')} />
+                    <SectionHeader label="هچر" showReset={hatcherOv && !!prof} onReset={() => resetSection(c.birdName, 'hatcher')} />
                     <Grid2>
                       <OvNumField label="دما" hint="°C" isTemp={true} defValue={d.hatcherTemp}
                         value={c.hatcherTemp} onChange={(e: any) => updateCapacityFull(c.birdName, { hatcherTemp: parseFloat(toEn(e.target.value)) || 0 })}
@@ -238,7 +239,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                         unit="٪" min={0} max={100} placeholder="۶۲" />
                     </Grid2>
 
-                    <SectionHeader label="⏱ زمان" showReset={timeOv && !!prof} onReset={() => resetSection(c.birdName, 'time')} />
+                    <SectionHeader label="زمان" showReset={timeOv && !!prof} onReset={() => resetSection(c.birdName, 'time')} />
                     <Grid2>
                       <OvNumField label="مدت کل" hint="از ورود تا هچ" defValue={d.totalDays}
                         value={c.totalDays} onChange={(e: any) => updateCapacityFull(c.birdName, { totalDays: parseInt(toEn(e.target.value)) || 0 })}

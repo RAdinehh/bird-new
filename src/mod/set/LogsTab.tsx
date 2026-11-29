@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useEffect } from 'react';
 import { getLogs, clearLogs, exportLogs, type LogEntry } from '../../cor/logger/logger';
@@ -11,13 +12,13 @@ import { showToast, toastMsg } from '../../cor/store/toast';
 type Tab = 'activity' | 'errors';
 
 const ACTION_LABEL: Record<string, string> = {
-  add: '➕ افزودن',
+  add: 'افزودن',
   update: 'ویرایش',
   delete: 'حذف',
   export: 'خروجی',
-  import: '📥 ورودی',
+  import: 'ورودی',
   restore: 'بازگردانی',
-  other: '🔹 سایر',
+  other: 'سایر',
 };
 
 const ACTION_TONE: Record<string, string> = {
@@ -120,7 +121,7 @@ export default function LogsTab() {
             cursor: 'pointer',
           }}
         >
-          ⚠ خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}</span>
         </button>
       </div>
 
@@ -155,7 +156,7 @@ export default function LogsTab() {
       {/* ═══ دکمه‌ها ═══ */}
       {currentLen > 0 ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <Btn size="sm" onClick={handleExport}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📥</span> خروجی JSON</Btn>
+          <Btn size="sm" onClick={handleExport}><OptionIcon icon="export_doc" size={14} /> خروجی JSON</Btn>
           <Btn size="sm" onClick={handleCopy}>کپی همه</Btn>
         </div>
       ) : null}
@@ -251,7 +252,7 @@ export default function LogsTab() {
                     key={log.id}
                     accent="warn"
                     index={fmt.count(i + 1)}
-                    iconEmoji="⚠"
+                    icon="alert_important"
                     title={log.message.slice(0, 60) + (log.message.length > 60 ? '...' : '')}
                     subtitle={timeStr}
                     isOpen={isOpen}

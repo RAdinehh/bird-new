@@ -113,13 +113,13 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                   return (
                     <div style={{ marginTop: 6, fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                       {_debt > 0 && (
-                        <span>📊 بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={14} /> بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
                       )}
                       {_credit > 0 && (
-                        <span>⚡ پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="payment" size={14} /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
                       )}
                       {_limit > 0 && (
-                        <span>✅ فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={14} /> فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
                       )}
                     </div>
                   );

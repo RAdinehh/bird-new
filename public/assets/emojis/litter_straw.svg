@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 96 L96 28" stroke="#D97706" stroke-width="7"/>
-    <path d="M22 96 L96 28" stroke="#FCD34D" stroke-width="3"/>
-    <path d="M32 104 L108 42" stroke="#B45309" stroke-width="7"/>
-    <path d="M32 104 L108 42" stroke="#FDE68A" stroke-width="3"/>
-    <path d="M18 82 L84 22" stroke="#F59E0B" stroke-width="6.5"/>
-    <path d="M44 108 L112 58" stroke="#D97706" stroke-width="6.5"/>
-    <ellipse cx="64" cy="66" rx="14" ry="7" transform="rotate(-38 64 66)" fill="#92400E" stroke="#451A03" stroke-width="3"/>
-  </g>
+  <!-- وجه بالایی عدل کاه مکعبی -->
+  <polygon points="18,48 68,26 112,44 62,68" fill="#fde047" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- وجه جلویی چپ عدل کاه -->
+  <polygon points="18,48 62,68 62,104 18,84" fill="#facc15" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- وجه جلویی راست عدل کاه -->
+  <polygon points="62,68 112,44 112,80 62,104" fill="#eab308" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- دو بند تسمه بسته‌بندی دور عدل کاه -->
+  <path d="M36 40 L84 58 L84 93" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M52 33 L98 51 L98 86" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- بافت رشته‌های کاه فشرده -->
+  <line x1="26" y1="62" x2="36" y2="66" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="44" y1="74" x2="54" y2="79" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="78" x2="40" y2="84" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="70" y1="74" x2="78" y2="70" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="102" y1="60" x2="108" y2="57" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
 </svg>

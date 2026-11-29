@@ -272,7 +272,7 @@ export default function GroupsPage({ open, onClose }: Props) {
                    node.type === 'season' ? 'var(--warn)' : 'var(--purple)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18,
             flexShrink: 0,
-          }}>{TYPE_ICON_MAP[node.type] || '📁'}</div>
+          }}><OptionIcon icon="folder" size={16} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{node.name}</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2, display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
@@ -303,7 +303,7 @@ export default function GroupsPage({ open, onClose }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="📁 مدیریت گروه‌های گله"
+      title="مدیریت گروه‌های گله"
       headerAction={
         showForm ? (
           <button
@@ -374,7 +374,7 @@ export default function GroupsPage({ open, onClose }: Props) {
 
           {tree.length === 0 ? (
             <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-              <div style={{ fontSize: 40, marginBottom: 8 }}>📁</div>
+              <div style={{ marginBottom: 8 }}><OptionIcon icon="folder" size={36} /></div>
               <div>هنوز گروهی نساخته‌ای</div>
               <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>
                 گروه‌ها برای گزارش‌گیری و فیلتر استفاده می‌شن
@@ -463,7 +463,7 @@ export default function GroupsPage({ open, onClose }: Props) {
         <div style={{ position: 'sticky', bottom: 0, padding: '12px 4px', borderTop: '1px solid var(--border)', background: 'var(--card-solid)', display: 'flex', gap: 6, alignItems: 'stretch', marginTop: 12 }}>
         <Btn variant="primary" onClick={handleNew} style={{ flex: 1, height: 40 }}>+ گروه جدید</Btn>
         <div style={{ flex: 1, display: 'flex', gap: 4 }}>
-          <button type="button" onClick={() => fileInputRef.current?.click()} title="Import JSON" aria-label="Import" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}>📥</button>
+          <button type="button" onClick={() => fileInputRef.current?.click()} title="Import JSON" aria-label="Import" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon="inventory" size={15} /></button>
           <button type="button" onClick={handleExport} disabled={groups.length === 0} title="Export JSON" aria-label="Export" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: groups.length === 0 ? 'not-allowed' : 'pointer', opacity: groups.length === 0 ? 0.4 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} prefer="svg" size={16} /></button>
           <button type="button" onClick={() => setComparisonOpen(true)} disabled={groups.length < 2} title="مقایسه" aria-label="مقایسه" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: groups.length < 2 ? 'not-allowed' : 'pointer', opacity: groups.length < 2 ? 0.4 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'groups')} prefer="svg" size={16} /></button>
         </div>

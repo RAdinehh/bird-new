@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- بدنه رول کاغذی قهوه‌ای -->
-    <path d="M36 24 H88 C100 24 106 41 106 64 C106 87 100 104 88 104 H36 Z" fill="#C2884F" stroke="#5C3A1E" stroke-width="4"/>
-    <!-- برگه بازشده رول در پایین -->
-    <path d="M52 104 C52 114 62 118 76 116 L96 112" fill="none" stroke="#8C5828" stroke-width="4.5"/>
-    <!-- وجه جلویی استوانه و هسته مرکزی رول -->
-    <ellipse cx="36" cy="64" rx="14" ry="40" fill="#D99B5E" stroke="#5C3A1E" stroke-width="4"/>
-    <ellipse cx="36" cy="64" rx="5.5" ry="15" fill="#5C3A1E"/>
-    <!-- خطوط لایه‌های رول -->
-    <path d="M48 34 H96" stroke="#E5B482" stroke-width="2.5"/>
-    <path d="M50 88 H98" stroke="#8C5828" stroke-width="3"/>
-  </g>
+  <!-- ورق کاغذ کرافت بازشده روی زمین -->
+  <path d="M22 86 L74 108 L112 86 L62 66 Z" fill="#e7cfa8" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- بدنه استوانه‌ای رول کاغذ کرافت -->
+  <path d="M24 54 L66 26 C78 20 94 28 100 44 C104 56 100 68 90 74 L48 102 Z" fill="#d4b07a" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- خطوط لایه کاغذ روی رول -->
+  <path d="M38 45 L78 24" stroke="#b89058" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- مقطع دایره‌ای و مغزی مقوایی رول -->
+  <ellipse cx="38" cy="78" rx="18" ry="25" transform="rotate(-24 38 78)" fill="#e7cfa8" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="38" cy="78" rx="7" ry="10" transform="rotate(-24 38 78)" fill="#5c3a21" stroke="#1e293b" stroke-width="4"/>
 </svg>

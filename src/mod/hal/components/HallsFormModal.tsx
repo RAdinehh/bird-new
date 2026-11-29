@@ -196,13 +196,18 @@ export default function HallsFormModal(props: HallsFormModalProps) {
             <Input placeholder="نام" value={form.name} onChange={e => { onErrorClear?.(); setForm({...form, name: e.target.value}); }} />
           </Field>
           <Field label="وضعیت سالن" help={HELP.hal.status}>
-            <Select value={form.status || 'empty'} onChange={e => setForm({...form, status: e.target.value})}>
-              <option value="active">🟢 فعال</option>
-              <option value="empty">⚪ خالی</option>
-              <option value="sanitizing">🟡 در حال ضدعفونی</option>
-              <option value="maintenance">تعمیر</option>
-              <option value="inactive">⚫ غیرفعال</option>
-            </Select>
+            <SmartSelect
+              value={form.status || 'empty'}
+              modalTitle="وضعیت سالن"
+              options={[
+                { value: 'active', label: 'فعال', icon: 'hall_active' },
+                { value: 'empty', label: 'خالی', icon: 'hall_empty' },
+                { value: 'sanitizing', label: 'در حال ضدعفونی', icon: 'hall_sanitizing' },
+                { value: 'maintenance', label: 'تعمیر', icon: 'equip_repairing' },
+                { value: 'inactive', label: 'غیرفعال', icon: 'status_inactive' },
+              ]}
+              onChange={v => setForm({...form, status: v})}
+            />
           </Field>
         </Grid2>
         {(workers && workers.length > 0) && (

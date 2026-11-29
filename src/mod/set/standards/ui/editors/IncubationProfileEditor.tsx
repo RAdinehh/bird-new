@@ -55,7 +55,7 @@ export function IncubationProfileEditor({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       {onPatch && (
-        <RangeCard title="🎯 اهداف استاندارد (Ross 308)">
+        <RangeCard title="اهداف استاندارد (Ross 308)">
           <FieldsGrid>
             <CompactField label="حداقل EST" value={estMinTemp ?? null} onChange={(v) => onPatch({ estMinTemp: v ?? undefined })} unit="°C" isTemp={true} decimals={1} />
             <CompactField label="حداکثر EST" value={estMaxTemp ?? null} onChange={(v) => onPatch({ estMaxTemp: v ?? undefined })} unit="°C" isTemp={true} decimals={1} />
@@ -74,7 +74,7 @@ export function IncubationProfileEditor({
           color: 'var(--muted)',
           lineHeight: 1.8,
         }}>
-          📋 پروفایل تعریف نشده. مقادیر ثابت دما/رطوبت استفاده می‌شود.
+          پروفایل تعریف نشده. مقادیر ثابت دما/رطوبت استفاده می‌شود.
           {setterTemp !== undefined && (
             <>
               {' '}
@@ -93,7 +93,7 @@ export function IncubationProfileEditor({
                   fontFamily: 'inherit',
                 }}
               >
-                🌱 پروفایل پیش‌فرض Ross
+                پروفایل پیش‌فرض Ross
               </button>
             </>
           )}
@@ -118,7 +118,7 @@ export function IncubationProfileEditor({
                 unit="روز"
               />
               <CompactField
-                label="🌡 دما"
+                label="دما"
                 value={p.temp}
                 onChange={(v) => update(i, { temp: v ?? 0 })}
                 unit="°C"
@@ -126,7 +126,7 @@ export function IncubationProfileEditor({
                 decimals={1}
               />
               <CompactField
-                label="💧 رطوبت"
+                label="رطوبت"
                 value={p.humidity}
                 onChange={(v) => update(i, { humidity: v ?? 0 })}
                 unit="٪"

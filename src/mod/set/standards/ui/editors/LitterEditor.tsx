@@ -127,7 +127,7 @@ export function LitterEditor({
           color: 'var(--muted)',
           lineHeight: 1.8,
         }}>
-          📝 {litter.notes}
+          {litter.notes}
         </div>
       )}
     </div>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- دم پرپشت و قوسی پرنده بالغ در سمت راست -->
+  <path d="M84 54 C98 34 116 36 116 54 C116 64 106 72 94 70" fill="#0284c7" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M88 62 C104 48 118 54 114 70 C110 80 98 82 88 78" fill="#0ea5e9" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- بدنه درشت و بالغ -->
+  <path d="M96 66 C96 88 78 100 56 100 C36 100 22 86 24 64 C26 48 34 34 46 34 C56 34 60 44 68 48 C78 52 96 52 96 66 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- تاج کامل پرنده بالغ -->
+  <path d="M32 34 C30 22 38 18 42 26 C46 18 54 20 52 32 Z" fill="#dc2626" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- بال پرپشت -->
+  <path d="M52 64 C66 58 80 64 78 78 C70 86 52 82 52 64 Z" fill="#fde68a" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- منقار و ریش -->
+  <polygon points="24,46 10,50 24,56" fill="#f59e0b" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="28" cy="60" r="5" fill="#dc2626" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="36" cy="46" r="3" fill="#1e293b"/>
+  <!-- پاهای قوی -->
+  <path d="M52 100 L52 114 M44 114 L60 114 M68 98 L68 114 M60 114 L76 114" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+</svg>

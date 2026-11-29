@@ -106,7 +106,7 @@ export default function ModulesTab() {
         fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)',
         display: 'flex', alignItems: 'center', gap: 6,
       }}>
-        <span style={{ fontSize: '1.05em', lineHeight: 1 }}>🎛</span> ویژگی‌های داخلی
+        <OptionIcon icon="ui_modules_grid" size={15} /> ویژگی‌های داخلی
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

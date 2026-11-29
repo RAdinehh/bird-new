@@ -21,7 +21,7 @@ export function EnvEditor({
         >
           <FieldsGrid>
             <CompactField
-              label="🌡 دما هدف"
+              label="دما هدف"
               value={r.temp.target}
               onChange={v => update(i, { temp: { ...r.temp, target: v ?? 0 } })}
               unit="°C"
@@ -48,7 +48,7 @@ export function EnvEditor({
               unit="٪"
             />
             <CompactField
-              label="💧 رطوبت حداقل"
+              label="رطوبت حداقل"
               value={r.humidity.min}
               onChange={v => update(i, { humidity: { ...r.humidity, min: v ?? 0 } })}
               unit="٪"

@@ -10,6 +10,7 @@ import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { Field, Grid2, NumField, Btn, Select, AlertBox, Tag, SummaryCard, QuantityUnitInput, type UnitOption, SummaryRow } from '../../../shr/components/ui';
 import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import OverrideHint from '../../../shr/components/OverrideHint';
 import { UNIT_LABEL } from '../../whs/store';
 import { toFa, toEn } from '../../../shr/utils/fa';
@@ -56,16 +57,16 @@ export default function FeedSection({ form, setForm }: Props) {
  const [expandedSourceId, setExpandedSourceId] = useState<string | null>(null);
  const FEED_METHOD_OPTIONS = [
   { value: 'scoop', label: 'سطلی', icon: 'feeder_bucket' },
-  { value: 'bag', label: 'دستی', icon: 'bag' },
+  { value: 'bag', label: 'دستی', icon: 'feeder_manual' },
   { value: 'semi_auto', label: 'نیمه‌اتومات', icon: 'feeder_tube' },
-  { value: 'auto_sensor', label: 'اتومات سنسوردار', icon: 'sensor' },
+  { value: 'auto_sensor', label: 'اتومات سنسوردار', icon: 'feeder_sensor' },
   { value: 'auto_chain', label: 'زنجیری', icon: 'feeder_chain' },
  ];
  const WATER_METHOD_OPTIONS = [
-  { value: 'manual', label: 'دستی', icon: 'drinker_fountain' },
+  { value: 'manual', label: 'دستی', icon: 'drinker_manual' },
   { value: 'nipple', label: 'نیپل', icon: 'nipple' },
   { value: 'trough', label: 'ناودانی', icon: 'drinker_trough' },
-  { value: 'tank', label: 'مخزنی', icon: 'water_system' },
+  { value: 'tank', label: 'مخزنی', icon: 'drinker_tank' },
  ];
  const [editFeedMethod, setEditFeedMethod] = useState(false);
  const [editWaterMethod, setEditWaterMethod] = useState(false);
@@ -216,7 +217,7 @@ export default function FeedSection({ form, setForm }: Props) {
       </div>
 
    <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 6 }}>
-    🌾 منابع دان مصرفی
+    <OptionIcon icon="feed" size={16} /> منابع دان مصرفی
     
    </div>
 
@@ -409,7 +410,7 @@ export default function FeedSection({ form, setForm }: Props) {
    {form.waterMethod !== 'manual' && form.waterMethod !== '' && (
     <>
      <div style={{ padding: 'var(--pad-normal)', background: 'var(--info-soft)', border: '1px solid var(--info)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--info)', fontWeight: 600 }}>
-      💡 سیستم {WATER_SYSTEM_LABEL[form.waterMethod as 'nipple' | 'trough' | 'tank']} — مقدار تخمینی روزانه را وارد کنید
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> سیستم {WATER_SYSTEM_LABEL[form.waterMethod as 'nipple' | 'trough' | 'tank']} — مقدار تخمینی روزانه را وارد کنید</span>
      </div>
      <Field label="آب مصرفی" required={isWaterAuto}>
       <NumField placeholder="۱۰۰" value={form.waterAmount} onChange={e => setForm({ ...form, waterAmount: e.target.value })} unit="L" min={0} />

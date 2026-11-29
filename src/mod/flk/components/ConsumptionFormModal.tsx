@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * ConsumptionFormModal.tsx — فرم ثبت دان/آب
@@ -73,7 +74,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
     <Modal open={open} onClose={onClose} title={'ثبت دان/آب — ' + flock.name}>
 
       {/* ═══ داده اصلی — دو ستونه ═══ */}
-      <div style={GROUP_TITLE}>📥 داده اصلی</div>
+      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={15} /> داده اصلی</span></div>
 
       <Grid2>
         <Field label="تاریخ" required>
@@ -131,15 +132,15 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
       </Grid2>
 
       {/* ═══ جزئیات — تک ستونه ═══ */}
-      <div style={GROUP_TITLE}>📝 جزئیات — اختیاری</div>
+      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={15} /> جزئیات — اختیاری</span></div>
 
       <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
         <Select value={source} onChange={e => setSource(e.target.value as any)}>
-          <option value="bulk_manual">🍽️ پر کردن سطل</option>
-          <option value="daily_manual">📝 روزانه دستی</option>
-          <option value="sensor_scale">⚖️ سنسور وزن</option>
-          <option value="sensor_level">📊 سنسور سطح</option>
-          <option value="auto_feeder">🤖 اتومات هوشمند</option>
+          <option value="bulk_manual">پر کردن سطل</option>
+          <option value="daily_manual">روزانه دستی</option>
+          <option value="sensor_scale">سنسور وزن</option>
+          <option value="sensor_level">سنسور سطح</option>
+          <option value="auto_feeder">اتومات هوشمند</option>
         </Select>
       </Field>
 
@@ -162,7 +163,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
           borderRadius: 'var(--r-sm)',
           marginTop: 4,
         }}>
-          ⚠️ سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={14} /> سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود</span>
         </div>
       )}
 

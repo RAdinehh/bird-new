@@ -360,11 +360,11 @@ export const DEVICE_STATUS_LABEL: Record<DeviceStatus, string> = {
 };
 
 export const DEAL_LABEL: Record<DealType, string> = {
-  own: '🏠 گله خودم',
-  purchase: '📥 خریداری',
-  partnership: '🤝 شراکتی',
-  rent: '🏢 اجاره‌ای',
-  consignment: '📦 امانی'
+  own: 'گله خودم',
+  purchase: 'خریداری',
+  partnership: 'شراکتی',
+  rent: 'اجاره‌ای',
+  consignment: 'امانی'
 };
 
 export const ENTRY_STATUS_LABEL: Record<EntryStatus, string> = {

@@ -22,11 +22,11 @@ export type BirdPurpose =
   | 'ornamental';  // تزئینی
 
 export const BIRD_KIND_LABEL: Record<BirdKind, string> = {
-  chicken: '🐔 مرغ',
-  duck: '🦆 اردک',
-  turkey: '🦃 بوقلمون',
-  quail: '🐦 بلدرچین',
-  goose: '🦢 غاز',
+  chicken: 'مرغ',
+  duck: 'اردک',
+  turkey: 'بوقلمون',
+  quail: 'بلدرچین',
+  goose: 'غاز',
 };
 
 export const BIRD_PURPOSE_LABEL: Record<BirdPurpose, string> = {

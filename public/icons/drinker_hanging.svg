@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- مکانیزم آویز و شیر بالا -->
+  <rect x="60" y="10" width="8" height="14" rx="2" fill="#facc15" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="57" y="24" width="14" height="18" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+  <!-- لبه سینی پایین -->
+  <ellipse cx="64" cy="100" rx="46" ry="14" fill="#b91c1c" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="96" rx="43" ry="11" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+  <!-- مخروط قرمز زنگوله‌ای -->
+  <path d="M56 42 L72 42 L94 94 C82 100 46 100 34 94 Z" fill="#dc2626" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 48 L48 86" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round"/>
+</svg>

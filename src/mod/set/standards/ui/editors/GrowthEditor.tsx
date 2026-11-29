@@ -28,14 +28,14 @@ export function GrowthEditor({
             />
             <CompactField
               decimals={1}
-          label="📈 ADG"
+          label="ADG"
               value={r.adgG}
               onChange={v => update(i, { adgG: v ?? 0 })}
               unit="گرم"
             />
             <CompactField
               decimals={2}
-          label="🎯 FCR"
+          label="FCR"
               value={r.fcr}
               onChange={v => update(i, { fcr: v ?? 0 })}
               unit="—"

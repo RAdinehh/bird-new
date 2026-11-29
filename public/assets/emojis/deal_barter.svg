@@ -1,7 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="64" cy="64" r="46" fill="#F0FDFA" stroke="#0F766E" stroke-width="4.5"/>
-    <path d="M36 52 L88 52 L74 38" fill="none" stroke="#0284C7" stroke-width="6"/>
-    <path d="M92 76 L40 76 L54 90" fill="none" stroke="#D97706" stroke-width="6"/>
-  </g>
+  <defs>
+    <linearGradient id="swapTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="swapBot" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 52 C26 26, 49 14, 77 18 C90 20, 100 27, 106 38" fill="none" stroke="url(#swapTop)" stroke-width="13" stroke-linecap="round"/>
+  <polygon points="116,51 86,45 109,20" fill="#0284C7"/>
+  <path d="M106 76 C102 102, 79 114, 51 110 C38 108, 28 101, 22 90" fill="none" stroke="url(#swapBot)" stroke-width="13" stroke-linecap="round"/>
+  <polygon points="12,77 42,83 19,108" fill="#E11D48"/>
 </svg>

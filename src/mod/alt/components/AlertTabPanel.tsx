@@ -122,14 +122,14 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
       />
 
       <div style={{ display: 'flex', gap: 6 }}>
-        <Btn full onClick={handleRefresh}>🔄 بررسی مجدد</Btn>
+        <Btn full onClick={handleRefresh}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={16} /> بررسی مجدد</span></Btn>
         {tab === 'history' && alerts.length > 0 && (
           <Btn variant="danger" onClick={async () => {
             const ok = await showConfirmAsync('پاک‌سازی همه‌ی تاریخچه', 'تمام هشدارهای بسته‌شده حذف می‌شوند.\nاین عمل قابل بازگشت نیست.', { danger: true, confirmText: 'همه را پاک کن' });
             if (!ok) return;
             clearAll();
             toastMsg.info('تاریخچه پاک شد');
-          }}>🗑 پاک‌سازی</Btn>
+          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="waste" size={16} /> پاک‌سازی</span></Btn>
         )}
       </div>
 
@@ -185,12 +185,12 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
  <div style={{ display: 'flex', gap: 6, paddingTop: 4, flexWrap: 'wrap'}}>
  {a.status === 'active'? (
  <>
- <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>✓ بستن</Btn>
+ <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>بستن</Btn>
  <Btn size="sm"onClick={() =>setSnoozeId(a.id)} style={{ flex: 1 }}>تعویق</Btn>
  </>
  ) : a.status === 'snoozed'? (
  <>
- <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>✓ بستن</Btn>
+ <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>بستن</Btn>
  <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>فعال</Btn>
  </>
  ) : (

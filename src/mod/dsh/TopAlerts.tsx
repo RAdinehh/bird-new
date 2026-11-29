@@ -122,7 +122,7 @@ export default function TopAlerts({
             {pendingChecks.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  🏦 چک‌های در جریان ({fmt.count(pendingChecks.length)})
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="bank" size={15} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {pendingChecks.map(({ inv, pay }) => {

@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AutocompleteSheet, { type AutoOption } from '../../shr/components/AutocompleteSheet';
 import { Btn, BtnRow, Modal } from '../../shr/components/ui';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { DEFAULT_STANDARDS } from '../set/standards/data';
 import { resolveStandard } from './_display-values';
 import { toastMsg } from '../../cor/store/toast';
@@ -242,7 +243,7 @@ export default function BreedNameField({
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ fontSize: '2em', marginBottom: 8 }}>⚠️</div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={34} /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → استانداردها → افزودن نژاد جدید

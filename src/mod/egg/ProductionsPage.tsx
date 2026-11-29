@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * ProductionsPage — ثبت تخم‌گذاری
  */
@@ -289,7 +290,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
         tone="info"
       />
       <div style={{ display: 'flex', gap: 6, padding: '0 8px 8px' }}>
-        <Btn size="sm" onClick={openDiscardNew}>🗑 ثبت دور ریخت</Btn>
+        <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="trash" size={14} /> ثبت دور ریخت</span></Btn>
       </div>
       <FilterBar
         filterDefs={config.filterDefs}

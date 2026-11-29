@@ -7,6 +7,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
 import { Tag } from '../../shr/components/ui';
 import { toFa } from '../../shr/utils/fa';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import {
   type ComparisonCandidate,
   type MetricSpec,
@@ -230,7 +231,7 @@ export default function ComparisonTable({ orderedCandidates, refCandidate }: Pro
             fontWeight: 600,
           }}
         >
-          ⚠ نوع تولید گله‌ها متفاوت است؛ شاخص‌های نامرتبط «ثبت نشده» نمایش داده می‌شوند.
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> نوع تولید گله‌ها متفاوت است؛ شاخص‌های نامرتبط «ثبت نشده» نمایش داده می‌شوند.</span>
         </div>
       )}
 

@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useEffect, useState } from 'react';
 import SettingsGroup from './SettingsGroup';
@@ -58,7 +59,7 @@ export default function StorageDebugTab() {
           <MiniStat label="تعداد لاگ" value={stats.logCount} color="purple" />
           <MiniStat label="میانگین هر لاگ" value={fmtBytes(stats.avgBytes)} color="warn" />
         </RowGrid>
-        <Btn onClick={() => void load()}>🔄 بازخوانی</Btn>
+        <Btn onClick={() => void load()}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={14} /> بازخوانی</span></Btn>
       </SettingsGroup>
 
       <SettingsGroup icon="cal_30" title="تفکیک بر اساس سال" tone="info" persist={false}>
@@ -73,7 +74,7 @@ export default function StorageDebugTab() {
         )}
       </SettingsGroup>
 
-      <SettingsGroup icon="🏷" title="وضعیت" tone="purple" persist={false}>
+      <SettingsGroup icon="tag" title="وضعیت" tone="purple" persist={false}>
         <RowGrid>
           {statuses.map(([s, n]) => (
             <Row key={s} l={s === 'archived' ? 'آرشیوشده' : 'فعال'} v={fmt.count(n)} />

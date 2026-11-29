@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- چرخ‌دنده -->
+  <path d="M52 22 L64 22 L67 32 C71 33 74 35 77 37 L87 32 L95 40 L90 50 C92 53 94 56 95 60 L105 63 L105 75 L95 78 C94 82 92 85 90 88 L95 98 L87 106 L77 101 C74 103 71 105 67 106 L64 116 L52 116 L49 106 C45 105 42 103 39 101 L29 106 L21 98 L26 88 C24 85 22 82 21 78 L11 75 L11 63 L21 60 C22 56 24 53 26 50 L21 40 L29 32 L39 37 C42 35 45 33 49 32 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="58" cy="69" r="18" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/>
+  <!-- آچار -->
+  <path d="M108 22 C102 18 93 19 88 24 C84 28 83 34 85 39 L58 66 C55 69 55 74 58 77 C61 80 66 80 69 77 L96 50 C101 52 107 51 111 47 C116 42 117 33 113 27 L105 35 L99 29 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

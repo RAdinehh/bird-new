@@ -20,7 +20,7 @@ export default function StatsModal({ open, onClose, stats }: Props) {
       <Modal
         open={open}
         onClose={() => onClose()}
-        title="📊 آمار داده‌ها"
+        title="آمار داده‌ها"
         footer={<Btn variant="primary" full onClick={() => onClose()}>بستن</Btn>}
       >
         <div style={{

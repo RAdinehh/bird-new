@@ -37,7 +37,7 @@ export default function HiddenOptionsTab() {
     return (
       <PageContainer>
         <Empty
-          icon={<span style={{ fontSize: 30 }}>🗂</span>}
+          icon={<OptionIcon icon="archive_box" size={28} />}
           title="چیزی مخفی نشده"
           desc="وقتی آیتم سفارشی رو حذف کنی، اینجا نگه‌داری می‌شه تا بتونی برگردونی."
         />

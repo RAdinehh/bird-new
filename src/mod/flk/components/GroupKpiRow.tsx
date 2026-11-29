@@ -49,8 +49,8 @@ export function GroupKpiRow({ group, onOpen }: GroupKpiRowProps) {
       {kpi.totalDeaths > 0 && (
         <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} prefer="svg" size={15} /><b style={{ color: mortalityTone }}>{fmt.count(kpi.totalDeaths)}</b> ({fmt.num(kpi.mortalityRate)}٪)</span>
       )}
-      {kpi.totalCost > 0 && <span>💰 <b style={{ color: 'var(--text)' }}>{fmt.num(kpi.totalCost / 1_000_000)}M</b></span>}
-      {kpi.totalRevenue > 0 && <span>📈 <b style={{ color: profitTone }}>{fmt.num(kpi.totalProfit / 1_000_000)}M</b></span>}
+      {kpi.totalCost > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={13} /> <b style={{ color: 'var(--text)' }}>{fmt.num(kpi.totalCost / 1_000_000)}M</b></span>}
+      {kpi.totalRevenue > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="profit_trend" size={13} /> <b style={{ color: profitTone }}>{fmt.num(kpi.totalProfit / 1_000_000)}M</b></span>}
     </div>
   );
 }

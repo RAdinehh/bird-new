@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Btn, PageContainer } from '../../../../shr/components/ui';
@@ -61,7 +62,7 @@ function BreedCard({
         color: '#fff',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 12, flexShrink: 0,
-      }} aria-hidden="true">{isNative ? '🇮🇷' : '🔬'}</span>
+      }}>{isNative ? <OptionIcon icon="iran" size={14} /> : <OptionIcon icon="breed" size={14} />}</span>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
@@ -230,7 +231,7 @@ export default function EnvStandardsTab() {
           color: onlyActive ? 'var(--accent)' : 'var(--muted)',
         }}
       >
-        <span>{onlyActive ? '✓ فقط پرنده‌های فعال' : '👁 همه پرنده‌ها'}</span>
+        <span>{onlyActive ? '✓ فقط پرنده‌های فعال' : 'همه پرنده‌ها'}</span>
         <span style={{
           width: 36, height: 20, borderRadius: 10,
           background: onlyActive ? 'var(--accent)' : 'var(--border)',
@@ -258,7 +259,7 @@ export default function EnvStandardsTab() {
           background: 'var(--input-bg)',
           borderRadius: 'var(--r-md)',
         }}>
-          <div style={{ fontSize: 36, marginBottom: 8 }}>🐔</div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="chicken" size={34} /></div>
           <div style={{ fontWeight: 700, color: 'var(--text)' }}>هنوز گله فعالی ندارید</div>
           <div style={{ fontSize: 'var(--fs-xs)', marginTop: 4 }}>
             ابتدا در ماژول «گله» یک گله بسازید
@@ -278,7 +279,7 @@ export default function EnvStandardsTab() {
               fontSize: 'var(--fs-xs)',
             }}
           >
-            👁 نمایش همه پرنده‌ها
+            نمایش همه پرنده‌ها
           </button>
         </div>
       ) : (
@@ -334,7 +335,7 @@ export default function EnvStandardsTab() {
         {fmt.int(totalBreeds)} نژاد در {fmt.int(Object.keys(grouped).length)} پرنده
       </div>
 
-      <Btn onClick={() => setShowAddModal(true)} full>➕ افزودن نژاد جدید</Btn>
+      <Btn onClick={() => setShowAddModal(true)} full>+ افزودن نژاد جدید</Btn>
 
       {Object.keys(custom).length > 0 ? (
         <Btn onClick={resetAll} full>بازگشت همه به پیش‌فرض</Btn>

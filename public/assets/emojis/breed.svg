@@ -1,32 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="rotate(35 64 64)">
-      <!-- پله‌های جفت‌باز دو رنگ (مفهوم ترکیب و وراثت) -->
-      <line x1="42" y1="30" x2="64" y2="30" stroke="#F59E0B" stroke-width="5.5"/>
-      <line x1="64" y1="30" x2="86" y2="30" stroke="#0284C7" stroke-width="5.5"/>
-
-      <line x1="48" y1="45" x2="64" y2="45" stroke="#0D9488" stroke-width="5"/>
-      <line x1="64" y1="45" x2="80" y2="45" stroke="#F59E0B" stroke-width="5"/>
-
-      <line x1="48" y1="83" x2="64" y2="83" stroke="#0284C7" stroke-width="5"/>
-      <line x1="64" y1="83" x2="80" y2="83" stroke="#0D9488" stroke-width="5"/>
-
-      <line x1="42" y1="98" x2="64" y2="98" stroke="#F59E0B" stroke-width="5.5"/>
-      <line x1="64" y1="98" x2="86" y2="98" stroke="#0D9488" stroke-width="5.5"/>
-
-      <!-- رشته اول مارپیچ با خط‌دور تیره (سبک Flat Filled-Outline) -->
-      <path d="M38 14 C38 46 90 82 90 114" fill="none" stroke="#0C4A6E" stroke-width="11"/>
-      <path d="M38 14 C38 46 90 82 90 114" fill="none" stroke="#38BDF8" stroke-width="5"/>
-
-      <!-- رشته دوم مارپیچ با خط‌دور تیره -->
-      <path d="M90 14 C90 46 38 82 38 114" fill="none" stroke="#134E4A" stroke-width="11"/>
-      <path d="M90 14 C90 46 38 82 38 114" fill="none" stroke="#2DD4BF" stroke-width="5"/>
-
-      <!-- گره‌های انتهایی -->
-      <circle cx="38" cy="14" r="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
-      <circle cx="90" cy="14" r="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
-      <circle cx="38" cy="114" r="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
-      <circle cx="90" cy="114" r="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
-    </g>
-  </g>
+  <!-- پله‌های اتصال DNA -->
+  <line x1="44" y1="30" x2="84" y2="30" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="52" y1="48" x2="76" y2="48" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+  <line x1="52" y1="80" x2="76" y2="80" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="44" y1="98" x2="84" y2="98" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+  <!-- رشته اول مارپیچ DNA -->
+  <path d="M40 16 C40 44 88 52 88 64 C88 76 40 84 40 112" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+  <path d="M40 16 C40 44 88 52 88 64 C88 76 40 84 40 112" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- رشته دوم مارپیچ DNA -->
+  <path d="M88 16 C88 44 40 52 40 64 C40 76 88 84 88 112" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+  <path d="M88 16 C88 44 40 52 40 64 C40 76 88 84 88 112" fill="none" stroke="#c084fc" stroke-width="5.5" stroke-linecap="round"/>
 </svg>

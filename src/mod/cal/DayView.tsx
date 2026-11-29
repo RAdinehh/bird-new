@@ -5,6 +5,7 @@ import { useManual } from './manual';
 import ManualEventCard from './ManualEventCard';
 import { toFa } from '../../shr/utils/fa';
 import { AutoEventCard } from './helpers';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 
 interface Props {
   date: string;
@@ -100,7 +101,7 @@ export default function DayView({ date, events, onBack, onChanged }: Props) {
           background: 'var(--card)', border: '1px solid var(--border)',
           borderRadius: 'var(--r-lg)'
         }}>
-          <div style={{ fontSize: 44, marginBottom: 12 }}>📭</div>
+          <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="calendar" size={44} /></div>
           <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, marginBottom: 6 }}>
             رویدادی در این روز نیست
           </div>

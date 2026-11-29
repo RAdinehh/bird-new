@@ -69,19 +69,19 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
    );
   }
 
-  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>💡 حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</div>;
+  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</span></div>;
  };
 
  return (
   <>
      <Grid2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label="🥚 تخم خوراکی" error={showError('eatingEggs')}>
+       <Field label="تخم خوراکی" error={showError('eatingEggs')}>
         <NumField placeholder="۰" value={form.eatingEggs} onChange={e => setForm({...form, eatingEggs: e.target.value})} unit="عدد" min={0} max={flockAliveCount || undefined} />
        </Field>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label="🌱 تخم نطفه‌دار" error={showError('fertileEggs')}>
+       <Field label="تخم نطفه‌دار" error={showError('fertileEggs')}>
         <NumField placeholder="۰" value={form.fertileEggs} onChange={e => setForm({...form, fertileEggs: e.target.value})} unit="عدد" min={0} />
        </Field>
       </div>
@@ -99,7 +99,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
       </div>
      </Grid2>
    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}>⚖️ وزن‌کشی تخم <HelpIcon text={`**محاسبه میانگین و یکنواختی:**
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}><OptionIcon icon="scale" size={16} /> وزن‌کشی تخم <HelpIcon text={`**محاسبه میانگین و یکنواختی:**
 با ثبت حداقل ۲ نمونه وزن، میانگین محاسبه می‌شود. برای محاسبه دقیق‌تر (CV و یکنواختی) حداقل به ۳ نمونه نیاز است.
 **راهنمای CV (ضریب تغییرات):**
 - **CV ≤ ۸٪:** عالی (گله همگن)

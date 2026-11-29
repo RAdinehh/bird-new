@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { getSmartFeedIcon, type AppIconKey } from '../../shr/icons/AppIcons';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo, useEffect } from 'react';
@@ -266,7 +267,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
             marginTop: 4
           }}
         >
-          👁️ {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
         </button>
       )}
 

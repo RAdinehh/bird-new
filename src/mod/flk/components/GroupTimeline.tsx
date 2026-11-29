@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GroupTimeline.tsx — Gantt تاریخچه عضویت گله‌ها در گروه
  */
@@ -70,7 +71,7 @@ export default function GroupTimeline({ groupId }: Props) {
   if (rows.length === 0) {
     return (
       <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>
-        <div style={{ fontSize: 32, marginBottom: 8 }}>📅</div>
+        <div style={{ marginBottom: 8 }}><OptionIcon icon="cal_30" size={30} /></div>
         <div>هیچ تاریخچه‌ای برای این گروه نیست</div>
       </div>
     );
@@ -161,7 +162,7 @@ export default function GroupTimeline({ groupId }: Props) {
       </div>
 
       <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 10, color: 'var(--muted)' }}>
-        🟢 فعال (هنوز در گروه) · ⚪ خارج شده · خط قرمز = امروز
+        فعال (هنوز در گروه) · خارج شده · خط قرمز = امروز
       </div>
     </div>
   );

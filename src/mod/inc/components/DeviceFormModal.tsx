@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DeviceFormModal — فرم افزودن/ویرایش دستگاه
  */
@@ -38,7 +39,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش دستگاه' : 'افزودن دستگاه'}
         footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}>
 
-        <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📋</span> مشخصات اصلی</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={16} /> مشخصات اصلی</span></SectionTitle>
         <Field label="نام دستگاه" required hint={
           form.name && devices.some(x => x.id !== form.id && x.name.trim() === form.name.trim())
             ? 'این نام قبلاً استفاده شده'
@@ -57,9 +58,9 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               value={form.mode}
               modalTitle="حالت دستگاه"
               options={[
-                { value: 'setter', label: 'ستر', subtitle: 'دوره انکوباسیون و چرخش', icon: 'incubator' },
-                { value: 'hatcher', label: 'هچر', subtitle: 'دوره قفل و خروج جوجه', icon: 'hatch' },
-                { value: 'setter+hatcher', label: 'ستر + هچر', subtitle: 'ترکیبی (کل دوره)', icon: 'egg_tray' },
+                { value: 'setter', label: 'ستر', subtitle: 'دوره انکوباسیون و چرخش', icon: 'mode_setter' },
+                { value: 'hatcher', label: 'هچر', subtitle: 'دوره قفل و خروج جوجه', icon: 'mode_hatcher' },
+                { value: 'setter+hatcher', label: 'ستر + هچر', subtitle: 'ترکیبی (کل دوره)', icon: 'mode_combo' },
               ]}
               onChange={v => setForm({...form, mode: v as DeviceMode})}
             />
@@ -69,24 +70,24 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               value={form.status}
               modalTitle="وضعیت دستگاه"
               options={[
-                { value: 'active', label: 'فعال', icon: 'other' },
-                { value: 'idle', label: 'غیرفعال', icon: 'other' },
-                { value: 'maintenance', label: 'در حال تعمیر', icon: 'hand_tools' },
-                { value: 'broken', label: 'خراب', icon: 'x' },
+                { value: 'active', label: 'فعال', icon: 'status_active' },
+                { value: 'idle', label: 'غیرفعال', icon: 'status_inactive' },
+                { value: 'maintenance', label: 'در حال تعمیر', icon: 'equip_repairing' },
+                { value: 'broken', label: 'خراب', icon: 'equip_broken' },
               ]}
               onChange={v => setForm({...form, status: v as DeviceStatus})}
             />
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📊</span> ظرفیت بر اساس پرنده</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={16} /> ظرفیت بر اساس پرنده</span></SectionTitle>
         <CapacityEditor
           birds={birds}
           capacityByBird={form.capacityByBird}
           onChange={(next: any) => setForm(f => ({ ...f, capacityByBird: next }))}
         />
 
-        <SectionTitle>⚙ مشخصات فنی</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={16} /> مشخصات فنی</span></SectionTitle>
         <Grid2>
           <Field label="تعداد راگ" hint="قفسه">
             <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit="عدد" min={0} />
@@ -112,7 +113,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle>🌡 پایش زنده</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={16} /> پایش زنده</span></SectionTitle>
         <Grid2>
           <Field label="EST فعلی" hint="دمای پوسته تخم">
             <NumField placeholder="۰" value={form.estCurrent} onChange={e => setForm({...form, estCurrent: e.target.value})} unit="°C" min={30} max={45} />
@@ -138,9 +139,9 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               value={form.turningCurrent}
               modalTitle="وضعیت چرخش"
               options={[
-                { value: 'auto', label: 'خودکار', icon: 'gear_config' },
-                { value: 'on', label: 'روشن', icon: 'other' },
-                { value: 'off', label: 'قطع', icon: 'other' },
+                { value: 'auto', label: 'خودکار', icon: 'turn_auto' },
+                { value: 'on', label: 'روشن', icon: 'turn_on' },
+                { value: 'off', label: 'قطع', icon: 'turn_off' },
               ]}
               onChange={v => setForm({...form, turningCurrent: v})}
             />
@@ -150,7 +151,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>💰</span> مالی</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={16} /> مالی</span></SectionTitle>
         <Grid2>
           <Field label="قیمت خرید">
             <MoneyField placeholder="۰" value={form.price} onChange={e => setForm({...form, price: e.target.value})} />
@@ -169,11 +170,11 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
         </Grid2>
         {warrantyForm && (
           <div style={{ padding: 'var(--pad-normal)', background: warrantyForm.expired ? 'var(--danger-soft)' : 'var(--accent-soft)', border: '1px solid ' + (warrantyForm.expired ? 'var(--danger)' : 'var(--accent-border)'), borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: warrantyForm.expired ? 'var(--danger)' : 'var(--accent)', fontWeight: 700, textAlign: 'center' }}>
-            {warrantyForm.expired ? '⏰ اتمام گارانتی شده — ' : '✅ گارانتی تا — '}{fmt.date(warrantyForm.end)}
+            {warrantyForm.expired ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> اتمام گارانتی شده — </span> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> گارانتی تا — </span>}{fmt.date(warrantyForm.end)}
           </div>
         )}
 
-        <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📝</span> یادداشت</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={16} /> یادداشت</span></SectionTitle>
         <Input placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
 
         <ErrorBox>{err}</ErrorBox>

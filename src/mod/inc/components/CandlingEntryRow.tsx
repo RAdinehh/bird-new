@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CandlingEntryRow.tsx — ردیف انتخاب یک ورودی تخم در فرم کندلینگ
  */
@@ -162,7 +163,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
             مجموع تلفات: {fmt.count(sum)} از {fmt.count(baseInfo.base)}
             {remaining > 0 && ' • باقی — ' + fmt.count(remaining)}
             {remaining < 0 && ' — بیشتر از مبنای مرحله قبل!'}
-            {remaining === 0 && ' ✅ کامل'}
+            {remaining === 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}><OptionIcon icon="equip_healthy" size={13} /> کامل</span>}
           </div>
 
           <Grid2>
@@ -171,9 +172,9 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
                 value={d.infertileReason}
                 placeholder="— انتخاب —"
                 modalTitle="دلیل بی‌نطفه"
-                options={INFERTILE_REASONS.map(([v, l]) => {
+                options={INFERTILE_REASONS.filter(([v]) => !!v).map(([v, l]) => {
                   const t = String(v + " " + l);
-                  const icon = !v ? '' : /فصل|season/i.test(t) ? 'daily_log' : /خروس|نر|male/i.test(t) ? 'old_rooster' : /تغذیه|nutr/i.test(t) ? 'feed' : /ژنتیک|gene/i.test(t) ? 'chicken' : /نگهداری|انبار|stor/i.test(t) ? 'egg_tray' : 'candling';
+                  const icon = /فصل|season/i.test(t) ? 'season' : /خروس|نر|male/i.test(t) ? 'old_rooster' : /تغذیه|nutr/i.test(t) ? 'feed' : /ژنتیک|gene/i.test(t) ? 'breed' : /نگهداری|انبار|stor/i.test(t) ? 'egg_tray' : 'candling';
                   return { value: v, label: l, icon: icon || undefined };
                 })}
                 onChange={v => onUpdate({ infertileReason: v })}
@@ -184,9 +185,9 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
                 value={d.deadReason}
                 placeholder="— انتخاب —"
                 modalTitle="دلیل مرگ جنین"
-                options={DEAD_REASONS.map(([v, l]) => {
+                options={DEAD_REASONS.filter(([v]) => !!v).map(([v, l]) => {
                   const t = String(v + " " + l);
-                  const icon = !v ? '' : /دما|temp/i.test(t) ? 'climate' : /رطوبت|humid/i.test(t) ? 'water' : /تهویه|vent/i.test(t) ? 'ventilation' : /ژنتیک|gene/i.test(t) ? 'chicken' : /عفونت|بیماری|infect/i.test(t) ? 'cause_disease' : /چرخش|turn/i.test(t) ? 'incubator' : 'cause_weakness';
+                  const icon = /دما|temp/i.test(t) ? 'climate' : /رطوبت|humid/i.test(t) ? 'water' : /تهویه|vent/i.test(t) ? 'ventilation' : /ژنتیک|gene/i.test(t) ? 'breed' : /عفونت|بیماری|infect/i.test(t) ? 'cause_disease' : /چرخش|turn/i.test(t) ? 'turn_auto' : 'cause_weakness';
                   return { value: v, label: l, icon: icon || undefined };
                 })}
                 onChange={v => onUpdate({ deadReason: v })}

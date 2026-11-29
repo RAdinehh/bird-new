@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MergedEditBlockModal — راهنمای ویرایش گله ادغام‌شده
  * طبق استاندارد SAP: «راهنمایی به جای مسدود کردن»
@@ -27,7 +28,7 @@ export default function MergedEditBlockModal({ open, onClose, onUnmerge, flockNa
       }
     >
       <div style={{ padding: 'var(--pad-normal)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16 }}>
-        <div style={{ fontSize: 48, lineHeight: 1 }}>⚠️</div>
+        <OptionIcon icon="alert_important" size={42} />
         <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.8, color: 'var(--text)' }}>
           گله <b>«{flockName}»</b> از ادغام چند گله دیگر ساخته شده است و داده‌های آن با گله اصلی یکی شده است.
           <br /><br />

@@ -4,10 +4,10 @@
 import type { DeviceMode, DeviceStatus, DeviceCapacity } from './store';
 
 export const STATUS_FA: Record<DeviceStatus, string> = {
-  active: '✅ فعال',
+  active: 'فعال',
   idle: '⏸ غیرفعال',
-  maintenance: '🔧 تعمیر',
-  broken: '❌ خراب',
+  maintenance: 'تعمیر',
+  broken: 'خراب',
 };
 
 export const MODE_FA: Record<DeviceMode, string> = {

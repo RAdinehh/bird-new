@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import SmartSelect from '../../shr/components/SmartSelect';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo , useEffect } from 'react';
@@ -358,11 +359,11 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
         {presetAvailable ? (
           <Btn size="sm" full onClick={applyPreset}>
-            ✨ پر کردن خودکار با مقادیر پیش‌فرض
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
           </Btn>
         ) : null}
 
-        <SectionTitle>🥗 نیازهای مغذی</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={16} /> نیازهای مغذی</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="انرژی"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>

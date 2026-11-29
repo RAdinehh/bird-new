@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { Btn, Field, Input, Modal, ErrorBox } from '../../../../shr/components/ui';
 import { DEFAULT_STANDARDS, type BirdStandard } from '../index';
@@ -105,7 +106,7 @@ export function AddBirdModal({
         color: 'var(--muted)',
         lineHeight: 1.8,
       }}>
-        💡 تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={14} /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
       </div>
       <ErrorBox>{err}</ErrorBox>
     </Modal>

@@ -10,7 +10,7 @@ import { showToast } from '../../cor/store/toast';
 export default function AppearanceTab() {
   const fmt = useFormat();
   const s = useSet();
-  const themes: [string, string, string][] = [['light', '☀', 'روشن'], ['dark', '🌙', 'تیره']];
+  const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'display_palette', 'تیره']];
   const densities: [string, string][] = [['compact', 'فشرده'], ['comfortable', 'راحت']];
   const papers: [string, string][] = [['A4', 'A4'], ['A5', 'A5']];
 

@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { getWhsItemIcon } from '../../whs/helpers';
 import { getSmartFeedIcon, type AppIconKey } from '../../../shr/icons/AppIcons';
 /**
@@ -70,7 +71,7 @@ export default function IngredientFormModal(props: Props) {
           </Field>
         </Grid2>
 
-        <SectionTitle>🥗 ترکیبات</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={16} /> ترکیبات</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="انرژی (kcal/kg)"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} min={0} unit="kcal" /></Field>
@@ -88,13 +89,13 @@ export default function IngredientFormModal(props: Props) {
           <Field label="لیزین"><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
 
-        <SectionTitle>⚖ محدوده استفاده در جیره</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={16} /> محدوده استفاده در جیره</span></SectionTitle>
         <Grid2>
           <Field label="حداقل" hint="۰ = بدون محدودیت"><NumField value={form.minPercent} onChange={e => setForm({ ...form, minPercent: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="حداکثر" hint="۰ = بدون محدودیت"><NumField value={form.maxPercent} onChange={e => setForm({ ...form, maxPercent: e.target.value })} unit="٪" max={100} min={0} /></Field>
         </Grid2>
 
-        <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📦</span> اتصال به انبار</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="inventory" size={16} /> اتصال به انبار</span></SectionTitle>
         <Field label="کالای مرتبط" hint="اگر وصل شود، موجودی خودکار کم و قیمت از انبار خونده می‌شود">
 <SmartSelect
               value={form.stockItemId}

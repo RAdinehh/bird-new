@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- استخوان ران عقبی (پشت) -->
+  <path d="M90 54 L109 42" stroke="#3b231c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M90 54 L109 42" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="111" cy="39" r="4.2" fill="#ffffff" stroke="#3b231c" stroke-width="2.6"/>
+  <circle cx="113" cy="45" r="4.2" fill="#ffffff" stroke="#3b231c" stroke-width="2.6"/>
+
+  <!-- بدنه نیم‌رخ پرنده پرکنده (بدون سر و خنثی برای انواع طیور) -->
+  <path d="M16 74 C14 48, 38 30, 72 34 C89 36, 99 47, 99 64 C99 82, 86 94, 58 95 C32 96, 18 89, 16 74 Z"
+        fill="#f9b58d" stroke="#3b231c" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- سایه زیر شکم و بخش عقبی -->
+  <path d="M22 81 C31 90, 52 93, 76 89 C88 86, 95 79, 96 68 C95 82, 83 92, 58 93 C36 94, 24 89, 22 81 Z"
+        fill="#ee9568"/>
+
+  <!-- هایلایت قوس پشت و سینه -->
+  <path d="M31 48 C45 38, 67 38, 82 45" fill="none" stroke="#ffd8bf" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- بال نیم‌رخ جمع‌شده در سمت چپ بدنه -->
+  <path d="M28 73 C23 61, 31 50, 44 50 C50 50, 49 57, 42 62 C50 62, 55 67, 50 74 C45 81, 32 81, 28 73 Z"
+        fill="#f5a376" stroke="#3b231c" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- استخوان ران جلویی -->
+  <path d="M92 67 L114 55" stroke="#3b231c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M92 67 L114 55" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="116" cy="51.5" r="4.8" fill="#ffffff" stroke="#3b231c" stroke-width="2.8"/>
+  <circle cx="118.5" cy="58" r="4.8" fill="#ffffff" stroke="#3b231c" stroke-width="2.8"/>
+
+  <!-- ران نیم‌رخ جلویی -->
+  <path d="M56 83 C53 70, 65 59, 82 60 C92 61, 98 68, 95 77 C92 87, 74 92, 61 89 C58 88, 57 86, 56 83 Z"
+        fill="#f9b58d" stroke="#3b231c" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- هایلایت روی ران -->
+  <path d="M66 69 C72 65, 81 65, 86 68" fill="none" stroke="#ffd8bf" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

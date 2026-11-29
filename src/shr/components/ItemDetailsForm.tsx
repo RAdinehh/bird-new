@@ -444,7 +444,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     const isLocked = !!item.existingFlockId || isSaleLocked;
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="chicken" title="اطلاعات پرنده بالغ" />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="adult_bird" title="اطلاعات پرنده بالغ" />
         {/* در حالت فروش: گله مبدأ بالاترین اولویت سلسله‌مراتبی را دارد */}
         {!isPurchase && (
           <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
@@ -827,7 +827,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
       { value: 'other', label: 'سایر', icon: 'hand_tools' },
     ];
     const EQUIP_KINDS = [
-      { value: 'asset', label: 'تجهیز دائمی' , icon: '⚙️' },
+      { value: 'asset', label: 'تجهیز دائمی' , icon: 'equipment' },
       { value: 'consumable', label: 'تجهیز مصرفی' , icon: 'inventory' },
     ];
 
@@ -926,16 +926,16 @@ if (category === 'vaccine' || category === 'herbal') {
   // ========== سایر ==========
   if (category === 'other') {
     const COST_TYPES = [
-      { value: 'fuel', label: 'سوخت', icon: '⛽' },
+      { value: 'fuel', label: 'سوخت', icon: 'fuel' },
       { value: 'bedding', label: 'بستر', icon: 'litter' },
-      { value: 'biosecurity', label: 'ضدعفونی', icon: '🧴' },
-      { value: 'vet_lab', label: 'دامپزشکی', icon: '🩺' },
-      { value: 'labor', label: 'دستمزد', icon: '👷' },
-      { value: 'utilities', label: 'قبوض', icon: '⚡' },
-      { value: 'transport', label: 'حمل', icon: '🚚' },
+      { value: 'biosecurity', label: 'ضدعفونی', icon: 'biosecurity' },
+      { value: 'vet_lab', label: 'دامپزشکی', icon: 'vet_lab' },
+      { value: 'labor', label: 'دستمزد', icon: 'labor' },
+      { value: 'utilities', label: 'قبوض', icon: 'utilities' },
+      { value: 'transport', label: 'حمل', icon: 'transport' },
       { value: 'maintenance', label: 'تعمیرات', icon: 'equipment' },
       { value: 'packaging', label: 'بسته‌بندی', icon: 'inventory' },
-      { value: 'rent', label: 'اجاره', icon: 'hall' },
+      { value: 'rent', label: 'اجاره', icon: 'rent' },
       { value: 'other', label: 'سایر', icon: 'other' },
     ];
     const ct = String(item.costType || '');

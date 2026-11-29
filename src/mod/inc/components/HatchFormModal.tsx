@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HatchFormModal.tsx — فرم ثبت/ویرایش هچ
  */
@@ -60,7 +61,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title={editingId ? '✏️ ویرایش هچ' : '🐣 ثبت هچ'}
+      title={editingId ? 'ویرایش هچ' : 'ثبت هچ'}
       footer={
         <BtnRow>
           <Btn
@@ -75,7 +76,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       }
     >
       <SectionTitle>
-        <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📦</span>
+        <OptionIcon icon="inventory" size={14} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 
@@ -151,7 +152,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       {editingId && (
         <>
           <SectionTitle>
-            <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📊</span>
+            <OptionIcon icon="report" size={14} />
             {' '}نتیجه
           </SectionTitle>
           <EditFields
@@ -162,7 +163,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       )}
 
       <SectionTitle>
-        <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📅</span>
+        <OptionIcon icon="calendar" size={14} />
         {' '}تاریخ هچ
       </SectionTitle>
       <Field label="تاریخ" required>
@@ -239,7 +240,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
       ) : (
         <>
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            🏅 تفکیک کیفی — از {fmt.count(hatchedNum)} هچ‌شده
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
           </div>
           <Grid2>
             <Field label="درجه A">
@@ -256,7 +257,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           />
 
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            ⚖️ جنسیت و وزن
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="scale" size={14} /> جنسیت و وزن</span>
           </div>
           <Grid2>
             <Field label="♂ نر">
@@ -301,7 +302,7 @@ function StatusBar({ label, remaining, ok }: { label: string; remaining: number;
       fontSize: 'var(--fs-xs)', color,
       fontWeight: 700, textAlign: 'center',
     }}>
-      {label}{!ok ? ' 🔴 اضافی' : remaining === 0 ? ' ✅ کامل' : ' • ⏳ ' + getGlobalFormat().count(remaining) + ' باقی'}
+      {label}{!ok ? ' اضافی' : remaining === 0 ? ' کامل' : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
     </div>
   );
 }

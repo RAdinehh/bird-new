@@ -1,22 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(4, 4) scale(0.93)" stroke-linecap="round" stroke-linejoin="round">
-    <!-- پرنده اول (مرغ بالغ در جلو) -->
-    <!-- تاج قرمز -->
-    <path d="M36,24 C36,15 44,14 47,20 C50,13 59,15 58,23 C63,18 69,23 64,29 Z" fill="#EF4444" stroke="#991B1B" stroke-width="3.5"/>
-    <!-- بدن و سر مرغ -->
-    <path d="M26,74 C24,52 36,30 52,30 C64,30 68,42 66,54 C76,56 84,66 80,82 C76,96 58,104 42,102 C30,100 26,88 26,74 Z" fill="#FFF7ED" stroke="#C2410C" stroke-width="4.5"/>
-    <!-- بال -->
-    <path d="M44,64 C54,60 66,66 64,78 C62,88 48,88 42,80" fill="#FED7AA" stroke="#C2410C" stroke-width="3.8"/>
-    <!-- نوک و چشم مرغ -->
-    <polygon points="14,45 29,39 29,51" fill="#F59E0B" stroke="#B45309" stroke-width="3.5"/>
-    <circle cx="40" cy="42" r="4" fill="#1E293B"/>
-    <!-- غبغب قرمز -->
-    <path d="M26,51 C22,57 25,63 30,60" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+  <defs>
+    <linearGradient id="maleBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="femaleBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="combRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
 
-    <!-- پرنده دوم (جوجه در کنار مرغ) -->
-    <circle cx="96" cy="84" r="22" fill="#FACC15" stroke="#A16207" stroke-width="4.2"/>
-    <circle cx="92" cy="60" r="14" fill="#FACC15" stroke="#A16207" stroke-width="4.2"/>
-    <polygon points="72,61 82,57 82,65" fill="#F97316" stroke="#9A3412" stroke-width="3"/>
-    <circle cx="88" cy="58" r="3" fill="#1E293B"/>
+  <!-- سایه نرم زیر پای جفت پرنده -->
+  <ellipse cx="64" cy="114" rx="56" ry="8" fill="#FDE68A" opacity="0.7"/>
+
+  <!-- پرنده نر (سمت چپ - جثه بزرگ‌تر، تاج سه‌پر قرمز و دم کشیده) -->
+  <g transform="translate(35, 70)">
+    <!-- پاهای نارنجی -->
+    <path d="M-5 20 L-5 36 M5 20 L5 36" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+    <!-- تاج برجسته نر -->
+    <path d="M6 -34 C6 -41, 13 -41, 14 -35 C17 -41, 24 -39, 23 -32 C27 -35, 31 -30, 27 -24 L10 -24 Z" fill="url(#combRed)"/>
+    <!-- بدن و دم کشیده نر -->
+    <path d="M-29 -16 C-26 -24, -18 -14, -14 -4 C-6 -12, 12 -12, 20 -2 C26 6, 23 22, 6 24 C-11 26, -23 18, -25 4 C-31 0, -33 -8, -29 -16 Z"
+          fill="url(#maleBody)" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- بال نر -->
+    <path d="M-11 4 C-3 1, 6 4, 8 13 C0 16, -9 13, -11 4 Z" fill="#94A3B8" opacity="0.55"/>
+    <!-- سر نر -->
+    <circle cx="17" cy="-16" r="13.5" fill="url(#maleBody)" stroke="#475569" stroke-width="2.5"/>
+    <!-- غبغب قرمز زیر نوک (ویژگی واضح نر) -->
+    <ellipse cx="24" cy="-5" rx="4.5" ry="6.5" fill="#DC2626"/>
+    <!-- نوک -->
+    <polygon points="29,-19 41,-15 29,-11" fill="#F59E0B"/>
+    <!-- چشم -->
+    <circle cx="21" cy="-18" r="3.4" fill="#0F172A"/>
+    <circle cx="22" cy="-19" r="1.1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- پرنده ماده (سمت راست - کمی ظریف‌تر و گردتر، تاج کوچک و رنگ طلایی گرم) -->
+  <g transform="translate(94, 76)">
+    <!-- پاهای نارنجی -->
+    <path d="M-5 17 L-5 31 M5 17 L5 31" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- تاج کوچک و ظریف ماده -->
+    <path d="M-10 -26 C-12 -32, -18 -31, -18 -26 C-21 -29, -25 -26, -22 -21 L-11 -21 Z" fill="url(#combRed)"/>
+    <!-- بدن گرد و نرم ماده -->
+    <path d="M24 -8 L13 0 C6 -8, -10 -8, -17 1 C-23 8, -20 21, -5 22 C10 23, 20 16, 21 4 Z"
+          fill="url(#femaleBody)" stroke="#92400E" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- بال ماده -->
+    <path d="M9 5 C2 2, -6 5, -7 12 C0 15, 7 12, 9 5 Z" fill="#B45309" opacity="0.45"/>
+    <!-- سر ماده -->
+    <circle cx="-15" cy="-12" r="12" fill="url(#femaleBody)" stroke="#92400E" stroke-width="2.5"/>
+    <!-- نوک -->
+    <polygon points="-26,-15 -36,-11.5 -26,-8" fill="#EA580C"/>
+    <!-- چشم -->
+    <circle cx="-18.5" cy="-13.5" r="3.1" fill="#0F172A"/>
+    <circle cx="-19.3" cy="-14.3" r="1" fill="#FFFFFF"/>
   </g>
 </svg>

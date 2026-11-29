@@ -8,7 +8,7 @@ export const CHAPTER_GROWTH_STAGES: GuideChapter = {
   subtitle: 'اصطلاحات و سنین استاندارد صنعت مرغداری ایران',
   sections: [
     {
-      title: '🐔 مرغ گوشتی (Broiler)',
+      title: 'مرغ گوشتی (Broiler)',
       paragraphs: [
         'دوره پرورش مرغ گوشتی در ایران معمولاً ۴۲ تا ۴۹ روز است و به سه مرحله اصلی تقسیم می‌شود. تمام دوره در یک سالن انجام می‌شود و پرنده در انتها به کشتارگاه می‌رود.',
       ],
@@ -27,7 +27,7 @@ export const CHAPTER_GROWTH_STAGES: GuideChapter = {
       source: 'راهنمای مدیریت Ross 308، Aviagen؛ استانداردهای صنعت مرغداری ایران',
     },
     {
-      title: '🥚 مرغ تخم‌گذار (Layer)',
+      title: 'مرغ تخم‌گذار (Layer)',
       paragraphs: [
         'دوره پرورش مرغ تخم‌گذار به دو مرحله بزرگ تقسیم می‌شود: دوره پرورش (پولت) و دوره تخم‌گذاری. طول کل دوره پرورش حدود ۱۲۰ روز است.',
       ],
@@ -47,7 +47,7 @@ export const CHAPTER_GROWTH_STAGES: GuideChapter = {
       source: 'راهنمای Hy-Line Brown Commercial Management Guide، استانداردهای ایران',
     },
     {
-      title: '🐓 مرغ مادر (Breeder)',
+      title: 'مرغ مادر (Breeder)',
       paragraphs: [
         'دوره پرورش مرغ مادر مشابه مرغ تخم‌گذار است، ولی هدف تولید تخم مرغ نطفه‌دار برای جوجه‌کشی است.',
       ],
@@ -65,7 +65,7 @@ export const CHAPTER_GROWTH_STAGES: GuideChapter = {
       source: 'استانداردهای Aviagen Breeder Management',
     },
     {
-      title: '📌 نکات کاربردی',
+      title: 'نکات کاربردی',
       bullets: [
         'برای هر مرحله، جیره مخصوصی وجود دارد که در ماژول «جیره‌نویسی» قابل تعریف است.',
         'دما، رطوبت و روشنایی موردنیاز در هر مرحله، در «استانداردها» مشخص شده است.',

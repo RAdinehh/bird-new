@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SellModal.tsx — ثبت فروش جوجه از نتیجه‌ی هچ
  */
@@ -42,7 +43,7 @@ export default function SellModal(props: SellModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="📥 ثبت فروش جوجه"
+      title="ثبت فروش جوجه"
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={onSell}>ثبت فاکتور</Btn>
@@ -97,7 +98,7 @@ export default function SellModal(props: SellModalProps) {
           borderRadius: 'var(--r-sm)',
           fontWeight: 700,
         }}>
-          <span>💰 جمع کل:</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={14} /> جمع کل:</span>
           <span>{fmt.money(total)}</span>
         </div>
       )}

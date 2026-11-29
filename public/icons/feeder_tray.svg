@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- سینی گرد قرمز جوجه یک‌روزه -->
+  <ellipse cx="64" cy="70" rx="50" ry="30" fill="#b91c1c" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="64" rx="48" ry="27" fill="#ef4444" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="65" rx="38" ry="20" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+  <!-- برجستگی‌های کف سینی -->
+  <circle cx="48" cy="60" r="2.5" fill="#fca5a5"/>
+  <circle cx="64" cy="56" r="2.5" fill="#fca5a5"/>
+  <circle cx="80" cy="60" r="2.5" fill="#fca5a5"/>
+  <circle cx="42" cy="68" r="2.5" fill="#fca5a5"/>
+  <circle cx="56" cy="66" r="2.5" fill="#fca5a5"/>
+  <circle cx="72" cy="66" r="2.5" fill="#fca5a5"/>
+  <circle cx="86" cy="68" r="2.5" fill="#fca5a5"/>
+  <circle cx="52" cy="74" r="2.5" fill="#fca5a5"/>
+  <circle cx="64" cy="75" r="2.5" fill="#fca5a5"/>
+  <circle cx="76" cy="74" r="2.5" fill="#fca5a5"/>
+</svg>

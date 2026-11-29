@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
  * ProductionSection.tsx — گروه ۶: تولید
  *
@@ -19,7 +20,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
   const changed = bioChanged || prodChanged || hatchChanged || incChanged;
 
   const subtitle = changed
-    ? '🔸 تغییر یافته'
+    ? 'تغییر یافته'
     : std.production
       ? `${std.production.eggsPerYear} تخم/سال`
       : `${std.incubation.totalDays} روز انکوباسیون`;
@@ -41,7 +42,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* بیولوژی */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          🧬 بیولوژی
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="breed" size={15} /> بیولوژی</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -118,7 +119,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {std.production && (
         <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            🥚 تولید تخم
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="egg" size={15} /> تولید تخم</span>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -199,7 +200,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* انکوباسیون */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          🐣 انکوباسیون
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hatch" size={15} /> انکوباسیون</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -303,7 +304,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',
             fontSize: 11, color: 'var(--muted)', lineHeight: 1.8,
           }}>
-            🔍 <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
+            <OptionIcon icon="candling" size={14} /> <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
             {std.incubation.candlingDays.join(' • ')}
           </div>
         )}
@@ -312,7 +313,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* پروفایل دما/رطوبت روز‌به‌روز */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          🌡 پروفایل دما/رطوبت روز‌به‌روز
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="climate" size={15} /> پروفایل دما/رطوبت روز‌به‌روز</span>
         </div>
         <IncubationProfileEditor
           profile={std.incubation.tempProfile || []}
@@ -333,7 +334,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* پارامترهای جوجه‌کشی (اختیاری) */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          📦 پارامترهای جوجه‌کشی
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="incubator" size={15} /> پارامترهای جوجه‌کشی</span>
         </div>
         <HatchingEditor std={std} def={def} updateBird={updateBird} />
       </div>

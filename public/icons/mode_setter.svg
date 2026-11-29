@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- قاب بیرونی بسیار نازک و ظریف -->
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <!-- ستون‌های راک چرخان داخل قاب -->
+  <rect x="24" y="20" width="7" height="88" rx="2.5" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <rect x="97" y="20" width="7" height="88" rx="2.5" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <!-- طبقه اول مورب (۴۵ درجه) با تخم‌ها -->
+  <g transform="rotate(-23 64 44)">
+    <ellipse cx="46" cy="36" rx="8" ry="11" fill="#fef08a" stroke="#1e293b" stroke-width="3.2"/>
+    <ellipse cx="64" cy="36" rx="8" ry="11" fill="#fde047" stroke="#1e293b" stroke-width="3.2"/>
+    <ellipse cx="82" cy="36" rx="8" ry="11" fill="#fef08a" stroke="#1e293b" stroke-width="3.2"/>
+    <rect x="25" y="44" width="78" height="9" rx="3" fill="#0284c7" stroke="#1e293b" stroke-width="3.2"/>
+  </g>
+  <!-- طبقه دوم مورب (۴۵ درجه) با تخم‌ها -->
+  <g transform="rotate(-23 64 82)">
+    <ellipse cx="46" cy="74" rx="8" ry="11" fill="#fef08a" stroke="#1e293b" stroke-width="3.2"/>
+    <ellipse cx="64" cy="74" rx="8" ry="11" fill="#fde047" stroke="#1e293b" stroke-width="3.2"/>
+    <ellipse cx="82" cy="74" rx="8" ry="11" fill="#fef08a" stroke="#1e293b" stroke-width="3.2"/>
+    <rect x="25" y="82" width="78" height="9" rx="3" fill="#0284c7" stroke="#1e293b" stroke-width="3.2"/>
+  </g>
+  <!-- پین‌های محور چرخش -->
+  <circle cx="27.5" cy="44" r="3.5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="100.5" cy="44" r="3.5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="27.5" cy="82" r="3.5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="100.5" cy="82" r="3.5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+</svg>

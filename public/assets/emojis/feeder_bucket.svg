@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="64" y1="6" x2="64" y2="24" stroke="#1E293B" stroke-width="4"/><circle cx="64" cy="24" r="5" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5"/><polygon points="36,28 92,28 84,82 44,82" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/><line x1="40" y1="46" x2="88" y2="46" stroke="#1E293B" stroke-width="2.5"/><ellipse cx="64" cy="92" rx="48" ry="15" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><ellipse cx="64" cy="89" rx="38" ry="9" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5"/>
-  </g>
+  <!-- قلاب و طناب آویز بالا -->
+  <line x1="64" y1="8" x2="64" y2="24" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 26 C48 18 80 18 80 26" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+  <!-- مخزن سطلی استوانه‌ای بلند -->
+  <path d="M40 26 L88 26 L92 84 L36 84 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- سطح دان داخل سطل -->
+  <path d="M38 64 L90 64 L92 84 L36 84 Z" fill="#fde047"/>
+  <!-- سینی قرمز پایین -->
+  <ellipse cx="64" cy="96" rx="48" ry="16" fill="#dc2626" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="90" rx="44" ry="12" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+  <!-- پره‌های سینی -->
+  <line x1="50" y1="84" x2="46" y2="96" stroke="#991b1b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="64" y1="84" x2="64" y2="97" stroke="#991b1b" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="78" y1="84" x2="82" y2="96" stroke="#991b1b" stroke-width="3.5" stroke-linecap="round"/>
 </svg>

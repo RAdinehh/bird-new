@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SexingModal — تفکیک جنسیت گله (اولین یا بازشماری)
  * فیلدهای نر، ماده، نامشخص همه editable.
@@ -150,7 +151,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="📋 تفکیک جنسیت"
+      title="تفکیک جنسیت"
       size="md"
       footer={
         <BtnRow>

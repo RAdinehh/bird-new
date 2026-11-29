@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DlgHistoryModal.tsx — تاریخچه کامل رویدادهای یک لاگ
  * استاندارد: FlockHistoryModal (گروه‌بندی تاریخ، Chip فیلتر، لغو فقط آخرین)
@@ -314,13 +315,13 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
 
       {/* ═══ محتوا ═══ */}
       {items.length === 0 ? (
-        <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)' }}><div style={{ fontSize: 40, marginBottom: 8 }}>📜</div><div>هنوز رویدادی ثبت نشده</div></div>
+        <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)' }}><div style={{ marginBottom: 8 }}><OptionIcon icon="archive_box" size={36} /></div><div>هنوز رویدادی ثبت نشده</div></div>
       ) : (
         <>
           {visibleData.items.map(group => (
             <div key={group.label + group.time} style={{ marginBottom: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}>
-                <span>📅 {fmt.code(group.label)}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="calendar" size={14} /> {fmt.code(group.label)}</span>
                 {group.time && <span style={{ fontFamily: 'monospace' }}>{fmt.code(group.time)}</span>}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

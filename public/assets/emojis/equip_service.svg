@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- قطره روغن سرویس -->
+  <path d="M36 26 C36 26 18 52 18 68 C18 78 26 86 36 86 C46 86 54 78 54 68 C54 52 36 26 36 26 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- آچار نگهداری -->
+  <path d="M104 34 C97 29 88 30 82 36 C78 40 77 46 79 52 L54 77 C50 81 50 87 54 91 C58 95 64 95 68 91 L93 66 C99 68 105 67 109 63 C115 57 116 48 111 41 L102 50 L95 43 Z" fill="#fde047" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

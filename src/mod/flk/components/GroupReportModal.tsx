@@ -19,7 +19,7 @@ interface Props {
 }
 
 const TYPE_ICON: Record<FlockGroupType, string> = {
-  season: '🗓', breed: '🧬', cohort: '👥', farm: '🏭', owner: '👤', custom: '📁', smart: '🤖',
+  season: 'season', breed: 'breed', cohort: 'flocks_group', farm: 'hall', owner: 'contact_user', custom: 'folder', smart: 'gear_config',
 };
 
 const TYPE_LABEL: Record<FlockGroupType, string> = {
@@ -79,7 +79,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={'📊 گزارش گروه • ' + group.name}>
+    <Modal open={open} onClose={onClose} title={'گزارش گروه • ' + group.name}>
       {/* KPI Card */}
       <div style={{
         padding: 'var(--pad-normal)',
@@ -143,7 +143,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
             color: !showTimeline ? 'var(--accent)' : 'var(--muted)',
             cursor: 'pointer', fontFamily: 'inherit',
           }}
-        >📋 لیست</button>
+        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="daily_log" size={14} /> لیست</span></button>
         <button
           type="button"
           onClick={() => setShowTimeline(true)}
@@ -155,14 +155,14 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
             color: showTimeline ? 'var(--accent)' : 'var(--muted)',
             cursor: 'pointer', fontFamily: 'inherit',
           }}
-        >📅 Timeline</button>
+        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={14} /> Timeline</span></button>
       </div>
 
       {showTimeline ? (
         group ? <GroupTimeline groupId={group.id} /> : null
       ) : (
         <>
-      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, marginBottom: 6 }}>📋 گله‌های گروه</div>
+      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={14} /> گله‌های گروه</span></div>
 
       {kpi.byFlock.length === 0 ? (
         <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>

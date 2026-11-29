@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * DevicesPage — دستگاه‌های انکوباسیون (ظرفیت، تعمیرات، گارانتی)
  */
@@ -318,7 +319,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
       {devices.length > 0 && (
         <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, padding: '0 4px' }}>
-          🏭 {fmt.count(devices.length)} دستگاه
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equipment" size={15} /> {fmt.count(devices.length)} دستگاه</span>
         </div>
       )}
       {list.length === 0 ? (

@@ -248,7 +248,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
           gap: 6,
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>🧬</span> نطفه‌داری کل</span>
+            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><OptionIcon icon="breed" size={14} /> نطفه‌داری کل</span>
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--accent)' }}>{fmt.code(summary.fertilePercent.toFixed(1))}٪</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -256,9 +256,9 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: summary.lossPercent > 50 ? 'var(--danger)' : summary.lossPercent > 20 ? 'var(--warn)' : 'var(--muted)' }}>{fmt.code(summary.lossPercent.toFixed(1))}٪</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📥</span> {fmt.count(summary.totalEntries)} ورودی</span>
-            <span>🔍 {fmt.count(summary.totalCandlings)} کندلینگ</span>
-            <span>✅ {fmt.count(summary.totalAlive)} سالم</span>
+            <span><OptionIcon icon="inventory" size={14} /> {fmt.count(summary.totalEntries)} ورودی</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={14} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> {fmt.count(summary.totalAlive)} سالم</span>
           </div>
         </div>
       )}

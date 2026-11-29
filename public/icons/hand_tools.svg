@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- چکش -->
+  <path d="M36 96 L84 48" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+  <path d="M36 96 L84 48" stroke="#1e293b" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.25"/>
+  <path d="M70 28 L94 52 L104 42 C106 40 106 36 104 34 L88 18 C86 16 82 16 80 18 Z" fill="#64748b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- پیچ‌گوشتی -->
+  <path d="M94 96 L58 60" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="56,58 46,52 52,46 58,56" fill="#475569" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="78" y="80" width="32" height="16" rx="7" transform="rotate(45 94 88)" fill="#2563eb" stroke="#1e293b" stroke-width="4.5"/>
+</svg>

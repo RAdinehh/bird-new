@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDetailsSection.tsx — تاریخ‌ها + هزینه‌ها + واکسن + یادداشت
  */
@@ -29,11 +30,11 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
   const fmt = useFormat();
   return (
     <>
-      <div style={dividerStyle}>📅 تاریخ‌ها</div>
+      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cal_30" size={15} /> تاریخ‌ها</span></div>
 
       <Grid2>
         <Field
-          label={isSourceLinked ? <span>تاریخ هچ <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'تاریخ هچ'}
+          label={isSourceLinked ? <span>تاریخ هچ <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تاریخ هچ'}
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : 'خروج جوجه از دستگاه'}
           error={showError('hatchDate')}
           onTouch={() => markTouched('hatchDate')}
@@ -41,7 +42,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
           <DatePicker value={form.hatchDate} onChange={v => !isSourceLinked && setForm({ ...form, hatchDate: v })} placeholder="انتخاب تاریخ" autoToday min={jalaliBounds(18).min} max={jalaliBounds(18).max} warn={checkDateBounds(form.hatchDate, jalaliBounds(18))} disabled={isSourceLinked} />
         </Field>
         <Field
-          label={isSourceLinked ? <span>تاریخ خرید <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'تاریخ خرید'}
+          label={isSourceLinked ? <span>تاریخ خرید <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تاریخ خرید'}
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : 'روزی که گله رسید'}
           error={showError('purchaseDate')}
           onTouch={() => markTouched('purchaseDate')}
@@ -54,16 +55,16 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       </Grid2>
 
-      <div style={dividerStyle}>💰 هزینه‌ها</div>
+      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه‌ها</span></div>
       <Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label={isSourceLinked ? <span>قیمت هر پرنده <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
+          <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
             <MoneyField placeholder="۰" min={1000} max={5000000} disabled={isSourceLinked} value={form.purchasePrice} onChange={e => !(isSourceLinked && form.sourceInvoiceId) && setForm({ ...form, purchasePrice: e.target.value })} />
           </Field>
           <FieldHint fieldPath="flk.purchasePrice" value={form.purchasePrice} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label={isSourceLinked && form.sourceInvoiceId ? <span>هزینه حمل <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'هزینه حمل'} hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('deliveryCost')} onTouch={() => markTouched('deliveryCost')}>
+          <Field label={isSourceLinked && form.sourceInvoiceId ? <span>هزینه حمل <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'هزینه حمل'} hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('deliveryCost')} onTouch={() => markTouched('deliveryCost')}>
             <MoneyField placeholder="۰" max={500000000} disabled={isSourceLinked} value={form.deliveryCost} onChange={e => !(isSourceLinked && form.sourceInvoiceId) && setForm({ ...form, deliveryCost: e.target.value })} />
           </Field>
           <FieldHint fieldPath="flk.deliveryCost" value={form.deliveryCost} />
@@ -100,14 +101,14 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
           </div>
           {liveCosts.per > 0 && (
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--accent)', fontWeight: 700 }}>💰 هر پرنده:</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={14} /> هر پرنده:</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{fmt.money(Math.round(liveCosts.per))}</span>
             </div>
           )}
         </div>
       )}
 
-      <div style={dividerStyle}>💉 برنامه واکسن</div>
+      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="vet_injection" size={15} /> برنامه واکسن</span></div>
       {vaccineEnabled && (
         <Field
           label="برنامه واکسن"
@@ -131,7 +132,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       )}
 
-      <div style={dividerStyle}>📝 یادداشت</div>
+      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={15} /> یادداشت</span></div>
       <Field label="یادداشت">
         <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
       </Field>

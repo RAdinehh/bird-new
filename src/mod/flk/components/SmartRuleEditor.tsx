@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SmartRuleEditor.tsx — ویرایشگر قانون گروه هوشمند
  * چیدمان ۲ ستونه + مرحله زندگی (preset) + hint هوشمند
@@ -95,7 +96,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       gap: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--purple)' }}>
-        🤖 قوانین خودکار
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={15} /> قوانین خودکار</span>
         <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>
           (فقط گله‌های منطبق عضو می‌شن)
         </span>
@@ -120,7 +121,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
                 layer: "تخم‌گذار",
                 breeder: "مادر",
                 broiler: "گوشتی",
-                ornamental: "🦚 زینتی",
+                ornamental: "زینتی",
               };
               const rawPurposes = Array.isArray(Reflect.get(b, "purposes"))
                 ? (Reflect.get(b, "purposes") as unknown[]).filter((x): x is string => typeof x === "string")
@@ -212,16 +213,16 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
           color: 'var(--danger)',
           fontWeight: 600,
         }}>
-          ⚠️ سن از ({rule.minAge}) باید کمتر از سن تا ({rule.maxAge}) باشه
+          سن از ({rule.minAge}) باید کمتر از سن تا ({rule.maxAge}) باشه
         </div>
       )}
 
       <div style={{ fontSize: 10, color: 'var(--purple)', fontStyle: 'italic' }}>
         {Object.keys(rule).length === 0
-          ? '⚠️ هیچ شرطی تعریف نشده — همه گله‌ها عضو می‌شن'
+          ? 'هیچ شرطی تعریف نشده — همه گله‌ها عضو می‌شن'
           : ageConflict
-            ? '🔴 بازه سنی نامعتبر ئه (سن از باید کمتر از سن تا باشه)'
-            : '✅ گله‌هایی که با همه شرط‌های بالا منطبق باشن، خودکار عضو می‌شن'}
+            ? 'بازه سنی نامعتبر است (سن از باید کمتر از سن تا باشه)'
+            : 'گله‌هایی که با همه شرط‌های بالا منطبق باشن، خودکار عضو می‌شن'}
       </div>
     </div>
   );

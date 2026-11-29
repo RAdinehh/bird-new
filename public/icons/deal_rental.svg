@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="rentDoc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FECDD3"/>
+    </linearGradient>
+    <linearGradient id="rentKeyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="rentClockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- برگ قرارداد اجاره -->
+  <rect x="12" y="14" width="72" height="96" rx="14" fill="url(#rentDoc)" stroke="#FB7185" stroke-width="2.5"/>
+  <path d="M12 28 C12 20, 18 14, 26 14 L70 14 C78 14, 84 20, 84 28 L84 34 L12 34 Z" fill="#F43F5E"/>
+  <rect x="24" y="47" width="46" height="7.5" rx="3.75" fill="#E11D48" opacity="0.75"/>
+  <rect x="24" y="62" width="34" height="7.5" rx="3.75" fill="#E11D48" opacity="0.55"/>
+  <rect x="24" y="77" width="24" height="7.5" rx="3.75" fill="#E11D48" opacity="0.55"/>
+
+  <!-- نشان ساعت دوره اجاره (بالا راست) -->
+  <circle cx="94" cy="28" r="18" fill="url(#rentClockGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="94" cy="28" r="12" fill="#F0F9FF"/>
+  <path d="M94 20 V28 L99 31" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- کلید طلایی کامل، بزرگ‌تر و خوش‌فرم در پایین-راست (بدون بریدگی و با تناسب کامل) -->
+  <g transform="translate(86, 82) rotate(-45)">
+    <!-- حلقه کلید -->
+    <circle cx="-18" cy="0" r="17" fill="url(#rentKeyGrad)" stroke="#92400E" stroke-width="3"/>
+    <circle cx="-18" cy="0" r="6.5" fill="#FFFBEB" stroke="#92400E" stroke-width="2.5"/>
+    <!-- ساقه کلید -->
+    <rect x="-2" y="-5" width="38" height="10" rx="4.5" fill="url(#rentKeyGrad)" stroke="#92400E" stroke-width="2.8"/>
+    <!-- دندانه‌های کامل و واضح کلید -->
+    <rect x="17" y="4" width="7" height="12" rx="2.5" fill="#D97706" stroke="#92400E" stroke-width="2.4"/>
+    <rect x="28" y="4" width="7" height="15" rx="2.5" fill="#D97706" stroke="#92400E" stroke-width="2.4"/>
+  </g>
+</svg>

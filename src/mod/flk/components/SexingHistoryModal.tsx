@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SexingHistoryModal — تاریخچه تفکیک جنسیت گله
  * تاریخ سمت راست (بدون کادر) + یک wrapper برای کل گروه + جداکننده بین کارت‌ها
@@ -92,7 +93,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
     <HistoryModalShell
       open={open}
       onClose={onClose}
-      title="📅 تاریخچه تفکیک جنسیت"
+      title="تاریخچه تفکیک جنسیت"
       size="md"
     >
       {groups.length === 0 ? (
@@ -186,7 +187,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
 
                       {ev.note && (
                         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 4, paddingTop: 3, borderTop: '1px dashed var(--border)' }}>
-                          📝 {ev.note}
+                          {ev.note}
                         </div>
                       )}
                     </div>
@@ -211,7 +212,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                 fontFamily: 'inherit',
               }}
             >
-              📜 نمایش {getGlobalFormat().count(hiddenCount)} رویداد بیشتر
+              نمایش {getGlobalFormat().count(hiddenCount)} رویداد بیشتر
             </button>
           )}
         </div>

@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="64" cy="84" rx="54" ry="18" fill="#D97706" stroke="#1E293B" stroke-width="3.5"/><ellipse cx="64" cy="78" rx="50" ry="15" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/><path d="M22 76 Q64 56 106 76 Q64 88 22 76 Z" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/><circle cx="48" cy="72" r="2.5" fill="#B45309"/><circle cx="64" cy="69" r="2.5" fill="#B45309"/><circle cx="80" cy="73" r="2.5" fill="#B45309"/><circle cx="56" cy="77" r="2.5" fill="#B45309"/><circle cx="72" cy="77" r="2.5" fill="#B45309"/>
-  </g>
+  <!-- سینی گرد قرمز جوجه یک‌روزه -->
+  <ellipse cx="64" cy="70" rx="50" ry="30" fill="#b91c1c" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="64" rx="48" ry="27" fill="#ef4444" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="65" rx="38" ry="20" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+  <!-- برجستگی‌های کف سینی -->
+  <circle cx="48" cy="60" r="2.5" fill="#fca5a5"/>
+  <circle cx="64" cy="56" r="2.5" fill="#fca5a5"/>
+  <circle cx="80" cy="60" r="2.5" fill="#fca5a5"/>
+  <circle cx="42" cy="68" r="2.5" fill="#fca5a5"/>
+  <circle cx="56" cy="66" r="2.5" fill="#fca5a5"/>
+  <circle cx="72" cy="66" r="2.5" fill="#fca5a5"/>
+  <circle cx="86" cy="68" r="2.5" fill="#fca5a5"/>
+  <circle cx="52" cy="74" r="2.5" fill="#fca5a5"/>
+  <circle cx="64" cy="75" r="2.5" fill="#fca5a5"/>
+  <circle cx="76" cy="74" r="2.5" fill="#fca5a5"/>
 </svg>

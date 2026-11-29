@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- درب مخزن بالا -->
+  <rect x="50" y="12" width="28" height="10" rx="4" fill="#1e3a8a" stroke="#1e293b" stroke-width="4"/>
+  <!-- بدنه مخزن ایستاده ذخیره آب -->
+  <rect x="30" y="22" width="68" height="86" rx="16" fill="#0284c7" stroke="#1e293b" stroke-width="5"/>
+  <!-- شیارهای تقویتی بدنه مخزن -->
+  <line x1="32" y1="46" x2="96" y2="46" stroke="#0369a1" stroke-width="4"/>
+  <line x1="32" y1="82" x2="96" y2="82" stroke="#0369a1" stroke-width="4"/>
+  <!-- پنجره نشانگر سطح آب داخل مخزن -->
+  <rect x="56" y="34" width="16" height="60" rx="6" fill="#e0f2fe" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="58" y="54" width="12" height="38" rx="4" fill="#38bdf8"/>
+  <!-- شیر خروجی پایین مخزن -->
+  <path d="M98 94 L114 94 L114 104" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

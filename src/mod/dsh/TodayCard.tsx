@@ -152,8 +152,8 @@ export default function TodayCard({
                           textAlign: 'center',
                         }}>
                           {benchmarkData.fcrDiff <= 0
-                            ? `✅ بهتر از استاندارد (${fmt.num(Math.abs(benchmarkData.fcrDiff))}٪)`
-                            : `⚠️ ${fmt.num(benchmarkData.fcrDiff)}٪ بالاتر از استاندارد`}
+                            ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> بهتر از استاندارد ({fmt.num(Math.abs(benchmarkData.fcrDiff))}٪)</span>
+                            : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> {fmt.num(benchmarkData.fcrDiff)}٪ بالاتر از استاندارد</span>}
                         </div>
 
                         {benchmarkData.henDay > 0 && (
@@ -185,7 +185,7 @@ export default function TodayCard({
                         color: 'var(--muted)',
                         textAlign: 'center',
                       }}>
-                        ⚠️ داده کافی برای Benchmark وجود ندارد
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={14} /> داده کافی برای Benchmark وجود ندارد</span>
                         <div style={{ marginTop: 4 }}>
                           (نیاز به: ثبت روزانه + تخم‌گذاری + FCR نژاد)
                         </div>

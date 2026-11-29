@@ -97,7 +97,7 @@ export default function EquipmentKpiCards({ total, categories, totalValue, needR
         tone="accent"
       />
       <KpiCard
-        icon={needRepair > 0 ? 'alert_critical' : 'equipment'}
+        icon="equip_service"
         label="نیاز به سرویس"
         value={fmt.count(needRepair)}
         tone={needRepair > 0 ? 'danger' : 'accent'}

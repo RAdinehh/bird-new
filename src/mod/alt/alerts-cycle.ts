@@ -40,7 +40,7 @@ export function detectCycleAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'important',
         category: 'reproduction',
-        title: `🔚 پایان چرخه نزدیک: ${f.name}`,
+        title: `پایان چرخه نزدیک: ${f.name}`,
         message: `${getGlobalFormat().count(end - age)} روز تا پایان چرخه باقی مانده (در سن ${getGlobalFormat().count(end)} روز)`,
         source: 'flk',
         sourceId: f.id + ':cycle-ending',

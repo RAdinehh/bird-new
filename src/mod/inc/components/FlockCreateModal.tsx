@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockCreateModal.tsx — ساخت گله‌ی جدید از نتیجه‌ی هچ
  */
@@ -112,7 +113,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       {sourceData && (sourceData.maleCount || sourceData.femaleCount || sourceData.unknownCount) ? (
         <>
           <div style={{ padding: 8, background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
-            🔹 جنسیت از نتیجه هچ — در صورت نیاز اصلاح کنید
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={13} /> جنسیت از نتیجه هچ</span> — در صورت نیاز اصلاح کنید
           </div>
           <Grid2>
             <Field label="نر">
@@ -131,7 +132,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       {sourceData && sourceData.unitPrice ? (
         <>
           <div style={{ padding: 8, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
-            💰 هزینه‌های تخم خریداری‌شده
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه‌های تخم خریداری‌شده</span>
           </div>
           <Grid2>
             <Field label="قیمت هر تخم">
@@ -150,7 +151,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             const perChick = hatched > 0 ? Math.round(totalCost / hatched) : 0;
             return (
               <div style={{ padding: 10, background: 'var(--input-bg)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.8 }}>
-                <div>🧮 محاسبه: ({fmt.count(eggCount)} تخم × {fmt.money(uPrice)}) + {fmt.money(shipCost)} حمل</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={14} /> محاسبه: ({fmt.count(eggCount)} تخم × {fmt.money(uPrice)}) + {fmt.money(shipCost)} حمل</div>
                 <div style={{ color: 'var(--accent)', fontWeight: 700, marginTop: 4 }}>
                   ➜ میانگین قیمت هر جوجه: {fmt.money(perChick, { withUnit: false })} تومان
                 </div>
@@ -161,7 +162,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       ) : null}
 
       {sourceData && sourceData.layingStartDay ? (
-        <Field label="سن تخم‌گذاری (روز)" hint="🔹 از استاندارد نژاد — قابل ویرایش">
+        <Field label="سن تخم‌گذاری (روز)" hint="از استاندارد نژاد — قابل ویرایش">
           <Input type="text" inputMode="numeric" placeholder="۰" value={form.layingStartDay ?? ''} onChange={e => setForm({ ...form, layingStartDay: e.target.value })} />
         </Field>
       ) : null}

@@ -119,7 +119,7 @@ const CAT_ICON_MAP: Record<string, string> = {
   egg: 'egg',
   fertile_egg: 'fertile_egg',
   chick: 'hatch',
-  adult: 'chicken',
+  adult: 'adult_bird',
   feed: 'feed',
   medicine: 'meds',
   herbal: 'herbal',

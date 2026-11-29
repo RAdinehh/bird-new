@@ -5,13 +5,13 @@
 import type { FlockGroupType } from '../store';
 
 export const TYPE_LABEL: Record<FlockGroupType, string> = {
-  season: '🗓 فصلی',
-  breed: '🧬 نژادی',
-  cohort: '👥 هم‌دوره',
-  farm: '🏭 مزرعه',
-  owner: '👤 مالک',
-  custom: '📁 سفارشی',
-  smart: '🤖 هوشمند',
+  season: 'فصلی',
+  breed: 'نژادی',
+  cohort: 'هم‌دوره',
+  farm: 'مزرعه',
+  owner: 'مالک',
+  custom: 'سفارشی',
+  smart: 'هوشمند',
 };
 
 export const TYPE_DESC: Record<FlockGroupType, string> = {

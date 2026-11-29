@@ -14,6 +14,7 @@ import { logAction } from '../../cor/logger/auditLog';
 import { CardActions } from '../../shr/components/ui';
 import { ACTION_PRESETS } from '../../shr/constants/cardActions';
 import StandardInfoBox from '../../shr/components/StandardInfoBox';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 
 interface Props {
   breed: Breed;
@@ -133,7 +134,7 @@ export default function BreedCard({
       }
       stats={<>
         <span>پرنده: {bird ? <b><EntityLink type="bird" id={bird.id} label={getBirdDisplayName(bird, { customStandards, customOverrides })} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
-        {fcrValue != null && <span>📊 FCR: <b style={{ color: 'var(--text)' }}>{fmt.num(fcrValue)}</b></span>}
+        {fcrValue != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="stats" size={14} /> FCR: <b style={{ color: 'var(--text)' }}>{fmt.num(fcrValue)}</b></span>}
       </>}
     >
  {relevantFields.length >0 && (

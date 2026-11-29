@@ -18,7 +18,7 @@ interface Props {
 }
 
 const TYPE_ICON: Record<FlockGroupType, string> = {
-  season: '🗓', breed: '🧬', cohort: '👥', farm: '🏭', owner: '👤', custom: '📁', smart: '🤖',
+  season: 'season', breed: 'breed', cohort: 'flocks_group', farm: 'hall', owner: 'contact_user', custom: 'folder', smart: 'gear_config',
 };
 
 function fmtMoney(n: number): string {
@@ -132,7 +132,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
 
       {ids.length < 2 ? (
         <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>🔍</div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="compare" size={36} /></div>
           <div>حداقل ۲ گروه انتخاب کن</div>
         </div>
       ) : (
@@ -167,7 +167,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                         color: i === bestIdx ? 'var(--accent)' : 'var(--text)',
                         background: i === bestIdx ? 'var(--accent-soft)' : 'transparent',
                       }}>
-                        {v.display} {i === bestIdx && '🏆'}
+                        {v.display} {i === bestIdx && <OptionIcon icon="trophy" size={14} />}
                       </td>
                     ))}
                   </tr>

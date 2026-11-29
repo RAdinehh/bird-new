@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useState, useMemo } from 'react';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Input, Tag, Btn, BtnRow } from '../../../shr/components/ui';
@@ -158,7 +159,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
     >
       {isEmpty ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-base)' }}>
-          <div style={{ fontSize: 48, marginBottom: 8 }}>🐔</div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={44} /></div>
           <div>هیچ گله‌ای پیدا نشد</div>
           <div style={{ fontSize: 'var(--fs-sm)', marginTop: 4, opacity: 0.7 }}>
             {q.trim() ? 'عبارت جستجو را تغییر دهید' : 'ابتدا از بخش گله‌ها، یک گله ثبت کنید'}
@@ -167,7 +168,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
       ) : (
         <>
           {activeFlocks.length > 0 && (
-            <SheetGroup title="گله‌های فعال" icon="chicken" count={activeFlocks.length}>
+            <SheetGroup title="گله‌های فعال" icon="bird" count={activeFlocks.length}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 8 }}>
                 {activeFlocks.map(f => renderItem(f, false))}
               </div>

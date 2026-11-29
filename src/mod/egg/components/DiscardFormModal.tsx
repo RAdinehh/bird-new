@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DiscardFormModal — فرم ثبت دور ریخت تخم
  *
@@ -47,7 +48,7 @@ export default function DiscardFormModal(props: Props) {
     <Modal
       open={open}
       onClose={() => setOpen(false)}
-      title="🗑 ثبت دور ریخت تخم"
+      title="ثبت دور ریخت تخم"
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={onSave}>ذخیره</Btn>
@@ -122,7 +123,7 @@ export default function DiscardFormModal(props: Props) {
           color: 'var(--warn)',
           fontWeight: 600,
         }}>
-          ⚠️ {num(form.count)} تخم {TYPE_LABELS[form.type]} از موجودی کم می‌شود
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> {num(form.count)} تخم {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
         </div>
       )}
 

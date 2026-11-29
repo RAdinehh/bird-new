@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDealSection.tsx — مدل بهره‌برداری (مالکیت، شراکت، امانی، اجاره)
  */
@@ -23,11 +24,11 @@ interface Props {
 }
 
 const DEAL_TYPE_LABEL: Record<string, string> = {
-  own: '🏠 مالکیت',
-  partnership: '🤝 شراکتی',
-  consignment: '📦 امانی',
+  own: 'مالکیت',
+  partnership: 'شراکتی',
+  consignment: 'امانی',
   rent: '📋 اجاره‌ای',
-  barter: '🔄 تهاتر',
+  barter: 'تهاتر',
 };
 
 const DIVIDER = {
@@ -127,18 +128,18 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
 
   return (
     <>
-      <div style={DIVIDER}>💼 مدل بهره‌برداری</div>
+      <div style={DIVIDER}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={15} /> مدل بهره‌برداری</span></div>
 
       <Field label="نوع مالکیت" help={HELP.flk.ownership.type}>
         <SmartSelect
           value={form.dealType || 'own'}
           modalTitle="انتخاب نوع مالکیت"
           options={[
-            { value: 'own', label: 'مالکیت', icon: 'hall' },
-            { value: 'partnership', label: 'شراکتی', icon: 'cash' },
-            { value: 'consignment', label: 'امانی', icon: 'inventory' },
-            { value: 'barter', label: 'تهاتری', icon: 'other' },
-            { value: 'rent', label: 'اجاره‌ای', icon: 'daily_log' },
+            { value: 'own', label: 'مالکیت', icon: 'deal_own' },
+            { value: 'partnership', label: 'شراکتی', icon: 'deal_partnership' },
+            { value: 'consignment', label: 'امانی', icon: 'deal_consignment' },
+            { value: 'barter', label: 'تهاتری', icon: 'deal_barter' },
+            { value: 'rent', label: 'اجاره‌ای', icon: 'deal_rental' },
           ]}
           onChange={(newType: string) => {
             const patch: any = { dealType: newType };
@@ -258,13 +259,13 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               <DatePicker placeholder="تا تاریخ" value={form.rentEndDate || ''} onChange={v => setForm({ ...form, rentEndDate: v })} min={form.rentStartDate} />
               {rentEndWarn && (
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', paddingRight: 2, marginTop: 4 }}>
-                  ⚠️ پایان اجاره بعد از پایان چرخه گله ({cycleEnd}) — مطمئن شو قرارداد رو تمدید می‌کنی
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={14} /> پایان اجاره بعد از پایان چرخه گله</span> ({cycleEnd}) — مطمئن شو قرارداد رو تمدید می‌کنی
                 </div>
               )}
             </Field>
           )}
 
-          <div style={DIVIDER}>💳 پرداخت‌های اجاره</div>
+          <div style={DIVIDER}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_card" size={15} /> پرداخت‌های اجاره</span></div>
           {(form.rentPayments || []).length === 0 ? (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', padding: '6px 0' }}>
               هنوز پرداختی ثبت نشده
@@ -304,29 +305,29 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             </button>
           ) : (
             <div style={{ width: '100%', height: 38, background: 'var(--bg)', border: '1px dashed var(--border)', borderRadius: 'var(--r-md)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-              🔒 حداکثر {maxPayments} پرداخت
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={13} /> حداکثر {maxPayments} پرداخت</span>
             </div>
           ))}
           {nearLimit && canAddPayment && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', textAlign: 'center' }}>
-              ⚠️ {paymentCount} از {maxPayments} پرداخت — نزدیک به حداکثر
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={13} /> {paymentCount} از {maxPayments} پرداخت</span> — نزدیک به حداکثر
             </div>
           )}
           {(form.rentPayments || []).length > 0 && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', marginTop: 8 }}>
               جمع پرداخت‌ها: {fmt.money(rentPaidTotal)}
               {totalRentAmount > 0 && (
-                rentPaidTotal === totalRentAmount ? ' · ✅ تسویه شده' :
-                rentPaidTotal > totalRentAmount ? ' · ❌ مازاد: ' + fmt.money(rentPaidTotal - totalRentAmount) :
+                rentPaidTotal === totalRentAmount ? ' · تسویه شده' :
+                rentPaidTotal > totalRentAmount ? ' · مازاد: ' + fmt.money(rentPaidTotal - totalRentAmount) :
                 ' · باقیمانده: ' + fmt.money(totalRentAmount - rentPaidTotal)
               )}
               {rentPaidTotal > totalRentAmount && (
                 <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 700, background: 'var(--danger-soft)', padding: '6px', borderRadius: 'var(--r-sm)' }}>
-                  ⚠️ مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!</span>
                 </div>
               )}
               {showError && showError('rentPayments') && (
-                <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 600 }}>⚠️ {showError('rentPayments')}</div>
+                <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 600 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> {showError('rentPayments')}</span></div>
               )}
             </div>
           )}

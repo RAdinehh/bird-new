@@ -219,7 +219,7 @@ export default function AnalyticsCards({
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
                   <KpiCard
                     icon="invoice"
-                    label={`فروش ماه ${momComparison.salesChange !== 0 ? (momComparison.salesChange > 0 ? '📈' : '📉') : ''}`}
+                    label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>فروش ماه {momComparison.salesChange !== 0 && <OptionIcon icon={momComparison.salesChange > 0 ? 'trend_up' : 'trend_down'} size={14} />}</span> as any}
                     value={salesThisMonth}
                     unit={`تومان${momComparison.salesChange !== 0 ? ` • ${momComparison.salesChange > 0 ? '+' : ''}${fmt.num(momComparison.salesChange)}٪` : ''}`}
                     color="accent"

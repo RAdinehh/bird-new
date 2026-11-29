@@ -22,14 +22,14 @@ export default function FaqModal({ open, onClose }: Props) {
     <Modal
       open={open}
       onClose={handleClose}
-      title="❓ سؤالات متداول"
+      title="سؤالات متداول"
       footer={<Btn variant="primary" full onClick={handleClose}>بستن</Btn>}
     >
       {/* ═══ مودال سوالات متداول ═══ */}
       <Modal
         open={open}
         onClose={handleClose}
-        title="❓ سؤالات متداول"
+        title="سؤالات متداول"
         footer={<Btn variant="primary" full onClick={handleClose}>بستن</Btn>}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

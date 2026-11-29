@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HatchEntryRow.tsx — ردیف ورودی تخم در فرم ثبت هچ
  */
@@ -136,11 +137,11 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             display: 'flex', justifyContent: 'space-between',
             color: 'var(--accent)', fontWeight: 700,
           }}>
-            <span>📊 مجموع تلفات کندلینگ:</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={14} /> مجموع تلفات کندلینگ:</span>
             <span>{fmt.count(calc.totalLoss)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent)', fontWeight: 700 }}>
-            <span>🧬 نطفه‌دار فعلی:</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="breed" size={14} /> نطفه‌دار فعلی:</span>
             <span>{fmt.count(calc.fertile)}</span>
           </div>
         </div>
@@ -154,11 +155,11 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             border: '1px solid var(--border)', borderRadius: 'var(--r-sm)',
             display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-xs)',
           }}>
-            <InfoRow l="🐦 پرنده" v={birdName || '—'} />
-            <InfoRow l="🥚 تعداد کل" v={`${fmt.count(e.count || 0)} تخم`} />
-            <InfoRow l="📅 تاریخ ورود" v={fmt.date(e.entryDate)} />
-            <InfoRow l="🔢 روز انکوباسیون" v={`روز ${fmt.day(daysAgo(e.entryDate))}`} accent />
-            <InfoRow l="📊 نطفه‌دار فعلی" v={`${fmt.count(aliveAfter)} تخم`} />
+            <InfoRow l="پرنده" v={birdName || '—'} />
+            <InfoRow l="تعداد کل" v={`${fmt.count(e.count || 0)} تخم`} />
+            <InfoRow l="تاریخ ورود" v={fmt.date(e.entryDate)} />
+            <InfoRow l="روز انکوباسیون" v={`روز ${fmt.day(daysAgo(e.entryDate))}`} accent />
+            <InfoRow l="نطفه‌دار فعلی" v={`${fmt.count(aliveAfter)} تخم`} />
             {isLockdown(e) && (
               <div style={{
                 padding: '3px 6px',
@@ -167,7 +168,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 borderRadius: 'var(--r-sm)',
                 color: 'var(--warn)', fontWeight: 700, textAlign: 'center', marginTop: 2,
               }}>
-                🔒 Lock-down (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="lock" size={13} /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
               </div>
             )}
           </div>
@@ -182,8 +183,8 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             fontWeight: 700, textAlign: 'center',
           }}>
             {calc.byStage.length > 0
-              ? '🧬 سقف این هچ: ' + fmt.count(base) + ' تخم نطفه‌دار'
-              : '⚠️ بدون کندلینگ — سقف: ' + fmt.count(base) + ' تخم'}
+              ? 'سقف این هچ: ' + fmt.count(base) + ' تخم نطفه‌دار'
+              : 'بدون کندلینگ — سقف: ' + fmt.count(base) + ' تخم'}
           </div>
 
           <Grid2>
@@ -232,10 +233,10 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             color: !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent)' : 'var(--text)',
             fontWeight: 700, display: 'flex', justifyContent: 'space-between',
           }}>
-            <span>📊 مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={14} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
             <span>
               {ok && remaining > 0 && '⏳ ' + getGlobalFormat().count(remaining) + ' باقی'}
-              {ok && remaining === 0 && '✅ کامل'}
+              {ok && remaining === 0 && 'کامل'}
               {!ok && '🔴 ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی'}
             </span>
           </div>
@@ -254,7 +255,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             </div>
           ) : (
             <>
-              <SectionLabel label="🏅 تفکیک کیفی (اختیاری)" suffix={`از ${fmt.count(hatchedNum)} هچ‌شده`} />
+              <SectionLabel label="تفکیک کیفی (اختیاری)" suffix={`از ${fmt.count(hatchedNum)} هچ‌شده`} />
               <Grid2>
                 <Field label="درجه A">
                   <NumField value={d.gradeA}
@@ -273,7 +274,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 ok={gradesOk}
               />
 
-              <SectionLabel label="⚖️ جنسیت (اختیاری)" />
+              <SectionLabel label="جنسیت (اختیاری)" />
               <Grid2>
                 <Field label="♂ نر">
                   <NumField value={d.maleCount}
@@ -326,7 +327,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             این هچ: {fmt.count(sumE)} از {fmt.count(e.count || 0)}
             {rem > 0 && ' • باقی — ' + fmt.count(rem)}
             {rem < 0 && ' — بیشتر!'}
-            {rem === 0 && ' ✅'}
+            {rem === 0 && ' کامل'}
           </div>
         </>
       )}
@@ -368,7 +369,7 @@ function ProgressBar({ label, remaining, ok }: { label: string; remaining: numbe
       color,
       fontWeight: 700, textAlign: 'center',
     }}>
-      {label}{!ok ? ' 🔴 ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? ' ✅ کامل' : ' • ⏳ ' + getGlobalFormat().count(remaining) + ' باقی'}
+      {label}{!ok ? ' ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? ' ✅ کامل' : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
     </div>
   );
 }

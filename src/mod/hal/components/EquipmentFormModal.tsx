@@ -12,6 +12,7 @@ import type { Hall, Zone, Equipment, EquipmentCategory } from '../store';
 import type { Person } from '../../ctc/store';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import DependentSelect from '../../../shr/components/DependentSelect';
 import { STATUS_LABELS, type EquipmentStatus } from '../store';
 import EditableSelect from '../../../shr/components/EditableSelect';
@@ -427,14 +428,19 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                 </Grid2>
               )}
 
-              <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}>💰 مالی و وضعیت</div>
+              <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={16} /> مالی و وضعیت</span></div>
               <Grid2>
                 <Field label="وضعیت">
-                  <Select value={form.status || 'active'} onChange={e => setForm({...form, status: e.target.value as EquipmentStatus })}>
-                    {Object.entries(STATUS_LABELS).map(([k, v]) => (
-                      <option key={k} value={k}>{v.icon} {v.name}</option>
-                    ))}
-                  </Select>
+                  <SmartSelect
+                    value={form.status || 'active'}
+                    modalTitle="انتخاب وضعیت تجهیز"
+                    options={Object.entries(STATUS_LABELS).map(([k, v]) => ({
+                      value: k,
+                      label: v.name,
+                      icon: v.icon,
+                    }))}
+                    onChange={v => setForm({ ...form, status: v as EquipmentStatus })}
+                  />
                 </Field>
                 <Field label="تاریخ خرید">
                   <DatePicker value={form.purchasedAt} onChange={v => setForm({...form, purchasedAt: v})} placeholder="انتخاب تاریخ" />

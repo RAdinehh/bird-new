@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * WithdrawalModal — نمایش وضعیت دوره پرهیز دارو
  * فقط-خواندنی. برای ویرایش از «ثبت روزانه» استفاده می‌شود.
@@ -53,7 +54,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="🩺 مدیریت دوره پرهیز"
+      title="مدیریت دوره پرهیز"
       size="md"
       footer={<BtnRow><Btn onClick={onClose} full>بستن</Btn></BtnRow>}
     >
@@ -113,7 +114,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
               <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-                📋 گله‌های درگیر
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={15} /> گله‌های درگیر</span>
               </span>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>
                 {fmt.count(items.length)} گله
@@ -145,7 +146,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
                         fontSize: 'var(--fs-xs)', color: 'var(--muted)',
                         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                       }}>
-                        💊 {it.aw.medicine}
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="meds" size={14} /> {it.aw.medicine}</span>
                       </div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, flexShrink: 0 }}>

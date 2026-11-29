@@ -143,7 +143,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
             alignItems: 'center',
             gap: 4,
           }}>
-            📊 اطلاعات {form.name}
+            <OptionIcon icon="stats" size={16} /> اطلاعات {form.name}
           </div>
           <div style={{
             display: 'grid',
@@ -152,7 +152,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
           }}>
             <StatBox icon="breed" label="تعداد نژاد" value={toFa(`${stats.total} نژاد`)} />
             <StatBox
-              icon="⏱"
+              icon="cal_30"
               label="بازه سن"
               value={
                 stats.minAge != null
@@ -160,7 +160,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
                   : '—'
               }
             />
-            <StatBox icon="grain" label="بومی" value={toFa(`${stats.native} نژاد`)} />
+            <StatBox icon="wheat" label="بومی" value={toFa(`${stats.native} نژاد`)} />
             <StatBox icon="hall" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
             {stats.fancy > 0 && (
               <StatBox icon="chicken" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
@@ -178,7 +178,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
         borderRadius: 'var(--r-sm)',
         marginTop: 8,
       }}>
-        💡 بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={15} /><span>بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.</span></span>
       </div>
       <ErrorBox>{error}</ErrorBox>
     </Modal>

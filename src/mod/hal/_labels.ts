@@ -32,12 +32,12 @@ export const KIND_LABELS: Record<EquipmentKind, { name: string; icon: string }> 
 };
 
 export const STATUS_LABELS: Record<EquipmentStatus, { name: string; icon: string; tone: string }> = {
-  active:      { name: 'سالم',         icon: 'other', tone: 'accent' },
-  broken:      { name: 'خراب',          icon: 'alert_critical', tone: 'danger' },
-  maintenance: { name: 'نیاز به سرویس', icon: 'alert_important', tone: 'warn' },
-  repairing:   { name: 'در حال تعمیر',  icon: 'hand_tools', tone: 'warn' },
-  retired:     { name: 'اسقاط شده',      icon: 'archive_box', tone: 'gray' },
-  archived:    { name: 'آرشیو',         icon: 'inventory', tone: 'gray' },
+  active:      { name: 'سالم',         icon: 'equip_healthy', tone: 'accent' },
+  broken:      { name: 'خراب',          icon: 'equip_broken', tone: 'danger' },
+  maintenance: { name: 'نیاز به سرویس', icon: 'equip_service', tone: 'warn' },
+  repairing:   { name: 'در حال تعمیر',  icon: 'equip_repairing', tone: 'warn' },
+  retired:     { name: 'اسقاط شده',      icon: 'equip_retired', tone: 'gray' },
+  archived:    { name: 'آرشیو',         icon: 'equip_archived', tone: 'gray' },
 };
 
 export const UNIT_LABELS_EQ: Record<EquipmentUnit, string> = {
@@ -81,7 +81,7 @@ export const EQUIP_LABELS: Record<string, { name: string; icon: string }> = {
   lamp_fluorescent: { name: 'لامپ مهتابی', icon: 'lamp_fluorescent' },
   dimmer:           { name: 'دیمر', icon: 'dimmer' },
   // بستر
-  litter_wood_shavings: { name: 'پوشال چوب', icon: 'litter_sawdust' },
+  litter_wood_shavings: { name: 'پوشال چوب', icon: 'litter_wood_shavings' },
   litter_sawdust:       { name: 'خاک‌اره', icon: 'litter_sawdust' },
   litter_roll:          { name: 'رول کاغذی', icon: 'litter_roll' },
   litter_rice_hull:     { name: 'سبوس برنج', icon: 'litter_rice_hull' },

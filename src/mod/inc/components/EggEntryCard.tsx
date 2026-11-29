@@ -61,12 +61,12 @@ export default function EggEntryCard(props: EggEntryCardProps) {
 
   let statusLabel = '';
   let statusTone: any = 'muted';
-  if (myHatch) { statusLabel = '✅ هچ‌شده'; statusTone = 'green'; }
-  else if (hatchWindow) { statusLabel = '🐣 پنجره هچ'; statusTone = 'purple'; }
-  else if (locked) { statusLabel = '🔒 Lock-down'; statusTone = 'amber'; }
+  if (myHatch) { statusLabel = 'هچ‌شده'; statusTone = 'green'; }
+  else if (hatchWindow) { statusLabel = 'پنجره هچ'; statusTone = 'purple'; }
+  else if (locked) { statusLabel = 'Lock-down'; statusTone = 'amber'; }
   else if (remain > 0) { statusLabel = fmt.day(remain) + ' روز مانده'; statusTone = 'accent'; }
-  else if (remain === 0) { statusLabel = '🎯 امروز هچ'; statusTone = 'purple'; }
-  else { statusLabel = '⚠️ گذشته از موعد هچ'; statusTone = 'amber'; }
+  else if (remain === 0) { statusLabel = 'امروز هچ'; statusTone = 'purple'; }
+  else { statusLabel = 'گذشته از موعد هچ'; statusTone = 'amber'; }
 
   const partnerName = (e.dealData?.partnerId && (contacts.find((c) => c.id === e.dealData.partnerId) as any)?.name) || e.dealData?.partnerName || '';
   const sellerName = (e.dealData?.sellerId && (contacts.find((c) => c.id === e.dealData.sellerId) as any)?.name) || e.dealData?.sellerName || '';

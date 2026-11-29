@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { AlertBox } from '../../../shr/components/ui';
 /**
  * EggEntryModal.tsx — Modal ورود تخم به دستگاه
@@ -78,10 +79,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title={editingRowId ? '✏️ ویرایش ردیف' : '📥 ورود تخم به دستگاه'}
+      title={editingRowId ? 'ویرایش ردیف' : 'ورود تخم به دستگاه'}
       footer={
         <BtnRow>
-          <Btn onClick={saveAll} disabled={draftRows.length === 0}>💾 ذخیره همه ({fmt.count(draftRows.length)})</Btn>
+          <Btn onClick={saveAll} disabled={draftRows.length === 0}>ذخیره همه ({fmt.count(draftRows.length)})</Btn>
           <Btn onClick={onClose}>لغو</Btn>
         </BtnRow>
       }
@@ -91,7 +92,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {!hideHatchTip && (
         <div style={{ position: 'relative', padding: 'var(--pad-normal) 32px var(--pad-normal) var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 600, lineHeight: 1.8 }}>
           <button type="button" aria-label="بستن راهنما" onClick={() => { setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip', '1'); } catch {} }} style={{ position: 'absolute', top: 4, left: 4, background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily: 'inherit' }}>✕</button>
-          🎯 <b>هچ همزمان:</b> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={14} /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
           <span style={{ opacity: 0.85 }}>ترتیب: غاز (۳۰) → بوقلمون (۲۸) → مرغ (۲۱)</span>
         </div>
       )}
@@ -99,7 +100,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* دستگاه + ظرفیت */}
       <div style={{ padding: 'var(--pad-comfy)', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-          <span>📦</span><span>انتخاب دستگاه</span>
+          <OptionIcon icon="equipment" size={15} /><span>انتخاب دستگاه</span>
         </div>
         <SmartSelect value={multiDeviceId} onChange={v => setMultiDeviceId(v)} options={devices.map(c => ({ value: c.id, label: c.name, icon: 'incubator' }))} placeholder="— انتخاب —" modalTitle="انتخاب دستگاه" />
         {liveUsage && liveUsage.total > 0 && (
@@ -113,7 +114,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             fontWeight: 700,
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span>📊 استفاده کل</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={14} /> استفاده کل</span>
               <span>{fmt.count(liveUsage.used)} / {fmt.count(liveUsage.total)} ({fmt.num(liveUsage.percent)}٪)</span>
             </div>
             {liveUsage.percent > 100 && <div style={{ marginTop: 4 }}>{fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>}
@@ -125,7 +126,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {draftRows.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}>
-            <span>📋</span><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
+            <OptionIcon icon="notes" size={15} /><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
           </div>
           {draftRows.map((r, i) => {
             const bird = birds.find(b => b.id === r.birdId);
@@ -160,7 +161,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   <span>{fmt.date(r.entryDate)}{r.entryTime ? ' • ' + fmt.code(r.entryTime) : ''}</span>
                 </div>
                 <div style={{ position: 'absolute', top: 6, right: 6, display: 'flex', gap: 2 }}>
-                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}>✏️</button>
+                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}><OptionIcon icon="edit" size={13} /></button>
                   <button
                     type="button"
                     onClick={() => removeRow(r._id)}
@@ -189,7 +190,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* فرم ردیف جدید */}
       <div style={{ padding: 'var(--pad-comfy)', background: editingRowId ? 'var(--warn-soft)' : 'var(--input-bg)', border: '1px dashed ' + (editingRowId ? 'var(--warn)' : 'var(--border)'), borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-xs)', color: editingRowId ? 'var(--warn)' : 'var(--muted)', fontWeight: 700 }}>
-          <span>{editingRowId ? '✏️' : '➕'}</span>
+          <OptionIcon icon="edit" size={14} />
           <span>{editingRowId ? 'ویرایش ردیف انتخاب‌شده' : 'ردیف جدید'}</span>
         </div>
 
@@ -201,10 +202,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             modalTitle="نوع منبع تخم"
             options={[
               { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: 'hall' },
-              { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'cash' },
-              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'cash' },
-              { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: 'daily_log' },
-              { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: 'inventory' },
+              { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'deal_partnership' },
+              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'pay_cash' },
+              { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: 'deal_rental' },
+              { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: 'deal_consignment' },
             ]}
             onChange={v => setCurrentRow(f => ({ ...f, dealType: v as DealType, dealData: {}, flockId: '' }))}
           />
@@ -220,7 +221,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 return r.ready;
               });
               if (activeFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>گله فعالی نیست</div>;
-              if (readyFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', padding: 10, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}>⛔ هیچ گله آماده‌ای نیست</div>;
+              if (readyFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', padding: 10, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={14} /> هیچ گله آماده‌ای نیست</span></div>;
               return (
                 <SmartSelect
                   value={currentRow.flockId}
@@ -293,7 +294,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </Field>
         )}
 
-        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 6, borderTop: '1px dashed var(--border)' }}>📅 زمان</div>
+        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 6, borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="calendar" size={15} /> زمان</span></div>
         <Grid2>
           <Field label="تاریخ ورود" required>
             <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder="انتخاب تاریخ" autoToday />
@@ -348,10 +349,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         )}
 
         <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-          <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}>🥚 مشخصات تخم</div>
+          <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="egg" size={15} /> مشخصات تخم</span></div>
           <Grid2>
             <Field label="پرنده" required>
-              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => ({ value: c.id, label: c.name, icon: ['chicken', 'duck', 'turkey', 'quail'].includes(c.kind || c.id) ? (c.kind || c.id) : 'chicken' }))} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
+              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => { const n = String(c.name || ''); const bIcon = c.icon || (/اردک/i.test(n) ? 'duck' : /بوقلمون/i.test(n) ? 'turkey' : /بلدرچین/i.test(n) ? 'quail' : /غاز/i.test(n) ? 'goose' : 'chicken'); return { value: c.id, label: c.name, icon: bIcon }; })} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
             </Field>
             <Field label="نژاد">
               <SmartSelect
@@ -374,10 +375,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
   {sourceLinked && (
     <div style={{ padding: '6px 10px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginBottom: 6 }}>
-      🔒 این ردیف از فاکتور خرید اومده — برای تغییر، فاکتور را ویرایش کنید
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="lock" size={14} /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
     </div>
   )}
-  <Field label={sourceLinked ? <span>تعداد تخم <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'تعداد تخم'} required>
+  <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="lock" size={12} /></span> : 'تعداد تخم'} required>
                 <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit="عدد" min={0} max={999999} disabled={sourceLinked} />
               </Field>
               <FieldHint
@@ -406,7 +407,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             const inRange = pct >= 11 && pct <= 13;
             return (
               <div style={{ padding: 'var(--pad-tight)', background: inRange ? 'var(--input-bg)' : 'var(--warn-soft)', border: '1px solid ' + (inRange ? 'var(--border)' : 'var(--warn)'), borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 700, color: inRange ? 'var(--text)' : 'var(--warn)' }}>
-                {inRange ? '✅' : '⚠️'} کاهش وزن: {fmt.num(pct)}٪ (هدف استاندارد: ۱۱-۱۳٪)
+                {inRange ? <OptionIcon icon="equip_healthy" size={14} /> : <OptionIcon icon="alert_important" size={14} />} کاهش وزن: {fmt.num(pct)}٪ (هدف استاندارد: ۱۱-۱۳٪)
               </div>
             );
           })()}
@@ -414,22 +415,22 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             if (!currentRow.count.trim()) return null;
             const cnt = parseInt(toEn(currentRow.count)) || 0;
             if (cnt <= 0) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}>❌ تعداد باید بیشتر از صفر باشد</div>;
+              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={14} /> تعداد باید بیشتر از صفر باشد</span></div>;
             }
             if (!liveUsage) return null;
             if (liveUsage.percent > 100) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}>🔴 بیشتر از ظرفیت — {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>;
+              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_broken" size={14} /> بیشتر از ظرفیت —</span> {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>;
             }
             if (liveUsage.percent > 90) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}>🟡 نزدیک به ظرفیت — باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
+              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={14} /> نزدیک به ظرفیت —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
             }
-            return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}>✅ قابل قبول — باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
+            return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_healthy" size={14} /> قابل قبول —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
           })()}
         </div>
 
         {(currentRow.dealType === 'purchase' || currentRow.dealType === 'partnership') && (
           <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-            <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}>💰 مالی</div>
+            <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> مالی</span></div>
             <Grid2>
               <Field label="قیمت هر تخم">
                 <MoneyField placeholder="۰" value={currentRow.unitPrice} onChange={e => setCurrentRow(f => ({ ...f, unitPrice: e.target.value }))} />
@@ -457,7 +458,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
 
         <div style={{ display: 'flex', gap: 6 }}>
           <Btn full onClick={addRowToList}>
-            {editingRowId ? '💾 به‌روزرسانی ردیف' : '➕ افزودن به لیست'}
+            {editingRowId ? 'به‌روزرسانی ردیف' : '+ افزودن به لیست'}
           </Btn>
           {editingRowId && <Btn onClick={resetCurrentRow}>لغو</Btn>}
         </div>

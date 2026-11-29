@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- بدنه مخزن/سطل اسقاط -->
+  <path d="M32 38 L96 38 L88 108 C87 112 84 114 80 114 L48 114 C44 114 41 112 40 108 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="24" y="26" width="80" height="12" rx="5" fill="#64748b" stroke="#1e293b" stroke-width="4.5"/>
+  <path d="M52 26 L52 18 L76 18 L76 26" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- نشان ضربدر اسقاط -->
+  <path d="M50 58 L78 86 M78 58 L50 86" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+</svg>

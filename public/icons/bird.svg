@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- بال عقبی -->
+  <path d="M56 54 C46 30 28 22 18 26 C28 38 36 52 44 62 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- بدنه پرنده مینیمال در حال پرواز -->
+  <path d="M22 86 C42 94 74 92 94 70 C102 60 104 48 98 40 C92 34 82 36 76 44 C64 58 46 68 22 72 L32 80 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- بال جلویی کشیده -->
+  <path d="M68 58 C62 32 42 18 26 20 C38 36 46 52 54 66 Z" fill="#7dd3fc" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- منقار و چشم -->
+  <polygon points="100,44 114,48 100,54" fill="#facc15" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="91" cy="46" r="3" fill="#1e293b"/>
+</svg>

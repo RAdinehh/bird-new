@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- زونکن بایگانی -->
+  <rect x="24" y="18" width="36" height="92" rx="6" fill="#6366f1" stroke="#1e293b" stroke-width="4.5"/>
+  <rect x="32" y="30" width="20" height="16" rx="3" fill="#e0e7ff" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="42" cy="92" r="6" fill="#e0e7ff" stroke="#1e293b" stroke-width="3"/>
+
+  <rect x="64" y="24" width="40" height="86" rx="6" fill="#818cf8" stroke="#1e293b" stroke-width="4.5"/>
+  <rect x="74" y="36" width="20" height="16" rx="3" fill="#e0e7ff" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="84" cy="92" r="6" fill="#e0e7ff" stroke="#1e293b" stroke-width="3"/>
+</svg>

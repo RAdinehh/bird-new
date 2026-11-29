@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
  * IdentitySection.tsx — گروه ۱: شناسه نژاد
  *
@@ -26,7 +27,7 @@ export default function IdentitySection({ std, def, updateBird, overrides, setOv
       icon="daily_log"
       title="شناسه نژاد"
       help={HELP.set.standards.identity}
-      subtitle={changed ? '🔸 تغییر یافته' : `${std.nameFa} • ${std.birdName}`}
+      subtitle={changed ? 'تغییر یافته' : `${std.nameFa} • ${std.birdName}`}
       exclusiveGroup="std-sections"
       persist={false}
       tone="info"

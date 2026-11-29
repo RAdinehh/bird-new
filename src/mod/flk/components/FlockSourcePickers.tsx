@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockSourcePickers.tsx — انتخاب فاکتور خرید / هچ
  */
@@ -24,7 +25,7 @@ export default function FlockSourcePickers({ form, setForm, onOpenInvoicePicker,
   const contact = inv ? contacts.find((c: any) => c.id === (inv as any).partyId || c.id === (inv as any).supplierId) : null;
   
   const invoiceLabel = form.sourceInvoiceId
-    ? (contact ? `📄 فاکتور ${contact.name}` : (inv ? `📄 فاکتور ${(inv as any).date || ''}` : `📄 فاکتور ${form.sourceInvoiceId.slice(0, 8)}`))
+    ? (contact ? `فاکتور ${contact.name}` : (inv ? `فاکتور ${(inv as any).date || ''}` : `فاکتور ${form.sourceInvoiceId.slice(0, 8)}`))
     : '— انتخاب از فاکتور —';
 
   return (
@@ -115,7 +116,7 @@ export default function FlockSourcePickers({ form, setForm, onOpenInvoicePicker,
               }}
             >
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {form.hatchId ? '🐣 هچ ' + fmt.date(form.hatchDate || '') : '— انتخاب از هچ —'}
+                {form.hatchId ? 'هچ ' + fmt.date(form.hatchDate || '') : '— انتخاب از هچ —'}
               </span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--dim)" strokeWidth="2.5">
                 <path d="m6 9 6 6 6-6"/>

@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from './store';
 import { getWhsItemIcon } from './helpers';
 import { useFormat } from '../../shr/units/useFormat';
@@ -475,7 +476,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           cursor: 'pointer',
         }}
       >
-        {showArchived ? '📦 مخفی کردن آرشیو' : '📦 نمایش آرشیو'}
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={14} /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
       </button>
     </div>
     {list.filter(it => showArchived || !it.archived).length === 0 ? (

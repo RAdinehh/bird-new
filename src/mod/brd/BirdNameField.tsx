@@ -11,6 +11,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AutocompleteSheet, { type AutoOption } from '../../shr/components/AutocompleteSheet';
 import { Btn, BtnRow, Modal } from '../../shr/components/ui';
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { DEFAULT_SPECIES, type Species } from './species';
 import { useSet } from '../set/store';
 import { getMasterPath } from './data-ownership';
@@ -115,7 +116,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ fontSize: '2em', marginBottom: 8 }}>⚠️</div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={34} /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → پیکربندی → استانداردها

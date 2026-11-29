@@ -107,7 +107,7 @@ export default function EquipmentCard({ nav }: Props) {
           color: 'var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          🔴 {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={15} /> {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید</span>
         </div>
       )}
 

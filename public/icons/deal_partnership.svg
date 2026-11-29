@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="cuffBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="cuffGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="handYellowBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="handYellowFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- آستین چپ (آبی) -->
+  <path d="M6 46 L24 34 L38 66 L18 78 Z" fill="url(#cuffBlue)"/>
+  <circle cx="19" cy="67" r="2.8" fill="#DBEAFE"/>
+
+  <!-- آستین راست (سبز) -->
+  <path d="M122 46 L104 34 L90 66 L110 78 Z" fill="url(#cuffGreen)"/>
+  <circle cx="109" cy="67" r="2.8" fill="#D1FAE5"/>
+
+  <!-- دست پشتی (زرد طلایی - از راست به چپ) -->
+  <path d="M98 40 L72 34 C65 32, 58 34, 53 39 L41 51 C38 54, 39 59, 43 61 C47 63, 52 61, 55 58 L64 50 L92 73 L100 62 Z"
+        fill="url(#handYellowBack)" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- دست جلویی (زرد ایموجی - از چپ به راست) -->
+  <path d="M28 40 L52 36 L60 44 L51 54 C46 59, 48 66, 55 66 C59 66, 62 64, 65 61 L69 57 L93 77 C96 80, 96 85, 92 88 C89 90, 85 90, 82 88 L85 91 C88 94, 87 99, 83 101 C80 103, 76 102, 73 99 L75 101 C78 104, 77 109, 73 111 C70 112, 66 111, 63 108 L34 80 L23 68 Z"
+        fill="url(#handYellowFront)" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- خطوط تفکیک انگشتان دست راست -->
+  <path d="M72 78 L84 89 M65 86 L76 97 M58 94 L67 103" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- چهار انگشت دست چپ در پایین (زرد ایموجی و کاملاً مجزا) -->
+  <rect x="33" y="79" width="16" height="8" rx="4" transform="rotate(-42 33 79)" fill="#FDE047" stroke="#B45309" stroke-width="2.2"/>
+  <rect x="40" y="86" width="17" height="8" rx="4" transform="rotate(-42 40 86)" fill="#FDE047" stroke="#B45309" stroke-width="2.2"/>
+  <rect x="48" y="93" width="16" height="8" rx="4" transform="rotate(-42 48 93)" fill="#FDE047" stroke="#B45309" stroke-width="2.2"/>
+  <rect x="56" y="99" width="14" height="7.5" rx="3.75" transform="rotate(-42 56 99)" fill="#FDE047" stroke="#B45309" stroke-width="2.2"/>
+</svg>

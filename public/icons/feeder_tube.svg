@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- لوله انتقال دان افقی در بالا -->
+  <rect x="14" y="18" width="100" height="16" rx="6" fill="#e2e8f0" stroke="#1e293b" stroke-width="4.5"/>
+  <!-- لوله عمودی ریزش دان -->
+  <rect x="56" y="34" width="16" height="34" fill="#f8fafc" stroke="#1e293b" stroke-width="4.5"/>
+  <!-- قیف و بشقاب دانخوری پایین -->
+  <ellipse cx="64" cy="98" rx="46" ry="15" fill="#dc2626" stroke="#1e293b" stroke-width="5"/>
+  <path d="M46 66 L82 66 L98 92 C86 99 42 99 30 92 Z" fill="#facc15" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="64" y1="74" x2="64" y2="96" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>
+</svg>

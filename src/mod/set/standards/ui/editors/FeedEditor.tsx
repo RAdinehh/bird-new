@@ -25,26 +25,26 @@ export function FeedEditor({
         >
           <FieldsGrid>
             <CompactField
-              label="🌾 دان"
+              label="دان"
               value={r.feedG}
               onChange={v => update(i, { feedG: v ?? 0 })}
               unit="گرم"
             />
             <CompactField
-              label="💧 آب"
+              label="آب"
               value={r.waterMl}
               onChange={v => update(i, { waterMl: v ?? 0 })}
               unit="ml"
             />
             <CompactField
               decimals={2}
-          label="🥩 پروتئین"
+          label="پروتئین"
               value={r.proteinPct ?? null}
               onChange={v => update(i, { proteinPct: v ?? undefined })}
               unit="٪"
             />
             <CompactField
-              label="⚡ انرژی"
+              label="انرژی"
               value={r.energyKcal ?? null}
               onChange={v => update(i, { energyKcal: v ?? undefined })}
               unit="kcal"

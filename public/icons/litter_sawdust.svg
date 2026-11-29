@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- تپه پودر نرم خاک‌اره -->
+  <path d="M16 102 C28 66 48 56 64 56 C80 56 100 66 112 102 Z" fill="#eab308" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="50" cy="80" r="3" fill="#854d0e"/>
+  <circle cx="66" cy="72" r="3" fill="#854d0e"/>
+  <circle cx="78" cy="84" r="3" fill="#854d0e"/>
+  <circle cx="60" cy="90" r="3" fill="#854d0e"/>
+  <!-- اره کوچک بالا برای تشخیص فوری خاک‌اره -->
+  <path d="M36 36 L86 22 L90 36 L40 46 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="84" y="18" width="16" height="22" rx="5" transform="rotate(-14 92 29)" fill="#dc2626" stroke="#1e293b" stroke-width="4"/>
+</svg>

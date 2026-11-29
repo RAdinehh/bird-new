@@ -1051,7 +1051,7 @@ function LogsArchiveTab({
                   finally { setBusy(null); }
                 }}
               >
-                {isBusy ? '…' : '🔄 بازگردانی همه'}
+                {isBusy ? '…' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={15} /> بازگردانی همه</span>}
               </Btn>
             </div>
 

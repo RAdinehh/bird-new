@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
 /**
@@ -75,10 +76,10 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="📄 انتخاب فاکتور خرید پرنده">
+    <Modal open={open} onClose={onClose} title="انتخاب فاکتور خرید پرنده">
       {birdInvoices.length === 0 ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-base)' }}>
-          <div style={{ fontSize: 48, marginBottom: 8 }}>📄</div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="deal_consignment" size={44} /></div>
           <div>هیچ فاکتور خرید پرنده‌ای پیدا نشد</div>
           <div style={{ fontSize: 'var(--fs-sm)', marginTop: 4, opacity: 0.7 }}>ابتدا از بخش معاملات، فاکتور خرید پرنده ثبت کنید</div>
         </div>
@@ -131,7 +132,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
                 {/* ردیف ۲: نوع پرنده + نژاد + شماره فاکتور */}
                 <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                   <span style={{ color: 'var(--text)', fontWeight: 600 }}>
-                    {isChick ? '🐣' : '🐔'} {birdName || '—'}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="bird" size={16} />{birdName || '—'}</span>
                   </span>
                   {breedName && <span>· {breedName}</span>}
                   {inv.number && <span>· #{inv.number}</span>}

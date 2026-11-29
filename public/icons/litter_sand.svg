@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- دپوی مخروطی ماسه ساختمانی/بادی -->
+  <path d="M12 104 L60 28 C62 24 66 24 68 28 L116 104 Z" fill="#d6d3d1" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- سایه یک طرف مخروط ماسه -->
+  <path d="M64 26 L68 102 L113 102 Z" fill="#a8a29e"/>
+  <!-- خط کانتور بیرونی مجدد برای تمیزی لبه -->
+  <path d="M12 104 L60 28 C62 24 66 24 68 28 L116 104 Z" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- بافت ریزدانه‌های شن و ماسه -->
+  <circle cx="48" cy="72" r="2.5" fill="#57534e"/>
+  <circle cx="58" cy="56" r="2.5" fill="#57534e"/>
+  <circle cx="40" cy="88" r="2.5" fill="#57534e"/>
+  <circle cx="56" cy="84" r="2.5" fill="#57534e"/>
+  <circle cx="76" cy="68" r="2.5" fill="#44403c"/>
+  <circle cx="84" cy="86" r="2.5" fill="#44403c"/>
+  <circle cx="72" cy="92" r="2.5" fill="#44403c"/>
+</svg>

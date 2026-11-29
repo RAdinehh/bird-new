@@ -96,9 +96,9 @@ export const LEVEL_LABEL: Record<AlertLevel, string> = {
 };
 
 export const LEVEL_ICON: Record<AlertLevel, string> = {
-  critical: '🔴',
-  important: '🟡',
-  info: '🔵'
+  critical: 'alert_critical',
+  important: 'alert_important',
+  info: 'alert_info'
 };
 
 export const LEVEL_COLOR: Record<AlertLevel, string> = {

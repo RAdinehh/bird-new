@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlocksModal.tsx — فرم افزودن/ویرایش گله
  */
@@ -94,7 +95,7 @@ export default function FlocksModal(props: FlocksModalProps) {
       const wantRestore = await showConfirmAsync(
         'گله آرشیو شده یافت شد',
         `از فاکتور ${inv.number || inv.id} قبلاً گله‌ای به نام «${linkedFlock.name}» ساخته شده که در آرشیو است. آیا می‌خواهید آن گله را بازیابی کنید یا یک گله جدید بسازید؟`,
-        { confirmText: '♻️ بازیابی گله قبلی', cancelText: '➕ ساخت گله جدید' }
+        { confirmText: 'بازیابی گله قبلی', cancelText: '+ ساخت گله جدید' }
       );
       if (wantRestore) {
         useFlk.getState().restore(linkedFlock.id);
@@ -146,7 +147,7 @@ export default function FlocksModal(props: FlocksModalProps) {
       footer={
         <BtnRow>
           {form.id && form.status === 'archived' && onRestore && (
-            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}>📦 بازگردانی</Btn>
+            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={14} /> بازگردانی</span></Btn>
           )}
           {form.id && form.status !== 'archived' && onArchive && (
             <Btn onClick={onArchive}>آرشیو</Btn>
@@ -156,7 +157,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </BtnRow>
       }
     >
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}>🏷 هویت</div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="tag" size={15} /> هویت</span></div>
       <Grid2>
   <Field label="نام گله" required error={showError('name')} onTouch={() => markTouched('name')}>
     <Input
@@ -227,9 +228,9 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <FlockDealSection form={form} setForm={setForm} showError={showError} markTouched={markTouched} />
 
-            <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}>🐔 پرنده و نژاد</div>
+            <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chicken" size={15} /> پرنده و نژاد</span></div>
       <Grid2>
-        <Field label={isSourceLinked ? <span>🔒 پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={12} /> پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
             value={form.birdId}
             onChange={v => !isSourceLinked && setForm(f => ({ ...f, birdId: v, breedId: '' }))}
@@ -243,7 +244,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             disabled={isSourceLinked}
           />
         </Field>
-        <Field label={isSourceLinked ? <span>🔒 نژاد</span> : "نژاد"} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={12} /> نژاد</span> : "نژاد"} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
           {form.breedKind === 'mixed' ? (
             <Input
               value={form.breedLabel || ''}
@@ -307,7 +308,7 @@ export default function FlocksModal(props: FlocksModalProps) {
           </div>
         )}
 
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}>📍 مکان</div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={15} /> مکان</span></div>
       <Grid2>
         <Field label="سالن (اختیاری)" hint="قابل تخصیص بعداً" error={showError('hallId')} onTouch={() => markTouched('hallId')}>
           <SmartSelect
@@ -334,7 +335,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </Field>
       </Grid2>
 
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}>📊 تعداد</div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /> تعداد</span></div>
 
       {(form.type === 'layer' || form.type === 'breeder') && (
         <Grid2>
@@ -377,7 +378,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <Grid2>
         <Field
-          label={isSourceLinked ? <span>تعداد اولیه <span style={{ fontSize: 10, color: 'var(--warn)' }}>🔒</span></span> : 'تعداد اولیه'}
+          label={isSourceLinked ? <span>تعداد اولیه <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تعداد اولیه'}
           required
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined}
           error={showError('initialCount')}

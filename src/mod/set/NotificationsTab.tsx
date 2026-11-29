@@ -34,19 +34,19 @@ export default function NotificationsTab() {
         tone="accent"
       >
         <ToggleRow
-          label="🔴 بحرانی"
+          label="بحرانی"
           sub="دما، تلفات بالا، آتش"
           value={al.critical}
           onChange={() => s.updateSection('alerts', { critical: !al.critical })}
         />
         <ToggleRow
-          label="🟡 مهم"
+          label="مهم"
           sub="واکسن، موجودی، سرسید"
           value={al.important}
           onChange={() => s.updateSection('alerts', { important: !al.important })}
         />
         <ToggleRow
-          label="🔵 اطلاعاتی"
+          label="اطلاعاتی"
           sub="پایان بچ، یادآورها"
           value={al.info}
           onChange={() => s.updateSection('alerts', { info: !al.info })}

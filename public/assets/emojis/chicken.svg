@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M36 30 C32 16 42 12 46 22 C50 12 60 13 58 24 C64 16 72 20 66 30 Z" fill="#EF4444" stroke="#991B1B" stroke-width="3.5"/>
-    <path d="M32 50 C26 56 28 66 36 64 C40 62 40 54 36 50 Z" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
-    <polygon points="30,38 14,44 30,50" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
-    <path d="M32 38 C32 26 54 24 62 36 C68 46 78 50 92 44 C102 38 112 28 114 38 C116 48 108 58 114 64 C106 72 98 70 96 82 C92 98 76 104 58 104 C38 104 28 90 30 70 C31 58 32 48 32 38 Z" fill="#F59E0B" stroke="#92400E" stroke-width="4.5"/>
-    <path d="M52 64 C66 60 80 68 78 82 C76 92 60 92 50 82 Z" fill="#D97706" stroke="#92400E" stroke-width="3.5"/>
-    <circle cx="43" cy="38" r="4" fill="#0F172A"/>
-    <circle cx="41.8" cy="36.8" r="1.2" fill="#FFFFFF"/>
-    <path d="M54 104 L54 116 M46 116 L62 116 M72 103 L72 116 M64 116 L80 116" fill="none" stroke="#B45309" stroke-width="4"/>
+  <g transform="translate(128, 0) scale(-1, 1)">
+    <!-- تاج قرمز -->
+    <path d="M68 26 C68 16 78 14 82 22 C86 14 96 16 94 26 C98 22 104 28 98 34 L72 34 Z" fill="#ef4444" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- دم و بدنه منحنی مدرن -->
+    <path d="M22 50 C20 38 30 34 38 44 C44 52 54 54 64 46 C70 40 72 32 82 32 C94 32 102 42 100 54 C98 78 78 96 54 96 C34 96 20 80 22 50 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+    <!-- بال منحنی -->
+    <path d="M46 64 C56 58 72 62 74 74 C66 82 50 80 46 64 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+    <!-- منقار و ریش -->
+    <polygon points="100,44 114,48 100,54" fill="#facc15" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="96" cy="58" r="5" fill="#ef4444" stroke="#1e293b" stroke-width="3.5"/>
+    <circle cx="88" cy="44" r="3" fill="#1e293b"/>
+    <!-- پاها -->
+    <path d="M54 96 L54 112 M46 112 L62 112 M72 94 L72 112 M64 112 L80 112" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
   </g>
 </svg>

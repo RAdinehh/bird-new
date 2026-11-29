@@ -16,10 +16,10 @@ export interface KindInfo {
 
 export const KIND_MAP: Record<string, KindInfo> = {
   chicken: { emoji: 'chicken', label: 'مرغ' },
-  duck:    { emoji: '🦆', label: 'اردک' },
-  turkey:  { emoji: '🦃', label: 'بوقلمون' },
+  duck:    { emoji: 'duck', label: 'اردک' },
+  turkey:  { emoji: 'turkey', label: 'بوقلمون' },
   quail:   { emoji: 'quail', label: 'بلدرچین' },
-  goose:   { emoji: '🦢', label: 'غاز' },
+  goose:   { emoji: 'goose', label: 'غاز' },
 };
 
 export function getKindInfo(kind?: string): KindInfo {
@@ -35,11 +35,11 @@ export interface PurposeInfo {
 }
 
 export const PURPOSE_MAP: Record<string, PurposeInfo> = {
-  broiler:    { emoji: '🥩', label: 'گوشتی',    tone: 'green' },
-  layer:      { emoji: '🥚', label: 'تخم‌گذار', tone: 'green' },
-  breeder:    { emoji: '🐓', label: 'مادر',     tone: 'purple' },
-  dual:       { emoji: '🥚🥩', label: 'دو منظوره', tone: 'green' },
-  ornamental: { emoji: '🦚', label: 'تزئینی',   tone: 'amber' },
+  broiler:    { emoji: 'farm_broiler', label: 'گوشتی',    tone: 'green' },
+  layer:      { emoji: 'egg', label: 'تخم‌گذار', tone: 'green' },
+  breeder:    { emoji: 'farm_breeder', label: 'مادر',     tone: 'purple' },
+  dual:       { emoji: 'farm_mixed', label: 'دو منظوره', tone: 'green' },
+  ornamental: { emoji: 'bird', label: 'تزئینی',   tone: 'amber' },
 };
 
 export function getPurposeInfo(purpose?: string): PurposeInfo | null {
@@ -55,9 +55,9 @@ export interface CategoryInfo {
 }
 
 export const CATEGORY_MAP: Record<string, CategoryInfo> = {
-  native:     { emoji: '🌾', label: 'بومی',    tone: 'amber' },
-  industrial: { emoji: '🏭', label: 'صنعتی',   tone: 'blue' },
-  fancy:      { emoji: '🦚', label: 'تزئینی',  tone: 'amber' },
+  native:     { emoji: 'wheat', label: 'بومی',    tone: 'amber' },
+  industrial: { emoji: 'hall', label: 'صنعتی',   tone: 'blue' },
+  fancy:      { emoji: 'bird', label: 'تزئینی',  tone: 'amber' },
 };
 
 export function getCategoryInfo(category?: string): CategoryInfo | null {

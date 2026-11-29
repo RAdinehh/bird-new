@@ -1,11 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 98 C26 68 52 54 66 54 C82 54 104 70 112 98 Z" fill="#E6C280" stroke="#78552B" stroke-width="4"/>
-    <path d="M24 94 C44 82 82 82 104 94" fill="none" stroke="#C49A52" stroke-width="3.5"/>
-    <circle cx="44" cy="78" r="2" fill="#78552B"/>
-    <circle cx="64" cy="68" r="2" fill="#78552B"/>
-    <circle cx="84" cy="78" r="2" fill="#78552B"/>
-    <circle cx="54" cy="88" r="2" fill="#78552B"/>
-    <circle cx="74" cy="88" r="2" fill="#78552B"/>
-  </g>
+  <!-- دپوی مخروطی ماسه ساختمانی/بادی -->
+  <path d="M12 104 L60 28 C62 24 66 24 68 28 L116 104 Z" fill="#d6d3d1" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- سایه یک طرف مخروط ماسه -->
+  <path d="M64 26 L68 102 L113 102 Z" fill="#a8a29e"/>
+  <!-- خط کانتور بیرونی مجدد برای تمیزی لبه -->
+  <path d="M12 104 L60 28 C62 24 66 24 68 28 L116 104 Z" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- بافت ریزدانه‌های شن و ماسه -->
+  <circle cx="48" cy="72" r="2.5" fill="#57534e"/>
+  <circle cx="58" cy="56" r="2.5" fill="#57534e"/>
+  <circle cx="40" cy="88" r="2.5" fill="#57534e"/>
+  <circle cx="56" cy="84" r="2.5" fill="#57534e"/>
+  <circle cx="76" cy="68" r="2.5" fill="#44403c"/>
+  <circle cx="84" cy="86" r="2.5" fill="#44403c"/>
+  <circle cx="72" cy="92" r="2.5" fill="#44403c"/>
 </svg>

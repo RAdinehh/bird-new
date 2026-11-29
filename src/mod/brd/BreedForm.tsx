@@ -278,11 +278,11 @@ export default function BreedForm({
       {std && (
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
-            {std.production?.eggsPerYear && <div>🥚 {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div>📅 روز {fmt.day(std.biology.layingStartDay)}</div>}
-            {std.production?.peakLayingPct && <div>📊 اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
-            {std.production?.fertilityPct && <div>🐣 باروری {fmt.num(std.production.fertilityPct)}٪</div>}
-            {std.production?.hatchabilityPct && <div>🐣 هچ {fmt.num(std.production.hatchabilityPct)}٪</div>}
+            {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={15} /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
+            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={15} /> روز {fmt.day(std.biology.layingStartDay)}</div>}
+            {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={15} /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
+            {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={15} /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
+            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={15} /> هچ {fmt.num(std.production.hatchabilityPct)}٪</div>}
           </div>
           </StandardInfoBox>
         )}

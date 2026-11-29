@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from '../store';
 import { getSmartFeedIcon, type AppIconKey } from '../../../shr/icons/AppIcons';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -72,7 +73,7 @@ export default function FormulaFormModal(props: Props) {
     </Grid2>
 
     <SectionTitle>
-     🌾 مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪
+     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={16} /> مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪</span>
     </SectionTitle>
 
     {total !== 100 && form.lines.length > 0 ? (
@@ -86,12 +87,12 @@ export default function FormulaFormModal(props: Props) {
       fontWeight: 700,
       textAlign: 'center'
      }}>
-      {total > 100 ? '❌ مجموع بیشتر از ۱۰۰ است' : '⚠ مجموع باید ۱۰۰ باشد'}
+      {total > 100 ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_critical" size={14} /> مجموع بیشتر از ۱۰۰ است</span> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> مجموع باید ۱۰۰ باشد</span>}
      </div>
     ) : null}
 
     {form.lines.length > 1 ? (
-     <Btn full onClick={autoBalance}>⚖ تقسیم مساوی (کمک)</Btn>
+     <Btn full onClick={autoBalance}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="scale" size={15} /> تقسیم مساوی (کمک)</span></Btn>
     ) : null}
      {form.lines.map((line, idx) => {
       const ing = ingredients.find(x => x.id === line.ingredientId);
@@ -139,10 +140,10 @@ export default function FormulaFormModal(props: Props) {
           </div>
          </div>
          {ing.maxPercent > 0 && line.percent > ing.maxPercent ? (
-          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)' }}>⚠ حداکثر {fmt.num(ing.maxPercent)}٪ برای این ماده</div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={13} /> حداکثر {fmt.num(ing.maxPercent)}٪ برای این ماده</div>
          ) : null}
          {ing.minPercent > 0 && line.percent < ing.minPercent && line.percent > 0 ? (
-          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)' }}>⚠ حداقل {fmt.num(ing.minPercent)}٪ برای این ماده</div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={13} /> حداقل {fmt.num(ing.minPercent)}٪ برای این ماده</div>
          ) : null}
          </>
         )}
@@ -152,7 +153,7 @@ export default function FormulaFormModal(props: Props) {
 
     <Btn full onClick={addLine}>+ افزودن ماده</Btn>
 
-    <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📊</span> مواد مغذی محاسبه‌شده</SectionTitle>
+    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={16} /> مواد مغذی محاسبه‌شده</span></SectionTitle>
     <Grid2>
      <NutrientRow l="پروتئین" value={nutrients.protein} target={selectedReq ? selectedReq.protein : undefined} unit="٪" />
      <NutrientRow l="انرژی" value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
@@ -170,12 +171,12 @@ export default function FormulaFormModal(props: Props) {
      <div style={{ display: 'flex', justifyContent: 'space-between',
        fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)',
        color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
-      <span><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>💰</span> هزینه هر کیلوگرم:</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه هر کیلوگرم:</span>
       <span>{fmt.money(nutrients.price)} ت</span>
      </div>
     ) : null}
 
-    <SectionTitle>⚙ وضعیت</SectionTitle>
+    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={16} /> وضعیت</span></SectionTitle>
     <Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value as 'draft' | 'active' | 'archived' })}>
      <option value="draft">پیش‌نویس</option>
      <option value="active">فعال</option>

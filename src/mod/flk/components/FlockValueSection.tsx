@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { useFlockValue, KIND_LABEL } from '../../../shr/hooks/useFlockValue';
 import QuickPricesModal from '../../../shr/components/QuickPricesModal';
@@ -31,7 +32,7 @@ export default function FlockValueSection({ flock }: Props) {
   const header = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
       <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'flex', alignItems: 'center', gap: 2 }}>
-        📊 ارزش روز گله
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /> ارزش روز گله</span>
         <HelpIcon text={HELP.flk.flockValue} />
       </div>
       <button
@@ -52,7 +53,7 @@ export default function FlockValueSection({ flock }: Props) {
           fontFamily: 'inherit',
           padding: 0,
         }}
-      >✏️</button>
+      ><OptionIcon icon="gear_config" size={14} /></button>
     </div>
   );
 
@@ -69,9 +70,9 @@ export default function FlockValueSection({ flock }: Props) {
           color: (result.reason || '').includes('نامشخص') || (result.reason || '').includes('نژاد') ? 'var(--warn)' : 'var(--muted)',
         }}>
           {(result.reason || '').includes('نامشخص') || (result.reason || '').includes('نژاد')
-            ? `⚠️ ${result.reason}`
+            ? result.reason
             : result.reason === 'قیمت تعریف نشده'
-              ? `قیمت «${KIND_LABEL[result.kind] || 'پرنده'}» تعریف نشده — روی ✏️ بزنید`
+              ? `قیمت «${KIND_LABEL[result.kind] || 'پرنده'}» تعریف نشده — روی دکمه ویرایش بزنید`
               : (result.reason || 'نامشخص')}
         </div>
         <QuickPricesModal

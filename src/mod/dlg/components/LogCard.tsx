@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { createElement } from "react";
 /**
  * LogCard.tsx — کارت نمایش یک ثبت روزانه
@@ -172,10 +173,10 @@ export default function LogCard(props: LogCardProps) {
       isOpen={isOpen} onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${flock?.name || 'لاگ'}»`} />}
       stats={<>
-        {l.temperature !== null && <span>🌡 {fmt.num(l.temperature)}°</span>}
-        {l.humidity !== null && <span>💧 {fmt.num(l.humidity)}٪</span>}
-        {l.feedDelivered !== null && <span>🌾 {fmt.num(l.feedDelivered)} کیلوگرم</span>}
-        {l.waterAmount !== null && <span>💧 {fmt.num(l.waterAmount)} لیتر</span>}
+        {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="temp" size={13} /> {fmt.num(l.temperature)}°</span>}
+        {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={13} /> {fmt.num(l.humidity)}٪</span>}
+        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={13} /> {fmt.num(l.feedDelivered)} کیلوگرم</span>}
+        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={13} /> {fmt.num(l.waterAmount)} لیتر</span>}
       </>}
     >
  {flock ? <Row l="گله"v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}

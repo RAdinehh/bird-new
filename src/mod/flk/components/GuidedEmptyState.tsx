@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useNavigate } from 'react-router-dom';
 
 interface Props {
@@ -9,7 +10,7 @@ export default function GuidedEmptyState({ onManualAdd }: Props) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 'var(--sp-3)', textAlign: 'center', width: '100%' }}>
-      <div style={{ fontSize: 36, marginBottom: 'var(--sp-1)', lineHeight: 1 }} aria-hidden="true">🐔</div>
+      <div style={{ marginBottom: 'var(--sp-1)' }}><OptionIcon icon="chicken" size={34} /></div>
       <h2 style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', marginBottom: 'var(--sp-1)' }}>
         هنوز گله‌ای ندارید
       </h2>
@@ -32,7 +33,7 @@ export default function GuidedEmptyState({ onManualAdd }: Props) {
             cursor: 'pointer', textAlign: 'right', width: '100%', fontFamily: 'inherit'
           }}
         >
-          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} aria-hidden="true">🛒</div>
+          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} ><OptionIcon icon="invoice" size={18} /></div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 600, color: 'var(--text)' }}>از معاملات (خرید)</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.5 }}>تعداد، قیمت و تاریخ خودکار پر می‌شود</div>
@@ -54,7 +55,7 @@ export default function GuidedEmptyState({ onManualAdd }: Props) {
             cursor: 'pointer', textAlign: 'right', width: '100%', fontFamily: 'inherit'
           }}
         >
-          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} aria-hidden="true">🥚</div>
+          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} ><OptionIcon icon="egg" size={18} /></div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 600, color: 'var(--text)' }}>از جوجه‌کشی</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.5 }}>انتقال خودکار جوجه‌های هچ‌شده</div>
@@ -76,7 +77,7 @@ export default function GuidedEmptyState({ onManualAdd }: Props) {
             cursor: 'pointer', textAlign: 'right', width: '100%', fontFamily: 'inherit'
           }}
         >
-          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} aria-hidden="true">✏️</div>
+          <div style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, flexShrink: 0 }} ><OptionIcon icon="gear_config" size={18} /></div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 600, color: 'var(--text)' }}>ایجاد دستی</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.5 }}>بدون اتصال به فاکتور یا جوجه‌کشی</div>

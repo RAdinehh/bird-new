@@ -23,6 +23,7 @@ import DialogHost from './shr/components/DialogHost';
 import ToastHost from './shr/components/ToastHost';
 import AppRouter from './cor/router/AppRouter';
 import { useKeyboard } from './shr/hooks/useKeyboard';
+import { OptionIcon } from './shr/components/OptionIcon';
 import { useKeyboardSafeFocus } from './shr/hooks/useKeyboardSafeFocus';
 import { useAutoBackup } from './shr/hooks/useAutoBackup';
 import OnboardingModal from './shr/components/OnboardingModal';
@@ -88,7 +89,7 @@ function LoadingScreen() {
       gap: 16,
       padding: 24,
     }}>
-      <div style={{ fontSize: 48 }}>🐔</div>
+      <div><OptionIcon icon="chicken" size={52} /></div>
       <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--text)' }}>
         مدیریت مرغداری
       </div>

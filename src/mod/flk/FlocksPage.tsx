@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * FlocksPage — گله‌ها (carousel tabs مثل hal)
  */
@@ -261,7 +262,7 @@ export default function FlocksPage() {
                   borderRadius: 'var(--r-sm)',
                   fontFamily: 'inherit',
                 }}
-              >🩺</button>
+              ><OptionIcon icon="meds" size={18} /></button>
             )}
             <button
               type="button"
@@ -278,7 +279,7 @@ export default function FlocksPage() {
                 borderRadius: 'var(--r-sm)',
                 fontFamily: 'inherit',
               }}
-            >📁</button>
+            ><OptionIcon icon="folder" size={18} /></button>
           </>
         }
       />

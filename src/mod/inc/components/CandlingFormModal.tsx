@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CandlingFormModal.tsx — فرم ثبت/ویرایش کندلینگ
  *
@@ -79,7 +80,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title={editingId ? '✏️ ویرایش کندلینگ' : '🔍 ثبت کندلینگ'}
+      title={editingId ? 'ویرایش کندلینگ' : 'ثبت کندلینگ'}
       footer={
         <BtnRow>
           <Btn
@@ -94,7 +95,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       }
     >
       <SectionTitle>
-        <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📅</span>
+        <OptionIcon icon="calendar" size={14} />
         {' '}زمان‌بندی
       </SectionTitle>
 
@@ -107,7 +108,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           color: 'var(--accent)', fontWeight: 700,
           display: 'flex', justifyContent: 'space-between',
         }}>
-          <span>🐣 {firstSelectedBirdName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={15} /> {firstSelectedBirdName}</span>
           <span>مدت {fmt.day(profile.totalDays)} روز • قفل {fmt.day(profile.lockdownDay)}</span>
         </div>
       ) : null}
@@ -131,7 +132,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       </Grid2>
 
       <SectionTitle>
-        <span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📦</span>
+        <OptionIcon icon="inventory" size={14} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 

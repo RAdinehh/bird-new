@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
  * HousingSection.tsx — گروه ۴: تأسیسات
  *
@@ -18,7 +19,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
   const changed = spaceChanged || equipChanged || litterChanged;
 
   const subtitle = changed
-    ? '🔸 تغییر یافته'
+    ? 'تغییر یافته'
     : `تراکم ${std.space.densityMax} پرنده/m²`;
 
   const onOver = (path: string) => (v: any) => setOverride?.(path, v);
@@ -37,7 +38,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
       {/* فضا */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          📐 فضای پرورش
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={15} /> فضای پرورش</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
@@ -141,7 +142,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
       {std.litter && (
         <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            🛏 بستر
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="litter" size={15} /> بستر</span>
           </div>
           <LitterEditor
             litter={std.litter}

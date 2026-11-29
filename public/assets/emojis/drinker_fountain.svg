@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M48 16 H80 L94 84 H34 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5"/><path d="M40 54 H88 L94 84 H34 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/><ellipse cx="64" cy="16" rx="16" ry="5" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/><ellipse cx="64" cy="92" rx="48" ry="15" fill="#EF4444" stroke="#1E293B" stroke-width="3.5"/><ellipse cx="64" cy="89" rx="40" ry="9" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
-  </g>
+  <!-- سینی قرمز پایه -->
+  <ellipse cx="64" cy="96" rx="46" ry="15" fill="#dc2626" stroke="#1e293b" stroke-width="5"/>
+  <ellipse cx="64" cy="91" rx="42" ry="11" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+  <!-- مخزن کله‌قندی سفید -->
+  <path d="M36 90 L38 46 C38 28 50 18 64 18 C78 18 90 28 90 46 L92 90 C84 95 44 95 36 90 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48 34 C46 44 45 64 45 80" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
 </svg>

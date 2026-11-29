@@ -78,17 +78,17 @@ export default function ProductionFormModal(props: Props) {
           </div>
         ) : null}
 
-        <SectionTitle>🥚 تخم‌گذاری</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={16} /> تخم‌گذاری</span></SectionTitle>
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="🥚 تخم خوراکی">
+            <Field label="تخم خوراکی">
               <NumField placeholder="۰" value={form.eatingCount} onChange={(e: any) => setForm({ ...form, eatingCount: e.target.value })} unit="عدد" min={0} integer />
             </Field>
             {!vErrors.eatingCount && <FieldHint fieldPath="egg.eatingCount" value={form.eatingCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="🌱 تخم نطفه‌دار" error={vErrors.fertileCount}>
+            <Field label="تخم نطفه‌دار" error={vErrors.fertileCount}>
               <NumField placeholder="۰" value={form.fertileCount} onChange={(e: any) => setForm({ ...form, fertileCount: e.target.value })} unit="عدد" min={0} integer />
             </Field>
             {!vErrors.fertileCount && <FieldHint fieldPath="egg.fertileCount" value={form.fertileCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
@@ -97,7 +97,7 @@ export default function ProductionFormModal(props: Props) {
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0) && (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7, textAlign: 'center' }}>
-            📊 ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={15} /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
           </div>
         )}
 
@@ -106,7 +106,7 @@ export default function ProductionFormModal(props: Props) {
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 4 }}>
             {liveErrors.map((er: any, i: number) => (
               <div key={i} style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span>⚠️</span>
+                <OptionIcon icon="alert_important" size={15} />
                 <span>{er.msg}</span>
               </div>
             ))}
@@ -137,7 +137,7 @@ export default function ProductionFormModal(props: Props) {
         {totalEggs > 0 ? (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-              <span style={{ color: 'var(--muted)' }}>🥚 تخم سالم:</span>
+              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={14} /> تخم سالم:</span>
               <span style={{ fontWeight: 700, color: 'var(--text)' }}>{fmt.count(healthy)}</span>
             </div>
             {int(form.brokenCount) > 0 ? (
@@ -148,13 +148,13 @@ export default function ProductionFormModal(props: Props) {
             ) : null}
             {int(form.softCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)' }}>⚪ نرم:</span>
+                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={14} /> نرم:</span>
                 <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(int(form.softCount))}</span>
               </div>
             ) : null}
             {int(form.dirtyCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)' }}>🧹 کثیف:</span>
+                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="trash" size={14} /> کثیف:</span>
                 <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(int(form.dirtyCount))}</span>
               </div>
             ) : null}
@@ -181,7 +181,7 @@ export default function ProductionFormModal(props: Props) {
           </div>
         )}
 
-        <SectionTitle>⚖ وزن (اختیاری)</SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={16} /> وزن (اختیاری)</span></SectionTitle>
         <Field label="وزن میانگین تخم" hint="اختیاری" error={vErrors.avgWeight}>
           <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit="گرم" min={0} />
         </Field>

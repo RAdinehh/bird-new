@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
 import { useFilterSort, FilterBar, getWhsWarningsConfig } from '../../shr/filter';
@@ -83,7 +84,7 @@ export default function WarningsPage() {
         borderRadius: 'var(--r-lg)',
       }}>
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 700, marginBottom: 10 }}>
-          ⚠ {fmt.count(totalWarnings)} هشدار
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> {fmt.count(totalWarnings)} هشدار</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: 4 }}>
           <StatBox icon="expired" label="منقضی" value={fmt.count(expired.length)} tone={expired.length > 0 ? 'danger' : 'default'} />

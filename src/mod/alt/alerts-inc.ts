@@ -35,7 +35,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'important',
         category: 'reproduction',
-        title: '🔒 Lock-down امروز',
+        title: 'Lock-down امروز',
         message: getGlobalFormat().count(entry.count || 0) + ' تخم — چرخش قطع، رطوبت بالا',
         source: 'inc',
         sourceId: entry.id + ':lockdown',
@@ -47,7 +47,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'critical',
         category: 'reproduction',
-        title: '🐣 پنجره هچ باز است',
+        title: 'پنجره هچ باز است',
         message: getGlobalFormat().count(entry.count || 0) + ' تخم — ' + (days <= 0 ? 'امروز' : getGlobalFormat().count(days) + ' روز تا هچ'),
         source: 'inc',
         sourceId: entry.id + ':hatch-window',
@@ -57,7 +57,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'info',
         category: 'reproduction',
-        title: '📅 نزدیک هچ',
+        title: 'نزدیک هچ',
         message: getGlobalFormat().count(days) + ' روز تا هچ ' + getGlobalFormat().count(entry.count || 0) + ' تخم',
         source: 'inc',
         sourceId: entry.id + ':hatch-near',
@@ -89,7 +89,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
         alerts.push({
           level: 'critical',
           category: 'reproduction',
-          title: '🔄 چرخش روشن — باید قطع باشه',
+          title: 'چرخش روشن — باید قطع باشه',
           message: getGlobalFormat().count(entry.count || 0) + ' تخم — روز ' + getGlobalFormat().count(age) + ' (بعد از lock-down)، فوراً چرخش رو قطع کن',
           source: 'inc',
           sourceId: entry.id + ':turning-on-late',
@@ -115,7 +115,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
           alerts.push({
             level: far ? 'critical' : 'important',
             category: 'reproduction',
-            title: (tooFast ? '🔴 کاهش وزن تخم سریع' : '🟡 کاهش وزن تخم کند') + ' — ' + getGlobalFormat().count(entry.count || 0) + ' تخم',
+            title: (tooFast ? 'کاهش وزن تخم سریع' : 'کاهش وزن تخم کند') + ' — ' + getGlobalFormat().count(entry.count || 0) + ' تخم',
             message: 'کاهش وزن: ' + getGlobalFormat().num(pct) + '٪ (هدف: ' + getGlobalFormat().num(minPct) + '-' + getGlobalFormat().num(maxPct) + '٪) — روز ' + getGlobalFormat().count(age) + (tooFast ? ' رطوبت کم است' : ' رطوبت زیاد است'),
             source: 'inc',
             sourceId: entry.id + ':weight-loss',
@@ -147,7 +147,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'critical',
         category: 'temp',
-        title: '🌡 EST خارج بازه — ' + device.name,
+        title: 'EST خارج بازه — ' + device.name,
         message: 'دمای پوسته تخم: ' + getGlobalFormat().num(est) + '°C (هدف: ' + range + '°C) — تنظیم فوری دما',
         source: 'inc',
         sourceId: device.id + ':est-out',
@@ -161,7 +161,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'critical',
         category: 'temp',
-        title: '💨 CO₂ بالا — ' + device.name,
+        title: 'CO₂ بالا — ' + device.name,
         message: 'CO₂: ' + getGlobalFormat().num(co2) + '٪ (حد مجاز: ' + getGlobalFormat().num(std?.incubation?.co2MaxPct ?? 0.5) + '٪) — افزایش تهویه',
         source: 'inc',
         sourceId: device.id + ':co2-high',
@@ -175,7 +175,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
       alerts.push({
         level: 'critical',
         category: 'temp',
-        title: '💨 O₂ پایین — ' + device.name,
+        title: 'O₂ پایین — ' + device.name,
         message: 'O₂: ' + getGlobalFormat().num(o2) + '٪ (حد مجاز: ' + getGlobalFormat().num(std?.incubation?.o2MinPct ?? 20) + '٪) — افزایش تهویه',
         source: 'inc',
         sourceId: device.id + ':o2-low',

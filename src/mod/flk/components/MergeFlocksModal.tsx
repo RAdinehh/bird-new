@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MergeFlocksModal.tsx — ادغام گروهی با انتخاب درون‌گروه
  */
@@ -158,12 +159,12 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
     <Modal
       open={open}
       onClose={onClose}
-      title="🔗 ادغام گله‌ها"
+      title="ادغام گله‌ها"
       footer={
         enabledGroups.length > 0 ? (
           <BtnRow>
             <Btn variant="primary" onClick={handleMerge}>
-              🔗 {enabledGroups.length === 1 ? `ادغام ${fmt.count(enabledGroups[0].sel.size)} گله` : `ادغام ${fmt.count(enabledGroups.length)} گروه`}
+              {enabledGroups.length === 1 ? `ادغام ${fmt.count(enabledGroups[0].sel.size)} گله` : `ادغام ${fmt.count(enabledGroups.length)} گروه`}
             </Btn>
             <Btn onClick={onClose}>لغو</Btn>
           </BtnRow>
@@ -268,7 +269,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
             )}
             {enabled && !isValid && (
               <div style={{ marginTop: 6, padding: 'var(--pad-tight)', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600 }}>
-                ⚠️ حداقل ۲ گله برای ادغام لازم است
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> حداقل ۲ گله برای ادغام لازم است</span>
               </div>
             )}
           </div>
@@ -278,7 +279,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
       {multiGroups.length === 0 && (
         <div style={{ padding: 'var(--pad-normal)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', textAlign: 'center', marginTop: 12 }}>
           {showAll
-            ? '⚠️ هیچ گروهی با ۲ گله یا بیشتر وجود ندارد — ادغام ممکن نیست.'
+            ? 'هیچ گروهی با ۲ گله یا بیشتر وجود ندارد — ادغام ممکن نیست.'
             : 'ℹ️ برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.'}
         </div>
       )}

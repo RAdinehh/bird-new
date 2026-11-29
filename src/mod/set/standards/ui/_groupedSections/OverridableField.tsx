@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
  * OverridableField.tsx — فیلد استاندارد قابل تغییر
  *
@@ -241,7 +242,7 @@ export default function OverridableField({
             alignItems: 'center',
             gap: 3,
           }}>
-          ⚠️ {error}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={13} /> {error}</span>
         </div>
       )}
 
