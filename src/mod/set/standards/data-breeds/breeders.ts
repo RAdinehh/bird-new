@@ -318,7 +318,7 @@ export const HY_LINE_BROWN_BREEDER: BirdStandard = {
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',
-  nameFa: 'های‌لاین',
+  nameFa: 'های‌لاین مادر',
   nameEn: 'Hy-Line Parent Stock',
   category: 'industrial',
   sexingAgeDay: 1,

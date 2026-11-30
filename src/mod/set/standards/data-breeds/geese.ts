@@ -1,4 +1,4 @@
-import type { BirdStandard, EnvRange, EquipmentRatios, IncubationStandard, LitterStandard } from '../types';
+import type { BirdPurpose, BirdStandard, EnvRange, EquipmentRatios, IncubationStandard, LitterStandard } from '../types';
 
 const GOOSE_ENV: EnvRange[] = [
   { dayFrom: 1,  dayTo: 7,    temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 22, lux: 25 } },
@@ -22,13 +22,13 @@ const GOOSE_LITTER: LitterStandard = {
 
 function makeGoose(
   key: string, tier: 'official' | 'derived', nameFa: string, nameEn: string, category: 'industrial' | 'native' | 'fancy',
-  purposes: any[], primary: any, maleW: number, femaleW: number, fcr: number, eggs: number, eggW: number, notes: string
+  purposes: readonly BirdPurpose[], primary: BirdPurpose, maleW: number, femaleW: number, fcr: number, eggs: number, eggW: number, notes: string
 ): BirdStandard {
   const avgW = Math.round((maleW + femaleW) / 2);
   return {
     key, standardTier: tier, derivedFromKey: tier === 'derived' ? 'goose-linda' : undefined,
     source: 'استاندارد پرورش غاز و پرندگان آبزی', publishYear: 2024, region: 'iran',
-    birdName: 'غاز', birdKind: 'goose', purposes, primaryPurpose: primary,
+    birdName: 'غاز', birdKind: 'goose', purposes: [...purposes], primaryPurpose: primary,
     nameFa, nameEn, category,
     capabilities: { hasFcr: category !== 'fancy', hasEggProduction: true, hasIncubation: true, hasCarcassYield: category === 'industrial' },
     biology: { sexualMaturityDay: 240, layingStartDay: 260, peakLayingDay: 300, endOfCycleDay: 70, cullDay: 70, incubationDays: 30, maleFemaleRatio: 4 },
@@ -54,10 +54,10 @@ function makeGoose(
   };
 }
 
-export const GOOSE_EMDEN      = makeGoose('goose-emden',      'official', 'امبدن',      'Embden Goose',     'industrial', ['broiler'], 'broiler', 10000, 8500, 2.85, 40, 170, 'استاندارد غاز سنگین‌وزن سفید امبدن (گوشتی)');
-export const GOOSE_TOULOUSE   = makeGoose('goose-toulouse',   'official', 'تولوز',      'Toulouse Goose',   'industrial', ['broiler'], 'broiler', 11000, 9000, 2.95, 38, 175, 'استاندارد غاز بسیار سنگین خاکستری تولوز (گوشتی)');
+export const GOOSE_EMDEN      = makeGoose('goose-emden',      'official', 'امبدن',      'Embden Goose',     'industrial', ['broiler', 'breeder'], 'broiler', 10000, 8500, 2.85, 40, 170, 'استاندارد غاز سنگین‌وزن سفید امبدن (گوشتی)');
+export const GOOSE_TOULOUSE   = makeGoose('goose-toulouse',   'official', 'تولوز',      'Toulouse Goose',   'industrial', ['broiler', 'breeder'], 'broiler', 11000, 9000, 2.95, 38, 175, 'استاندارد غاز بسیار سنگین خاکستری تولوز (گوشتی)');
 export const GOOSE_LINDA      = makeGoose('goose-linda',      'official', 'لیندا',      'Linda Goose',      'industrial', ['dual', 'broiler', 'layer', 'breeder'], 'dual', 8500, 7200, 2.75, 65, 160, 'استاندارد غاز سفید لیندا — رشد سریع و تخم‌گذاری بالا (دومنظوره)');
 export const GOOSE_UKRAINIAN  = makeGoose('goose-ukrainian',  'derived',  'اوکراینی',   'Ukrainian Goose',  'industrial', ['dual', 'broiler', 'layer', 'breeder'], 'dual', 6800, 5800, 2.90, 55, 155, 'الگوی پایه (قابل ویرایش) — غاز مقاوم اوکراینی (دومنظوره)');
 export const GOOSE_NATIVE     = makeGoose('goose-native',     'derived',  'بومی',       'Native Goose',     'native',     ['dual', 'broiler', 'layer', 'breeder'], 'dual', 5500, 4600, 3.10, 45, 145, 'الگوی پایه (قابل ویرایش) — غاز بومی ایران (مقاوم به چرا و اقلیم)');
-export const GOOSE_CANADA     = makeGoose('goose-canada',     'derived',  'کانادایی',   'Canada Goose',     'fancy',      ['ornamental'], 'ornamental', 5200, 4400, 3.30, 12, 135, 'الگوی پایه (قابل ویرایش) — غاز زینتی کانادایی');
-export const GOOSE_EGYPTIAN   = makeGoose('goose-egyptian',   'derived',  'مصری',       'Egyptian Goose',   'fancy',      ['ornamental'], 'ornamental', 2400, 2000, 3.20, 16, 95,  'الگوی پایه (قابل ویرایش) — غاز زینتی مصری');
+export const GOOSE_CANADA     = makeGoose('goose-canada',     'derived',  'کانادایی',   'Canada Goose',     'fancy',      ['ornamental', 'breeder'], 'ornamental', 5200, 4400, 3.30, 12, 135, 'الگوی پایه (قابل ویرایش) — غاز زینتی کانادایی');
+export const GOOSE_EGYPTIAN   = makeGoose('goose-egyptian',   'derived',  'مصری',       'Egyptian Goose',   'fancy',      ['ornamental', 'breeder'], 'ornamental', 2400, 2000, 3.20, 16, 95,  'الگوی پایه (قابل ویرایش) — غاز زینتی مصری');

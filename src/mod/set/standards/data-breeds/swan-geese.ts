@@ -1,15 +1,15 @@
-import type { BirdStandard } from '../types';
+import type { BirdPurpose, BirdStandard } from '../types';
 import { GOOSE_LINDA } from './geese';
 
 function makeSwanGoose(
   key: string, tier: 'official' | 'derived', nameFa: string, nameEn: string, category: 'industrial' | 'native',
-  purposes: any[], primary: any, maleW: number, femaleW: number, fcr: number, eggs: number, eggW: number, notes: string
+  purposes: readonly BirdPurpose[], primary: BirdPurpose, maleW: number, femaleW: number, fcr: number, eggs: number, eggW: number, notes: string
 ): BirdStandard {
   const avgW = Math.round((maleW + femaleW) / 2);
   return {
     ...GOOSE_LINDA,
     key, standardTier: tier, derivedFromKey: 'goose-linda',
-    birdName: 'قوغاز', birdKind: 'swan_goose', purposes, primaryPurpose: primary,
+    birdName: 'قوغاز', birdKind: 'swan_goose', purposes: [...purposes], primaryPurpose: primary,
     nameFa, nameEn, category,
     growth: {
       weightByAge: [

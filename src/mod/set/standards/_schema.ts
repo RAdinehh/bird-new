@@ -145,9 +145,9 @@ export const BirdStandardSchema = z.object({
   // شناسه
   key: z.string().min(1),
   birdName: z.string(),
-  birdKind: z.enum(['chicken', 'duck', 'turkey', 'quail', 'goose']).optional(),
-  purposes: z.array(z.enum(['broiler', 'layer', 'breeder', 'dual', 'ornamental'])).optional(),
-  primaryPurpose: z.enum(['broiler', 'layer', 'breeder', 'dual', 'ornamental']).optional(),
+  birdKind: z.enum(['chicken', 'duck', 'turkey', 'quail', 'goose', 'swan_goose', 'pigeon']).optional(),
+  purposes: z.array(z.enum(['broiler', 'layer', 'breeder', 'dual', 'ornamental', 'racing', 'high_flying'])).optional(),
+  primaryPurpose: z.enum(['broiler', 'layer', 'breeder', 'dual', 'ornamental', 'racing', 'high_flying']).optional(),
   nameFa: z.string().min(1),
   nameEn: z.string(),
   category: z.enum(['native', 'industrial', 'fancy']),

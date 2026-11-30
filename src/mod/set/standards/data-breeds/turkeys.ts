@@ -58,6 +58,7 @@ export const TURKEY_BRONZE: BirdStandard = {
   key: 'turkey-bronze', standardTier: 'derived', derivedFromKey: 'turkey-white',
   source: 'استاندارد پرورش بوقلمون برنز', nameFa: 'برنز', nameEn: 'Bronze Turkey',
   purposes: ['broiler', 'breeder', 'dual'], primaryPurpose: 'broiler',
+  capabilities: { hasFcr: true, hasEggProduction: true, hasIncubation: true, hasCarcassYield: true },
   growth: {
     weightByAge: [
       { dayFrom: 1,   dayTo: 28,   weightG: 850,   adgG: 28,  fcr: 1.6, maleWeightG: 950,   femaleWeightG: 750 },
@@ -73,7 +74,7 @@ export const TURKEY_BRONZE: BirdStandard = {
 
 export const TURKEY_BOURBON: BirdStandard = {
   ...TURKEY_BRONZE,
-  key: 'turkey-bourbon', nameFa: 'بوربون قرمز', nameEn: 'Bourbon Red',
+  key: 'turkey-bourbon', standardTier: 'derived', derivedFromKey: 'turkey-bronze', nameFa: 'بوربون قرمز', nameEn: 'Bourbon Red',
   growth: {
     weightByAge: [
       { dayFrom: 1,   dayTo: 28,   weightG: 780,  adgG: 26, fcr: 1.7, maleWeightG: 860,   femaleWeightG: 700 },
@@ -88,7 +89,7 @@ export const TURKEY_BOURBON: BirdStandard = {
 
 export const TURKEY_NATIVE: BirdStandard = {
   ...TURKEY_BRONZE,
-  key: 'turkey-native', category: 'native', nameFa: 'بومی', nameEn: 'Native Turkey',
+  key: 'turkey-native', standardTier: 'derived', derivedFromKey: 'turkey-bronze', category: 'native', nameFa: 'بومی', nameEn: 'Native Turkey',
   growth: {
     weightByAge: [
       { dayFrom: 1,   dayTo: 28,   weightG: 650,  adgG: 21, fcr: 1.9, maleWeightG: 720,  femaleWeightG: 580 },

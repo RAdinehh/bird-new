@@ -1,4 +1,4 @@
-import type { BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
+import type { BirdPurpose, BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
 const BASE_CHICKEN_ENV: EnvRange[] = [
   { dayFrom: 1,  dayTo: 3,    temp: { min: 32, max: 35, target: 33 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23, lux: 30 } },
@@ -27,14 +27,14 @@ const BASE_LITTER: LitterStandard = {
 };
 
 function makeOrnamental(
-  key: string, nameFa: string, nameEn: string, purposes: any[], primary: any,
+  key: string, nameFa: string, nameEn: string, purposes: readonly BirdPurpose[], primary: BirdPurpose,
   adultMaleG: number, adultFemaleG: number, eggsPerYear: number, eggWeightG: number, notes: string
 ): BirdStandard {
   const avgW = Math.round((adultMaleG + adultFemaleG) / 2);
   return {
     key, standardTier: 'derived', derivedFromKey: 'golpaygani',
     source: 'استاندارد پرورش پرندگان زینتی و اصیل', publishYear: 2024, region: 'iran',
-    birdName: 'مرغ', birdKind: 'chicken', purposes, primaryPurpose: primary,
+    birdName: 'مرغ', birdKind: 'chicken', purposes: [...purposes], primaryPurpose: primary,
     nameFa, nameEn, category: 'fancy',
     capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
     biology: { sexualMaturityDay: 180, layingStartDay: 185, peakLayingDay: 240, endOfCycleDay: 730, cullDay: 1095, incubationDays: 21, maleFemaleRatio: 6 },

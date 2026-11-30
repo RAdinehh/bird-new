@@ -37,10 +37,12 @@ export const EMPTY_BREED_FORM: BreedFormData = {
 };
 
 const PURPOSE_OPTIONS = [
-  { key: 'layer',      label: 'تخم‌گذار', icon: 'farm_layer' },
-  { key: 'breeder',    label: 'مادر',     icon: 'farm_breeder' },
-  { key: 'broiler',    label: 'گوشتی',    icon: 'farm_broiler' },
-  { key: 'ornamental', label: 'تزئینی',   icon: 'ornamental' },
+  { key: 'layer',       label: 'تخم‌گذار', icon: 'farm_layer' },
+  { key: 'breeder',     label: 'مادر',     icon: 'farm_breeder' },
+  { key: 'broiler',     label: 'گوشتی',    icon: 'farm_broiler' },
+  { key: 'ornamental',  label: 'تزئینی',   icon: 'ornamental' },
+  { key: 'racing',      label: 'مسافتی',   icon: 'pigeon' },
+  { key: 'high_flying', label: 'پرشی',     icon: 'pigeon' },
 ];
 
 const BreedFormSchema = z.object({
@@ -245,7 +247,13 @@ export default function BreedForm({
                 }}
                 onPick={(pick: BreedPick) => {
                   field.onChange(pick.name);
-                  if (pick.standardKey) setValue('standardKey', pick.standardKey);
+                  if (pick.standardKey) {
+                    setValue('standardKey', pick.standardKey);
+                    const pickedStd = resolveStandard(pick.standardKey, customStandards, customOverrides);
+                    if (pickedStd?.purposes?.length) {
+                      setValue('purposes', pickedStd.purposes.filter((p: string) => p !== 'dual'));
+                    }
+                  }
                   if (pick.fcr !== null) setValue('fcr', fmt.num(pick.fcr));
                 }}
                 parentBirdName={parentBird?.name}

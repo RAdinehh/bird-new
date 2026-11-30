@@ -69,7 +69,7 @@ export const DUCK_UKRAINIAN: BirdStandard = {
 export const DUCK_INDIAN_RUNNER: BirdStandard = {
   ...DUCK_PEKIN,
   key: 'duck-indian-runner', standardTier: 'derived', derivedFromKey: 'duck-pekin', source: 'استاندارد اردک تخم‌گذار',
-  nameFa: 'ایندین رانر', nameEn: 'Indian Runner', purposes: ['layer'], primaryPurpose: 'layer',
+  nameFa: 'ایندین رانر', nameEn: 'Indian Runner', purposes: ['layer', 'breeder', 'dual'], primaryPurpose: 'layer',
   growth: {
     weightByAge: [
       { dayFrom: 1,  dayTo: 42,   weightG: 1350, adgG: 31, fcr: 2.3 },
@@ -84,7 +84,7 @@ export const DUCK_INDIAN_RUNNER: BirdStandard = {
 export const DUCK_MANDARIN: BirdStandard = {
   ...DUCK_PEKIN,
   key: 'duck-mandarin', standardTier: 'derived', derivedFromKey: 'duck-pekin', category: 'fancy',
-  nameFa: 'ماندارین', nameEn: 'Mandarin Duck', purposes: ['ornamental'], primaryPurpose: 'ornamental',
+  nameFa: 'ماندارین', nameEn: 'Mandarin Duck', purposes: ['ornamental', 'breeder'], primaryPurpose: 'ornamental',
   capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
   growth: { weightByAge: [{ dayFrom: 1, dayTo: 9999, weightG: 620, adgG: 8, fcr: 3.5 }], finalWeightG: 620 },
   production: { layingStartDay: 300, peakLayingPct: 40, eggsPerYear: 24, eggWeightG: 42, cycleDays: 365, fertilityPct: 82, hatchabilityPct: 75 },
@@ -93,7 +93,7 @@ export const DUCK_MANDARIN: BirdStandard = {
 
 export const DUCK_NATIVE: BirdStandard = {
   ...DUCK_UKRAINIAN,
-  key: 'duck-native', category: 'native', nameFa: 'بومی', nameEn: 'Native Duck',
+  key: 'duck-native', standardTier: 'derived', derivedFromKey: 'duck-ukrainian', category: 'native', nameFa: 'بومی', nameEn: 'Native Duck', purposes: ['dual', 'layer', 'broiler', 'breeder'], primaryPurpose: 'dual',
   growth: {
     weightByAge: [
       { dayFrom: 1,  dayTo: 28,   weightG: 1150, adgG: 39, fcr: 2.1 },
