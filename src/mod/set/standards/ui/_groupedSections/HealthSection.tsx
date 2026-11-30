@@ -1,4 +1,4 @@
-import { OptionIcon } from '../../../../../shr/components/OptionIcon';
+import { SectionHeader } from '../../../../../shr/components/SectionHeader';
 /**
  * HealthSection.tsx — گروه ۵: سلامت
  *
@@ -38,9 +38,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
     >
       {/* تلفات */}
       <div style={{ marginBottom: 12 }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mortality" size={21} /> تلفات مجاز</span>
-        </div>
+        <SectionHeader icon="mortality" title="تلفات مجاز" />
         <MortalityEditor
           mortality={std.mortality}
           onChange={(mortality: any) => updateBird({ mortality })}
@@ -62,17 +60,13 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
 
       {/* اهداف عملکردی */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="target" size={21} /> اهداف عملکردی</span>
-        </div>
+        <SectionHeader icon="target" title="اهداف عملکردی" />
         <TargetsEditor std={std} def={def} updateBird={updateBird} />
       </div>
 
       {/* نقاط کلیدی */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> نقاط کلیدی</span>
-        </div>
+        <SectionHeader icon="stats" title="نقاط کلیدی" />
         <MilestonesEditor std={std} def={def} updateBird={updateBird} />
       </div>
     </SettingsGroup>

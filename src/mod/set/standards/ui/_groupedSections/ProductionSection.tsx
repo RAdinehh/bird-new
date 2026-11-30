@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
  * ProductionSection.tsx — گروه ۶: تولید
@@ -41,9 +42,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
     >
       {/* بیولوژی */}
       <div style={{ marginBottom: 12 }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="breed" size={21} /> بیولوژی</span>
-        </div>
+        <SectionHeader icon="breed" title="بیولوژی" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <OverridableField
@@ -118,9 +117,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* تولید تخم */}
       {std.production && (
         <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-          <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="egg" size={21} /> تولید تخم</span>
-          </div>
+          <SectionHeader icon="egg" title="تولید تخم" />
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <OverridableField
@@ -199,9 +196,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* انکوباسیون */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hatch" size={21} /> انکوباسیون</span>
-        </div>
+        <SectionHeader icon="hatch" title="انکوباسیون" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <OverridableField
@@ -312,9 +307,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* پروفایل دما/رطوبت روز‌به‌روز */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="climate" size={21} /> پروفایل دما/رطوبت روز‌به‌روز</span>
-        </div>
+        <SectionHeader icon="climate" title="پروفایل دما/رطوبت روز‌به‌روز" />
         <IncubationProfileEditor
           profile={std.incubation.tempProfile || []}
           onChange={(tempProfile) => updateBird({ incubation: { ...std.incubation, tempProfile } })}
@@ -333,9 +326,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* پارامترهای جوجه‌کشی (اختیاری) */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="incubator" size={21} /> پارامترهای جوجه‌کشی</span>
-        </div>
+        <SectionHeader icon="incubator" title="پارامترهای جوجه‌کشی" />
         <HatchingEditor std={std} def={def} updateBird={updateBird} />
       </div>
     </SettingsGroup>

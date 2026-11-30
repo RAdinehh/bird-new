@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 /**
  * EquipmentFormModal — فرم افزودن/ویرایش تجهیز
  */
@@ -12,7 +13,6 @@ import type { Hall, Zone, Equipment, EquipmentCategory } from '../store';
 import type { Person } from '../../ctc/store';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { OptionIcon } from '../../../shr/components/OptionIcon';
 import DependentSelect from '../../../shr/components/DependentSelect';
 import { STATUS_LABELS, type EquipmentStatus } from '../store';
 import EditableSelect from '../../../shr/components/EditableSelect';
@@ -428,7 +428,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                 </Grid2>
               )}
 
-              <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={21} /> مالی و وضعیت</span></div>
+              <SectionHeader icon="cash" title="مالی و وضعیت" />
               <Grid2>
                 <Field label="وضعیت">
                   <SmartSelect

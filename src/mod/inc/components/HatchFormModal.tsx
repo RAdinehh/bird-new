@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HatchFormModal.tsx — فرم ثبت/ویرایش هچ
@@ -256,9 +257,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
             ok={gradesOk}
           />
 
-          <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="scale" size={21} /> جنسیت و وزن</span>
-          </div>
+          <SectionHeader icon="scale" title="جنسیت و وزن" />
           <Grid2>
             <Field label="♂ نر">
               <NumField value={d.maleCount} onChange={ev => update({ maleCount: ev.target.value })} max={hatchedNum - f_ - u} min={0} unit="عدد" />

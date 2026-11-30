@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDetailsSection.tsx — تاریخ‌ها + هزینه‌ها + واکسن + یادداشت
@@ -30,7 +31,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
   const fmt = useFormat();
   return (
     <>
-      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cal_30" size={15} /> تاریخ‌ها</span></div>
+      <SectionHeader icon="cal_30" title="تاریخ‌ها" />
 
       <Grid2>
         <Field
@@ -55,7 +56,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       </Grid2>
 
-      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه‌ها</span></div>
+      <SectionHeader icon="cash" title="هزینه‌ها" />
       <Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
           <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
@@ -108,7 +109,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </div>
       )}
 
-      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="vet_injection" size={15} /> برنامه واکسن</span></div>
+      <SectionHeader icon="vet_injection" title="برنامه واکسن" />
       {vaccineEnabled && (
         <Field
           label="برنامه واکسن"
@@ -132,7 +133,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       )}
 
-      <div style={dividerStyle}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={15} /> یادداشت</span></div>
+      <SectionHeader icon="daily_log" title="یادداشت" />
       <Field label="یادداشت">
         <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
       </Field>

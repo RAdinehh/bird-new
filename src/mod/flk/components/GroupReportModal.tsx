@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GroupReportModal.tsx — گزارش جزئیات گروه گله
@@ -162,7 +163,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         group ? <GroupTimeline groupId={group.id} /> : null
       ) : (
         <>
-      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={21} /> گله‌های گروه</span></div>
+      <SectionHeader icon="flock" title="گله‌های گروه" />
 
       {kpi.byFlock.length === 0 ? (
         <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>

@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * UnmergeFlocksModal — بازگردانی گله از ادغام
@@ -260,7 +261,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
           {/* ═══ بخش ۳: پیش‌بینی ═══ */}
           {prediction && (
             <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> پیش‌بینی بازگردانی:</span></div>
+              <SectionHeader icon="stats" title="پیش‌بینی بازگردانی:" />
               <div style={{ color: 'var(--text)', lineHeight: 1.7 }}>
                 • <b>{selectedSrc?.flockName}</b> ← فعال با <b>{fmtInt(prediction.sourceAfter)}</b> پرنده
                 <br />

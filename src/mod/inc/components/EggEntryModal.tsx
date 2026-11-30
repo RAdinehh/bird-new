@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { AlertBox } from '../../../shr/components/ui';
@@ -295,7 +296,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </Field>
         )}
 
-        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 6, borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="calendar" size={21} /> زمان</span></div>
+        <SectionHeader icon="calendar" title="زمان" />
         <Grid2>
           <Field label="تاریخ ورود" required>
             <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder="انتخاب تاریخ" autoToday />
@@ -350,7 +351,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         )}
 
         <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-          <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="egg" size={21} /> مشخصات تخم</span></div>
+          <SectionHeader icon="egg" title="مشخصات تخم" />
           <Grid2>
             <Field label="پرنده" required>
               <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => { const n = String(c.name || ''); const bIcon = c.icon || (/اردک/i.test(n) ? 'duck' : /بوقلمون/i.test(n) ? 'turkey' : /بلدرچین/i.test(n) ? 'quail' : /غاز/i.test(n) ? 'goose' : 'chicken'); return { value: c.id, label: c.name, icon: bIcon }; })} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
@@ -416,7 +417,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             if (!currentRow.count.trim()) return null;
             const cnt = parseInt(toEn(currentRow.count)) || 0;
             if (cnt <= 0) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={21} /> تعداد باید بیشتر از صفر باشد</span></div>;
+              return <SectionHeader icon="alert_critical" title="تعداد باید بیشتر از صفر باشد" />;
             }
             if (!liveUsage) return null;
             if (liveUsage.percent > 100) {
@@ -431,7 +432,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
 
         {(currentRow.dealType === 'purchase' || currentRow.dealType === 'partnership') && (
           <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-            <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={21} /> مالی</span></div>
+            <SectionHeader icon="cash" title="مالی" />
             <Grid2>
               <Field label="قیمت هر تخم">
                 <MoneyField placeholder="۰" value={currentRow.unitPrice} onChange={e => setCurrentRow(f => ({ ...f, unitPrice: e.target.value }))} />

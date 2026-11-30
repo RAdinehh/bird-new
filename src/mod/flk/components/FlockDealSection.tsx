@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDealSection.tsx — مدل بهره‌برداری (مالکیت، شراکت، امانی، اجاره)
@@ -128,7 +129,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
 
   return (
     <>
-      <div style={DIVIDER}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={15} /> مدل بهره‌برداری</span></div>
+      <SectionHeader icon="deal_partnership" title="مدل بهره‌برداری" />
 
       <Field label="نوع مالکیت" help={HELP.flk.ownership.type}>
         <SmartSelect
@@ -265,7 +266,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             </Field>
           )}
 
-          <div style={DIVIDER}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_card" size={15} /> پرداخت‌های اجاره</span></div>
+          <SectionHeader icon="pay_card" title="پرداخت‌های اجاره" />
           {(form.rentPayments || []).length === 0 ? (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', padding: '6px 0' }}>
               هنوز پرداختی ثبت نشده
@@ -322,9 +323,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 ' · باقیمانده: ' + fmt.money(totalRentAmount - rentPaidTotal)
               )}
               {rentPaidTotal > totalRentAmount && (
-                <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 700, background: 'var(--danger-soft)', padding: '6px', borderRadius: 'var(--r-sm)' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={21} /> مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!</span>
-                </div>
+                <SectionHeader icon="alert_important" title="مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!" />
               )}
               {showError && showError('rentPayments') && (
                 <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 600 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> {showError('rentPayments')}</span></div>
