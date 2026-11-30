@@ -2,6 +2,7 @@ import React from 'react';
 import { AppIcon, isValidIconKey } from '../icons/AppIcons';
 import { CONCEPT_REGISTRY, type ConceptId } from '../icons/concepts';
 import { detectConcept } from '../icons/detect';
+import { resolveTermIcon, SEMANTIC_CONCEPTS } from '../icons/semanticConcepts';
 
 interface OptionIconProps {
   icon?: string | React.ReactNode;
@@ -26,49 +27,37 @@ export function OptionIcon({
 
   if (!icon && !explicitConceptDef) return null;
 
+  const baseSpanStyle: React.CSSProperties = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: size,
+    height: size,
+    overflow: 'visible',
+    verticalAlign: 'middle',
+    flexShrink: 0,
+    userSelect: 'none',
+    ...style,
+  };
+
+  const emojiSpanStyle: React.CSSProperties = {
+    ...baseSpanStyle,
+    fontSize: Math.round(size * 0.85),
+    fontFamily: EMOJI_FONT,
+    lineHeight: 1.25,
+  };
+
   if (explicitConceptDef && !icon) {
     const svgKey = explicitConceptDef.icon;
     if (prefer === 'svg' && isValidIconKey(svgKey)) {
       return (
-        <span
-          aria-hidden="true"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: size,
-            height: size,
-            overflow: 'visible',
-            verticalAlign: 'middle',
-            flexShrink: 0,
-            userSelect: 'none',
-            ...style,
-          }}
-        >
+        <span aria-hidden="true" style={baseSpanStyle}>
           <AppIcon name={svgKey} size={size} />
         </span>
       );
     }
-
     return (
-      <span
-        aria-hidden="true"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minWidth: size,
-          height: size,
-            overflow: 'visible',
-          fontSize: Math.round(size * 0.85),
-          fontFamily: EMOJI_FONT,
-          lineHeight: 1.25,
-          verticalAlign: 'middle',
-          flexShrink: 0,
-          userSelect: 'none',
-          ...style,
-        }}
-      >
+      <span aria-hidden="true" style={emojiSpanStyle}>
         {explicitConceptDef.emoji}
       </span>
     );
@@ -78,99 +67,59 @@ export function OptionIcon({
     const trimmed = icon.trim();
     if (!trimmed) return null;
 
-    const isRawKeyLike = isValidIconKey(trimmed);
-
-    // اگر کلید مستقیم SVG وجود دارد و ترجیح روی SVG است یا ایموجی مستقیم تعریف نشده
-    if (((prefer === 'svg' && isValidIconKey(trimmed)) || isRawKeyLike)) {
+    // اولویت ۱: کلید مستقیم یا alias معتبر در رجیستری آیکون‌ها
+    if (isValidIconKey(trimmed)) {
       return (
-        <span
-          aria-hidden="true"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: size,
-            height: size,
-            overflow: 'visible',
-            verticalAlign: 'middle',
-            flexShrink: 0,
-            userSelect: 'none',
-            ...style,
-          }}
-        >
+        <span aria-hidden="true" style={baseSpanStyle}>
           <AppIcon name={trimmed} size={size} />
         </span>
       );
     }
 
-    // اگر کلید مستقیم نبود، تلاش برای تشخیص مفهوم از متن (به‌ویژه عبارت‌های فارسی/ترکیبی)
+    // اولویت ۲: تطابق دقیق واژگان استاندارد فارسی در EXACT_TERM_ICON_MAP
+    const exactTermKey = resolveTermIcon(trimmed);
+    if (exactTermKey && isValidIconKey(exactTermKey) && prefer === 'svg') {
+      return (
+        <span aria-hidden="true" style={baseSpanStyle}>
+          <AppIcon name={exactTermKey} size={size} />
+        </span>
+      );
+    }
+
+    // اولویت ۳: تشخیص مفهوم وزن‌دار از متن (concepts.ts)
     const matched = detectConcept(trimmed);
     if (matched) {
       if (prefer === 'svg' && isValidIconKey(matched.definition.icon)) {
         return (
-          <span
-            aria-hidden="true"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minWidth: size,
-              height: size,
-            overflow: 'visible',
-              verticalAlign: 'middle',
-              flexShrink: 0,
-              userSelect: 'none',
-              ...style,
-            }}
-          >
+          <span aria-hidden="true" style={baseSpanStyle}>
             <AppIcon name={matched.definition.icon} size={size} />
           </span>
         );
       }
-
       return (
-        <span
-          aria-hidden="true"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: size,
-            height: size,
-            overflow: 'visible',
-            fontSize: Math.round(size * 0.85),
-            fontFamily: EMOJI_FONT,
-            lineHeight: 1.25,
-            verticalAlign: 'middle',
-            flexShrink: 0,
-            userSelect: 'none',
-            ...style,
-          }}
-        >
+        <span aria-hidden="true" style={emojiSpanStyle}>
           {matched.definition.emoji}
         </span>
       );
     }
 
+    // اولویت ۴: تطابق مفهومی گسترده از SEMANTIC_CONCEPTS
+    if (prefer === 'svg') {
+      const lower = trimmed.toLowerCase();
+      const semMatch = SEMANTIC_CONCEPTS.find((sc) =>
+        sc.keywords.some((kw) => lower.includes(kw.toLowerCase()))
+      );
+      if (semMatch && isValidIconKey(semMatch.iconKey)) {
+        return (
+          <span aria-hidden="true" style={baseSpanStyle}>
+            <AppIcon name={semMatch.iconKey} size={size} />
+          </span>
+        );
+      }
+    }
+
     return (
-      <span
-        aria-hidden="true"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minWidth: size,
-          height: size,
-            overflow: 'visible',
-          fontSize: Math.round(size * 0.85),
-          fontFamily: EMOJI_FONT,
-          lineHeight: 1.25,
-          verticalAlign: 'middle',
-          flexShrink: 0,
-          userSelect: 'none',
-          ...style,
-        }}
-      >
+      <span aria-hidden="true" style={emojiSpanStyle}>
         {trimmed}
       </span>
     );
@@ -185,7 +134,7 @@ export function OptionIcon({
         justifyContent: 'center',
         width: size,
         height: size,
-            overflow: 'visible',
+        overflow: 'visible',
         color,
         flexShrink: 0,
         ...style,

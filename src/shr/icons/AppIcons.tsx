@@ -17,7 +17,7 @@ export const ICON_KEYS = [
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
   'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'display_palette', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
   'fuel', 'biosecurity', 'vet_lab', 'labor', 'utilities', 'transport', 'rent',
-  'calcium_bicarbonate', 'humidity',
+  'calcium_bicarbonate',
   'cal_15', 'cal_today',
   'date',
   'monthly_loss', 'monthly_purchase', 'monthly_sales',
@@ -29,6 +29,8 @@ export const ICON_KEYS = [
   'breed_iran_broiler',
   'bird_industrial', 'bird_native',
   'purchase'
+,
+  'pigeon', 'swan_goose', 'breed_pigeon_texan', 'breed_pigeon_king', 'breed_pigeon_homer', 'breed_duck_native', 'breed_duck_pekin', 'breed_golin', 'breed_golpaygani', 'breed_goose_emden', 'breed_goose_linda', 'breed_goose_native', 'breed_goose_toulouse', 'breed_goose_ukrainian', 'breed_pigeon_native', 'breed_quail_broiler', 'breed_quail_english_white', 'breed_quail_layer', 'breed_quail_native', 'breed_ross_308', 'breed_swan_goose_african', 'breed_swan_goose_brown_chinese', 'breed_swan_goose_native', 'breed_turkey_bourbon', 'breed_turkey_bronze', 'breed_turkey_white', 'breed_pigeon_racing', 'breed_pigeon_strasser', 'breed_pigeon_mondain', 'breed_pigeon_toughi', 'breed_swan_goose', 'breed_linda_g', 'breed_canada_g', 'breed_indian_river', 'breed_arbor_acres', 'breed_isa_brown', 'breed_orpington', 'breed_silkie', 'breed_polish', 'breed_ayam_cemani', 'breed_phoenix', 'breed_indian_runner', 'breed_mandarin_d', 'breed_california_q', 'gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level'
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
@@ -61,6 +63,40 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   x: 'broken',
   genetics: 'breed',
   ornamental: 'chicken',
+
+  'bank_check': 'pay_check',
+  'calendar': 'date',
+  'chick': 'hatch',
+  'clock': 'reminder',
+  'cycle': 'ui_update_sync',
+  'delete': 'broken',
+  'trash': 'broken',
+  'lock': 'ui_privacy_lock',
+  'medicine': 'meds',
+  'payment': 'cash',
+  'report': 'export_report',
+  'settings': 'gear_config',
+  'waste': 'manure',
+  'ammonia': 'gas_ammonia',
+  'nh3': 'gas_ammonia',
+  'co2': 'gas_co2',
+  'co': 'gas_co',
+  'oxygen': 'gas_oxygen',
+  'o2': 'gas_oxygen',
+  'h2s': 'gas_h2s',
+  'pigeon_texan': 'breed_pigeon_texan',
+  'pigeon_king': 'breed_pigeon_king',
+  'pigeon_homing': 'breed_pigeon_racing',
+  'isa_brown': 'breed_isa_brown',
+  'indian_river': 'breed_indian_river',
+  'arbor_acres_plus': 'breed_arbor_acres',
+  'duck_indian_runner': 'breed_indian_runner',
+  'duck_mandarin': 'breed_mandarin_d',
+  'quail_california': 'breed_california_q',
+  'goose_linda': 'breed_linda_g',
+  'goose_canada': 'breed_canada_g',
+  'pigeon_mondain': 'breed_pigeon_mondain',
+  'pigeon_strasser': 'breed_pigeon_strasser',
 };
 
 const INLINE_FALLBACK_SVG =
@@ -69,23 +105,45 @@ const INLINE_FALLBACK_SVG =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7" opacity="0.55"/></svg>'
   );
 
+const ICON_KEY_SET = new Set<string>(ICON_KEYS);
+
+function canonicalizeRawKey(raw: string): string {
+  return raw.trim().toLowerCase().replace(/[\s-]+/g, '_');
+}
+
 export function normalizeIconKey(name?: string): AppIconKey {
   if (!name) return 'unknown';
   const trimmed = name.trim();
-  if (ICON_KEYS.includes(trimmed as AppIconKey)) {
+  if (!trimmed) return 'unknown';
+  if (ICON_KEY_SET.has(trimmed)) {
     return trimmed as AppIconKey;
   }
   if (trimmed in ICON_KEY_ALIASES) {
     return ICON_KEY_ALIASES[trimmed];
   }
+  const canon = canonicalizeRawKey(trimmed);
+  if (ICON_KEY_SET.has(canon)) {
+    return canon as AppIconKey;
+  }
+  if (canon in ICON_KEY_ALIASES) {
+    return ICON_KEY_ALIASES[canon];
+  }
+  if (canon in ICON_ASSET_FILES) {
+    return canon as AppIconKey;
+  }
   return 'unknown';
+}
+
+function resolveAssetsBaseUrl(): string {
+  const base = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+  return base.endsWith('/') ? base : base + '/';
 }
 
 // تابع پیدا کردن مسیر آیکون‌های تایید شده‌ی اپلی در پروژه
 export function getAppIconPath(key: AppIconKey): string {
   const ver = ICON_ASSET_HASHES[key] ?? String(ICON_ASSET_VERSION);
   const fileName = ICON_ASSET_FILES[key] ?? (key + '.svg');
-  return '/assets/emojis/' + fileName + '?v=' + ver;
+  return resolveAssetsBaseUrl() + 'assets/emojis/' + fileName + '?v=' + ver;
 }
 
 // کامپوننت هوشمند برای نمایش ایموجی‌های جدید با سایز استاندارد و مقاوم در برابر خطای لود
@@ -161,7 +219,10 @@ export function getSmartIconByText(text?: string): AppIconKey {
 export function isValidIconKey(key?: string): key is AppIconKey {
   if (!key) return false;
   const t = key.trim();
-  return ICON_KEYS.includes(t as AppIconKey) || t in ICON_KEY_ALIASES;
+  if (!t) return false;
+  if (ICON_KEY_SET.has(t) || t in ICON_KEY_ALIASES || t in ICON_ASSET_FILES) return true;
+  const canon = canonicalizeRawKey(t);
+  return ICON_KEY_SET.has(canon) || canon in ICON_KEY_ALIASES || canon in ICON_ASSET_FILES;
 }
 
 export function getSmartFeedIcon(name?: string, fallback: AppIconKey = 'feed'): AppIconKey {

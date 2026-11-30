@@ -65,5 +65,4 @@ export const QUAIL_LAYER: BirdStandard = {
 
 export const QUAIL_ENGLISH_WHITE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-english-white', standardTier: 'derived', derivedFromKey: 'quail-layer', nameFa: 'سفید انگلیسی', nameEn: 'English White Quail' };
 export const QUAIL_NATIVE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-native', standardTier: 'derived', derivedFromKey: 'quail-layer', category: 'native', nameFa: 'بومی', nameEn: 'Native Quail', purposes: ['dual', 'broiler', 'layer', 'breeder'], primaryPurpose: 'dual' };
-export const QUAIL_BOBWHITE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-bobwhite', standardTier: 'derived', derivedFromKey: 'quail-layer', category: 'fancy', nameFa: 'باب‌وایت', nameEn: 'Bobwhite Quail', purposes: ['ornamental'], primaryPurpose: 'ornamental', capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false }, incubation: { ...QUAIL_INC, totalDays: 23, lockdownDay: 20 } };
-export const QUAIL_CALIFORNIA: BirdStandard = { ...QUAIL_BOBWHITE, key: 'quail-california', nameFa: 'کالیفرنیایی', nameEn: 'California Quail' };
+export const QUAIL_CALIFORNIA: BirdStandard = { ...QUAIL_NATIVE, key: 'quail-california', nameFa: 'کالیفرنیایی', nameEn: 'California Quail' };

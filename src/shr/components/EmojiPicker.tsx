@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Modal } from './ui';
 import { OptionIcon } from './OptionIcon';
-import { ICON_KEYS, type AppIconKey } from '../icons/AppIcons';
+import { ICON_KEYS, normalizeIconKey, type AppIconKey } from '../icons/AppIcons';
+import { CONCEPT_REGISTRY } from '../icons/concepts';
+import { SEMANTIC_CONCEPTS, EXACT_TERM_ICON_MAP } from '../icons/semanticConcepts';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
@@ -18,7 +20,7 @@ const GROUPS: { id: string; name: string; icon: AppIconKey; keys: AppIconKey[] }
     icon: 'flock',
     keys: [
       'flock', 'flocks_group', 'chicken', 'adult_bird', 'old_rooster',
-      'duck', 'turkey', 'goose', 'quail', 'bird', 'breed',
+      'duck', 'turkey', 'goose', 'swan_goose', 'pigeon', 'quail', 'bird', 'breed',
       'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed',
       'egg', 'fertile_egg', 'broken_egg', 'soft_egg', 'dirty_egg', 'rotten_egg',
       'incubator', 'candling', 'hatch',
@@ -42,7 +44,7 @@ const GROUPS: { id: string; name: string; icon: AppIconKey; keys: AppIconKey[] }
     keys: [
       'meds', 'herbal', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical',
       'biosecurity', 'vet_lab', 'mortality',
-      'climate', 'ventilation', 'lighting', 'cooling', 'heating', 'litter',
+      'climate', 'ventilation', 'lighting', 'cooling', 'heating', 'litter', 'gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level',
     ],
   },
   {
@@ -80,7 +82,26 @@ export default function EmojiPicker({ open, onClose, onPick, title }: Props) {
   const visibleKeys = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q) {
-      return ICON_KEYS.filter((k) => k !== 'unknown' && k.toLowerCase().includes(q));
+      const matchedFromConcepts = new Set<AppIconKey>();
+      for (const [term, iconKey] of Object.entries(EXACT_TERM_ICON_MAP)) {
+        if (term.toLowerCase().includes(q)) {
+          matchedFromConcepts.add(normalizeIconKey(iconKey));
+        }
+      }
+      for (const def of Object.values(CONCEPT_REGISTRY)) {
+        if (def.fa.some((w) => w.toLowerCase().includes(q)) || def.en.some((w) => w.toLowerCase().includes(q))) {
+          matchedFromConcepts.add(normalizeIconKey(def.icon));
+        }
+      }
+      for (const sc of SEMANTIC_CONCEPTS) {
+        if (sc.canonicalTerm.toLowerCase().includes(q) || sc.keywords.some((w) => w.toLowerCase().includes(q))) {
+          matchedFromConcepts.add(normalizeIconKey(sc.iconKey));
+          sc.aliases.forEach((al) => matchedFromConcepts.add(normalizeIconKey(al)));
+        }
+      }
+      matchedFromConcepts.delete('unknown');
+      const byEnglishKey = ICON_KEYS.filter((k) => k !== 'unknown' && k.toLowerCase().includes(q));
+      return Array.from(new Set<AppIconKey>([...matchedFromConcepts, ...byEnglishKey]));
     }
     const g = GROUPS.find((x) => x.id === tab) || GROUPS[0];
     return g.keys.filter((k) => ICON_KEYS.includes(k));

@@ -55,11 +55,13 @@ const KIND_EMOJI: Record<string, string> = {
 };
 
 const SHARED_BREED_ICON_BY_KIND: Record<string, string> = {
-  chicken: 'breed_chicken',
-  turkey: 'breed_turkey',
-  duck: 'breed_duck',
-  quail: 'breed_quail',
-  goose: 'breed_goose',
+  chicken: 'chicken',
+  turkey: 'turkey',
+  duck: 'duck',
+  quail: 'quail',
+  goose: 'goose',
+  swan_goose: 'swan_goose',
+  pigeon: 'pigeon',
 };
 function getSharedBreedIcon(kind?: string): string {
   if (!kind) return 'breed';
@@ -70,11 +72,39 @@ export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: str
   const k = (key || '').toLowerCase();
   const n = (nameFa || '').trim();
   if (k.includes('marandi') || n.includes('مرندی')) return 'breed_marandi';
+  if (k.includes('chicken-native') || ((kind === 'chicken' || n.includes('مرغ')) && n.includes('بومی'))) return 'breed_chicken_native';
+  if (k.includes('brahma') || n.includes('برهما')) return 'breed_brahma';
+  if (k.includes('arian') || n.includes('آرین')) return 'breed_arian';
+  if (k.includes('lsl') || n.includes('ال‌اس‌ال') || n.includes('ال اس ال')) return 'breed_lsl';
+  if (n.includes('تکسن') || k.includes('texan')) return 'breed_pigeon_texan';
+  if (n.includes('کینگ') || k.includes('king')) return 'breed_pigeon_king';
+  if (n.includes('مونداین') || k.includes('mondain')) return 'breed_pigeon_mondain';
+  if (n.includes('استرایزر') || k.includes('strasser')) return 'breed_pigeon_strasser';
+  if (n.includes('هومر') || n.includes('هامر') || k.includes('giant-homer')) return 'breed_pigeon_homer';
+  if (n.includes('پلاکی') || n.includes('مسافتی') || k.includes('homing')) return 'breed_pigeon_racing';
+  if (n.includes('طوقی') || k.includes('toughi')) return 'breed_pigeon_toughi';
+  if (n.includes('قوغاز آفریقایی') || k.includes('swan-goose-african')) return 'breed_swan_goose_african';
+  if (k.includes('white-chinese') || n.includes('سفید چینی') || n.includes('قوغاز بومی') || n.includes('قوغاز سفید') || k.includes('swan-goose-native')) return 'breed_swan_goose_native';
+  if (n.includes('قوغاز') || k.includes('swan')) return 'breed_swan_goose_brown_chinese';
+  if (n.includes('لیندا') || k.includes('linda')) return 'breed_goose_linda';
+  if (n.includes('کانادایی') || k.includes('canada')) return 'breed_canada_g';
+if (n.includes('ایندین ریور') || k.includes('indian-river')) return 'breed_indian_river';
+  if (n.includes('آربور') || n.includes('پلاس') || k.includes('arbor')) return 'breed_arbor_acres';
+  if (n.includes('ایزابراون') || n.includes('ایزا براون') || k.includes('isa-brown')) return 'breed_isa_brown';
+  if (n.includes('اورپینگتون') || k.includes('orpington')) return 'breed_orpington';
+  if (n.includes('ابریشمی') || k.includes('silkie')) return 'breed_silkie';
+  if (n.includes('لهستانی') || k.includes('polish')) return 'breed_polish';
+  if (n.includes('آیام') || k.includes('cemani')) return 'breed_ayam_cemani';
+  if (n.includes('فونیکس') || k.includes('phoenix')) return 'breed_phoenix';
+  if (n.includes('رانر') || k.includes('runner')) return 'breed_indian_runner';
+  if (n.includes('ماندارین') || k.includes('mandarin')) return 'breed_mandarin_d';
+if (n.includes('کالیفرنیایی') || k.includes('california')) return 'breed_california_q';
   if (k.includes('lari') || n.includes('لاری')) return 'breed_lari';
   if (k.includes('golpayegani') || n.includes('گلپایگانی')) return 'breed_golpayegani';
-  if (k.includes('glin') || k.includes('goli') || n.includes('گلین') || n.includes('گلی')) return 'breed_glin';
-  if (k.includes('ross') || n.includes('راس')) return 'breed_ross308';
-  if (k.includes('cobb') || n.includes('کاب')) return 'breed_cobb500';
+  if (k.includes('english-white') || n.includes('سفید انگلیسی')) return 'breed_quail_english_white';
+  if ((kind === 'chicken' || !kind) && (k === 'glin' || k === 'golin' || n === 'گلین' || n === 'گلی')) return 'breed_glin';
+  if (k.includes('ross') || n.includes('راس')) return 'breed_ross_308';
+  if (k.includes('cobb') || n.includes('کاب')) return 'breed_ross_308';
   if (k.includes('australorp') || n.includes('استرالوپ')) return 'breed_australorp';
   if (k.includes('cochin') || n.includes('کوشین')) return 'breed_cochin';
   if (k.includes('hyline') || k.includes('hy-line') || n.includes('های‌لاین')) return 'breed_hyline';
@@ -84,24 +114,27 @@ export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: str
   if (k.includes('sultan') || n.includes('سلطان')) return 'breed_sultan';
   if (k.includes('miniature') || n.includes('مینیاتوری')) return 'breed_miniature';
 
-  if (k.includes('pekin') || n.includes('پکنی')) return 'breed_pekin';
-  if (k.includes('muscovy') || n.includes('موسیقا')) return 'breed_muscovy';
+  if (k.includes('pekin') || n.includes('پکنی')) return 'breed_duck_pekin';
+  if (k.includes('muscovy') || n.includes('موسیقا') || n.includes('مسکووی')) return 'breed_muscovy';
   if ((kind === 'duck' || n.includes('اردک')) && (k.includes('ukrain') || n.includes('اوکراینی'))) return 'breed_ukrainian_d';
 
-  if (k.includes('embden') || n.includes('امبدن')) return 'breed_embden';
-  if (k.includes('chinese') || n.includes('چینی')) return 'breed_chinese_g';
-  if (k.includes('toulouse') || n.includes('تولوز')) return 'breed_toulouse';
-  if (k.includes('african') || n.includes('آفریقایی')) return 'breed_african_g';
-  if ((kind === 'goose' || n.includes('غاز')) && (k.includes('ukrain') || n.includes('اوکراینی'))) return 'breed_ukrainian_g';
+  if (k.includes('embden') || n.includes('امبدن')) return 'breed_goose_emden';
+  if (k.includes('chinese') || n.includes('چینی')) return 'breed_swan_goose_brown_chinese';
+  if (k.includes('toulouse') || n.includes('تولوز')) return 'breed_goose_toulouse';
+  if (k.includes('african') || n.includes('آفریقایی')) return 'breed_swan_goose_african';
+  if ((kind === 'goose' || n.includes('غاز')) && (k.includes('ukrain') || n.includes('اوکراینی'))) return 'breed_goose_ukrainian';
+  if ((kind === 'goose' || n.includes('غاز')) && (k.includes('native') || n.includes('بومی') || n.includes('محلی'))) return 'breed_goose_native';
 
-  if (k.includes('bronze') || n.includes('برنز')) return 'breed_bronze_t';
-  if (k.includes('beauty') || n.includes('بیوتی')) return 'breed_beauty_t';
-  if (k.includes('bourbon') || n.includes('بوربون')) return 'breed_bourbon_t';
+  if (k.includes('bronze') || n.includes('برنز')) return 'breed_turkey_bronze';
+  if (k.includes('beauty') || n.includes('بیوتی')) return 'breed_turkey_white';
+  if (k.includes('bourbon') || n.includes('بوربون')) return 'breed_turkey_bourbon';
 
+    if (kind === 'pigeon' || n.includes('کبوتر')) return 'pigeon';
+  if (kind === 'swan_goose') return 'swan_goose';
   if (kind === 'quail' || n.includes('بلدرچین')) {
-    if (n.includes('تخم')) return 'breed_layer_q';
-    if (n.includes('مادر')) return 'breed_breeder_q';
-    return 'breed_meat_q';
+    if (n.includes('تخم')) return 'breed_quail_layer';
+    if (n.includes('مادر')) return 'breed_quail_english_white';
+    return 'breed_quail_broiler';
   }
   return getSharedBreedIcon(kind || key);
 }
@@ -117,6 +150,7 @@ export default function BreedNameField({
     if (!parentKind) return [];
     const opts: AutoOption[] = [];
     const exclude = new Set(excludeNames.map(n => n.trim().toLowerCase()));
+    const seenNames = new Set<string>();
 
     // merge با overrides — شامل customStandards هم
     const baseStandards: Record<string, any> = {};
@@ -136,7 +170,9 @@ export default function BreedNameField({
 
     for (const [key, std] of Object.entries(allStandards) as [string, any][]) {
       const name = std.nameFa;
-      if (!name || exclude.has(name.toLowerCase())) continue;
+      const normName = name.trim().toLowerCase();
+      if (!name || exclude.has(normName) || seenNames.has(normName)) continue;
+      seenNames.add(normName);
 
       // 🆕 حذف breeder-only (فقط از چک‌باکس هدف انتخاب می‌شن)
       if (key.endsWith('-breeder')) continue;

@@ -15,11 +15,13 @@ export interface KindInfo {
 }
 
 export const KIND_MAP: Record<string, KindInfo> = {
-  chicken: { emoji: 'chicken', label: 'مرغ' },
-  duck:    { emoji: 'duck', label: 'اردک' },
-  turkey:  { emoji: 'turkey', label: 'بوقلمون' },
-  quail:   { emoji: 'quail', label: 'بلدرچین' },
-  goose:   { emoji: 'goose', label: 'غاز' },
+  chicken:    { emoji: 'chicken', label: 'مرغ' },
+  duck:       { emoji: 'duck', label: 'اردک' },
+  turkey:     { emoji: 'turkey', label: 'بوقلمون' },
+  quail:      { emoji: 'quail', label: 'بلدرچین' },
+  goose:      { emoji: 'goose', label: 'غاز' },
+  swan_goose: { emoji: 'swan_goose', label: 'قوغاز' },
+  pigeon:     { emoji: 'pigeon', label: 'کبوتر' },
 };
 
 export function getKindInfo(kind?: string): KindInfo {

@@ -289,7 +289,7 @@ export default function EnvStandardsTab() {
         </div>
       ) : (
         visibleGroups.map(([birdName, breedsRaw]) => {
-          const breeds = selectedBreedKeys.size > 0 ? breedsRaw.filter((std) => selectedBreedKeys.has(std.key)) : breedsRaw;
+          const breeds = (onlyActive && selectedBreedKeys.size > 0) ? breedsRaw.filter((std) => selectedBreedKeys.has(std.key)) : breedsRaw;
           if (breeds.length === 0) return null;
           return (
           <SettingsGroup

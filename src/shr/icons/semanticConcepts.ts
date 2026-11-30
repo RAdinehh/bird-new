@@ -36,15 +36,25 @@ export const CANONICAL_TERMS = {
 
 export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
   {
+    id: 'hall_gases',
+    iconKey: 'gas_ammonia',
+    canonicalTerm: 'گازها و کیفیت هوا',
+    keywords: [
+      'آمونیاک', 'دی‌اکسید کربن', 'دی اکسید کربن', 'مونوکسید کربن', 'اکسیژن', 'سولفید هیدروژن',
+      'فشار استاتیک', 'سرعت باد', 'گرد و غبار', 'کیفیت هوا', 'گاز', 'nh3', 'co2', 'o2', 'h2s',
+    ],
+    aliases: ['gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level'],
+  },
+  {
     id: 'bird_flock',
     iconKey: 'flock',
     canonicalTerm: CANONICAL_TERMS.flock,
     keywords: [
       'گله', 'پرنده', 'نژاد', 'مرغ', 'خروس', 'جوجه', 'جوجه یک‌روزه', 'پرنده بالغ',
       'تخم‌گذار', 'گوشتی', 'مادر', 'بومی', 'صنعتی', 'تزئینی', 'بلدرچین', 'بوقلمون',
-      'اردک', 'غاز', 'مرندی', 'جنسیت', 'نر', 'ماده',
+      'اردک', 'غاز', 'قوغاز', 'کبوتر', 'مرندی', 'جنسیت', 'نر', 'ماده',
     ],
-    aliases: ['chicken', 'quail', 'duck', 'turkey', 'flocks_group', 'sex_male', 'sex_female', 'sex_mixed'],
+    aliases: ['chicken', 'quail', 'duck', 'turkey', 'goose', 'swan_goose', 'pigeon', 'flocks_group', 'sex_male', 'sex_female', 'sex_mixed'],
   },
   {
     id: 'growth_stages',

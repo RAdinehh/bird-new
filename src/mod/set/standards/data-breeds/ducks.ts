@@ -106,3 +106,30 @@ export const DUCK_NATIVE: BirdStandard = {
   notes: 'الگوی پایه (قابل ویرایش) — اردک بومی ایران (شمال و سراسر کشور)',
 };
 
+export const DUCK_MUSCOVY: BirdStandard = {
+  key: 'duck-muscovy', standardTier: 'official', source: 'Cherry Valley / Grimaud', publishYear: 2024, region: 'international',
+  birdName: 'اردک', birdKind: 'duck', purposes: ['broiler', 'dual', 'layer', 'breeder'], primaryPurpose: 'broiler',
+  breederStandardKey: 'duck-pekin-breeder', nameFa: 'مسکووی', nameEn: 'Muscovy Duck', category: 'industrial',
+  capabilities: { hasFcr: true, hasEggProduction: true, hasIncubation: true, hasCarcassYield: true },
+  biology: { sexualMaturityDay: 165, layingStartDay: 175, peakLayingDay: 220, endOfCycleDay: 49, cullDay: 49, incubationDays: 35, maleFemaleRatio: 5 },
+  env: DUCK_ENV,
+  feed: [
+    { dayFrom: 1,  dayTo: 14,   feedG: 55,  waterMl: 160, phaseName: 'استارتر اردک', proteinPct: 22.0, energyKcal: 2900 },
+    { dayFrom: 15, dayTo: 49,   feedG: 185, waterMl: 500, phaseName: 'رشد و پایانی', proteinPct: 17.5, energyKcal: 3050 },
+    { dayFrom: 50, dayTo: 1825, feedG: 170, waterMl: 450, phaseName: 'تولید / مولد', proteinPct: 17.0, energyKcal: 2800 },
+  ],
+  growth: {
+    weightByAge: [
+      { dayFrom: 1,  dayTo: 14,   weightG: 650,  adgG: 43, fcr: 1.35 },
+      { dayFrom: 15, dayTo: 28,   weightG: 1850, adgG: 85, fcr: 1.75 },
+      { dayFrom: 29, dayTo: 42,   weightG: 3150, adgG: 93, fcr: 2.15 },
+      { dayFrom: 43, dayTo: 9999, weightG: 3650, adgG: 71, fcr: 2.38 },
+    ],
+    finalWeightG: 3650,
+  },
+  space: { densityMax: 6, feederSpaceCm: 8, drinkerSpaceCm: 3.5 },
+  equipment: DUCK_EQ, incubation: DUCK_INC_28, litter: DUCK_LITTER,
+  production: { layingStartDay: 175, peakLayingPct: 86, eggsPerYear: 220, eggWeightG: 82, cycleDays: 365, fertilityPct: 90, hatchabilityPct: 82 },
+  mortality: [{ dayFrom: 1, dayTo: 49, maxPct: 3.5 }], mortalityTotalPct: 3.5,
+  notes: 'استاندارد رسمی اردک مسکووی — رشد سریع ۴۲ تا ۴۹ روزه و تخم‌گذاری مناسب',
+};

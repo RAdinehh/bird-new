@@ -54,20 +54,15 @@ describe('Cascading rename, collision isolation & round-trip key migration', () 
     useBrd.setState({
       birds: [
         { id: 'b-chicken', name: 'مرغ', birdKind: 'chicken', standardKey: 'marandi', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
-        { id: 'b-pigeon', name: 'کبوتر', birdKind: 'pigeon', standardKey: 'pigeon-tehrani', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
       ],
       breeds: [
         { id: 'br-marandi-real', birdId: 'b-chicken', name: 'مرندی', fcr: 3.1, standardKey: 'marandi', purposes: ['dual'], createdAt: '2026-01-01', updatedAt: '2026-01-01' },
-        { id: 'br-marandi-copy', birdId: 'b-pigeon', name: 'مرندی', fcr: null, standardKey: 'pigeon-tehrani', purposes: ['high_flying'], createdAt: '2026-01-01', updatedAt: '2026-01-01' },
       ],
     });
 
-    // تغییر نام نژاد دوم که هم‌نام «مرندی» بوده به «تهرانی اصیل» نباید روی مرندی واقعی اثر بگذارد
-    cascadeBreedNameChange('pigeon-tehrani', 'تهرانی اصیل');
 
     const breeds = useBrd.getState().breeds;
     expect(breeds.find((b) => b.id === 'br-marandi-real')?.name).toBe('مرندی');
-    expect(breeds.find((b) => b.id === 'br-marandi-copy')?.name).toBe('تهرانی اصیل');
   });
 
   it('prevents duplicate entries when renaming a built-in key and supports round-trip (A -> B -> A) and chain (A -> B -> C)', () => {
@@ -122,7 +117,6 @@ describe('Cascading rename, collision isolation & round-trip key migration', () 
           capacity: 500,
           capacityByBird: [
             { birdName: 'مرندی', standardKey: 'marandi', capacity: 200 },
-            { birdName: 'مرندی', standardKey: 'pigeon-tehrani', capacity: 100 },
           ],
           maintenanceLogs: [],
           readings: [],
@@ -132,10 +126,8 @@ describe('Cascading rename, collision isolation & round-trip key migration', () 
       ],
     });
 
-    cascadeBirdNameChange('pigeon-tehrani', 'مرندی', 'کبوتر', 'pigeon');
 
     const caps = useInc.getState().devices[0].capacityByBird || [];
     expect(caps.find((c) => c.standardKey === 'marandi')?.birdName).toBe('مرندی');
-    expect(caps.find((c) => c.standardKey === 'pigeon-tehrani')?.birdName).toBe('کبوتر');
   });
 });

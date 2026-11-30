@@ -3,10 +3,11 @@
  */
 import type { BirdStandard, VentilationStandard } from '../../types';
 import { Select } from '../../../../../shr/components/ui/Select';
+import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 
-const F = ({ label, children }: { label: string; children: React.ReactNode }) => (
+const F = ({ label, icon, children }: { label: string; icon?: string; children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-    <label style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600 }}>{label}</label>
+    <label style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon && <OptionIcon icon={icon} size={16} />}{label}</label>
     {children}
   </div>
 );
@@ -39,8 +40,8 @@ export default function VentilationEditor({ std, def, updateBird }: Props) {
     updateBird({ ventilation: { ...v, [key]: val } as VentilationStandard });
   };
 
-  const numInput = (key: keyof VentilationStandard, label: string) => (
-    <F label={label}>
+  const numInput = (key: keyof VentilationStandard, label: string, icon?: string) => (
+    <F label={label} icon={icon}>
       <input
         type="text"
         inputMode="decimal"
@@ -62,14 +63,14 @@ export default function VentilationEditor({ std, def, updateBird }: Props) {
         {numInput('airVolumeM3HMax', 'حجم هوا - حداکثر (m³/h)')}
       </G2>
       <G2>
-        {numInput('co2MaxPpm', 'CO₂ حداکثر (ppm)')}
-        {numInput('nh3MaxPpm', 'NH₃ حداکثر (ppm)')}
+        {numInput('co2MaxPpm', 'CO₂ حداکثر (ppm)', 'gas_co2')}
+        {numInput('nh3MaxPpm', 'NH₃ حداکثر (ppm)', 'gas_ammonia')}
       </G2>
       <G2>
-        {numInput('humidityOptimalPct', 'رطوبت بهینه (٪)')}
-        {numInput('airSpeedMS', 'سرعت هوا (m/s)')}
+        {numInput('humidityOptimalPct', 'رطوبت بهینه (٪)', 'humidity')}
+        {numInput('airSpeedMS', 'سرعت هوا (m/s)', 'air_speed')}
       </G2>
-      <F label="نوع تهویه">
+      <F label="نوع تهویه" icon="ventilation">
         <Select
           value={v?.ventilationType || ''}
           onChange={e => set('ventilationType', e.target.value || undefined)}

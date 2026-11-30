@@ -23,16 +23,12 @@ import { ROSS_308_BREEDER, INDIAN_RIVER_BREEDER, ARBOR_ACRES_PLUS_BREEDER, COBB_
 import { LOHMANN, HY_LINE_W36, BOVANS_BROWN, LSL, LEGHORN, ISA_BROWN } from './layers';
 import { MARANDI, GOLPAYGANI, GOLIN, CHICKEN_NATIVE } from './native';
 import { LARI, BRAHMA, COCHIN, AUSTRALORP, ORPINGTON, SULTAN, SILKIE, POLISH, MINIATURE, AYAM_CEMANI, PHOENIX } from './ornamental';
-import { QUAIL_BROILER, QUAIL_LAYER, QUAIL_ENGLISH_WHITE, QUAIL_NATIVE, QUAIL_BOBWHITE, QUAIL_CALIFORNIA } from './quail';
-import { DUCK_PEKIN, DUCK_UKRAINIAN, DUCK_INDIAN_RUNNER, DUCK_MANDARIN, DUCK_NATIVE } from './ducks';
+import { QUAIL_BROILER, QUAIL_LAYER, QUAIL_ENGLISH_WHITE, QUAIL_NATIVE, QUAIL_CALIFORNIA } from './quail';
+import { DUCK_PEKIN, DUCK_MUSCOVY, DUCK_UKRAINIAN, DUCK_INDIAN_RUNNER, DUCK_MANDARIN, DUCK_NATIVE } from './ducks';
 import { TURKEY_WHITE, TURKEY_BRONZE, TURKEY_BOURBON, TURKEY_NATIVE } from './turkeys';
-import { GOOSE_EMDEN, GOOSE_TOULOUSE, GOOSE_LINDA, GOOSE_UKRAINIAN, GOOSE_NATIVE, GOOSE_CANADA, GOOSE_EGYPTIAN } from './geese';
+import { GOOSE_EMDEN, GOOSE_TOULOUSE, GOOSE_LINDA, GOOSE_UKRAINIAN, GOOSE_NATIVE, GOOSE_CANADA, } from './geese';
 import { SWAN_GOOSE_WHITE_CHINESE, SWAN_GOOSE_BROWN_CHINESE, SWAN_GOOSE_AFRICAN, SWAN_GOOSE_NATIVE } from './swan-geese';
-import {
-  PIGEON_TEXAN, PIGEON_KING, PIGEON_MONDAIN, PIGEON_GIANT_HOMER, PIGEON_STRASSER,
-  PIGEON_HOMING, PIGEON_JAN_AARDEN, PIGEON_WANROY, PIGEON_MULLER,
-  PIGEON_TEHRANI, PIGEON_SHEMIRANI, PIGEON_NATIVE,
-  PIGEON_TOUGHI, PIGEON_FANTAIL, PIGEON_YEKAT, PIGEON_KALEDOMSABZ} from './pigeons';
+import { PIGEON_TEXAN, PIGEON_KING, PIGEON_MONDAIN, PIGEON_GIANT_HOMER, PIGEON_STRASSER, PIGEON_HOMING, PIGEON_NATIVE, PIGEON_TOUGHI } from './pigeons';
 
 export const NEW_BREEDS: Record<string, BirdStandard> = {
   // مرغ گوشتی
@@ -83,6 +79,7 @@ export const NEW_BREEDS: Record<string, BirdStandard> = {
 'turkey-native': TURKEY_NATIVE,
 // اردک
   'duck-pekin': DUCK_PEKIN,
+  'duck-muscovy': DUCK_MUSCOVY,
 'duck-ukrainian': DUCK_UKRAINIAN,
   'duck-indian-runner': DUCK_INDIAN_RUNNER,
   'duck-mandarin': DUCK_MANDARIN,
@@ -95,9 +92,6 @@ export const NEW_BREEDS: Record<string, BirdStandard> = {
   'goose-ukrainian': GOOSE_UKRAINIAN,
   'goose-native': GOOSE_NATIVE,
 'goose-canada': GOOSE_CANADA,
-  'goose-egyptian': GOOSE_EGYPTIAN,
-
-  // قوغاز
   'swan-goose-white-chinese': SWAN_GOOSE_WHITE_CHINESE,
   'swan-goose-brown-chinese': SWAN_GOOSE_BROWN_CHINESE,
   'swan-goose-african': SWAN_GOOSE_AFRICAN,
@@ -108,7 +102,6 @@ export const NEW_BREEDS: Record<string, BirdStandard> = {
   'quail-layer': QUAIL_LAYER,
   'quail-english-white': QUAIL_ENGLISH_WHITE,
 'quail-native': QUAIL_NATIVE,
-  'quail-bobwhite': QUAIL_BOBWHITE,
   'quail-california': QUAIL_CALIFORNIA,
 
   // کبوتر
@@ -118,13 +111,6 @@ export const NEW_BREEDS: Record<string, BirdStandard> = {
   'pigeon-giant-homer': PIGEON_GIANT_HOMER,
   'pigeon-strasser': PIGEON_STRASSER,
   'pigeon-homing': PIGEON_HOMING,
-  'pigeon-jan-aarden': PIGEON_JAN_AARDEN,
-  'pigeon-wanroy': PIGEON_WANROY,
-  'pigeon-muller': PIGEON_MULLER,
-  'pigeon-tehrani': PIGEON_TEHRANI,
-'pigeon-shemirani': PIGEON_SHEMIRANI,
   'pigeon-native': PIGEON_NATIVE,
   'pigeon-toughi': PIGEON_TOUGHI,
-  'pigeon-fantail': PIGEON_FANTAIL,
-'pigeon-yekat': PIGEON_YEKAT,
-'pigeon-kaledomsabz': PIGEON_KALEDOMSABZ};
+};
