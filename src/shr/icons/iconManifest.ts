@@ -249,7 +249,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "fish_meal": "efd8fe6f",
   "flame_gun": "61b2e9b5",
   "flaxseed": "b9afa677",
-  "flock": "fe55281c",
+  "flock": "7a0e8bed",
   "flocks_group": "fc4f0ee1",
   "fogger": "d17970c8",
   "folder": "cd70a386",
