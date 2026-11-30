@@ -15,6 +15,7 @@ import type { BirdStandard } from '../../mod/set/standards/types';
 export function useBreedStandard() {
   const breeds = useBrd(s => s.breeds);
   const customStandards = useSet(s => s.customStandards);
+  const migratedStandardKeys = useSet(s => s.migratedStandardKeys);
 
   /**
    * استاندارد رو بر اساس breedId برگردون
@@ -24,7 +25,7 @@ export function useBreedStandard() {
     const breed = breeds.find(b => b.id === breedId);
     if (!breed) return null;
     const key = (breed as { standardKey?: string }).standardKey;
-    return getStandardFor(key || breed.name, { customStandards: customStandards || {} });
+    return getStandardFor(key || breed.name, { customStandards: customStandards || {}, migratedStandardKeys: migratedStandardKeys || {} });
   };
 
   /**
@@ -32,7 +33,7 @@ export function useBreedStandard() {
    */
   const byName = (breedName: string | null | undefined): BirdStandard | null => {
     if (!breedName) return null;
-    return getStandardFor(breedName, { customStandards: customStandards || {} });
+    return getStandardFor(breedName, { customStandards: customStandards || {}, migratedStandardKeys: migratedStandardKeys || {} });
   };
 
   /**

@@ -85,6 +85,8 @@ export interface Settings {
 
   /** 🆕 تغییرات کاربر بر پایه Diff — سبک‌تر */
   customOverrides?: Record<string, StandardOverrides>;
+  /** نگاشت کلیدهای تغییرنام‌یافته (oldKey -> newKey) برای جلوگیری از تکرار و شکستن ارجاعات */
+  migratedStandardKeys?: Record<string, string>;
 
   // پشتیبان
   autoBackup: { enabled: boolean; intervalHours: number; maxVersions: number; };
@@ -122,6 +124,7 @@ const defaultSettings: Settings = {
   customSpecies: [],
   marketPrices: { ...DEFAULT_MARKET_PRICES },
   customOverrides: {},
+  migratedStandardKeys: {},
 
   autoBackup: { enabled: true, intervalHours: 24, maxVersions: 5 },
   encryption: { enabled: false, password: '' },
@@ -248,6 +251,7 @@ export const useSet = create<State>()(
           features: { ...current.features, ...(p.features || {}) },
           customOverrides: cleanedOverrides,
           customStandards: cleanedStandards,
+          migratedStandardKeys: p.migratedStandardKeys || {},
         };
       }
     }

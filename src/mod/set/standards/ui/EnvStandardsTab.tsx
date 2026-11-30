@@ -102,10 +102,14 @@ function BreedCard({
   );
 }
 
+const EMPTY_STANDARDS: Record<string, BirdStandard> = {};
+const EMPTY_ALIASES: Record<string, string> = {};
+
 export default function EnvStandardsTab() {
   const fmt = useFormat();
   const navigate = useNavigate();
-  const custom = useSet(state => state.customStandards) || {};
+  const custom = useSet(state => state.customStandards) ?? EMPTY_STANDARDS;
+  const migratedKeys = useSet(state => state.migratedStandardKeys) ?? EMPTY_ALIASES;
   const updateStandard = useSet(state => state.updateStandard);
   const resetStandard = useSet(state => state.resetStandard);
   const customSpecies = useSet((state: any) => state.customSpecies || []);
@@ -117,7 +121,7 @@ export default function EnvStandardsTab() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [onlyActive, setOnlyActive] = useState(true);
 
-  const grouped = getStandardsGroupedByBird(custom);
+  const grouped = getStandardsGroupedByBird(custom, migratedKeys);
 
   const activeBirdNames = new Set<string>();
   // ۱. از گله‌های فعال

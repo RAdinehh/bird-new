@@ -19,6 +19,7 @@ import { showConfirmAsync } from '../../../../cor/store/dialog';
 import { DEFAULT_STANDARDS, type BirdStandard } from '../index';
 import { getEffectiveStandard } from '../_override';
 import { useSet } from '../../store';
+import { cascadeBreedNameChange, cascadeBirdNameChange } from '../_cascadeRename';
 
 export default function BreedDetailPage() {
   const navigate = useNavigate();
@@ -27,7 +28,8 @@ export default function BreedDetailPage() {
 
   const s = useSet();
   const custom = (s as any).customStandards || {};
-  const allOverrides = (s as any).customOverrides || {};
+  const allOverrides = s.customOverrides || {};
+  const migratedKeys = s.migratedStandardKeys || {};
   const overrides = allOverrides[birdKey];
   const setOverride = (s as any).setOverride;
   const clearOverride = (s as any).clearOverride;
@@ -40,7 +42,8 @@ export default function BreedDetailPage() {
       ? { ...(DEFAULT_STANDARDS as any).marandi, key: birdKey }
       : ({} as BirdStandard)
   );
-  const def = (DEFAULT_STANDARDS as any)[birdKey] || (DEFAULT_STANDARDS as any).marandi;
+  const originKey = Object.entries(migratedKeys).find(([, dst]) => dst === birdKey)?.[0] || birdKey;
+  const def = DEFAULT_STANDARDS[birdKey] || DEFAULT_STANDARDS[originKey] || DEFAULT_STANDARDS.marandi;
 
   if (!std || !std.key) {
     return (
@@ -68,15 +71,28 @@ export default function BreedDetailPage() {
   }
 
   const updateBird = (patch: Partial<BirdStandard>) => {
+    const prevBirdName = std.birdName;
+    const prevNameFa = std.nameFa;
     (s as any).updateStandard(birdKey, { ...std, ...patch });
+    if (patch.nameFa && patch.nameFa.trim() && patch.nameFa.trim() !== prevNameFa) {
+      cascadeBreedNameChange(birdKey, patch.nameFa);
+    }
+    if (patch.birdName && patch.birdName.trim() && patch.birdName.trim() !== prevBirdName) {
+      cascadeBirdNameChange(birdKey, prevBirdName, patch.birdName, std.birdKind);
+    }
   };
 
   const resetBird = async () => {
     const ok = await showConfirmAsync('بازگشت به پیش‌فرض', 'همه ویرایش‌های این نژاد حذف شود؟', { danger: true });
     if (!ok) return;
     if (clearAllOverrides) clearAllOverrides(birdKey);
+    const prevBirdName = std.birdName;
     if (clearAllOverrides) clearAllOverrides(birdKey);
     (s as any).resetStandard(birdKey);
+    if (def?.nameFa) cascadeBreedNameChange(birdKey, def.nameFa);
+    if (def?.birdName && def.birdName !== prevBirdName) {
+      cascadeBirdNameChange(birdKey, prevBirdName, def.birdName, def.birdKind);
+    }
     toastMsg.info('بازگشت به پیش‌فرض انجام شد');
   };
 

@@ -30,6 +30,8 @@ export interface MaintenanceLog {
 
 export interface DeviceCapacity {
   birdName: string;
+  birdId?: string;
+  standardKey?: string;
   capacity: number | null;
   setterTemp?: number;
   setterHumidity?: number;

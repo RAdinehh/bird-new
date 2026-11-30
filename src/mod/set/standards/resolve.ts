@@ -56,6 +56,7 @@ export function findInRange<T extends { dayFrom: number; dayTo: number }>(arr: T
 
 export interface ResolveOptions {
   customStandards?: Record<string, BirdStandard>;
+  migratedStandardKeys?: Record<string, string>;
   sex?: BirdSex;
   adjustmentFactorPct?: number;
 }
@@ -79,24 +80,39 @@ function hydrateDerivedStandard(std: BirdStandard, opts?: ResolveOptions): BirdS
   };
 }
 
+function followKeyAlias(key: string, aliases?: Record<string, string>): string {
+  if (!aliases) return key;
+  let cur = key;
+  const visited = new Set<string>();
+  while (aliases[cur] && !visited.has(cur)) {
+    visited.add(cur);
+    cur = aliases[cur];
+  }
+  return cur;
+}
+
 function getStandard(
   birdType: string | null,
   opts?: ResolveOptions,
 ): { std: BirdStandard | null; source: 'settings' | 'default' } {
   if (!birdType) return { std: null, source: 'default' };
-  const custom = opts?.customStandards?.[birdType];
+  const resolvedType = followKeyAlias(birdType, opts?.migratedStandardKeys);
+  const custom = opts?.customStandards?.[resolvedType];
   if (custom) return { std: custom, source: 'settings' };
-  const def = DEFAULT_STANDARDS[birdType];
+  const def = DEFAULT_STANDARDS[resolvedType];
   if (def) return { std: hydrateDerivedStandard(def, opts), source: 'default' };
   return { std: null, source: 'default' };
 }
 
-function resolveKey(birdNameOrKey: string | null | undefined): string | null {
+function resolveKey(birdNameOrKey: string | null | undefined, opts?: ResolveOptions): string | null {
   if (!birdNameOrKey) return null;
-  const direct = NAME_TO_KEY[birdNameOrKey];
-  if (direct) return direct;
-  if (birdNameOrKey in DEFAULT_STANDARDS) return birdNameOrKey as string;
-  return resolveBirdType(birdNameOrKey);
+  const aliased = followKeyAlias(birdNameOrKey, opts?.migratedStandardKeys);
+  if (opts?.customStandards && aliased in opts.customStandards) return aliased;
+  const direct = NAME_TO_KEY[aliased] || NAME_TO_KEY[birdNameOrKey];
+  if (direct) return followKeyAlias(direct, opts?.migratedStandardKeys);
+  if (aliased in DEFAULT_STANDARDS) return aliased;
+  const byType = resolveBirdType(aliased) || resolveBirdType(birdNameOrKey);
+  return byType ? followKeyAlias(byType, opts?.migratedStandardKeys) : null;
 }
 
 // ═══ Env ═══
@@ -106,7 +122,7 @@ export function getEffectiveEnv(
   overrideTemp?: number | null,
   opts?: ResolveOptions,
 ): EffectiveEnv {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std, source: stdSource } = getStandard(key, opts);
 
   const baseRange = std ? findInRange(std.env, ageDays || 0) : null;
@@ -134,7 +150,7 @@ export function getEffectiveFeed(
   overrideWaterMl?: number | null,
   opts?: ResolveOptions,
 ): EffectiveFeed {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std, source: stdSource } = getStandard(key, opts);
 
   const baseRange = std ? findInRange(std.feed, ageDays || 0) : null;
@@ -173,7 +189,7 @@ export function getEffectiveGrowth(
   ageDays: number | null,
   opts?: ResolveOptions,
 ): EffectiveGrowth {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std, source: stdSource } = getStandard(key, opts);
 
   const baseRange = std ? findInRange(std.growth?.weightByAge || [], ageDays || 0) : null;
@@ -213,7 +229,7 @@ export function getBiology(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): BiologyStandard | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std?.biology || null;
 }
@@ -223,7 +239,7 @@ export function getSpace(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): SpaceStandard | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std?.space || null;
 }
@@ -233,7 +249,7 @@ export function getEquipment(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): EquipmentRatios | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std?.equipment || null;
 }
@@ -243,7 +259,7 @@ export function getProduction(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): ProductionStandard | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std?.production || null;
 }
@@ -254,7 +270,7 @@ export function getMortalityRange(
   ageDays: number | null,
   opts?: ResolveOptions,
 ): MortalityRange | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   if (!std) return null;
   return findInRange(std.mortality, ageDays || 0);
@@ -265,7 +281,7 @@ export function getIncubation(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): IncubationStandard | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std?.incubation || null;
 }
@@ -275,7 +291,7 @@ export function getStandardFor(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
 ): BirdStandard | null {
-  const key = resolveKey(birdNameOrKey);
+  const key = resolveKey(birdNameOrKey, opts);
   const { std } = getStandard(key, opts);
   return std;
 }
@@ -283,10 +299,13 @@ export function getStandardFor(
 // ═══ گروه‌بندی استانداردها بر اساس پرنده مادر ═══
 export function getStandardsGroupedByBird(
   customStandards?: Record<string, BirdStandard>,
+  migratedStandardKeys?: Record<string, string>,
 ): Record<string, BirdStandard[]> {
   const all: Record<string, BirdStandard> = { ...DEFAULT_STANDARDS, ...(customStandards || {}) };
+  const hiddenKeys = new Set(Object.keys(migratedStandardKeys || {}));
   const groups: Record<string, BirdStandard[]> = {};
-  Object.values(all).forEach((std) => {
+  Object.entries(all).forEach(([key, std]) => {
+    if (hiddenKeys.has(key) || hiddenKeys.has(std.key)) return;
     const bird = std.birdName || 'سایر';
     if (!groups[bird]) groups[bird] = [];
     groups[bird].push(std);

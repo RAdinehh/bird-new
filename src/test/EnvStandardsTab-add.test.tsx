@@ -23,7 +23,7 @@ vi.mock('../cor/store/dialog', () => ({
   showAlert: vi.fn(),
 }));
 vi.mock('../mod/brd/store', () => ({
-  useBrd: () => ({ birds: [] }),
+  useBrd: () => ({ birds: [], breeds: [] }),
 }));
 vi.mock('../mod/flk/store', () => ({
   useFlk: () => ({ flocks: [] }),
@@ -46,12 +46,13 @@ describe('EnvStandardsTab — افزودن نژاد جدید', () => {
 
     // منتظر باز شدن modal
     await waitFor(() => {
-      expect(screen.getByPlaceholderText(/لاری/)).toBeInTheDocument();
+      expect(screen.getByPlaceholderText(/Lari/)).toBeInTheDocument();
     });
 
     // پر کردن فرم
-    const birdInput = screen.getByPlaceholderText(/مرغ یا طوطی/);
-    const faInput = screen.getByPlaceholderText(/لاری/);
+    const nameInputs = screen.getAllByPlaceholderText('نام');
+    const birdInput = nameInputs[0];
+    const faInput = nameInputs[1];
     const enInput = screen.getByPlaceholderText(/Lari/);
 
     fireEvent.change(birdInput, { target: { value: 'بوقلمون' } });
