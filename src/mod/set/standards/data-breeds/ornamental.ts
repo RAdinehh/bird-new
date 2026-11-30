@@ -1,370 +1,73 @@
-/**
- * data-breeds.ts — ۲۳ نژاد جدید (نسخه ۳)
- * منابع: Cobb/Aviagen 2024، وزارت جهاد ۱۴۰۳، مراکز تحقیقات استانی، منابع داخلی و بین‌المللی
- */
+import type { BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
-import type { BirdStandard } from '../types';
+const BASE_CHICKEN_ENV: EnvRange[] = [
+  { dayFrom: 1,  dayTo: 3,    temp: { min: 32, max: 35, target: 33 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23, lux: 30 } },
+  { dayFrom: 4,  dayTo: 7,    temp: { min: 30, max: 33, target: 31 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 22, lux: 25 } },
+  { dayFrom: 8,  dayTo: 14,   temp: { min: 27, max: 30, target: 28 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 18, lux: 20 } },
+  { dayFrom: 15, dayTo: 42,   temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 14, lux: 15 } },
+  { dayFrom: 43, dayTo: 140,  temp: { min: 19, max: 23, target: 21 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 12, lux: 15 } },
+  { dayFrom: 141, dayTo: 1825, temp: { min: 18, max: 23, target: 21 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 30 } },
+];
 
-
-export const AUSTRALORP: BirdStandard = {
-  key: 'australorp',
-  sexingAgeDay: 56,
-  source: 'APA',
-  publishYear: 2024,
-  region: 'international',
-  birdName: 'مرغ',
-  birdKind: 'chicken',
-  purposes: ['layer', 'ornamental'],
-  primaryPurpose: 'ornamental',
-  nameFa: 'استرالوپ',
-  nameEn: 'Australorp',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 21, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 25, max: 29, target: 27 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 25, max: 29, target: 27 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 19, max: 23, target: 21 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 19, max: 23, target: 21 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 19, max: 23, target: 21 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 500, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 42, feedG: 30, waterMl: 60, phaseName: 'استارتر', lysinePct: 0.95, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 43, dayTo: 84, feedG: 55, waterMl: 110, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 85, dayTo: 126, feedG: 80, waterMl: 160, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 127, dayTo: 168, feedG: 95, waterMl: 190, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 169, dayTo: 500, feedG: 110, waterMl: 220, phaseName: 'لِی', lysinePct: 0.72, methioninePct: 0.34, calciumPct: 3.0, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا', 'پودر صدف'] },
-  ],
-  growth: {
-    weightByAge: [
-  { dayFrom: 1, dayTo: 42, weightG: 380, adgG: 8.14, fcr: 1.1 },
-  { dayFrom: 43, dayTo: 84, weightG: 900, adgG: 12.38, fcr: 1.42 },
-  { dayFrom: 85, dayTo: 126, weightG: 1400, adgG: 11.9, fcr: 1.64 },
-  { dayFrom: 127, dayTo: 168, weightG: 1800, adgG: 9.52, fcr: 1.78 },
-  { dayFrom: 169, dayTo: 365, weightG: 2500, adgG: 3.55, fcr: 1.72 },
-    ],
-    finalWeightG: 2500,
-  },
-  space: { densityMax: 8, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 30, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 70, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 100 },
-    drinker: { nippleBirdsPerUnit: 10, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 70 },
-    lampWattPerM2: 3.5, fanM3PerKg: 4.5,
-  },
-  incubation: { totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.8, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.6, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 17, temp: 37.4, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 18, dayTo: 21, temp: 37.2, humidity: 65.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull', 'straw'],
-    kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
-    thicknessCm: 6,
-    lifetimeDays: 45,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 1.5 },
-    { dayFrom: 8, dayTo: 30, maxPct: 2.5 },
-    { dayFrom: 31, dayTo: 90, maxPct: 3.0 },
-    { dayFrom: 91, dayTo: 365, maxPct: 3.5 },
-    { dayFrom: 366, dayTo: 500, maxPct: 4.0 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'استرالوپ',
+const BASE_CHICKEN_INC: IncubationStandard = {
+  totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65,
+  weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20,
 };
 
-export const COCHIN: BirdStandard = {
-  key: 'cochin',
-  sexingAgeDay: 56,
-  source: 'APA',
-  publishYear: 2024,
-  region: 'international',
-  birdName: 'مرغ',
-  birdKind: 'chicken',
-  purposes: ['ornamental'],
-  primaryPurpose: 'ornamental',
-  nameFa: 'کوشین',
-  nameEn: 'Cochin',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 21, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 500, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 42, feedG: 40, waterMl: 80, phaseName: 'استارتر', lysinePct: 0.95, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 43, dayTo: 84, feedG: 75, waterMl: 150, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 85, dayTo: 126, feedG: 100, waterMl: 200, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 127, dayTo: 180, feedG: 120, waterMl: 240, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 181, dayTo: 500, feedG: 140, waterMl: 280, phaseName: 'لِی', lysinePct: 0.72, methioninePct: 0.34, calciumPct: 3.0, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا', 'پودر صدف'] },
-  ],
-  growth: {
-    weightByAge: [
-  { dayFrom: 1, dayTo: 42, weightG: 500, adgG: 10.95, fcr: 1.08 },
-  { dayFrom: 43, dayTo: 84, weightG: 1200, adgG: 16.67, fcr: 1.42 },
-  { dayFrom: 85, dayTo: 126, weightG: 2000, adgG: 19.05, fcr: 1.6 },
-  { dayFrom: 127, dayTo: 180, weightG: 3000, adgG: 18.52, fcr: 1.67 },
-  { dayFrom: 181, dayTo: 365, weightG: 3800, adgG: 4.32, fcr: 1.79 },
-    ],
-    finalWeightG: 3800,
-  },
-  space: { densityMax: 5, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 35, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 70, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 100 },
-    drinker: {  nippleBirdsPerUnit: 12, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 70 },
-    lampWattPerM2: 3, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.8, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.6, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 17, temp: 37.4, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 18, dayTo: 21, temp: 37.2, humidity: 65.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull', 'straw'],
-    kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
-    thicknessCm: 6,
-    lifetimeDays: 45,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 1.5 },
-    { dayFrom: 8, dayTo: 30, maxPct: 2.5 },
-    { dayFrom: 31, dayTo: 90, maxPct: 3.0 },
-    { dayFrom: 91, dayTo: 365, maxPct: 3.5 },
-    { dayFrom: 366, dayTo: 500, maxPct: 4.0 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'کوشین',
+const BASE_CHICKEN_EQ: EquipmentRatios = {
+  feeder: { chainCmPerBird: 8.75, panBirdsPerUnit: 45, tubeCmPerBird: 6.77, manualCmPerBird: 10, bucketBirdsPerUnit: 55, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 80 },
+  drinker: { nippleBirdsPerUnit: 8, cupBirdsPerUnit: 12, troughCmPerBird: 2.5, manualCmPerBird: 2.5, fountainBirdsPerUnit: 50 },
+  lampWattPerM2: 4, fanM3PerKg: 4.5,
 };
 
-export const BRAHMA: BirdStandard = {
-  key: 'brahma',
-  sexingAgeDay: 56,
-  source: 'APA',
-  publishYear: 2024,
-  region: 'international',
-  birdName: 'مرغ',
-  birdKind: 'chicken',
-  purposes: ['dual', 'ornamental'],
-  primaryPurpose: 'ornamental',
-  nameFa: 'برهما',
-  nameEn: 'Brahma',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 21, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 500, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 42, feedG: 45, waterMl: 90, phaseName: 'استارتر', lysinePct: 0.95, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 43, dayTo: 84, feedG: 85, waterMl: 170, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 85, dayTo: 126, feedG: 115, waterMl: 230, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 127, dayTo: 180, feedG: 135, waterMl: 270, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 181, dayTo: 500, feedG: 155, waterMl: 310, phaseName: 'لِی', lysinePct: 0.72, methioninePct: 0.34, calciumPct: 3.0, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا', 'پودر صدف'] },
-  ],
-  growth: {
-    weightByAge: [
-  { dayFrom: 1, dayTo: 42, weightG: 600, adgG: 13.21, fcr: 1.07 },
-  { dayFrom: 43, dayTo: 84, weightG: 1400, adgG: 19.05, fcr: 1.43 },
-  { dayFrom: 85, dayTo: 126, weightG: 2400, adgG: 23.81, fcr: 1.58 },
-  { dayFrom: 127, dayTo: 180, weightG: 3500, adgG: 20.37, fcr: 1.69 },
-  { dayFrom: 181, dayTo: 365, weightG: 4500, adgG: 5.41, fcr: 1.78 },
-    ],
-    finalWeightG: 4500,
-  },
-  space: { densityMax: 4, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 30, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 70, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 100 },
-    drinker: {  nippleBirdsPerUnit: 12, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 70 },
-    lampWattPerM2: 3, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.8, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.6, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 17, temp: 37.4, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 18, dayTo: 21, temp: 37.2, humidity: 65.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull', 'straw'],
-    kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
-    thicknessCm: 6,
-    lifetimeDays: 45,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 1.5 },
-    { dayFrom: 8, dayTo: 30, maxPct: 2.5 },
-    { dayFrom: 31, dayTo: 90, maxPct: 3.0 },
-    { dayFrom: 91, dayTo: 365, maxPct: 3.5 },
-    { dayFrom: 366, dayTo: 500, maxPct: 4.0 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'برهما',
+const BASE_LITTER: LitterStandard = {
+  recommended: ['wood_shavings', 'rice_hull', 'straw'],
+  kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
+  thicknessCm: 5, lifetimeDays: 365, replacementsPerCycle: 1,
 };
 
-export const SULTAN: BirdStandard = {
-  key: 'sultan',
-  sexingAgeDay: 56,
-  source: 'APA',
-  publishYear: 2024,
-  region: 'international',
-  birdName: 'مرغ',
-  birdKind: 'chicken',
-  purposes: ['ornamental'],
-  primaryPurpose: 'ornamental',
-  nameFa: 'سلطان',
-  nameEn: 'Sultan',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 21, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 500, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 42, feedG: 30, waterMl: 60, phaseName: 'استارتر', lysinePct: 0.95, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا'] },
-  { dayFrom: 43, dayTo: 84, feedG: 55, waterMl: 110, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 85, dayTo: 126, feedG: 75, waterMl: 150, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 127, dayTo: 180, feedG: 90, waterMl: 180, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 181, dayTo: 500, feedG: 100, waterMl: 200, phaseName: 'لِی', lysinePct: 0.72, methioninePct: 0.34, calciumPct: 3.0, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا', 'پودر صدف'] },
-  ],
-  growth: {
-    weightByAge: [
-  { dayFrom: 1, dayTo: 42, weightG: 350, adgG: 7.5, fcr: 1.1 },
-  { dayFrom: 43, dayTo: 84, weightG: 900, adgG: 13.1, fcr: 1.39 },
-  { dayFrom: 85, dayTo: 126, weightG: 1400, adgG: 11.9, fcr: 1.64 },
-  { dayFrom: 127, dayTo: 180, weightG: 1800, adgG: 7.41, fcr: 1.78 },
-  { dayFrom: 181, dayTo: 365, weightG: 2200, adgG: 2.16, fcr: 1.82 },
+function makeOrnamental(
+  key: string, nameFa: string, nameEn: string, purposes: any[], primary: any,
+  adultMaleG: number, adultFemaleG: number, eggsPerYear: number, eggWeightG: number, notes: string
+): BirdStandard {
+  const avgW = Math.round((adultMaleG + adultFemaleG) / 2);
+  return {
+    key, standardTier: 'derived', derivedFromKey: 'golpaygani',
+    source: 'استاندارد پرورش پرندگان زینتی و اصیل', publishYear: 2024, region: 'iran',
+    birdName: 'مرغ', birdKind: 'chicken', purposes, primaryPurpose: primary,
+    nameFa, nameEn, category: 'fancy',
+    capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
+    biology: { sexualMaturityDay: 180, layingStartDay: 185, peakLayingDay: 240, endOfCycleDay: 730, cullDay: 1095, incubationDays: 21, maleFemaleRatio: 6 },
+    env: BASE_CHICKEN_ENV,
+    feed: [
+      { dayFrom: 1,   dayTo: 42,   feedG: 28,  waterMl: 55,  phaseName: 'استارتر',   proteinPct: 19.0, energyKcal: 2850 },
+      { dayFrom: 43,  dayTo: 180,  feedG: 75,  waterMl: 150, phaseName: 'رشد',       proteinPct: 16.0, energyKcal: 2750 },
+      { dayFrom: 181, dayTo: 1825, feedG: 115, waterMl: 230, phaseName: 'نگهداری',   proteinPct: 16.0, energyKcal: 2720 },
     ],
-    finalWeightG: 2200,
-  },
-  space: { densityMax: 7, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 30, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 70, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 100 },
-    drinker: { nippleBirdsPerUnit: 10, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 70 },
-    lampWattPerM2: 3, fanM3PerKg: 4.5,
-  },
-  incubation: { totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.8, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.6, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 17, temp: 37.4, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 18, dayTo: 21, temp: 37.2, humidity: 65.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull', 'straw'],
-    kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
-    thicknessCm: 6,
-    lifetimeDays: 45,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.0 },
-    { dayFrom: 8, dayTo: 30, maxPct: 3.0 },
-    { dayFrom: 31, dayTo: 90, maxPct: 3.5 },
-    { dayFrom: 91, dayTo: 365, maxPct: 4.0 },
-    { dayFrom: 366, dayTo: 500, maxPct: 4.5 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'سلطان',
-};
+    growth: {
+      weightByAge: [
+        { dayFrom: 1,   dayTo: 42,   weightG: Math.round(avgW * 0.16), adgG: 8,  fcr: 2.6, maleWeightG: Math.round(adultMaleG * 0.17), femaleWeightG: Math.round(adultFemaleG * 0.16) },
+        { dayFrom: 43,  dayTo: 120,  weightG: Math.round(avgW * 0.62), adgG: 14, fcr: 3.6, maleWeightG: Math.round(adultMaleG * 0.64), femaleWeightG: Math.round(adultFemaleG * 0.60) },
+        { dayFrom: 121, dayTo: 1825, weightG: avgW,                    adgG: 4,  fcr: 4.5, maleWeightG: adultMaleG,                   femaleWeightG: adultFemaleG },
+      ],
+      finalWeightG: avgW, finalMaleWeightG: adultMaleG, finalFemaleWeightG: adultFemaleG,
+    },
+    space: { densityMax: 5, feederSpaceCm: 12, drinkerSpaceCm: 3, nestBirdsPerHole: 4 },
+    equipment: BASE_CHICKEN_EQ, incubation: BASE_CHICKEN_INC, litter: BASE_LITTER,
+    production: { layingStartDay: 185, peakLayingPct: 55, eggsPerYear, eggWeightG, cycleDays: 730, fertilityPct: 85, hatchabilityPct: 78 },
+    mortality: [{ dayFrom: 1, dayTo: 1825, maxPct: 6 }], mortalityTotalPct: 6,
+    notes,
+  };
+}
 
-export const MINIATURE: BirdStandard = {
-  key: 'miniature',
-  sexingAgeDay: 56,
-  source: 'ABA',
-  publishYear: 2024,
-  region: 'international',
-  birdName: 'مرغ',
-  birdKind: 'chicken',
-  purposes: ['ornamental'],
-  primaryPurpose: 'ornamental',
-  nameFa: 'مینیاتوری',
-  nameEn: 'Miniature',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 21, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 500, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 42, feedG: 22, waterMl: 44, phaseName: 'استارتر', lysinePct: 0.95, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا'] },
-  { dayFrom: 43, dayTo: 84, feedG: 40, waterMl: 80, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 85, dayTo: 126, feedG: 55, waterMl: 110, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  { dayFrom: 127, dayTo: 500, feedG: 75, waterMl: 150, phaseName: 'رشد', lysinePct: 0.7, methioninePct: 0.33, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'گندم', 'کنجاله سویا'] },
-  ],
-  growth: {
-    weightByAge: [
-  { dayFrom: 1, dayTo: 42, weightG: 200, adgG: 4.17, fcr: 1.12 },
-  { dayFrom: 43, dayTo: 84, weightG: 450, adgG: 5.95, fcr: 1.44 },
-  { dayFrom: 85, dayTo: 126, weightG: 650, adgG: 4.76, fcr: 1.69 },
-  { dayFrom: 127, dayTo: 365, weightG: 1000, adgG: 1.46, fcr: 1.65 },
-    ],
-    finalWeightG: 1000,
-  },
-  space: { densityMax: 15, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 40, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 70, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 100 },
-    drinker: {  nippleBirdsPerUnit: 12, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 70 },
-    lampWattPerM2: 3.5, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 21, lockdownDay: 18, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 65, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.8, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.6, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 17, temp: 37.4, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 18, dayTo: 21, temp: 37.2, humidity: 65.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull', 'straw'],
-    kgPerM2ByMaterial: { wood_shavings: 3.0, rice_hull: 3.0, straw: 5.0, sand: 25.0, sawdust: 4.0, peat: 5.0, paper_roll: 0.3, none: 0 },
-    thicknessCm: 6,
-    lifetimeDays: 45,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.0 },
-    { dayFrom: 8, dayTo: 30, maxPct: 3.0 },
-    { dayFrom: 31, dayTo: 90, maxPct: 3.5 },
-    { dayFrom: 91, dayTo: 365, maxPct: 4.0 },
-    { dayFrom: 366, dayTo: 500, maxPct: 4.5 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'مینیاتوری',
-};
+export const LARI         = makeOrnamental('lari',         'لاری',         'Lari',         ['ornamental', 'breeder'], 'ornamental', 4200, 3100, 110, 56, 'الگوی پایه (قابل ویرایش) — نژاد اصیل سنگین‌وزن و قدبلند ایرانی');
+export const BRAHMA       = makeOrnamental('brahma',       'برهما',        'Brahma',       ['ornamental'], 'ornamental', 4800, 3600, 140, 58, 'الگوی پایه (قابل ویرایش) — نژاد زینتی غول‌پیکر پرپا');
+export const COCHIN       = makeOrnamental('cochin',       'کوشین',        'Cochin',       ['ornamental'], 'ornamental', 4500, 3400, 130, 55, 'الگوی پایه (قابل ویرایش) — نژاد زینتی با پرهای حجیم و پف‌دار');
+export const AUSTRALORP   = makeOrnamental('australorp',   'استرالورپ',    'Australorp',   ['ornamental', 'dual', 'layer'], 'ornamental', 3600, 2700, 240, 60, 'الگوی پایه (قابل ویرایش) — دومنظوره سنگین و تخم‌گذار پربازده');
+export const ORPINGTON    = makeOrnamental('orpington',    'اورپینگتون',   'Orpington',    ['ornamental', 'dual'], 'ornamental', 4100, 3200, 180, 58, 'الگوی پایه (قابل ویرایش) — دومنظوره سنگین‌وزن و زینتی');
+export const SULTAN       = makeOrnamental('sultan',       'سلطان',        'Sultan',       ['ornamental'], 'ornamental', 2400, 1800, 100, 48, 'الگوی پایه (قابل ویرایش) — نژاد زینتی کاکل‌دار و پرپا');
+export const SILKIE       = makeOrnamental('silkie',       'ابریشمی',      'Silkie',       ['ornamental'], 'ornamental', 1400, 1100, 110, 42, 'الگوی پایه (قابل ویرایش) — نژاد زینتی با پرهای ابریشمی و پوست تیره');
+export const POLISH       = makeOrnamental('polish',       'لهستانی',      'Polish',       ['ornamental'], 'ornamental', 2300, 1800, 140, 48, 'الگوی پایه (قابل ویرایش) — نژاد زینتی با کاکل بزرگ');
+export const MINIATURE    = makeOrnamental('miniature',    'مینیاتوری',    'Sebright',     ['ornamental'], 'ornamental', 750,  620,  100, 35, 'الگوی پایه (قابل ویرایش) — نژاد زینتی مینیاتوری جثه کوچک');
+export const AYAM_CEMANI  = makeOrnamental('ayam-cemani',  'آیام سمانی',   'Ayam Cemani',  ['ornamental'], 'ornamental', 2300, 1700, 100, 46, 'الگوی پایه (قابل ویرایش) — نژاد تمام‌مشکی خاص');
+export const PHOENIX      = makeOrnamental('phoenix',      'فونیکس',       'Phoenix',      ['ornamental'], 'ornamental', 2200, 1700, 120, 46, 'الگوی پایه (قابل ویرایش) — نژاد زینتی دم‌بلند');

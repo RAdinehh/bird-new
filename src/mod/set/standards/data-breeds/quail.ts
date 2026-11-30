@@ -1,232 +1,71 @@
-/**
- * data-breeds.ts — ۲۳ نژاد جدید (نسخه ۳)
- * منابع: Cobb/Aviagen 2024، وزارت جهاد ۱۴۰۳، مراکز تحقیقات استانی، منابع داخلی و بین‌المللی
- */
+import type { BirdStandard, EnvRange, EquipmentRatios, IncubationStandard, LitterStandard } from '../types';
 
-import type { BirdStandard } from '../types';
+const QUAIL_ENV: EnvRange[] = [
+  { dayFrom: 1,  dayTo: 7,    temp: { min: 35, max: 38, target: 36 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23, lux: 30 } },
+  { dayFrom: 8,  dayTo: 21,   temp: { min: 27, max: 32, target: 29 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 20, lux: 20 } },
+  { dayFrom: 22, dayTo: 1825, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
+];
 
+const QUAIL_INC: IncubationStandard = { totalDays: 17, lockdownDay: 14, setterTemp: 37.7, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 70, weightLossMinPct: 11, weightLossMaxPct: 13 };
+
+const QUAIL_EQ: EquipmentRatios = {
+  feeder: { chainCmPerBird: 2.5, panBirdsPerUnit: 120, tubeCmPerBird: 2, manualCmPerBird: 2.5, bucketBirdsPerUnit: 100, chickFeederBirdsPerUnit: 100, chickTrayBirdsPerUnit: 150 },
+  drinker: { nippleBirdsPerUnit: 25, cupBirdsPerUnit: 30, troughCmPerBird: 1.2, manualCmPerBird: 1.2, fountainBirdsPerUnit: 100 },
+  lampWattPerM2: 4, fanM3PerKg: 5.0,
+};
+
+const QUAIL_LITTER: LitterStandard = {
+  recommended: ['wood_shavings', 'paper_roll'],
+  kgPerM2ByMaterial: { wood_shavings: 2.5, rice_hull: 2.5, straw: 3.0, sand: 15.0, sawdust: 3.0, peat: 3.0, paper_roll: 0.3, none: 0 },
+  thicknessCm: 3, lifetimeDays: 42, replacementsPerCycle: 0,
+};
 
 export const QUAIL_BROILER: BirdStandard = {
-  key: 'quail-broiler',
-  source: 'مرکز تحقیقات بلدرچین ایران',
-  publishYear: 2024,
-  region: 'iran',
-  birdName: 'بلدرچین',
-  birdKind: 'quail',
-  purposes: ['broiler'],
-  primaryPurpose: 'broiler',
-  breederStandardKey: 'quail-breeder',
-  nameFa: 'بلدرچین گوشتی',
-  nameEn: 'Quail Broiler',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 17, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 34, max: 38, target: 36 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 32, max: 36, target: 34 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 30, max: 34, target: 32 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 27, max: 31, target: 29 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 23, max: 27, target: 25 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 45, temp: { min: 21, max: 25, target: 23 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  ],
+  key: 'quail-broiler', standardTier: 'official', source: 'استاندارد پرورش بلدرچین گوشتی ایران', publishYear: 2024, region: 'iran',
+  birdName: 'بلدرچین', birdKind: 'quail', purposes: ['broiler'], primaryPurpose: 'broiler',
+  breederStandardKey: 'quail-breeder', nameFa: 'ژاپنی سنگین', nameEn: 'Jumbo Japanese Quail', category: 'industrial',
+  capabilities: { hasFcr: true, hasEggProduction: false, hasIncubation: true, hasCarcassYield: false },
+  biology: { sexualMaturityDay: 42, layingStartDay: 45, peakLayingDay: 75, endOfCycleDay: 42, cullDay: 45, incubationDays: 17, maleFemaleRatio: 3 },
+  env: QUAIL_ENV,
   feed: [
-  { dayFrom: 1, dayTo: 7, feedG: 8, waterMl: 16, phaseName: 'استارتر', lysinePct: 1.3, methioninePct: 0.5, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'پودر ماهی', 'مکمل'] },
-  { dayFrom: 8, dayTo: 14, feedG: 15, waterMl: 30, phaseName: 'استارتر', lysinePct: 1.3, methioninePct: 0.5, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'پودر ماهی', 'مکمل'] },
-  { dayFrom: 15, dayTo: 21, feedG: 22, waterMl: 44, phaseName: 'رشد', lysinePct: 1.15, methioninePct: 0.45, calciumPct: 0.9, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 22, dayTo: 28, feedG: 27, waterMl: 54, phaseName: 'رشد', lysinePct: 1.15, methioninePct: 0.45, calciumPct: 0.9, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 29, dayTo: 35, feedG: 30, waterMl: 60, phaseName: 'رشد', lysinePct: 1.15, methioninePct: 0.45, calciumPct: 0.9, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 36, dayTo: 45, feedG: 32, waterMl: 64, phaseName: 'رشد', lysinePct: 1.15, methioninePct: 0.45, calciumPct: 0.9, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
+    { dayFrom: 1,  dayTo: 14,   feedG: 10, waterMl: 22, phaseName: 'استارتر بلدرچین', proteinPct: 26.0, energyKcal: 2900 },
+    { dayFrom: 15, dayTo: 45,   feedG: 26, waterMl: 55, phaseName: 'رشد و پایانی',   proteinPct: 22.0, energyKcal: 2950 },
+    { dayFrom: 46, dayTo: 1825, feedG: 30, waterMl: 65, phaseName: 'تولید تخم',      proteinPct: 20.0, energyKcal: 2800 },
   ],
   growth: {
     weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 25, adgG: 3.6, fcr: 1.0 },
-      { dayFrom: 8, dayTo: 14, weightG: 60, adgG: 5.0, fcr: 1.2 },
-      { dayFrom: 15, dayTo: 21, weightG: 110, adgG: 7.1, fcr: 1.4 },
-      { dayFrom: 22, dayTo: 28, weightG: 160, adgG: 7.1, fcr: 1.6 },
-      { dayFrom: 29, dayTo: 35, weightG: 210, adgG: 7.1, fcr: 1.8 },
-      { dayFrom: 36, dayTo: 42, weightG: 250, adgG: 5.7, fcr: 2.0 },
-      { dayFrom: 43, dayTo: 9999, weightG: 280, adgG: 1.0, fcr: 2.5 },
+      { dayFrom: 1,  dayTo: 14,   weightG: 85,  adgG: 5.5, fcr: 1.65 },
+      { dayFrom: 15, dayTo: 28,   weightG: 195, adgG: 7.8, fcr: 2.15 },
+      { dayFrom: 29, dayTo: 42,   weightG: 295, adgG: 7.1, fcr: 2.65 },
+      { dayFrom: 43, dayTo: 9999, weightG: 320, adgG: 3.5, fcr: 2.95 },
     ],
-    finalWeightG: 280,
+    finalWeightG: 320,
   },
-  space: { densityMax: 150, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 40, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 80, chickFeederBirdsPerUnit: 80, chickTrayBirdsPerUnit: 120 },
-    drinker: {  nippleBirdsPerUnit: 15, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 80 },
-    lampWattPerM2: 4, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 17, lockdownDay: 14, setterTemp: 37.5, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 70, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 6, temp: 37.6, humidity: 55.0, label: 'استقرار' }, { dayFrom: 7, dayTo: 11, temp: 37.4, humidity: 53.0, label: 'رشد' }, { dayFrom: 12, dayTo: 13, temp: 37.2, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 14, dayTo: 17, temp: 37.2, humidity: 70.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull'],
-    kgPerM2ByMaterial: { wood_shavings: 2.0, rice_hull: 2.0, straw: 3.3, sand: 16.7, sawdust: 2.7, peat: 3.3, paper_roll: 0.2, none: 0 },
-    thicknessCm: 5,
-    lifetimeDays: 42,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.5 },
-    { dayFrom: 8, dayTo: 21, maxPct: 3.0 },
-    { dayFrom: 22, dayTo: 45, maxPct: 3.5 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'بلدرچین گوشتی',
+  space: { densityMax: 65, feederSpaceCm: 2.5, drinkerSpaceCm: 1.2 },
+  equipment: QUAIL_EQ, incubation: QUAIL_INC, litter: QUAIL_LITTER,
+  mortality: [{ dayFrom: 1, dayTo: 42, maxPct: 5 }], mortalityTotalPct: 5,
+  notes: 'استاندارد بلدرچین گوشتی ژاپنی سنگین (جامبو) — کشتار در ۴۲ روزگی',
 };
 
 export const QUAIL_LAYER: BirdStandard = {
-  key: 'quail-layer',
-  source: 'مرکز تحقیقات بلدرچین ایران',
-  publishYear: 2024,
-  region: 'iran',
-  birdName: 'بلدرچین',
-  birdKind: 'quail',
-  purposes: ['layer'],
-  primaryPurpose: 'layer',
-  breederStandardKey: 'quail-breeder',
-  nameFa: 'بلدرچین تخم‌گذار',
-  nameEn: 'Quail Layer',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 17, maleFemaleRatio: 10,
-  },
-  env: [
-  { dayFrom: 1, dayTo: 7, temp: { min: 34, max: 38, target: 36 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 22 } },
-  { dayFrom: 8, dayTo: 14, temp: { min: 32, max: 36, target: 34 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-  { dayFrom: 15, dayTo: 21, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 22, dayTo: 28, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 29, dayTo: 35, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 36, dayTo: 42, temp: { min: 24, max: 28, target: 26 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 43, dayTo: 49, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 50, dayTo: 56, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 57, dayTo: 63, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 64, dayTo: 70, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 71, dayTo: 77, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 78, dayTo: 84, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  { dayFrom: 85, dayTo: 180, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  ],
-  feed: [
-  { dayFrom: 1, dayTo: 14, feedG: 14, waterMl: 28, phaseName: 'استارتر', lysinePct: 1.3, methioninePct: 0.5, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'پودر ماهی'] },
-  { dayFrom: 15, dayTo: 28, feedG: 24, waterMl: 48, phaseName: 'استارتر', lysinePct: 1.3, methioninePct: 0.5, calciumPct: 1.0, availablePhosphorusPct: 0.45, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'پودر ماهی'] },
-  { dayFrom: 29, dayTo: 42, feedG: 28, waterMl: 56, phaseName: 'رشد', lysinePct: 1.0, methioninePct: 0.42, calciumPct: 1.0, availablePhosphorusPct: 0.4, saltPct: 0.2, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم'] },
-  { dayFrom: 43, dayTo: 60, feedG: 30, waterMl: 60, phaseName: 'لِی', lysinePct: 1.05, methioninePct: 0.45, calciumPct: 2.5, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم', 'پودر صدف'] },
-  { dayFrom: 61, dayTo: 180, feedG: 32, waterMl: 64, phaseName: 'لِی', lysinePct: 1.05, methioninePct: 0.45, calciumPct: 2.5, availablePhosphorusPct: 0.42, saltPct: 0.22, mainIngredients: ['ذرت', 'کنجاله سویا', 'گندم', 'پودر صدف'] },
-  ],
+  ...QUAIL_BROILER,
+  key: 'quail-layer', nameFa: 'ژاپنی تخم‌گذار', nameEn: 'Japanese Layer Quail',
+  purposes: ['layer'], primaryPurpose: 'layer',
   growth: {
     weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 22, adgG: 3.1, fcr: 1.0 },
-      { dayFrom: 8, dayTo: 14, weightG: 55, adgG: 4.7, fcr: 1.2 },
-      { dayFrom: 15, dayTo: 21, weightG: 100, adgG: 6.4, fcr: 1.4 },
-      { dayFrom: 22, dayTo: 28, weightG: 140, adgG: 5.7, fcr: 1.6 },
-      { dayFrom: 29, dayTo: 35, weightG: 170, adgG: 4.3, fcr: 1.8 },
-      { dayFrom: 36, dayTo: 42, weightG: 190, adgG: 2.9, fcr: 2.0 },
-      { dayFrom: 43, dayTo: 9999, weightG: 200, adgG: 0.5, fcr: 2.5 },
+      { dayFrom: 1,  dayTo: 21,   weightG: 115, adgG: 5.0, fcr: 2.0 },
+      { dayFrom: 22, dayTo: 45,   weightG: 185, adgG: 2.9, fcr: 2.7 },
+      { dayFrom: 46, dayTo: 9999, weightG: 205, adgG: 0.5, fcr: 3.1 },
     ],
-    finalWeightG: 200,
+    finalWeightG: 205,
   },
-  space: { densityMax: 100, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 30, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 80, chickFeederBirdsPerUnit: 80, chickTrayBirdsPerUnit: 120 },
-    drinker: {  nippleBirdsPerUnit: 15, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 80 },
-    lampWattPerM2: 4.5, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 17, lockdownDay: 14, setterTemp: 37.5, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 70, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 6, temp: 37.6, humidity: 55.0, label: 'استقرار' }, { dayFrom: 7, dayTo: 11, temp: 37.4, humidity: 53.0, label: 'رشد' }, { dayFrom: 12, dayTo: 13, temp: 37.2, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 14, dayTo: 17, temp: 37.2, humidity: 70.0, label: 'هچر' }]},
-  litter: {
-    recommended: ['wood_shavings', 'rice_hull'],
-    kgPerM2ByMaterial: { wood_shavings: 2.0, rice_hull: 2.0, straw: 3.3, sand: 16.7, sawdust: 2.7, peat: 3.3, paper_roll: 0.2, none: 0 },
-    thicknessCm: 5,
-    lifetimeDays: 42,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.5 },
-    { dayFrom: 8, dayTo: 21, maxPct: 3.0 },
-    { dayFrom: 22, dayTo: 60, maxPct: 3.5 },
-    { dayFrom: 61, dayTo: 180, maxPct: 4.0 },
-  ],
-  mortalityTotalPct: 4.5,
-  notes: 'بلدرچین تخم‌گذار',
+  production: { layingStartDay: 45, peakLayingPct: 90, eggsPerYear: 290, eggWeightG: 12, cycleDays: 365, fertilityPct: 88, hatchabilityPct: 80 },
+  notes: 'استاندارد بلدرچین تخم‌گذار ژاپنی — شروع تخم‌گذاری در ۴۵ روزگی',
 };
 
-
-// ═══════════════════════════════════════════════
-// مادر بلدرچین (Quail Breeder)
-// ═══════════════════════════════════════════════
-export const QUAIL_BREEDER: BirdStandard = {
-  key: 'quail-breeder',
-  sexingAgeDay: 28,
-  source: 'مرکز تحقیقات بلدرچین ایران + Japanese Quail Standards',
-  publishYear: 1403,
-  region: 'iran',
-  birdName: 'بلدرچین',
-  birdKind: 'quail',
-  purposes: ['breeder'],
-  primaryPurpose: 'breeder',
-  nameFa: 'مادر بلدرچین',
-  nameEn: 'Japanese Quail Breeder',
-  category: 'industrial',
-  biology: {
-    sexualMaturityDay: 45, layingStartDay: 50, peakLayingDay: 70,
-    endOfCycleDay: 250, cullDay: 270, incubationDays: 17, maleFemaleRatio: 3,
-  },
-  env: [
-    { dayFrom: 1, dayTo: 7, temp: { min: 34, max: 38, target: 36 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23 } },
-    { dayFrom: 8, dayTo: 14, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 14 } },
-    { dayFrom: 15, dayTo: 21, temp: { min: 28, max: 32, target: 30 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 14 } },
-    { dayFrom: 22, dayTo: 28, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 12 } },
-    { dayFrom: 29, dayTo: 35, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 12 } },
-    { dayFrom: 36, dayTo: 42, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 12 } },
-    { dayFrom: 43, dayTo: 45, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 12 } },
-    { dayFrom: 46, dayTo: 52, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 53, dayTo: 59, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 60, dayTo: 66, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 67, dayTo: 73, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 74, dayTo: 80, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 81, dayTo: 84, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 85, dayTo: 250, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-    { dayFrom: 251, dayTo: 1825, temp: { min: 20, max: 24, target: 22 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 20 } },
-  ],
-  feed: [
-    { dayFrom: 1, dayTo: 14, feedG: 14, waterMl: 28, phaseName: 'استارتر' },
-    { dayFrom: 15, dayTo: 21, feedG: 22, waterMl: 44, phaseName: 'استارتر' },
-    { dayFrom: 22, dayTo: 45, feedG: 26, waterMl: 52, phaseName: 'رشد' },
-    { dayFrom: 46, dayTo: 250, feedG: 30, waterMl: 60, phaseName: 'تولید' },
-    { dayFrom: 251, dayTo: 1825, feedG: 28, waterMl: 56, phaseName: 'پایان' },
-  ],
-  growth: {
-    weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 24, adgG: 3.4, fcr: 1.0 },
-      { dayFrom: 8, dayTo: 14, weightG: 58, adgG: 4.9, fcr: 1.2 },
-      { dayFrom: 15, dayTo: 21, weightG: 105, adgG: 6.7, fcr: 1.4 },
-      { dayFrom: 22, dayTo: 28, weightG: 150, adgG: 6.4, fcr: 1.6 },
-      { dayFrom: 29, dayTo: 35, weightG: 190, adgG: 5.7, fcr: 1.8 },
-      { dayFrom: 36, dayTo: 42, weightG: 220, adgG: 4.3, fcr: 2.0 },
-      { dayFrom: 43, dayTo: 9999, weightG: 240, adgG: 1.0, fcr: 2.5 },
-    ],
-    finalWeightG: 240,
-  },
-  space: { densityMax: 80, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 30, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 80, chickFeederBirdsPerUnit: 80, chickTrayBirdsPerUnit: 120 },
-    drinker: {  nippleBirdsPerUnit: 15, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 80 },
-    lampWattPerM2: 4.5, fanM3PerKg: 5,
-  },
-  incubation: { totalDays: 17, lockdownDay: 14, setterTemp: 37.5, setterHumidity: 55, hatcherTemp: 37.2, hatcherHumidity: 70, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 6, temp: 37.6, humidity: 55.0, label: 'استقرار' }, { dayFrom: 7, dayTo: 11, temp: 37.4, humidity: 53.0, label: 'رشد' }, { dayFrom: 12, dayTo: 13, temp: 37.2, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 14, dayTo: 17, temp: 37.2, humidity: 70.0, label: 'هچر' }]},
-  litter: { recommended: ['wood_shavings', 'rice_hull'], kgPerM2ByMaterial: { wood_shavings: 2.0, rice_hull: 2.0, straw: 3.3, sand: 16.7, sawdust: 2.7, peat: 3.3, paper_roll: 0.2, none: 0 }, thicknessCm: 5, lifetimeDays: 42 },
-  production: {
-    layingStartDay: 50,
-    peakLayingPct: 85,
-    eggsPerYear: 280,
-    eggWeightG: 12,
-    cycleDays: 250,
-    fertilityPct: 85,
-    hatchabilityPct: 75,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.5 },
-    { dayFrom: 8, dayTo: 21, maxPct: 3.0 },
-    { dayFrom: 22, dayTo: 60, maxPct: 3.5 },
-    { dayFrom: 61, dayTo: 1825, maxPct: 4.5 },
-  ],
-  mortalityTotalPct: 5.5,
-  notes: 'مادر بلدرچین ژاپنی — تخم نطفه‌دار برای جوجه‌کشی',
-};
+export const QUAIL_ENGLISH_WHITE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-english-white', standardTier: 'derived', derivedFromKey: 'quail-layer', nameFa: 'سفید انگلیسی', nameEn: 'English White Quail' };
+export const QUAIL_MANCHURIAN: BirdStandard = { ...QUAIL_LAYER, key: 'quail-manchurian', standardTier: 'derived', derivedFromKey: 'quail-layer', nameFa: 'طلایی منچوری', nameEn: 'Manchurian Golden Quail' };
+export const QUAIL_BREEDER: BirdStandard = { ...QUAIL_LAYER, key: 'quail-breeder', nameFa: 'ژاپنی', nameEn: 'Japanese Breeder Quail', purposes: ['breeder', 'dual'], primaryPurpose: 'breeder' };
+export const QUAIL_NATIVE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-native', standardTier: 'derived', derivedFromKey: 'quail-layer', category: 'native', nameFa: 'بومی', nameEn: 'Native Quail', purposes: ['dual', 'broiler', 'layer', 'breeder'], primaryPurpose: 'dual' };
+export const QUAIL_BOBWHITE: BirdStandard = { ...QUAIL_LAYER, key: 'quail-bobwhite', standardTier: 'derived', derivedFromKey: 'quail-layer', category: 'fancy', nameFa: 'باب‌وایت', nameEn: 'Bobwhite Quail', purposes: ['ornamental'], primaryPurpose: 'ornamental', capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false }, incubation: { ...QUAIL_INC, totalDays: 23, lockdownDay: 20 } };
+export const QUAIL_CALIFORNIA: BirdStandard = { ...QUAIL_BOBWHITE, key: 'quail-california', nameFa: 'کالیفرنیایی', nameEn: 'California Quail' };

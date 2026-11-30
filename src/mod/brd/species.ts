@@ -16,18 +16,20 @@ export interface Species {
   nameFa: string;
   /** نام انگلیسی */
   nameEn?: string;
-  /** ایموجی */
+  /** آیکون */
   icon: string;
   /** آیا built-in ئه؟ (کاربر نمی‌تونه حذف کنه) */
   builtIn: boolean;
 }
 
 export const DEFAULT_SPECIES: Species[] = [
-  { kind: 'chicken', nameFa: 'مرغ',     nameEn: 'Chicken', icon: 'chicken', builtIn: true },
-  { kind: 'duck',    nameFa: 'اردک',    nameEn: 'Duck',    icon: 'duck',    builtIn: true },
-  { kind: 'turkey',  nameFa: 'بوقلمون', nameEn: 'Turkey',  icon: 'turkey',  builtIn: true },
-  { kind: 'quail',   nameFa: 'بلدرچین', nameEn: 'Quail',   icon: 'quail',   builtIn: true },
-  { kind: 'goose',   nameFa: 'غاز',     nameEn: 'Goose',   icon: 'goose',   builtIn: true },
+  { kind: 'chicken',    nameFa: 'مرغ',      nameEn: 'Chicken',    icon: 'chicken',    builtIn: true },
+  { kind: 'turkey',     nameFa: 'بوقلمون',  nameEn: 'Turkey',     icon: 'turkey',     builtIn: true },
+  { kind: 'duck',       nameFa: 'اردک',     nameEn: 'Duck',       icon: 'duck',       builtIn: true },
+  { kind: 'goose',      nameFa: 'غاز',      nameEn: 'Goose',      icon: 'goose',      builtIn: true },
+  { kind: 'swan_goose', nameFa: 'قوغاز',    nameEn: 'Swan Goose', icon: 'swan_goose', builtIn: true },
+  { kind: 'quail',      nameFa: 'بلدرچین',  nameEn: 'Quail',      icon: 'quail',      builtIn: true },
+  { kind: 'pigeon',     nameFa: 'کبوتر',    nameEn: 'Pigeon',     icon: 'pigeon',     builtIn: true },
 ];
 
 /** پیدا کردن گونه با kind */

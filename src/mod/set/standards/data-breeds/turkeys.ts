@@ -1,231 +1,120 @@
-/**
- * turkeys.ts — استانداردهای بوقلمون (تفکیک‌شده)
- * منابع: BUT Management Guide, Aviagen Turkeys, منابع محلی ایران
- */
-import type { BirdStandard } from '../types';
+import type { BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
-const TURKEY_BASE = {
-  birdKind: 'turkey' as const,
-  category: 'industrial' as const,
-  biology: {
-    sexualMaturityDay: 150, layingStartDay: 140, peakLayingDay: 200,
-    endOfCycleDay: 500, cullDay: 550, incubationDays: 28, maleFemaleRatio: 10,
-  },
-  env: [
-    { dayFrom: 1, dayTo: 7, temp: { min: 30, max: 34, target: 32 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 22 } },
-    { dayFrom: 8, dayTo: 14, temp: { min: 26, max: 30, target: 28 }, humidity: { min: 60, max: 65, target: 62 }, light: { hours: 22 } },
-    { dayFrom: 15, dayTo: 21, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 22, dayTo: 28, temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 29, dayTo: 35, temp: { min: 19, max: 23, target: 21 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 36, dayTo: 42, temp: { min: 19, max: 23, target: 21 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 43, dayTo: 49, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 50, dayTo: 56, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 57, dayTo: 63, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 64, dayTo: 70, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 71, dayTo: 77, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 78, dayTo: 84, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-    { dayFrom: 85, dayTo: 150, temp: { min: 16, max: 20, target: 18 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 22 } },
-  ],
+const TURKEY_ENV: EnvRange[] = [
+  { dayFrom: 1,  dayTo: 7,    temp: { min: 34, max: 37, target: 35 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23, lux: 40 } },
+  { dayFrom: 8,  dayTo: 21,   temp: { min: 28, max: 32, target: 30 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 20, lux: 25 } },
+  { dayFrom: 22, dayTo: 42,   temp: { min: 22, max: 26, target: 24 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 16, lux: 15 } },
+  { dayFrom: 43, dayTo: 1825, temp: { min: 16, max: 21, target: 18 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 15 } },
+];
+
+const TURKEY_INC: IncubationStandard = {
+  totalDays: 28, lockdownDay: 25, setterTemp: 37.5, setterHumidity: 55, hatcherTemp: 37.0, hatcherHumidity: 70,
+  weightLossMinPct: 11, weightLossMaxPct: 13, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20,
+};
+
+const TURKEY_EQ: EquipmentRatios = {
+  feeder: { chainCmPerBird: 15, panBirdsPerUnit: 35, tubeCmPerBird: 10, manualCmPerBird: 15, bucketBirdsPerUnit: 30, chickFeederBirdsPerUnit: 40, chickTrayBirdsPerUnit: 60 },
+  drinker: { nippleBirdsPerUnit: 8, cupBirdsPerUnit: 12, troughCmPerBird: 4, manualCmPerBird: 4, fountainBirdsPerUnit: 40 },
+  lampWattPerM2: 4, fanM3PerKg: 4.5,
+};
+
+const TURKEY_LITTER: LitterStandard = {
+  recommended: ['wood_shavings', 'straw'],
+  kgPerM2ByMaterial: { wood_shavings: 4.0, rice_hull: 4.0, straw: 6.0, sand: 25.0, sawdust: 5.0, peat: 6.0, paper_roll: 0.3, none: 0 },
+  thicknessCm: 8, lifetimeDays: 140, replacementsPerCycle: 0,
+};
+
+const TURKEY_MORT: MortalityRange[] = [{ dayFrom: 1, dayTo: 140, maxPct: 6 }];
+
+export const TURKEY_WHITE: BirdStandard = {
+  key: 'turkey-white', standardTier: 'official', source: 'Aviagen Turkeys (B.U.T. 6)', publishYear: 2024, region: 'international',
+  birdName: 'بوقلمون', birdKind: 'turkey', purposes: ['broiler'], primaryPurpose: 'broiler',
+  breederStandardKey: 'turkey-breeder', nameFa: 'بیوتی ۶', nameEn: 'B.U.T. 6', category: 'industrial',
+  capabilities: { hasFcr: true, hasEggProduction: false, hasIncubation: true, hasCarcassYield: true },
+  biology: { sexualMaturityDay: 210, layingStartDay: 224, peakLayingDay: 260, endOfCycleDay: 140, cullDay: 140, incubationDays: 28, maleFemaleRatio: 8 },
+  env: TURKEY_ENV,
   feed: [
-    { dayFrom: 1, dayTo: 14, feedG: 40, waterMl: 80, phaseName: 'استارتر' },
-    { dayFrom: 15, dayTo: 28, feedG: 90, waterMl: 180, phaseName: 'استارتر' },
-    { dayFrom: 29, dayTo: 42, feedG: 160, waterMl: 320, phaseName: 'گروئر' },
-    { dayFrom: 43, dayTo: 84, feedG: 260, waterMl: 520, phaseName: 'گروئر' },
-    { dayFrom: 85, dayTo: 150, feedG: 350, waterMl: 700, phaseName: 'فینیشر' },
+    { dayFrom: 1,  dayTo: 28,  feedG: 65,  waterMl: 140, phaseName: 'استارتر بوقلمون', proteinPct: 28.0, energyKcal: 2850 },
+    { dayFrom: 29, dayTo: 70,  feedG: 230, waterMl: 480, phaseName: 'گروئر بوقلمون',   proteinPct: 23.0, energyKcal: 3000 },
+    { dayFrom: 71, dayTo: 140, feedG: 440, waterMl: 880, phaseName: 'فینیشر بوقلمون',  proteinPct: 18.0, energyKcal: 3150 },
   ],
-  space: { densityMax: 5, feederSpaceCm: 10, drinkerSpaceCm: 2 },
-  equipment: {
-    feeder: {  chainCmPerBird: 10, panBirdsPerUnit: 40, tubeCmPerBird: 50, manualCmPerBird: 5, bucketBirdsPerUnit: 40, chickFeederBirdsPerUnit: 50, chickTrayBirdsPerUnit: 80 },
-    drinker: {  nippleBirdsPerUnit: 12, cupBirdsPerUnit: 20, troughCmPerBird: 3, manualCmPerBird: 2, fountainBirdsPerUnit: 40 },
-    lampWattPerM2: 3, fanM3PerKg: 7.5,
+  growth: {
+    weightByAge: [
+      { dayFrom: 1,   dayTo: 28,   weightG: 1120,  adgG: 38,  fcr: 1.35, maleWeightG: 1220,  femaleWeightG: 1020 },
+      { dayFrom: 29,  dayTo: 70,   weightG: 5850,  adgG: 112, fcr: 1.85, maleWeightG: 6600,  femaleWeightG: 5100 },
+      { dayFrom: 71,  dayTo: 112,  weightG: 12400, adgG: 156, fcr: 2.28, maleWeightG: 14600, femaleWeightG: 10200 },
+      { dayFrom: 113, dayTo: 9999, weightG: 17500, adgG: 182, fcr: 2.55, maleWeightG: 21200, femaleWeightG: 13800 },
+    ],
+    finalWeightG: 17500, finalMaleWeightG: 21200, finalFemaleWeightG: 13800,
   },
-  incubation: { totalDays: 28, lockdownDay: 25, setterTemp: 37.5, setterHumidity: 55, hatcherTemp: 37.0, hatcherHumidity: 70, weightLossMinPct: 11, weightLossMaxPct: 13, estMinTemp: 37.5, estMaxTemp: 38.0, turningAngleDeg: 45, co2MaxPct: 0.5, o2MinPct: 20, tempProfile: [{ dayFrom: 1, dayTo: 7, temp: 37.6, humidity: 55.0, label: 'استقرار' }, { dayFrom: 8, dayTo: 14, temp: 37.4, humidity: 53.0, label: 'رشد' }, { dayFrom: 15, dayTo: 24, temp: 37.2, humidity: 50.0, label: 'بلوغ' }, { dayFrom: 25, dayTo: 28, temp: 37.0, humidity: 70.0, label: 'هچر' }]},
-  litter: { recommended: ['wood_shavings' as const, 'straw' as const], kgPerM2ByMaterial: { wood_shavings: 4.5, rice_hull: 4.5, straw: 7.5, sand: 37.5, sawdust: 6.0, peat: 7.5, paper_roll: 0.45, none: 0 }, thicknessCm: 8, lifetimeDays: 60 },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.0 },
-    { dayFrom: 8, dayTo: 28, maxPct: 2.5 },
-    { dayFrom: 29, dayTo: 84, maxPct: 3.0 },
-    { dayFrom: 85, dayTo: 150, maxPct: 3.5 },
-  ],
-  mortalityTotalPct: 4.5,
+  space: { densityMax: 3.5, feederSpaceCm: 12, drinkerSpaceCm: 4 },
+  equipment: TURKEY_EQ, incubation: TURKEY_INC, litter: TURKEY_LITTER,
+  mortality: TURKEY_MORT, mortalityTotalPct: 6,
+  notes: 'استاندارد رسمی بوقلمون سنگین‌وزن گوشتی بیوتی ۶ (B.U.T. 6)',
 };
 
 export const TURKEY_BRONZE: BirdStandard = {
-  ...TURKEY_BASE,
-  key: 'turkey-bronze',
-  source: 'BUT Management Guide + منابع محلی',
-  publishYear: 1403,
-  region: 'iran',
-  birdName: 'بوقلمون',
-  purposes: ['broiler'],
-  primaryPurpose: 'broiler',
-  breederStandardKey: 'turkey-breeder',
-  nameFa: 'بوقلمون برنز',
-  nameEn: 'Bronze Turkey',
+  ...TURKEY_WHITE,
+  key: 'turkey-bronze', standardTier: 'derived', derivedFromKey: 'turkey-white',
+  source: 'استاندارد پرورش بوقلمون برنز', nameFa: 'برنز', nameEn: 'Bronze Turkey',
+  purposes: ['broiler', 'breeder', 'dual'], primaryPurpose: 'broiler',
   growth: {
     weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 170, adgG: 24.3, fcr: 0.92 },
-      { dayFrom: 8, dayTo: 14, weightG: 360, adgG: 27.1, fcr: 1.25 },
-      { dayFrom: 15, dayTo: 21, weightG: 660, adgG: 42.9, fcr: 1.39 },
-      { dayFrom: 22, dayTo: 28, weightG: 1110, adgG: 64.3, fcr: 1.46 },
-      { dayFrom: 29, dayTo: 35, weightG: 1720, adgG: 87.1, fcr: 1.52 },
-      { dayFrom: 36, dayTo: 42, weightG: 2480, adgG: 108.6, fcr: 1.57 },
-      { dayFrom: 43, dayTo: 49, weightG: 3400, adgG: 131.4, fcr: 1.62 },
-      { dayFrom: 50, dayTo: 56, weightG: 4440, adgG: 148.6, fcr: 1.68 },
-      { dayFrom: 57, dayTo: 63, weightG: 5570, adgG: 161.4, fcr: 1.74 },
-      { dayFrom: 64, dayTo: 70, weightG: 6760, adgG: 170.0, fcr: 1.81 },
-      { dayFrom: 71, dayTo: 77, weightG: 7980, adgG: 174.3, fcr: 1.87 },
-      { dayFrom: 78, dayTo: 84, weightG: 9200, adgG: 174.3, fcr: 1.94 },
-      { dayFrom: 85, dayTo: 91, weightG: 10420, adgG: 174.3, fcr: 2.0 },
-      { dayFrom: 92, dayTo: 9999, weightG: 12000, adgG: 130.0, fcr: 2.1 },
+      { dayFrom: 1,   dayTo: 28,   weightG: 850,   adgG: 28,  fcr: 1.6, maleWeightG: 950,   femaleWeightG: 750 },
+      { dayFrom: 29,  dayTo: 84,   weightG: 4800,  adgG: 70,  fcr: 2.4, maleWeightG: 5600,  femaleWeightG: 4000 },
+      { dayFrom: 85,  dayTo: 150,  weightG: 10500, adgG: 86,  fcr: 3.1, maleWeightG: 13000, femaleWeightG: 8000 },
+      { dayFrom: 151, dayTo: 9999, weightG: 12000, adgG: 40,  fcr: 3.5, maleWeightG: 15000, femaleWeightG: 9000 },
     ],
-    finalWeightG: 12000,
+    finalWeightG: 12000, finalMaleWeightG: 15000, finalFemaleWeightG: 9000,
   },
-  notes: 'بوقلمون برنز — نژاد سنتی، مقاوم، محبوب در بازار محلی',
-};
-
-export const TURKEY_WHITE: BirdStandard = {
-  ...TURKEY_BASE,
-  key: 'turkey-white',
-  source: 'BUT 6 Management Guide (Aviagen Turkeys)',
-  publishYear: 2022,
-  region: 'international',
-  birdName: 'بوقلمون',
-  purposes: ['broiler'],
-  primaryPurpose: 'broiler',
-  breederStandardKey: 'turkey-breeder',
-  nameFa: 'بیوتی سفید',
-  nameEn: 'BUT 6 White Turkey',
-  growth: {
-    weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 180, adgG: 25.7, fcr: 0.9 },
-      { dayFrom: 8, dayTo: 14, weightG: 370, adgG: 27.1, fcr: 1.22 },
-      { dayFrom: 15, dayTo: 21, weightG: 720, adgG: 50.0, fcr: 1.35 },
-      { dayFrom: 22, dayTo: 28, weightG: 1230, adgG: 72.9, fcr: 1.42 },
-      { dayFrom: 29, dayTo: 35, weightG: 1930, adgG: 100.0, fcr: 1.47 },
-      { dayFrom: 36, dayTo: 42, weightG: 2810, adgG: 125.7, fcr: 1.52 },
-      { dayFrom: 43, dayTo: 49, weightG: 3840, adgG: 147.1, fcr: 1.57 },
-      { dayFrom: 50, dayTo: 56, weightG: 5000, adgG: 165.7, fcr: 1.62 },
-      { dayFrom: 57, dayTo: 63, weightG: 6260, adgG: 180.0, fcr: 1.68 },
-      { dayFrom: 64, dayTo: 70, weightG: 7600, adgG: 191.4, fcr: 1.73 },
-      { dayFrom: 71, dayTo: 77, weightG: 8990, adgG: 198.6, fcr: 1.8 },
-      { dayFrom: 78, dayTo: 84, weightG: 10420, adgG: 204.3, fcr: 1.86 },
-      { dayFrom: 85, dayTo: 91, weightG: 11870, adgG: 207.1, fcr: 1.92 },
-      { dayFrom: 92, dayTo: 9999, weightG: 13500, adgG: 150.0, fcr: 2.0 },
-    ],
-    finalWeightG: 13500,
-  },
-  notes: 'بیوتی سفید (BUT 6) — سریع‌ترین رشد، FCR بهتر',
+  production: { layingStartDay: 220, peakLayingPct: 60, eggsPerYear: 110, eggWeightG: 82, cycleDays: 365, fertilityPct: 86, hatchabilityPct: 76 },
+  notes: 'الگوی پایه (قابل ویرایش) — بوقلمون برنز دومنظوره (گوشتی و مولد)',
 };
 
 export const TURKEY_BOURBON: BirdStandard = {
-  ...TURKEY_BASE,
-  key: 'turkey-bourbon',
-  source: 'منابع محلی ایران + Bourbon Turkey Standard',
-  publishYear: 1403,
-  region: 'iran',
-  birdName: 'بوقلمون',
-  purposes: ['broiler'],
-  primaryPurpose: 'broiler',
-  breederStandardKey: 'turkey-breeder',
-  nameFa: 'بوقلمون بوربون',
-  nameEn: 'Bourbon Turkey',
+  ...TURKEY_BRONZE,
+  key: 'turkey-bourbon', nameFa: 'بوربون قرمز', nameEn: 'Bourbon Red',
   growth: {
     weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 175, adgG: 25.0, fcr: 0.91 },
-      { dayFrom: 8, dayTo: 14, weightG: 365, adgG: 27.1, fcr: 1.23 },
-      { dayFrom: 15, dayTo: 21, weightG: 690, adgG: 46.4, fcr: 1.37 },
-      { dayFrom: 22, dayTo: 28, weightG: 1170, adgG: 68.6, fcr: 1.44 },
-      { dayFrom: 29, dayTo: 35, weightG: 1820, adgG: 92.9, fcr: 1.5 },
-      { dayFrom: 36, dayTo: 42, weightG: 2640, adgG: 117.1, fcr: 1.55 },
-      { dayFrom: 43, dayTo: 49, weightG: 3600, adgG: 137.1, fcr: 1.6 },
-      { dayFrom: 50, dayTo: 56, weightG: 4680, adgG: 154.3, fcr: 1.65 },
-      { dayFrom: 57, dayTo: 63, weightG: 5860, adgG: 168.6, fcr: 1.71 },
-      { dayFrom: 64, dayTo: 70, weightG: 7100, adgG: 177.1, fcr: 1.77 },
-      { dayFrom: 71, dayTo: 77, weightG: 8370, adgG: 181.4, fcr: 1.83 },
-      { dayFrom: 78, dayTo: 84, weightG: 9640, adgG: 181.4, fcr: 1.89 },
-      { dayFrom: 85, dayTo: 91, weightG: 10900, adgG: 180.0, fcr: 1.95 },
-      { dayFrom: 92, dayTo: 9999, weightG: 12500, adgG: 140.0, fcr: 2.05 },
+      { dayFrom: 1,   dayTo: 28,   weightG: 780,  adgG: 26, fcr: 1.7, maleWeightG: 860,   femaleWeightG: 700 },
+      { dayFrom: 29,  dayTo: 84,   weightG: 4300, adgG: 63, fcr: 2.5, maleWeightG: 5000,  femaleWeightG: 3600 },
+      { dayFrom: 85,  dayTo: 9999, weightG: 9500, adgG: 75, fcr: 3.3, maleWeightG: 11800, femaleWeightG: 7200 },
     ],
-    finalWeightG: 12500,
+    finalWeightG: 9500, finalMaleWeightG: 11800, finalFemaleWeightG: 7200,
   },
-  notes: 'بوقلمون بوربون — نژاد میان‌وزن، گوشت با کیفیت',
+  notes: 'الگوی پایه (قابل ویرایش) — بوقلمون بوربون قرمز (گوشتی و مولد)',
+};
+
+export const TURKEY_OCELLATED: BirdStandard = {
+  ...TURKEY_BRONZE,
+  key: 'turkey-ocellated', nameFa: 'خال‌چشمی', nameEn: 'Ocellated Turkey', category: 'fancy',
+  purposes: ['ornamental'], primaryPurpose: 'ornamental',
+  capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
+  growth: {
+    weightByAge: [{ dayFrom: 1, dayTo: 9999, weightG: 4200, adgG: 20, fcr: 3.8, maleWeightG: 5000, femaleWeightG: 3400 }],
+    finalWeightG: 4200, finalMaleWeightG: 5000, finalFemaleWeightG: 3400,
+  },
+  notes: 'الگوی پایه (قابل ویرایش) — بوقلمون زینتی خال‌چشمی',
+};
+
+export const TURKEY_NATIVE: BirdStandard = {
+  ...TURKEY_BRONZE,
+  key: 'turkey-native', category: 'native', nameFa: 'بومی', nameEn: 'Native Turkey',
+  growth: {
+    weightByAge: [
+      { dayFrom: 1,   dayTo: 28,   weightG: 650,  adgG: 21, fcr: 1.9, maleWeightG: 720,  femaleWeightG: 580 },
+      { dayFrom: 29,  dayTo: 90,   weightG: 3600, adgG: 47, fcr: 2.8, maleWeightG: 4200, femaleWeightG: 3000 },
+      { dayFrom: 91,  dayTo: 9999, weightG: 7500, adgG: 55, fcr: 3.6, maleWeightG: 9200, femaleWeightG: 5800 },
+    ],
+    finalWeightG: 7500, finalMaleWeightG: 9200, finalFemaleWeightG: 5800,
+  },
+  notes: 'الگوی پایه (قابل ویرایش) — بوقلمون بومی ایران (گوشتی و مولد)',
 };
 
 export const TURKEY_BREEDER: BirdStandard = {
-  ...TURKEY_BASE,
-  key: 'turkey-breeder',
-  sexingAgeDay: 84,
-  source: 'BUT Breeder Guide + Aviagen Turkeys',
-  publishYear: 2022,
-  region: 'international',
-  birdName: 'بوقلمون',
-  purposes: ['breeder'],
-  primaryPurpose: 'breeder',
-  nameFa: 'مادر بوقلمون',
-  nameEn: 'Turkey Breeder (Parent Stock)',
-  biology: {
-    sexualMaturityDay: 200, layingStartDay: 210, peakLayingDay: 260,
-    endOfCycleDay: 380, cullDay: 400, incubationDays: 28, maleFemaleRatio: 10,
-  },
-  env: [
-    { dayFrom: 1, dayTo: 7, temp: { min: 30, max: 34, target: 32 }, humidity: { min: 60, max: 70, target: 65 }, light: { hours: 23 } },
-    { dayFrom: 8, dayTo: 14, temp: { min: 22, max: 28, target: 25 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 8 } },
-    { dayFrom: 15, dayTo: 21, temp: { min: 22, max: 28, target: 25 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 8 } },
-    { dayFrom: 22, dayTo: 28, temp: { min: 22, max: 28, target: 25 }, humidity: { min: 55, max: 65, target: 60 }, light: { hours: 8 } },
-    { dayFrom: 29, dayTo: 35, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 36, dayTo: 42, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 43, dayTo: 49, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 50, dayTo: 56, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 57, dayTo: 63, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 64, dayTo: 70, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 71, dayTo: 77, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 78, dayTo: 84, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 85, dayTo: 200, temp: { min: 16, max: 22, target: 19 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 8 } },
-    { dayFrom: 201, dayTo: 380, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 14, lux: 30 } },
-    { dayFrom: 381, dayTo: 1825, temp: { min: 18, max: 22, target: 20 }, humidity: { min: 50, max: 65, target: 58 }, light: { hours: 16, lux: 30 } },
-  ],
-  feed: [
-    { dayFrom: 1, dayTo: 28, feedG: 45, waterMl: 90, phaseName: 'استارتر' },
-    { dayFrom: 29, dayTo: 200, feedG: 180, waterMl: 360, phaseName: 'رشد محدود' },
-    { dayFrom: 201, dayTo: 380, feedG: 280, waterMl: 560, phaseName: 'تولید' },
-    { dayFrom: 381, dayTo: 1825, feedG: 260, waterMl: 520, phaseName: 'پایان' },
-  ],
-  growth: {
-    weightByAge: [
-      { dayFrom: 1, dayTo: 7, weightG: 170, adgG: 24.3, fcr: 0.92 },
-      { dayFrom: 8, dayTo: 14, weightG: 360, adgG: 27.1, fcr: 1.25 },
-      { dayFrom: 15, dayTo: 21, weightG: 660, adgG: 42.9, fcr: 1.39 },
-      { dayFrom: 22, dayTo: 28, weightG: 1110, adgG: 64.3, fcr: 1.46 },
-      { dayFrom: 29, dayTo: 35, weightG: 1720, adgG: 87.1, fcr: 1.52 },
-      { dayFrom: 36, dayTo: 42, weightG: 2480, adgG: 108.6, fcr: 1.57 },
-      { dayFrom: 43, dayTo: 49, weightG: 3400, adgG: 131.4, fcr: 1.62 },
-      { dayFrom: 50, dayTo: 56, weightG: 4440, adgG: 148.6, fcr: 1.68 },
-      { dayFrom: 57, dayTo: 63, weightG: 5570, adgG: 161.4, fcr: 1.74 },
-      { dayFrom: 64, dayTo: 70, weightG: 6760, adgG: 170.0, fcr: 1.81 },
-      { dayFrom: 71, dayTo: 77, weightG: 7980, adgG: 174.3, fcr: 1.87 },
-      { dayFrom: 78, dayTo: 84, weightG: 9200, adgG: 174.3, fcr: 1.94 },
-      { dayFrom: 85, dayTo: 91, weightG: 10420, adgG: 174.3, fcr: 2.0 },
-      { dayFrom: 92, dayTo: 9999, weightG: 12000, adgG: 130.0, fcr: 2.1 },
-    ],
-    finalWeightG: 12000,
-  },
-  space: { densityMax: 3, feederSpaceCm: 15, drinkerSpaceCm: 3 },
-  production: {
-    layingStartDay: 210,
-    peakLayingPct: 70,
-    eggsPerYear: 90,
-    eggWeightG: 85,
-    cycleDays: 380,
-    fertilityPct: 88,
-    hatchabilityPct: 82,
-  },
-  mortality: [
-    { dayFrom: 1, dayTo: 7, maxPct: 2.5 },
-    { dayFrom: 8, dayTo: 28, maxPct: 3.0 },
-    { dayFrom: 29, dayTo: 200, maxPct: 4.0 },
-    { dayFrom: 201, dayTo: 1825, maxPct: 6.0 },
-  ],
-  mortalityTotalPct: 12,
-  notes: 'مادر بوقلمون — تخم نطفه‌دار برای جوجه‌کشی',
+  ...TURKEY_BRONZE,
+  key: 'turkey-breeder', nameFa: 'مولد بوقلمون', nameEn: 'Turkey Breeder',
+  purposes: ['breeder'], primaryPurpose: 'breeder',
+  production: { layingStartDay: 224, peakLayingPct: 68, eggsPerYear: 125, eggWeightG: 85, cycleDays: 365, fertilityPct: 88, hatchabilityPct: 78 },
+  notes: 'الگوی پایه گله مادر بوقلمون',
 };

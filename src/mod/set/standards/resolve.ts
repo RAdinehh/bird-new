@@ -1,31 +1,29 @@
 /**
- * resolve.ts — توابع Priority Chain (نسخه ۲)
+ * resolve.ts — توابع Priority Chain (نسخه ۳ — با پشتیبانی وراثت، جنسیت و ضریب تعدیل مزرعه)
  *
  * Priority:
  *   1. Override (کاربر در فرم)
- *   2. Settings (پنل تنظیمات)
+ *   2. Settings (پنل تنظیمات — customStandards)
  *   3. Default (DEFAULT_STANDARDS)
- *   4. Fallback
+ *   4. Derived Parent (استاندارد پایه در صورت الگوبرداری derivedFromKey)
+ *   5. Fallback
  */
 
 import type {
-  EnvRange, FeedRange, GrowthRange, BirdStandard,
+  EnvRange, FeedRange, GrowthRange, BirdStandard, BirdSex,
   EffectiveEnv, EffectiveFeed, EffectiveGrowth, ResolveSource,
   BiologyStandard, SpaceStandard, EquipmentRatios, ProductionStandard,
   MortalityRange, IncubationStandard,
 } from './types';
 import { DEFAULT_STANDARDS, FALLBACK_ENV, FALLBACK_FEED, FALLBACK_GROWTH } from './data';
 
-// ═══ نگاشت نام فارسی/انگلیسی → key (داینامیک) ═══
 function buildNameToKey(): Record<string, string> {
   const map: Record<string, string> = {};
-  // نژادهای قدیمی (alias)
   map['گوشتی'] = 'broiler';
   map['مرغ گوشتی'] = 'broiler';
   map['تخمگذار'] = 'layer';
   map['مرغ تخمگذار'] = 'layer';
   map['گلین'] = 'golin';
-  // از DEFAULT_STANDARDS
   Object.values(DEFAULT_STANDARDS).forEach((std) => {
     if (!std) return;
     if (std.nameFa) map[std.nameFa.trim()] = std.key;
@@ -47,7 +45,6 @@ export function resolveBirdType(birdName: string | null | undefined): string | n
   return null;
 }
 
-// ═══ Helpers ═══
 export function findInRange<T extends { dayFrom: number; dayTo: number }>(arr: T[], ageDays: number): T | null {
   if (!arr || arr.length === 0) return null;
   const safeAge = Math.max(1, ageDays || 0);
@@ -59,6 +56,27 @@ export function findInRange<T extends { dayFrom: number; dayTo: number }>(arr: T
 
 export interface ResolveOptions {
   customStandards?: Record<string, BirdStandard>;
+  sex?: BirdSex;
+  adjustmentFactorPct?: number;
+}
+
+/** ادغام وراثتی استاندارد مشتق‌شده با استاندارد مرجع والد */
+function hydrateDerivedStandard(std: BirdStandard, opts?: ResolveOptions): BirdStandard {
+  if (!std.derivedFromKey) return std;
+  const parent = opts?.customStandards?.[std.derivedFromKey] || DEFAULT_STANDARDS[std.derivedFromKey];
+  if (!parent) return std;
+  return {
+    ...parent,
+    ...std,
+    env: std.env?.length ? std.env : parent.env,
+    feed: std.feed?.length ? std.feed : parent.feed,
+    growth: std.growth?.weightByAge?.length ? std.growth : parent.growth,
+    mortality: std.mortality?.length ? std.mortality : parent.mortality,
+    space: std.space || parent.space,
+    equipment: std.equipment || parent.equipment,
+    incubation: std.incubation || parent.incubation,
+    production: std.production || parent.production,
+  };
 }
 
 function getStandard(
@@ -69,7 +87,7 @@ function getStandard(
   const custom = opts?.customStandards?.[birdType];
   if (custom) return { std: custom, source: 'settings' };
   const def = DEFAULT_STANDARDS[birdType];
-  if (def) return { std: def, source: 'default' };
+  if (def) return { std: hydrateDerivedStandard(def, opts), source: 'default' };
   return { std: null, source: 'default' };
 }
 
@@ -78,7 +96,6 @@ function resolveKey(birdNameOrKey: string | null | undefined): string | null {
   const direct = NAME_TO_KEY[birdNameOrKey];
   if (direct) return direct;
   if (birdNameOrKey in DEFAULT_STANDARDS) return birdNameOrKey as string;
-  // تلاش با includes
   return resolveBirdType(birdNameOrKey);
 }
 
@@ -123,7 +140,11 @@ export function getEffectiveFeed(
   const baseRange = std ? findInRange(std.feed, ageDays || 0) : null;
 
   let source: ResolveSource = stdSource;
-  let feedG = baseRange?.feedG ?? FALLBACK_FEED.feedG;
+  let rawFeedG = baseRange?.feedG;
+  if (opts?.sex === 'male' && baseRange?.maleFeedG != null) rawFeedG = baseRange.maleFeedG;
+  if (opts?.sex === 'female' && baseRange?.femaleFeedG != null) rawFeedG = baseRange.femaleFeedG;
+
+  let feedG = rawFeedG ?? FALLBACK_FEED.feedG;
   let waterMl = baseRange?.waterMl ?? FALLBACK_FEED.waterMl;
 
   if (overrideFeedG != null && !isNaN(overrideFeedG)) {
@@ -146,7 +167,7 @@ export function getEffectiveFeed(
   };
 }
 
-// ═══ 🆕 Growth ═══
+// ═══ Growth ═══
 export function getEffectiveGrowth(
   birdNameOrKey: string | null | undefined,
   ageDays: number | null,
@@ -161,15 +182,33 @@ export function getEffectiveGrowth(
     return { ...FALLBACK_GROWTH, source: 'fallback' };
   }
 
+  let weightG = baseRange.weightG;
+  let fcr = baseRange.fcr;
+  let cumulativeFeedG = baseRange.cumulativeFeedG;
+
+  if (opts?.sex === 'male') {
+    if (baseRange.maleWeightG != null) weightG = baseRange.maleWeightG;
+    if (baseRange.maleFcr != null) fcr = baseRange.maleFcr;
+    if (baseRange.maleCumulativeFeedG != null) cumulativeFeedG = baseRange.maleCumulativeFeedG;
+  } else if (opts?.sex === 'female') {
+    if (baseRange.femaleWeightG != null) weightG = baseRange.femaleWeightG;
+    if (baseRange.femaleFcr != null) fcr = baseRange.femaleFcr;
+    if (baseRange.femaleCumulativeFeedG != null) cumulativeFeedG = baseRange.femaleCumulativeFeedG;
+  }
+
+  const adjPct = opts?.adjustmentFactorPct ?? std?.adjustmentFactorPct ?? 100;
+  const factor = adjPct / 100;
+
   return {
-    weightG: baseRange.weightG,
-    adgG: baseRange.adgG,
-    fcr: baseRange.fcr,
+    weightG: Math.round(weightG * factor),
+    adgG: Number((baseRange.adgG * factor).toFixed(1)),
+    fcr,
+    cumulativeFeedG,
     source: stdSource,
   };
 }
 
-// ═══ 🆕 Biology ═══
+// ═══ Biology ═══
 export function getBiology(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
@@ -179,7 +218,7 @@ export function getBiology(
   return std?.biology || null;
 }
 
-// ═══ 🆕 Space ═══
+// ═══ Space ═══
 export function getSpace(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
@@ -189,7 +228,7 @@ export function getSpace(
   return std?.space || null;
 }
 
-// ═══ 🆕 Equipment ═══
+// ═══ Equipment ═══
 export function getEquipment(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
@@ -199,7 +238,7 @@ export function getEquipment(
   return std?.equipment || null;
 }
 
-// ═══ 🆕 Production ═══
+// ═══ Production ═══
 export function getProduction(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
@@ -209,7 +248,7 @@ export function getProduction(
   return std?.production || null;
 }
 
-// ═══ 🆕 Mortality ═══
+// ═══ Mortality ═══
 export function getMortalityRange(
   birdNameOrKey: string | null | undefined,
   ageDays: number | null,
@@ -221,7 +260,7 @@ export function getMortalityRange(
   return findInRange(std.mortality, ageDays || 0);
 }
 
-// ═══ 🆕 Incubation ═══
+// ═══ Incubation ═══
 export function getIncubation(
   birdNameOrKey: string | null | undefined,
   opts?: ResolveOptions,
