@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 12 112 108" width="128" height="128">
+  <defs>
+    <linearGradient id="tq_meat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(64,64) scale(1.04) translate(-64,-64)">
+    <!-- دم بسیار کوتاه و رو به پایین (تفاوت اصلی بلدرچین با گنجشک) -->
+    <path d="M97 72 L113 84 L94 86 Z" fill="#64748B" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M98 77 L110 87 L94 89 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- تنه پهن، گوشتی و افقی‌تر بلدرچین -->
+    <path d="M44 42 C37 49 26 57 27 72 C28 88 47 96 73 95 C91 94 102 85 99 71 C96 58 81 51 66 46 C57 43 52 38 50 31 Z" fill="url(#tq_meat)" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- سینه پهن و کرم-روشن بلدرچین -->
+    <path d="M29 61 C28 77 43 91 67 93 C53 85 45 71 45 53 C38 54 32 57 29 61 Z" fill="#FFFFFF" opacity="0.95"/>
+
+    <!-- گردن متوسط و کمی مایل به جلو + سر کوچک و کشیده بلدرچین -->
+    <path d="M51 37 C51 27 47 18 37 18 C28 18 23 24 25 31 C27 36 33 38 37 41 C39 44 40 47 41 51" fill="#94A3B8" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- خطوط راهراه کرم-سفید مشخص روی سر و گردن -->
+    <path d="M27 24 Q35 20 44 24" fill="none" stroke="#F8FAFC" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M31 32 Q38 33 45 38" fill="none" stroke="#F8FAFC" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- چشم زنده و طبیعی -->
+    <circle cx="33" cy="27" r="3.4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.2"/>
+    <circle cx="32.4" cy="27" r="1.8" fill="#090D16"/>
+    <circle cx="31.9" cy="26.2" r="0.7" fill="#FFFFFF"/>
+
+    <!-- منقار ظریف و کوتاه بلدرچین -->
+    <path d="M25 27.5 C20 27.5 16.5 28.8 15 30.8 C18.5 31 22 30.8 25 30.5 Z" fill="#475569" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M25 30.5 C22 30.7 19 31 17 32 C19.5 33.2 22.5 33.3 25 32.8 Z" fill="#334155" stroke="#1E293B" stroke-width="1.4" stroke-linejoin="round"/>
+
+    <!-- بال پهن با راه‌راه‌های قهوه‌ای و کرمی شاخص بلدرچین -->
+    <path d="M93 70 C81 55 61 52 50 64 C59 78 79 82 93 70 Z" fill="#64748B" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M85 64 L69 59 M86 69 L66 64 M81 74 L62 70" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M78 61 L66 58 M77 67 L63 63" stroke="#090D16" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- خال‌های ریز و طبیعی روی پهلو و سینه -->
+    <circle cx="44" cy="76" r="1.7" fill="#64748B" opacity="0.82"/>
+    <circle cx="52" cy="82" r="1.7" fill="#64748B" opacity="0.82"/>
+    <circle cx="61" cy="85" r="1.7" fill="#64748B" opacity="0.82"/>
+    <circle cx="38" cy="69" r="1.5" fill="#64748B" opacity="0.75"/>
+
+    <!-- پاهای کوتاه‌تر و محکم بلدرچین (متمایز از پاهای باریک گنجشک) -->
+    <line x1="70" y1="94" x2="69" y2="111" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="54" y1="93" x2="53" y2="111" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M69 111 L77 114 M69 111 L61 114 M53 111 L61 114 M53 111 L45 114" stroke="#D97706" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+</svg>

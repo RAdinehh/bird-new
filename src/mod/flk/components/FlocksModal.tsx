@@ -1,3 +1,4 @@
+import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlocksModal.tsx — فرم افزودن/ویرایش گله
@@ -201,7 +202,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.source}
             modalTitle="انتخاب منبع گله"
             options={[
-              { value: 'purchase', label: 'خریداری', icon: 'cash' },
+              { value: 'purchase', label: 'خریداری', icon: 'pay_cash' },
               { value: 'hatch', label: 'جوجه‌کشی', icon: 'hatch' },
             ]}
             onChange={(newSource: string) => {
@@ -280,11 +281,12 @@ export default function FlocksModal(props: FlocksModalProps) {
                 }
                 const parentBird = birds.find(pb => pb.id === form.birdId);
               const t = `${parentBird?.name || ''} ${(parentBird as any)?.birdKind || ''}`.toLowerCase();
-              let icon = 'chicken';
-              if (t.includes('اردک') || t.includes('duck')) icon = 'duck';
-              else if (t.includes('بوقلمون') || t.includes('turkey')) icon = 'turkey';
-              else if (t.includes('بلدرچین') || t.includes('quail')) icon = 'quail';
-              else if (t.includes('غاز') || t.includes('goose')) icon = 'chicken';
+              let stdKind = 'chicken';
+              if (t.includes('اردک') || t.includes('duck')) stdKind = 'duck';
+              else if (t.includes('بوقلمون') || t.includes('turkey')) stdKind = 'turkey';
+              else if (t.includes('بلدرچین') || t.includes('quail')) stdKind = 'quail';
+              else if (t.includes('غاز') || t.includes('goose')) stdKind = 'goose';
+              const icon = resolveSpecificBreedIcon(b.id || '', b.name || '', stdKind);
               return { value: b.id, label: `${b.name}${suffix}`, icon };
               })}
               emptyListMessage="این پرنده هنوز نژادی ندارد — از بخش «پرنده و نژاد» اضافه کنید"

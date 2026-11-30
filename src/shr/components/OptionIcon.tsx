@@ -37,14 +37,15 @@ export function OptionIcon({
             alignItems: 'center',
             justifyContent: 'center',
             minWidth: size,
-            height: size + 4,
+            height: size,
+            overflow: 'visible',
             verticalAlign: 'middle',
             flexShrink: 0,
             userSelect: 'none',
             ...style,
           }}
         >
-          <AppIcon name={svgKey} size={Math.round(size * 1.15)} />
+          <AppIcon name={svgKey} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
         </span>
       );
     }
@@ -57,11 +58,11 @@ export function OptionIcon({
           alignItems: 'center',
           justifyContent: 'center',
           minWidth: size,
-          height: size + 4,
+          height: size,
+            overflow: 'visible',
           fontSize: Math.round(size * 0.85),
           fontFamily: EMOJI_FONT,
           lineHeight: 1.25,
-          overflow: 'visible',
           verticalAlign: 'middle',
           flexShrink: 0,
           userSelect: 'none',
@@ -74,14 +75,13 @@ export function OptionIcon({
   }
 
   if (typeof icon === 'string') {
-    const trimmed = icon.trim() === '🐦' ? 'quail' : icon.trim();
+    const trimmed = icon.trim();
     if (!trimmed) return null;
 
-    const directEmoji = '';
-    const isRawKeyLike = /^[a-z0-9_-]+$/i.test(trimmed);
+    const isRawKeyLike = isValidIconKey(trimmed);
 
     // اگر کلید مستقیم SVG وجود دارد و ترجیح روی SVG است یا ایموجی مستقیم تعریف نشده
-    if (((prefer === 'svg' && isValidIconKey(trimmed)) || (!directEmoji && (isValidIconKey(trimmed) || isRawKeyLike)))) {
+    if (((prefer === 'svg' && isValidIconKey(trimmed)) || isRawKeyLike)) {
       return (
         <span
           aria-hidden="true"
@@ -90,20 +90,21 @@ export function OptionIcon({
             alignItems: 'center',
             justifyContent: 'center',
             minWidth: size,
-            height: size + 4,
+            height: size,
+            overflow: 'visible',
             verticalAlign: 'middle',
             flexShrink: 0,
             userSelect: 'none',
             ...style,
           }}
         >
-          <AppIcon name={trimmed} size={Math.round(size * 1.15)} />
+          <AppIcon name={trimmed} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
         </span>
       );
     }
 
     // اگر کلید مستقیم نبود، تلاش برای تشخیص مفهوم از متن (به‌ویژه عبارت‌های فارسی/ترکیبی)
-    const matched = !directEmoji ? detectConcept(trimmed) : null;
+    const matched = detectConcept(trimmed);
     if (matched) {
       if (prefer === 'svg' && isValidIconKey(matched.definition.icon)) {
         return (
@@ -114,14 +115,15 @@ export function OptionIcon({
               alignItems: 'center',
               justifyContent: 'center',
               minWidth: size,
-              height: size + 4,
+              height: size,
+            overflow: 'visible',
               verticalAlign: 'middle',
               flexShrink: 0,
               userSelect: 'none',
               ...style,
             }}
           >
-            <AppIcon name={matched.definition.icon} size={Math.round(size * 1.15)} />
+            <AppIcon name={matched.definition.icon} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
           </span>
         );
       }
@@ -134,11 +136,11 @@ export function OptionIcon({
             alignItems: 'center',
             justifyContent: 'center',
             minWidth: size,
-            height: size + 4,
+            height: size,
+            overflow: 'visible',
             fontSize: Math.round(size * 0.85),
             fontFamily: EMOJI_FONT,
             lineHeight: 1.25,
-            overflow: 'visible',
             verticalAlign: 'middle',
             flexShrink: 0,
             userSelect: 'none',
@@ -158,18 +160,18 @@ export function OptionIcon({
           alignItems: 'center',
           justifyContent: 'center',
           minWidth: size,
-          height: size + 4,
+          height: size,
+            overflow: 'visible',
           fontSize: Math.round(size * 0.85),
           fontFamily: EMOJI_FONT,
           lineHeight: 1.25,
-          overflow: 'visible',
           verticalAlign: 'middle',
           flexShrink: 0,
           userSelect: 'none',
           ...style,
         }}
       >
-        {directEmoji || trimmed}
+        {trimmed}
       </span>
     );
   }
@@ -183,6 +185,7 @@ export function OptionIcon({
         justifyContent: 'center',
         width: size,
         height: size,
+            overflow: 'visible',
         color,
         flexShrink: 0,
         ...style,

@@ -16,6 +16,50 @@ import { ACTION_PRESETS } from '../../shr/constants/cardActions';
 import StandardInfoBox from '../../shr/components/StandardInfoBox';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 
+function resolveBreedCardIcon(breedName: string, standardKey?: string, speciesKey?: string): string {
+  const n = (breedName || '').trim();
+  const k = (standardKey || '').toLowerCase();
+  if (n.includes('مرندی') || k.includes('marandi')) return 'breed_marandi';
+  if (n.includes('گلین') || k.includes('glin')) return 'breed_glin';
+  if (n.includes('گلپایگانی') || k.includes('golpayegani')) return 'breed_golpayegani';
+  if (n.includes('لاری') || k.includes('lari')) return 'breed_lari';
+  if (n.includes('استرالوپ') || k.includes('australorp')) return 'breed_australorp';
+  if (n.includes('کوشین') || k.includes('cochin')) return 'breed_cochin';
+  if (n.includes('برهما') || k.includes('brahma')) return 'breed_brahma';
+  if (n.includes('سلطان') || k.includes('sultan')) return 'breed_sultan';
+  if (n.includes('مینیاتوری') || k.includes('miniature')) return 'breed_miniature';
+  if (n.includes('لگهورن') || k.includes('leghorn')) return 'breed_leghorn';
+  if (n.includes('های‌لاین') || n.includes('های لاین') || k.includes('hyline')) return 'breed_hyline';
+  if (n.includes('تخم‌گذار ایران') || k.includes('iran-layer')) return 'breed_iran_layer';
+  if (n.includes('گوشتی ایران') || k.includes('iran-broiler')) return 'breed_iran_broiler';
+  if (n.includes('لوهمن') || k.includes('lohmann')) return 'breed_lohmann';
+  if (n.includes('بوونز') || k.includes('bovan')) return 'breed_bovan';
+  if (n.includes('راس') || k.includes('ross')) return 'breed_ross308';
+  if (n.includes('کاب') || k.includes('cobb')) return 'breed_cobb500';
+  if (n.includes('پکنی') || k.includes('pekin')) return 'breed_pekin';
+  if (n.includes('موسیقا') || n.includes('مسکووی') || k.includes('muscovy')) return 'breed_muscovy';
+  if (n.includes('اردک اوکراینی') || (n.includes('اوکراینی') && speciesKey === 'duck')) return 'breed_ukrainian_d';
+  if (n.includes('امبدن') || k.includes('embden')) return 'breed_embden';
+  if (n.includes('چینی') || k.includes('chinese')) return 'breed_chinese_g';
+  if (n.includes('تولوز') || k.includes('toulouse')) return 'breed_toulouse';
+  if (n.includes('آفریقایی') || k.includes('african')) return 'breed_african_g';
+  if (n.includes('غاز اوکراینی') || (n.includes('اوکراینی') && speciesKey === 'goose')) return 'breed_ukrainian_g';
+  if (n.includes('بیوتی') || k.includes('beauty')) return 'breed_beauty_t';
+  if (n.includes('برنز') || k.includes('bronze')) return 'breed_bronze_t';
+  if (n.includes('بوربون') || k.includes('bourbon')) return 'breed_bourbon_t';
+  if (n.includes('بلدرچین گوشتی') || k.includes('meat-quail')) return 'breed_meat_q';
+  if (n.includes('بلدرچین تخم') || k.includes('layer-quail')) return 'breed_layer_q';
+  if (n.includes('بلدرچین مادر') || k.includes('breeder-quail')) return 'breed_breeder_q';
+  if (speciesKey === 'duck') return 'duck';
+  if (speciesKey === 'goose') return 'goose';
+  if (speciesKey === 'turkey') return 'turkey';
+  if (speciesKey === 'quail') return 'quail';
+  if (speciesKey === 'chicken') return 'chicken';
+  return 'breed';
+}
+
+
+
 interface Props {
   breed: Breed;
   index: number;
@@ -118,7 +162,7 @@ export default function BreedCard({
       id={b.id} ms={ms}
       accent="purple"
       index={fmt.count(index + 1)}
-      iconEmoji="breed"
+      iconEmoji={resolveBreedCardIcon(b.name, (b as any).standardKey, (bird as any)?.species || (bird as any)?.key || (b as any).species)}
       title={getBreedDisplayName(b, { customStandards, customOverrides })}
       subtitle=""
       isOpen={isOpen}

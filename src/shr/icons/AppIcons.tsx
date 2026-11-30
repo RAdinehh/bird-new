@@ -15,14 +15,20 @@ export const ICON_KEYS = [
 ,
   'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_wood_shavings', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sex_male', 'sex_female', 'sex_mixed',
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
-  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'home', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'display_palette', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
+  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'display_palette', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
   'fuel', 'biosecurity', 'vet_lab', 'labor', 'utilities', 'transport', 'rent',
   'calcium_bicarbonate', 'humidity',
   'cal_15', 'cal_today',
   'date',
   'monthly_loss', 'monthly_purchase', 'monthly_sales',
   'equip_repair',
-  'hall_zones'
+  'hall_zones',
+  'breed_chicken', 'breed_duck', 'breed_goose', 'breed_quail', 'breed_turkey',
+  'breed_african_g', 'breed_australorp', 'breed_beauty_t', 'breed_bourbon_t', 'breed_bovan', 'breed_breeder_q', 'breed_bronze_t', 'breed_chinese_g', 'breed_cobb500', 'breed_cochin', 'breed_embden', 'breed_glin', 'breed_golpayegani', 'breed_hyline', 'breed_lari', 'breed_layer_q', 'breed_leghorn', 'breed_lohmann', 'breed_marandi', 'breed_meat_q', 'breed_miniature', 'breed_muscovy', 'breed_pekin', 'breed_ross308', 'breed_sultan', 'breed_toulouse', 'breed_ukrainian_d', 'breed_ukrainian_g',
+  'breed_brahma', 'breed_iran_layer',
+  'breed_iran_broiler',
+  'bird_industrial', 'bird_native',
+  'purchase'
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
@@ -142,7 +148,8 @@ export function getSmartIconByText(text?: string): AppIconKey {
   if (t.includes('دارو') || t.includes('واکسن') || t.includes('درمان') || t.includes('سرنگ') || t.includes('meds') || t.includes('vaccine')) return 'meds';
   if (t.includes('تلفات') || t.includes('مرگ') || t.includes('mortality') || t.includes('dead')) return 'mortality';
   if (t.includes('مالی') || t.includes('پول') || t.includes('هزینه') || t.includes('پرداخت') || t.includes('cash') || t.includes('pay') || t.includes('تومن')) return 'cash';
-  if (t.includes('فاکتور') || t.includes('خرید') || t.includes('فروش') || t.includes('معامله') || t.includes('چک') || t.includes('invoice') || t.includes('deal') || t.includes('bill')) return 'invoice';
+  if (t.includes('خرید') || t.includes('purchase')) return 'monthly_purchase';
+  if (t.includes('فاکتور') || t.includes('فروش') || t.includes('معامله') || t.includes('چک') || t.includes('invoice') || t.includes('deal') || t.includes('bill')) return 'invoice';
   if (t.includes('انبار') || t.includes('کیسه') || t.includes('کارتن') || t.includes('بسته') || t.includes('inventory') || t.includes('stock')) return 'inventory';
   if (t.includes('دما') || t.includes('رطوبت') || t.includes('هوا') || t.includes('فن') || t.includes('تهویه') || t.includes('climate') || t.includes('temp') || t.includes('humidity')) return 'climate';
   if (t.includes('آمار') || t.includes('نمودار') || t.includes('گزارش') || t.includes('تولید') || t.includes('stats')) return 'stats';

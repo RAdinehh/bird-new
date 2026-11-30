@@ -44,14 +44,66 @@ interface Props {
 
 // ═══ گروه‌بندی بر اساس دسته‌بندی ═══
 const CATEGORY_GROUPS: Record<string, { label: string; icon: string; order: number }> = {
-  native:     { label: 'بومی',    icon: 'grain', order: 1 },
-  industrial: { label: 'صنعتی',   icon: 'hall', order: 2 },
+  native:     { label: 'بومی',    icon: 'bird_native', order: 1 },
+  industrial: { label: 'صنعتی',   icon: 'bird_industrial', order: 2 },
   fancy:      { label: 'تزئینی',  icon: 'ornamental', order: 3 },
 };
 
 const KIND_EMOJI: Record<string, string> = {
   chicken: 'chicken', duck: 'duck', turkey: 'turkey', quail: 'quail', goose: 'goose',
 };
+
+const SHARED_BREED_ICON_BY_KIND: Record<string, string> = {
+  chicken: 'breed_chicken',
+  turkey: 'breed_turkey',
+  duck: 'breed_duck',
+  quail: 'breed_quail',
+  goose: 'breed_goose',
+};
+function getSharedBreedIcon(kind?: string): string {
+  if (!kind) return 'breed';
+  return SHARED_BREED_ICON_BY_KIND[kind] || 'breed';
+}
+
+export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: string): string {
+  const k = (key || '').toLowerCase();
+  const n = (nameFa || '').trim();
+  if (k.includes('marandi') || n.includes('مرندی')) return 'breed_marandi';
+  if (k.includes('lari') || n.includes('لاری')) return 'breed_lari';
+  if (k.includes('golpayegani') || n.includes('گلپایگانی')) return 'breed_golpayegani';
+  if (k.includes('glin') || k.includes('goli') || n.includes('گلین') || n.includes('گلی')) return 'breed_glin';
+  if (k.includes('ross') || n.includes('راس')) return 'breed_ross308';
+  if (k.includes('cobb') || n.includes('کاب')) return 'breed_cobb500';
+  if (k.includes('australorp') || n.includes('استرالوپ')) return 'breed_australorp';
+  if (k.includes('cochin') || n.includes('کوشین')) return 'breed_cochin';
+  if (k.includes('hyline') || k.includes('hy-line') || n.includes('های‌لاین')) return 'breed_hyline';
+  if (k.includes('leghorn') || n.includes('لگهورن')) return 'breed_leghorn';
+  if (k.includes('lohmann') || n.includes('لوهمن')) return 'breed_lohmann';
+  if (k.includes('bovan') || k.includes('بوونز')) return 'breed_bovan';
+  if (k.includes('sultan') || n.includes('سلطان')) return 'breed_sultan';
+  if (k.includes('miniature') || n.includes('مینیاتوری')) return 'breed_miniature';
+
+  if (k.includes('pekin') || n.includes('پکنی')) return 'breed_pekin';
+  if (k.includes('muscovy') || n.includes('موسیقا')) return 'breed_muscovy';
+  if ((kind === 'duck' || n.includes('اردک')) && (k.includes('ukrain') || n.includes('اوکراینی'))) return 'breed_ukrainian_d';
+
+  if (k.includes('embden') || n.includes('امبدن')) return 'breed_embden';
+  if (k.includes('chinese') || n.includes('چینی')) return 'breed_chinese_g';
+  if (k.includes('toulouse') || n.includes('تولوز')) return 'breed_toulouse';
+  if (k.includes('african') || n.includes('آفریقایی')) return 'breed_african_g';
+  if ((kind === 'goose' || n.includes('غاز')) && (k.includes('ukrain') || n.includes('اوکراینی'))) return 'breed_ukrainian_g';
+
+  if (k.includes('bronze') || n.includes('برنز')) return 'breed_bronze_t';
+  if (k.includes('beauty') || n.includes('بیوتی')) return 'breed_beauty_t';
+  if (k.includes('bourbon') || n.includes('بوربون')) return 'breed_bourbon_t';
+
+  if (kind === 'quail' || n.includes('بلدرچین')) {
+    if (n.includes('تخم')) return 'breed_layer_q';
+    if (n.includes('مادر')) return 'breed_breeder_q';
+    return 'breed_meat_q';
+  }
+  return getSharedBreedIcon(kind || key);
+}
 
 export default function BreedNameField({
   value, onChange, onPick, error, excludeNames = [],
@@ -112,9 +164,9 @@ export default function BreedNameField({
         }
       }
 
-      // آیکن بر اساس گونه
-      const stdKind = std.birdKind || parentKind || 'breed';
-      const icon = KIND_EMOJI[stdKind] || 'breed';
+      // آیکن اختصاصی هر نژاد (با fallback به گونه)
+      const stdKind = std.birdKind || parentKind || '';
+      const icon = resolveSpecificBreedIcon(key, name, stdKind);
 
       // گروه بر اساس دسته‌بندی (نه هدف)
       const cat = std.category || 'industrial';
@@ -243,7 +295,7 @@ export default function BreedNameField({
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={34} /></div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={28} /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → استانداردها → افزودن نژاد جدید

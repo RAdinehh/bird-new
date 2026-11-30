@@ -1,3 +1,4 @@
+import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { AlertBox } from '../../../shr/components/ui';
 /**
@@ -203,7 +204,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             options={[
               { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: 'hall' },
               { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'deal_partnership' },
-              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'pay_cash' },
+              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'monthly_purchase' },
               { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: 'deal_rental' },
               { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: 'deal_consignment' },
             ]}
@@ -365,7 +366,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   const iconMap: Record<string, string> = { layer: 'farm_layer', breeder: 'farm_breeder', broiler: 'farm_broiler', ornamental: 'chicken' };
                   const purposes = b.purposes || [];
                   const sub = purposes.map((p: string) => purposeMap[p] || p).join('، ');
-                  return { value: b.id, label: b.name, subtitle: sub || undefined, icon: iconMap[purposes[0]] || 'chicken' };
+                  const specIcon = resolveSpecificBreedIcon(b.id || '', b.name || '', ''); return { value: b.id, label: b.name, subtitle: sub || undefined, icon: specIcon !== 'breed' ? specIcon : (iconMap[purposes[0]] || 'chicken') };
                 })}
                 onChange={v => setCurrentRow(f => ({ ...f, breedId: v }))}
               />

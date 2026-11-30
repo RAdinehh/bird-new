@@ -45,7 +45,7 @@ function StatBox({ icon, label, value }: { icon: string; label: string; value: s
       alignItems: 'center',
       gap: 6,
     }}>
-      <OptionIcon icon={icon} size={20} />
+      <OptionIcon icon={icon} size={22} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', fontWeight: 600 }}>
           {label}
@@ -160,8 +160,8 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
                   : '—'
               }
             />
-            <StatBox icon="wheat" label="بومی" value={toFa(`${stats.native} نژاد`)} />
-            <StatBox icon="hall" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
+            <StatBox icon="bird_native" label="بومی" value={toFa(`${stats.native} نژاد`)} />
+            <StatBox icon="bird_industrial" label="صنعتی" value={toFa(`${stats.industrial} نژاد`)} />
             {stats.fancy > 0 && (
               <StatBox icon="ornamental" label="تزئینی" value={toFa(`${stats.fancy} نژاد`)} />
             )}

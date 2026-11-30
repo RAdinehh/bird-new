@@ -76,7 +76,7 @@ export default function AboutTab() {
           <StatCard icon="chicken" value={counts.birds} label="پرنده" tone="accent" />
           <StatCard icon="tag" value={counts.breeds} label="نژاد" tone="info" />
           <StatCard icon="contact_user" value={counts.suppliers} label="فروشنده" tone="purple" />
-          <StatCard icon="invoice" value={counts.purchases} label="خرید" tone="warn" />
+          <StatCard icon="monthly_purchase" value={counts.purchases} label="خرید" tone="warn" />
         </div>
       </Section>
 

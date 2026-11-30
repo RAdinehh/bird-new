@@ -40,7 +40,7 @@ interface StatementLine {
 
 const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }> = {
   invoice_sale: { icon: 'invoice', label: 'فاکتور فروش', color: 'var(--info)' },
-  invoice_purchase: { icon: 'cash', label: 'فاکتور خرید', color: 'var(--info)' },
+  invoice_purchase: { icon: 'monthly_purchase', label: 'فاکتور خرید', color: 'var(--info)' },
   deal: { icon: 'cash', label: 'معامله خاص', color: 'var(--purple)' },
   payment_cash: { icon: 'cash', label: 'دریافت نقدی', color: 'var(--accent)' },
   payment_card: { icon: 'payment_promise', label: 'دریافت کارت', color: 'var(--accent)' },

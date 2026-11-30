@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="ct_brz_f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <linearGradient id="ct_brz_b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#1C1917"/>
+    </linearGradient>
+  </defs>
+  <path d="M84 82 C118 76 124 34 94 20 C76 12 64 28 68 54 Z" fill="url(#ct_brz_f)" stroke="#1C1917" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M111 71 C118 48 106 27 89 22" fill="none" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M78 58 L107 43 M75 54 L99 29 M72 52 L85 21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M92 78 C92 56 75 47 54 49 C39 50 31 60 31 75 C31 90 47 98 69 98 C84 98 92 90 92 78 Z" fill="url(#ct_brz_b)" stroke="#1C1917" stroke-width="2.6"/>
+  <!-- یقه و خط پر سفید/روشن روی بال و سینه برای وضوح جزئیات -->
+  <path d="M35 55 Q44 62 53 54" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M80 70 C68 62 54 64 46 73 C55 81 70 80 80 70 Z" fill="#1C1917" fill-opacity="0.3" stroke="#FFFFFF" stroke-width="1.9"/>
+  <path d="M75 72 Q65 68 55 72" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M35 68 L28 82" stroke="#090D16" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M44 56 C41 37 35 21 26 21 C19 21 16 29 21 39 C25 47 32 53 37 59" fill="#FDA4AF" stroke="#9F1239" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M20 29 C15 36 17 49 24 53 C28 49 26 37 20 29 Z" fill="#E11D48" stroke="#881337" stroke-width="1.6"/>
+  <circle cx="25" cy="27" r="3.6" fill="#FFFFFF" stroke="#090D16" stroke-width="1.2"/>
+  <circle cx="24.3" cy="27" r="1.8" fill="#090D16"/>
+  <polygon points="18,29 6,33 18,37" fill="#F59E0B" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="68" y1="98" x2="68" y2="116" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/>
+  <line x1="52" y1="98" x2="52" y2="116" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M68 116 L76 119 M68 116 L60 119 M52 116 L60 119 M52 116 L44 119" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+</svg>

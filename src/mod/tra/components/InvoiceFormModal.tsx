@@ -243,8 +243,8 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             value={(form.isPreorder && form.category !== 'other') ? 'preorder' : 'stock'}
             modalTitle="انتخاب نوع سفارش"
             options={[
-              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'cash' : 'invoice' },
-              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : 'پیش‌فروش', icon: 'cal_30' }] : []),
+              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'monthly_purchase' : 'invoice' },
+              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : 'پیش‌فروش', icon: isPurchase ? 'monthly_purchase' : 'cal_30' }] : []),
             ]}
             onChange={v => setForm(f => ({ ...f, isPreorder: v === 'preorder' }))}
           />
@@ -275,7 +275,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       
       {/* قرارداد مرتبط — فقط وقتی قرارداد باز مرتبط وجود دارد */}
       {(() => {
-        const expectedType = isPurchase ? 'purchase' : 'sale';
+        const expectedType = isPurchase ? 'monthly_purchase' : 'sale';
         const relevantDeals = (props.deals || []).filter((d: any) => {
           if (form.relatedDealId && d.id === form.relatedDealId) return true;
           const dType = d.type || 'sale';

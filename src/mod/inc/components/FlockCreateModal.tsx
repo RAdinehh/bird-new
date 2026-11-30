@@ -132,7 +132,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       {sourceData && sourceData.unitPrice ? (
         <>
           <div style={{ padding: 8, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه‌های تخم خریداری‌شده</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_purchase" size={15} /> هزینه‌های تخم خریداری‌شده</span>
           </div>
           <Grid2>
             <Field label="قیمت هر تخم">

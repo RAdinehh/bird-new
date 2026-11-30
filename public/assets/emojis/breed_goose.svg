@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 122.0 122.0" width="128" height="128">
+  <defs>
+    <linearGradient id="sp_gs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <!-- دم تیز رو به بالا -->
+  <path d="M98 76 L117 61 L96 67 Z" fill="#E0F2FE" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- بدنه کشیده غاز -->
+  <path d="M100 80 C100 58 81 49 58 51 C43 52 35 61 35 76 C35 91 51 98 75 98 C92 98 100 91 100 80 Z" fill="url(#sp_gs)" stroke="#1E3A8A" stroke-width="2.5"/>
+  <!-- گردن بسیار بلند و Sشکل غاز -->
+  <path d="M53 60 C49 37 46 13 34 13 C26 13 23 22 28 32 C33 42 40 51 44 62" fill="url(#sp_gs)" stroke="#1E3A8A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- بال لایه‌لایه -->
+  <path d="M88 71 C75 62 60 64 51 74 C60 83 77 82 88 71 Z" fill="#BAE6FD" stroke="#1E3A8A" stroke-width="2"/>
+  <path d="M83 74 Q72 69 61 74" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="33" cy="20" r="3.9" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <circle cx="32.3" cy="20" r="2" fill="#090D16"/>
+  <circle cx="31.7" cy="19" r="0.85" fill="#FFFFFF"/>
+  <!-- منقار نارنجی درخشان -->
+  <polygon points="27,21 9,26 27,32" fill="#F97316" stroke="#7C2D12" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- پاهای نارنجی در حال حرکت شبیه مرجع -->
+  <path d="M74 98 L77 114 L88 117 L71 118 Z" fill="#F97316" stroke="#7C2D12" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M56 97 L47 109 L38 113 L51 115 Z" fill="#F97316" stroke="#7C2D12" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

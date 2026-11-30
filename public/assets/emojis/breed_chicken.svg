@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 10 104 114" width="128" height="128">
+  <defs>
+    <linearGradient id="hen_warm_body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4A373"/>
+      <stop offset="55%" stop-color="#B8865B"/>
+      <stop offset="100%" stop-color="#966945"/>
+    </linearGradient>
+    <linearGradient id="hen_white_neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- تاج قرمز ملایم و خوش‌فرم روی سر -->
+  <path d="M58 26 C60 14 51 12 49 20 C45 11 36 13 39 23 C33 21 30 27 37 31 L58 30 Z" fill="#D94848" stroke="#3B2316" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- دم کوتاه و پرپشت مرغ با رنگ خاکی-دارچینی ملایم -->
+  <path d="M94 58 C108 45 109 32 99 31 C96 40 91 47 86 52" fill="#A47652" stroke="#3B2316" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M96 65 C111 54 112 40 102 38 C98 47 93 53 87 58" fill="#BD8E66" stroke="#3B2316" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M96 72 C109 63 110 50 100 48 C97 56 92 61 86 65" fill="#8C6240" stroke="#3B2316" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- بدنه اصلی با طیف قهوه‌ای-کرم ملایم و غیرزننده -->
+  <path d="M35 45 C36 54 28 63 29 76 C30 92 48 100 74 100 C93 100 102 89 100 72 C99 63 93 59 85 58 C73 57 65 51 61 42 Z" fill="url(#hen_warm_body)" stroke="#3B2316" stroke-width="2.3" stroke-linejoin="round"/>
+
+  <!-- سر و گردن سفید با حاشیه پرهای زیگزاگی روی سینه -->
+  <path d="M53 26 C41 25 33 33 35 45 L33 53 L38 49 L42 56 L47 50 L52 57 L57 50 L62 55 L63 45 C60 35 58 26 53 26 Z" fill="url(#hen_white_neck)" stroke="#3B2316" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- بال با خطوط پرهای ظریف و آرام -->
+  <path d="M88 69 C75 60 57 62 47 73 C57 83 76 82 88 69 Z" fill="#A47652" stroke="#3B2316" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M83 71 Q72 67 61 71 M80 76 Q70 73 59 76" fill="none" stroke="#E6CCB2" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- غبغب قرمز ملایم زیر منقار -->
+  <path d="M34 45 C28 53 33 60 39 53 C41 50 38 45 34 45 Z" fill="#D94848" stroke="#3B2316" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- چشم طبیعی -->
+  <circle cx="42" cy="36.5" r="4" fill="#FFFFFF" stroke="#3B2316" stroke-width="1.4"/>
+  <circle cx="41.2" cy="36.5" r="2" fill="#1E1B18"/>
+  <circle cx="40.6" cy="35.5" r="0.8" fill="#FFFFFF"/>
+
+  <!-- منقار سفید-عاجی روشن و طبیعی -->
+  <path d="M33 35.8 C27 35.4 22.5 37.3 20.5 40 C24.5 40 29 39.8 33 39.5 Z" fill="#F8FAFC" stroke="#3B2316" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M33 39.5 C29 39.7 25 40 22.5 41.1 C25 43 29.5 43.2 33 42.7 Z" fill="#CBD5E1" stroke="#3B2316" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- پاهای مرغ با رنگ کرم-خاکی ملایم -->
+  <line x1="71" y1="99" x2="71" y2="115" stroke="#C89D7C" stroke-width="3.8" stroke-linecap="round"/>
+  <line x1="54" y1="99" x2="54" y2="115" stroke="#C89D7C" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M71 115 L80 118 M71 115 L71 120 M71 115 L63 118 M54 115 L63 118 M54 115 L54 120 M54 115 L46 118" stroke="#C89D7C" stroke-width="3" stroke-linecap="round"/>
+</svg>

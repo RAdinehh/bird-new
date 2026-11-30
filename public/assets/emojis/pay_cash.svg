@@ -1,9 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="16" y="34" width="96" height="60" rx="12" fill="#BBF7D0" stroke="#15803D" stroke-width="4.5"/>
-    <rect x="26" y="44" width="76" height="40" rx="6" fill="none" stroke="#16A34A" stroke-width="3"/>
-    <circle cx="64" cy="64" r="13" fill="#4ADE80" stroke="#15803D" stroke-width="3.5"/>
-    <circle cx="35" cy="64" r="3.5" fill="#15803D"/>
-    <circle cx="93" cy="64" r="3.5" fill="#15803D"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 10 112 108" width="128" height="128">
+  <defs>
+    <linearGradient id="pc_bill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="pc_bag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- اسکناس‌های سبز در پس‌زمینه (نماد پرداخت و خرید نقدی) -->
+  <rect x="44" y="18" width="66" height="40" rx="6" transform="rotate(10 44 18)" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+  <rect x="36" y="24" width="68" height="42" rx="6" fill="url(#pc_bill)" stroke="#064E3B" stroke-width="2.4"/>
+  <circle cx="70" cy="45" r="10" fill="#A7F3D0" stroke="#065F46" stroke-width="1.8"/>
+  <path d="M70 39 L70 51 M66 42 H73 M67 48 H74" stroke="#065F46" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- دسته کیسه خرید -->
+  <path d="M32 52 C32 38 56 38 56 52" fill="none" stroke="#78350F" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- بدنه کیسه خرید گرم و واضح در جلو -->
+  <path d="M18 52 L70 52 L75 108 C75 111 72 114 69 114 L19 114 C16 114 13 111 13 108 Z" fill="url(#pc_bag)" stroke="#451A03" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M18 63 L70 63" stroke="#FEF3C7" stroke-width="1.8" opacity="0.7"/>
+  <!-- تیک تأیید خرید روی کیسه -->
+  <path d="M34 86 L42 94 L56 77" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
