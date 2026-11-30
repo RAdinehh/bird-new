@@ -55,7 +55,7 @@ function makePigeon(
 export const PIGEON_TEXAN        = makePigeon('pigeon-texan',        'official', 'تکسن',         'Texan Pioneer', ['broiler', 'breeder'], 'broiler', 850,  620, true,  'استاندارد کبوتر گوشتی تکسن — تولید جوجه سریع‌الرشد ۲۸ روزه و قابلیت تشخیص جنسیت از رنگ');
 export const PIGEON_KING         = makePigeon('pigeon-king',         'official', 'کینگ',         'White King',    ['broiler', 'breeder'], 'broiler', 950,  680, true,  'استاندارد کبوتر گوشتی کینگ — جثه سنگین و سینه پهن');
 export const PIGEON_MONDAIN      = makePigeon('pigeon-mondain',      'derived',  'مونداین',      'French Mondain',['broiler', 'breeder'], 'broiler', 1050, 720, true,  'الگوی پایه (قابل ویرایش) — کبوتر گوشتی سنگین‌وزن مونداین');
-export const PIGEON_GIANT_HOMER  = makePigeon('pigeon-giant-homer',  'derived',  'هومر غول‌پیکر', 'Giant Homer',   ['broiler', 'breeder'], 'broiler', 880,  630, true,  'الگوی پایه (قابل ویرایش) — کبوتر گوشتی هومر غول‌پیکر');
+export const PIGEON_GIANT_HOMER  = makePigeon('pigeon-giant-homer',  'derived',  'هومر غول‌پیکر', 'Giant Homer',   ['broiler', 'breeder'], 'broiler', 880,  630, true,  'الگوی پایه (قابل ویرایش) — کبوتر گوشتی هامر');
 export const PIGEON_STRASSER     = makePigeon('pigeon-strasser',     'derived',  'استرایزر',     'Strasser',      ['broiler', 'ornamental', 'dual'], 'broiler', 920, 650, true, 'الگوی پایه (قابل ویرایش) — کبوتر دومنظوره گوشتی و زینتی استرایزر');
 
 // مسافتی
@@ -66,17 +66,11 @@ export const PIGEON_MULLER       = makePigeon('pigeon-muller',       'derived', 
 
 // پرشی
 export const PIGEON_TEHRANI      = makePigeon('pigeon-tehrani',      'derived',  'تهرانی',       'Tehrani Highflyer',  ['high_flying'], 'high_flying', 360, 300, false, 'الگوی پایه (قابل ویرایش) — کبوتر پرشی اصیل تهرانی');
-export const PIGEON_KASHANI      = makePigeon('pigeon-kashani',      'derived',  'کاشانی',       'Kashani Highflyer',  ['high_flying'], 'high_flying', 355, 295, false, 'الگوی پایه (قابل ویرایش) — کبوتر پرشی کاشانی');
-export const PIGEON_QAZVINI      = makePigeon('pigeon-qazvini',      'derived',  'قزوینی',       'Qazvini Highflyer',  ['high_flying'], 'high_flying', 365, 305, false, 'الگوی پایه (قابل ویرایش) — کبوتر پرشی قزوینی');
 export const PIGEON_SHEMIRANI    = makePigeon('pigeon-shemirani',    'derived',  'شمرونی',       'Shemirani Highflyer',['high_flying'], 'high_flying', 360, 300, false, 'الگوی پایه (قابل ویرایش) — کبوتر پرشی شمرونی');
 export const PIGEON_NATIVE       = makePigeon('pigeon-native',       'derived',  'بومی',         'Native Pigeon',      ['high_flying', 'racing', 'dual'], 'high_flying', 370, 310, false, 'الگوی پایه (قابل ویرایش) — کبوتر بومی ایران');
 
 // زینتی
 export const PIGEON_TOUGHI       = makePigeon('pigeon-toughi',       'derived',  'طوقی',         'Toughi',        ['ornamental'], 'ornamental', 400, 330, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی طوقی');
 export const PIGEON_FANTAIL      = makePigeon('pigeon-fantail',      'derived',  'دم‌چتری',      'Fantail',       ['ornamental'], 'ornamental', 420, 340, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی دم‌چتری');
-export const PIGEON_BOKHARA      = makePigeon('pigeon-bokhara',      'derived',  'بخارا',        'Bokhara Trumpeter', ['ornamental'], 'ornamental', 520, 410, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی بخارا');
 export const PIGEON_YEKAT        = makePigeon('pigeon-yekat',        'derived',  'یه‌کت',        'Yekat',         ['ornamental'], 'ornamental', 390, 320, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی یه‌کت');
-export const PIGEON_SINEH        = makePigeon('pigeon-sineh',        'derived',  'سینه',         'Sineh',         ['ornamental'], 'ornamental', 400, 330, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی سینه');
 export const PIGEON_KALEDOMSABZ  = makePigeon('pigeon-kaledomsabz',  'derived',  'کله‌دم‌سبز',   'Kaledomsabz',   ['ornamental'], 'ornamental', 410, 335, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی کله‌دم‌سبز');
-export const PIGEON_CHAP         = makePigeon('pigeon-chap',         'derived',  'چپ',           'Chap',          ['ornamental'], 'ornamental', 400, 330, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی چپ');
-export const PIGEON_LAHORE       = makePigeon('pigeon-lahore',       'derived',  'لاهور',        'Lahore',        ['ornamental'], 'ornamental', 650, 490, false, 'الگوی پایه (قابل ویرایش) — کبوتر زینتی لاهور');

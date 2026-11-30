@@ -85,17 +85,6 @@ export const TURKEY_BOURBON: BirdStandard = {
   notes: 'الگوی پایه (قابل ویرایش) — بوقلمون بوربون قرمز (گوشتی و مولد)',
 };
 
-export const TURKEY_OCELLATED: BirdStandard = {
-  ...TURKEY_BRONZE,
-  key: 'turkey-ocellated', nameFa: 'خال‌چشمی', nameEn: 'Ocellated Turkey', category: 'fancy',
-  purposes: ['ornamental'], primaryPurpose: 'ornamental',
-  capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
-  growth: {
-    weightByAge: [{ dayFrom: 1, dayTo: 9999, weightG: 4200, adgG: 20, fcr: 3.8, maleWeightG: 5000, femaleWeightG: 3400 }],
-    finalWeightG: 4200, finalMaleWeightG: 5000, finalFemaleWeightG: 3400,
-  },
-  notes: 'الگوی پایه (قابل ویرایش) — بوقلمون زینتی خال‌چشمی',
-};
 
 export const TURKEY_NATIVE: BirdStandard = {
   ...TURKEY_BRONZE,
@@ -111,10 +100,3 @@ export const TURKEY_NATIVE: BirdStandard = {
   notes: 'الگوی پایه (قابل ویرایش) — بوقلمون بومی ایران (گوشتی و مولد)',
 };
 
-export const TURKEY_BREEDER: BirdStandard = {
-  ...TURKEY_BRONZE,
-  key: 'turkey-breeder', nameFa: 'مولد بوقلمون', nameEn: 'Turkey Breeder',
-  purposes: ['breeder'], primaryPurpose: 'breeder',
-  production: { layingStartDay: 224, peakLayingPct: 68, eggsPerYear: 125, eggWeightG: 85, cycleDays: 365, fertilityPct: 88, hatchabilityPct: 78 },
-  notes: 'الگوی پایه گله مادر بوقلمون',
-};

@@ -49,22 +49,6 @@ export const DUCK_PEKIN: BirdStandard = {
   notes: 'استاندارد رسمی اردک پکنی — رشد سریع ۴۲ تا ۴۹ روزه و تخم‌گذاری مناسب',
 };
 
-export const DUCK_MUSCOVY: BirdStandard = {
-  ...DUCK_PEKIN,
-  key: 'duck-muscovy', standardTier: 'official', source: 'Grimaud Frères', nameFa: 'مسکووی', nameEn: 'Muscovy Duck',
-  purposes: ['broiler', 'breeder'], primaryPurpose: 'broiler', breederStandardKey: 'duck-muscovy-breeder',
-  biology: { sexualMaturityDay: 180, layingStartDay: 190, peakLayingDay: 240, endOfCycleDay: 77, cullDay: 84, incubationDays: 35, maleFemaleRatio: 5 },
-  incubation: DUCK_INC_35,
-  growth: {
-    weightByAge: [
-      { dayFrom: 1,  dayTo: 28,   weightG: 1150, adgG: 39, fcr: 1.65, maleWeightG: 1350, femaleWeightG: 950 },
-      { dayFrom: 29, dayTo: 56,   weightG: 2950, adgG: 64, fcr: 2.25, maleWeightG: 3650, femaleWeightG: 2250 },
-      { dayFrom: 57, dayTo: 9999, weightG: 4100, adgG: 55, fcr: 2.65, maleWeightG: 5200, femaleWeightG: 3000 },
-    ],
-    finalWeightG: 4100, finalMaleWeightG: 5200, finalFemaleWeightG: 3000,
-  },
-  notes: 'استاندارد رسمی اردک گوشتی مسکووی (اسرائیلی) — دوره انکوباسیون ۳۵ روزه و اختلاف وزن بالای نر و ماده',
-};
 
 export const DUCK_UKRAINIAN: BirdStandard = {
   ...DUCK_PEKIN,
@@ -122,5 +106,3 @@ export const DUCK_NATIVE: BirdStandard = {
   notes: 'الگوی پایه (قابل ویرایش) — اردک بومی ایران (شمال و سراسر کشور)',
 };
 
-export const DUCK_PEKIN_BREEDER: BirdStandard = { ...DUCK_PEKIN, key: 'duck-pekin-breeder', purposes: ['breeder'], primaryPurpose: 'breeder' };
-export const DUCK_MUSCOVY_BREEDER: BirdStandard = { ...DUCK_MUSCOVY, key: 'duck-muscovy-breeder', purposes: ['breeder'], primaryPurpose: 'breeder' };
