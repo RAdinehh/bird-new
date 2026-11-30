@@ -130,7 +130,7 @@ export function detectConceptId(input: string | null | undefined): ConceptId | n
 
 export function resolveConceptVisual(
   input: string | null | undefined,
-  prefer: 'emoji' | 'svg' = 'emoji'
+  prefer: 'emoji' | 'svg' = 'svg'
 ): string | null {
   const match = detectConcept(input);
   if (!match) return null;

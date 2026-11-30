@@ -2,7 +2,7 @@ import React from 'react';
 import { AppIcon, isValidIconKey } from '../icons/AppIcons';
 import { CONCEPT_REGISTRY, type ConceptId } from '../icons/concepts';
 import { detectConcept } from '../icons/detect';
-import { resolveTermIcon, SEMANTIC_CONCEPTS } from '../icons/semanticConcepts';
+import { EXTRA_ICON_MAP, resolveTermIcon, SEMANTIC_CONCEPTS } from '../icons/semanticConcepts';
 
 interface OptionIconProps {
   icon?: string | React.ReactNode;
@@ -72,6 +72,17 @@ export function OptionIcon({
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
           <AppIcon name={trimmed} size={size} />
+        </span>
+      );
+    }
+
+    // اولویت ۱.۵: نگاشت مستقیم ایموجی خام یونیکد به آیکون پروژه (EXTRA_ICON_MAP)
+    const bareTrimmed = trimmed.replace(/\uFE0F/g, '');
+    const mappedEmojiKey = EXTRA_ICON_MAP[trimmed] || EXTRA_ICON_MAP[bareTrimmed];
+    if (mappedEmojiKey && isValidIconKey(mappedEmojiKey) && prefer === 'svg') {
+      return (
+        <span aria-hidden="true" style={baseSpanStyle}>
+          <AppIcon name={mappedEmojiKey} size={size} />
         </span>
       );
     }

@@ -233,7 +233,7 @@ export function canonicalizeTerm(text?: string | null): string {
 }
 
 
-const EXTRA_ICON_MAP: Record<string, string> = {
+export const EXTRA_ICON_MAP: Record<string, string> = {
   '🧬': 'breed',
   '🌾': 'grain',
   '🏭': 'hall',
@@ -287,7 +287,9 @@ export function resolveSemanticIconKey(input?: string | null): string {
   if (!input) return 'unknown';
   const cleaned = canonicalizeTerm(input);
   if (!cleaned) return 'unknown';
+  const bareEmoji = cleaned.replace(/\uFE0F/g, '');
   if (EXTRA_ICON_MAP[cleaned]) return EXTRA_ICON_MAP[cleaned];
+  if (EXTRA_ICON_MAP[bareEmoji]) return EXTRA_ICON_MAP[bareEmoji];
 
   const lower = cleaned.toLowerCase();
   if (ALIAS_TO_ICON_KEY.has(lower)) {
