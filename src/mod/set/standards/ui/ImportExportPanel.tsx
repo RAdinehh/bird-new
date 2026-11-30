@@ -104,7 +104,7 @@ export default function ImportExportPanel({ onImported }: Props) {
         {/* صادرات */}
         <div style={{ marginBottom: 12 }}>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_doc" size={14} /> صادرات</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_doc" size={21} /> صادرات</span>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <ActionBtn onClick={() => handleExport('all')} disabled={busy}>
@@ -122,7 +122,7 @@ export default function ImportExportPanel({ onImported }: Props) {
         {/* واردات */}
         <div>
           <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={14} /> واردات</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={21} /> واردات</span>
           </div>
           <input
             ref={fileRef}

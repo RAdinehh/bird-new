@@ -240,7 +240,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
       ) : (
         <>
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={21} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
           </div>
           <Grid2>
             <Field label="درجه A">
@@ -257,7 +257,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           />
 
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="scale" size={14} /> جنسیت و وزن</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="scale" size={21} /> جنسیت و وزن</span>
           </div>
           <Grid2>
             <Field label="♂ نر">

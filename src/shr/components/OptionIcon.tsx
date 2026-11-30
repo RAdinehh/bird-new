@@ -45,7 +45,7 @@ export function OptionIcon({
             ...style,
           }}
         >
-          <AppIcon name={svgKey} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
+          <AppIcon name={svgKey} size={size} />
         </span>
       );
     }
@@ -98,7 +98,7 @@ export function OptionIcon({
             ...style,
           }}
         >
-          <AppIcon name={trimmed} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
+          <AppIcon name={trimmed} size={size} />
         </span>
       );
     }
@@ -123,7 +123,7 @@ export function OptionIcon({
               ...style,
             }}
           >
-            <AppIcon name={matched.definition.icon} size={/^(bird|chicken|duck|goose|turkey|quail|breed_|bird_native|bird_industrial)/.test(String(icon)) ? Math.round(size * 1.25) : size} />
+            <AppIcon name={matched.definition.icon} size={size} />
           </span>
         );
       }

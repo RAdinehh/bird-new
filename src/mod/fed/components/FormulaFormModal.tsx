@@ -171,7 +171,7 @@ export default function FormulaFormModal(props: Props) {
      <div style={{ display: 'flex', justifyContent: 'space-between',
        fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)',
        color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={15} /> هزینه هر کیلوگرم:</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={21} /> هزینه هر کیلوگرم:</span>
       <span>{fmt.money(nutrients.price)} ت</span>
      </div>
     ) : null}

@@ -73,7 +73,7 @@ export default function TodayCard({
                       gap: 8,
                     }}>
                       <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)' }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="target" size={16} /><span>شاخص عملکرد گله</span></span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="target" size={21} /><span>شاخص عملکرد گله</span></span>
                       </div>
                       {activeFlocks.length > 1 && (
                         <Select

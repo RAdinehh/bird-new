@@ -256,7 +256,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: summary.lossPercent > 50 ? 'var(--danger)' : summary.lossPercent > 20 ? 'var(--warn)' : 'var(--muted)' }}>{fmt.code(summary.lossPercent.toFixed(1))}٪</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span><OptionIcon icon="inventory" size={14} /> {fmt.count(summary.totalEntries)} ورودی</span>
+            <span><OptionIcon icon="inventory" size={21} /> {fmt.count(summary.totalEntries)} ورودی</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={14} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> {fmt.count(summary.totalAlive)} سالم</span>
           </div>

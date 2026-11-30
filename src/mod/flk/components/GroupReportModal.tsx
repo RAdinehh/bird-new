@@ -118,7 +118,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         </div>
 
         <div style={{ display: 'flex', gap: 12, marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="cash" size={14} /> هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="cash" size={21} /> هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="profit_trend" size={14} /> فروش: <b>{fmtMoney(kpi.totalRevenue)}</b></span>
         </div>
         {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
@@ -162,7 +162,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         group ? <GroupTimeline groupId={group.id} /> : null
       ) : (
         <>
-      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={14} /> گله‌های گروه</span></div>
+      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={21} /> گله‌های گروه</span></div>
 
       {kpi.byFlock.length === 0 ? (
         <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>

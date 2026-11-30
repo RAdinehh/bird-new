@@ -196,7 +196,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
             <div>
               <div style={{ marginBottom: 8, paddingBottom: 6, borderBottom: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', marginBottom: 2 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={15} /> منابع ادغام‌شده ({fmt.count(sourceItems.length)} گله)</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={21} /> منابع ادغام‌شده ({fmt.count(sourceItems.length)} گله)</span>
                 </div>
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.6 }}>
                   این گله از ادغام {fmt.count(sourceItems.length)} گله ساخته شده. برای بازگردانی یکی را انتخاب کنید.
@@ -260,7 +260,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
           {/* ═══ بخش ۳: پیش‌بینی ═══ */}
           {prediction && (
             <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /> پیش‌بینی بازگردانی:</span></div>
+              <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> پیش‌بینی بازگردانی:</span></div>
               <div style={{ color: 'var(--text)', lineHeight: 1.7 }}>
                 • <b>{selectedSrc?.flockName}</b> ← فعال با <b>{fmtInt(prediction.sourceAfter)}</b> پرنده
                 <br />

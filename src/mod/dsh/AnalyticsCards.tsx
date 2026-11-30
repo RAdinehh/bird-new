@@ -111,7 +111,7 @@ export default function AnalyticsCards({
                     gap: 8,
                   }}>
                     <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={16} /><span>روند تخم‌گذاری</span></span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={21} /><span>روند تخم‌گذاری</span></span>
                     </div>
                     <div style={{ display: 'flex', gap: 3 }}>
                       {([7, 30, 90] as const).map(d => (

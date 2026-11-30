@@ -39,7 +39,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
       {/* تلفات */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mortality" size={15} /> تلفات مجاز</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mortality" size={21} /> تلفات مجاز</span>
         </div>
         <MortalityEditor
           mortality={std.mortality}
@@ -63,7 +63,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
       {/* اهداف عملکردی */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="target" size={15} /> اهداف عملکردی</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="target" size={21} /> اهداف عملکردی</span>
         </div>
         <TargetsEditor std={std} def={def} updateBird={updateBird} />
       </div>
@@ -71,7 +71,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
       {/* نقاط کلیدی */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /> نقاط کلیدی</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> نقاط کلیدی</span>
         </div>
         <MilestonesEditor std={std} def={def} updateBird={updateBird} />
       </div>

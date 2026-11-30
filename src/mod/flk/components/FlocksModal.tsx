@@ -158,7 +158,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </BtnRow>
       }
     >
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="tag" size={15} /> هویت</span></div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="tag" size={21} /> هویت</span></div>
       <Grid2>
   <Field label="نام گله" required error={showError('name')} onTouch={() => markTouched('name')}>
     <Input
@@ -229,7 +229,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <FlockDealSection form={form} setForm={setForm} showError={showError} markTouched={markTouched} />
 
-            <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chicken" size={15} /> پرنده و نژاد</span></div>
+            <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chicken" size={21} /> پرنده و نژاد</span></div>
       <Grid2>
         <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={12} /> پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
@@ -310,7 +310,7 @@ export default function FlocksModal(props: FlocksModalProps) {
           </div>
         )}
 
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={15} /> مکان</span></div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={21} /> مکان</span></div>
       <Grid2>
         <Field label="سالن (اختیاری)" hint="قابل تخصیص بعداً" error={showError('hallId')} onTouch={() => markTouched('hallId')}>
           <SmartSelect
@@ -337,7 +337,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </Field>
       </Grid2>
 
-      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={15} /> تعداد</span></div>
+      <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> تعداد</span></div>
 
       {(form.type === 'layer' || form.type === 'breeder') && (
         <Grid2>

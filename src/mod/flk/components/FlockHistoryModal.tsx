@@ -572,7 +572,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {consumptionSummary.hasData && (
             <div>
-              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={14} /> خلاصه ۳۰ روز اخیر</span></div>
+              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> خلاصه ۳۰ روز اخیر</span></div>
               <div style={{ padding: '8px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={14} /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
@@ -589,7 +589,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           )}
           {fcrResult.fcr !== null && (
             <div>
-              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="profit_trend" size={14} /> FCR</span></div>
+              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="profit_trend" size={21} /> FCR</span></div>
               <div style={{ padding: '8px 10px', background: fcrResult.confidence === 'exact' ? 'var(--accent-soft)' : 'var(--warn-soft)', border: `1px solid ${fcrResult.confidence === 'exact' ? 'var(--accent-border)' : 'var(--warn)'}`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: fcrResult.confidence === 'exact' ? 'var(--accent)' : 'var(--warn)' }}>
@@ -608,7 +608,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           )}
           {epefResult.epef > 0 && (
         <div>
-          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="trophy" size={14} /> EPEF</span></div>
+          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="trophy" size={21} /> EPEF</span></div>
           <div style={{ padding: '8px 10px', background: `var(--${epefResult.tone === 'accent' ? 'accent-soft' : epefResult.tone === 'warn' ? 'warn-soft' : 'danger-soft'})`, border: `1px solid var(--${epefResult.tone === 'accent' ? 'accent-border' : epefResult.tone === 'warn' ? 'warn' : 'danger'})`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(epefResult.epef)}</span>
@@ -638,7 +638,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       )}
       {stockingResult && stockingResult.densityBirdPerSqM > 0 && (
         <div>
-          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={14} /> چگالی</span></div>
+          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="hall" size={21} /> چگالی</span></div>
           <div style={{ padding: '8px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(stockingResult.densityBirdPerSqM)}</span>
@@ -659,7 +659,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             </div>
           ) : (
             <>
-              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={14} /> رویدادهای مصرف</span></div>
+              <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={21} /> رویدادهای مصرف</span></div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {visibleData.consumption.items.map(ev => (
                   <div key={ev.id} style={{ display: 'flex', gap: 8, padding: '8px 10px', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', fontSize: 'var(--fs-sm)' }}>
@@ -786,7 +786,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {visibleData.audit.items.map(g => (
                   <div key={g.label}>
-                    <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={14} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
+                    <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={21} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {g.events.map(ev => <AuditRow key={ev.id} ev={ev} />)}
                     </div>
@@ -810,7 +810,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {visibleData.events.items.map(g => (
                 <div key={g.label}>
-                  <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={14} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
+                  <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={21} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {g.events.map(e => <EventRow key={e.id} e={e} onRevoke={() => handleRevoke(e)} />)}
                   </div>

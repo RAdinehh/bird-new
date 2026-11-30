@@ -34,7 +34,7 @@ export default function NutritionSection({ std, def, updateBird }: SectionProps)
       {/* خوراک */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="feed" size={15} /> جیره و خوراک</span> {feedChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="feed" size={21} /> جیره و خوراک</span> {feedChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <FeedEditor feed={std.feed} onChange={(feed: any) => updateBird({ feed })} />
       </div>
@@ -42,7 +42,7 @@ export default function NutritionSection({ std, def, updateBird }: SectionProps)
       {/* رشد */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="profit_trend" size={15} /> منحنی رشد</span> {growthChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="profit_trend" size={21} /> منحنی رشد</span> {growthChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <GrowthEditor
           growth={std.growth.weightByAge}

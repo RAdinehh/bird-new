@@ -108,7 +108,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           color: 'var(--accent)', fontWeight: 700,
           display: 'flex', justifyContent: 'space-between',
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={15} /> {firstSelectedBirdName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={21} /> {firstSelectedBirdName}</span>
           <span>مدت {fmt.day(profile.totalDays)} روز • قفل {fmt.day(profile.lockdownDay)}</span>
         </div>
       ) : null}

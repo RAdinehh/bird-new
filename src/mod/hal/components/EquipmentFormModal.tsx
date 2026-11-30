@@ -428,7 +428,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                 </Grid2>
               )}
 
-              <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={16} /> مالی و وضعیت</span></div>
+              <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={21} /> مالی و وضعیت</span></div>
               <Grid2>
                 <Field label="وضعیت">
                   <SmartSelect

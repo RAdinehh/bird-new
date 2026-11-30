@@ -323,7 +323,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               )}
               {rentPaidTotal > totalRentAmount && (
                 <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 700, background: 'var(--danger-soft)', padding: '6px', borderRadius: 'var(--r-sm)' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={21} /> مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!</span>
                 </div>
               )}
               {showError && showError('rentPayments') && (

@@ -42,7 +42,7 @@ export function GroupKpiRow({ group, onOpen }: GroupKpiRowProps) {
       }}
       title="کلیک برای گزارش کامل"
     >
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalCurrent)}</b></span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={21} /> <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalCurrent)}</b></span>
       {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
         <span title="نر / ماده">♂ {fmt.count(kpi.totalMale)} / ♀ {fmt.count(kpi.totalFemale)}</span>
       )}

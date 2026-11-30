@@ -95,7 +95,7 @@ export default function ComparePage() {
             display: 'flex', flexDirection: 'column', gap: 4
           }}>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'best_month')} size={15} /><span>بهترین ماه فروش</span></span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'best_month')} size={21} /><span>بهترین ماه فروش</span></span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{best.label}</span>

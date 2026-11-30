@@ -48,7 +48,7 @@ export default function TopAlerts({
                   fontWeight: 700,
                   color: 'var(--danger)',
                 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_critical" size={16} /><span>هشدارهای فوری</span></span> ({fmt.count(aggregatedAlerts.length)})
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_critical" size={21} /><span>هشدارهای فوری</span></span> ({fmt.count(aggregatedAlerts.length)})
                 </div>
                 <div style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {aggregatedAlerts.map((a, i) => (
@@ -80,7 +80,7 @@ export default function TopAlerts({
             {upcomingDues.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={15} /><span>سررسیدهای نزدیک ({fmt.count(upcomingDues.length)})</span></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={21} /><span>سررسیدهای نزدیک ({fmt.count(upcomingDues.length)})</span></span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {upcomingDues.map(({ inv, days }) => {
@@ -122,7 +122,7 @@ export default function TopAlerts({
             {pendingChecks.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="pay_check" size={15} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="pay_check" size={21} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {pendingChecks.map(({ inv, pay }) => {

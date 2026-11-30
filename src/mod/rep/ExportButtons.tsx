@@ -184,7 +184,7 @@ export default function ExportButtons() {
         display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)'
       }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'excel')} size={16} /><span>خروجی Excel (CSV)</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'excel')} size={21} /><span>خروجی Excel (CSV)</span></span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           <Btn size="sm" onClick={exportSales}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales')} size={15} /><span>فروش</span></span></Btn>
