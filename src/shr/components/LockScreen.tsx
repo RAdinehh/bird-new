@@ -1,3 +1,4 @@
+import { OptionIcon } from './OptionIcon';
 /**
  * LockScreen.tsx — قفل PIN + Recovery Code
  */
@@ -106,7 +107,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 500, background: 'var(--bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-      <div style={{ fontSize: 56, marginBottom: 8 }}>🔒</div>
+      <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_privacy_lock" size={56} /></div>
       <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 700, marginBottom: 4 }}>مدیریت مرغداری</div>
       <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', marginBottom: 24 }}>رمز ۴ رقمی را وارد کنید</div>
 
@@ -143,7 +144,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       {showRecovery && (
         <div style={{ position: 'fixed', inset: 0, background: 'var(--overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 501 }}>
           <div style={{ background: 'var(--card-solid)', padding: 24, borderRadius: 'var(--r-xl)', maxWidth: 360, width: '100%' }}>
-            <div style={{ fontSize: 40, textAlign: 'center', marginBottom: 12 }}>🔑</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><OptionIcon icon="ui_key" size={40} /></div>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, marginBottom: 8, textAlign: 'center' }}>بازیابی با کد</div>
             <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.7, marginBottom: 16, textAlign: 'center' }}>
               کد بازیابی ۸ کاراکتری که هنگام فعال سازی PIN ذخیره کردید را وارد کنید
@@ -191,7 +192,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       {showWipe && (
         <div style={{ position: 'fixed', inset: 0, background: 'var(--overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 502 }}>
           <div style={{ background: 'var(--card-solid)', padding: 24, borderRadius: 'var(--r-xl)', maxWidth: 360, width: '100%', border: '2px solid var(--danger)' }}>
-            <div style={{ fontSize: 44, textAlign: 'center', marginBottom: 12 }}>⚠️</div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><OptionIcon icon="alert_info" size={44} /></div>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, marginBottom: 12, textAlign: 'center', color: 'var(--danger)' }}>
               پاک کردن همه داده ها
             </div>

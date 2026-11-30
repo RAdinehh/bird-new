@@ -20,7 +20,7 @@ const MAP: Record<EntityType, { path: string; icon: string; tab?: string }> = {
   hall:    { path: '/hal', icon: 'hall' },
   zone:    { path: '/hal', icon: 'inventory', tab: 'zones' },
   party:   { path: '/ctc', icon: 'contact_user' },
-  invoice: { path: '/tra', icon: '📄' },
+  invoice: { path: '/tra', icon: 'ui_terms_doc' },
   item:    { path: '/whs', icon: 'inventory' },
   device:  { path: '/inc', icon: 'egg' },
   log:     { path: '/dlg', icon: 'daily_log' },

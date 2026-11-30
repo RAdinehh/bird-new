@@ -234,6 +234,15 @@ export function canonicalizeTerm(text?: string | null): string {
 
 
 export const EXTRA_ICON_MAP: Record<string, string> = {
+  '🔍': 'ui_search',
+  '🔒': 'ui_privacy_lock',
+  '🔐': 'ui_privacy_lock',
+  '🔑': 'ui_key',
+  '🔁': 'ui_update_sync',
+  '💼': 'ui_briefcase',
+  '👋': 'ui_wave',
+  '✨': 'ui_sparkles',
+  '📄': 'ui_terms_doc',
   '🧬': 'breed',
   '🌾': 'grain',
   '🏭': 'hall',

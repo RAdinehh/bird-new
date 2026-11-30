@@ -1,3 +1,4 @@
+import { OptionIcon } from './OptionIcon';
 import { getGlobalFormat } from '../units/useFormat';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useUI } from '../../cor/store/ui';
@@ -74,7 +75,7 @@ export default function MenuDrawer() {
     },
     {
       title: 'کسب‌وکار',
-      icon: '💼',
+      icon: 'ui_briefcase',
       tone: 'warn',
       items: [
         { to: '/tra', label: 'معاملات', icon: 'M7 8h11 M15 5l3 3-3 3 M17 16H6 M9 13l-3 3 3 3' },
@@ -94,7 +95,7 @@ export default function MenuDrawer() {
     },
     {
       title: 'سیستم',
-      icon: '⚙️',
+      icon: 'settings',
       tone: 'danger',
       items: [
         { to: '/set', label: 'تنظیمات', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' },
@@ -162,7 +163,7 @@ export default function MenuDrawer() {
               background: 'rgba(255,255,255,.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 24
-            }}>🐔</div>
+            }}><OptionIcon icon="chicken" size={26} /></div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700 }}>
                 مدیریت مرغداری

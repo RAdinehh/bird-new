@@ -325,7 +325,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
             <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.breed.modalTitle} disabled={!!item.existingFlockId || (!isPurchase && !!item.flockId)} />
             {item.birdId && breedsForBird.length === 0 && (
               <div style={{ color: 'var(--warn)', fontSize: 11, marginTop: 4, fontWeight: 600 }}>
-                ⚠️ برای این پرنده هنوز نژادی ثبت نشده است. ابتدا از بخش «پرنده و نژاد» نژاد تعریف کنید.
+                برای این پرنده هنوز نژادی ثبت نشده است. ابتدا از بخش «پرنده و نژاد» نژاد تعریف کنید.
               </div>
             )}
           </Field>
@@ -337,7 +337,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
           {/* ردیف ۲: تاریخ هچ + سن */}
         <Grid2>
           {isPurchase ? (
-            <Field label="تاریخ هچ" required error={err('hatchDate')} onTouch={touch('hatchDate')} hint={category === 'chick' && (item.ageDays ?? 0) > 14 ? '💡 سن بیش از ۱۴ روز است (گله دوره قبل یا نیمچه)' : undefined}>
+            <Field label="تاریخ هچ" required error={err('hatchDate')} onTouch={touch('hatchDate')} hint={category === 'chick' && (item.ageDays ?? 0) > 14 ? 'سن بیش از ۱۴ روز است (گله دوره قبل یا نیمچه)' : undefined}>
               <DatePicker value={String(item.hatchDate || '')} onChange={v => {
                 const age = computeAgeFromHatch(v);
                 updateItem({ hatchDate: v, ageDays: age });
@@ -404,7 +404,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 const isLinked = Boolean(item.flockId && item.flockId === f.id);
                 return {
                   value: f.id,
-                  label: `${isLinked ? '🟢 ' : ''}${f.name}`,
+                  label: `${isLinked ? '• ' : ''}${f.name}`,
                   subtitle: meta || undefined,
                   icon: 'flock',
                 };
@@ -552,7 +552,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 const isLinked = Boolean(item.flockId && item.flockId === f.id);
                 return {
                   value: f.id,
-                  label: `${isLinked ? '🟢 ' : ''}${f.name}`,
+                  label: `${isLinked ? '• ' : ''}${f.name}`,
                   subtitle: meta || undefined,
                   icon: 'flock',
                 };

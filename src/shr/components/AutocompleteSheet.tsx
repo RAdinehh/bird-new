@@ -229,7 +229,7 @@ export default function AutocompleteSheet({
 
       {typedError && (
         <div style={{ marginTop: 4, fontSize: 11, color: 'var(--warn)', display: 'flex', alignItems: 'center', gap: 4 }}>
-          <span>⚠️</span> {typedError}
+          <OptionIcon icon="alert_info" size={16} /> {typedError}
         </div>
       )}
       {!hideInternalError && error && !typedError && (
@@ -265,7 +265,7 @@ export default function AutocompleteSheet({
       >
         {filtered.length === 0 ? (
           <div style={{ padding: '30px 20px', textAlign: 'center' }}>
-            <div style={{ fontSize: '2em', marginBottom: 8 }}>🔍</div>
+            <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_search" size={32} /></div>
             <div style={{ color: 'var(--text)', fontWeight: 700, fontSize: 'var(--fs-sm)', marginBottom: 4 }}>
               {emptyMessage || 'موردی یافت نشد'}
             </div>
@@ -311,7 +311,7 @@ export default function AutocompleteSheet({
 
             {showCustom && !hideCustom && (
               <button type="button" onClick={handleCustom} style={BTN_CUSTOM}>
-                <span style={{ fontSize: 16, flexShrink: 0 }}>➕</span>
+                <OptionIcon icon="plus" size={16} />
                 <span style={{ flex: 1 }}>{customLabel} «{draft.trim()}»</span>
               </button>
             )}

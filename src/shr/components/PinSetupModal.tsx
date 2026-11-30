@@ -1,3 +1,4 @@
+import { OptionIcon } from './OptionIcon';
 /**
  * PinSetupModal.tsx — ویزارد راه‌اندازی PIN
  */
@@ -86,7 +87,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
             {step === 'pin' && 'مرحله ۱ از ۳ — انتخاب رمز'}
             {step === 'confirm' && 'مرحله ۲ از ۳ — تکرار رمز'}
             {step === 'recovery' && 'مرحله ۳ از ۳ — کد بازیابی'}
-            {step === 'done' && '✅ انجام شد'}
+            {step === 'done' && 'انجام شد'}
           </div>
           <button onClick={handleClose} aria-label="بستن"
             style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--btn-bg)', border: '1px solid var(--border)', color: 'var(--muted)', cursor: 'pointer', fontSize: 15, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontFamily: 'inherit' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ display: 'block' }}><path d="M18 6 6 18M6 6l12 12" /></svg></button>
@@ -96,7 +97,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'pin' && (
             <>
-              <div style={{ fontSize: 40 }}>🔐</div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_privacy_lock" size={40} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>رمز ۴ رقمی انتخاب کن</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>هر بار ورود، این رمز پرسیده می‌شود</div>
             </>
@@ -104,7 +105,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'confirm' && (
             <>
-              <div style={{ fontSize: 40 }}>🔁</div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_update_sync" size={40} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>تکرار کن</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>برای اطمینان، دوباره وارد کن</div>
             </>
@@ -112,7 +113,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'recovery' && (
             <>
-              <div style={{ fontSize: 40 }}>🔑</div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_key" size={40} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>کد بازیابی</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', lineHeight: 1.7 }}>
                 این کد رو <b style={{ color: 'var(--danger)' }}>جای امن</b> ذخیره کن (کاغذ یا عکس).
@@ -128,14 +129,14 @@ export default function PinSetupModal({ open, onClose, onDone }: {
                 {recoveryCode}
               </div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', textAlign: 'center' }}>
-                ⚠️ اگه این کد رو گم کنی، فقط می‌تونی داده‌ها رو پاک کنی
+                اگه این کد رو گم کنی، فقط می‌تونی داده‌ها رو پاک کنی
               </div>
             </>
           )}
 
           {step === 'done' && (
             <>
-              <div style={{ fontSize: 56 }}>✅</div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="pay_check" size={56} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--accent)' }}>قفل فعال شد</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>از این به بعد هنگام ورود، رمز پرسیده می‌شود</div>
             </>
@@ -187,11 +188,11 @@ export default function PinSetupModal({ open, onClose, onDone }: {
               try { navigator.clipboard.writeText(recoveryCode); } catch {}
             }}
               style={{ padding: 10, background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: 'var(--fs-sm)' }}>
-              📋 کپی کد
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_clipboard" size={16} /> کپی کد</span>
             </button>
             <button type="button" onClick={finishSetup} disabled={saving}
               style={{ padding: 12, background: 'var(--accent)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: saving ? 'wait' : 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 'var(--fs-base)', opacity: saving ? 0.6 : 1 }}>
-              {saving ? 'در حال ذخیره...' : '✅ ذخیره کردم، فعال کن'}
+              {saving ? 'در حال ذخیره...' : 'ذخیره کردم، فعال کن'}
             </button>
           </div>
         )}
