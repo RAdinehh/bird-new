@@ -15,6 +15,7 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 import HatchEntryRow, { type HatchRowData } from './HatchEntryRow';
 import type { EggEntry } from '../store';
 import type { Candling } from '../store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface HatchFormModalProps {
   open: boolean;
@@ -77,7 +78,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="inventory" size={14} />
+        <OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 
@@ -153,7 +154,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       {editingId && (
         <>
           <SectionTitle>
-            <OptionIcon icon="report" size={14} />
+            <OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} />
             {' '}نتیجه
           </SectionTitle>
           <EditFields
@@ -164,7 +165,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       )}
 
       <SectionTitle>
-        <OptionIcon icon="calendar" size={14} />
+        <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
         {' '}تاریخ هچ
       </SectionTitle>
       <Field label="تاریخ" required>
@@ -241,7 +242,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
       ) : (
         <>
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={21} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.sectionHeader} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
           </div>
           <Grid2>
             <Field label="درجه A">

@@ -8,6 +8,7 @@ import { DEFAULT_STANDARDS } from '../set/standards/data';
 import { resolveStandard } from './_display-values';
 import { DEFAULT_SPECIES } from './species';
 import { useSet } from '../set/store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface BirdFormData {
   id?: string;
@@ -45,7 +46,7 @@ function StatBox({ icon, label, value }: { icon: string; label: string; value: s
       alignItems: 'center',
       gap: 6,
     }}>
-      <OptionIcon icon={icon} size={22} />
+      <OptionIcon icon={icon} size={UI_TOKENS.icon.sectionHeader} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', fontWeight: 600 }}>
           {label}
@@ -143,7 +144,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
             alignItems: 'center',
             gap: 4,
           }}>
-            <OptionIcon icon="stats" size={16} /> اطلاعات {form.name}
+            <OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> اطلاعات {form.name}
           </div>
           <div style={{
             display: 'grid',
@@ -178,7 +179,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
         borderRadius: 'var(--r-sm)',
         marginTop: 8,
       }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={15} /><span>بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.</span></span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /><span>بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.</span></span>
       </div>
       <ErrorBox>{error}</ErrorBox>
     </Modal>

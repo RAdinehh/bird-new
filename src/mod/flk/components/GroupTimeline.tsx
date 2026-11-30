@@ -8,6 +8,7 @@ import { useMemo } from 'react';
 import { useFlk, jalaliToDate } from '../store';
 import { todayJ } from '../api/flocksCalc';
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   groupId: string;
@@ -71,7 +72,7 @@ export default function GroupTimeline({ groupId }: Props) {
   if (rows.length === 0) {
     return (
       <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>
-        <div style={{ marginBottom: 8 }}><OptionIcon icon="cal_30" size={30} /></div>
+        <div style={{ marginBottom: 8 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.kpiCard} /></div>
         <div>هیچ تاریخچه‌ای برای این گروه نیست</div>
       </div>
     );

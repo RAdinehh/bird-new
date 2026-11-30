@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { toFa } from '../../shr/utils/fa';
 import { isValidIconKey } from '../../shr/icons/AppIcons';
 import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export function SectionTitle({ children, icon }: { children: ReactNode; icon?: string }) {
   return (
@@ -16,7 +17,7 @@ export function SectionTitle({ children, icon }: { children: ReactNode; icon?: s
       color: 'var(--text)', letterSpacing: '.3px',
       display: 'flex', alignItems: 'center', gap: 6
     }}>
-      {icon ? <OptionIcon icon={isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)} size={17} /> : null}
+      {icon ? <OptionIcon icon={isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.fieldControl} /> : null}
       <span>{children}</span>
     </div>
   );

@@ -22,6 +22,7 @@ import type { Flock } from '../../flk/store';
 import type { Person } from '../../ctc/store';
 import { CardActions } from '../../../shr/components/ui';
 import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface EggEntryCardProps {
   entry: EggEntry;
@@ -135,7 +136,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>منبع</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
- <Row l="نوع" v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={e.dealType === 'own' ? 'hall' : e.dealType === 'partnership' ? 'deal_partnership' : e.dealType === 'purchase' ? 'monthly_purchase' : e.dealType === 'rent' ? 'deal_rental' : 'deal_consignment'} size={16} />{(DEAL_LABEL as any)[e.dealType]}</span>} />
+ <Row l="نوع" v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={e.dealType === 'own' ? 'hall' : e.dealType === 'partnership' ? 'deal_partnership' : e.dealType === 'purchase' ? 'monthly_purchase' : e.dealType === 'rent' ? 'deal_rental' : 'deal_consignment'} size={UI_TOKENS.icon.inlineHint} />{(DEAL_LABEL as any)[e.dealType]}</span>} />
  {e.dealType === 'own'&& (e as any).flockId && <Row l="گله"v={(flocks.find((f) =>f.id === (e as any).flockId)?.name) || '—'} />}
  {e.dealType === 'purchase'&& sellerName && <Row l="فروشنده"v={String(sellerName)} />}
  {e.dealType === 'partnership'&& partnerName && <Row l="شریک"v={String(partnerName)} />}

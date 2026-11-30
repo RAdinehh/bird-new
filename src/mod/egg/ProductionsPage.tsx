@@ -28,6 +28,7 @@ import { Row, SectionTitle } from './helpers';
 import { logAction } from '../../cor/logger/auditLog';
 import { useValidation } from '../../shr/validation/useValidation';
 import { createEggSchema } from '../../shr/validation/rules/egg';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { showToast } from '../../cor/store/toast';
 
 interface F {
@@ -290,7 +291,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
         tone="info"
       />
       <div style={{ display: 'flex', gap: 6, padding: '0 8px 8px' }}>
-        <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="trash" size={14} /> ثبت دور ریخت</span></Btn>
+        <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="trash" size={UI_TOKENS.icon.inlineHint} /> ثبت دور ریخت</span></Btn>
       </div>
       <FilterBar
         filterDefs={config.filterDefs}

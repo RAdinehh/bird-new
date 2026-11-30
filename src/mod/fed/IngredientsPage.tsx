@@ -22,6 +22,7 @@ import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function IngredientsPage({ active = true }: { active?: boolean }) {
   const fmt = useFormat();
@@ -267,7 +268,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
             marginTop: 4
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
         </button>
       )}
 

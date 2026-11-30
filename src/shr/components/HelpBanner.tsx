@@ -1,6 +1,7 @@
 import { OptionIcon } from './OptionIcon';
 import { useState, useEffect } from 'react';
 import { useSet } from '../../mod/set/store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   id: string;
@@ -128,7 +129,7 @@ export default function HelpBanner({
           color: c.fg,
         }}
       >
-        <OptionIcon icon={icon || c.icon} size={18} />
+        <OptionIcon icon={icon || c.icon} size={UI_TOKENS.icon.fieldControl} />
         <span>{title}</span>
       </div>
 

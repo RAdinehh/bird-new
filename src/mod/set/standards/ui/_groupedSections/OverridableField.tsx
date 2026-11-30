@@ -16,6 +16,7 @@ import { useState, useEffect } from 'react';
 import { useFormat } from '../../../../../shr/units/useFormat';
 import OverrideHint from '../../../../../shr/components/OverrideHint';
 import { intRange, intNonNeg, floatRange, floatNonNeg, requiredStr } from '../../../../../shr/validation/helpers';
+import { UI_TOKENS } from '../../../../../shr/ui/uiTokens';
 
 interface Props {
   label: string;
@@ -242,7 +243,7 @@ export default function OverridableField({
             alignItems: 'center',
             gap: 3,
           }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={21} /> {error}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} /> {error}</span>
         </div>
       )}
 

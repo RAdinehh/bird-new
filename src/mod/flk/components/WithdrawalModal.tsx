@@ -11,6 +11,7 @@ import { Modal, Btn, BtnRow, Tag, Empty } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import { useFlk, type Flock } from '../store';
 import { parse as parseJ, differenceInCalendarDays as diffCalDays, startOfDay } from 'date-fns-jalali';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 function daysUntil(dateStr: string | undefined): number | null {
   if (!dateStr) return null;
@@ -114,7 +115,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
               <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={15} /> گله‌های درگیر</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /> گله‌های درگیر</span>
               </span>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>
                 {fmt.count(items.length)} گله
@@ -146,7 +147,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
                         fontSize: 'var(--fs-xs)', color: 'var(--muted)',
                         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                       }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="meds" size={14} /> {it.aw.medicine}</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.inlineHint} /> {it.aw.medicine}</span>
                       </div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, flexShrink: 0 }}>

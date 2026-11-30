@@ -5,6 +5,7 @@
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   totalFlocks: number;
@@ -56,7 +57,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
             flexShrink: 0,
           }}
         >
-          <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={16} />
+          <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
         </span>
         <span
           style={{

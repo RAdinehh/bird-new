@@ -11,6 +11,7 @@ import { Input } from './ui';
 import { getGlobalFormat } from '../units/useFormat';
 import SelectSheetShell, { SheetGroup, SheetItem } from './SelectSheetShell';
 import { OptionIcon } from './OptionIcon';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface SmartOption {
   value: string;
@@ -130,7 +131,7 @@ export default function SmartSelect({
         }}>
           {current ? (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: current.icon ? 6 : 0, minWidth: 0 }}>
-                    {current.icon && <OptionIcon icon={current.icon} size={19} />}
+                    {current.icon && <OptionIcon icon={current.icon} size={UI_TOKENS.icon.fieldControl} />}
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.2 }}>{current.label}</span>
                 </span>
               ) : placeholder}

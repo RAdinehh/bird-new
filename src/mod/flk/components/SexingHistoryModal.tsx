@@ -12,6 +12,7 @@ import { HistoryModalShell } from '../../../shr/components/history/HistoryModalS
 import { useFlk, type Flock } from '../store';
 import { toFa, formatNumWhileTyping } from '../../../shr/utils/fa';
 import { todayJ } from '../api/flocksCalc';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -113,7 +114,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                 paddingBottom: 6,
                 marginBottom: 6,
               }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="cal_today" size={21} /><span>{getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}</span></span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="cal_today" size={UI_TOKENS.icon.sectionHeader} /><span>{getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}</span></span>
               </div>
 
               {/* wrapper کل گروه */}

@@ -10,6 +10,7 @@ import { FieldHint } from '../../../shr/intelligence';
 import DatePicker from '../../../shr/components/DatePicker';
 import { toFa, toEn } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -78,7 +79,7 @@ export default function ProductionFormModal(props: Props) {
           </div>
         ) : null}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={16} /> تخم‌گذاری</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> تخم‌گذاری</span></SectionTitle>
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
@@ -97,7 +98,7 @@ export default function ProductionFormModal(props: Props) {
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0) && (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7, textAlign: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={15} /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
           </div>
         )}
 
@@ -106,7 +107,7 @@ export default function ProductionFormModal(props: Props) {
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 4 }}>
             {liveErrors.map((er: any, i: number) => (
               <div key={i} style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
-                <OptionIcon icon="alert_important" size={15} />
+                <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} />
                 <span>{er.msg}</span>
               </div>
             ))}
@@ -137,24 +138,24 @@ export default function ProductionFormModal(props: Props) {
         {totalEggs > 0 ? (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={14} /> تخم سالم:</span>
+              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> تخم سالم:</span>
               <span style={{ fontWeight: 700, color: 'var(--text)' }}>{fmt.count(healthy)}</span>
             </div>
             {int(form.brokenCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)' }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="broken_egg" size={14} /><span>شکسته</span></span>:</span>
+                <span style={{ color: 'var(--muted)' }}><span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="broken_egg" size={UI_TOKENS.icon.inlineHint} /><span>شکسته</span></span>:</span>
                 <span style={{ fontWeight: 700, color: 'var(--danger)' }}>{fmt.count(int(form.brokenCount))}</span>
               </div>
             ) : null}
             {int(form.softCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={14} /> نرم:</span>
+                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> نرم:</span>
                 <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(int(form.softCount))}</span>
               </div>
             ) : null}
             {int(form.dirtyCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="trash" size={14} /> کثیف:</span>
+                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="trash" size={UI_TOKENS.icon.inlineHint} /> کثیف:</span>
                 <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(int(form.dirtyCount))}</span>
               </div>
             ) : null}
@@ -181,7 +182,7 @@ export default function ProductionFormModal(props: Props) {
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={16} /> وزن (اختیاری)</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} /> وزن (اختیاری)</span></SectionTitle>
         <Field label="وزن میانگین تخم" hint="اختیاری" error={vErrors.avgWeight}>
           <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit="گرم" min={0} />
         </Field>

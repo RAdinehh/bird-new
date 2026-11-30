@@ -13,6 +13,7 @@ import { getGlobalFormat } from '../units/useFormat';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import SelectSheetShell, { SheetGroup, SheetItem } from './SelectSheetShell';
 import { OptionIcon } from './OptionIcon';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface AutoOption {
   value: string;
@@ -141,7 +142,7 @@ export default function AutocompleteSheet({
       }}>
         {(selectedOpt?.icon || (value.trim() && defaultIcon)) && (
           <span style={{ display: 'inline-flex', alignItems: 'center', paddingRight: 10, flexShrink: 0 }}>
-            <OptionIcon icon={selectedOpt?.icon || defaultIcon} size={19} />
+            <OptionIcon icon={selectedOpt?.icon || defaultIcon} size={UI_TOKENS.icon.fieldControl} />
           </span>
         )}
         <input
@@ -282,7 +283,7 @@ export default function AutocompleteSheet({
                 {g.items.map(opt => (
                   <SheetItem
                     key={opt.value}
-                    icon={opt.icon ? <OptionIcon icon={opt.icon} size={22} /> : undefined}
+                    icon={opt.icon ? <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.sectionHeader} /> : undefined}
                     title={opt.label}
                     selected={opt.label.trim().toLowerCase() === value.trim().toLowerCase()}
                     onClick={() => handlePick(opt)}
@@ -294,7 +295,7 @@ export default function AutocompleteSheet({
             toShow.map(opt => (
               <SheetItem
                 key={opt.value}
-                icon={opt.icon ? <OptionIcon icon={opt.icon} size={22} /> : undefined}
+                icon={opt.icon ? <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.sectionHeader} /> : undefined}
                 title={opt.label}
                 selected={opt.label.trim().toLowerCase() === value.trim().toLowerCase()}
                 onClick={() => handlePick(opt)}

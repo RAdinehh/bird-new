@@ -7,6 +7,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { KpiCard, SectionTitle, MiniEmpty } from './cards';
 import { toFa } from '../../shr/utils/fa';
 import { Select } from '../../shr/components/ui/Select';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   benchmarkData: any;
@@ -73,7 +74,7 @@ export default function TodayCard({
                       gap: 8,
                     }}>
                       <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)' }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="target" size={21} /><span>شاخص عملکرد گله</span></span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="target" size={UI_TOKENS.icon.sectionHeader} /><span>شاخص عملکرد گله</span></span>
                       </div>
                       {activeFlocks.length > 1 && (
                         <Select
@@ -152,8 +153,8 @@ export default function TodayCard({
                           textAlign: 'center',
                         }}>
                           {benchmarkData.fcrDiff <= 0
-                            ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> بهتر از استاندارد ({fmt.num(Math.abs(benchmarkData.fcrDiff))}٪)</span>
-                            : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> {fmt.num(benchmarkData.fcrDiff)}٪ بالاتر از استاندارد</span>}
+                            ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> بهتر از استاندارد ({fmt.num(Math.abs(benchmarkData.fcrDiff))}٪)</span>
+                            : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(benchmarkData.fcrDiff)}٪ بالاتر از استاندارد</span>}
                         </div>
 
                         {benchmarkData.henDay > 0 && (
@@ -185,7 +186,7 @@ export default function TodayCard({
                         color: 'var(--muted)',
                         textAlign: 'center',
                       }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={14} /> داده کافی برای Benchmark وجود ندارد</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> داده کافی برای Benchmark وجود ندارد</span>
                         <div style={{ marginTop: 4 }}>
                           (نیاز به: ثبت روزانه + تخم‌گذاری + FCR نژاد)
                         </div>

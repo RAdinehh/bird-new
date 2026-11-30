@@ -18,6 +18,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface F {
   id?: string;
@@ -359,11 +360,11 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
         {presetAvailable ? (
           <Btn size="sm" full onClick={applyPreset}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
           </Btn>
         ) : null}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={16} /> نیازهای مغذی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> نیازهای مغذی</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="انرژی"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>

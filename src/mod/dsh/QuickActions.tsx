@@ -5,6 +5,7 @@ import { SectionTitle } from './cards';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { isValidIconKey } from '../../shr/icons/AppIcons';
 import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
   return (
@@ -21,7 +22,7 @@ function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: s
         cursor: 'pointer'
       }}
     >
-      <OptionIcon icon={typeof icon === 'string' ? (isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)) : icon} size={22} />
+      <OptionIcon icon={typeof icon === 'string' ? (isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)) : icon} size={UI_TOKENS.icon.sectionHeader} />
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text)', marginTop: 4, fontWeight: 600 }}>
         {label}
       </div>

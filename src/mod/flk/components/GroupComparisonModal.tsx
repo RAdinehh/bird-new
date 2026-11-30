@@ -11,6 +11,7 @@ import { useFlk, type FlockGroupType } from '../store';
 import { useMultiGroupKpi } from '../hooks/useGroupKpi';
 import { toFa } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -88,7 +89,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'groups')} prefer="svg" size={18} /><span>مقایسه گروه‌ها</span></span>}>
+    <Modal open={open} onClose={onClose} title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'groups')} prefer="svg" size={UI_TOKENS.icon.fieldControl} /><span>مقایسه گروه‌ها</span></span>}>
       {/* انتخاب گروه‌ها */}
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
         {ids.map(id => {
@@ -106,7 +107,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                 fontSize: 12, fontWeight: 700, color: 'var(--accent)',
               }}
             >
-              <OptionIcon icon={TYPE_ICON[g.type]} size={14} /> {g.name}
+              <OptionIcon icon={TYPE_ICON[g.type]} size={UI_TOKENS.icon.inlineHint} /> {g.name}
               <button
                 type="button"
                 onClick={() => removeGroup(id)}
@@ -132,7 +133,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
 
       {ids.length < 2 ? (
         <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)', fontSize: 12 }}>
-          <div style={{ marginBottom: 8 }}><OptionIcon icon="compare" size={36} /></div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="compare" size={UI_TOKENS.icon.galleryCard} /></div>
           <div>حداقل ۲ گروه انتخاب کن</div>
         </div>
       ) : (
@@ -143,7 +144,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                 <th style={{ textAlign: 'right', padding: 6, color: 'var(--muted)', fontWeight: 600 }}>KPI</th>
                 {kpis.map(({ group }) => (
                   <th key={group!.id} style={{ textAlign: 'center', padding: 6, color: 'var(--accent)', fontWeight: 700 }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4 }}><OptionIcon icon={TYPE_ICON[group!.type]} size={14} /><span>{group!.name}</span></span>
+                    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 4 }}><OptionIcon icon={TYPE_ICON[group!.type]} size={UI_TOKENS.icon.inlineHint} /><span>{group!.name}</span></span>
                   </th>
                 ))}
               </tr>
@@ -167,7 +168,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                         color: i === bestIdx ? 'var(--accent)' : 'var(--text)',
                         background: i === bestIdx ? 'var(--accent-soft)' : 'transparent',
                       }}>
-                        {v.display} {i === bestIdx && <OptionIcon icon="trophy" size={14} />}
+                        {v.display} {i === bestIdx && <OptionIcon icon="trophy" size={UI_TOKENS.icon.inlineHint} />}
                       </td>
                     ))}
                   </tr>

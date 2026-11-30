@@ -5,6 +5,7 @@ import SettingsGroup from './SettingsGroup';
 import { Row, RowGrid, MiniStat, Btn } from '../../shr/components/ui';
 import { toFa } from '../../shr/utils/fa';
 import { readStorageStats, type StorageStats } from './storageDebug';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 /** حجم خوانا — بایت واقعی UTF-8 */
 function fmtBytes(b: number): string {
@@ -59,7 +60,7 @@ export default function StorageDebugTab() {
           <MiniStat label="تعداد لاگ" value={stats.logCount} color="purple" />
           <MiniStat label="میانگین هر لاگ" value={fmtBytes(stats.avgBytes)} color="warn" />
         </RowGrid>
-        <Btn onClick={() => void load()}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={14} /> بازخوانی</span></Btn>
+        <Btn onClick={() => void load()}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.inlineHint} /> بازخوانی</span></Btn>
       </SettingsGroup>
 
       <SettingsGroup icon="cal_30" title="تفکیک بر اساس سال" tone="info" persist={false}>

@@ -12,6 +12,7 @@ import { showConfirmAsync, showAlert, showSuccess } from '../../cor/store/dialog
 import { toFa } from '../../shr/utils/fa';
 import { Section, SubSection } from './helpers';
 import { showToast } from '../../cor/store/toast';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function AboutTab() {
   const fmt = useFormat();
@@ -53,7 +54,7 @@ export default function AboutTab() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 28, color: '#fff', fontWeight: 700,
             flexShrink: 0,
-          }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={40} /></div>
+          }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={UI_TOKENS.icon.galleryCard} /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>
               مدیریت مرغداری

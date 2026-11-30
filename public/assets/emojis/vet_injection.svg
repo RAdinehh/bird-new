@@ -1,5 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.63 -1.87 120.73 120.73" width="128" height="128">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <path d="M10 54l12-12" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/><path d="M20 34l18-18 10 10-18 18-10-10z" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/><path d="M24 38l10-10 6 6-10 10-6-6z" fill="#38bdf8"/><path d="M38 16l8-8m-4-4l12 12" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/><path d="M31 23l4 4m-9 1l4 4" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="vac_bottle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="vac_cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- درپوش و گردن شیشه ویال واکسن (سمت چپ) -->
+  <rect x="24" y="14" width="38" height="14" rx="5" fill="url(#vac_cap)" stroke="#065F46" stroke-width="3.5"/>
+  <rect x="31" y="28" width="24" height="10" fill="#CBD5E1" stroke="#475569" stroke-width="3"/>
+  <!-- بدنه پُر و بزرگ شیشه واکسن -->
+  <rect x="16" y="38" width="54" height="76" rx="14" fill="url(#vac_bottle)" stroke="#0369A1" stroke-width="4"/>
+  <!-- برچسب سفید و صلیب پزشکی روی ویال -->
+  <rect x="24" y="54" width="38" height="42" rx="7" fill="#FFFFFF"/>
+  <path d="M43 63 V87 M31 75 H55" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+  <!-- سرنگ پُر و درشت کنار ویال (سمت راست) -->
+  <rect x="86" y="14" width="14" height="18" rx="3" fill="#64748B"/>
+  <rect x="80" y="30" width="26" height="52" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+  <rect x="85" y="46" width="16" height="31" rx="3" fill="#38BDF8"/>
+  <path d="M93 82 V114" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
 </svg>

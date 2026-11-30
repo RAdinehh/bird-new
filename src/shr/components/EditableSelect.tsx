@@ -21,6 +21,7 @@ import { showConfirmAsync } from '../../cor/store/dialog';
 import UndoBar from '../../cor/ui/UndoBar';
 import SelectSheetShell, { SheetGroup, SheetItem } from './SelectSheetShell';
 import { Package, Sparkles, Trash2, Pencil } from 'lucide-react';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 export interface EditableOption {
   value: string;
   label: string;
@@ -168,7 +169,7 @@ export default function EditableSelect({
           </span>
         ) : current ? (
           <>
-            {current.icon ? <OptionIcon icon={current.icon as any} size={20} /> : null}
+            {current.icon ? <OptionIcon icon={current.icon as any} size={UI_TOKENS.icon.fieldControl} /> : null}
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', lineHeight: 1.2 }}>{current.label}</span>
           </>
         ) : (
@@ -317,7 +318,7 @@ export default function EditableSelect({
       </Field>
       <Field label="آیکن">
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <div style={{ width: 54, height: 54, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--input-bg)', borderRadius: 14, border: '1px solid var(--border)' }}><OptionIcon icon={formIcon as any} size={28} /></div>
+          <div style={{ width: 54, height: 54, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--input-bg)', borderRadius: 14, border: '1px solid var(--border)' }}><OptionIcon icon={formIcon as any} size={UI_TOKENS.icon.kpiCard} /></div>
           <Btn onClick={() => setEmojiOpen(o => !o)} style={{ flex: 1 }}>
             {emojiOpen ? 'بستن ایموجی‌ها' : 'انتخاب از ایموجی‌ها'}
           </Btn>

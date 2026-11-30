@@ -16,6 +16,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { ListCard, GridCard } from './helpers';
 import { useFilterSort, FilterBar, getDocFilesConfig } from '../../shr/filter';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 type ViewMode = 'grid' | 'list';
 
@@ -92,7 +93,7 @@ export default function FilesPage() {
           marginBottom: 10
         }}>
           <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="folder" size={18} /><span>اسناد</span></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} /><span>اسناد</span></span>
           </div>
           <button
             type="button"

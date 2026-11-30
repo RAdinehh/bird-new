@@ -28,6 +28,7 @@ import DeviceCard from './components/DeviceCard';
 import { STATUS_FA, MODE_FA, emptyForm as empty, type F } from './types-devices';
 import { warrantyInfo } from './api/warranty';
 import { LineChart } from '../../shr/components/Charts';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { todayJalali } from './helpers';
 
 
@@ -319,7 +320,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
       {devices.length > 0 && (
         <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, padding: '0 4px' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equipment" size={21} /> {fmt.count(devices.length)} دستگاه</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(devices.length)} دستگاه</span>
         </div>
       )}
       {list.length === 0 ? (

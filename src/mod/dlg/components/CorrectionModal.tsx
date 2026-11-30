@@ -19,6 +19,7 @@ import { useFlk, getBirdAgeAt, getLayingStartDay } from '../../flk/store';
 import { toEn, toFa } from '../../../shr/utils/fa';
 import { v4 as uuid } from 'uuid';
 import { applyCorrections } from '../api/applyCorrections';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const CORRECTABLE_FIELDS = [
   { key: 'temperatureMin', label: 'حداقل دما',    unit: '°C' },
@@ -507,7 +508,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
             color: 'var(--warn)',
             lineHeight: 1.7,
           }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> این لاگ {fmt.count(log.deaths.length)} رکورد تلفات دارد.</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> این لاگ {fmt.count(log.deaths.length)} رکورد تلفات دارد.</span>
             اصلاح تعداد کل روی مجموع اعمال نمی‌شود.
             برای اصلاح، ابتدا از ویرایش لاگ رکوردها را تغییر دهید.
           </div>

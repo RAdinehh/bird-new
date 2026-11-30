@@ -6,6 +6,7 @@ import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export function StatCard({ icon, value, label, tone }: { icon: React.ReactNode; value: number; label: string; tone: 'accent' | 'info' | 'purple' | 'warn' }) {
   return (
@@ -19,7 +20,7 @@ export function StatCard({ icon, value, label, tone }: { icon: React.ReactNode; 
       gap: 10,
       minWidth: 0,
     }}>
-      <span style={{ fontSize: 22, lineHeight: 1, flexShrink: 0, display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={22} /> : icon}</span>
+      <span style={{ fontSize: 22, lineHeight: 1, flexShrink: 0, display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.sectionHeader} /> : icon}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
           fontSize: 'var(--fs-lg)',
@@ -64,7 +65,7 @@ export function LinkRow({ icon, label, onClick }: { icon: React.ReactNode; label
         fontWeight: 600,
       }}
     >
-      <span style={{ fontSize: 16, lineHeight: 1, flexShrink: 0, display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={18} /> : icon}</span>
+      <span style={{ fontSize: 16, lineHeight: 1, flexShrink: 0, display: 'inline-flex', alignItems: 'center' }} aria-hidden="true">{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.fieldControl} /> : icon}</span>
       <span style={{ flex: 1 }}>{label}</span>
       <span style={{ color: 'var(--muted)', fontSize: 14 }}>‹</span>
     </button>

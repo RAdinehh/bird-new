@@ -19,6 +19,7 @@ import { Empty } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import { toCSV } from '../../../shr/utils/export';
 import { Select } from '../../../shr/components/ui/Select';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type Period = 'week' | 'month';
 
@@ -554,7 +555,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
             {showAllCols ? 'ستون‌های کمتر' : 'همه ستون‌ها'}
           </button>
 
-          {/* ۵. <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="export_report" size={16} /><span><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="export_report" size={16} /><span><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={16} /><span>خروجی CSV</span></span></span></span></span></span> */}
+          {/* ۵. <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /><span><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /><span><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.inlineHint} /><span>خروجی CSV</span></span></span></span></span></span> */}
           <button
             type="button"
             disabled={visibleBuckets.length === 0}

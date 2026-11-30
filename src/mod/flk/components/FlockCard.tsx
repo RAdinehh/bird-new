@@ -28,6 +28,7 @@ import { useTra } from '../../tra/store';
 import LifecycleBar from './LifecycleBar';
 import { useState, useMemo } from 'react';
 import { BadgeOverflow } from '../../../shr/components/ui/BadgeOverflow';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 import FlockHistoryModal from './FlockHistoryModal';
 import type { Bird, Breed } from '../../brd/store';
@@ -280,9 +281,9 @@ export default function FlockCard(props: FlockCardProps) {
       onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${f.name}»`} />}
       stats={<>
-        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={13} /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} روز</b></span>}
-        {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
-        {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }} title="در دست طرف"><OptionIcon icon="deal_consignment" size={13} /> <b>{fmt.int(consignmentCount)}</b></span>}
+        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} روز</b></span>}
+        {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
+        {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }} title="در دست طرف"><OptionIcon icon="deal_consignment" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(consignmentCount)}</b></span>}
         {f.initialCount != null && f.currentCount != null && (() => {
           const events = ((f as any).events || []).filter((e: any) => !e.revoked);
           const eventSales = events.filter((e: any) => e.type === 'sell').reduce((s: number, e: any) => s + (e.count || 0), 0);
@@ -295,12 +296,12 @@ export default function FlockCard(props: FlockCardProps) {
             <>
               {eventSales > 0 && (
                 <span style={{ color: 'var(--purple)', fontWeight: 500 }} title="تعداد فروخته‌شده">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={13} /> <b>{fmt.int(eventSales)}</b></span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(eventSales)}</b></span>
                 </span>
               )}
               {deaths > 0 && (
                 <span style={{ color: danger ? 'var(--danger)' : 'var(--warn)', fontWeight: danger ? 700 : 500 }} title="تلفات">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={13} /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
                 </span>
               )}
             </>

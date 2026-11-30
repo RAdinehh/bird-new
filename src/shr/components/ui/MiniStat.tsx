@@ -1,6 +1,7 @@
 import { OptionIcon } from '../OptionIcon';
 import { getGlobalFormat } from '../../units/useFormat';
 import { toFa } from '../../utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type KpiColorKey = 'accent' | 'warn' | 'danger' | 'info';
 
@@ -32,7 +33,7 @@ export function MiniStat({ icon, label, value, suffix = '', color = 'accent', no
       : String(value);
     return (
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={15} /><span>{label}</span></span> : label}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} /><span>{label}</span></span> : label}</div>
         <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: fg, fontVariantNumeric: 'tabular-nums' }}>{display}</div>
       </div>
     );
@@ -51,7 +52,7 @@ export function MiniStat({ icon, label, value, suffix = '', color = 'accent', no
       alignItems: 'center', justifyContent: 'center', gap: 2,
     }}>
       <div style={{ fontSize: 11, color: fg, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={15} /><span>{label}</span></span> : label}
+        {icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}><OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} /><span>{label}</span></span> : label}
       </div>
       <div style={{ fontSize: 'clamp(13px, 3.5vw, 16px)', fontWeight: 800, color: fg, fontVariantNumeric: 'tabular-nums', lineHeight: 1.15, wordBreak: 'break-word' }}>
         {display}{suffix}

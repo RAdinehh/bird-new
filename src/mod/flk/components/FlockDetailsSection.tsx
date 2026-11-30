@@ -13,6 +13,7 @@ import { schedulesByType, getSchedule } from '../../cal/vaccineSchedules';
 import type { F } from '../types-flocks';
 import { FieldHint } from '../../../shr/intelligence';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   form: F;
@@ -35,7 +36,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
 
       <Grid2>
         <Field
-          label={isSourceLinked ? <span>تاریخ هچ <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تاریخ هچ'}
+          label={isSourceLinked ? <span>تاریخ هچ <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تاریخ هچ'}
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : 'خروج جوجه از دستگاه'}
           error={showError('hatchDate')}
           onTouch={() => markTouched('hatchDate')}
@@ -43,7 +44,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
           <DatePicker value={form.hatchDate} onChange={v => !isSourceLinked && setForm({ ...form, hatchDate: v })} placeholder="انتخاب تاریخ" autoToday min={jalaliBounds(18).min} max={jalaliBounds(18).max} warn={checkDateBounds(form.hatchDate, jalaliBounds(18))} disabled={isSourceLinked} />
         </Field>
         <Field
-          label={isSourceLinked ? <span>تاریخ خرید <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تاریخ خرید'}
+          label={isSourceLinked ? <span>تاریخ خرید <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تاریخ خرید'}
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : 'روزی که گله رسید'}
           error={showError('purchaseDate')}
           onTouch={() => markTouched('purchaseDate')}
@@ -59,13 +60,13 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
       <SectionHeader icon="cash" title="هزینه‌ها" />
       <Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
+          <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
             <MoneyField placeholder="۰" min={1000} max={5000000} disabled={isSourceLinked} value={form.purchasePrice} onChange={e => !(isSourceLinked && form.sourceInvoiceId) && setForm({ ...form, purchasePrice: e.target.value })} />
           </Field>
           <FieldHint fieldPath="flk.purchasePrice" value={form.purchasePrice} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label={isSourceLinked && form.sourceInvoiceId ? <span>هزینه حمل <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'هزینه حمل'} hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('deliveryCost')} onTouch={() => markTouched('deliveryCost')}>
+          <Field label={isSourceLinked && form.sourceInvoiceId ? <span>هزینه حمل <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'هزینه حمل'} hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('deliveryCost')} onTouch={() => markTouched('deliveryCost')}>
             <MoneyField placeholder="۰" max={500000000} disabled={isSourceLinked} value={form.deliveryCost} onChange={e => !(isSourceLinked && form.sourceInvoiceId) && setForm({ ...form, deliveryCost: e.target.value })} />
           </Field>
           <FieldHint fieldPath="flk.deliveryCost" value={form.deliveryCost} />
@@ -102,7 +103,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
           </div>
           {liveCosts.per > 0 && (
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={14} /> هر پرنده:</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> هر پرنده:</span>
               <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{fmt.money(Math.round(liveCosts.per))}</span>
             </div>
           )}

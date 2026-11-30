@@ -28,6 +28,7 @@ import { toastMsg } from '../../cor/store/toast';
 import HelpBanner from '../../shr/components/HelpBanner';
 import { useNavigate } from 'react-router-dom';
 import { useFilterSort, FilterBar, getWhsItemsConfig } from '../../shr/filter';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import {
   IconEgg, IconWheat, IconPill, IconSyringe, IconLeaf, IconTool, IconBox,
 } from '../../shr/icons';
@@ -476,7 +477,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           cursor: 'pointer',
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={14} /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={UI_TOKENS.icon.inlineHint} /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
       </button>
     </div>
     {list.filter(it => showArchived || !it.archived).length === 0 ? (

@@ -28,6 +28,7 @@ import ApplyAdvanceModal from './components/ApplyAdvanceModal';
 import AgingBuckets from './components/AgingBuckets';
 import ChecksModal from './components/ChecksModal';
 import { agingBucketFromDue } from './formulas';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { agingBucketFromDeal, computeOverpayment , getTodayJalali} from './calc';
 import HelpBanner from '../../shr/components/HelpBanner';
 
@@ -234,13 +235,13 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* سوییچ نوع — فشرده */}
       <div style={{ display: 'flex', gap: 6, marginBottom: 4 }}>
         <button onClick={() => setKind('sale')} style={tab(kind === 'sale')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={16} /> مطالبات</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={UI_TOKENS.icon.inlineHint} /> مطالبات</span>
         </button>
         <button onClick={() => setKind('purchase')} style={tab(kind === 'purchase')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={16} /> بدهی</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> بدهی</span>
         </button>
         <button onClick={() => setKind('deal')} style={tab(kind === 'deal')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={16} /> معاملات</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={UI_TOKENS.icon.inlineHint} /> معاملات</span>
         </button>
       </div>
 

@@ -28,6 +28,7 @@ import { createFlkSchema } from '../../shr/validation/rules/flk';
 import { toEn, toFa } from '../../shr/utils/fa';
 import { recordHistory } from '../../shr/intelligence';
 import type { TabId } from './types-flocks';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { Tabs } from '../../shr/components/ui';
 import FlockTabPanel from './components/FlockTabPanel';
 import FlocksModal from './components/FlocksModal';
@@ -262,7 +263,7 @@ export default function FlocksPage() {
                   borderRadius: 'var(--r-sm)',
                   fontFamily: 'inherit',
                 }}
-              ><OptionIcon icon="meds" size={18} /></button>
+              ><OptionIcon icon="meds" size={UI_TOKENS.icon.fieldControl} /></button>
             )}
             <button
               type="button"
@@ -279,7 +280,7 @@ export default function FlocksPage() {
                 borderRadius: 'var(--r-sm)',
                 fontFamily: 'inherit',
               }}
-            ><OptionIcon icon="folder" size={18} /></button>
+            ><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} /></button>
           </>
         }
       />

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { OptionIcon } from '../OptionIcon';
 import type { AppIconKey } from '../../icons/AppIcons';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 function extractText(node: ReactNode): string {
   if (node == null || typeof node === 'boolean') return '';
@@ -40,7 +41,7 @@ export function Row({ l, v, accent, warn, autoFrom, icon }: { l: ReactNode; v: R
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%', gap: autoFrom ? 'var(--sp-1)' : 0, padding: 'var(--pad-tight)', background: bg, borderRadius: 'var(--r-sm)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fs-sm)', gap: 8, minWidth: 0 }}>
         <span style={{ color, display: 'flex', alignItems: 'center', gap: 'var(--sp-1)', flexShrink: 0, maxWidth: '55%' }}>
-          {resolvedIcon && <OptionIcon icon={resolvedIcon} size={14} />}
+          {resolvedIcon && <OptionIcon icon={resolvedIcon} size={UI_TOKENS.icon.inlineHint} />}
           <span>{l}:</span>
           {autoFrom && (
             <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block', flexShrink: 0 }} />

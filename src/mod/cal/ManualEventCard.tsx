@@ -9,6 +9,7 @@ import { Btn, BtnRow, Field, Grid2, Input, Modal, Select , Textarea } from '../.
 import DatePicker from '../../shr/components/DatePicker';
 import TimePicker from '../../shr/components/TimePicker';
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   event: ManualEvent;
@@ -16,12 +17,12 @@ interface Props {
 }
 
 const EVENT_TYPE_ICONS: Record<string, React.ReactNode> = {
-  daily: <OptionIcon icon="daily_log" size={18} />,
-  vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={18} />,
-  herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={18} />,
-  hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={18} />,
-  payment: <OptionIcon icon={resolveCategoryIconKey('event', 'payment')} size={18} />,
-  finance: <OptionIcon icon="alert_bell" size={18} />,
+  daily: <OptionIcon icon="daily_log" size={UI_TOKENS.icon.fieldControl} />,
+  vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={UI_TOKENS.icon.fieldControl} />,
+  herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={UI_TOKENS.icon.fieldControl} />,
+  hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={UI_TOKENS.icon.fieldControl} />,
+  payment: <OptionIcon icon={resolveCategoryIconKey('event', 'payment')} size={UI_TOKENS.icon.fieldControl} />,
+  finance: <OptionIcon icon="alert_bell" size={UI_TOKENS.icon.fieldControl} />,
 };
 
 export default function ManualEventCard({ event, onChanged }: Props) {
@@ -112,7 +113,7 @@ export default function ManualEventCard({ event, onChanged }: Props) {
           </div>
 
           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <span><span style={{ lineHeight: 1, display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="calendar" size={14} /></span> {fmt.date(event.date)}</span>
+            <span><span style={{ lineHeight: 1, display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} /></span> {fmt.date(event.date)}</span>
             {event.time ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><IconClock size={12} /> {fmt.code(event.time)}</span> : null}
             <span style={{ color: colors.text, display: 'inline-flex', alignItems: 'center', gap: 4 }}><IconTag size={12} /> {typeLabel}</span>
           </div>

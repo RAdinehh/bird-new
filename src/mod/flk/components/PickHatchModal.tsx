@@ -11,6 +11,7 @@ import { Modal, Btn, BtnRow } from '../../../shr/components/ui';
 import { useInc } from '../../inc/store';
 import type { HatchResult, EggEntry } from '../../inc/store';
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -42,7 +43,7 @@ export default function PickHatchModal({ open, onClose, onSelect }: Props) {
     <Modal open={open} onClose={onClose} title="انتخاب هچ (جوجه‌کشی)">
       {availableHatches.length === 0 ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={40} /></div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={UI_TOKENS.icon.galleryCard} /></div>
           <div>هیچ هچ آماده‌ای پیدا نشد</div>
           <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>ابتدا از بخش جوجه‌کشی، نتیجه هچ ثبت کنید</div>
         </div>

@@ -1,3 +1,4 @@
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * FlockPickerModal.tsx — مودال انتخاب گله برای مقایسه و مرجع
@@ -186,7 +187,7 @@ export default function FlockPickerModal({
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <OptionIcon icon="flock" size={24} />
+                            <OptionIcon icon="flock" size={UI_TOKENS.icon.modalOption} />
                             <div>
                               <div style={{ fontWeight: 700, fontSize: 'var(--fs-base)', color: 'var(--text)' }}>
                                 {getTitle(c)}
@@ -224,7 +225,7 @@ export default function FlockPickerModal({
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <OptionIcon icon="flock" size={24} />
+                            <OptionIcon icon="flock" size={UI_TOKENS.icon.modalOption} />
                             <div>
                               <div style={{ fontWeight: 700, fontSize: 'var(--fs-base)', color: 'var(--text)' }}>
                                 {getTitle(c)}

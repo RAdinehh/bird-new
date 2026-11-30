@@ -22,6 +22,7 @@ import { formatContactSection, formatAddressSection, formatBankSection, formatFu
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { logAction } from '../../../cor/logger/auditLog';
 import { Row } from '../helpers';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type TabId = 'all' | 'customer' | 'supplier' | 'worker';
 
@@ -239,7 +240,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
                 </>}
               >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'info')} size={16} />اطلاعات تماس</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'info')} size={UI_TOKENS.icon.inlineHint} />اطلاعات تماس</div>
  <div style={{ display: 'flex', gap: 4 }}>
  <CopyBtn text={formatContactSection(p)} />
  <ShareBtn title={`تماس ${p.name}`} text={formatContactSection(p)} />
@@ -255,7 +256,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  {(p.city || p.address) && (
  <>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'address')} size={16} />آدرس</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'address')} size={UI_TOKENS.icon.inlineHint} />آدرس</div>
  <div style={{ display: 'flex', gap: 4 }}>
  <CopyBtn text={formatAddressSection(p)} />
  <ShareBtn title={`آدرس ${p.name}`} text={formatAddressSection(p)} />
@@ -272,7 +273,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  {p.bankAccount && (p.bankAccount.bank || p.bankAccount.accountHolder || p.bankAccount.accountNumber || p.bankAccount.cardNumber || p.bankAccount.shaba) && (
  <>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={p.bankAccount?.bank ? `bank_${p.bankAccount.bank}` : 'cash'} size={18} />اطلاعات بانکی</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={p.bankAccount?.bank ? `bank_${p.bankAccount.bank}` : 'cash'} size={UI_TOKENS.icon.fieldControl} />اطلاعات بانکی</div>
  <div style={{ display: 'flex', gap: 4 }}>
  <CopyBtn text={formatBankSection(p)} />
  <ShareBtn title={`بانک ${p.name}`} text={formatBankSection(p)} />
@@ -286,7 +287,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
  {p.roles.includes('customer') && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'customer')} size={16} />اطلاعات مشتری</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'customer')} size={UI_TOKENS.icon.inlineHint} />اطلاعات مشتری</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  <Row l="نوع"v={CUSTOMER_TYPES.find(x =>x[0] === p.customerType)?.[1] || '—'} />
  {p.trustScore && <Row l="اعتبار"v={`${fmt.num(p.trustScore)} از ۱۰`} />}
@@ -297,7 +298,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
  {p.roles.includes('supplier') && p.supplierTypes.length >0 && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'vendor')} size={16} />کالاهای فروشنده</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'vendor')} size={UI_TOKENS.icon.inlineHint} />کالاهای فروشنده</div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
  {p.supplierTypes.map(t =>(
  <span key={t} style={{
@@ -305,7 +306,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  color: 'var(--accent)', borderRadius: 6, fontSize: 'var(--fs-xs)',
  fontWeight: 600,
  }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={t === 'egg' ? 'fertile_egg' : t === 'chick' ? 'hatch' : t === 'adult' ? 'chicken' : t === 'feed' ? 'feed' : t === 'medicine' ? 'meds' : 'equipment'} size={14} />{SUPPLIER_TYPES.find(x => x[0] === t)?.[1] || t}</span>
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={t === 'egg' ? 'fertile_egg' : t === 'chick' ? 'hatch' : t === 'adult' ? 'chicken' : t === 'feed' ? 'feed' : t === 'medicine' ? 'meds' : 'equipment'} size={UI_TOKENS.icon.inlineHint} />{SUPPLIER_TYPES.find(x => x[0] === t)?.[1] || t}</span>
  </span>
  ))}
  </div>
@@ -314,7 +315,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
  {p.roles.includes('worker') && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'worker')} size={16} />اطلاعات کارگر</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'worker')} size={UI_TOKENS.icon.inlineHint} />اطلاعات کارگر</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {p.position && <Row l="سمت"v={p.position} />}
  {p.startDate && <Row l="تاریخ شروع"v={fmt.date(p.startDate)} />}
@@ -326,7 +327,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
  {p.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={16} />یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />یادداشت</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{p.notes}</div>

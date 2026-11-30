@@ -9,6 +9,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { CATEGORY_LABELS } from '../store';
 import { ALL_CATS } from '../_equipHelpers';
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -96,7 +97,7 @@ export default function CategoryPicker({ open, onClose, onPick, grouped }: Props
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   background: soft, color,
                 }}>
-                  <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={18} />
+                  <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.fieldControl} />
                 </span>
                 <span style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 600, color: 'var(--text)' }}>{label}</span>
                 {count > 0 && <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>{fmt.count(count)} مورد</span>}

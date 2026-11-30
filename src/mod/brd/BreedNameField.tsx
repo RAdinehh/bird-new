@@ -15,6 +15,7 @@ import { DEFAULT_STANDARDS } from '../set/standards/data';
 import { resolveStandard } from './_display-values';
 import { toastMsg } from '../../cor/store/toast';
 import { getMasterPath } from './data-ownership';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface BreedPick {
   name: string;
@@ -295,7 +296,7 @@ export default function BreedNameField({
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={28} /></div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.kpiCard} /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → استانداردها → افزودن نژاد جدید

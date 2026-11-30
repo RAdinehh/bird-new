@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Modal } from './ui';
 import { OptionIcon } from './OptionIcon';
 import { ICON_KEYS, type AppIconKey } from '../icons/AppIcons';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -128,7 +129,7 @@ export default function EmojiPicker({ open, onClose, onPick, title }: Props) {
                 fontWeight: tab === x.id ? 600 : 400,
               }}
             >
-              <OptionIcon icon={x.icon} size={18} />
+              <OptionIcon icon={x.icon} size={UI_TOKENS.icon.fieldControl} />
               <span>{x.name}</span>
             </button>
           ))}
@@ -164,7 +165,7 @@ export default function EmojiPicker({ open, onClose, onPick, title }: Props) {
               justifyContent: 'center',
             }}
           >
-            <OptionIcon icon={k} size={22} />
+            <OptionIcon icon={k} size={UI_TOKENS.icon.sectionHeader} />
           </button>
         ))}
       </div>

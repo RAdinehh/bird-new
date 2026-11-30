@@ -13,6 +13,7 @@ import { toFa } from '../../shr/utils/fa';
 import { StatCard, Section } from './helpers';
 import { applyCorrections } from '../dlg/api/applyCorrections';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function FlockReportPage() {
   const fmt = useFormat();
@@ -145,7 +146,7 @@ export default function FlockReportPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 'var(--fs-md)', position: 'relative'
             }}>
-              <OptionIcon icon="chicken" size={18} />
+              <OptionIcon icon="chicken" size={UI_TOKENS.icon.fieldControl} />
               <span style={{
                 position: 'absolute', top: -4, left: -4, width: 18, height: 18,
                 borderRadius: '50%', background: 'var(--accent)',
@@ -178,20 +179,20 @@ export default function FlockReportPage() {
 
       {flockData.length > 1 ? (
         <>
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={16} /><span>مقایسه تخم‌گذاری گله‌ها</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه تخم‌گذاری گله‌ها</span></span>}>
             <BarChart data={eggsChart} color="var(--accent)" />
           </Section>
 
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} size={16} /><span>مقایسه مرگ‌ومیر</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه مرگ‌ومیر</span></span>}>
             <BarChart data={mortalityChart} color="var(--danger)" />
           </Section>
 
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={16} /><span>مقایسه نرخ تخم‌گذاری</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه نرخ تخم‌گذاری</span></span>}>
             <BarChart data={henDayChart} color="var(--accent)" />
           </Section>
         </>
       ) : null}
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={18} /><span>خروجی CSV</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
           const headers = ['گله', 'نوع', 'تعداد', 'تخم کل', 'تلفات٪', 'تخم‌گذاری٪', 'دان (kg)', 'شکسته٪', 'رکوردها'];
           const rows = flockData.map(d => [

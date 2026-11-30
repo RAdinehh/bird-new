@@ -10,6 +10,7 @@ import { Select, Field, Input, Grid2 } from '../../../shr/components/ui';
 import type { FlockGroupRule, FlockGroupType, FlockStatus } from '../store';
 import { toEn, toFa } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface SmartRuleEditorProps {
   rule: FlockGroupRule;
@@ -96,7 +97,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       gap: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--purple)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={21} /> قوانین خودکار</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
         <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>
           (فقط گله‌های منطبق عضو می‌شن)
         </span>

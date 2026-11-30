@@ -8,6 +8,7 @@ import ExpandableCard from '../../shr/components/ExpandableCard';
 import { toFa } from '../../shr/utils/fa';
 import { showAlert } from '../../cor/store/dialog';
 import { showToast, toastMsg } from '../../cor/store/toast';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 type Tab = 'activity' | 'errors';
 
@@ -121,7 +122,7 @@ export default function LogsTab() {
             cursor: 'pointer',
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}</span>
         </button>
       </div>
 
@@ -156,7 +157,7 @@ export default function LogsTab() {
       {/* ═══ دکمه‌ها ═══ */}
       {currentLen > 0 ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <Btn size="sm" onClick={handleExport}><OptionIcon icon="export_doc" size={14} /> خروجی JSON</Btn>
+          <Btn size="sm" onClick={handleExport}><OptionIcon icon="export_doc" size={UI_TOKENS.icon.inlineHint} /> خروجی JSON</Btn>
           <Btn size="sm" onClick={handleCopy}>کپی همه</Btn>
         </div>
       ) : null}

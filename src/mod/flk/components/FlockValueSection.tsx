@@ -7,6 +7,7 @@ import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
 import { HELP } from '../../../shr/help/helpTexts';
 import { Btn } from '../../../shr/components/ui';
 import { Row } from '../helpers';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props { flock: any; }
 
@@ -32,7 +33,7 @@ export default function FlockValueSection({ flock }: Props) {
   const header = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
       <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'flex', alignItems: 'center', gap: 2 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /> ارزش روز گله</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.sectionHeader} /> ارزش روز گله</span>
         <HelpIcon text={HELP.flk.flockValue} />
       </div>
       <button
@@ -53,7 +54,7 @@ export default function FlockValueSection({ flock }: Props) {
           fontFamily: 'inherit',
           padding: 0,
         }}
-      ><OptionIcon icon="gear_config" size={14} /></button>
+      ><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /></button>
     </div>
   );
 

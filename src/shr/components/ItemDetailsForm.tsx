@@ -22,6 +22,7 @@ import { kindForType } from '../../mod/hal/api/equipmentCalc';
 import { getEquipLabel } from '../../mod/hal/_typedLabels';
 import { HELP } from '../help/helpTexts';
 import { isFieldRequired } from '../validation/fieldRegistry';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface ItemDetailFormData {
   id?: string;
@@ -96,7 +97,7 @@ itemIndex?: number;
 
 const SecTitle = ({ icon, title }: { icon: string; title: string }) => (
   <div style={{ paddingTop: 12, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8 }}>
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={icon} size={18} /><span>{title}</span></span>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={icon} size={UI_TOKENS.icon.fieldControl} /><span>{title}</span></span>
   </div>
 );
 

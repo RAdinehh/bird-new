@@ -1,3 +1,4 @@
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 /**
  * ComparisonTable.tsx — جدول مقایسه + بهترین گله + هشدارها
  * (استخراج‌شده از FlockComparisonPanel.tsx — فاز رفکتور)
@@ -231,7 +232,7 @@ export default function ComparisonTable({ orderedCandidates, refCandidate }: Pro
             fontWeight: 600,
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> نوع تولید گله‌ها متفاوت است؛ شاخص‌های نامرتبط «ثبت نشده» نمایش داده می‌شوند.</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> نوع تولید گله‌ها متفاوت است؛ شاخص‌های نامرتبط «ثبت نشده» نمایش داده می‌شوند.</span>
         </div>
       )}
 

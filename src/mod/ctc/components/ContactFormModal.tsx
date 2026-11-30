@@ -10,6 +10,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { ROLE_LABEL, CUSTOMER_TYPES, BANKS_BY_GROUP, BANKS, isBankCode, findBankByShabaCode, findBankByCardBin, type Role, type Gender, type BankAccount , useCtc} from '../store';
 import { toEn , toFa} from '../../../shr/utils/fa';
 import { cardValidation, shabaValidation, accountValidation } from '../validators';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const GENDER_OPTIONS: { value: Gender; label: string }[] = [
   { value: 'unspecified', label: 'بی‌طرف' },
@@ -113,13 +114,13 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                   return (
                     <div style={{ marginTop: 6, fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                       {_debt > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={14} /> بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
                       )}
                       {_credit > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="payment" size={14} /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="payment" size={UI_TOKENS.icon.inlineHint} /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
                       )}
                       {_limit > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={14} /> فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
                       )}
                     </div>
                   );
@@ -157,7 +158,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             </div>
           </Field>
 
-          <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={form.bankAccount?.bank ? `bank_${form.bankAccount.bank}` : 'cash'} size={18} />اطلاعات بانکی (اختیاری)</span></div>
+          <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={form.bankAccount?.bank ? `bank_${form.bankAccount.bank}` : 'cash'} size={UI_TOKENS.icon.fieldControl} />اطلاعات بانکی (اختیاری)</span></div>
 
           <Grid2>
             <Field label="بانک" hint={(() => {
@@ -305,7 +306,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             />
           </Field>
 
-          <Field label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={15} />یادداشت</span> as any}>
+          <Field label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />یادداشت</span> as any}>
             <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
           </Field>
           <ErrorBox>{err}</ErrorBox>

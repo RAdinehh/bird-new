@@ -7,6 +7,7 @@ import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 import { toFa, toEn } from '../../../shr/utils/fa';
 import { Field, Grid2, NumField, Textarea } from '../../../shr/components/ui';
 import { calcCurrentFertile } from '../api/hatchCalc';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface HatchRowData {
   hatched: string;
@@ -137,11 +138,11 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             display: 'flex', justifyContent: 'space-between',
             color: 'var(--accent)', fontWeight: 700,
           }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={21} /> مجموع تلفات کندلینگ:</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.sectionHeader} /> مجموع تلفات کندلینگ:</span>
             <span>{fmt.count(calc.totalLoss)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent)', fontWeight: 700 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="breed" size={21} /> نطفه‌دار فعلی:</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="breed" size={UI_TOKENS.icon.sectionHeader} /> نطفه‌دار فعلی:</span>
             <span>{fmt.count(calc.fertile)}</span>
           </div>
         </div>
@@ -168,7 +169,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 borderRadius: 'var(--r-sm)',
                 color: 'var(--warn)', fontWeight: 700, textAlign: 'center', marginTop: 2,
               }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="lock" size={21} /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="lock" size={UI_TOKENS.icon.sectionHeader} /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
               </div>
             )}
           </div>
@@ -233,7 +234,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             color: !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent)' : 'var(--text)',
             fontWeight: 700, display: 'flex', justifyContent: 'space-between',
           }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={21} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.sectionHeader} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
             <span>
               {ok && remaining > 0 && '⏳ ' + getGlobalFormat().count(remaining) + ' باقی'}
               {ok && remaining === 0 && 'کامل'}

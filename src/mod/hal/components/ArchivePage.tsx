@@ -15,6 +15,7 @@ import { logAction } from '../../../cor/logger/auditLog';
 import { toFa } from '../../../shr/utils/fa';
 import { TabButton } from '../../../shr/components/ui';
 import HelpBanner from '../../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type Seg = 'halls' | 'zones' | 'equip';
 
@@ -104,7 +105,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
       />
       {total === 0 ? (
         <Empty
-          icon={<OptionIcon icon={resolveCategoryIconKey('inventory')} size={32} />}
+          icon={<OptionIcon icon={resolveCategoryIconKey('inventory')} size={UI_TOKENS.icon.kpiCard} />}
           title="آرشیو خالی است"
           desc="سالن، بخش یا تجهیز آرشیو شده‌ای وجود ندارد."
         />

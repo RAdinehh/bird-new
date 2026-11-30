@@ -26,6 +26,7 @@ import EggEntryCard from './components/EggEntryCard';
 import { useEggEntriesForm } from './hooks/useEggEntriesForm';
 import { useSet } from '../set/store';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 
 export default function EggEntriesPage({ initialDevice = '', onGoTo, active = true }: { initialDevice?: string; onGoTo?: (t: any, payload?: { entry?: string }) => void; active?: boolean } = {}) {
@@ -204,7 +205,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
             {party} • {fmt.date(row.entryDate)}
           </span>
         </div>
-        <button type="button" onClick={() => editRow(row)} aria-label="ویرایش ردیف" style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon="edit" size={15} /></button>
+        <button type="button" onClick={() => editRow(row)} aria-label="ویرایش ردیف" style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon="edit" size={UI_TOKENS.icon.inlineHint} /></button>
         <button type="button" onClick={() => removeRow(row._id)} aria-label="حذف ردیف" style={{ background: 'none', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', color: 'var(--danger)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
       </div>
     );

@@ -28,6 +28,7 @@ import { useKeyboardSafeFocus } from './shr/hooks/useKeyboardSafeFocus';
 import { useAutoBackup } from './shr/hooks/useAutoBackup';
 import OnboardingModal from './shr/components/OnboardingModal';
 import LockScreen from './shr/components/LockScreen';
+import { UI_TOKENS } from './shr/ui/uiTokens';
 import { useAutoLock } from './shr/hooks/useAutoLock';
 import DebugPanel from './cor/events/DebugPanel';
 import FloatingAdd from './cor/ui/FloatingAdd';
@@ -89,7 +90,7 @@ function LoadingScreen() {
       gap: 16,
       padding: 24,
     }}>
-      <div><OptionIcon icon="chicken" size={52} /></div>
+      <div><OptionIcon icon="chicken" size={UI_TOKENS.icon.heroEmpty} /></div>
       <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--text)' }}>
         مدیریت مرغداری
       </div>

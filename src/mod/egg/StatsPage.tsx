@@ -15,6 +15,7 @@ import { exportTableToCSV } from '../../shr/utils/export';
 import { toFa } from '../../shr/utils/fa';
 import { BarChart, LineChart, DualBarChart, PieChart } from '../../shr/components/Charts';
 import SmartSelect from '../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 type Range = '7' | '30' | '90' | 'all';
 type ChartType = 'bar' | 'line' | 'dual' | 'pie';
@@ -217,13 +218,13 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* هشدارها */}
           {alert && (
             <div style={{ padding: '10px 14px', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--danger)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <OptionIcon icon="alert_important" size={18} />
+              <OptionIcon icon="alert_important" size={UI_TOKENS.icon.fieldControl} />
               <span style={{ flex: 1 }}>افت {fmt.num(Math.abs(alert.drop))}٪ تولید — ۳ روز اخیر {fmt.num(alert.avgLast)} تخم (قبلاً {fmt.num(alert.avgPrev)})</span>
             </div>
           )}
           {coverage.insufficient && range !== 'all' && (
             <div style={{ padding: '10px 14px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <OptionIcon icon="info" size={18} />
+              <OptionIcon icon="info" size={UI_TOKENS.icon.fieldControl} />
               <span style={{ flex: 1 }}>فقط {fmt.day(coverage.days)} روز از {fmt.day(coverage.rangeDays)} روز داده دارید</span>
             </div>
           )}

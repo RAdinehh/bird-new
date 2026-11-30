@@ -7,6 +7,7 @@ import { todayJalali, type EventType } from './store';
 import { Btn, BtnRow, Field, Grid2, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
 import DatePicker from '../../shr/components/DatePicker';
 import TimePicker from '../../shr/components/TimePicker';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -15,12 +16,12 @@ interface Props {
 }
 
 const EVENT_TYPE_ICONS: Record<string, React.ReactNode> = {
-  daily: <OptionIcon icon="daily_log" size={18} />,
-  vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={18} />,
-  herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={18} />,
-  hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={18} />,
-  payment: <OptionIcon icon={resolveCategoryIconKey('event', 'payment')} size={18} />,
-  finance: <OptionIcon icon="alert_bell" size={18} />,
+  daily: <OptionIcon icon="daily_log" size={UI_TOKENS.icon.fieldControl} />,
+  vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={UI_TOKENS.icon.fieldControl} />,
+  herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={UI_TOKENS.icon.fieldControl} />,
+  hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={UI_TOKENS.icon.fieldControl} />,
+  payment: <OptionIcon icon={resolveCategoryIconKey('event', 'payment')} size={UI_TOKENS.icon.fieldControl} />,
+  finance: <OptionIcon icon="alert_bell" size={UI_TOKENS.icon.fieldControl} />,
 };
 
 export default function AddEventModal({ open, onClose, prefillDate }: Props) {

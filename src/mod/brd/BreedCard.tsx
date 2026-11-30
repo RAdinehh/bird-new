@@ -15,6 +15,7 @@ import { CardActions } from '../../shr/components/ui';
 import { ACTION_PRESETS } from '../../shr/constants/cardActions';
 import StandardInfoBox from '../../shr/components/StandardInfoBox';
 import { OptionIcon } from '../../shr/components/OptionIcon';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 function resolveBreedCardIcon(breedName: string, standardKey?: string, speciesKey?: string): string {
   const n = (breedName || '').trim();
@@ -81,7 +82,7 @@ function StatRow({ icon, label, value }: { icon?: string; label: string; value: 
       fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)',
       background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',
     }}>
-      <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon ? <OptionIcon icon={icon} size={14} /> : null}<span>{label}:</span></span>
+      <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon ? <OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} /> : null}<span>{label}:</span></span>
       <span style={{ fontWeight: 600 }}>{value}</span>
     </div>
   );
@@ -178,13 +179,13 @@ export default function BreedCard({
       }
       stats={<>
         <span>پرنده: {bird ? <b><EntityLink type="bird" id={bird.id} label={getBirdDisplayName(bird, { customStandards, customOverrides })} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
-        {fcrValue != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="stats" size={14} /> FCR: <b style={{ color: 'var(--text)' }}>{fmt.num(fcrValue)}</b></span>}
+        {fcrValue != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> FCR: <b style={{ color: 'var(--text)' }}>{fmt.num(fcrValue)}</b></span>}
       </>}
     >
  {relevantFields.length >0 && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={21} /><span>مشخصات</span></span>
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.sectionHeader} /><span>مشخصات</span></span>
  </div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
  {relevantFields.map((f, i) =>(

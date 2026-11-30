@@ -5,6 +5,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 import { getGlobalFormat } from '../../shr/units/useFormat';
 
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export { Section } from '../../shr/components/ui/Layout';
 
@@ -25,7 +26,7 @@ export function StatCard({ label, icon, value, unit, color }: {
       border: '1px solid var(--' + color + ')',
       borderRadius: 'var(--r-md)'
     }}>
-      <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--' + color + ')', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>{icon ? <OptionIcon icon={icon} size={14} /> : null}<span>{label}</span></div>
+      <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--' + color + ')', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>{icon ? <OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} /> : null}<span>{label}</span></div>
       <div style={{
         fontSize: 'var(--fs-md)', fontWeight: 700,
         color: 'var(--' + color + ')', marginTop: 4,

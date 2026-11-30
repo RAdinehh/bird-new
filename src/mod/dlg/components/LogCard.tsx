@@ -28,6 +28,7 @@ import EntityLink from '../../../shr/components/EntityLink';
 import { VET_METHOD_LABEL } from '../../../shr/constants/vetMethods';
 import { GENDER_LABEL, formatWeightGrams, cvText } from '../../../shr/utils/weightHelpers';
 import { calculateWeightMetrics } from '../../../shr/calc';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 import { applyCorrections, getSafeHealthArrays } from '../api/applyCorrections';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { Grid2, Grid3 } from '../../../shr/components/ui';
@@ -173,10 +174,10 @@ export default function LogCard(props: LogCardProps) {
       isOpen={isOpen} onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${flock?.name || 'لاگ'}»`} />}
       stats={<>
-        {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="temp" size={13} /> {fmt.num(l.temperature)}°</span>}
-        {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={13} /> {fmt.num(l.humidity)}٪</span>}
-        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={13} /> {fmt.num(l.feedDelivered)} کیلوگرم</span>}
-        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={13} /> {fmt.num(l.waterAmount)} لیتر</span>}
+        {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.temperature)}°</span>}
+        {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.humidity)}٪</span>}
+        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.feedDelivered)} کیلوگرم</span>}
+        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.waterAmount)} لیتر</span>}
       </>}
     >
  {flock ? <Row l="گله"v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}

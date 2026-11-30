@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { PageContainer, Btn } from '../../../shr/components/ui';
 import { GUIDE_CONTENT } from './content';
 import type { GuideChapter, GuideSection } from './types';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 function CalloutBox({ tone, text }: { tone: string; text: string }) {
   const colors: Record<string, { bg: string; color: string; icon: string }> = {
@@ -25,7 +26,7 @@ function CalloutBox({ tone, text }: { tone: string; text: string }) {
       lineHeight: 1.8,
       fontWeight: 600,
     }}>
-      <span style={{ flexShrink: 0 }}><OptionIcon icon={c.icon} prefer="svg" size={16} /></span>
+      <span style={{ flexShrink: 0 }}><OptionIcon icon={c.icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} /></span>
       <span>{text}</span>
     </div>
   );
@@ -166,7 +167,7 @@ function ChapterView({
         gap: 10,
         marginBottom: 12,
       }}>
-        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(chapter.icon || chapter.title)} prefer="svg" size={28} /></span>
+        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(chapter.icon || chapter.title)} prefer="svg" size={UI_TOKENS.icon.kpiCard} /></span>
         <div>
           <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, color: 'var(--text)' }}>
             {chapter.title}
@@ -219,7 +220,7 @@ export default function GuideTab() {
         background: 'var(--input-bg)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 22, flexShrink: 0,
-      }}><OptionIcon icon={resolveSemanticIconKey(ch.icon || ch.title)} prefer="svg" size={22} /></span>
+      }}><OptionIcon icon={resolveSemanticIconKey(ch.icon || ch.title)} prefer="svg" size={UI_TOKENS.icon.sectionHeader} /></span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{ch.title}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{ch.subtitle}</div>
@@ -287,7 +288,7 @@ function AccordionSection({
           textAlign: 'right',
         }}
       >
-        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(icon || title)} prefer="svg" size={20} /></span>
+        <span style={{ display: "inline-flex", alignItems: "center", lineHeight: 1 }}><OptionIcon icon={resolveSemanticIconKey(icon || title)} prefer="svg" size={UI_TOKENS.icon.fieldControl} /></span>
         <span style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700 }}>
           {title}
         </span>

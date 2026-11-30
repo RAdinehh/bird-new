@@ -1,35 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.23 -2.13 134.45 134.45" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="hand_left" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="dp_card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="hand_right" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FED7AA"/>
-      <stop offset="100%" stop-color="#EA580C"/>
+    <linearGradient id="dp_badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
     </linearGradient>
   </defs>
-
-  <!-- ساعد و آستین چپ در امتداد طبیعی -->
-  <path d="M10 42 L34 50 L28 74 L10 68 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
-  <line x1="25" y1="53" x2="22" y2="66" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- ساعد و آستین راست در امتداد طبیعی -->
-  <path d="M118 42 L94 50 L100 74 L118 68 Z" fill="#065F46" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
-  <line x1="103" y1="53" x2="106" y2="66" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- کف و پشت دست راست (زیرین) با انحنای طبیعی -->
-  <path d="M95 51 L78 47 C71 45 64 47 58 51 L44 61 C41 63 42 68 46 69 L53 70 L50 75 C48 78 51 82 55 81 L61 79 L59 83 C58 86 61 89 65 88 L72 85 L87 79 L99 72 Z" fill="url(#hand_right)" stroke="#431407" stroke-width="2.2" stroke-linejoin="round"/>
-
-  <!-- کف و پشت دست چپ (رویی) در امتداد مستقیم ساعد بدون شکستگی مچ -->
-  <path d="M33 51 L52 46 C59 44 66 46 72 50 L85 59 C89 62 87 67 83 68 L74 68 L80 73 C83 76 80 80 76 79 L69 77 L73 82 C75 85 72 88 68 87 L61 83 L42 78 L29 72 Z" fill="url(#hand_left)" stroke="#451A03" stroke-width="2.2" stroke-linejoin="round"/>
-
-  <!-- انگشتان قفل‌شده روی هم با قوس طبیعی -->
-  <rect x="44" y="65" width="12" height="6.5" rx="3.2" transform="rotate(-24 44 65)" fill="#FDBA74" stroke="#431407" stroke-width="1.8"/>
-  <rect x="49" y="71" width="13" height="6.5" rx="3.2" transform="rotate(-24 49 71)" fill="#FDBA74" stroke="#431407" stroke-width="1.8"/>
-  <rect x="55" y="77" width="12" height="6.5" rx="3.2" transform="rotate(-24 55 77)" fill="#FDBA74" stroke="#431407" stroke-width="1.8"/>
-  <rect x="61" y="82" width="10.5" height="6" rx="3" transform="rotate(-24 61 82)" fill="#FDBA74" stroke="#431407" stroke-width="1.8"/>
-
-  <!-- شست طبیعی روی دست -->
-  <path d="M51 47 C58 43 66 44 71 49 C67 53 60 54 53 52 Z" fill="#FDE68A" stroke="#451A03" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- بدنه اصلی قرارداد مربعی و پرحجم -->
+  <rect x="16" y="14" width="84" height="100" rx="18" fill="url(#dp_card)" stroke="#1E3A8A" stroke-width="4"/>
+  <!-- خطوط قرارداد -->
+  <rect x="30" y="34" width="44" height="8" rx="4" fill="#DBEAFE"/>
+  <rect x="30" y="50" width="54" height="8" rx="4" fill="#93C5FD"/>
+  <rect x="30" y="66" width="36" height="8" rx="4" fill="#93C5FD"/>
+  <!-- مهر طلایی مشارکت در گوشه پایین -->
+  <circle cx="88" cy="88" r="26" fill="url(#dp_badge)" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M77 88.5 L84.5 96 L100 80.5" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -12,6 +12,7 @@ import {
 } from '../../../shr/units/types';
 import { Select } from '../../../shr/components/ui/Select';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const SEP_OPTIONS: ThousandSep[] = ['fa', 'en', 'space', 'dot', 'slash', 'none'];
 const DEC_OPTIONS = [0, 1, 2, 3, 4];
@@ -49,7 +50,7 @@ function UnitCard({
       minWidth: 0,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <OptionIcon icon={icon} prefer="svg" size={16} />
+        <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
         <span style={{
           fontSize: 'var(--fs-xs)',
           fontWeight: 600,

@@ -12,6 +12,7 @@ import { exportTableToCSV } from '../../shr/utils/export';
 import { toFa } from '../../shr/utils/fa';
 import { StatCard, Section } from './helpers';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function ProductionPage() {
   const fmt = useFormat();
@@ -126,30 +127,30 @@ export default function ProductionPage() {
       ) : null}
 
       {/* نمودار تخم */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={18} /><span>تولید تخم ۶ ماه</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} /><span>تولید تخم ۶ ماه</span></span>}>
         <BarChart data={eggData} color="var(--accent)" />
       </Section>
 
       {/* نمودار دان */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={18} /><span>مصرف دان ۶ ماه</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} /><span>مصرف دان ۶ ماه</span></span>}>
         <BarChart data={feedData} color="var(--warn)" />
       </Section>
 
       {/* مقایسه تخم و دان */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'egg_feed')} size={16} /><span>مقایسه تخم و دان</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'egg_feed')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه تخم و دان</span></span>}>
         <DualBarChart data={productionVsFeed} colorA="var(--accent)" colorB="var(--warn)" labelA="تخم" labelB="دان (kg)" />
       </Section>
 
       {/* Hen-Day */}
       {henDayData.some(d => d.value > 0) ? (
-        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={16} /><span>نرخ تخم‌گذاری</span></span>}>
+        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={UI_TOKENS.icon.inlineHint} /><span>نرخ تخم‌گذاری</span></span>}>
           <LineChart data={henDayData} color="var(--accent)" />
         </Section>
       ) : null}
 
       {/* FCR */}
       {fcrData.some(d => d.value > 0) ? (
-        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'fcr')} size={16} /><span>FCR (ضریب تبدیل)</span></span>}>
+        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'fcr')} size={UI_TOKENS.icon.inlineHint} /><span>FCR (ضریب تبدیل)</span></span>}>
           <LineChart data={fcrData} color="var(--accent)" />
           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', marginTop: 4 }}>
             محاسبه: دان مصرفی / وزن تخم‌های تولیدی
@@ -159,11 +160,11 @@ export default function ProductionPage() {
 
       {/* نمودار تلفات */}
       {totalDeaths > 0 ? (
-        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={18} /><span>تلفات ۶ ماه</span></span>}>
+        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} /><span>تلفات ۶ ماه</span></span>}>
           <BarChart data={deathData} color="var(--danger)" />
         </Section>
       ) : null}
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={18} /><span>خروجی CSV</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
           const headers = ['ماه', 'تخم سالم', 'دان (kg)', 'تلفات'];
           const rows = months.map(m => {

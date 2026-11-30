@@ -12,6 +12,7 @@ import type { SectionProps } from './types';
 import { isChanged } from './types';
 import OverridableField from './OverridableField';
 import { HELP } from '../../../../../shr/help/helpTexts';
+import { UI_TOKENS } from '../../../../../shr/ui/uiTokens';
 
 export default function ProductionSection({ std, def, updateBird, overrides, setOverride, clearOverride }: SectionProps) {
   const bioChanged = isChanged(std.biology, def.biology);
@@ -299,7 +300,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',
             fontSize: 11, color: 'var(--muted)', lineHeight: 1.8,
           }}>
-            <OptionIcon icon="candling" size={14} /> <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
+            <OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
             {std.incubation.candlingDays.join(' • ')}
           </div>
         )}

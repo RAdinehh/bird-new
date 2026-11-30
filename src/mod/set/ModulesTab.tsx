@@ -2,6 +2,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 function Toggle({ enabled, disabled, onToggle }: { enabled: boolean; disabled?: boolean; onToggle: () => void }) {
   return (
@@ -45,7 +46,7 @@ function FeatureToggle({ icon, title, desc, featureKey, defaultOn = true }: { ic
       background: 'var(--card)', border: '1px solid var(--border)',
       borderRadius: 'var(--r-md)',
     }}>
-      <OptionIcon icon={icon} prefer="svg" size={20} />
+      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 600 }}>{title}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{desc}</div>
@@ -106,7 +107,7 @@ export default function ModulesTab() {
         fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)',
         display: 'flex', alignItems: 'center', gap: 6,
       }}>
-        <OptionIcon icon="ui_modules_grid" size={15} /> ویژگی‌های داخلی
+        <OptionIcon icon="ui_modules_grid" size={UI_TOKENS.icon.inlineHint} /> ویژگی‌های داخلی
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -159,7 +160,7 @@ export default function ModulesTab() {
               }}
             >
               <span style={{ fontSize: 18, lineHeight: 1, flexShrink: 0 }} aria-hidden="true">
-                <OptionIcon icon={m.icon || 'equipment'} prefer="svg" size={20} />
+                <OptionIcon icon={m.icon || 'equipment'} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
               </span>
               <span style={{
                 flex: 1,

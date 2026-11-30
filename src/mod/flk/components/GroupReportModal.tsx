@@ -12,6 +12,7 @@ import { useGroupKpi } from '../hooks/useGroupKpi';
 import GroupTimeline from './GroupTimeline';
 import { toFa } from '../../../shr/utils/fa';
 import { toastMsg } from '../../../cor/store/toast';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -90,7 +91,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         marginBottom: 12,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-          <OptionIcon icon={TYPE_ICON[group.type]} size={20} />
+          <OptionIcon icon={TYPE_ICON[group.type]} size={UI_TOKENS.icon.fieldControl} />
           <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{group.name}</span>
           <span style={{ fontSize: 10, background: 'var(--card)', padding: '1px 6px', borderRadius: 4, color: 'var(--muted)' }}>
             {TYPE_LABEL[group.type]}
@@ -119,14 +120,14 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         </div>
 
         <div style={{ display: 'flex', gap: 12, marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="cash" size={21} /> هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="profit_trend" size={14} /> فروش: <b>{fmtMoney(kpi.totalRevenue)}</b></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} /> هزینه: <b>{fmtMoney(kpi.totalCost)}</b></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="profit_trend" size={UI_TOKENS.icon.inlineHint} /> فروش: <b>{fmtMoney(kpi.totalRevenue)}</b></span>
         </div>
         {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
           <div style={{ display: 'flex', gap: 12, marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
             <span>♂ نر: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalMale)}</b></span>
             <span>♀ ماده: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalFemale)}</b></span>
-            {kpi.totalUnknown > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon='alert_info' size={13} /> نامشخص: <b style={{ color: 'var(--muted)' }}>{fmt.count(kpi.totalUnknown)}</b></span>}
+            {kpi.totalUnknown > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon='alert_info' size={UI_TOKENS.icon.inlineHint} /> نامشخص: <b style={{ color: 'var(--muted)' }}>{fmt.count(kpi.totalUnknown)}</b></span>}
           </div>
         )}
       </div>
@@ -144,7 +145,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
             color: !showTimeline ? 'var(--accent)' : 'var(--muted)',
             cursor: 'pointer', fontFamily: 'inherit',
           }}
-        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="daily_log" size={14} /> لیست</span></button>
+        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> لیست</span></button>
         <button
           type="button"
           onClick={() => setShowTimeline(true)}
@@ -156,7 +157,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
             color: showTimeline ? 'var(--accent)' : 'var(--muted)',
             cursor: 'pointer', fontFamily: 'inherit',
           }}
-        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={14} /> Timeline</span></button>
+        ><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> Timeline</span></button>
       </div>
 
       {showTimeline ? (
@@ -201,7 +202,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 11, color: 'var(--muted)' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={14} /> <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b>/{fmt.count(f.initialCount)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b>/{fmt.count(f.initialCount)}</span>
                   {f.sexRatio !== '—' && (
                     <span title="نسبت خروس به مرغ">♂️♀️ <b style={{ color: 'var(--text)' }}>{f.sexRatio}</b></span>
                   )}
@@ -215,9 +216,9 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                       ♀️ {fmtPerBird(f.profitPerFemale)}
                     </span>
                   )}
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={13} /> {fmt.count(f.ageDays)} روز</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cash" size={13} /> {fmtMoney(f.cost)}</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="profit_trend" size={13} /> {fmtMoney(f.revenue)}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(f.ageDays)} روز</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> {fmtMoney(f.cost)}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="profit_trend" size={UI_TOKENS.icon.inlineHint} /> {fmtMoney(f.revenue)}</span>
                   <span style={{ color: fTone, fontWeight: 700 }}>{f.profit >= 0 ? '+' : ''}{fmtMoney(f.profit)}</span>
                 </div>
               </div>

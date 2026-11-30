@@ -6,6 +6,7 @@ import { toFa } from '../../shr/utils/fa';
 import SettingsGroup from './SettingsGroup';
 import { ToggleRow, ColorBtn } from './helpers';
 import { showToast } from '../../cor/store/toast';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function AppearanceTab() {
   const fmt = useFormat();
@@ -149,7 +150,7 @@ export default function AppearanceTab() {
                 color: i === 0 ? 'var(--accent)' : 'var(--dim)',
                 fontWeight: i === 0 ? 600 : 400
               }}>
-                <OptionIcon icon={m ? m.icon : undefined} prefer="svg" size={18} />
+                <OptionIcon icon={m ? m.icon : undefined} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
                 <span style={{ fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
                   {m ? m.name : '—'}
                 </span>

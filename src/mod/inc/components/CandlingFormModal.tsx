@@ -15,6 +15,7 @@ import DatePicker from '../../../shr/components/DatePicker';
 import CandlingEntryRow, { type EntryData } from './CandlingEntryRow';
 import type { CandlingLike, AvailableBase } from '../api/calc';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface AvailableEntry {
   id: string;
@@ -95,7 +96,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="calendar" size={14} />
+        <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
         {' '}زمان‌بندی
       </SectionTitle>
 
@@ -108,7 +109,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           color: 'var(--accent)', fontWeight: 700,
           display: 'flex', justifyContent: 'space-between',
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={21} /> {firstSelectedBirdName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={UI_TOKENS.icon.sectionHeader} /> {firstSelectedBirdName}</span>
           <span>مدت {fmt.day(profile.totalDays)} روز • قفل {fmt.day(profile.lockdownDay)}</span>
         </div>
       ) : null}
@@ -132,7 +133,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       </Grid2>
 
       <SectionTitle>
-        <OptionIcon icon="inventory" size={14} />
+        <OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 

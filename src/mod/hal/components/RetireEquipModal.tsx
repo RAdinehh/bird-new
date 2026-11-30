@@ -15,6 +15,7 @@ import { toFa, toEn } from '../../../shr/utils/fa';
 import { getUnitLabel } from '../_typedLabels';
 import { useCtc } from '../../ctc/store';
 import type { Equipment, SaleInfo } from '../store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -81,7 +82,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
     <Modal
       open={open}
       onClose={handleClose}
-      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={18} /><span>خروج تجهیز: {equipment.name}</span></span>}
+      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.fieldControl} /><span>خروج تجهیز: {equipment.name}</span></span>}
       footer={
         <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
           <Btn
@@ -107,7 +108,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
             style={{ flex: 1 }}
             disabled={!canSave}
           >
-            {reason === 'scrap' ? 'تایید اسقاط' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_sales" size={15} /><span>ثبت فروش</span></span>}
+            {reason === 'scrap' ? 'تایید اسقاط' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_sales" size={UI_TOKENS.icon.inlineHint} /><span>ثبت فروش</span></span>}
           </Btn>
           <Btn onClick={handleClose} style={{ flex: 1 }}>لغو</Btn>
         </div>

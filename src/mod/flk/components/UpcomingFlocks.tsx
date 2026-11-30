@@ -12,6 +12,7 @@ import { DEFAULT_LAYING_START, getAgeDays, getLayingStartDay } from '../store';
 import type { Flock } from '../store';
 import type { TabId } from '../types-flocks';
 import type { useBreedStandard } from '../../../shr/hooks/useBreedStandard';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type BreedStd = ReturnType<typeof useBreedStandard>;
 type Fmt = ReturnType<typeof useFormat>;
@@ -91,7 +92,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
     }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-        <OptionIcon icon="expiring_soon" size={16} />
+        <OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.inlineHint} />
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)', flex: 1 }}>
           نزدیک به شروع تخم‌گذاری
         </span>

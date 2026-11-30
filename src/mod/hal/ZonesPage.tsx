@@ -28,6 +28,7 @@ import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function ZonesPage({ active = true }: { active?: boolean } = {}) {
   const fmt = useFormat();
@@ -361,7 +362,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
             fontWeight: 600,
             lineHeight: 1.7,
           }}>
-            <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={14} /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
+            <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
             {offenders.map(o => (
               <div key={o.hall.name}>
                 · سالن <b>{o.hall.name}</b>: ظرفیت {fmt.count(o.hall.capacity || 0)} — بخش‌ها {fmt.count(o.sum)}

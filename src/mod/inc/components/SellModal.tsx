@@ -10,6 +10,7 @@ import {
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface SellForm {
   buyerId: string;
@@ -98,7 +99,7 @@ export default function SellModal(props: SellModalProps) {
           borderRadius: 'var(--r-sm)',
           fontWeight: 700,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={21} /> جمع کل:</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} /> جمع کل:</span>
           <span>{fmt.money(total)}</span>
         </div>
       )}

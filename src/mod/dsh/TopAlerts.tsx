@@ -7,6 +7,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useState } from 'react';
 import { toFa } from '../../shr/utils/fa';
 import { remaining } from '../tra/store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   aggregatedAlerts: any[];
@@ -48,7 +49,7 @@ export default function TopAlerts({
                   fontWeight: 700,
                   color: 'var(--danger)',
                 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_critical" size={21} /><span>هشدارهای فوری</span></span> ({fmt.count(aggregatedAlerts.length)})
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_critical" size={UI_TOKENS.icon.sectionHeader} /><span>هشدارهای فوری</span></span> ({fmt.count(aggregatedAlerts.length)})
                 </div>
                 <div style={{ padding: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {aggregatedAlerts.map((a, i) => (
@@ -66,7 +67,7 @@ export default function TopAlerts({
                         fontSize: 'var(--fs-sm)',
                       }}
                     >
-                      <span style={{ color: `var(--${a.tone})`, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={a.icon} size={15} /><span>{a.label}</span></span>
+                      <span style={{ color: `var(--${a.tone})`, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={a.icon} size={UI_TOKENS.icon.inlineHint} /><span>{a.label}</span></span>
                       <span style={{ fontWeight: 700, color: `var(--${a.tone})` }}>
                         {fmt.count(a.count)}
                       </span>
@@ -76,11 +77,11 @@ export default function TopAlerts({
               </div>
             )}
 
-            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={16} /><span>سررسیدهای نزدیک</span></span> */}
+            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={UI_TOKENS.icon.inlineHint} /><span>سررسیدهای نزدیک</span></span> */}
             {upcomingDues.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={21} /><span>سررسیدهای نزدیک ({fmt.count(upcomingDues.length)})</span></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="reminder" size={UI_TOKENS.icon.sectionHeader} /><span>سررسیدهای نزدیک ({fmt.count(upcomingDues.length)})</span></span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {upcomingDues.map(({ inv, days }) => {
@@ -118,11 +119,11 @@ export default function TopAlerts({
               </div>
             )}
 
-            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="bank_check" size={16} /><span>چک‌های در جریان</span></span> */}
+            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="bank_check" size={UI_TOKENS.icon.inlineHint} /><span>چک‌های در جریان</span></span> */}
             {pendingChecks.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="pay_check" size={21} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.sectionHeader} /> چک‌های در جریان ({fmt.count(pendingChecks.length)})</span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {pendingChecks.map(({ inv, pay }) => {
@@ -164,7 +165,7 @@ export default function TopAlerts({
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--r-lg)'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><OptionIcon icon="chicken" size={44} /></div>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><OptionIcon icon="chicken" size={UI_TOKENS.icon.heroEmpty} /></div>
                 <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, marginBottom: 8 }}>خوش آمدید</div>
                 <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.8, maxWidth: 300, margin: '0 auto' }}>
                   برای شروع، ابتدا پرنده و نژاد را تعریف کنید، سپس سالن و گله را بسازید و از انبار و ثبت روزانه استفاده کنید.

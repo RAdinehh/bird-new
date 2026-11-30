@@ -15,6 +15,7 @@ import { CATEGORY_DEFAULTS, UNIT_LABEL, CATEGORY_ICON, CATEGORY_LABEL, type Item
 import { ToggleChip } from '../../../shr/components/itemFormHelpers';
 import { VET_METHOD_OPTIONS } from '../../../shr/constants/vetMethods';
 import HerbalForm from '../../../shr/components/HerbalForm';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface ItemsFormModalProps {
   open: boolean;
@@ -167,7 +168,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 </div>
                 {/* کادر هوشمند پیش‌نمایش */}
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={14} /> ۱ {su.name || 'واحد فرعی'} = {su.factor || '؟'} {(UNIT_LABEL as any)[form.unit] || ''}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> ۱ {su.name || 'واحد فرعی'} = {su.factor || '؟'} {(UNIT_LABEL as any)[form.unit] || ''}</span>
                 </div>
               </div>
             ))}
@@ -251,7 +252,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             )}
             {isMedicine && (
               <>
-                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={16} /> اطلاعات مصرف</span></SectionTitle>
+                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={UI_TOKENS.icon.inlineHint} /> اطلاعات مصرف</span></SectionTitle>
                 <Field label="نوع مصرف">
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {VET_METHOD_OPTIONS.map(o => (
@@ -305,14 +306,14 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
 
         {form.category === 'herbal' && (
         <div style={{ marginTop: 12, marginBottom: 12 }}>
-          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="herbal" size={16} /> اطلاعات گیاهی (طب سنتی)</span></SectionTitle>
+          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="herbal" size={UI_TOKENS.icon.inlineHint} /> اطلاعات گیاهی (طب سنتی)</span></SectionTitle>
           <HerbalForm item={form} updateItem={(patch: any) => setForm({ ...form, ...patch })} />
         </div>
       )}
 
       {form.category === 'feed' && (
           <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={16} /> ترکیبات تغذیه‌ای</span></SectionTitle>
+            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> ترکیبات تغذیه‌ای</span></SectionTitle>
             <Grid2>
               <Field label="نوع دان">
                 <SmartSelect
@@ -392,7 +393,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
 
         {form.category === 'equipment' && (
           <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={16} /> اطلاعات تجهیزات</span></SectionTitle>
+            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} /> اطلاعات تجهیزات</span></SectionTitle>
             <Grid2>
               <Field label="تاریخ خرید">
                 <DatePicker value={form.purchaseDate} onChange={v => setForm({ ...form, purchaseDate: v })} />

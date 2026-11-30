@@ -20,6 +20,7 @@ import StorageDebugTab from './StorageDebugTab';
 import StorageBenchTab from './StorageBenchTab';
 import ArchiveSeedTab from './ArchiveSeedTab';
 import SettingsGroup from './SettingsGroup';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 type TabId =
   | 'account'
@@ -188,7 +189,7 @@ export default function Set() {
                     gap: 4,
                   }}
                 >
-                  <span aria-hidden="true">{t.icon ? <OptionIcon icon={t.icon} prefer="svg" size={16} /> : null}</span>
+                  <span aria-hidden="true">{t.icon ? <OptionIcon icon={t.icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} /> : null}</span>
                   <span>{t.label}</span>
                   {active && (
                     <div style={{

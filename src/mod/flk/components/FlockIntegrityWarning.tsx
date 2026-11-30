@@ -10,6 +10,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   form: any;
@@ -40,13 +41,13 @@ export default function FlockIntegrityWarning({ form, setForm }: Props) {
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600, lineHeight: 1.7, marginTop: 4 }}>
         {mf > cc ? (
           <>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> نر</span> ({fmt.count(m)}) + ماده ({fmt.count(f)}) = {fmt.count(mf)} بیشتر از تعداد فعلی ({fmt.count(cc)}) است
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> نر</span> ({fmt.count(m)}) + ماده ({fmt.count(f)}) = {fmt.count(mf)} بیشتر از تعداد فعلی ({fmt.count(cc)}) است
             {' '}
             — ابتدا نر یا ماده را کاهش دهید
           </>
         ) : (
           <>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> جمع</span> (نر {fmt.count(m)} + ماده {fmt.count(f)} + نامشخص {fmt.count(u)}) = {fmt.count(sum)} — باید با تعداد فعلی ({fmt.count(cc)}) برابر باشد
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> جمع</span> (نر {fmt.count(m)} + ماده {fmt.count(f)} + نامشخص {fmt.count(u)}) = {fmt.count(sum)} — باید با تعداد فعلی ({fmt.count(cc)}) برابر باشد
             {canAutoFix && (
               <>
                 {' '}

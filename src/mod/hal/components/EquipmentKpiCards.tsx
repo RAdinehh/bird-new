@@ -7,6 +7,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   total: number;
@@ -44,7 +45,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
           background: soft, color,
           overflow: 'hidden',
           flexShrink: 0,
-        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={16} /> : icon}</span>
+        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.inlineHint} /> : icon}</span>
         <span style={{
           fontSize: 'var(--fs-2xs)',
           opacity: 0.9,

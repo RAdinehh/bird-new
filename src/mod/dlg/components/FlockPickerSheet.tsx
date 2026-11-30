@@ -13,6 +13,7 @@ import { toFa } from '../../../shr/utils/fa';
 import { useBrd } from '../../brd/store';
 import { getAgeDays, type Flock } from '../../flk/store';
 import type { DailyLog } from '../store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const TYPE_LABEL: Record<string, { icon: string; label: string }> = {
   layer:   { icon: 'farm_layer', label: 'تخم‌گذار' },
@@ -65,7 +66,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
         )}
         {items.length === 0 && (
           <div style={{ padding: '24px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <OptionIcon icon="chicken" size={28} />
+            <OptionIcon icon="chicken" size={UI_TOKENS.icon.kpiCard} />
             <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
               هنوز گله فعالی ثبت نشده است
             </div>

@@ -15,6 +15,7 @@ import { useCtc } from '../../ctc/store';
 import { toastMsg } from '../../../cor/store/toast';
 import { logAction } from '../../../cor/logger/auditLog';
 import type { DeletedDealSnapshot } from '../types';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -124,7 +125,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                 {/* ردیف ۱: تیتر + بج */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <OptionIcon icon={typeEmoji} size={18} />
+                    <OptionIcon icon={typeEmoji} size={UI_TOKENS.icon.fieldControl} />
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
                       {partyName} — {typeLabel}
                     </div>

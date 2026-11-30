@@ -4,6 +4,7 @@ import { Btn, Field, Input, Modal, ErrorBox } from '../../../../shr/components/u
 import { DEFAULT_STANDARDS, type BirdStandard } from '../index';
 import { DEFAULT_SPECIES } from '../../../brd/species';
 import { Select } from '../../../../shr/components/ui/Select';
+import { UI_TOKENS } from '../../../../shr/ui/uiTokens';
 
 export function AddBirdModal({
   open, onClose, existingCustom, customSpecies = [], onAdd,
@@ -106,7 +107,7 @@ export function AddBirdModal({
         color: 'var(--muted)',
         lineHeight: 1.8,
       }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={14} /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
       </div>
       <ErrorBox>{err}</ErrorBox>
     </Modal>

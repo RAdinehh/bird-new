@@ -20,6 +20,7 @@ import { showConfirmAsync } from '../../../cor/store/dialog';
 import { logAction } from '../../../cor/logger/auditLog';
 import { Row } from '../../../shr/components/ui';
 import HelpBanner from '../../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type TabId = 'active' | 'history';
 
@@ -100,9 +101,9 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
 
       {tab === 'active' && counts.total > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-          <CountBox label="بحرانی" count={counts.critical} color="danger" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'critical')} size={18} />} />
-          <CountBox label="مهم" count={counts.important} color="warn" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'important')} size={18} />} />
-          <CountBox label="اطلاعی" count={counts.info} color="info" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'info')} size={18} />} />
+          <CountBox label="بحرانی" count={counts.critical} color="danger" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'critical')} size={UI_TOKENS.icon.fieldControl} />} />
+          <CountBox label="مهم" count={counts.important} color="warn" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'important')} size={UI_TOKENS.icon.fieldControl} />} />
+          <CountBox label="اطلاعی" count={counts.info} color="info" icon={<OptionIcon icon={resolveCategoryIconKey('alert', 'info')} size={UI_TOKENS.icon.fieldControl} />} />
         </div>
       )}
 
@@ -122,14 +123,14 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
       />
 
       <div style={{ display: 'flex', gap: 6 }}>
-        <Btn full onClick={handleRefresh}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={16} /> بررسی مجدد</span></Btn>
+        <Btn full onClick={handleRefresh}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={UI_TOKENS.icon.inlineHint} /> بررسی مجدد</span></Btn>
         {tab === 'history' && alerts.length > 0 && (
           <Btn variant="danger" onClick={async () => {
             const ok = await showConfirmAsync('پاک‌سازی همه‌ی تاریخچه', 'تمام هشدارهای بسته‌شده حذف می‌شوند.\nاین عمل قابل بازگشت نیست.', { danger: true, confirmText: 'همه را پاک کن' });
             if (!ok) return;
             clearAll();
             toastMsg.info('تاریخچه پاک شد');
-          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="waste" size={16} /> پاک‌سازی</span></Btn>
+          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /> پاک‌سازی</span></Btn>
         )}
       </div>
 

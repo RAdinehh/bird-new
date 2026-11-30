@@ -4,6 +4,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
  */
 import type { CSSProperties } from 'react';
 import { CATEGORY_ICON, CATEGORY_LABEL, formatSize, type DocFile } from './store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPreview: () => void; onDelete: () => void }) {
   const isImg = file.category === 'image';
@@ -39,7 +40,7 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <OptionIcon icon={CATEGORY_ICON[file.category]} size={36} />
+          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.galleryCard} />
         )}
       </button>
       <div style={{ padding: 'var(--pad-normal)', flex: 1 }}>
@@ -54,8 +55,8 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)}
         </div>
         <div style={{ display: 'flex', gap: 4, marginTop: 6 }}>
-          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="candling" size={16} /></button>
-          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={16} /></button>
+          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /></button>
         </div>
       </div>
     </div>
@@ -98,7 +99,7 @@ export function ListCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <OptionIcon icon={CATEGORY_ICON[file.category]} size={24} />
+          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.modalOption} />
         )}
       </button>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -113,7 +114,7 @@ export function ListCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)} • {CATEGORY_LABEL[file.category]}
         </div>
       </div>
-      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={16} /></button>
+      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /></button>
     </div>
   );
 }

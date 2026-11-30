@@ -11,6 +11,7 @@ import { showConfirmAsync } from '../../../cor/store/dialog';
 import { useFlk, getAgeDays, type Flock } from '../store';
 import { useBrd } from '../../brd/store';
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const _KIND_LBL: Record<string, string> = { chicken: 'مرغ', duck: 'اردک', turkey: 'بوقلمون', quail: 'بلدرچین', goose: 'غاز' };
 const _TYPE_LBL: Record<string, string> = { layer: 'تخم‌گذار', broiler: 'گوشتی', breeder: 'مادر' };
@@ -269,7 +270,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
             )}
             {enabled && !isValid && (
               <div style={{ marginTop: 6, padding: 'var(--pad-tight)', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={14} /> حداقل ۲ گله برای ادغام لازم است</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> حداقل ۲ گله برای ادغام لازم است</span>
               </div>
             )}
           </div>

@@ -7,6 +7,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { SectionTitle, KpiCard, MiniStat, MiniEmpty } from './cards';
 import { LineChart } from '../../shr/components/Charts';
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   survivalRate: number;
@@ -111,7 +112,7 @@ export default function AnalyticsCards({
                     gap: 8,
                   }}>
                     <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={21} /><span>روند تخم‌گذاری</span></span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} /><span>روند تخم‌گذاری</span></span>
                     </div>
                     <div style={{ display: 'flex', gap: 3 }}>
                       {([7, 30, 90] as const).map(d => (
@@ -264,7 +265,7 @@ export default function AnalyticsCards({
                     }}
                   >
                     <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--accent)', fontWeight: 700 }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="cash" size={15} /><span>طلب از مشتریان</span></span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /><span>طلب از مشتریان</span></span>
                     </span>
                     <span style={{ fontSize: 'var(--fs-md)', color: 'var(--accent)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                       {fmt.money(receivables)}

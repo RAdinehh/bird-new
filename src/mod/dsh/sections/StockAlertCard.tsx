@@ -5,6 +5,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   stockAlerts: number;
@@ -30,7 +31,7 @@ export default function StockAlertCard({ stockAlerts, nav }: Props) {
                 }}
               >
                 <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 700 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="inventory" size={16} /><span>هشدار انبار</span></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /><span>هشدار انبار</span></span>
                 </span>
                 <span style={{ fontSize: 'var(--fs-md)', color: 'var(--warn)', fontWeight: 700 }}>
                   {fmt.count(stockAlerts)} قلم

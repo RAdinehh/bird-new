@@ -10,6 +10,7 @@ import { useWhs } from '../whs/store';
 import { useHal } from '../hal/store';
 import { SectionTitle, KpiCard, MiniStat, MiniEmpty } from './cards';
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   nav: (p: string) => void;
@@ -107,7 +108,7 @@ export default function EquipmentCard({ nav }: Props) {
           color: 'var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={21} /> {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید</span>
         </div>
       )}
 
@@ -117,14 +118,14 @@ export default function EquipmentCard({ nav }: Props) {
           color: 'var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="expiring_soon" size={21} /><span>{fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.sectionHeader} /><span>{fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)</span></span>
         </div>
       )}
 
       {hallRows.length > 0 && (
         <div style={{ marginTop: 10, background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', padding: '8px 10px' }}>
           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="hall" size={21} /><span>تفکیک بر اساس سالن</span></span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="hall" size={UI_TOKENS.icon.sectionHeader} /><span>تفکیک بر اساس سالن</span></span>
           </div>
           {hallRows.map(row => {
             const hall = row.id === '__none__' ? null : halls.find(h => h.id === row.id);

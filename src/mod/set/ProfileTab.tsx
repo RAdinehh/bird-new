@@ -7,11 +7,12 @@ import { parseFaNum } from '../../shr/utils/fa';
 import SettingsGroup from './SettingsGroup';
 import { ToggleRow } from './helpers';
 import PinSetupModal from '../../shr/components/PinSetupModal';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 function Lbl({ icon, text }: { icon: string; text: string }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-      <OptionIcon icon={icon} prefer="svg" size={15} />
+      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
       <span>{text}</span>
     </span>
   );

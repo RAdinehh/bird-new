@@ -15,6 +15,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 import { DEFAULT_SPECIES, type Species } from './species';
 import { useSet } from '../set/store';
 import { getMasterPath } from './data-ownership';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface BirdPresetPick {
   name: string;
@@ -116,7 +117,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={37} /></div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → پیکربندی → استانداردها

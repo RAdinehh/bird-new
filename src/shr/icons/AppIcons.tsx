@@ -1,5 +1,5 @@
 import React from 'react';
-import { ICON_ASSET_HASHES } from './iconManifest';
+import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
 
 export const ICON_KEYS = [
   'hall', 'zone',
@@ -84,7 +84,8 @@ export function normalizeIconKey(name?: string): AppIconKey {
 // تابع پیدا کردن مسیر آیکون‌های تایید شده‌ی اپلی در پروژه
 export function getAppIconPath(key: AppIconKey): string {
   const ver = ICON_ASSET_HASHES[key] ?? String(ICON_ASSET_VERSION);
-  return '/assets/emojis/' + key + '.svg?v=' + ver;
+  const fileName = ICON_ASSET_FILES[key] ?? (key + '.svg');
+  return '/assets/emojis/' + fileName + '?v=' + ver;
 }
 
 // کامپوننت هوشمند برای نمایش ایموجی‌های جدید با سایز استاندارد و مقاوم در برابر خطای لود

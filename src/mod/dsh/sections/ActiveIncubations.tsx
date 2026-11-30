@@ -7,6 +7,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import { daysToHatch, isLockdown, isHatchWindow } from '../../inc/store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   activeEntries: any[];
@@ -24,7 +25,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 4px 8px' }}>
                   <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="incubator" size={16} /><span>جوجه‌کشی فعال</span></span> ({fmt.count(activeEntries.length)})
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="incubator" size={UI_TOKENS.icon.inlineHint} /><span>جوجه‌کشی فعال</span></span> ({fmt.count(activeEntries.length)})
                   </span>
                   <span onClick={() => nav('/inc')} style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', cursor: 'pointer' }}>
                     مشاهده ←
@@ -58,7 +59,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                           background: window ? 'var(--purple-soft)' : locked ? 'var(--warn-soft)' : 'var(--accent-soft)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontSize: 'var(--fs-md)', flexShrink: 0
-                        }}><OptionIcon icon="fertile_egg" size={22} /></div>
+                        }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.sectionHeader} /></div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{
                             fontSize: 'var(--fs-sm)', fontWeight: 600,
@@ -67,7 +68,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                             {fmt.count(e.count || 0)} تخم — {bird?.name || '—'}
                           </div>
                           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>
-                            {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={14} /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={14} /> قرنطینه هچ</span> : fmt.day(days) + ' روز مانده'}
+                            {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> قرنطینه هچ</span> : fmt.day(days) + ' روز مانده'}
                           </div>
                         </div>
                         {window ? <Tag tone="purple">هچ</Tag> : locked ? <Tag tone="amber">قفل</Tag> : <Tag tone="blue">{fmt.day(days)} روز</Tag>}

@@ -6,6 +6,7 @@ import { showConfirmAsync } from '../../cor/store/dialog';
 import { toFa } from '../../shr/utils/fa';
 import { useHal } from '../hal/store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 const KEY_LABELS: Record<string, string> = {
   'hal.equip.type.ventilation': 'تجهیزات → تهویه',
@@ -37,7 +38,7 @@ export default function HiddenOptionsTab() {
     return (
       <PageContainer>
         <Empty
-          icon={<OptionIcon icon="archive_box" size={28} />}
+          icon={<OptionIcon icon="archive_box" size={UI_TOKENS.icon.kpiCard} />}
           title="چیزی مخفی نشده"
           desc="وقتی آیتم سفارشی رو حذف کنی، اینجا نگه‌داری می‌شه تا بتونی برگردونی."
         />
@@ -92,7 +93,7 @@ export default function HiddenOptionsTab() {
                   background: 'var(--input-bg)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 20, flexShrink: 0, opacity: .6,
-                }}><OptionIcon icon={o.icon || 'inventory'} prefer="svg" size={20} /></span>
+                }}><OptionIcon icon={o.icon || 'inventory'} prefer="svg" size={UI_TOKENS.icon.fieldControl} /></span>
                 <span style={{ flex: 1, fontWeight: 600 }}>{o.name}</span>
                 {usageCheck(o.name) > 0 && (
                   <span style={{

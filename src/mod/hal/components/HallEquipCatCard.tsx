@@ -8,6 +8,7 @@ import { CATEGORY_COLORS } from '../../../shr/icons/equipment';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { getCategoryLabel, getCategorySoft } from '../_typedLabels';
 import { toFa } from '../../../shr/utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const TONE_COLOR: Record<string, string> = {
   'ok': 'var(--accent)',
@@ -62,7 +63,7 @@ export default function HallEquipCatCard({ cat, count, tone, pct, onClick }: Pro
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: soft, color, flexShrink: 0,
         }}>
-          <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={16} />
+          <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.inlineHint} />
         </span>
         <span style={{
           flex: 1,

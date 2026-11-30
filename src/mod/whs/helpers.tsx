@@ -8,6 +8,7 @@ import type { ReactNode, CSSProperties } from 'react';
 import { Tag } from '../../shr/components/ui';
 import { toFa } from '../../shr/utils/fa';
 import { CATEGORY_ICON, type Item } from './store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 export { Row } from '../../shr/components/ui';
 
 
@@ -35,7 +36,7 @@ export function WarningGroup({ title, icon, color, items, renderLine }: {
         borderBottom: '1px solid var(--border)',
         display: 'flex', alignItems: 'center', gap: 10
       }}>
-        <OptionIcon icon={icon} size={20} />
+        <OptionIcon icon={icon} size={UI_TOKENS.icon.fieldControl} />
         <div style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700 }}>{title}</div>
         <Tag tone={tone}>{getGlobalFormat().count(items.length)}</Tag>
       </div>
@@ -49,7 +50,7 @@ export function WarningGroup({ title, icon, color, items, renderLine }: {
             borderBottom: '1px solid var(--border)'
           }}
         >
-          <OptionIcon icon={it.icon || getWhsItemIcon(it.name, it.category, CATEGORY_ICON[it.category])} size={22} />
+          <OptionIcon icon={it.icon || getWhsItemIcon(it.name, it.category, CATEGORY_ICON[it.category])} size={UI_TOKENS.icon.sectionHeader} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
               fontSize: 'var(--fs-sm)', fontWeight: 600,

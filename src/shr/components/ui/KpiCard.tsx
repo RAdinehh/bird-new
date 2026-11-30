@@ -2,6 +2,7 @@ import { getGlobalFormat } from '../../units/useFormat';
 import React from 'react';
 import { OptionIcon } from '../OptionIcon';
 import { toFa } from '../../utils/fa';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export type KpiTone = 'accent' | 'warn' | 'danger' | 'info' | 'purple';
 
@@ -43,7 +44,7 @@ export function KpiCard({
         alignItems: 'center', justifyContent: 'center',
         gap: 4, textAlign: 'center', minHeight: 118,
       }}>
-        <OptionIcon icon={icon} size={26} style={{ marginBottom: 2 }} />
+        <OptionIcon icon={icon} size={UI_TOKENS.icon.kpiCard} style={{ marginBottom: 2 }} />
         <div style={{ fontSize: 'var(--fs-xs)', color: c.fg, fontWeight: 700 }}>{label}</div>
         <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>{displayValue}</div>
         {sub && <div style={{ fontSize: '10px', color: 'var(--muted)', lineHeight: 1.3 }}>{sub}</div>}
@@ -64,7 +65,7 @@ export function KpiCard({
         width: 30, height: 30, borderRadius: 9, background: c.bg,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 16, lineHeight: 1, flexShrink: 0,
-      }}><OptionIcon icon={icon} size={24} /></div>
+      }}><OptionIcon icon={icon} size={UI_TOKENS.icon.modalOption} /></div>
       <div style={{
         fontSize: 11, color: 'var(--muted)', fontWeight: 600,
         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',

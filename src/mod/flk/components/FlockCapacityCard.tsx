@@ -6,6 +6,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import type { HallCapacityResult, ZoneBreakdown } from '../api/hallCapacity';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   hallCapacity: HallCapacityResult | null | undefined;
@@ -57,7 +58,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
             const isOccupied = z.used > 0 || z.isCurrent;
             return (
               <div key={z.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', fontWeight: z.isCurrent ? 700 : 500 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall_zones" size={13} /> {z.name}{isOccupied ? ' (اشغال)' : ''}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall_zones" size={UI_TOKENS.icon.inlineHint} /> {z.name}{isOccupied ? ' (اشغال)' : ''}</span>
                 <span style={{ display: 'flex', gap: 'var(--sp-3)', flexShrink: 0 }}>
                   {z.used > 0 ? (
                     <>

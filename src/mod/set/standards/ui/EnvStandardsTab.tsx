@@ -24,6 +24,7 @@ function detectKind(name: string): string {
 }
 import { useFormat } from '../../../../shr/units/useFormat';
 import ImportExportPanel from './ImportExportPanel';
+import { UI_TOKENS } from '../../../../shr/ui/uiTokens';
 
 // ═══ کارت نژاد — ۲ ستونه جمع‌وجور ═══
 function BreedCard({
@@ -62,7 +63,7 @@ function BreedCard({
         color: '#fff',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 12, flexShrink: 0,
-      }}>{isNative ? <OptionIcon icon="iran" size={14} /> : <OptionIcon icon="breed" size={14} />}</span>
+      }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon="breed" size={UI_TOKENS.icon.inlineHint} />}</span>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
@@ -259,7 +260,7 @@ export default function EnvStandardsTab() {
           background: 'var(--input-bg)',
           borderRadius: 'var(--r-md)',
         }}>
-          <div style={{ marginBottom: 8 }}><OptionIcon icon="chicken" size={34} /></div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="chicken" size={UI_TOKENS.icon.galleryCard} /></div>
           <div style={{ fontWeight: 700, color: 'var(--text)' }}>هنوز گله فعالی ندارید</div>
           <div style={{ fontSize: 'var(--fs-xs)', marginTop: 4 }}>
             ابتدا در ماژول «گله» یک گله بسازید

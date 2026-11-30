@@ -9,6 +9,7 @@ import { Btn, BtnRow, Field, Grid2, Modal, NumField, Select, Textarea, ErrorBox 
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import type { EggDiscard, EggDiscardType, EggDiscardReason } from '../store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -123,7 +124,7 @@ export default function DiscardFormModal(props: Props) {
           color: 'var(--warn)',
           fontWeight: 600,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={15} /> {num(form.count)} تخم {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {num(form.count)} تخم {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
         </div>
       )}
 

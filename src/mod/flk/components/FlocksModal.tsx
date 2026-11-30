@@ -28,6 +28,7 @@ import FlockCapacityCard from './FlockCapacityCard';
 import FlockIntegrityWarning from './FlockIntegrityWarning';
 import { SOURCE_LABEL, DEFAULT_LAYING_START, sexRatio, useFlk } from '../store';
 import { schedulesByType, getSchedule } from '../../cal/vaccineSchedules';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 import { todayJ, jalaliBounds, checkDateBounds } from '../api/flocksCalc';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import type { F } from '../types-flocks';
@@ -149,7 +150,7 @@ export default function FlocksModal(props: FlocksModalProps) {
       footer={
         <BtnRow>
           {form.id && form.status === 'archived' && onRestore && (
-            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={14} /> بازگردانی</span></Btn>
+            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} /> بازگردانی</span></Btn>
           )}
           {form.id && form.status !== 'archived' && onArchive && (
             <Btn onClick={onArchive}>آرشیو</Btn>
@@ -232,7 +233,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
             <SectionHeader icon="chicken" title="پرنده و نژاد" />
       <Grid2>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={12} /> پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
             value={form.birdId}
             onChange={v => !isSourceLinked && setForm(f => ({ ...f, birdId: v, breedId: '' }))}
@@ -246,7 +247,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             disabled={isSourceLinked}
           />
         </Field>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={12} /> نژاد</span> : "نژاد"} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> نژاد</span> : "نژاد"} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
           {form.breedKind === 'mixed' ? (
             <Input
               value={form.breedLabel || ''}
@@ -381,7 +382,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <Grid2>
         <Field
-          label={isSourceLinked ? <span>تعداد اولیه <OptionIcon icon="ui_privacy_lock" size={12} /></span> : 'تعداد اولیه'}
+          label={isSourceLinked ? <span>تعداد اولیه <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد اولیه'}
           required
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined}
           error={showError('initialCount')}

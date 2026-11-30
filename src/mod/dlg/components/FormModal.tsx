@@ -20,6 +20,7 @@ import EnvironmentSection from './EnvironmentSection';
 import FeedSection from './FeedSection';
 import EggsWeightSection from './EggsWeightSection';
 import HealthSection from './HealthSection';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface FormModalProps {
   open: boolean;
@@ -67,7 +68,7 @@ export default function FormModal(props: FormModalProps) {
       </Grid2>
 
       <Field
-          label={form.id ? <span>گله <OptionIcon icon="lock" size={12} /></span> : 'گله'}
+          label={form.id ? <span>گله <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'گله'}
           hint={form.id ? 'در حالت ویرایش امکان تغییر گله نیست' : undefined}
           required
           error={showError('flockId')}
@@ -87,10 +88,10 @@ export default function FormModal(props: FormModalProps) {
       </Field>
 
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={16} /> محیط و پرنده</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> محیط و پرنده</span></SectionTitle>
       <EnvironmentSection form={form} setForm={setForm} vErrors={vErrors} showError={showError} markTouched={markTouched} />
 
-      <SectionTitle><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="feed" size={16} /><span>تغذیه و آب</span></span></SectionTitle>
+      <SectionTitle><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /><span>تغذیه و آب</span></span></SectionTitle>
       <FeedSection form={form} setForm={setForm} vErrors={vErrors} showError={showError} markTouched={markTouched} />
 
       {isLayerType && !isFlockMature && selectedFlock && (
@@ -99,19 +100,19 @@ export default function FormModal(props: FormModalProps) {
 
       {isLayerFlock && (
         <>
-          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={16} /> تخم و وزن</span></SectionTitle>
+          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> تخم و وزن</span></SectionTitle>
           <EggsWeightSection form={form} setForm={setForm} vErrors={vErrors} flockAliveCount={flockAliveCount} showError={showError} markTouched={markTouched} />
         </>
       )}
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={16} /> سلامت</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={UI_TOKENS.icon.inlineHint} /> سلامت</span></SectionTitle>
       <HealthSection
         form={form} setForm={setForm} vErrors={vErrors}
         flockAliveCount={flockAliveCount}
         vaccineEnabled={vaccineEnabled}
         medicineEnabled={medicineEnabled} showError={showError} markTouched={markTouched} />
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="notes" size={16} /> یادداشت روز</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="notes" size={UI_TOKENS.icon.inlineHint} /> یادداشت روز</span></SectionTitle>
       <Field label="یادداشت">
         <Textarea
           rows={3}
