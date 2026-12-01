@@ -15,6 +15,7 @@ import { fillCapacityFromProfile, type DeviceCapacity } from '../store';
 import OvNumField from './OvNumField';
 import { toastMsg } from '../../../cor/store/toast';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface CapacityEditorProps {
   birds: { id: string; name: string }[];
@@ -270,7 +271,7 @@ function SectionHeader({ label, showReset, onReset }: { label: string; showReset
           background: 'none', border: 'none', color: 'var(--warn)',
           cursor: 'pointer', fontSize: 'var(--fs-xs)', fontFamily: 'inherit',
           fontWeight: 600, padding: 0,
-        }}>↩️ پیش‌فرض</button>
+        }}><AppIcon name="undo_reset" size="1em" style={{ marginLeft: 4 }} />پیش‌فرض</button>
       ) : null}
     </div>
   );

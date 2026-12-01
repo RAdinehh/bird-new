@@ -21,6 +21,7 @@ import { toEn, toFa } from '../../../shr/utils/fa';
 import { CATEGORY_LABELS, UNIT_LABELS_EQ, EQUIP_LABELS } from '../store';
 import { getEquipUnit } from '../equipUnits';
 import { getStdDefaultForType } from '../api/equipmentCalc';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface EquipmentFormModalProps {
   open: boolean;
@@ -63,7 +64,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش تجهیز' : 'افزودن تجهیز'}
         footer={<div style={{ display: "flex", gap: 'var(--sp-2)' }}><Btn variant="primary" onClick={save} style={{ flex: 1 }}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)} style={{ flex: 1 }}>{dt('action_cancel')}</Btn></div>}>
-        <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}>📍 محل نصب</div>
+        <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}><AppIcon name="zone" size="1em" style={{ marginLeft: 4 }} />محل نصب</div>
         <Grid2>
           <Field label={dt('hall')} required error={vErrors.hallId}>
             <SmartSelect
@@ -90,7 +91,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
         </Grid2>
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}>🏷 هویت</div>
+        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><AppIcon name="tag" size="1em" style={{ marginLeft: 4 }} />هویت</div>
         <Grid2>
           <Field label={dt('label_category')} required error={vErrors.category}>
             <SmartSelect
@@ -175,7 +176,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
           </Field>
         )}
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}>📊 مشخصات فنی</div>
+        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><AppIcon name="stats" size="1em" style={{ marginLeft: 4 }} />مشخصات فنی</div>
         {(() => {
           const def = getEquipUnit(form.type || 'other');
           const hasSec = !!def.secondary;

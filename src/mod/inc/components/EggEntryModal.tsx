@@ -27,6 +27,7 @@ import type { Bird } from '../../brd/store';
 import type { Flock } from '../../flk/store';
 import type { Person } from '../../ctc/store';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface EggEntryModalProps {
   open: boolean;
@@ -198,7 +199,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           <span>{editingRowId ? 'ویرایش ردیف انتخاب‌شده' : 'ردیف جدید'}</span>
         </div>
 
-        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}>🏠 منبع و طرف مقابل</div>
+        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}><AppIcon name="hall" size="1em" style={{ marginLeft: 4 }} />منبع و طرف مقابل</div>
 
         <Field label="نوع منبع" required>
           <SmartSelect
@@ -449,7 +450,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               const sh = parseFloat(toEn(currentRow.shippingCost).replace('٫', '.')) || 0;
               const total = (cnt * up) + sh;
               if (total > 0) {
-                return <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)', background: 'var(--input-bg)', color: 'var(--text)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}><span>💰 جمع ردیف:</span><span>{fmt.money(total)}</span></div>;
+                return <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)', background: 'var(--input-bg)', color: 'var(--text)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}><span><AppIcon name="cash" size="1em" style={{ marginLeft: 4 }} />جمع ردیف:</span><span>{fmt.money(total)}</span></div>;
               }
               return null;
             })()}

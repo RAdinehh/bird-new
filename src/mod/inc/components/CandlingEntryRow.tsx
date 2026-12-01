@@ -9,6 +9,7 @@ import { toFa, toEn } from '../../../shr/utils/fa';
 import { Field, Grid2, NumField, Select } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface EntryData {
   alive: string;
@@ -108,7 +109,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
         display: 'flex',
         justifyContent: 'space-between',
       }}>
-        <span>🎯 مبنای این کندلینگ:</span>
+        <span><AppIcon name="target" size="1em" style={{ marginLeft: 4 }} />مبنای این کندلینگ:</span>
         <span>{fmt.count(baseInfo.base)} تخم ({baseInfo.source})</span>
       </div>
 

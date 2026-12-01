@@ -9,6 +9,7 @@ import { Btn, BtnRow, Field, Grid2, Input, Modal, Select, ErrorBox } from '../..
 import { toFa } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface FlockForm {
   name: string;
@@ -57,7 +58,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      title="🐔 ساخت گله جدید"
+      title="ساخت گله جدید"
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={onCreate}>ساخت گله</Btn>

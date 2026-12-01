@@ -17,6 +17,7 @@ import HatchEntryRow, { type HatchRowData } from './HatchEntryRow';
 import type { EggEntry } from '../store';
 import type { Candling } from '../store';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface HatchFormModalProps {
   open: boolean;
@@ -238,7 +239,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           fontSize: 'var(--fs-xs)', color: 'var(--warn)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          ⬆️ اول «جوجه هچ‌شده» را وارد کن
+          <AppIcon name="profit_trend" size="1em" style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن
         </div>
       ) : (
         <>
@@ -261,10 +262,10 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
 
           <SectionHeader icon="scale" title="جنسیت و وزن" />
           <Grid2>
-            <Field label="♂ نر">
+            <Field label={<><AppIcon name="sex_male" size="1em" style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
               <NumField value={d.maleCount} onChange={ev => update({ maleCount: ev.target.value })} max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
             </Field>
-            <Field label="♀ ماده">
+            <Field label={<><AppIcon name="sex_female" size="1em" style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
               <NumField value={d.femaleCount} onChange={ev => update({ femaleCount: ev.target.value })} max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
@@ -277,7 +278,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
             </Field>
           </Grid2>
           <StatusBar
-            label={`♂ + ♀ + ?: ${fmt.count(genderUsed)} / ${fmt.count(hatchedNum)}`}
+            label={<><AppIcon name="sex_male" size="0.95em" /> + <AppIcon name="sex_female" size="0.95em" /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
             remaining={genderRem}
             ok={genderOk}
           />
@@ -291,7 +292,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
   );
 }
 
-function StatusBar({ label, remaining, ok }: { label: string; remaining: number; ok: boolean }) {
+function StatusBar({ label, remaining, ok }: { label: React.ReactNode; remaining: number; ok: boolean }) {
   const color = !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent)' : 'var(--text)';
   const bg = !ok ? 'var(--danger-soft)' : remaining === 0 ? 'var(--accent-soft)' : 'var(--input-bg)';
   const border = !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent-border)' : 'var(--border)';

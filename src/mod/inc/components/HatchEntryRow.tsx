@@ -9,6 +9,7 @@ import { toFa, toEn } from '../../../shr/utils/fa';
 import { Field, Grid2, NumField, Textarea } from '../../../shr/components/ui';
 import { calcCurrentFertile } from '../api/hatchCalc';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface HatchRowData {
   hatched: string;
@@ -237,9 +238,9 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
           }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.sectionHeader} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
             <span>
-              {ok && remaining > 0 && '⏳ ' + getGlobalFormat().count(remaining) + ' باقی'}
+              {ok && remaining > 0 && <><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />{getGlobalFormat().count(remaining)} باقی</>}
               {ok && remaining === 0 && 'کامل'}
-              {!ok && '🔴 ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی'}
+              {!ok && <><AppIcon name="alert_critical" size="1em" style={{ marginLeft: 4 }} />{getGlobalFormat().count(Math.abs(remaining))} اضافی</>}
             </span>
           </div>
 
@@ -253,7 +254,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
               fontSize: 'var(--fs-xs)', color: 'var(--warn)',
               fontWeight: 700, textAlign: 'center',
             }}>
-              ⬆️ اول «جوجه هچ‌شده» را وارد کن — سپس می‌توانی کیفیت، جنسیت و وزن را تکمیل کنی
+              <AppIcon name="profit_trend" size="1em" style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن — سپس می‌توانی کیفیت، جنسیت و وزن را تکمیل کنی
             </div>
           ) : (
             <>
@@ -278,12 +279,12 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
 
               <SectionLabel label="جنسیت (اختیاری)" />
               <Grid2>
-                <Field label="♂ نر">
+                <Field label={<><AppIcon name="sex_male" size="1em" style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
                   <NumField value={d.maleCount}
                     onChange={ev => onUpdate({ maleCount: ev.target.value })}
                     max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
                 </Field>
-                <Field label="♀ ماده">
+                <Field label={<><AppIcon name="sex_female" size="1em" style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
                   <NumField value={d.femaleCount}
                     onChange={ev => onUpdate({ femaleCount: ev.target.value })}
                     max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
@@ -302,7 +303,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 </Field>
               </Grid2>
               <ProgressBar
-                label={`♂ + ♀ + ?: ${fmt.count(genderUsed)} / ${fmt.count(hatchedNum)}`}
+                label={<><AppIcon name="sex_male" size="0.95em" /> + <AppIcon name="sex_female" size="0.95em" /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
                 remaining={genderRem}
                 ok={genderOk}
               />
@@ -357,7 +358,7 @@ function SectionLabel({ label, suffix }: { label: string; suffix?: string }) {
   );
 }
 
-function ProgressBar({ label, remaining, ok }: { label: string; remaining: number; ok: boolean }) {
+function ProgressBar({ label, remaining, ok }: { label: React.ReactNode; remaining: number; ok: boolean }) {
   const color = !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent)' : 'var(--text)';
   const bg = !ok ? 'var(--danger-soft)' : remaining === 0 ? 'var(--accent-soft)' : 'var(--input-bg)';
   const border = !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent-border)' : 'var(--border)';
@@ -371,7 +372,7 @@ function ProgressBar({ label, remaining, ok }: { label: string; remaining: numbe
       color,
       fontWeight: 700, textAlign: 'center',
     }}>
-      {label}{!ok ? ' ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? ' ✅ کامل' : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
+      {label}{!ok ? ' ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? <> <AppIcon name="status_active" size="0.95em" /> کامل</> : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
     </div>
   );
 }
