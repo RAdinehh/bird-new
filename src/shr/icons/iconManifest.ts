@@ -121,7 +121,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "breed_pigeon_native": "488a0b8a",
   "breed_pigeon_racing": "80c1ef6e",
   "breed_pigeon_strasser": "50d5afc2",
-  "breed_pigeon_texan": "eb355f3f",
+  "breed_pigeon_texan": "428fe805",
   "breed_pigeon_toughi": "210f08ce",
   "breed_plymouth_rock": "0fa91fc3",
   "breed_polish": "fcdef1b0",
