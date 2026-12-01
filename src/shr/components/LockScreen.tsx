@@ -200,7 +200,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
             {wipeStep === 0 && (
               <>
                 <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.9, marginBottom: 16, textAlign: 'center' }}>
-                  <b style={{ color: 'var(--danger)' }}>تمام داده ها</b> پاک می شوند:
+                  <b style={{ color: 'var(--danger)' }}>تمام داده ها</b> پاک می‌شوند:
                   <br/>
                   گله ها، معاملات، مخاطبین، تنظیمات و PIN.
                   <br/><br/>

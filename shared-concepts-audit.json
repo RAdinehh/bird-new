@@ -1,0 +1,7513 @@
+[
+  {
+    "text": "لغو",
+    "count": 68,
+    "modules": [
+      "cor",
+      "mod/alt",
+      "mod/brd",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سایر",
+    "count": 51,
+    "modules": [
+      "mod/alt",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "یادداشت",
+    "count": 51,
+    "modules": [
+      "mod/arc",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "حذف",
+    "count": 50,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "ذخیره",
+    "count": 26,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرنده",
+    "count": 77,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "گله",
+    "count": 64,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "۰۱۲۳۴۵۶۷۸۹",
+    "count": 52,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "توضیحات",
+    "count": 52,
+    "modules": [
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع",
+    "count": 25,
+    "modules": [
+      "mod/arc",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام",
+    "count": 51,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "فعال",
+    "count": 36,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تأیید حذف",
+    "count": 18,
+    "modules": [
+      "cor",
+      "mod/alt",
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "— انتخاب —",
+    "count": 75,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ",
+    "count": 66,
+    "modules": [
+      "mod/cal",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "روز",
+    "count": 57,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/egg",
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "بستن",
+    "count": 37,
+    "modules": [
+      "cor",
+      "mod/alt",
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/doc",
+      "mod/flk",
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "عدد",
+    "count": 186,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh",
+      "mod/egg",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد",
+    "count": 79,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سالن",
+    "count": 38,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/doc",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "آرشیو",
+    "count": 35,
+    "modules": [
+      "App.tsx",
+      "mod/arc",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم",
+    "count": 29,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/cal",
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم‌گذار",
+    "count": 28,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "گوشتی",
+    "count": 28,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مادر",
+    "count": 27,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "لغو انتخاب همه",
+    "count": 20,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "انتخاب همه",
+    "count": 20,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "برای انتخاب چندتایی، روی یک کارت نگه دارید",
+    "count": 18,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "از",
+    "count": 29,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "وضعیت",
+    "count": 24,
+    "modules": [
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "همه",
+    "count": 22,
+    "modules": [
+      "mod/arc",
+      "mod/cal",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انبار",
+    "count": 19,
+    "modules": [
+      "App.tsx",
+      "mod/alt",
+      "mod/arc",
+      "mod/doc",
+      "mod/dsh",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "بازگردانی ناموفق",
+    "count": 17,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "حذف گروهی",
+    "count": 16,
+    "modules": [
+      "mod/brd",
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/fed",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "ویرایش",
+    "count": 13,
+    "modules": [
+      "mod/cal",
+      "mod/ctc",
+      "mod/egg",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تلفات",
+    "count": 34,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/dlg",
+      "mod/flk",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "نژاد",
+    "count": 28,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "بازگردانی",
+    "count": 25,
+    "modules": [
+      "cor",
+      "mod/arc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت روزانه",
+    "count": 15,
+    "modules": [
+      "App.tsx",
+      "mod/cal",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/flk",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مورد",
+    "count": 15,
+    "modules": [
+      "mod/brd",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "هچ",
+    "count": 14,
+    "modules": [
+      "mod/arc",
+      "mod/brd",
+      "mod/cal",
+      "mod/dsh",
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تومان",
+    "count": 50,
+    "modules": [
+      "mod/ctc",
+      "mod/dsh",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "گرم",
+    "count": 35,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نامشخص",
+    "count": 34,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم نطفه‌دار",
+    "count": 28,
+    "modules": [
+      "mod/ctc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "دسته",
+    "count": 24,
+    "modules": [
+      "mod/alt",
+      "mod/fed",
+      "mod/hal",
+      "mod/rep",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تجهیزات",
+    "count": 24,
+    "modules": [
+      "mod/ctc",
+      "mod/dsh",
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم شکسته",
+    "count": 23,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/egg",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "فروش",
+    "count": 23,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "واکسن",
+    "count": 20,
+    "modules": [
+      "mod/cal",
+      "mod/dlg",
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "جوجه‌کشی",
+    "count": 19,
+    "modules": [
+      "App.tsx",
+      "mod/arc",
+      "mod/cal",
+      "mod/doc",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فروشنده",
+    "count": 17,
+    "modules": [
+      "mod/ctc",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "حذف شد",
+    "count": 15,
+    "modules": [
+      "cor",
+      "mod/brd",
+      "mod/egg",
+      "mod/fed",
+      "mod/hal",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "مالی",
+    "count": 14,
+    "modules": [
+      "mod/cal",
+      "mod/fed",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "گله‌ها",
+    "count": 10,
+    "modules": [
+      "App.tsx",
+      "mod/arc",
+      "mod/dsh",
+      "mod/flk",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرغ",
+    "count": 39,
+    "modules": [
+      "mod/brd",
+      "mod/fed",
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب تاریخ",
+    "count": 23,
+    "modules": [
+      "mod/alt",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ماده",
+    "count": 22,
+    "modules": [
+      "mod/dlg",
+      "mod/fed",
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مقدار",
+    "count": 22,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh",
+      "mod/flk",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "کیلوگرم",
+    "count": 22,
+    "modules": [
+      "mod/dlg",
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان",
+    "count": 21,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "اردک",
+    "count": 20,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دارو",
+    "count": 19,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/flk",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "بوقلمون",
+    "count": 19,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "غاز",
+    "count": 19,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "بلدرچین",
+    "count": 18,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شکسته",
+    "count": 18,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت",
+    "count": 17,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "امروز",
+    "count": 14,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "رطوبت",
+    "count": 14,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تهویه",
+    "count": 14,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شماره",
+    "count": 14,
+    "modules": [
+      "mod/ctc",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "معاملات",
+    "count": 12,
+    "modules": [
+      "App.tsx",
+      "mod/arc",
+      "mod/dsh",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "خرید",
+    "count": 12,
+    "modules": [
+      "mod/arc",
+      "mod/flk",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "لیتر",
+    "count": 12,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh",
+      "mod/hal",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب ساعت",
+    "count": 10,
+    "modules": [
+      "mod/cal",
+      "mod/dlg",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دلیل",
+    "count": 10,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/inc",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "منبع",
+    "count": 9,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ماهانه",
+    "count": 8,
+    "modules": [
+      "mod/ctc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دوره",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/rep",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "جمع کل",
+    "count": 7,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/egg",
+      "mod/flk",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "مشخصات",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/fed",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "تأیید",
+    "count": 20,
+    "modules": [
+      "cor",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "واحد",
+    "count": 20,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نر",
+    "count": 19,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "بخش",
+    "count": 18,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دما",
+    "count": 15,
+    "modules": [
+      "mod/dlg",
+      "mod/inc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "انصراف",
+    "count": 15,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "جوجه یک‌روزه",
+    "count": 14,
+    "modules": [
+      "mod/ctc",
+      "mod/inc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ خرید",
+    "count": 13,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت نشده",
+    "count": 12,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/dsh",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "تزئینی",
+    "count": 12,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "جوجه",
+    "count": 12,
+    "modules": [
+      "mod/dsh",
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "حذف کن",
+    "count": 11,
+    "modules": [
+      "cor",
+      "mod/arc",
+      "mod/cal",
+      "mod/doc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "آب",
+    "count": 11,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "٪)",
+    "count": 11,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh",
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب گله",
+    "count": 11,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "سالن‌ها",
+    "count": 10,
+    "modules": [
+      "App.tsx",
+      "mod/dsh",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "جنسیت",
+    "count": 10,
+    "modules": [
+      "mod/ctc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "مشتری",
+    "count": 10,
+    "modules": [
+      "mod/ctc",
+      "mod/rep",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "روز مانده",
+    "count": 9,
+    "modules": [
+      "mod/cal",
+      "mod/dsh",
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "غیرفعال",
+    "count": 9,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "ماه",
+    "count": 9,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "مانده",
+    "count": 8,
+    "modules": [
+      "mod/alt",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "بستر",
+    "count": 8,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "وزن",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سالم",
+    "count": 8,
+    "modules": [
+      "mod/egg",
+      "mod/hal",
+      "mod/inc",
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "مخاطبین",
+    "count": 7,
+    "modules": [
+      "App.tsx",
+      "mod/ctc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب پرنده",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب نژاد",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ شروع",
+    "count": 6,
+    "modules": [
+      "mod/ctc",
+      "mod/flk",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "کارگر",
+    "count": 5,
+    "modules": [
+      "mod/ctc",
+      "mod/rep",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "جمع کل:",
+    "count": 5,
+    "modules": [
+      "mod/egg",
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "ظرفیت",
+    "count": 24,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "فاکتور",
+    "count": 20,
+    "modules": [
+      "mod/alt",
+      "mod/hal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "معامله",
+    "count": 18,
+    "modules": [
+      "mod/doc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "میلی‌لیتر",
+    "count": 17,
+    "modules": [
+      "mod/set",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "بانک",
+    "count": 15,
+    "modules": [
+      "mod/ctc",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرحله",
+    "count": 15,
+    "modules": [
+      "mod/fed",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تجهیز",
+    "count": 15,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم خوراکی",
+    "count": 14,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ذرت",
+    "count": 14,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ هچ",
+    "count": 14,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "کلسیم",
+    "count": 13,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "متیونین",
+    "count": 13,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "لیزین",
+    "count": 13,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "قیمت",
+    "count": 13,
+    "modules": [
+      "mod/inc",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "اختیاری",
+    "count": 12,
+    "modules": [
+      "mod/cal",
+      "mod/egg",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "دوز",
+    "count": 12,
+    "modules": [
+      "mod/dlg",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "گندم",
+    "count": 12,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرداخت",
+    "count": 12,
+    "modules": [
+      "mod/flk",
+      "mod/rep",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "کبوتر",
+    "count": 11,
+    "modules": [
+      "mod/brd",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "اصلاح",
+    "count": 11,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "هزینه حمل",
+    "count": 10,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "بله",
+    "count": 9,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "خریدار",
+    "count": 9,
+    "modules": [
+      "mod/hal",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مخلوط",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "نیپل",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دانخوری",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "آبخوری",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "حجم",
+    "count": 8,
+    "modules": [
+      "mod/doc",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شراکتی",
+    "count": 8,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "امانی",
+    "count": 8,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد اولیه",
+    "count": 7,
+    "modules": [
+      "mod/arc",
+      "mod/flk",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "فاکتور خرید",
+    "count": 7,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "انتخاب سالن",
+    "count": 7,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "سن",
+    "count": 7,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "داشبورد",
+    "count": 6,
+    "modules": [
+      "App.tsx",
+      "mod/dsh",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "هشدارها",
+    "count": 6,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تقویم",
+    "count": 6,
+    "modules": [
+      "App.tsx",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "خطا",
+    "count": 6,
+    "modules": [
+      "cor",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "شهر",
+    "count": 6,
+    "modules": [
+      "mod/ctc",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "زمان",
+    "count": 6,
+    "modules": [
+      "mod/dlg",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دستی",
+    "count": 6,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "نیمچه",
+    "count": 6,
+    "modules": [
+      "mod/dsh",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فصل",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "هزینه",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "هشدار",
+    "count": 5,
+    "modules": [
+      "mod/alt",
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ را وارد کنید",
+    "count": 5,
+    "modules": [
+      "mod/cal",
+      "mod/egg",
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "دی",
+    "count": 5,
+    "modules": [
+      "mod/cal",
+      "mod/ctc",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "روزانه",
+    "count": 5,
+    "modules": [
+      "mod/cal",
+      "mod/ctc",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "تغذیه",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تولید",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "باز کردن",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/doc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دانلود CSV",
+    "count": 5,
+    "modules": [
+      "mod/dsh",
+      "mod/egg",
+      "mod/rep",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "پرنده و نژاد",
+    "count": 5,
+    "modules": [
+      "mod/dsh",
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کالای انبار",
+    "count": 5,
+    "modules": [
+      "mod/fed",
+      "mod/hal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ترکیبی",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "کم",
+    "count": 5,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "در حال بارگذاری...",
+    "count": 4,
+    "modules": [
+      "App.tsx",
+      "mod/dlg",
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "آرشیو خالی است",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "مجموع",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب دسته",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/hal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب بخش",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "زینتی",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "راس",
+    "count": 42,
+    "modules": [
+      "mod/brd",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "بومی",
+    "count": 24,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "در",
+    "count": 14,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "کالا",
+    "count": 14,
+    "modules": [
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرنده بالغ",
+    "count": 13,
+    "modules": [
+      "mod/ctc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "سرسید",
+    "count": 13,
+    "modules": [
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "چک",
+    "count": 12,
+    "modules": [
+      "mod/dsh",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انرژی",
+    "count": 12,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "داروی گیاهی",
+    "count": 11,
+    "modules": [
+      "mod/cal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "استاندارد",
+    "count": 11,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "کنجاله سویا",
+    "count": 11,
+    "modules": [
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "خوراکی",
+    "count": 10,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "پروتئین",
+    "count": 10,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فسفر",
+    "count": 10,
+    "modules": [
+      "mod/fed",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "هچر",
+    "count": 10,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کود",
+    "count": 10,
+    "modules": [
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "قوغاز",
+    "count": 9,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "از تاریخ",
+    "count": 9,
+    "modules": [
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تا تاریخ",
+    "count": 9,
+    "modules": [
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "توضیح",
+    "count": 9,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "قیمت واحد",
+    "count": 9,
+    "modules": [
+      "mod/hal",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تنظیمات",
+    "count": 8,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "خیر",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "علت",
+    "count": 8,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "سفارشی",
+    "count": 8,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "روش",
+    "count": 8,
+    "modules": [
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تأمین‌کننده",
+    "count": 8,
+    "modules": [
+      "mod/hal",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "صنعتی",
+    "count": 7,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ساعت",
+    "count": 7,
+    "modules": [
+      "mod/cal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "آدرس",
+    "count": 7,
+    "modules": [
+      "mod/ctc",
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "نطفه‌دار",
+    "count": 7,
+    "modules": [
+      "mod/dlg",
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعمیر",
+    "count": 7,
+    "modules": [
+      "mod/dsh",
+      "mod/hal",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "رشد",
+    "count": 7,
+    "modules": [
+      "mod/dsh",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "نقدی",
+    "count": 7,
+    "modules": [
+      "mod/egg",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "کارت",
+    "count": 7,
+    "modules": [
+      "mod/egg",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "پیش‌نویس",
+    "count": 7,
+    "modules": [
+      "mod/fed",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "نمایش",
+    "count": 7,
+    "modules": [
+      "mod/fed",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "استارتر",
+    "count": 7,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فروش کل",
+    "count": 7,
+    "modules": [
+      "mod/flk",
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "طول",
+    "count": 7,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "روشنایی",
+    "count": 7,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "گارانتی",
+    "count": 7,
+    "modules": [
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "کندلینگ",
+    "count": 7,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ستر",
+    "count": 7,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "روغن",
+    "count": 7,
+    "modules": [
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سفید چینی",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "های‌لاین",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سرسید چک",
+    "count": 6,
+    "modules": [
+      "mod/cal",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تا",
+    "count": 6,
+    "modules": [
+      "mod/dlg",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "لغو شده",
+    "count": 6,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "اسقاط",
+    "count": 6,
+    "modules": [
+      "mod/dsh",
+      "mod/hal",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "کل",
+    "count": 6,
+    "modules": [
+      "mod/egg",
+      "mod/inc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "پنهان",
+    "count": 6,
+    "modules": [
+      "mod/fed",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "مالک",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "خالی",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرداخت‌شده",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "افزودن",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پاک کردن",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام گله",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "خریداری",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "برند",
+    "count": 6,
+    "modules": [
+      "mod/hal",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سن (روز)",
+    "count": 6,
+    "modules": [
+      "mod/rep",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "درصد",
+    "count": 6,
+    "modules": [
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تن",
+    "count": 6,
+    "modules": [
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب کالای انبار",
+    "count": 6,
+    "modules": [
+      "mod/tra",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "مدیریت مرغداری",
+    "count": 5,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرندی",
+    "count": 5,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مسافتی",
+    "count": 5,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ایندین ریور",
+    "count": 5,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "گلین",
+    "count": 5,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مخاطب",
+    "count": 5,
+    "modules": [
+      "mod/ctc",
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "آرشیو گروهی",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "لاگ",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم‌گذاری",
+    "count": 5,
+    "modules": [
+      "mod/egg",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "هوشمند",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کل دوره",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "هچ مبدأ",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "اجاره‌ای",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "شریک",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "کاپ",
+    "count": 5,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فن",
+    "count": 5,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "رطوبت هدف",
+    "count": 5,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مدت",
+    "count": 5,
+    "modules": [
+      "mod/inc",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "جیره‌نویسی",
+    "count": 4,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "گزارش‌ها",
+    "count": 4,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ‌ها",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "ضریب تبدیل",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کل تخم",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "خروجی CSV",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/dlg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "تکسن",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کینگ",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مونداین",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "استرایزر",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "هامر",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پلاکی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "طوقی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "قهوه‌ای چینی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "لیندا",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کانادایی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ایزابراون",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ابریشمی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "لهستانی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فونیکس",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ماندارین",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کالیفرنیایی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سفید انگلیسی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "گلپایگانی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "لاری",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کوشین",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "برهما",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سلطان",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "لگهورن",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ال‌اس‌ال",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "لوهمن",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مسکووی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پکنی",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "امبدن",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تولوز",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "برنز",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فروردین",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "اردیبهشت",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "خرداد",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "تیر",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرداد",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "شهریور",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "مهر",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "آبان",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "آذر",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "بهمن",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "اسفند",
+    "count": 4,
+    "modules": [
+      "mod/cal",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "ناودانی",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "آب مصرفی",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "گله‌های فعال",
+    "count": 4,
+    "modules": [
+      "mod/dsh",
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "پولت",
+    "count": 4,
+    "modules": [
+      "mod/dsh",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پیش‌تخم‌گذار",
+    "count": 4,
+    "modules": [
+      "mod/dsh",
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "مجموع:",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/inc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "چربی",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "فیبر",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع پرنده",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "اجاره",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "مبلغ اجاره",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "جمع",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "— بدون بخش —",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد فعلی",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "گرمایش",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مصرفی",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "مساحت",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ورودی",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "قیمت خرید",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نتیجه",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شرح",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "نگهداری",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم‌ها",
+    "count": 3,
+    "modules": [
+      "App.tsx",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم —",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/cal",
+      "mod/dsh"
+    ]
+  },
+  {
+    "text": "اطلاعات",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/brd",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "بازیابی",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "موجودی:",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/dlg",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "بدهی",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب‌شده",
+    "count": 3,
+    "modules": [
+      "mod/arc",
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "آرین",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "۰۹...",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شبا",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ایمیل",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "رطوبت (٪)",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/inc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "سیستم",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان مصرفی",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/rep",
+      "shr"
+    ]
+  },
+  {
+    "text": "پودر صدف",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "منفی",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سنسور دما",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "متر",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ارزش:",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "— بدون سالن —",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب فروشنده",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "تمام‌شده",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "چاپ",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "فاصله",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "آشامیدنی",
+    "count": 28,
+    "modules": [
+      "mod/cal",
+      "shr"
+    ]
+  },
+  {
+    "text": "دارد",
+    "count": 18,
+    "modules": [
+      "mod/ctc",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرغداری",
+    "count": 15,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان و خوراک",
+    "count": 15,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "دستگاه",
+    "count": 14,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "طرف حساب",
+    "count": 13,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "جدیدترین",
+    "count": 12,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "مبلغ",
+    "count": 12,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مکمل",
+    "count": 10,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تزریق",
+    "count": 9,
+    "modules": [
+      "mod/cal",
+      "shr"
+    ]
+  },
+  {
+    "text": "گله مبدأ",
+    "count": 9,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ضخامت",
+    "count": 8,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "انگلیسی",
+    "count": 8,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب گله مبدأ",
+    "count": 8,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "شماره چک",
+    "count": 8,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ انقضا",
+    "count": 8,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "قطره چشمی",
+    "count": 7,
+    "modules": [
+      "mod/cal",
+      "shr"
+    ]
+  },
+  {
+    "text": "خودکار",
+    "count": 7,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "نام کالا",
+    "count": 7,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "طرف معامله",
+    "count": 7,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "بسته",
+    "count": 7,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب",
+    "count": 6,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "اوکراینی",
+    "count": 6,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "رویداد",
+    "count": 6,
+    "modules": [
+      "mod/cal",
+      "mod/dlg"
+    ]
+  },
+  {
+    "text": "اسپری",
+    "count": 6,
+    "modules": [
+      "mod/cal",
+      "shr"
+    ]
+  },
+  {
+    "text": "فصلی",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "ادغام",
+    "count": 6,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "تاریخ ورود",
+    "count": 6,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد تخم",
+    "count": 6,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "۰.۵",
+    "count": 6,
+    "modules": [
+      "mod/set",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "سن:",
+    "count": 5,
+    "modules": [
+      "mod/alt",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "عنوان",
+    "count": 5,
+    "modules": [
+      "mod/cal",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان (kg)",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "حداقل دما",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "حداکثر دما",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "حداقل رطوبت",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "حداکثر رطوبت",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "لغو اصلاح",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "ثبت شده",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "روش مصرف",
+    "count": 5,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "مزرعه",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد نر",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد ماده",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "گروه",
+    "count": 5,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "حذف دائمی",
+    "count": 5,
+    "modules": [
+      "mod/hal",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "دسته کالا",
+    "count": 5,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "باقی‌مانده",
+    "count": 5,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "مبلغ کل",
+    "count": 5,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ادامه",
+    "count": 5,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "موجودی",
+    "count": 5,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سطح",
+    "count": 4,
+    "modules": [
+      "mod/alt",
+      "shr"
+    ]
+  },
+  {
+    "text": "فروخته‌شده",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "شاخص",
+    "count": 4,
+    "modules": [
+      "mod/arc",
+      "mod/dsh"
+    ]
+  },
+  {
+    "text": "نام پرنده",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "پلاس",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "نام نژاد",
+    "count": 4,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "کد ملی",
+    "count": 4,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "آب/دان",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh"
+    ]
+  },
+  {
+    "text": "سلامت",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "بیماری",
+    "count": 4,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "مقادیر منفی مجاز نیست",
+    "count": 4,
+    "modules": [
+      "mod/egg",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "تخم نرم",
+    "count": 4,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم کثیف",
+    "count": 4,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "حداقل",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "حداکثر",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "پروتئین خام",
+    "count": 4,
+    "modules": [
+      "mod/fed",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "نژادی",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "هم‌دوره",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع گله",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد نامشخص",
+    "count": 4,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "ضدعفونی",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "دانخوری زنجیری",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دانخوری لوله‌ای",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "رول کاغذی",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "پیت ماس",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "خراب",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "نام تجهیز",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "دمای هدف",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب سالن مقصد",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب بخش مقصد",
+    "count": 4,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "روشن",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "حمل",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "هچ‌نشده",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوک‌زده",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "درجه A",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "درجه B",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "ورودی تخم",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "ردیف",
+    "count": 4,
+    "modules": [
+      "mod/inc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "گروئر",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کمیسیون",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "استقرار",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "بلوغ",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تولید تخم",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "میلی‌گرم",
+    "count": 4,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "نزدیک سرسید",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "شماره قرارداد",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تسویه",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ تحویل",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخفیف",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ پرداخت",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "جستجو...",
+    "count": 4,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "ورود",
+    "count": 4,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "خروج",
+    "count": 4,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نزدیک انقضا",
+    "count": 4,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "حداقل موجودی",
+    "count": 4,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "کیسه",
+    "count": 4,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "در حال بارگذاری…",
+    "count": 3,
+    "modules": [
+      "cor",
+      "mod/arc"
+    ]
+  },
+  {
+    "text": "متوجه شدم",
+    "count": 3,
+    "modules": [
+      "cor",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "مرتب‌سازی",
+    "count": 3,
+    "modules": [
+      "cor",
+      "shr"
+    ]
+  },
+  {
+    "text": "بحرانی",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "مهم",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "روز (",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/arc"
+    ]
+  },
+  {
+    "text": "تهویه ضعیف",
+    "count": 3,
+    "modules": [
+      "mod/alt",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "راس ۳۰۸",
+    "count": 3,
+    "modules": [
+      "mod/arc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "هزینه‌ها",
+    "count": 3,
+    "modules": [
+      "mod/arc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "آرشیو سرد",
+    "count": 3,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب یا تایپ",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "رفتن به تنظیمات",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرنده‌ها",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "هومر",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "قوغاز آفریقایی",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "خاکستری آفریقایی",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "آربور",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "ایزا براون",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "اورپینگتون",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "آیام",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "رانر",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "گلی",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "وایندوت",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "پلیموت",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "استرالوپ",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "مینیاتوری",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "ال اس ال",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "بوونز",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "کاب",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "بیوتی",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "بوربون",
+    "count": 3,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "گیاهی",
+    "count": 3,
+    "modules": [
+      "mod/cal",
+      "mod/dlg"
+    ]
+  },
+  {
+    "text": "کپی نشد",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "کپی",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "ارسال شد",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "نتیجه‌ای پیدا نشد",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "دان و مواد اولیه",
+    "count": 3,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "تعداد لاگ",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "همه گله‌ها",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/egg"
+    ]
+  },
+  {
+    "text": "میانگین",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/egg"
+    ]
+  },
+  {
+    "text": "نوبت",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "محیط",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دلیل اصلاح",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "CSV دانلود شد",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "دانلود ناموفق",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "لغو رویداد",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "مناسب",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "ضعیف",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "توزیع",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "صدا",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/doc"
+    ]
+  },
+  {
+    "text": "طبیعی",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دان باقی‌مانده",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام واکسن",
+    "count": 3,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "شناسه",
+    "count": 3,
+    "modules": [
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "مطالبات",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "تجهیزی ثبت نشده",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "قلم",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "دمای سالن",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "رطوبت سالن",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "خوش آمدید",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "قفل",
+    "count": 3,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم سالم",
+    "count": 3,
+    "modules": [
+      "mod/egg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "نرم",
+    "count": 3,
+    "modules": [
+      "mod/egg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "کثیف",
+    "count": 3,
+    "modules": [
+      "mod/egg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "قیمت:",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "پیش‌فرض",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "ترکیبات",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "نیاز",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام جیره",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "انرژی (kcal/kg)",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "انتخاب کالا",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "جو",
+    "count": 3,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "دوره پرهیز",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "در دست طرف",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "مکان",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "مشاهده",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "مالکیت",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "اجاره‌دهنده",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "ذخیره (",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "بعدی",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "رویداد بیشتر",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "ارزش کل",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "سود",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "بازگشت",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "مقایسه",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "خطا در ثبت",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "پایان دوره",
+    "count": 3,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "فیلتر آب",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "کیفیت",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "سرمایش",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "فن تونلی",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "پد سلولزی",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دانخوری بشقابی",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "هیتر تابشی",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "پوشال چوب",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "خاک‌اره",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "ماسه",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "بخش‌ها",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ ساخت",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "آخرین ضدعفونی",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام سالن",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "عرض",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "ارتفاع",
+    "count": 3,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "نطفه",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعمیرات",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام دستگاه",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "گارانتی (ماه)",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "درصد شریک",
+    "count": 3,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "دریافت",
+    "count": 3,
+    "modules": [
+      "mod/rep",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "خروجی",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ماژول",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پیام",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "شماره تماس",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شروع کار",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مراحل رشد و سن",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فاز",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "فایل معتبر نیست",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مرغ گوشتی",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تراکم",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "وزن تخم",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "وزن جوجه",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "ریال",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کیلومتر",
+    "count": 3,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مقدار تسویه",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع معامله",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب واحد",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "قیمت هر واحد",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "جهت",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "اجباری",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "فاکتور فروش",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "اقلام",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "وضعیت چک",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ فاکتور",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تسویه شده",
+    "count": 3,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "منقضی",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "مشخصات قلم",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "موجودی فعلی",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "دوز هر پرنده",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "درصد پروتئین",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم مرغ",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "ویال",
+    "count": 3,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرنده‌ها و نژادها",
+    "count": 2,
+    "modules": [
+      "App.tsx",
+      "shr"
+    ]
+  },
+  {
+    "text": "اسناد و فایل‌ها",
+    "count": 2,
+    "modules": [
+      "App.tsx",
+      "shr"
+    ]
+  },
+  {
+    "text": "انجام شد",
+    "count": 2,
+    "modules": [
+      "cor",
+      "shr"
+    ]
+  },
+  {
+    "text": "پنجره هچ باز است",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "کاهش وزن:",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "پاک‌سازی",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخچه خالی است",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "mod/dlg"
+    ]
+  },
+  {
+    "text": "جزئیات",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "طلب",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم‌گذاری و جوجه‌کشی",
+    "count": 2,
+    "modules": [
+      "mod/alt",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "تعداد:",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "تعداد نهایی",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "سن نهایی",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "شروع",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "هر پرنده",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "قدیمی",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "بستن گله",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "حد تعداد",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "خیلی قدیمی",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "خروجی PDF",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "فعال (",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "mod/dsh"
+    ]
+  },
+  {
+    "text": "گله فعال",
+    "count": 2,
+    "modules": [
+      "mod/arc",
+      "shr"
+    ]
+  },
+  {
+    "text": "خلاصه",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "پرنده پیدا نشد",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "های لاین",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "پرنده:",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "پرشی",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "نام نژاد را وارد کنید",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "هدف پرورش",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "shr"
+    ]
+  },
+  {
+    "text": "نژاد پیدا نشد",
+    "count": 2,
+    "modules": [
+      "mod/brd",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "این عمل قابل بازگشت نیست.",
+    "count": 2,
+    "modules": [
+      "mod/cal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "حداقل یک نقش انتخاب کنید",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "shr"
+    ]
+  },
+  {
+    "text": "نقش‌ها",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "تلفن",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "پیش‌پرداخت:",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "شماره کارت",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "شماره شبا",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "کپی شد",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "کپی شد — در اپ دیگر paste کنید",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "اشتراک ناموفق",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "فیلترها را تغییر دهید یا پاک کنید.",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "اطلاعات بانکی",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "کپی همه",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "ناموفق",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "جناب آقای",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "سرکار خانم",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "صادرات",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دارو و واکسن",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "شماره کارت باید ۱۶ رقم باشد",
+    "count": 2,
+    "modules": [
+      "mod/ctc",
+      "shr"
+    ]
+  },
+  {
+    "text": "آب (L)",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "هفتگی",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت اصلاح",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "✓ ثبت اصلاح",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "اندازه‌گیری",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دما (°C)",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "قبل",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "بعد",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "تاریخ:",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "فیلتر:",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "هنوز رویدادی ثبت نشده",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "مصرف آب",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "۵۰",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "سطلی",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "نیمه‌اتومات",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "زنجیری",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "جیره‌ها",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/fed"
+    ]
+  },
+  {
+    "text": "موجودی کافی نیست",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "ساعت ورود",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "دوره پرهیز (روز)",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم سایر",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان/پرنده",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/dsh"
+    ]
+  },
+  {
+    "text": "وزن‌کشی",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "shr"
+    ]
+  },
+  {
+    "text": "خفگی",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "ضعف",
+    "count": 2,
+    "modules": [
+      "mod/dlg",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "اسناد",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "نتیجه‌ای یافت نشد",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "mod/flk"
+    ]
+  },
+  {
+    "text": "پیش‌نمایش",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "در حال ذخیره...",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "برچسب‌ها",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "بدون اتصال",
+    "count": 2,
+    "modules": [
+      "mod/doc",
+      "shr"
+    ]
+  },
+  {
+    "text": "میانگین وزن",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "طلب از مشتریان",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "ارزش تجهیزات",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "بدون سالن",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "پنجره هچ",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "قطعه",
+    "count": 2,
+    "modules": [
+      "mod/dsh",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ را انتخاب کنید",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "حداقل یک عدد وارد کنید",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "کل:",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "وزن میانگین",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "۷ روز",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "۳۰ روز",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "۹۰ روز",
+    "count": 2,
+    "modules": [
+      "mod/egg",
+      "shr"
+    ]
+  },
+  {
+    "text": "فرمول",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام نیاز",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "نام ماده",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "shr"
+    ]
+  },
+  {
+    "text": "سبوس گندم",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "کنجاله کنجد",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "کنجاله آفتابگردان",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "پودر ماهی",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "یونجه خشک",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "نمک طعام",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "سنگ نمک",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "فینیشر",
+    "count": 2,
+    "modules": [
+      "mod/fed",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "اضافه",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "سن تخم‌گذاری",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "زیان",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/rep"
+    ]
+  },
+  {
+    "text": "تهاتر",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "تهاتری",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب شریک",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "امانت‌دهنده",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "طرف تهاتر",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "شروع اجاره",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "پایان قرارداد",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "مبلغ پرداخت",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "قرارداد مرتبط",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "— بدون لینک —",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "زنده",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "دان:",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "آب:",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "متوسط",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "بدون تغییر",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": ") است",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "قیمت تعریف نشده",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "هویت",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "انتخاب نوع گله",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "سن تخم‌گذاری (روز)",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "فروش:",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "جستجو",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "بدون گله",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "جزئی",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "بیشتر",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "shr"
+    ]
+  },
+  {
+    "text": "تأیید بازگردانی",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/hal"
+    ]
+  },
+  {
+    "text": "لغوشده",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "دوره آغازین",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دوره رشد",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دوره پایانی",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "اول پرنده بسازید",
+    "count": 2,
+    "modules": [
+      "mod/flk",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "کاپ آبخوری",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "هیتر کانالی",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "برق",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "دارایی ثابت",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "در حال تعمیر",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "متر مربع",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "دیمر",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "مخزن آب",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "ژنراتور",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "ترازو",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "لامپ",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت فروش",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "انتخاب خریدار",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "mod/inc"
+    ]
+  },
+  {
+    "text": "نام بخش",
+    "count": 2,
+    "modules": [
+      "mod/hal",
+      "shr"
+    ]
+  },
+  {
+    "text": "نطفه‌داری",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "۲۱",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "حالت",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "سنسور رطوبت",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "هزینه جانبی",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "بستن راهنما",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "ثبت فاکتور",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "shr"
+    ]
+  },
+  {
+    "text": "خاموش",
+    "count": 2,
+    "modules": [
+      "mod/inc",
+      "mod/set"
+    ]
+  },
+  {
+    "text": "ساخته‌شده برای مرغداری ایران 🇮🇷",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "» در",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "نوع فعالیت",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پاک کن",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "نقش",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مدیر",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "اطلاعات مرغداری",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "امنیت",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تلاش دوباره",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مالی و معاملات",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "گونه",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "منابع",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "واژه‌نامه",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دوره پرورش",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پری‌میکس",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "آمونیاک",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "واکسیناسیون",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تسویه دوره‌ای",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "mod/tra"
+    ]
+  },
+  {
+    "text": "پیکربندی",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخمگذار",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "خطا در خواندن فایل",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مورد دیگر",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "پایان چرخه",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "طول چرخه",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "کاه",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مشخصات بستر",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "دلار",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سی‌سی",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "میلی‌متر",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "سانتی‌متر",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "مترمربع",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "هکتار",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "فارسی",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "شمسی",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "میلادی",
+    "count": 2,
+    "modules": [
+      "mod/set",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ پایان",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "درصد کمیسیون",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "دلیل لغو",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "منبع جوجه",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب هچ مبدأ",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "برای کاهش از موجودی",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "↩️ برگشت",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "را وارد کنید",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "را انتخاب کنید",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "لطفاً",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "در اختلاف",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "معوق",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تاریخ ثبت",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "اختلاف",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تعداد سالم",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "هیچ",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع پرداخت",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "متن",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "تراکنش",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "mod/whs"
+    ]
+  },
+  {
+    "text": "باز",
+    "count": 2,
+    "modules": [
+      "mod/tra",
+      "shr"
+    ]
+  },
+  {
+    "text": "موجودی کم",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "موجود",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "سالن استقرار",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "انتخاب سالن استقرار",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "نوع گردش",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "تخم مصرفی",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "اطلاعات تخم",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "اطلاعات واکسن",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "اطلاعات کود",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  },
+  {
+    "text": "مصرف",
+    "count": 2,
+    "modules": [
+      "mod/whs",
+      "shr"
+    ]
+  }
+]

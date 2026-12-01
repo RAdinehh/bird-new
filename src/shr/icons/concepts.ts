@@ -46,7 +46,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
   egg: {
     id: 'egg',
     weight: 75,
-    fa: ['تخم', 'تخم مرغ', 'تخم نطفه دار', 'نطفه', 'تولید تخم', 'تخم گذار', 'تخمگذار'],
+    fa: ['تخم', 'تخم مرغ', 'تخم نطفه دار', 'نطفه', 'تولید تخم', 'تخم گذار', 'تخم‌گذار'],
     en: ['egg', 'eggs', 'layer', 'fertile egg'],
     icon: 'egg',
     emoji: '🥚',

@@ -6,7 +6,7 @@
  * - گلپایگانی: تحقیقات دانشگاه اصفهان، موسسه علوم دامی
  * - گلین: منابع بومی ترکیبی
  * - گوشتی: Ross 308 Broiler Management Guide (Aviagen 2022)
- * - تخمگذار: Hy-Line Brown Commercial Management Guide
+ * - تخم‌گذار: Hy-Line Brown Commercial Management Guide
  *
  * ⚠️ همه اعداد در پنل تنظیمات قابل ویرایش هستند.
  */
@@ -143,13 +143,13 @@ const BROILER: BirdStandard = {
 };
 
 // ═══════════════════════════════════════════════
-// ۵. مرغ تخمگذار (Hy-Line Brown)
+// ۵. مرغ تخم‌گذار (Hy-Line Brown)
 // ═══════════════════════════════════════════════
 const LAYER: BirdStandard = {
   key: 'layer',
   birdName: 'مرغ',
   birdKind: 'chicken',
-  nameFa: 'مرغ تخمگذار',
+  nameFa: 'مرغ تخم‌گذار',
   nameEn: 'Layer (Hy-Line Brown)',
   category: 'industrial',
 
@@ -240,7 +240,7 @@ const LAYER: BirdStandard = {
   incubation: CHICKEN_INCUBATION,
   mortalityTotalPct: 8,
 
-  notes: 'مرغ تخمگذار صنعتی — Hy-Line Brown. مناسب برای تولید تخم نطفه‌دار',
+  notes: 'مرغ تخم‌گذار صنعتی — Hy-Line Brown. مناسب برای تولید تخم نطفه‌دار',
 };
 
 // ═══════════════════════════════════════════════

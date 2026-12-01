@@ -21,8 +21,8 @@ function buildNameToKey(): Record<string, string> {
   const map: Record<string, string> = {};
   map['گوشتی'] = 'broiler';
   map['مرغ گوشتی'] = 'broiler';
-  map['تخمگذار'] = 'layer';
-  map['مرغ تخمگذار'] = 'layer';
+  map['تخم‌گذار'] = 'layer';
+  map['مرغ تخم‌گذار'] = 'layer';
   map['گلین'] = 'golin';
   Object.values(DEFAULT_STANDARDS).forEach((std) => {
     if (!std) return;

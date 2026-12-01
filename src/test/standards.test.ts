@@ -25,8 +25,8 @@ describe('resolveBirdType', () => {
   it('گوشتی → broiler', () => {
     expect(resolveBirdType('گوشتی')).toBe('broiler');
   });
-  it('مرغ تخمگذار → layer', () => {
-    expect(resolveBirdType('مرغ تخمگذار')).toBe('layer');
+  it('مرغ تخم‌گذار → layer', () => {
+    expect(resolveBirdType('مرغ تخم‌گذار')).toBe('layer');
   });
   it('با فضای اضافه', () => {
     expect(resolveBirdType('  مرندی  ')).toBe('marandi');
@@ -105,7 +105,7 @@ describe('getEffectiveEnv — priority chain', () => {
   });
 
   it('layer روز 200 (بالغ) → temp 21', () => {
-    const env = getEffectiveEnv('مرغ تخمگذار', 200);
+    const env = getEffectiveEnv('مرغ تخم‌گذار', 200);
     expect(env.temp.target).toBe(21);
   });
 

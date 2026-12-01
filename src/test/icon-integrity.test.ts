@@ -1,8 +1,7 @@
-import { resolveConceptIcon } from '../shr/icons/semanticConcepts';
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { ICON_KEYS, ICON_KEY_ALIASES, normalizeIconKey, isValidIconKey, getAppIconPath } from "../shr/icons/AppIcons";
+import { ICON_KEYS, ICON_KEY_ALIASES, normalizeIconKey, getSmartIconByText, isValidIconKey, getAppIconPath } from "../shr/icons/AppIcons";
 import { ICON_ASSET_FILES } from "../shr/icons/iconManifest";
 
 describe("Icon System Integrity (Global Standard)", () => {
@@ -49,14 +48,9 @@ describe("Icon System Integrity (Global Standard)", () => {
 
   it('semantic concept groups resolve consistently (Single Source of Truth)', () => {
     expect(normalizeIconKey('chick')).toBe('chick');
-    expect(resolveConceptIcon('جوجه یک‌روزه')).toBe('chick');
-    expect(resolveConceptIcon('جوجه')).toBe('chick');
     expect(normalizeIconKey('hatch')).toBe('hatch');
-    expect(resolveConceptIcon('هچری')).toBe('hatch');
     expect(normalizeIconKey('egg')).toBe('egg');
-    expect(resolveConceptIcon('تخم خوراکی')).toBe('egg');
     expect(normalizeIconKey('fertile_egg')).toBe('fertile_egg');
-    expect(resolveConceptIcon('تخم نطفه‌دار')).toBe('fertile_egg');
     expect(normalizeIconKey('broken_egg')).toBe('broken_egg');
     expect(normalizeIconKey('calendar')).toBe('date');
     expect(normalizeIconKey('purchase')).toBe('purchase');

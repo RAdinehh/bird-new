@@ -206,7 +206,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
 ] as const;
 
 const TERM_REPLACEMENTS: readonly [string, string][] = [
-  ['تخم‌خوراکی', CANONICAL_TERMS.tableEgg],
+  ['تخم خوراکی', CANONICAL_TERMS.tableEgg],
 ];
 
 const ALIAS_TO_ICON_KEY = new Map<string, string>();

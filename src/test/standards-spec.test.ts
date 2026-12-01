@@ -16,7 +16,7 @@ describe('resolveBirdType', () => {
   it('نام فارسی دقیق', () => {
     expect(resolveBirdType('مرندی')).toBe('marandi');
     expect(resolveBirdType('گوشتی')).toBe('broiler');
-    expect(resolveBirdType('تخمگذار')).toBe('layer');
+    expect(resolveBirdType('تخم‌گذار')).toBe('layer');
   });
   it('trim فاصله اضافه', () => {
     expect(resolveBirdType('  مرندی  ')).toBe('marandi');
