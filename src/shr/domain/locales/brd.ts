@@ -2,11 +2,11 @@ import type { DictionaryEntry } from '../dictionary';
 
 export const BRD_LOCALE = {
   breed: { label: 'نژاد', icon: 'breed', aliases: ['نژادها'] },
-  duck: { label: 'اردک', icon: 'tag' },
-  turkey: { label: 'بوقلمون', icon: 'tag' },
-  goose: { label: 'غاز', icon: 'tag' },
-  quail: { label: 'بلدرچین', icon: 'tag' },
-  pigeon: { label: 'کبوتر', icon: 'tag' },
-  breed_native: { label: 'بومی', icon: 'tag' },
-  breed_ornamental: { label: 'تزئینی', icon: 'tag' },
+  duck: { label: 'اردک', icon: 'duck' },
+  turkey: { label: 'بوقلمون', icon: 'turkey' },
+  goose: { label: 'غاز', icon: 'goose' },
+  quail: { label: 'بلدرچین', icon: 'quail' },
+  pigeon: { label: 'کبوتر', icon: 'pigeon' },
+  breed_native: { label: 'بومی', icon: 'bird_native' },
+  breed_ornamental: { label: 'تزئینی', icon: 'ui_sparkles' },
   } as const satisfies Record<string, DictionaryEntry>;

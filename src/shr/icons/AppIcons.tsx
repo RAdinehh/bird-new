@@ -1,5 +1,6 @@
 import React from 'react';
 import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
+import { normalizePersianText } from '../domain/normalizeFa';
 
 export const ICON_KEYS = [
   'ui_search', 'ui_key', 'ui_clipboard', 'ui_briefcase', 'ui_wave', 'ui_sparkles',
@@ -195,12 +196,12 @@ export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.25em', style, 
 // تابع تشخیص خودکار ایموجی از روی متن‌های فارسی (Keyword Matcher)
 export function getSmartIconByText(text?: string): AppIconKey {
   if (!text) return 'unknown';
-  const t = text.toLowerCase();
+  const t = normalizePersianText(text).toLowerCase();
 
   if (t.includes('دان') || t.includes('تغذیه') || t.includes('خوراک') || t.includes('جیره') || t.includes('feeder') || t.includes('feed')) return 'feeder';
-  if (t.includes('آب') || t.includes('نیپل') || t.includes('کاپ') || t.includes('drinker') || t.includes('water')) return 'drinker';
+  if ((t.includes('اب') || t.includes('آب')) || t.includes('نیپل') || t.includes('کاپ') || t.includes('drinker') || t.includes('water')) return 'drinker';
   if (t.includes('بستر') || t.includes('پوشال') || t.includes('کاه') || t.includes('litter')) return 'litter';
-  if (t.includes('سالن') || t.includes('سوله') || t.includes('آشیانه') || t.includes('hall') || t.includes('coop')) return 'hall';
+  if (t.includes('سالن') || t.includes('سوله') || (t.includes('اشیانه') || t.includes('آشیانه')) || t.includes('hall') || t.includes('coop')) return 'hall';
   if (t.includes('جوجه‌کشی') || t.includes('جوجه کشی') || t.includes('هچ') || t.includes('hatch')) return 'hatch';
   if (t.includes('جوجه') || t.includes('chick')) return 'chick';
   if (t.includes('مرغ') || t.includes('خروس') || t.includes('chicken') || t.includes('hen')) return 'chicken';
@@ -216,7 +217,7 @@ export function getSmartIconByText(text?: string): AppIconKey {
   if (t.includes('فاکتور') || t.includes('فروش') || t.includes('معامله') || t.includes('چک') || t.includes('invoice') || t.includes('deal') || t.includes('bill')) return 'invoice';
   if (t.includes('انبار') || t.includes('کیسه') || t.includes('کارتن') || t.includes('بسته') || t.includes('inventory') || t.includes('stock')) return 'inventory';
   if (t.includes('دما') || t.includes('رطوبت') || t.includes('هوا') || t.includes('فن') || t.includes('تهویه') || t.includes('climate') || t.includes('temp') || t.includes('humidity')) return 'climate';
-  if (t.includes('آمار') || t.includes('نمودار') || t.includes('گزارش') || t.includes('تولید') || t.includes('stats')) return 'stats';
+  if ((t.includes('امار') || t.includes('آمار')) || t.includes('نمودار') || t.includes('گزارش') || t.includes('تولید') || t.includes('stats')) return 'stats';
 
   return 'unknown';
 }
