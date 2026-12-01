@@ -115,7 +115,7 @@ export default function PaymentsSection({
                 <Field label="نوع تسویه" help={HELP.tra.payment.paymentTerms}>
                   <Select value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
                     <option value="cash">{formatPaymentMethod('cash')}</option>
-                    <option value="installment">قسطی</option>
+                    <option value="installment">📅 قسطی</option>
                     <option value="custom">✏️ توافقی</option>
                   </Select>
                 </Field>

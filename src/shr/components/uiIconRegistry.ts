@@ -37,6 +37,7 @@ export const UI_ICON_MAP = {
   egg: 'egg' as AppIconKey,
   fertileEgg: 'fertile_egg' as AppIconKey,
   hatch: 'hatch' as AppIconKey,
+  chick: 'chick' as AppIconKey,
   chicken: 'chicken' as AppIconKey,
   feed: 'feed' as AppIconKey,
   meds: 'meds' as AppIconKey,
@@ -164,7 +165,7 @@ const SUBTYPE_ICON_MAP: Record<UiIconCategory, Record<string, AppIconKey>> = {
   invoice: {
     egg: UI_ICON_MAP.egg,
     fertile_egg: UI_ICON_MAP.fertileEgg,
-    chick: UI_ICON_MAP.hatch,
+    chick: UI_ICON_MAP.chick,
     adult: UI_ICON_MAP.chicken,
     feed: UI_ICON_MAP.feed,
     medicine: UI_ICON_MAP.meds,
@@ -220,7 +221,7 @@ const SUBTYPE_ICON_MAP: Record<UiIconCategory, Record<string, AppIconKey>> = {
     cashflow: UI_ICON_MAP.cash,
     sales_vs_purchase: UI_ICON_MAP.cash,
     sales: UI_ICON_MAP.cash,
-    purchases: UI_ICON_MAP.invoice,
+    purchases: 'purchase' as AppIconKey,
   },
   production: {
     egg: UI_ICON_MAP.egg,

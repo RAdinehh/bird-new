@@ -64,7 +64,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
       'مراحل رشد', 'مرحله رشد', 'استقرار', 'رشد', 'بلوغ', 'سن', 'دوره پرورش',
       'نیمچه', 'نیمچه پیش', 'پولت', 'گروئر', 'استارتر', 'پیش‌تخم', 'پایانی',
     ],
-    aliases: ['growth', 'chick'],
+    aliases: ['growth'],
   },
   {
     id: 'hall_environment',
@@ -250,7 +250,8 @@ export const EXTRA_ICON_MAP: Record<string, string> = {
   '🐔': 'chicken',
   '🐓': 'chicken',
   '🐣': 'hatch',
-  '🐥': 'hatch',
+  '🐥': 'chick',
+  '🐤': 'chick',
   '🦆': 'duck',
   '🦃': 'turkey',
   '🐦': 'quail',

@@ -9,7 +9,7 @@ export const ICON_KEYS = [
   'feeder_chain', 'feeder_sensor', 'drinker_manual', 'drinker_tank', 'feeder_tube', 'feeder_bucket', 'feeder_tray', 'sorghum', 'rye', 'oats', 'millet', 'rice_grain', 'ddgs', 'cottonseed_meal', 'legumes', 'flaxseed', 'meat_bone_meal', 'multivitamin', 'enzyme_probiotic', 'phosphorus_calcium', 'trace_minerals', 'concentrate', 'herbal_distillate', 'herbal_oil', 'herbal_powder', 'herbal_extract', 'chick_guard', 'alarm_system', 'egg_nest', 'manure_belt', 'transport_crate',
   'drinker_cup', 'drinker_hanging', 'drinker_fountain', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
-  'bird', 'chicken', 'adult_bird', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'mode_setter', 'mode_hatcher', 'mode_combo', 'season', 'turn_auto', 'turn_on', 'turn_off', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'equip_healthy', 'equip_broken', 'equip_service', 'equip_repairing', 'equip_retired', 'equip_archived', 'status_active', 'status_inactive', 'hall_active', 'hall_empty', 'hall_sanitizing', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
+  'bird', 'chicken', 'chick', 'adult_bird', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'mode_setter', 'mode_hatcher', 'mode_combo', 'season', 'turn_auto', 'turn_on', 'turn_off', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'equip_healthy', 'equip_broken', 'equip_service', 'equip_repairing', 'equip_retired', 'equip_archived', 'status_active', 'status_inactive', 'hall_active', 'hall_empty', 'hall_sanitizing', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
   'hatch', 'feed', 'invoice', 'deal_own', 'deal_consignment', 'deal_partnership', 'deal_barter', 'deal_rental', 'pay_cash', 'pay_card', 'pay_check', 'meds',
   'mortality', 'water', 'stats', 'flock', 'flocks_group',
   'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'humidity', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'compare_scale', 'cal_3m', 'excel_export', 'unknown'
@@ -36,7 +36,7 @@ export const ICON_KEYS = [
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 125;
+export const ICON_ASSET_VERSION = 1;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
@@ -69,7 +69,8 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
 
   'bank_check': 'pay_check',
   'calendar': 'date',
-  'chick': 'hatch',
+  'day_old_chick': 'chick',
+  'preorder': 'date',
   'clock': 'reminder',
   'delete': 'broken',
   'trash': 'broken',
@@ -200,7 +201,8 @@ export function getSmartIconByText(text?: string): AppIconKey {
   if (t.includes('آب') || t.includes('نیپل') || t.includes('کاپ') || t.includes('drinker') || t.includes('water')) return 'drinker';
   if (t.includes('بستر') || t.includes('پوشال') || t.includes('کاه') || t.includes('litter')) return 'litter';
   if (t.includes('سالن') || t.includes('سوله') || t.includes('آشیانه') || t.includes('hall') || t.includes('coop')) return 'hall';
-  if (t.includes('جوجه') || t.includes('هچ') || t.includes('hatch') || t.includes('chick')) return 'hatch';
+  if (t.includes('جوجه‌کشی') || t.includes('جوجه کشی') || t.includes('هچ') || t.includes('hatch')) return 'hatch';
+  if (t.includes('جوجه') || t.includes('chick')) return 'chick';
   if (t.includes('مرغ') || t.includes('خروس') || t.includes('chicken') || t.includes('hen')) return 'chicken';
   if (t.includes('اردک') || t.includes('duck')) return 'duck';
   if (t.includes('بوقلمون') || t.includes('turkey')) return 'turkey';
