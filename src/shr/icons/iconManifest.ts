@@ -67,7 +67,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "breed_arbor_acres": "276926e9",
   "breed_arian": "b0fcb0c5",
   "breed_australorp": "baf301dc",
-  "breed_ayam_cemani": "8bd9ddad",
+  "breed_ayam_cemani": "0ea9edfe",
   "breed_beauty_t": "71593af2",
   "breed_bourbon_t": "b8701efc",
   "breed_bovan": "b5f2a531",
