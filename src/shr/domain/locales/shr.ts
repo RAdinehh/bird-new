@@ -1,6 +1,6 @@
 import type { DictionaryEntry } from '../dictionary';
 
-export const COMMON_DICTIONARY = {
+export const SHR_LOCALE = {
   action_save: { label: 'ذخیره', icon: 'ui_clipboard', aliases: ['ثبت'] },
   action_cancel: { label: 'لغو', icon: 'unknown', aliases: ['انصراف'] },
   action_delete: { label: 'حذف', icon: 'broken', aliases: ['پاک کردن'] },
@@ -8,13 +8,9 @@ export const COMMON_DICTIONARY = {
   action_bulk_delete: { label: 'حذف گروهی', icon: 'broken' },
   action_edit: { label: 'ویرایش', icon: 'gear_config' },
   action_close: { label: 'بستن', icon: 'unknown' },
-  action_archive: { label: 'آرشیو', icon: 'archive_box', aliases: ['بایگانی'] },
-  action_restore: { label: 'بازگردانی', icon: 'ui_restore_folder' },
   action_select_all: { label: 'انتخاب همه', icon: 'ui_clipboard' },
   action_deselect_all: { label: 'لغو انتخاب همه', icon: 'unknown' },
   action_compare: { label: 'مقایسه', icon: 'compare' },
-  action_export: { label: 'خروجی گزارش', icon: 'export_report' },
-  action_daily_log: { label: 'ثبت روزانه', icon: 'daily_log' },
   label_select_placeholder: { label: '— انتخاب —', icon: 'unknown' },
   label_notes: { label: 'یادداشت', icon: 'daily_log', aliases: ['توضیحات', 'شرح'] },
   label_description: { label: 'توضیحات', icon: 'daily_log' },
@@ -34,7 +30,4 @@ export const COMMON_DICTIONARY = {
   status_active: { label: 'فعال', icon: 'status_active' },
   status_inactive: { label: 'غیرفعال', icon: 'status_inactive' },
   status_unknown: { label: 'نامشخص', icon: 'unknown' },
-  reminder: { label: 'یادآور', icon: 'reminder', aliases: ['هشدار'] },
-  contact_user: { label: 'شخص / طرف حساب', icon: 'contact_user', aliases: ['مشتری', 'تأمین‌کننده', 'افراد'] },
-  settings: { label: 'تنظیمات', icon: 'gear_config' },
 } as const satisfies Record<string, DictionaryEntry>;

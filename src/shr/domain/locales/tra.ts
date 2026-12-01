@@ -1,6 +1,6 @@
 import type { DictionaryEntry } from '../dictionary';
 
-export const TRADE_DICTIONARY = {
+export const TRA_LOCALE = {
   trade: { label: 'معامله', icon: 'deal_partnership', aliases: ['قرارداد'] },
   trades: { label: 'معاملات', icon: 'deal_partnership', aliases: ['قراردادها'] },
   purchase: { label: 'خرید', icon: 'purchase', aliases: ['ثبت خرید', 'تأمین'] },
