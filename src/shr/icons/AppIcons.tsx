@@ -31,12 +31,12 @@ export const ICON_KEYS = [
   'bird_industrial', 'bird_native',
   'purchase'
 ,
-  'pigeon', 'swan_goose', 'breed_pigeon_texan', 'breed_pigeon_king', 'breed_pigeon_homer', 'breed_duck_native', 'breed_duck_pekin', 'breed_golin', 'breed_golpaygani', 'breed_goose_emden', 'breed_goose_linda', 'breed_goose_native', 'breed_goose_toulouse', 'breed_goose_ukrainian', 'breed_pigeon_native', 'breed_quail_broiler', 'breed_quail_english_white', 'breed_quail_layer', 'breed_quail_native', 'breed_ross_308', 'breed_swan_goose_african', 'breed_swan_goose_brown_chinese', 'breed_swan_goose_native', 'breed_turkey_bourbon', 'breed_turkey_bronze', 'breed_turkey_white', 'breed_pigeon_racing', 'breed_pigeon_strasser', 'breed_pigeon_mondain', 'breed_pigeon_toughi', 'breed_swan_goose', 'breed_linda_g', 'breed_canada_g', 'breed_indian_river', 'breed_arbor_acres', 'breed_isa_brown', 'breed_orpington', 'breed_silkie', 'breed_polish', 'breed_ayam_cemani', 'breed_phoenix', 'breed_indian_runner', 'breed_mandarin_d', 'breed_california_q', 'gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level'
+  'pigeon', 'swan_goose', 'breed_pigeon_texan', 'breed_pigeon_king', 'breed_pigeon_homer', 'breed_duck_native', 'breed_duck_pekin', 'breed_golin', 'breed_golpaygani', 'breed_goose_emden', 'breed_goose_linda', 'breed_goose_native', 'breed_goose_toulouse', 'breed_goose_ukrainian', 'breed_pigeon_native', 'breed_quail_broiler', 'breed_quail_english_white', 'breed_quail_layer', 'breed_quail_native', 'breed_ross_308', 'breed_swan_goose_african', 'breed_arian', 'breed_plymouth_rock', 'breed_wyandotte', 'breed_swan_goose_white_chinese', 'breed_swan_goose_brown_chinese', 'breed_swan_goose_native', 'breed_turkey_bourbon', 'breed_turkey_bronze', 'breed_turkey_white', 'breed_pigeon_racing', 'breed_pigeon_strasser', 'breed_pigeon_mondain', 'breed_pigeon_toughi', 'breed_swan_goose', 'breed_linda_g', 'breed_canada_g', 'breed_indian_river', 'breed_arbor_acres', 'breed_isa_brown', 'breed_orpington', 'breed_silkie', 'breed_polish', 'breed_ayam_cemani', 'breed_phoenix', 'breed_indian_runner', 'breed_mandarin_d', 'breed_california_q', 'gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level'
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 98;
+export const ICON_ASSET_VERSION = 105;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {

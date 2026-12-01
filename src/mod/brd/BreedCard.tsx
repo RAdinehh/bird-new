@@ -49,6 +49,12 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n === 'گلین' || n === 'گلی' || k === 'glin' || k === 'golin') return 'breed_glin';
   if (n.includes('گلپایگانی') || k.includes('golpayegani')) return 'breed_golpayegani';
   if (n.includes('لاری') || k.includes('lari')) return 'breed_lari';
+    if (n.includes('وایندوت') || k.includes('wyandotte')) return 'breed_wyandotte';
+  if (n.includes('پلیموت') || k.includes('plymouth')) return 'breed_plymouth_rock';
+  if (k.includes('duck-native') || (n.includes('اردک') && n.includes('بومی'))) return 'breed_duck_native';
+  if (k.includes('turkey-native') || (n.includes('بوقلمون') && n.includes('بومی'))) return 'breed_beauty_t';
+  if (k.includes('swan-goose-white-chinese') || n.includes('سفید چینی')) return 'breed_swan_goose_white_chinese';
+  if (k.includes('swan-goose-native')) return 'breed_swan_goose_native';
   if (n.includes('استرالوپ') || k.includes('australorp')) return 'breed_australorp';
   if (n.includes('کوشین') || k.includes('cochin')) return 'breed_cochin';
   if (n.includes('برهما') || k.includes('brahma')) return 'breed_brahma';
@@ -62,7 +68,7 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n.includes('لوهمن') || k.includes('lohmann')) return 'breed_lohmann';
   if (n.includes('بوونز') || k.includes('bovan')) return 'breed_bovan';
   if (n.includes('راس') || k.includes('ross')) return 'breed_ross_308';
-  if (n.includes('کاب') || k.includes('cobb')) return 'breed_ross_308';
+  if (n.includes('کاب') || k.includes('cobb')) return 'breed_cobb500';
   if (n.includes('مسکووی') || k.includes('muscovy')) return 'breed_muscovy';
   if (n.includes('پکنی') || k.includes('pekin')) return 'breed_duck_pekin';
   

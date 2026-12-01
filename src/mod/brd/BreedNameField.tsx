@@ -104,7 +104,13 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (k.includes('english-white') || n.includes('سفید انگلیسی')) return 'breed_quail_english_white';
   if ((kind === 'chicken' || !kind) && (k === 'glin' || k === 'golin' || n === 'گلین' || n === 'گلی')) return 'breed_glin';
   if (k.includes('ross') || n.includes('راس')) return 'breed_ross_308';
-  if (k.includes('cobb') || n.includes('کاب')) return 'breed_ross_308';
+  if (k.includes('cobb') || n.includes('کاب')) return 'breed_cobb500';
+    if (n.includes('وایندوت') || k.includes('wyandotte')) return 'breed_wyandotte';
+  if (n.includes('پلیموت') || k.includes('plymouth')) return 'breed_plymouth_rock';
+  if (k.includes('duck-native') || (n.includes('اردک') && n.includes('بومی'))) return 'breed_duck_native';
+  if (k.includes('turkey-native') || (n.includes('بوقلمون') && n.includes('بومی'))) return 'breed_beauty_t';
+  if (k.includes('swan-goose-white-chinese') || n.includes('سفید چینی')) return 'breed_swan_goose_white_chinese';
+  if (k.includes('swan-goose-native')) return 'breed_swan_goose_native';
   if (k.includes('australorp') || n.includes('استرالوپ')) return 'breed_australorp';
   if (k.includes('cochin') || n.includes('کوشین')) return 'breed_cochin';
   if (k.includes('hyline') || k.includes('hy-line') || n.includes('های‌لاین')) return 'breed_hyline';
