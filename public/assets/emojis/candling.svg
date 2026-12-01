@@ -12,7 +12,6 @@
       <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0F172A"/>
   <circle cx="32" cy="34" r="24" fill="url(#cand_glow)"/>
   <path d="M32 10C23 10 18 22 18 32C18 40 24 45 32 45C40 45 46 40 46 32C46 22 41 10 32 10Z" fill="url(#cand_egg)" stroke="#FBBF24" stroke-width="1.5"/>
   <circle cx="32" cy="29" r="4.5" fill="#DC2626" fill-opacity="0.85"/>

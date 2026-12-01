@@ -126,7 +126,7 @@ export default function BreedDetailPage() {
             style={{
               width: 40, height: 38, borderRadius: 10,
               background: 'var(--input-bg)',
-              border: '1px solid var(--border)',
+              border: 'none',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 18, cursor: 'pointer',
               color: 'var(--text)', flexShrink: 0,

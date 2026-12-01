@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="7.85 7.85 112.29 112.29">
   <g stroke-linecap="round" stroke-linejoin="round">
     <!-- قاب بیرونی هواکش -->
-    <rect x="18" y="18" width="92" height="92" rx="16" fill="#E2E8F0" stroke="#334155" stroke-width="4.5"/>
     <!-- پیچ‌های گوشه قاب -->
     <circle cx="27" cy="27" r="3" fill="#64748B"/>
     <circle cx="101" cy="27" r="3" fill="#64748B"/>
