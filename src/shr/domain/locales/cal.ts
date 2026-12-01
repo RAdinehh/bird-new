@@ -5,5 +5,5 @@ export const CAL_LOCALE = {
   vaccine_drinking: { label: 'آشامیدنی', icon: 'water' },
   vaccine_injection: { label: 'تزریق', icon: 'vet_injection' },
   unit_dose: { label: 'دوز', icon: 'dose' },
-  days_remaining: { label: 'روز مانده', icon: 'date' },
+  days_remaining: { label: 'روز مانده', icon: 'cal_today' },
   } as const satisfies Record<string, DictionaryEntry>;
