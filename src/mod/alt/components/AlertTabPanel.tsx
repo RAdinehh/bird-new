@@ -198,7 +198,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
  </>
  ) : (
  <>
- <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>بازیابی</Btn>
+ <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>{t('set_restore')}</Btn>
  <Btn size="sm"onClick={async () =>{
  const ok = await showConfirmAsync(t('action_confirm_delete'), 'این هشدار حذف شود؟', { danger: true });
  if (!ok) return;

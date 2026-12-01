@@ -14,6 +14,7 @@ import { toFa } from '../../shr/utils/fa';
 import { Section, SubSection } from './helpers';
 import { showToast } from '../../cor/store/toast';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import { AppIcon } from '../../shr/icons/AppIcons';
 
 export default function AboutTab() {
   const fmt = useFormat();
@@ -132,7 +133,7 @@ export default function AboutTab() {
       }}>
         ساخته‌شده برای مرغداری ایران 🇮🇷
         <br />
-        با ❤ برای کسب‌وکار شما
+        با <AppIcon name="ui_sparkles" size="1em" /> برای کسب‌وکار شما
       </div>
 
     </div>

@@ -4,7 +4,7 @@ export const CHAPTER_CALCULATIONS: GuideChapter = {
   id: 'calculations',
   group: 'standards',
   title: 'محاسبات',
-  icon: '🧮',
+  icon: 'scale',
   subtitle: 'فرمول‌ها و روش‌های محاسبه',
   sections: [
     {

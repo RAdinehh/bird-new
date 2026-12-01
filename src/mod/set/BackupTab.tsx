@@ -12,6 +12,7 @@ import StatsModal from './components/StatsModal';
 import RestoreModal from './components/RestoreModal';
 import ResetModal from './components/ResetModal';
 import { ToggleRow } from './helpers';
+import { AppIcon } from '../../shr/icons/AppIcons';
 
 export default function BackupTab() {
   const fmt = useFormat();
@@ -141,7 +142,7 @@ export default function BackupTab() {
   const confirmRestore = async () => {
     if (!preview) return;
     if (mergeMode === 'replace') {
-      const ok = await showConfirmAsync('تأیید بازیابی', '⚠ تمام داده‌های فعلی پاک می‌شود و با فایل پشتیبان جایگزین می‌شود. مطمئن هستید؟', { danger: true, confirmText: 'بازیابی کن' });
+      const ok = await showConfirmAsync('تأیید بازیابی', 'هشدار: تمام داده‌های فعلی پاک می‌شود و با فایل پشتیبان جایگزین می‌شود. مطمئن هستید؟', { danger: true, confirmText: 'بازیابی کن' });
       if (!ok) return;
     }
     const result = await importAll(preview, mergeMode);
@@ -196,7 +197,7 @@ export default function BackupTab() {
       {/* ═══ ۱. پشتیبان‌گیری ═══ */}
       <SettingsGroup
         icon="storage_disk"
-        title="پشتیبان‌گیری"
+        title={t('set_backup')}
         subtitle={`حجم کل: ${formatSize(stats.totalSize)}`}
         tone="accent"
       >
@@ -286,10 +287,10 @@ export default function BackupTab() {
       >
         <Grid2>
           <Btn variant="primary" full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveUpload}>
-            {driveBusy ? '⏳ در حال ارتباط...' : '⬆ ذخیره در Google Drive'}
+            {driveBusy ? <><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="gear_config" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
           </Btn>
           <Btn full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveRestore}>
-            ⬇ بازیابی از Google Drive
+            <AppIcon name="gear_config" size="1em" style={{ marginLeft: 4 }} />بازیابی از Google Drive
           </Btn>
         </Grid2>
 

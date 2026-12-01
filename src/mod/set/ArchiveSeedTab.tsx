@@ -133,10 +133,10 @@ export default function ArchiveSeedTab() {
     setMsg('');
     try {
       const res = await archiveLogs(makeLogs(n) as any, { months: 0, reason: 'age' }, ARCHIVE_STORES.dlg);
-      setMsg(`✅ ${fmt.count(res.archivedCount)} لاگ آرشیو شد`);
+      setMsg(`${fmt.count(res.archivedCount)} لاگ آرشیو شد`);
       await refresh();
     } catch (e: any) {
-      setMsg('❌ ' + (e?.message || String(e)));
+      setMsg('خطا: ' + (e?.message || String(e)));
     } finally {
       setBusy(false);
     }
@@ -227,12 +227,12 @@ export default function ArchiveSeedTab() {
 
       setMsg(
         mode === 'two'
-          ? '✅ سناریوی ۲ گله مقایسه آماده شد — به صفحه آرشیو بروید'
-          : '✅ سناریوی ۳ گله + گله فعال مقایسه آماده شد — به صفحه آرشیو بروید'
+          ? 'سناریوی ۲ گله مقایسه آماده شد — به صفحه آرشیو بروید'
+          : 'سناریوی ۳ گله + گله فعال مقایسه آماده شد — به صفحه آرشیو بروید'
       );
       await refresh();
     } catch (e: any) {
-      setMsg('❌ ' + (e?.message || String(e)));
+      setMsg('خطا: ' + (e?.message || String(e)));
     } finally {
       setBusy(false);
     }
@@ -259,7 +259,7 @@ export default function ArchiveSeedTab() {
       setMsg(`${fmt.count(ids.length)} لاگ و داده‌های تستی مقایسه حذف شد`);
       await refresh();
     } catch (e: any) {
-      setMsg('❌ ' + (e?.message || String(e)));
+      setMsg('خطا: ' + (e?.message || String(e)));
     } finally {
       setBusy(false);
     }

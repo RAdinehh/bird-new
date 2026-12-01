@@ -98,7 +98,7 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
   notifications: [NotificationsTab],
   guide: [GuideTab],
   system: [
-    { comp: BackupTab, icon: 'storage_disk', title: 'پشتیبان‌گیری',      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
+    { comp: BackupTab, icon: 'storage_disk', title: t('set_backup'),      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
     { comp: LogsTab,   icon: 'daily_log', title: 'لاگ عملیات',         subtitle: 'تاریخچه فعالیت‌ها و خطاها',      tone: 'info' },
     { comp: StorageDebugTab, icon: 'stats', title: 'دیباگ ذخیره‌سازی', subtitle: 'اندازه‌گیری حجم و تعداد لاگ‌ها (موقت)', tone: 'warn' },
     { comp: ArchiveSeedTab, icon: 'inventory', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },

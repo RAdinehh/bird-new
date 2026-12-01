@@ -944,7 +944,7 @@ export default function ArchivePage() {
  ) : null}
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4 }}>
- <Btn size="sm"onClick={async () =>{ await restore(f.id); setExpandedId(null); setArcTick(t =>t + 1); toastMsg.saved('گله بازیابی شد'); }} style={{ flex: 1 }}>بازیابی</Btn>
+ <Btn size="sm"onClick={async () =>{ await restore(f.id); setExpandedId(null); setArcTick(t =>t + 1); toastMsg.saved(`گله ${t('set_restore')} شد`); }} style={{ flex: 1 }}>{t('set_restore')}</Btn>
  <Btn size="sm"onClick={async () =>{
  const ok = await showConfirmAsync('حذف نهایی گله', 'حذف کامل «'+ f.name + '»؟\n\nاین عمل قابل بازگشت نیست. برای همیشه پاک می‌شود.', { danger: true, confirmText: 'حذف کن'});
  if (!ok) return;

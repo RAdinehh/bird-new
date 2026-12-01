@@ -5,6 +5,7 @@ import SettingsGroup from './SettingsGroup';
 import { Row, RowGrid, MiniStat, Btn } from '../../shr/components/ui';
 import { toFa } from '../../shr/utils/fa';
 import { runBench, deleteBenchDb, type BenchRow } from './storageBench';
+import { AppIcon } from '../../shr/icons/AppIcons';
 
 /** اندازه‌های اندازه‌گیری — پله‌پله، از سبک به سنگین */
 const SIZES = [100, 500, 1000, 2000, 5000];
@@ -87,7 +88,7 @@ export default function StorageBenchTab() {
               key={n}
               onClick={() => void run(n)}
             >
-              {running === n ? '⏳ ' + fmt.count(n) : fmt.count(n) + ' لاگ'}
+              {running === n ? <><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />{fmt.count(n)}</> : fmt.count(n) + ' لاگ'}
             </Btn>
           ))}
         </div>
