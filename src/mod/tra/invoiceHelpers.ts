@@ -441,7 +441,7 @@ export function applyInvoiceFlocks(inv: Invoice, prev?: Invoice): InvoiceItem[] 
       const cat = it.category || inv2.category;
       if (!BIRD_CATS.includes(cat)) continue;
       const k = keyOf(cat, it);
-      const qty = (it.healthyCount ?? it.quantity) || 0;
+      const qty = (it.healthyCount != null && it.healthyCount > 0 ? it.healthyCount : it.quantity) || 0;
       const cur = m.get(k);
       if (cur) cur.qty += qty;
       else m.set(k, { item: it, cat, qty, type: inv2.type });
@@ -611,8 +611,8 @@ export function applyInvoiceFlocks(inv: Invoice, prev?: Invoice): InvoiceItem[] 
     if (!ref) continue;
     const it = ref.item;
     // 🆕 اولویت: relatedFlockId فاکتور → flockId آیتم
-    const explicitFlockId = (inv as any).relatedFlockId || it.flockId || '';
     const type = ref.type;
+    const explicitFlockId = type === 'purchase' ? ((it as any).existingFlockId || (inv as any).relatedFlockId || it.flockId || '') : ((inv as any).relatedFlockId || it.flockId || '');
     const sign = type === 'purchase' ? +1 : -1;
     const effectiveDate = (inv as any).deliveryDate || inv.date || '';
 
@@ -926,7 +926,7 @@ export function applyInvoiceFlocks(inv: Invoice, prev?: Invoice): InvoiceItem[] 
           const flock = useFlk.getState().flocks.find(f => f.id === it.flockId);
           if (flock && flock.sourceInvoiceId !== inv2.id) continue;
         }
-        const qty = (it.healthyCount ?? it.quantity) || 0;
+        const qty = (it.healthyCount != null && it.healthyCount > 0 ? it.healthyCount : it.quantity) || 0;
         mm.set(targetFlockId, (mm.get(targetFlockId) || 0) + qty);
       }
       return mm;
