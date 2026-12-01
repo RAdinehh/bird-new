@@ -19,7 +19,7 @@ const TONE_COLOR: Record<string, string> = {
 };
 
 const TONE_EMOJI: Record<string, string> = {
-  'ok': '🟢', 'low': '🟡', 'very-low': '🔴', 'over': '🟣', 'none': '⚪',
+  'ok': 'equip_healthy', 'low': 'equip_service', 'very-low': 'equip_broken', 'over': 'equip_repairing', 'none': 'equip_retired',
 };
 
 interface Props {

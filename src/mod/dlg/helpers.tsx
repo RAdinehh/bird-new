@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 /**
  * helpers.tsx — helperهای مشترک ماژول dlg
  */
@@ -85,7 +86,7 @@ export function FormGroup({ id, icon, title, sub, open, onToggle, children }: Fo
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 18,
           flexShrink: 0,
-        }}>{icon}</div>
+        }}>{renderMaybeIcon(icon, 18)}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontSize: 'var(--fs-md)',
@@ -165,7 +166,7 @@ export function FormSub({ icon, title, children }: FormSubProps) {
         alignItems: 'center',
         gap: 4,
       }}>
-        {icon && <span>{icon}</span>}
+        {icon && <span>{renderMaybeIcon(icon, 18)}</span>}
         <span>{title}</span>
       </div>
       <div style={{
@@ -191,7 +192,7 @@ export function FormSubFirst({ icon, title, children }: FormSubProps) {
         alignItems: 'center',
         gap: 4,
       }}>
-        {icon && <span>{icon}</span>}
+        {icon && <span>{renderMaybeIcon(icon, 18)}</span>}
         <span>{title}</span>
       </div>
       <div style={{
@@ -248,7 +249,7 @@ export function FormTabs({ tabs, active, onChange }: FormTabsProps) {
             transition: 'background 120ms ease, border-color 120ms ease, color 120ms ease',
           }}
         >
-          {t.icon && <span>{t.icon}</span>}
+          {t.icon && <span>{renderMaybeIcon(t.icon, 16)}</span>}
           <span>{t.label}</span>
         </button>
       ))}

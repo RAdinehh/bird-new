@@ -44,11 +44,11 @@ const TONE_COLOR: Record<Tone, string> = {
   'none': 'var(--dim)',
 };
 const TONE_EMOJI: Record<Tone, string> = {
-  'ok': '🟢',
-  'low': '🟡',
-  'very-low': '🔴',
-  'over': '🟣',
-  'none': '⚪',
+  'ok': 'equip_healthy',
+  'low': 'equip_service',
+  'very-low': 'equip_broken',
+  'over': 'equip_repairing',
+  'none': 'equip_retired',
 };
 const TONE_LABEL: Record<Tone, string> = {
   'ok': 'کافی',

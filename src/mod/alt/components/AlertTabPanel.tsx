@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { resolveAlertIcon } from '../resolveAlertIcon';
@@ -250,7 +251,7 @@ function CountBox({
       borderRadius: 'var(--r-md)',
       opacity: count === 0 ? 0.4 : 1,
     }}>
-      <div style={{ fontSize: 'var(--fs-lg)' }}>{icon}</div>
+      <div style={{ fontSize: 'var(--fs-lg)' }}>{renderMaybeIcon(icon, 20)}</div>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--' + color + ')', fontWeight: 700, marginTop: 4 }}>
         {label}
       </div>

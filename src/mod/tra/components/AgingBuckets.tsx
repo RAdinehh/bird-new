@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 /**
  * AgingBuckets.tsx — کامپوننت ژنریک Aging Buckets
  * استفاده در: مطالبات / بدهی / معاملات
@@ -124,7 +125,7 @@ export default function AgingBuckets<T extends { id: string }>({
                             : { background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)' }),
                         }}
                       >
-                        {action.icon && <span>{action.icon}</span>}
+                        {action.icon && <span>{renderMaybeIcon(action.icon, 16)}</span>}
                         {action.label}
                       </button>
                     ))}

@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 import React from 'react';
 /**
  * helpers.tsx — ماژول hal
@@ -73,7 +74,7 @@ export function EnvCard({ icon, label, value, tone }: { icon: string; label: str
       borderRadius: 'var(--r-md)',
       minWidth: 0,
     }}>
-      <span style={{ fontSize: 'var(--fs-base)', flexShrink: 0 }}>{icon}</span>
+      <span style={{ fontSize: 'var(--fs-base)', flexShrink: 0 }}>{renderMaybeIcon(icon, 16)}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</div>
@@ -131,7 +132,7 @@ export function RowWithStatus({
         fontVariantNumeric: 'tabular-nums',
         minWidth: 0,
       }}>
-        {showIcon && <span style={{ fontSize: 'var(--fs-sm)', flexShrink: 0 }}>{showIcon}</span>}
+        {showIcon && <span style={{ fontSize: 'var(--fs-sm)', flexShrink: 0 }}>{renderMaybeIcon(showIcon, 14)}</span>}
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {v}{hint && <span style={{ color: 'var(--muted)', fontWeight: 500, marginRight: 4 }}> • {hint}</span>}
         </span>

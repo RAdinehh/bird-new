@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -881,7 +882,7 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
       }}>
         {/* برچسب جنسیت */}
         <div style={{ width: 70, display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700, color: tone, flexShrink: 0, fontSize: 'var(--fs-sm)' }}>
-          <span>{icon}</span>
+          <span>{renderMaybeIcon(icon, 16)}</span>
           <span>{label}</span>
         </div>
 
@@ -923,7 +924,7 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
       {/* هدر کارت */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border)', paddingBottom: 4, marginBottom: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 18 }}>{meta.icon}</span>
+          <span style={{ fontSize: 18 }}>{renderMaybeIcon(meta.icon, 18)}</span>
           <b style={{ color: meta.tone, fontSize: 'var(--fs-base)' }}>{meta.label}</b>
         </div>
 
@@ -968,7 +969,7 @@ function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
 
       {/* ═══ سطر ۱ — عنوان + دلتا (برجسته) ═══ */}
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-        {info.icon && <span style={{ fontSize: 22, flexShrink: 0 }}>{info.icon}</span>}
+        {info.icon && <span style={{ fontSize: 22, flexShrink: 0 }}>{renderMaybeIcon(info.icon, 22)}</span>}
         <b style={{ color: info.tone, fontSize: 'var(--fs-base)', fontWeight: 700 }}>{info.label}</b>
         <span
           dir="ltr"

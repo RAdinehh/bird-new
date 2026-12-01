@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 /**
  * StatementModal.tsx — صورت‌حساب طرف حساب
  * استاندارد: SAP FBL5N | Layout: 3-line mobile-friendly
@@ -520,7 +521,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
                       }}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
                           <div style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-                            <span style={{ flexShrink: 0 }}>{info.icon}</span>
+                            <span style={{ flexShrink: 0 }}>{renderMaybeIcon(info.icon, 16)}</span>
                             <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{info.label}</span>
                             {l.docNumber && (l.kind === 'deal' || l.kind === 'invoice_sale' || l.kind === 'invoice_purchase' || l.kind === 'advance') && <span style={{ fontSize: '11px', color: 'var(--dim)', fontWeight: 400 }}>({l.docNumber})</span>}
                           </div>

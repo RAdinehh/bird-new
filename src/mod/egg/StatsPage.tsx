@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { AlertBox } from '../../shr/components/ui';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
@@ -382,7 +383,7 @@ function StatsCard({ icon, title, extra }: { icon: string; title: string; extra?
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ fontSize: '1.15em' }}>{icon}</span>
+        <span style={{ fontSize: '1.15em' }}>{renderMaybeIcon(icon, 18)}</span>
         <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>{title}</span>
       </div>
       {extra && <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{extra}</span>}
@@ -394,7 +395,7 @@ function QualityBar({ icon, label, pct, count, total, color }: { icon: string; l
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)' }}>
-        <span>{icon}</span>
+        <span>{renderMaybeIcon(icon, 18)}</span>
         <span style={{ color: 'var(--text)', fontWeight: 600, flex: 1 }}>{label}</span>
         <span style={{ color: 'var(--muted)', fontSize: '10px' }}>{getGlobalFormat().count(count)}/{getGlobalFormat().count(total)}</span>
         <span style={{ color, fontWeight: 700, minWidth: 48, textAlign: 'left', fontVariantNumeric: 'tabular-nums' }}>{getGlobalFormat().num(pct)}٪</span>
@@ -422,7 +423,7 @@ function ChartTab({ active, onClick, icon, label }: { active: boolean; onClick: 
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
       }}
     >
-      <span>{icon}</span>
+      <span>{renderMaybeIcon(icon, 18)}</span>
       <span>{label}</span>
     </button>
   );
