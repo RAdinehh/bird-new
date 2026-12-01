@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../components/OptionIcon';
 /**
  * MultiSelectBar — نوار شناور پایین صفحه برای Multi-Select
  *
@@ -157,7 +158,7 @@ export default function MultiSelectBar<T>({
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
               {ms.customAction.icon && (
-                <span style={{ fontSize: 18, width: 24, textAlign: 'center' }}>{ms.customAction.icon}</span>
+                <span style={{ fontSize: 18, width: 24, textAlign: 'center' }}>{renderMaybeIcon(ms.customAction.icon, 18)}</span>
               )}
               <span>{ms.customAction.label}</span>
             </button>
@@ -176,7 +177,7 @@ export default function MultiSelectBar<T>({
               onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
             >
               {a.icon && (
-                <span style={{ fontSize: 18, width: 24, textAlign: 'center' }}>{a.icon}</span>
+                <span style={{ fontSize: 18, width: 24, textAlign: 'center' }}>{renderMaybeIcon(a.icon, 18)}</span>
               )}
               <span>{a.label}</span>
             </button>

@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../OptionIcon';
 /** AlertBox — کادر هشدار/اطلاع/موفقیت استاندارد */
 import React from 'react';
 
@@ -60,7 +61,7 @@ export function AlertBox({
         ...style,
       }}
     >
-      {icon && <span style={{ flexShrink: 0, lineHeight: 1.55 }}>{icon}</span>}
+      {icon && <span style={{ flexShrink: 0, lineHeight: 1.55 }}>{renderMaybeIcon(icon, 18)}</span>}
       <div style={{ flex: 1, minWidth: 0 }}>{children}</div>
     </div>
   );

@@ -155,3 +155,13 @@ export function OptionIcon({
     </span>
   );
 }
+
+export function renderMaybeIcon(icon: React.ReactNode, size = 18): React.ReactNode {
+  if (!icon) return null;
+  if (typeof icon === 'string') {
+    const trimmed = icon.trim();
+    if (!trimmed) return null;
+    return <OptionIcon icon={trimmed} size={size} />;
+  }
+  return icon;
+}

@@ -36,10 +36,12 @@ export const ICON_KEYS = [
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 113;
+export const ICON_ASSET_VERSION = 114;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
+  'cycle': 'ui_update_sync',
+  'grain': 'corn',
   bell: 'alert_bell',
   critical: 'alert_critical',
   important: 'alert_important',
@@ -69,7 +71,6 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   'calendar': 'date',
   'chick': 'hatch',
   'clock': 'reminder',
-  'cycle': 'ui_update_sync',
   'delete': 'broken',
   'trash': 'broken',
   'lock': 'ui_privacy_lock',
@@ -95,6 +96,7 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   'duck_mandarin': 'breed_mandarin_d',
   'quail_california': 'breed_california_q',
   'goose_linda': 'breed_linda_g',
+
   'goose_canada': 'breed_canada_g',
   'pigeon_mondain': 'breed_pigeon_mondain',
   'pigeon_strasser': 'breed_pigeon_strasser',

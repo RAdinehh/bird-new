@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
 import React, { useEffect, useState } from 'react';
 import { useSet } from '../../mod/set/store';
@@ -353,7 +354,7 @@ export function InfoItem({ icon, value, tone = 'default' }: { icon?: string; val
   const fg = colorMap[tone] || colorMap.default;
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, whiteSpace: 'nowrap', maxWidth: '35%', overflow: 'hidden' }}>
-      {icon && <span style={{ flexShrink: 0 }}>{icon}</span>}
+      {icon && <span style={{ flexShrink: 0 }}>{renderMaybeIcon(icon, 18)}</span>}
       <b style={{ color: fg, fontWeight: 700, direction: 'ltr', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</b>
     </span>
   );

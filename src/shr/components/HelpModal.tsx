@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from './OptionIcon';
 import { useState, useEffect } from 'react';
 import { useUI } from '../../cor/store/ui';
 const readStorage = (k: string): string | null => {
@@ -178,7 +179,7 @@ export default function HelpModal() {
           border: '2px solid var(--' + current.accent + ')',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 36
-        }}>{current.icon}</div>
+        }}>{renderMaybeIcon(current.icon, 24)}</div>
 
         <div style={{
           fontSize: 'var(--fs-lg)', fontWeight: 700, marginTop: 14,

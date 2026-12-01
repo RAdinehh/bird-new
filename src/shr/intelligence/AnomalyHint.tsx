@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../components/OptionIcon';
 /**
  * intelligence/AnomalyHint.tsx — یک خط نازک زیر فیلد
  */
@@ -36,7 +37,7 @@ export function AnomalyHint({ warning }: { warning: Warning | null }) {
         lineHeight: 1.3,
       }}
     >
-      <span aria-hidden="true" style={{ flexShrink: 0, lineHeight: 1 }}>{c.icon}</span>
+      <span aria-hidden="true" style={{ flexShrink: 0, lineHeight: 1 }}>{renderMaybeIcon(c.icon, 16)}</span>
       <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {msg}
       </span>

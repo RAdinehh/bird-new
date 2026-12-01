@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
 import { useState } from 'react';
 import { Btn } from './ui';
@@ -35,7 +36,7 @@ export default function OnboardingModal({ onClose, onFinish }: { onClose: () => 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, width: '100%' }}>
               {TYPES.map(t => (
                 <button key={t.id} onClick={() => setFt(t.id)} style={{ padding: '10px', background: ft === t.id ? 'var(--accent-soft)' : 'var(--input-bg)', border: '1.5px solid ' + (ft === t.id ? 'var(--accent-border)' : 'var(--border)'), borderRadius: 'var(--r-md)', cursor: 'pointer', fontFamily: 'inherit', color: ft === t.id ? 'var(--accent)' : 'var(--text)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                  <span style={{ fontSize: 20 }}>{t.icon}</span>
+                  <span style={{ fontSize: 20 }}>{renderMaybeIcon(t.icon, 20)}</span>
                   <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>{t.label}</span>
                 </button>
               ))}

@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../components/OptionIcon';
 import { getGlobalFormat } from '../units/useFormat';
 import { type ReactNode } from 'react';
 import { IconCheck } from '../icons';
@@ -30,7 +31,7 @@ export function RowItem({
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0,
           transition: 'all var(--dur-fast) var(--ease-out)',
-        }}>{icon}</span>
+        }}>{renderMaybeIcon(icon, 15)}</span>
       )}
       <span style={{
         flex: 1, minWidth: 0,

@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from './OptionIcon';
 /**
  * AccordionSection — بخش قابل باز/بسته در فرم‌ها
  */
@@ -26,7 +27,7 @@ export function AccordionSection({
         }}
       >
         <span style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-          {icon && <span style={{ fontSize: '1.05em', lineHeight: 1 }}>{icon}</span>}
+          {icon && <span style={{ fontSize: '1.05em', lineHeight: 1 }}>{renderMaybeIcon(icon, 18)}</span>}
           {title}
         </span>
         {!open && summary && (

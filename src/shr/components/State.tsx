@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from './OptionIcon';
 /**
  * State.tsx — کامپوننت‌های حالت‌های ویژه (Loading/Error/Empty)
  * همه ماژول‌ها می‌توانند از این‌ها استفاده کنند
@@ -19,7 +20,7 @@ export function Empty({ icon = 'archive_box', title, hint, action }: StateProps)
       borderRadius: 'var(--r-lg)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8
     }}>
-      <div style={{ fontSize: 48, lineHeight: 1 }}>{icon}</div>
+      <div style={{ fontSize: 48, lineHeight: 1 }}>{renderMaybeIcon(icon, 44)}</div>
       <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{title}</div>
       {hint ? (
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.8, maxWidth: 320 }}>

@@ -1,3 +1,4 @@
+import { renderMaybeIcon } from '../components/OptionIcon';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGlobalSearch } from './useGlobalSearch';
@@ -263,7 +264,7 @@ export default function GlobalSearch({ open, onClose }: Props) {
                         borderTop: '1px solid var(--border)',
                         marginTop: 4, textAlign: 'right', direction: 'rtl',
                       }}>
-                        <span style={{ fontSize: 16 }}>{g.source.icon}</span>
+                        <span style={{ fontSize: 16 }}>{renderMaybeIcon(g.source.icon, 16)}</span>
                         <span>{g.source.label}</span>
                         <span style={{
                           fontSize: 11, fontWeight: 700,
@@ -359,7 +360,7 @@ function ScopeChip({ active, onClick, label, icon, count }: {
         whiteSpace: 'nowrap',
         boxShadow: active ? '0 3px 10px rgba(0,0,0,.10)' : 'none',
       }}>
-      {icon && <span style={{ fontSize: 12 }}>{icon}</span>}
+      {icon && <span style={{ fontSize: 12 }}>{renderMaybeIcon(icon, 14)}</span>}
       <span>{label}</span>
       <span style={{
         fontSize: 10.5, opacity: .9, fontWeight: 700,
