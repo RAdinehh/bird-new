@@ -1,4 +1,5 @@
 import { t } from '../../shr/domain/dictionary';
+import { AppIcon } from '../../shr/icons/AppIcons';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -10,7 +11,7 @@ import { UI_TOKENS } from '../../shr/ui/uiTokens';
 export default function AppearanceTab() {
   const fmt = useFormat();
   const s = useSet();
-  const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'display_palette', 'تیره']];
+  const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'moon_night', 'تیره']];
   const densities: [string, string][] = [['compact', 'فشرده'], ['comfortable', 'راحت']];
   const papers: [string, string][] = [['A4', 'A4'], ['A5', 'A5']];
 
@@ -31,7 +32,7 @@ export default function AppearanceTab() {
               color: s.theme === v ? 'var(--accent)' : 'var(--muted)',
               fontWeight: 600, fontSize: 'var(--fs-base)'
             }}>
-              <span style={{ fontSize: 'var(--fs-xl)' }}>{ic}</span>
+              <AppIcon name={ic as any} size={24} />
               <span>{l}</span>
             </button>
           ))}
