@@ -45,6 +45,8 @@ export const ICON_KEYS = [
   'syringe_blue', 'syringe_vaccine', 'syringe_dose', 'syringe_vial_combo', 'pill_capsule_red', 'pill_blister', 'medicine_bottle_green', 'syrup_dropper', 'vial_ampoule', 'first_aid_kit', 'vet_stethoscope', 'thermometer_clinical', 'lab_test_tubes', 'biohazard_disinfect'
 ,
   'sack_grain_scoop', 'sack_sealed_tag', 'pallet_sacks', 'egg_basket_full', 'hen_nesting_box', 'rooster_red', 'wheelbarrow_farm', 'credit_card_blue', 'bank_building_gold', 'delivery_truck_green', 'receipt_invoice_doc', 'discount_tag_orange', 'handshake_deal_green', 'wallet_coins', 'recycle_bin_green'
+,
+  'cloud_upload_blue', 'cloud_download_green', 'cloud_sync_dual', 'database_stack_blue', 'archive_box_amber', 'price_chart_trend', 'coin_stack_gold', 'grain_sheaf_gold', 'corn_cob_gold', 'coop_barn_red', 'guide_book_teal', 'lightbulb_idea_gold'
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
