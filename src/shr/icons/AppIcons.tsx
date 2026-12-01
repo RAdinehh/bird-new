@@ -36,7 +36,7 @@ export const ICON_KEYS = [
 
 export type AppIconKey = typeof ICON_KEYS[number];
 
-export const ICON_ASSET_VERSION = 119;
+export const ICON_ASSET_VERSION = 120;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
@@ -210,7 +210,7 @@ export function getSmartIconByText(text?: string): AppIconKey {
   if (t.includes('دارو') || t.includes('واکسن') || t.includes('درمان') || t.includes('سرنگ') || t.includes('meds') || t.includes('vaccine')) return 'meds';
   if (t.includes('تلفات') || t.includes('مرگ') || t.includes('mortality') || t.includes('dead')) return 'mortality';
   if (t.includes('مالی') || t.includes('پول') || t.includes('هزینه') || t.includes('پرداخت') || t.includes('cash') || t.includes('pay') || t.includes('تومن')) return 'cash';
-  if (t.includes('خرید') || t.includes('purchase')) return 'monthly_purchase';
+  if (t.includes('خرید') || t.includes('purchase')) return 'purchase';
   if (t.includes('فاکتور') || t.includes('فروش') || t.includes('معامله') || t.includes('چک') || t.includes('invoice') || t.includes('deal') || t.includes('bill')) return 'invoice';
   if (t.includes('انبار') || t.includes('کیسه') || t.includes('کارتن') || t.includes('بسته') || t.includes('inventory') || t.includes('stock')) return 'inventory';
   if (t.includes('دما') || t.includes('رطوبت') || t.includes('هوا') || t.includes('فن') || t.includes('تهویه') || t.includes('climate') || t.includes('temp') || t.includes('humidity')) return 'climate';

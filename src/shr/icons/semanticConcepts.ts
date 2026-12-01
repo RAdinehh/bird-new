@@ -278,7 +278,7 @@ export const EXTRA_ICON_MAP: Record<string, string> = {
   '🌟': 'target',
   '🔀': 'other',
   '🏠': 'hall',
-  '🤝': 'cash',
+  'deal_partnership': 'cash',
   '📦': 'inventory',
   '🔄': 'other',
   '💉': 'vet_injection',

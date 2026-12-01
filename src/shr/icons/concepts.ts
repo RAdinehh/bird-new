@@ -193,7 +193,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     fa: ['مشتری', 'طرف حساب', 'خریدار', 'تامین کننده', 'تأمین کننده', 'فروشنده'],
     en: ['customer', 'client', 'vendor', 'supplier', 'buyer'],
     icon: 'cash',
-    emoji: '🤝',
+    emoji: 'deal_partnership',
   },
   zone: {
     id: 'zone',

@@ -204,7 +204,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.source}
             modalTitle="انتخاب منبع گله"
             options={[
-              { value: 'purchase', label: 'خریداری', icon: 'pay_cash' },
+              { value: 'purchase', label: 'خریداری', icon: 'purchase' },
               { value: 'hatch', label: 'جوجه‌کشی', icon: 'hatch' },
             ]}
             onChange={(newSource: string) => {
