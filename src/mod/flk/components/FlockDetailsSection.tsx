@@ -32,7 +32,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
   const fmt = useFormat();
   return (
     <>
-      <SectionHeader icon="cal_30" title="تاریخ‌ها" />
+      <SectionHeader icon="calendar" title="تاریخ‌ها" />
 
       <Grid2>
         <Field

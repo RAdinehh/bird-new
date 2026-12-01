@@ -263,7 +263,7 @@ export default function UnitsTab() {
             preview={fmt.int(SAMPLE.number)}
           />
           <UnitCard
-            icon="cal_30" label="تقویم"
+            icon="calendar" label="تقویم"
             value={units.dateFormat}
             onChange={v => update({ dateFormat: v as DateFormat })}
             options={[

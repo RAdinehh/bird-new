@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ReminderModal.tsx — ثبت یادآوری برای فاکتور
  *
@@ -103,7 +104,7 @@ export default function ReminderModal({ open, onClose, invoiceId, dealId = null 
 یادآوری دوستانه:
 📦 خرید «${itemName}»
 💰 مبلغ: ${amountFa} تومان
-📅 ${daysPhrase}
+${daysPhrase}
 
 ان‌شاءالله فرصتی داشتید، لطف می‌کنید تسویه بفرمایید.
 از همراهی و اعتمادتون صمیمانه سپاسگزارم 🙏
@@ -226,7 +227,7 @@ ${farmName} 🐔`;
       <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 3 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800 }}>{salutation} {party?.name || '—'}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>📦 {itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} تومان</strong></div>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>📅 {daysPhrase}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="calendar" size={13} /> {daysPhrase}</div>
       </div>
 
       {/* کانال */}

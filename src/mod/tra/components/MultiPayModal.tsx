@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MultiPayModal.tsx — پرداخت گروهی به چند فاکتور
  * یک PartyPayment می‌سازد و بین چند فاکتور توزیع می‌کند.
@@ -362,7 +363,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                         فاکتور {inv.number || inv.id.slice(0, 8)}
                       </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                        📅 {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} تومان
+                        <OptionIcon icon="calendar" size={13} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} تومان
                       </div>
                     </div>
                     {isSelected && manualMode && (

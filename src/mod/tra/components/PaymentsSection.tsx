@@ -115,7 +115,7 @@ export default function PaymentsSection({
                 <Field label="نوع تسویه" help={HELP.tra.payment.paymentTerms}>
                   <Select value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
                     <option value="cash">{formatPaymentMethod('cash')}</option>
-                    <option value="installment">📅 قسطی</option>
+                    <option value="installment">قسطی</option>
                     <option value="custom">✏️ توافقی</option>
                   </Select>
                 </Field>
@@ -211,7 +211,7 @@ export default function PaymentsSection({
                 if (preview.length === 0) return null;
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}>📅 پیش‌نمایش اقساط</div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="calendar" size={14} /> پیش‌نمایش اقساط</div>
                     {preview.map((inst, idx) => (
                       <div key={inst.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--pad-tight)', background: 'var(--bg)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>
                         <span>قسط {inst.number}</span>

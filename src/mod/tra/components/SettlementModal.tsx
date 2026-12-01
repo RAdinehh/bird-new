@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SettlementModal.tsx — Phase E.2b
  * مودال تسویه دوره‌ای — انتخاب بازه + پیش‌نمایش زنده
@@ -76,7 +77,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
       }
     >
       <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        📅 بازه‌ی تسویه
+        <OptionIcon icon="calendar" size={15} /> بازه‌ی تسویه
       </div>
 
       <Field label="از تاریخ" required>

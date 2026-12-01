@@ -832,7 +832,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           <Textarea placeholder="توضیحات" value={form.description} onChange={e => setForm({...form, description: e.target.value})} />
         </Field>
 
-        {/* ═══ 📅 محدوده زمانی ═══ */}
+        {/* ═══ محدوده زمانی ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📅 محدوده زمانی</div>
 
         <Grid2>
@@ -865,7 +865,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <option value="percent">💰 درصدی</option>
               <option value="per_unit">💵 هر واحد</option>
               <option value="fixed">🏷️ مبلغ ثابت</option>
-              <option value="rental">📅 ماهانه</option>
+              <option value="rental">ماهانه</option>
               <option value="barter">🔄 تهاتر</option>
             </Select>
           </Field>

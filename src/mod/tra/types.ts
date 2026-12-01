@@ -42,7 +42,7 @@ export interface Deferral {
 
 export const PAYMENT_TERMS_LABEL: Record<PaymentTerms, string> = {
   cash: '💵 نقدی',
-  installment: '📅 قسطی',
+  installment: 'قسطی',
   custom: '✏️ توافقی',
 };
 
