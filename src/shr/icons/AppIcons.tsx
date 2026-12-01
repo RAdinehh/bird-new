@@ -153,7 +153,7 @@ interface AppIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   size?: number | string;
 }
 
-export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.35em', style, onError, ...props }) => {
+export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.25em', style, onError, ...props }) => {
   const key = normalizeIconKey(name);
 
   const handleError: React.ReactEventHandler<HTMLImageElement> = (e) => {
