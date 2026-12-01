@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { scrollToFocusId } from '../../../shr/utils/scrollToFocusId';
 import React, { useState, useEffect } from 'react';
@@ -66,7 +67,7 @@ export default function PaymentsSection({
   }, [form.payments]);
   return (
     <>
-<SectionTitle><span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>💳</span> پرداخت و تسویه</SectionTitle>
+<SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="pay_card" size={15} /></span> پرداخت و تسویه</SectionTitle>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 'var(--sp-1)', marginBottom: 'var(--sp-2)', paddingRight: 4, lineHeight: 1.4 }}>نحوه تسویه و ثبت پرداخت‌ها</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginBottom: 'var(--sp-4)' }}>
 
@@ -86,7 +87,7 @@ export default function PaymentsSection({
                   {rem > 0.5 ? (
                     <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(rem, { withUnit: false })} تومان</span>
                   ) : (
-                    <span style={{ fontWeight: 700, color: 'var(--accent)' }}>✓ تسویه شده</span>
+                    <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> تسویه شده</span>
                   )}
                 </div>
               </div>

@@ -116,7 +116,7 @@ function TempFormField({ value, onChange, label, placeholder, autoFrom, error, n
           alignSelf: 'flex-start',
           lineHeight: 1.6,
         }}>
-          <span aria-hidden="true">✨</span>
+          <OptionIcon icon="ui_sparkles" size={16} />
           <span>از {autoFrom}</span>
         </div>
       ) : null}
