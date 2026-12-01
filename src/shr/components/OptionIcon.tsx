@@ -27,7 +27,7 @@ function isBirdOrBreedKey(key: string): boolean {
 }
 
 const BIRD_SOFT_SHADOW =
-  'drop-shadow(0 8px 14px rgba(0, 0, 0, 0.24)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.14))';
+  'drop-shadow(0 10px 14px rgba(0, 0, 0, 0.36)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.24))';
 
 export function OptionIcon({
   icon,
