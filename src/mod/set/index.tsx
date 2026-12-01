@@ -48,18 +48,18 @@ const GROUPS: GroupDef[] = [
     label: t('settings'),
     icon: '',
     tabs: [
-      { id: 'account',       label: 'حساب کاربری',   icon: 'user_account' },
-      { id: 'appearance',    label: 'ظاهر و نمایش',  icon: 'display_palette' },
-      { id: 'config',        label: 'پیکربندی',      icon: 'gear_config' },
-      { id: 'notifications', label: 'اعلان‌ها',       icon: 'bell_notify' },
-      { id: 'system',        label: 'سیستم',          icon: 'sys_storage' },
+      { id: 'account',       label: 'حساب کاربری',   icon: 'tab_account' },
+      { id: 'appearance',    label: 'ظاهر و نمایش',  icon: 'tab_appearance' },
+      { id: 'config',        label: 'پیکربندی',      icon: 'tab_config' },
+      { id: 'notifications', label: 'اعلان‌ها',       icon: 'tab_notifications' },
+      { id: 'system',        label: 'سیستم',          icon: 'tab_system' },
     ],
   },
   {
     label: 'راهنمای علمی',
     icon: '',
     tabs: [
-      { id: 'guide', label: 'راهنمای علمی', icon: 'book_guide' },
+      { id: 'guide', label: 'راهنمای علمی', icon: 'tab_guide' },
     ],
   },
 ];
@@ -93,7 +93,7 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
     { comp: EnvStandardsTab, icon: 'climate', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
     { comp: UnitsTab,        icon: 'weighing', title: 'واحدها و اندازه‌گیری', subtitle: 'ارز، دما، وزن، حجم، طول، مساحت', tone: 'info' },
     { comp: ModulesTab,       icon: 'equipment', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
-    { comp: HiddenOptionsTab, icon: 'archive_box', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
+    { comp: HiddenOptionsTab, icon: 'ui_restore_folder', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
   ],
   notifications: [NotificationsTab],
   guide: [GuideTab],
