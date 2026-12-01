@@ -200,4 +200,32 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
       ['Missing SVG files for ICON_KEYS:', ...missingAssets].join(' | '),
     ).toEqual([]);
   });
+  it('has zero duplicate ICON_KEYS and no orphan SVG files on disk', () => {
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    for (const key of ICON_KEYS) {
+      if (seen.has(key)) duplicates.push(key);
+      seen.add(key);
+    }
+    expect(duplicates, `Duplicate ICON_KEYS: ${duplicates.join(', ')}`).toEqual([]);
+
+    const emojiDir = [
+      path.resolve(process.cwd(), 'public/assets/emojis'),
+      path.resolve(process.cwd(), 'assets/emojis'),
+    ].find((d) => fs.existsSync(d));
+
+    expect(emojiDir, 'Emoji assets directory not found').toBeDefined();
+    const expectedFiles = new Set<string>(
+      ICON_KEYS.map((key) => path.basename(ICON_ASSET_FILES[key] ?? `${key}.svg`)),
+    );
+
+    const orphanFiles = fs
+      .readdirSync(emojiDir!)
+      .filter((f) => f.endsWith('.svg') && !expectedFiles.has(f) && !seen.has(f.slice(0, -4)));
+
+    expect(
+      orphanFiles,
+      `Orphan/unregistered SVG files found on disk: ${orphanFiles.join(', ')}`,
+    ).toEqual([]);
+  });
 });

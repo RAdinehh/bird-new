@@ -3,6 +3,8 @@ import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
 import { normalizePersianText } from '../domain/normalizeFa';
 
 export const ICON_KEYS = [
+  'ornamental',
+  'home',
   'undo_reset',
   'moon_night',
   'cooling_snow',
