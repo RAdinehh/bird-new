@@ -174,7 +174,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "cause_suffocation": "580a4dcf",
   "cause_weakness": "b7612e02",
   "chick_guard": "afcf771f",
-  "chicken": "1b354e56",
+  "chicken": "b03d1fa2",
   "cleaning": "4f0eae8f",
   "climate": "bdea6b3e",
   "compare": "cdcb3473",
