@@ -88,7 +88,7 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
             <span>{detailCatLabel}</span>
             {detailTone !== 'none' && (
               <span style={{ fontSize: 14 }}>
-                {detailTone === 'ok' ? 'equip_healthy' : detailTone === 'low' ? 'equip_service' : detailTone === 'very-low' ? 'equip_broken' : detailTone === 'over' ? 'equip_repairing' : 'equip_retired'}
+                <OptionIcon icon={detailTone === 'ok' ? 'equip_healthy' : detailTone === 'low' ? 'equip_service' : detailTone === 'very-low' ? 'equip_broken' : detailTone === 'over' ? 'equip_repairing' : 'equip_retired'} size={UI_TOKENS.icon.inlineHint} />
               </span>
             )}
           </span>
