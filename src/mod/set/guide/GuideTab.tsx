@@ -2,7 +2,7 @@ import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 import { useState } from 'react';
-import { PageContainer, Btn } from '../../../shr/components/ui';
+import { PageContainer } from '../../../shr/components/ui';
 import { GUIDE_CONTENT } from './content';
 import type { GuideChapter, GuideSection } from './types';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';

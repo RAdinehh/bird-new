@@ -8,7 +8,6 @@ import { useState, useMemo } from 'react';
 import { useTra, DEAL_LABEL } from '../store';
 import type { PartyPayment, Invoice, Deal, CheckStatus } from '../store';
 import { useCtc } from '../../ctc/store';
-import { toFa } from '../../../shr/utils/fa';
 import { daysUntilJalali } from '../helpers';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
@@ -231,7 +230,7 @@ export default function ChecksModal({ open, onClose }: Props) {
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="🧾 مدیریت چک‌ها" size="lg">
+    <Modal open={open} onClose={onClose} title="مدیریت چک‌ها" size="lg">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingTop: 8 }}>
 
         {rows.length > 0 && (
@@ -283,7 +282,7 @@ export default function ChecksModal({ open, onClose }: Props) {
         {groups.urgent.length > 0 && (
           <>
             <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--danger)', padding: '4px 0', display: 'flex', alignItems: 'center', gap: 6 }}>
-              ⚠ نیاز به اقدام فوری
+              نیاز به اقدام فوری
               <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
             </div>
             {groups.urgent.map(renderCard)}

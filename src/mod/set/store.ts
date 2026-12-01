@@ -270,10 +270,10 @@ export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: s
   dlg: { name: t('action_daily_log'), desc: 'چک‌لیست روزانه سالن', icon: 'daily_log' },
   whs: { name: t('inventory'), desc: 'مواد، دارو، واکسن، گیاهان', icon: 'inventory' },
   fed: { name: 'جیره‌نویسی', desc: 'فرمول و نیاز غذایی', icon: 'feed' },
-  tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'cash' },
+  tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'handshake_deal_green' },
   rep: { name: 'گزارش‌ها', desc: 'تحلیل مالی و تولید', icon: 'stats' },
   alt: { name: 'هشدارها', desc: 'هشدارهای بحرانی و مهم', icon: 'alert_bell' },
   cal: { name: t('calendar_view'), desc: 'تقویم تخصصی مرغداری', icon: 'calendar' },
   doc: { name: 'اسناد', desc: 'فایل‌ها و تصاویر', icon: 'attachment' },
-  set: { name: t('settings'), desc: 'همیشه فعال', icon: 'ui_modules_grid' }
+  set: { name: t('settings'), desc: 'همیشه فعال', icon: 'gear_config' }
 };

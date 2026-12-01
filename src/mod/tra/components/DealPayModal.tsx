@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useState, useEffect, useMemo } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, MoneyField, Select, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
-import { toEn, toFa } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { getTodayJalali, computeDealBalance } from '../calc';
 import { toastMsg } from '../../../cor/store/toast';
 import { getDealPaymentFormSchema } from '../../../shr/validation/rules/tra';
@@ -123,7 +123,7 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
   if (!effectiveDeal) return null;
 
   const isIn = direction === 'in';
-  const title = isIn ? '📥 ثبت دریافت' : '📤 ثبت پرداخت';
+  const title = isIn ? 'ثبت دریافت' : 'ثبت پرداخت';
 
   return (
     <Modal open={open} onClose={onClose} title={title} size="md">
@@ -183,7 +183,7 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
       )}
       {entered > bal && bal > 0 && (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', marginBottom: 8 }}>
-          ⚠ مبلغ وارد شده بیشتر از بدهی است
+          مبلغ وارد شده بیشتر از بدهی است
         </div>
       )}
       {entered === bal && bal > 0 && (

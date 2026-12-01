@@ -11,7 +11,6 @@ import {
   type PartyPayment, type Invoice, type Deal, type CheckStatus,
 } from './store';
 import { useCtc } from '../ctc/store';
-import { toFa } from '../../shr/utils/fa';
 import { daysUntilJalali } from './helpers';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { toastMsg } from '../../cor/store/toast';
@@ -295,7 +294,7 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
       {groups.urgent.length > 0 && (
         <>
           <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--danger)', padding: '8px 0', display: 'flex', alignItems: 'center', gap: 6 }}>
-            ⚠ نیاز به اقدام فوری — سرسید تا ۷ روز
+            نیاز به اقدام فوری — سرسید تا ۷ روز
             <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
           </div>
           {groups.urgent.map(renderCard)}

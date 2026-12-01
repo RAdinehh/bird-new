@@ -9,10 +9,11 @@ import { useState, useMemo, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Input } from '../../../shr/components/ui';
 import { useTra, buildAdvanceAllocations, computeUnappliedAdvances, type Invoice } from '../store';
 import { useCtc } from '../../ctc/store';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { getTodayJalali, remaining } from '../calc';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   open: boolean;
@@ -91,7 +92,7 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="🪙 مصرف پیش‌پرداخت"
+      title="مصرف پیش‌پرداخت"
       size="md"
       footer={
         <BtnRow>
@@ -108,7 +109,7 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
           {t('invoice')} {invoice.number} — باقی‌مانده: {fmt.money(rem)}
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginTop: 4, fontWeight: 600 }}>
-          🪙 پیش‌پرداخت موجود: {fmt.money(unapplied)}
+          <AppIcon name="wallet_coins" size="1em" style={{ marginLeft: 4 }} />پیش‌پرداخت موجود: {fmt.money(unapplied)}
         </div>
       </div>
 
@@ -125,7 +126,7 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
       {advanceAllocs.length > 0 && (
         <div style={{ marginTop: 12, padding: 8, background: 'var(--accent-soft)', borderRadius: 'var(--r-sm)' }}>
           <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, marginBottom: 4 }}>
-            📊 تخصیص FIFO (قدیمی‌ترین اول):
+            <AppIcon name="stats" size="1em" style={{ marginLeft: 4 }} />تخصیص FIFO (قدیمی‌ترین اول):
           </div>
           {advanceAllocs.map(a => {
             const pp = partyPayments.find(p => p.id === a.partyPaymentId);

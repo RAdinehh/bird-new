@@ -10,8 +10,6 @@ import { useMemo } from 'react';
 import { useFlk } from '../../flk/store';
 import type { F } from '../types';
 import type { Flock } from '../../flk/store';
-import { toFa } from '../../../shr/utils/fa';
-import { FEED_SYSTEM_LABEL, WATER_SYSTEM_LABEL } from '../../../shr/utils/systemType';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { Btn, BtnRow, Field, Grid2, Modal, ErrorBox, SectionTitle, AlertBox, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';

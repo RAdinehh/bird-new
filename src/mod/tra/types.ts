@@ -44,7 +44,7 @@ export interface Deferral {
 export const PAYMENT_TERMS_LABEL: Record<PaymentTerms, string> = {
   cash: '💵 نقدی',
   installment: 'قسطی',
-  custom: '✏️ توافقی',
+  custom: 'توافقی',
 };
 
 export const WORKFLOW_LABEL: Record<WorkflowStatus, string> = {
@@ -56,9 +56,9 @@ export const WORKFLOW_LABEL: Record<WorkflowStatus, string> = {
 
 export const CHECK_STATUS_LABEL: Record<CheckStatus, string> = {
   pending: '⏳ در دست',
-  in_transit: '🔄 در جریان وصول',
-  cleared: '✅ نقد شد',
-  bounced: '❌ برگشتی',
+  in_transit: 'در جریان وصول',
+  cleared: 'نقد شد',
+  bounced: t('check_bounced'),
 };
 
 

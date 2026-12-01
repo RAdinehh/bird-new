@@ -9,7 +9,7 @@ import ExpandableCard from '../../../shr/components/ExpandableCard';
  */
 import { Btn, Field, Grid2, NumField } from '../../../shr/components/ui';
 import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { cvText } from '../../../shr/utils/weightHelpers';
 import { avgWeight, cvWeight } from '../store';
 import { calculateWeightMetrics } from '../../../shr/calc/formulas/weight';

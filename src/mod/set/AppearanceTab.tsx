@@ -3,10 +3,8 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { Btn, Field, Grid2, Select } from '../../shr/components/ui';
-import { toFa } from '../../shr/utils/fa';
 import SettingsGroup from './SettingsGroup';
 import { ToggleRow, ColorBtn } from './helpers';
-import { showToast } from '../../cor/store/toast';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function AppearanceTab() {

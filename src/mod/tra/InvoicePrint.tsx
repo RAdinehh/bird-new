@@ -7,7 +7,6 @@ import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useSet } from '../set/store';
 import { useCtc } from '../ctc/store';
 import { PAYMENT_LABEL, remaining, paidSumAllocated, invoiceStatus, useTra, type Invoice } from './store';
-import { toFa } from '../../shr/utils/fa';
 import { printHTML, printTemplate } from '../../shr/utils/export';
 import { formatInvoiceNumber } from './calc';
 
@@ -266,7 +265,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
               fontFamily: 'inherit', fontSize: 'var(--fs-base)', fontWeight: 600,
               cursor: 'pointer'
             }}
-          >🖨 چاپ / ذخیره PDF</button>
+          >چاپ / ذخیره PDF</button>
           <button
             onClick={onClose}
             style={{

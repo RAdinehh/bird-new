@@ -5,7 +5,6 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { Btn, BtnRow, Field, Modal, Select } from '../../../shr/components/ui';
-import { toFa } from '../../../shr/utils/fa';
 
 interface Props {
   open: boolean;

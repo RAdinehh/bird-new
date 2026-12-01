@@ -11,9 +11,8 @@ import type { Hall } from '../../hal/store';
 import { isLayingReady } from '../../flk/store';
 import { useFed } from '../../fed/store';
 import { useDlg } from '../store';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { feedSystemFromHall, waterSystemFromHall } from '../../../shr/utils/systemType';
-import { showAlert } from '../../../cor/store/dialog';
 import { showToast } from '../../../cor/store/toast';
 
 export function newLog(flockId = ''): F {

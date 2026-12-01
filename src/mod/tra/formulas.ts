@@ -5,7 +5,7 @@
  * duplicate logic = باگ آینده.
  * ═════════════════════════════════════════════════════════════
  */
-import { remaining, paidSumAllocated, computeCashDiscount, agingBucket, type AgingBucket } from './calc';
+import { paidSumAllocated, computeCashDiscount, agingBucket, type AgingBucket } from './calc';
 import { daysUntilDue } from './helpers';
 import type { Invoice } from './types';
 

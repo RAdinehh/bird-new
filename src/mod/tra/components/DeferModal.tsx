@@ -3,7 +3,7 @@ import { t } from '../../../shr/domain/dictionary';
  * DeferModal — تعویق سرسید (فاکتور/معامله)
  * استاندارد: Zod + useFormErrors (الگوی Reward Early, Punish Late)
  */
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Btn, BtnRow, Field, Input, Modal } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { useValidation } from '../../../shr/validation/useValidation';
@@ -35,7 +35,7 @@ export default function DeferModal({ deferModal, onClose, deferDate, setDeferDat
     <Modal
       open={!!deferModal}
       onClose={() => onClose()}
-      title="⏰ تعویق سرسید"
+      title="تعویق سرسید"
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleConfirm}>{t('action_confirm')}</Btn>

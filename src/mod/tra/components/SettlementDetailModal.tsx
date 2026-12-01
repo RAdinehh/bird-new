@@ -9,7 +9,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { Btn, BtnRow, Modal, Tag } from '../../../shr/components/ui';
 import { Row, SectionTitle } from '../helpers';
-import { toFa } from '../../../shr/utils/fa';
 import { useCtc } from '../../ctc/store';
 import { DEAL_LABEL } from '../store';
 import type { Deal, Settlement } from '../types';
@@ -139,12 +138,12 @@ export default function SettlementDetailModal({
       {settlement.status === 'draft' && (
         <>
           <BtnRow>
-            <Btn variant="outline" onClick={onPrint}>🖨️ چاپ</Btn>
-            <Btn variant="primary" onClick={onConvert}>🧾 تبدیل به فاکتور</Btn>
+            <Btn variant="outline" onClick={onPrint}>چاپ</Btn>
+            <Btn variant="primary" onClick={onConvert}>تبدیل به فاکتور</Btn>
           </BtnRow>
           {onDelete && (
             <BtnRow>
-              <Btn variant="danger" onClick={onDelete}>🗑 حذف تسویه</Btn>
+              <Btn variant="danger" onClick={onDelete}>حذف تسویه</Btn>
             </BtnRow>
           )}
         </>
@@ -153,11 +152,11 @@ export default function SettlementDetailModal({
       {settlement.status === 'confirmed' && (
         <>
           <BtnRow>
-            <Btn variant="outline" onClick={onPrint}>🖨️ چاپ</Btn>
-            <Btn variant="primary" onClick={onConvert}>🧾 تبدیل به فاکتور</Btn>
+            <Btn variant="outline" onClick={onPrint}>چاپ</Btn>
+            <Btn variant="primary" onClick={onConvert}>تبدیل به فاکتور</Btn>
           </BtnRow>
           <BtnRow>
-            <Btn variant="outline" onClick={onReopen}>✏️ بازگشت به پیش‌نویس</Btn>
+            <Btn variant="outline" onClick={onReopen}>بازگشت به پیش‌نویس</Btn>
           </BtnRow>
         </>
       )}
@@ -165,11 +164,11 @@ export default function SettlementDetailModal({
       {settlement.status === 'invoiced' && (
         <>
           <BtnRow>
-            <Btn variant="outline" onClick={onPrint}>🖨️ چاپ</Btn>
-            <Btn variant="outline" onClick={onViewInvoice}>🧾 مشاهده فاکتور</Btn>
+            <Btn variant="outline" onClick={onPrint}>چاپ</Btn>
+            <Btn variant="outline" onClick={onViewInvoice}>مشاهده فاکتور</Btn>
           </BtnRow>
           <BtnRow>
-            <Btn variant="danger" onClick={onUndo}>↩️ لغو تبدیل</Btn>
+            <Btn variant="danger" onClick={onUndo}>لغو تبدیل</Btn>
           </BtnRow>
         </>
       )}

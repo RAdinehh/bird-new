@@ -6,7 +6,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { Tag, Btn, CardActions } from '../../../shr/components/ui';
 import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
-import { toFa , formatQty } from '../../../shr/utils/fa';
+import { formatQty } from '../../../shr/utils/fa';
 import {
   WORKFLOW_LABEL, STATUS_LABEL, remaining, paidSumAllocated, workflowTone, nextWorkflowStatus, CHECK_STATUS_LABEL, type Invoice
 } from '../store';

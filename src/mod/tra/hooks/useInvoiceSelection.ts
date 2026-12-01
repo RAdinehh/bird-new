@@ -5,7 +5,6 @@ import { t } from '../../../shr/domain/dictionary';
 import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useMultiSelect } from '../../../shr/multiSelect/useMultiSelect';
-import { toFa } from '../../../shr/utils/fa';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 
@@ -36,7 +35,7 @@ export function useInvoiceSelection({ list, invoices, deleteInvoice, setUndoData
         const totalFlocks = linked.reduce((s, x) => s + x.flocks, 0);
         const totalSettlements = linked.reduce((s, x) => s + x.settlements, 0);
         const linkedOk = await showConfirmAsync(
-          '⚠️ فاکتورهای متصل',
+          'فاکتورهای متصل',
           linked.length + ' فاکتور به ' + totalFlocks + ' گله و ' + totalSettlements + ' تسویه وصل است. حذف آن‌ها باعث قطع ارتباط می‌شود. ادامه؟',
           { danger: true, confirmText: t('action_delete') }
         );

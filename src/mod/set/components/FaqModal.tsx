@@ -6,7 +6,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState } from 'react';
 import { Btn, Modal } from '../../../shr/components/ui';
-import { toFa } from '../../../shr/utils/fa';
 import { FAQS } from '../data-about';
 
 interface Props {

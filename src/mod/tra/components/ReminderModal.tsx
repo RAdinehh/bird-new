@@ -9,8 +9,8 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useEffect, useRef } from 'react';
-import { Btn, BtnRow, Field, Grid2, Input, Modal, SectionTitle, Textarea } from '../../../shr/components/ui';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { Btn, BtnRow, Grid2, Input, Modal, Textarea } from '../../../shr/components/ui';
+import { toEn } from '../../../shr/utils/fa';
 import { daysUntilDue, daysUntilJalali } from '../helpers';
 import { useSet } from '../../set/store';
 import { useCtc } from '../../ctc/store';
@@ -99,19 +99,19 @@ export default function ReminderModal({ open, onClose, invoiceId, dealId = null 
 
   const generateMessage = (): string => {
     if (!(invoice || deal) || !party) return '';
-    return `سلام ${salutation} ${lastName} عزیز 🌹
+    return `سلام ${salutation} ${lastName} عزیز
 امیدوارم حالتون خوب باشه
 
 یادآوری دوستانه:
-📦 خرید «${itemName}»
-💰 مبلغ: ${amountFa} تومان
+خرید «${itemName}»
+مبلغ: ${amountFa} تومان
 ${daysPhrase}
 
 ان‌شاءالله فرصتی داشتید، لطف می‌کنید تسویه بفرمایید.
-از همراهی و اعتمادتون صمیمانه سپاسگزارم 🙏
+از همراهی و اعتمادتون صمیمانه سپاسگزارم
 
 با احترام،
-${farmName} 🐔`;
+${farmName}`;
   };
 
   useEffect(() => {
@@ -227,7 +227,7 @@ ${farmName} 🐔`;
       {/* Context box */}
       <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 3 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800 }}>{salutation} {party?.name || '—'}</div>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>📦 {itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} {t('unit_toman')}</strong></div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>{itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} {t('unit_toman')}</strong></div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="calendar" size={13} /> {daysPhrase}</div>
       </div>
 

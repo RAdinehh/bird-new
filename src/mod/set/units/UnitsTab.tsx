@@ -163,7 +163,7 @@ export default function UnitsTab() {
             preview={fmt.volume(SAMPLE.volume)}
           />
           <UnitCard
-            icon="target" label="طول"
+            icon="scale" label="طول"
             value={units.length}
             onChange={v => update({ length: v as LengthUnit })}
             options={[
@@ -175,7 +175,7 @@ export default function UnitsTab() {
             preview={fmt.length(SAMPLE.length)}
           />
           <UnitCard
-            icon="hall" label="مساحت"
+            icon="hall_zones" label="مساحت"
             value={units.area}
             onChange={v => update({ area: v as AreaUnit })}
             options={[

@@ -17,9 +17,7 @@ import { applyCorrections } from '../api/applyCorrections';
 import type { DailyLog } from '../store';
 import type { Flock } from '../../flk/store';
 import { Empty } from '../../../shr/components/ui';
-import { toFa } from '../../../shr/utils/fa';
 import { toCSV } from '../../../shr/utils/export';
-import { Select } from '../../../shr/components/ui/Select';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type Period = 'week' | 'month';

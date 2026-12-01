@@ -8,7 +8,7 @@ import { scrollToFocusId } from '../../../shr/utils/scrollToFocusId';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import React, { useState, useEffect } from 'react';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import {
   Btn, BtnRow, Field, Grid2, Grid3, Input, Modal, MoneyField, NumField,
   SectionTitle, Select, Textarea, ErrorBox,
@@ -19,16 +19,13 @@ import ItemDetailsForm from '../../../shr/components/ItemDetailsForm';
 import { HELP } from '../../../shr/help/helpTexts';
 import { getProfile, FieldHint } from '../../../shr/intelligence';
 import PaymentsSection from './PaymentsSection';
-import { type CheckStatus , computeUnappliedAdvances} from '../store';
-import { CATEGORIES, generateInstallments, type InvoiceItem, type Payment } from '../store';
+import { computeUnappliedAdvances } from '../store';
+import { CATEGORIES, type InvoiceItem, type Payment } from '../store';
 import { useBrd } from '../../brd/store';
-import { isBreedAllowedForCategory } from '../../brd/categoryBreedRules';
 import { UNIT_LABEL } from '../../whs/store';
 import type { F } from '../types-invoice';
-import { useCtc } from '../../ctc/store';
 import { UOM_CATEGORIES, resolveItemPriceFactor, type UOMUnit } from '../hooks/useInvoiceForm';
 import { getOtherCostConfig, UNIT_ICON_MAP } from '../../../shr/units/uom';
-import { getTodayJalali } from '../calc';
 
 export interface InvoiceFormModalProps {
   open: boolean;
@@ -607,7 +604,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                                   const isMatch = total === qty;
                                   return (
                                     <div style={{ fontSize: 'var(--fs-xs)', marginTop: 6, textAlign: 'center', fontWeight: 600, color: isMatch ? 'var(--accent)' : 'var(--warn)' }}>
-                                      {isMatch ? '✅' : '⚠️'} مجموع: {fmt.count(total)} از {fmt.count(qty)}
+                                      مجموع: {fmt.count(total)} از {fmt.count(qty)}
                                     </div>
                                   );
                                 })()}
@@ -800,7 +797,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
               flexWrap: 'wrap',
             }}>
               <div style={{ fontSize: 'var(--fs-sm)' }}>
-                🪙 <b>پیش‌پرداخت موجود:</b> {fmt.money(_unapplied)}
+                <b>پیش‌پرداخت موجود:</b> {fmt.money(_unapplied)}
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontSize: 'var(--fs-sm)', fontWeight: 600 }}>
                 <input

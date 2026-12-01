@@ -18,18 +18,17 @@ import { getTodayJalali } from './calc';
 import { useWhs } from '../whs/store';
 import { useFlk } from '../flk/store';
 import { useCtc } from '../ctc/store';
-import { Btn, Empty, PageContainer, Tag } from '../../shr/components/ui';
+import { Btn, Empty, PageContainer } from '../../shr/components/ui';
 import ExpandableCard from '../../shr/components/ExpandableCard';
 import { useFilterSort, FilterBar, getTraInvoicesConfig } from '../../shr/filter';
 import { useGroupedList } from '../../shr/filter/useGroupedList';
 import MultiSelectBar from '../../shr/multiSelect/MultiSelectBar';
 import HelpBanner from '../../shr/components/HelpBanner';
 import InvoicePrint from './InvoicePrint';
-import { toFa, toEn } from '../../shr/utils/fa';
+import { toEn } from '../../shr/utils/fa';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
-import { Row, SectionTitle } from './helpers';
 import { logAction } from '../../cor/logger/auditLog';
 import { useSearchParams } from 'react-router-dom';
 import { useValidation } from '../../shr/validation/useValidation';
@@ -399,7 +398,7 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
     if (diffFromToday < -90) {
       const pastDays = Math.abs(diffFromToday);
       const okOld = await showConfirmAsync(
-        '⚠️ هشدار تاریخ قدیمی',
+        'هشدار تاریخ قدیمی',
         `تاریخ انتخاب‌شده (${fmt.date(rawDate)}) مربوط به ${fmt.count(pastDays)} روز قبل است.\nآیا از ثبت با این تاریخ مطمئن هستید؟`,
         { confirmText: 'بله، تأیید' }
       );
@@ -476,7 +475,7 @@ return (
           justifyContent: 'space-between', alignItems: 'center',
           fontSize: 'var(--fs-sm)', fontWeight: 600,
         }}>
-          <span>🔍 فیلتر: فاکتورهای مربوط به معامله</span>
+          <span>فیلتر: فاکتورهای مربوط به معامله</span>
           <button type="button" onClick={clearRelatedDealId}
             style={{ background: 'transparent', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700, padding: '4px 8px' }}>
             ✕ پاک کردن
@@ -664,7 +663,7 @@ return (
             await save();
           } catch (e) {
             const msg = e instanceof Error ? e.message : String(e);
-            toastMsg.error('❌ ' + msg);
+            toastMsg.error('' + msg);
             setErr(msg);
           }
         }}

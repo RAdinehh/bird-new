@@ -6,13 +6,13 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { scrollToFocusId } from '../../shr/utils/scrollToFocusId';
 
-import { useState, useMemo , useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
-import { useTra, DEAL_LABEL, type Deal, type DealType, type SettlementType, type DealGood, type DealDelivery, type DealSale, type DealPayment, type Settlement } from './store';
+import { useTra, DEAL_LABEL, type Deal, type DealType, type SettlementType, type DealGood, type Settlement } from './store';
 
 const DEAL_ICON: Record<string, string> = { consignment: 'deal_consignment', partnership: 'deal_partnership', barter: 'deal_barter', rental: 'deal_rental' };
-import { generateDealNumber, calcDealCommission, getTodayJalali, dealAgingLevel } from './calc';
-import { Row, SectionTitle, chip } from './helpers';
+import { generateDealNumber, dealAgingLevel } from './calc';
+import { Row, SectionTitle } from './helpers';
 import { useNavigate } from 'react-router-dom';
 import { useCtc } from '../ctc/store';
 import { useFlk, getAgeDays, getLifecycle } from '../flk/store';
@@ -40,7 +40,7 @@ import { applyDealMovements } from './applyDeal';
 import DealRecycleBinModal from './components/DealRecycleBinModal';
 import SettlementPrint from './components/SettlementPrint';
 import DealPrint from './components/DealPrint';
-import { toFa, toEn } from '../../shr/utils/fa';
+import { toEn } from '../../shr/utils/fa';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
@@ -54,6 +54,7 @@ import HelpBanner from '../../shr/components/HelpBanner';
 
 import { useDealCalc, useDealStats } from './deals/useDealCalc';
 import { type F, empty, STATUS_LABEL, isSameIdentity } from './deals/types';
+import { AppIcon } from '../../shr/icons/AppIcons';
 function resolveUnitLabel(unit: unknown): string {
   if (typeof unit !== "string") return "";
   const validKeys = Object.keys(UNIT_LABEL) as Array<keyof typeof UNIT_LABEL>;
@@ -308,7 +309,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       const parts: string[] = [];
       if (invCount > 0) parts.push(`${getGlobalFormat().count(invCount)} فاکتور`);
       if (flkCount > 0) parts.push(`${getGlobalFormat().count(flkCount)} گله`);
-      extraMsg = '\n\n⚠️ این معامله به ' + parts.join(' و ') + ' وصله. با حذف، این ارتباط قطع می‌شه.';
+      extraMsg = '\n\nاین معامله به ' + parts.join(' و ') + ' وصله. با حذف، این ارتباط قطع می‌شه.';
     }
     const ok = await showConfirmAsync(t('action_confirm_delete'), 'این معامله حذف شود؟' + extraMsg, { danger: true });
     if (!ok) return;
@@ -792,7 +793,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         {/* ═══ 📋 اطلاعات قرارداد ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📋 اطلاعات قرارداد</div>
+        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="handshake_deal_green" size="1.1em" style={{ marginLeft: 6 }} />اطلاعات قرارداد</div>
 
         <Grid2>
           <Field label="شماره قرارداد" error={showError?.('dealNumber')} onTouch={() => markTouched?.('dealNumber')}>
@@ -834,7 +835,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </Field>
 
         {/* ═══ محدوده زمانی ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📅 محدوده زمانی</div>
+        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="calendar" size="1.1em" style={{ marginLeft: 6 }} />محدوده زمانی</div>
 
         <Grid2>
           <Field label="تاریخ شروع" error={showError?.('startDate')} onTouch={() => markTouched?.('startDate')}>
@@ -846,7 +847,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </Grid2>
 
         {/* ═══ 💰 مالی و تسویه ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>💰 مالی و تسویه</div>
+        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="coin_stack_gold" size="1.1em" style={{ marginLeft: 6 }} />مالی و تسویه</div>
 
         <Grid2>
           <Field label="مبلغ قرارداد" error={showError?.('value')} onTouch={() => markTouched?.('value')}>
@@ -913,7 +914,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         
 
         {/* ═══ 📊 وضعیت ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📊 وضعیت</div>
+        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="stats" size="1.1em" style={{ marginLeft: 6 }} />{t('label_status')}</div>
 
         <Field label={t('label_status')} help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
           <Select value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
@@ -931,7 +932,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
               {/* کالاهای تحویلی */}
       <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📦 کالاهای تحویلی</span>
+        <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="inventory" size="1.1em" style={{ marginLeft: 6 }} />کالاهای تحویلی</span>
       </div>
 
       {form.goods.map((g, gi) => (
@@ -1014,7 +1015,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     const age = getAgeDays(f);
                     const lc = getLifecycle(f.type, age, f.endOfCycleDay ?? null, null, f.layingStartDay ?? null);
                     const fType = f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder');
-                    return '📊 موجودی: ' + getGlobalFormat().count(f.currentCount || 0) + ' | سن: ' + getGlobalFormat().day(age) + ' روز | ' + fType + ' | ' + lc.label;
+                    return 'موجودی: ' + getGlobalFormat().count(f.currentCount || 0) + ' | سن: ' + getGlobalFormat().day(age) + ' روز | ' + fType + ' | ' + lc.label;
                   })() : undefined}>
                     <SmartSelect
                       value={g.existingFlockId || ''}
@@ -1039,7 +1040,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   <Field label="هچ مبدأ" required hint={g.hatchId ? (() => {
                     const h = hatches.find(x => x.id === g.hatchId);
                     if (!h) return undefined;
-                    return '📊 هچ موفق: ' + getGlobalFormat().count(h.hatched || 0) + ' جوجه | نطفه‌داری نشده: ' + getGlobalFormat().count(h.unhatched || 0);
+                    return 'هچ موفق: ' + getGlobalFormat().count(h.hatched || 0) + ' جوجه | نطفه‌داری نشده: ' + getGlobalFormat().count(h.unhatched || 0);
                   })() : undefined}>
                     <SmartSelect
                       value={g.hatchId || ''}
@@ -1064,12 +1065,12 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               </div>
                   {g.source === 'hatch' && hatches.length === 0 && (
                     <div style={{ gridColumn: '1 / -1', padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ هیچ هچری‌ای ثبت نشده — ابتدا از «جوجه‌کشی» جوجه تولید کنید
+                      هیچ هچری‌ای ثبت نشده — ابتدا از «جوجه‌کشی» جوجه تولید کنید
                     </div>
                   )}
                   {g.source === 'hatch' && hatches.length > 0 && !hatches.some(h => (h.hatched || 0) > 0) && (
                     <div style={{ gridColumn: '1 / -1', padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ همه هچ‌ها خالی هستن (هچ موفق صفر) — ابتدا از «جوجه‌کشی» ثبت کنید
+                      همه هچ‌ها خالی هستن (هچ موفق صفر) — ابتدا از «جوجه‌کشی» ثبت کنید
                     </div>
                   )}
               </Grid2>
@@ -1102,15 +1103,15 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 <>
                   {noEgg && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ هیچ تخمی در انبار موجود نیست — ابتدا از «ثبت روزانه» تخم‌گذاری را ثبت کنید یا از «خرید» تخم بخرید
+                      هیچ تخمی در انبار موجود نیست — ابتدا از «ثبت روزانه» تخم‌گذاری را ثبت کنید یا از «خرید» تخم بخرید
                     </div>
                   )}
                   {noStock && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ موجودی تخم در انبار صفر است — ابتدا از «ثبت روزانه» تخم ثبت کنید
+                      موجودی تخم در انبار صفر است — ابتدا از «ثبت روزانه» تخم ثبت کنید
                     </div>
                   )}
-                  <Field label="کالای تخم (انبار)" required hint={g.stockItemId ? '📊 تخم تولیدشده از گله — کاهش از انبار' : undefined}>
+                  <Field label="کالای تخم (انبار)" required hint={g.stockItemId ? 'تخم تولیدشده از گله — کاهش از انبار' : undefined}>
                     <SmartSelect
                       value={g.stockItemId || ''}
                       placeholder={noEgg ? '— هیچ تخمی موجود نیست —' : t('label_select_placeholder')}
@@ -1145,12 +1146,12 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 <>
                   {showEmptyWarning && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ هیچ «{catName}»ی در انبار موجود نیست — ابتدا از «خرید» ثبت کنید
+                      هیچ «{catName}»ی در انبار موجود نیست — ابتدا از «خرید» ثبت کنید
                     </div>
                   )}
                   {noStock && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
-                      ⚠️ موجودی «{catName}» صفر است — ابتدا از «خرید» ثبت کنید
+                      موجودی «{catName}» صفر است — ابتدا از «خرید» ثبت کنید
                     </div>
                   )}
                   <Field label="کالای انبار" required>
@@ -1202,10 +1203,10 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 return (
                   <div style={{ fontSize: 'var(--fs-xs)', marginTop: 4, fontWeight: 600, color: danger ? 'var(--danger)' : 'var(--accent)' }}>
                     {isEmpty
-                      ? '🔴 ' + srcInfo.label + ' ناموجود است'
+                      ? srcInfo.label + ' ناموجود است'
                       : over
-                        ? '🔴 بیش از موجودی ' + srcInfo.label + ': ' + getGlobalFormat().num(srcInfo.available)
-                        : '📊 موجودی ' + srcInfo.label + ': ' + getGlobalFormat().num(srcInfo.available)}
+                        ? 'بیش از موجودی ' + srcInfo.label + ': ' + getGlobalFormat().num(srcInfo.available)
+                        : 'موجودی ' + srcInfo.label + ': ' + getGlobalFormat().num(srcInfo.available)}
                   </div>
                 );
               })()}
@@ -1296,7 +1297,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   const cap = computeDeliveryCap(good, form.deliveries, dv.id);
                   return (
                     <div style={{ fontSize: 'var(--fs-xs)', color: cap === 0 ? 'var(--danger)' : 'var(--muted)', marginTop: 4, fontWeight: 600 }}>
-                      {cap === 0 ? '🔴 ظرفیت تکمیل — تحویل بیشتری ممکن نیست' : '📊 باقیمانده: ' + fmt.count(cap) + ' از ' + fmt.count(good.quantity || 0)}
+                      {cap === 0 ? 'ظرفیت تکمیل — تحویل بیشتری ممکن نیست' : 'باقیمانده: ' + fmt.count(cap) + ' از ' + fmt.count(good.quantity || 0)}
                     </div>
                   );
                 })()}
@@ -1389,7 +1390,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                       const cap = computeSaleCap(s.goodId, form.deliveries, form.sales, s.id);
                       return (
                         <div style={{ fontSize: 'var(--fs-xs)', color: cap === 0 ? 'var(--danger)' : 'var(--muted)', marginTop: 4, fontWeight: 600 }}>
-                          {cap === 0 ? '🔴 فروش بیشتری ممکن نیست' : '📊 حداکثر فروش: ' + fmt.count(cap)}
+                          {cap === 0 ? 'فروش بیشتری ممکن نیست' : 'حداکثر فروش: ' + fmt.count(cap)}
                         </div>
                       );
                     })()}
@@ -1449,7 +1450,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   const cap = computePaymentCap(calc.myShare, form.payments, p.id);
                   return (
                     <div style={{ fontSize: 'var(--fs-xs)', color: cap <= 0 ? 'var(--danger)' : 'var(--muted)', marginTop: 4, fontWeight: 600 }}>
-                      {cap <= 0 ? '🔴 ظرفیت پرداخت تکمیل' : `📊 حداکثر: ${fmt.money(cap)}`}
+                      {cap <= 0 ? 'ظرفیت پرداخت تکمیل' : `حداکثر: ${fmt.money(cap)}`}
                     </div>
                   );
                 })()}
@@ -1520,7 +1521,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           
           {calc.inHand < 0 && (
             <div style={{ padding: '6px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 700, textAlign: 'center' }}>
-              ⚠️ فروش از موجودی بیشتر است — ذخیره ممکن نیست.
+              فروش از موجودی بیشتر است — ذخیره ممکن نیست.
             </div>
           )}
 

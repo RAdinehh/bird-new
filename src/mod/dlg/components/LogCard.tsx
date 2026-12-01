@@ -6,7 +6,7 @@ import { createElement } from "react";
  *
  * تمام JSX کارت اینجاست. کامپوننت خالص نمایشی با callback ها.
  */
-import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
+import { useFormat } from '../../../shr/units/useFormat';
 
 import type { DailyLog } from '../store';
 import type { Flock } from '../../flk/store';
@@ -16,15 +16,14 @@ import {
   avgWeight, sumWeight, cvWeight,
 } from '../store';
 import { calculateEnvironmentWarnings } from '../../../shr/calc';
-import { toFa } from '../../../shr/utils/fa';
-import { format as formatJ, parse as parseJ, differenceInCalendarDays } from 'date-fns-jalali';
+import { parse as parseJ, differenceInCalendarDays } from 'date-fns-jalali';
 import { getEffectiveEnv, getMortalityRange } from '../../set/standards/resolve';
 import { useSet } from '../../set/store';
 import { getAgeDays } from '../../flk/store';
-import { Btn, Tag } from '../../../shr/components/ui';
+import { Tag } from '../../../shr/components/ui';
 import { BadgeOverflow, type BadgeItem } from '../../../shr/components/ui/BadgeOverflow';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
-import { LogSection, Row, LogGroup, LogSubSection, LogItem } from '../helpers';
+import { LogSection, Row } from '../helpers';
 import EntityLink from '../../../shr/components/EntityLink';
 import { VET_METHOD_LABEL } from '../../../shr/constants/vetMethods';
 import { GENDER_LABEL, formatWeightGrams, cvText } from '../../../shr/utils/weightHelpers';

@@ -2,6 +2,7 @@ import { t } from '../../../../shr/domain/dictionary';
 import { UI_TOKENS } from '../../../../shr/ui/uiTokens';
 import { SectionHeader } from '../../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
+import { AppIcon } from '../../../../shr/icons/AppIcons';
 /**
  * ImportExportPanel.tsx — پنل صادرات/واردات استانداردها
  *
@@ -304,7 +305,7 @@ function PreviewSection({
   return (
     <div style={{ marginBottom: 12 }}>
       <div style={{ fontSize: 12, fontWeight: 700, color, marginBottom: 6 }}>
-        {icon} {title} ({items.length})
+        <AppIcon name={icon as any} size="1em" style={{ marginLeft: 4 }} /> {title} ({items.length})
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {items.slice(0, 30).map((name, i) => (

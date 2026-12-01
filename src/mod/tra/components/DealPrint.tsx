@@ -6,7 +6,6 @@ import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useSet } from '../../set/store';
 import { useCtc } from '../../ctc/store';
-import { toFa } from '../../../shr/utils/fa';
 import { printHTML } from '../../../shr/utils/export';
 import { DEAL_LABEL, computeDealBalance } from '../store';
 import type { Deal } from '../types';
@@ -164,7 +163,7 @@ export default function DealPrint({ deal, onClose }: Props) {
           borderBottom: '1px solid var(--border)',
           fontSize: 'var(--fs-base)',
           fontWeight: 700,
-        }}>🖨️ پیش‌نمایش قرارداد معامله</div>
+        }}>پیش‌نمایش قرارداد معامله</div>
 
         <div style={{ padding: 20, overflow: 'auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 16 }}>

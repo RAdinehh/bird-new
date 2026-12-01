@@ -3,7 +3,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { scrollToFocusId } from '../../../shr/utils/scrollToFocusId';
 import React, { useState, useEffect } from 'react';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import {
   Btn, BtnRow, Field, Grid2, Grid3, Input, Modal, MoneyField, NumField,
   SectionTitle, Select, Textarea, ErrorBox,
@@ -12,13 +12,12 @@ import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import ItemDetailsForm from '../../../shr/components/ItemDetailsForm';
 import { type CheckStatus } from '../store';
-import { CATEGORIES, generateInstallments, type InvoiceItem, type Payment } from '../store';
-import { UNIT_LABEL } from '../../whs/store';
+import { generateInstallments, type Payment } from '../store';
 import type { F } from '../types-invoice';
-import { useCtc } from '../../ctc/store';
 import { getTodayJalali } from '../calc';
 import { HELP } from '../../../shr/help/helpTexts';
 import { toastMsg } from '../../../cor/store/toast';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   form: F;
@@ -116,8 +115,8 @@ export default function PaymentsSection({
                 <Field label="نوع تسویه" help={HELP.tra.payment.paymentTerms}>
                   <Select value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
                     <option value="cash">{formatPaymentMethod('cash')}</option>
-                    <option value="installment">📅 قسطی</option>
-                    <option value="custom">✏️ توافقی</option>
+                    <option value="installment">قسطی</option>
+                    <option value="custom">توافقی</option>
                   </Select>
                 </Field>
                 {form.paymentTerms !== 'cash' && form.paymentTerms !== 'custom' && (
@@ -137,7 +136,7 @@ export default function PaymentsSection({
               {form.paymentTerms !== 'cash' && (
                 <>
                   <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--muted)', marginTop: 4 }}>
-                    💰 تخفیف نقدی (اختیاری)
+                    <><AppIcon name="discount_tag_orange" size="1em" style={{ marginLeft: 4 }} />تخفیف نقدی (اختیاری)</>
                   </div>
                   <Grid2>
                     <Field label="تخفیف نقدی (٪)" hint="پرداخت زودتر" help="اگر مشتری مبلغ فاکتور را زودتر از موعد سررسید پرداخت کند، این درصد از مبلغ کل کسر می‌شود (برای نمونه ۲٪ تخفیف برای پرداخت تا ۱۰ روز).">
@@ -149,7 +148,7 @@ export default function PaymentsSection({
                   </Grid2>
                   {form.cashDiscountPct && form.cashDiscountDays && total > 0 && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--accent-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', textAlign: 'center', fontWeight: 600 }}>
-                      💰 تا {fmt.code(form.cashDiscountDays)} روز: تخفیف {fmt.code(form.cashDiscountPct)}٪ (≈ {fmt.money(Math.round(total * parseFloat(toEn(form.cashDiscountPct)) / 100), { withUnit: false })} تومان)
+                      <AppIcon name="coin_stack_gold" size="1em" style={{ marginLeft: 4 }} />تا {fmt.code(form.cashDiscountDays)} روز: تخفیف {fmt.code(form.cashDiscountPct)}٪ (≈ {fmt.money(Math.round(total * parseFloat(toEn(form.cashDiscountPct)) / 100), { withUnit: false })} تومان)
                     </div>
                   )}
                 </>
@@ -306,9 +305,9 @@ export default function PaymentsSection({
                                 <Field label="سرسید" error={showError?.('payments.' + idx + '.dueDate')} onTouch={() => markTouched?.('payments.' + idx + '.dueDate')}><DatePicker value={p.dueDate} onChange={v => updatePayment(p.id, { dueDate: v })}  autoToday /></Field>
                                 <Field label="وضعیت چک" help={HELP.tra.payment.checkStatus}>
                                   <Select value={p.status || 'pending'} onChange={e => { const newStatus = e.target.value as CheckStatus; const patch: Partial<Payment> = { status: newStatus }; if (newStatus === 'bounced') { patch.bouncedDate = getTodayJalali(); patch.clearedDate = ''; } else if (newStatus === 'cleared') { patch.clearedDate = getTodayJalali(); patch.bouncedDate = ''; } else { patch.bouncedDate = ''; patch.clearedDate = ''; } updatePayment(p.id, patch); }}>
-                                    <option value="pending">🔄 در جریان</option>
-                                    <option value="cleared">✅ نقد شد</option>
-                                    <option value="bounced">❌ برگشتی</option>
+                                    <option value="pending">{t('check_in_progress')}</option>
+                                    <option value="cleared">نقد شد</option>
+                                    <option value="bounced">{t('check_bounced')}</option>
                                   </Select>
                                 </Field>
                               </Grid2>

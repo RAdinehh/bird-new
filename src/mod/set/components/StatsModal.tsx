@@ -5,7 +5,6 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { Btn, Modal } from '../../../shr/components/ui';
-import { toFa } from '../../../shr/utils/fa';
 import { formatSize } from '../../../shr/utils/backup';
 
 interface Props {

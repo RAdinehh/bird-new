@@ -101,9 +101,9 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
     { comp: BackupTab, icon: 'storage_disk', title: t('set_backup'),      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
     { comp: LogsTab,   icon: 'daily_log', title: 'لاگ عملیات',         subtitle: 'تاریخچه فعالیت‌ها و خطاها',      tone: 'info' },
     { comp: StorageDebugTab, icon: 'stats', title: 'دیباگ ذخیره‌سازی', subtitle: 'اندازه‌گیری حجم و تعداد لاگ‌ها (موقت)', tone: 'warn' },
-    { comp: ArchiveSeedTab, icon: 'inventory', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },
-    { comp: StorageBenchTab, icon: 'target', title: 'بنچمارک ذخیره‌سازی', subtitle: 'زمان serialize و نوشتن با لاگ‌های واقعی (موقت)', tone: 'warn' },
-    { comp: AboutTab,  icon: 'chicken', title: 'درباره',            subtitle: 'اطلاعات برنامه، راهنما، تماس',   tone: 'purple' },
+    { comp: ArchiveSeedTab, icon: 'archive_box_amber', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },
+    { comp: StorageBenchTab, icon: 'database_stack_blue', title: 'بنچمارک ذخیره‌سازی', subtitle: 'زمان serialize و نوشتن با لاگ‌های واقعی (موقت)', tone: 'warn' },
+    { comp: AboutTab,  icon: 'alert_info', title: 'درباره',            subtitle: 'اطلاعات برنامه، راهنما، تماس',   tone: 'purple' },
   ],
 };
 

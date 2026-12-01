@@ -3,7 +3,6 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useState } from 'react';
 import SettingsGroup from './SettingsGroup';
 import { Row, RowGrid, MiniStat, Btn } from '../../shr/components/ui';
-import { toFa } from '../../shr/utils/fa';
 import {
   archiveLogs,
   listArchived,

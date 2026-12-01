@@ -1,6 +1,5 @@
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
-import { toFa } from '../../../shr/utils/fa';
 
 interface Props {
   kind: 'sale' | 'purchase' | 'deal';

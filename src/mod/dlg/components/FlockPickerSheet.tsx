@@ -10,7 +10,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useMemo, useState } from 'react';
 import { Sheet, Tag } from '../../../shr/components/ui';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
-import { toFa } from '../../../shr/utils/fa';
 import { useBrd } from '../../brd/store';
 import { getAgeDays, type Flock } from '../../flk/store';
 import type { DailyLog } from '../store';
@@ -103,7 +102,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
             typeInfo.label,
             `${fmt.num(age)} روز`,
             `${fmt.count(alive)} زنده`,
-            deathsToday > 0 ? `💀 ${fmt.count(deathsToday)}` : null,
+            deathsToday > 0 ? fmt.count(deathsToday) : null,
           ].filter(Boolean) as string[];
 
           return (

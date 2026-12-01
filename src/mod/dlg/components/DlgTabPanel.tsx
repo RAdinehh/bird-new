@@ -2,7 +2,7 @@ import { t } from '../../../shr/domain/dictionary';
 /**
  * DlgTabPanel — محتوای یک تب از ثبت روزانه (carousel)
  */
-import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
+import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { format as formatJ } from 'date-fns-jalali';
@@ -21,7 +21,6 @@ import UndoBar from '../../../cor/ui/UndoBar';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { logAction } from '../../../cor/logger/auditLog';
-import { toFa } from '../../../shr/utils/fa';
 import { bus } from '../../../cor/events';
 import LogCard from './LogCard';
 import CorrectionModal from './CorrectionModal';

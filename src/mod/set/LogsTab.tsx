@@ -6,8 +6,6 @@ import { getLogs, clearLogs, exportLogs, type LogEntry } from '../../cor/logger/
 import { getAuditLogs, clearAuditLogs, exportAuditLogs, type AuditEntry } from '../../cor/logger/auditLog';
 import { Btn, BtnRow, Empty, Modal } from '../../shr/components/ui';
 import ExpandableCard from '../../shr/components/ExpandableCard';
-import { toFa } from '../../shr/utils/fa';
-import { showAlert } from '../../cor/store/dialog';
 import { showToast, toastMsg } from '../../cor/store/toast';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 

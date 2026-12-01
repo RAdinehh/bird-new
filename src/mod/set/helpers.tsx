@@ -4,13 +4,8 @@
 import { getGlobalFormat } from '../../shr/units/useFormat';
 
 import { useEffect, useState, useRef } from 'react';
-import { clearLogs, exportLogs, getLogs, logCount, type LogEntry } from '../../cor/logger/logger';
-import { showAlert, showConfirmAsync, showSuccess } from '../../cor/store/dialog';
-import { showToast } from '../../cor/store/toast';
-import { Btn, BtnRow, DigitField, Empty, Field, Grid2, Grid3, Input, Modal, NumField, PageContainer, PhoneField, Select, Tag } from '../../shr/components/ui';
-import { downloadBackup, exportAll, formatSize, getStats, importAll, readFile, type BackupFile, validateBackup } from '../../shr/utils/backup';
-import { toEn, toFa } from '../../shr/utils/fa';
-import { MODULE_LABELS, useSet } from './store';
+import { toEn } from '../../shr/utils/fa';
+import { AppIcon } from '../../shr/icons/AppIcons';
 
 export { Section } from '../../shr/components/ui/Layout';
 
@@ -209,7 +204,7 @@ export function SubSection({ label, icon }: { label: string; icon?: string }) {
       color: 'var(--muted)',
       letterSpacing: '.3px',
     }}>
-      {icon && <span aria-hidden="true">{icon}</span>}
+      {icon && <AppIcon name={icon as any} size="1em" style={{ marginLeft: 4 }} />}
       <span>{label}</span>
     </div>
   );

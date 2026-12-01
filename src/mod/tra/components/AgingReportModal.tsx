@@ -12,7 +12,6 @@ import { useTra, computeDealBalance, remaining, AGING_BUCKETS } from '../store';
 import { agingBucketFromDue } from '../formulas';
 import { useCtc } from '../../ctc/store';
 import { useSet } from '../../set/store';
-import { toFa } from '../../../shr/utils/fa';
 import { toCSV, downloadCSV, printHTML } from '../../../shr/utils/export';
 import { getTodayJalali } from '../calc';
 
@@ -180,7 +179,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
     <Modal
       open={open}
       onClose={onClose}
-      title="📊 گزارش Aging"
+      title="گزارش Aging"
       size="lg"
       footer={
         <ModalFooter actions={[

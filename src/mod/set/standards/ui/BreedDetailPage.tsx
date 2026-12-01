@@ -14,7 +14,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { PageContainer } from '../../../../shr/components/ui';
 import SettingsGroup from '../../SettingsGroup';
 import StandardSections from './StandardSections';
-import { showToast, toastMsg } from '../../../../cor/store/toast';
+import { toastMsg } from '../../../../cor/store/toast';
 import { showConfirmAsync } from '../../../../cor/store/dialog';
 import { DEFAULT_STANDARDS, type BirdStandard } from '../index';
 import { getEffectiveStandard } from '../_override';

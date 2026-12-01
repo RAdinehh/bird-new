@@ -10,7 +10,6 @@ import { useState, useMemo, useEffect } from 'react';
 import { format as formatJ } from 'date-fns-jalali';
 import { Btn, BtnRow, Modal, Field, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
-import { toFa } from '../../../shr/utils/fa';
 import { computeSettlement } from '../settlement';
 import type { Deal, Settlement } from '../types';
 
@@ -89,7 +88,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
       </Field>
 
       <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        🧮 پیش‌نمایش تسویه
+        پیش‌نمایش تسویه
       </div>
 
       {computed === null ? (

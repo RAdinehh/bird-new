@@ -14,10 +14,10 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Btn, BtnRow, Field, Input, Grid2 } from '../../../shr/components/ui';
+import { Modal, Btn, BtnRow, Field, Input } from '../../../shr/components/ui';
 import type { DailyLog } from '../store';
 import { useFlk, getBirdAgeAt, getLayingStartDay } from '../../flk/store';
-import { toEn, toFa } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { v4 as uuid } from 'uuid';
 import { applyCorrections } from '../api/applyCorrections';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';

@@ -10,13 +10,13 @@ import { useState, useEffect } from 'react';
 import { Modal, Btn } from '../../../shr/components/ui';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { clearRecycleBin, removeFromRecycleBin, listRecycleBin, type RecycleBinEntry } from '../../../shr/utils/recycleBin';
-import { toFa } from '../../../shr/utils/fa';
 import { useTra, DEAL_LABEL } from '../store';
 import { useCtc } from '../../ctc/store';
 import { toastMsg } from '../../../cor/store/toast';
 import { logAction } from '../../../cor/logger/auditLog';
 import type { DeletedDealSnapshot } from '../types';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   open: boolean;
@@ -59,7 +59,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
 
   const handleClearAll = async () => {
     const ok = await showConfirmAsync(
-      '⛔ حذف دائمی همه',
+      'حذف دائمی همه',
       'با این کار:\n• ارتباط معاملات با گله، هچری و انبار برای همیشه قطع می‌شود.\n• موجودی گله و انبار اصلاح‌شده باقی می‌ماند.\n• گزارشات مالی/آماری ناقص می‌شوند.\n\nآیا مطمئنید؟',
       { danger: true, confirmText: 'بله، همه را حذف کن', cancelText: 'انصراف' }
     );
@@ -82,14 +82,14 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
   };
 
   const title = entries.length > 0
-    ? '🗑️ سبد بازیافت (' + fmt.count(entries.length) + ')'
-    : '🗑️ سبد بازیافت';
+    ? 'سبد بازیافت (' + fmt.count(entries.length) + ')'
+    : 'سبد بازیافت';
 
   return (
     <Modal open={open} onClose={onClose} title={title} size="md">
       {entries.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 24, color: 'var(--muted)' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>🗑️</div>
+          <div style={{ marginBottom: 8 }}><AppIcon name="recycle_bin_green" size={34} /></div>
           <div style={{ fontWeight: 700 }}>سبد بازیابی خالی است</div>
           <div style={{ fontSize: 'var(--fs-xs)', marginTop: 4 }}>
             معاملات حذف‌شده تا ۳۰ روز اینجا می‌مانند
@@ -100,7 +100,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 12, borderBottom: '1px solid var(--border)', position: 'sticky', top: 0, background: 'var(--card-solid)', zIndex: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                <span>🔄</span> مرتب‌سازی: نزدیک‌ترین به انقضا
+                <AppIcon name="ui_update_sync" size="1em" style={{ marginLeft: 4 }} /> مرتب‌سازی: نزدیک‌ترین به انقضا
               </span>
               <Btn size="sm" variant="outline" onClick={handleClearAll} style={{ color: 'var(--danger)', borderColor: 'var(--danger)', fontSize: 11, padding: '2px 8px', minHeight: 28 }}>
                 🗑️ خالی کردن سبد
@@ -153,7 +153,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 2, borderTop: '1px dashed var(--border)', paddingTop: 6 }}>
                   <div style={{ fontSize: 10, color: 'var(--dim)', lineHeight: 1.4 }}>
                     <div>معامله: {deal.dealNumber || 'بدون شماره'} • {fmt.date(deal.date)}</div>
-                    <div>🗑️ حذف: {(() => { const _d = new Date(entry.deletedAt); return fmt.code(`${String(_d.getMonth() + 1).padStart(2, '0')}/${String(_d.getDate()).padStart(2, '0')} ${String(_d.getHours()).padStart(2, '0')}:${String(_d.getMinutes()).padStart(2, '0')}`); })()}</div>
+                    <div><AppIcon name="recycle_bin_green" size="1em" style={{ marginLeft: 4 }} />حذف: {(() => { const _d = new Date(entry.deletedAt); return fmt.code(`${String(_d.getMonth() + 1).padStart(2, '0')}/${String(_d.getDate()).padStart(2, '0')} ${String(_d.getHours()).padStart(2, '0')}:${String(_d.getMinutes()).padStart(2, '0')}`); })()}</div>
                   </div>
                   <div style={{ display: 'flex', gap: 4 }}>
                     <Btn size="sm" variant="outline" onClick={() => handleDeleteSingle(deal.id)} style={{ color: 'var(--danger)', borderColor: 'var(--danger)', minHeight: 28, height: 28, padding: '0 8px', fontSize: 11 }}>

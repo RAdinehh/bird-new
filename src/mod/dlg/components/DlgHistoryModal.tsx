@@ -9,7 +9,6 @@ import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 import { useMemo, useState } from 'react';
 import { Btn, ShowMoreButton, Sheet, Row } from '../../../shr/components/ui';
 import { HistoryModalShell } from '../../../shr/components/history/HistoryModalShell';
-import { toFa } from '../../../shr/utils/fa';
 import { downloadCSV } from '../../../shr/utils/export';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';

@@ -2,7 +2,6 @@ import { t } from '../../shr/domain/dictionary';
 /**
  * store.ts — Zustand store معاملات
  */
-import { repairDoubleCountedFlocks } from './invoiceHelpers';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { zustandHybridStorage } from '../../cor/storage/hybridStorage';
@@ -13,11 +12,10 @@ import { verifyInvariantsIfDev } from '../../shr/dev/invariants';
 import { useWhs } from '../whs/store';
 import { useHal } from '../hal/store';
 import type { EquipmentCategory, EquipmentUnit } from '../hal/store';
-import { bus } from '../../cor/events';
 
 import type { Invoice, InvoiceItem, State, DeletedInvoiceSnapshot, DeletedDealSnapshot, Deal, Settlement } from './types';
 import { saveToRecycleBin, removeFromRecycleBin, listRecycleBin } from '../../shr/utils/recycleBin';
-import { applyPaymentsToInstallments, paidSumAllocated, computeCashDiscount, getTodayJalali, addJalaliDays, remaining , isEffectivelyPaid} from './calc';
+import { applyPaymentsToInstallments, getTodayJalali, addJalaliDays, remaining, isEffectivelyPaid } from './calc';
 import { applyInvoiceFlocks, applyInvoiceEquipment, applyInvoiceEgg, BIRD_CATS } from './invoiceHelpers';
 import { deriveSaleEvents, sumSexForFlock } from '../flk/helpers-sex';
 import { applyInvoiceStock } from './applyStock';

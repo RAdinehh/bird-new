@@ -5,7 +5,7 @@ export const CHAPTER_IRAN: GuideChapter = {
   id: 'iran',
   group: 'standards',
   title: 'استانداردهای ایران',
-  icon: '🇮🇷',
+  icon: 'iran',
   subtitle: 'دما، تراکم، تجهیزات بر اساس منابع داخلی',
   sections: [
     {

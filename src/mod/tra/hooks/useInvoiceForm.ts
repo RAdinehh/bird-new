@@ -9,7 +9,7 @@ import { verifyInvariantsIfDev } from '../../../shr/dev/invariants';
 import { logAction } from '../../../cor/logger/auditLog';
 import { format as formatJ, differenceInCalendarDays } from 'date-fns-jalali';
 import { parseJalali } from '../../../shr/date/jalali';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { useFlk } from '../../flk/store';
 import { paidSum, calcItemTotal, generateInstallments, remaining, computePartyCredit, buildAdvanceAllocations, type Invoice, type InvoiceItem, type Payment } from '../store';
 import { createInvoiceSchema } from '../../../shr/validation/rules/tra';
@@ -41,7 +41,7 @@ import { useBreedStandard } from '../../../shr/hooks/useBreedStandard';
 
 
 // ═══ نقشه استاندارد واحدها (UoM) بر اساس دسته‌بندی ═══
-import { UOM_RULES, getDefaultUnit as _getDefaultUnit } from '../../../shr/units/uom';
+import { UOM_RULES } from '../../../shr/units/uom';
 export type { UOMUnit } from '../../../shr/units/uom';
 
 // 🆕 منبع یکتای UOM — alias به shr/units/uom.ts
@@ -434,7 +434,7 @@ export function useInvoiceForm(params: {
       if (diffFromToday < -90) {
         const pastDays = Math.abs(diffFromToday);
         const confirmOldDate = await showConfirmAsync(
-          '⚠️ هشدار تاریخ قدیمی فاکتور',
+          'هشدار تاریخ قدیمی فاکتور',
           `تاریخ انتخاب‌شده (${getGlobalFormat().date(form.date)}) مربوط به ${getGlobalFormat().count(pastDays)} روز قبل است.\n` +
           `ثبت فاکتور با تاریخ قدیمی ممکن است تراز صورت‌حساب‌های گذشته و سن گله را تغییر دهد.\n\nآیا از صحت این تاریخ مطمئن هستید؟`,
           {}
@@ -483,7 +483,7 @@ export function useInvoiceForm(params: {
 
     if (warnings.length > 0) {
       const ok = await showConfirmAsync(
-        '⚠️ تأیید ذخیره فاکتور',
+        'تأیید ذخیره فاکتور',
         warnings.join('\n') + '\n\nادامه می‌دهید؟',
         {}
       );
@@ -525,7 +525,7 @@ export function useInvoiceForm(params: {
           `با تأیید، گله جدید ساخته می‌شود.\n` +
           `برای اتصال به گله موجود، «لغو» را بزنید و از «اتصال به گله» استفاده کنید.`;
 
-        const ok = await showConfirmAsync('⚠️ گله تکراری', msg, {
+        const ok = await showConfirmAsync('گله تکراری', msg, {
           confirmText: 'ادامه بده',
           cancelText: t('action_cancel'),
         });

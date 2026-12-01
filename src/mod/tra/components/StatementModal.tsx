@@ -7,13 +7,13 @@ import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo } from 'react';
-import { Modal, Btn, BtnRow, ModalFooter, Field, Grid2, Select } from '../../../shr/components/ui';
+import { Modal, ModalFooter, Field } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { useTra, computeDealBalance, DEAL_LABEL } from '../store';
 import type { CheckStatus } from '../types';
 import { useCtc, ROLE_LABEL } from '../../ctc/store';
 import { useSet } from '../../set/store';
-import { toFa, numberToWords } from '../../../shr/utils/fa';
+import { numberToWords } from '../../../shr/utils/fa';
 import { printHTML } from '../../../shr/utils/export';
 import { getTodayJalali } from '../calc';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -426,7 +426,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="🧾 صورت‌حساب طرف حساب"
+      title="صورت‌حساب طرف حساب"
       size="lg"
       footer={
         <ModalFooter actions={[

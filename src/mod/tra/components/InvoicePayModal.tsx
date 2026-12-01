@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useState, useEffect, useMemo } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, MoneyField, Select, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
-import { toEn, toFa } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { getTodayJalali, remaining } from '../calc';
 import { toastMsg } from '../../../cor/store/toast';
 import { getInvoicePaymentFormSchema } from '../../../shr/validation/rules/tra';
@@ -105,7 +105,7 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
 
   if (!effectiveInv) return null;
   const isIn = effectiveInv.type === 'sale';
-  const title = isIn ? '📥 ثبت دریافت' : '📤 ثبت پرداخت';
+  const title = isIn ? 'ثبت دریافت' : 'ثبت پرداخت';
 
   return (
     <Modal open={open} onClose={onClose} title={title} size="md">

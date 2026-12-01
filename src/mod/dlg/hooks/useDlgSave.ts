@@ -16,12 +16,10 @@ import { buildFeedMovements, buildVaccineMovement, buildMedicationMovement } fro
 import { buildLogData } from '../api/buildData';
 import { extractEvents } from '../api/extractEvents';
 import { decideEggAction } from '../api/toEgg';
-import { bus } from '../../../cor/events';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { atomicTransaction, dlgStore, whsStore, eggStore, flkStore } from '../../../cor/atomic';
 import { outbox } from '../../../cor/outbox';
-import { toFa } from '../../../shr/utils/fa';
 import { recordHistory } from '../../../shr/intelligence';
 import type { F } from '../types';
 import { applyCorrections } from '../api/applyCorrections';

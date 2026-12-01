@@ -7,7 +7,6 @@ import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useSet } from '../../set/store';
 import { useCtc } from '../../ctc/store';
-import { toFa } from '../../../shr/utils/fa';
 import { printHTML } from '../../../shr/utils/export';
 import { DEAL_LABEL } from '../store';
 import type { Deal, Settlement } from '../types';
@@ -128,7 +127,7 @@ export default function SettlementPrint({ settlement, deal, onClose }: Props) {
           borderBottom: '1px solid var(--border)',
           fontSize: 'var(--fs-base)',
           fontWeight: 700,
-        }}>🖨️ پیش‌نمایش سند تسویه</div>
+        }}>پیش‌نمایش سند تسویه</div>
         
         <div style={{ padding: 20, overflow: 'auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 16 }}>
@@ -182,7 +181,7 @@ export default function SettlementPrint({ settlement, deal, onClose }: Props) {
         }}>
           <button onClick={handlePrint}
             style={{ flex: 1, height: 40, background: 'var(--accent)', color: 'var(--avatar-text)', border: 'none', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-base)', fontWeight: 600, cursor: 'pointer' }}
-          >🖨 چاپ / ذخیره PDF</button>
+          >چاپ / ذخیره PDF</button>
           <button onClick={onClose}
             style={{ flex: 1, height: 40, background: 'var(--btn-bg)', color: 'var(--muted)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-base)', fontWeight: 600, cursor: 'pointer' }}
           >{t('action_cancel')}</button>

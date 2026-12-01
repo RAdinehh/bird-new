@@ -3,18 +3,18 @@ import { t } from '../../../shr/domain/dictionary';
  * FeedSection — تغذیه و آب
  * IDEA-25: پشتیبانی چند منبع دان (backward-compatible)
  */
-import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
+import { useFormat } from '../../../shr/units/useFormat';
 import { getFeedSourceIcon } from '../../../shr/utils/feedIcons';
 
 import { useMemo, useState } from 'react';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
-import { Field, Grid2, NumField, Btn, Select, AlertBox, Tag, SummaryCard, QuantityUnitInput, type UnitOption, SummaryRow } from '../../../shr/components/ui';
+import { Field, Grid2, NumField, Btn, AlertBox, SummaryCard, QuantityUnitInput, type UnitOption, SummaryRow } from '../../../shr/components/ui';
 import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import OverrideHint from '../../../shr/components/OverrideHint';
 import { UNIT_LABEL } from '../../whs/store';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { WATER_SYSTEM_LABEL } from '../../../shr/utils/systemType';
 import { useFed } from '../../fed/store';
 import { useWhs } from '../../whs/store';
@@ -383,7 +383,7 @@ export default function FeedSection({ form, setForm }: Props) {
     <SummaryCard tone={finalSummaryTone}>
      <SummaryRow label="مجموع مصرف:" value={`${fmt.code(totalFeed.toFixed(1))} کیلوگرم`} />
      {dailyNeedKg > 0 && <SummaryRow label="نیاز روزانه:" value={`${fmt.code(dailyNeedKg.toFixed(1))} کیلوگرم`} />}
-     {daysAvailable > 0 && <SummaryRow label="دوام دانخوری:" value={isUnderfed ? `⚠️ ${formatDays(daysAvailable)}` : formatDays(daysAvailable)} />}
+     {daysAvailable > 0 && <SummaryRow label="دوام دانخوری:" value={formatDays(daysAvailable)} />}
      {expectedPerBirdG !== null && <SummaryRow label="استاندارد روزانه نژاد:" value={`${fmt.num(expectedPerBirdG)} گرم/پرنده`} />}
     </SummaryCard>
    )}

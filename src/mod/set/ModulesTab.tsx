@@ -2,7 +2,6 @@ import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
-import { toFa } from '../../shr/utils/fa';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 function Toggle({ enabled, disabled, onToggle }: { enabled: boolean; disabled?: boolean; onToggle: () => void }) {

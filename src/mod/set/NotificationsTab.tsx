@@ -1,11 +1,10 @@
 import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet } from './store';
-import { Btn, Field, Grid2, Input } from '../../shr/components/ui';
+import { Field, Grid2 } from '../../shr/components/ui';
 import TimePicker from '../../shr/components/TimePicker';
-import { toFa } from '../../shr/utils/fa';
 import SettingsGroup from './SettingsGroup';
-import { ToggleRow, LocalNumField } from './helpers';
+import { ToggleRow } from './helpers';
 
 export default function NotificationsTab() {
   const fmt = useFormat();

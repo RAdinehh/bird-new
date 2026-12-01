@@ -5,7 +5,6 @@ import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
  */
 import { getGlobalFormat } from '../../../shr/units/useFormat';
 
-import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export function StatCard({ icon, value, label, tone }: { icon: React.ReactNode; value: number; label: string; tone: 'accent' | 'info' | 'purple' | 'warn' }) {

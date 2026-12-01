@@ -2,7 +2,6 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { dueTone, dueLabel } from '../helpers';
 import { remaining, type Invoice } from '../store';
-import { toFa } from '../../../shr/utils/fa';
 
 interface Props {
   upcoming: Array<{ inv: Invoice; days: number | null }>;
@@ -18,7 +17,7 @@ export default function UpcomingDueSection({ upcoming, contacts, showUpcoming, o
   return (
     <div style={{ background: 'var(--card)', border: '1px solid var(--amber)', borderRadius: 'var(--r-md)', overflow: 'hidden' }}>
       <div role="button" tabIndex={0} onClick={onToggle} style={{ padding: 'var(--pad-normal)', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'var(--warn-soft)' }}>
-        <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--warn)' }}>⏰ {fmt.count(upcoming.length)} سرسید نزدیک</span>
+        <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(upcoming.length)} سرسید نزدیک</span>
         <div style={{ flex: 1 }} />
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" strokeWidth="2.5" strokeLinecap="round" style={{ transform: showUpcoming ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform .2s' }}>
           <path d="m6 9 6 6 6-6" />

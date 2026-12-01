@@ -7,14 +7,15 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect } from 'react';
-import { Btn, BtnRow, Field, Grid2, MoneyField, Modal, NumField, SectionTitle, Select, ErrorBox } from '../../../shr/components/ui';
+import { Btn, BtnRow, Field, Grid2, MoneyField, Modal, SectionTitle, Select, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { toFa, toEn } from '../../../shr/utils/fa';
-import { useTra, remaining, paidSum, type Invoice, type PartyPayment } from '../store';
+import { toEn } from '../../../shr/utils/fa';
+import { useTra, remaining, type PartyPayment } from '../store';
 import { useCtc } from '../../ctc/store';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   open: boolean;
@@ -214,7 +215,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </BtnRow>
       }
     >
-      <SectionTitle><span style={{ fontSize: 'var(--fs-sm)' }}>📋</span> اطلاعات پرداخت</SectionTitle>
+      <SectionTitle><AppIcon name="daily_log" size="1em" style={{ marginLeft: 4 }} /> اطلاعات پرداخت</SectionTitle>
 
       <Grid2>
         <Field label="طرف حساب" required>
@@ -310,16 +311,16 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
 
       {partyId && (
         <>
-          <SectionTitle><span style={{ fontSize: 'var(--fs-sm)' }}>🧾</span> فاکتورهای بدهکار ({fmt.count(unpaid.length)})</SectionTitle>
+          <SectionTitle><AppIcon name="receipt_invoice_doc" size="1em" style={{ marginLeft: 4 }} /> فاکتورهای بدهکار ({fmt.count(unpaid.length)})</SectionTitle>
           {unpaid.length === 0 ? (
             <div style={{ padding: 'var(--pad-normal)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)', background: 'var(--input-bg)', borderRadius: 'var(--r-md)' }}>
-              این طرف حساب فاکتور بدهکاری ندارد ✅
+              این طرف حساب فاکتور بدهکاری ندارد
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                  {manualMode ? '✏️ تخصیص دستی' : '📊 تخصیص خودکار (FIFO)'}
+                  {manualMode ? 'تخصیص دستی' : <><AppIcon name="stats" size="1em" style={{ marginLeft: 4 }} />تخصیص خودکار (FIFO)</>}
                 </span>
                 <div style={{ display: 'flex', gap: 4 }}>
                   <button
@@ -407,10 +408,10 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                 <span style={{ color: 'var(--warn)' }}>پیش‌پرداخت: <b>{fmt.money(leftover, { withUnit: false })} {t('unit_toman')}</b></span>
               )}
               {leftover <= 0.5 && leftover > -0.5 && (
-                <span style={{ color: 'var(--accent)' }}>✅ کامل توزیع شد</span>
+                <span style={{ color: 'var(--accent)' }}>کامل توزیع شد</span>
               )}
               {leftover < -0.5 && (
-                <span style={{ color: 'var(--danger)' }}>⚠️ بیشتر از مبلغ کل</span>
+                <span style={{ color: 'var(--danger)' }}><><AppIcon name="alert_warning" size="1em" style={{ marginLeft: 4 }} />بیشتر از مبلغ کل</></span>
               )}
             </div>
           )}

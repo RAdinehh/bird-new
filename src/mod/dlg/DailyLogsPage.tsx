@@ -18,7 +18,6 @@ import { useValidation } from '../../shr/validation/useValidation';
 import { useFormErrors } from '../../shr/hooks/useFormErrors';
 import { createDlgSchema } from '../../shr/validation/rules/dlg';
 import { getDlgLogsConfig } from '../../shr/filter';
-import { toFa } from '../../shr/utils/fa';
 import { toastMsg } from '../../cor/store/toast';
 import { format as formatJ } from 'date-fns-jalali';
 import FormModal from './components/FormModal';

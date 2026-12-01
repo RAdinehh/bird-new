@@ -6,6 +6,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { Btn, Modal } from '../../../shr/components/ui';
 import { GUIDE_SECTIONS } from '../data-about';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   open: boolean;
@@ -29,7 +30,7 @@ export default function GuideModal({ open, onClose }: Props) {
               borderBottom: '1px dashed var(--border)',
               marginBottom: 8,
             }}>
-              <span style={{ fontSize: 'var(--fs-lg)' }}>{sec.icon}</span>
+              <AppIcon name={sec.icon as any} size={22} />
               <span style={{
                 fontSize: 'var(--fs-md)',
                 fontWeight: 700,

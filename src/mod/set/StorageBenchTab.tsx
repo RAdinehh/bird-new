@@ -3,7 +3,6 @@ import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useState } from 'react';
 import SettingsGroup from './SettingsGroup';
 import { Row, RowGrid, MiniStat, Btn } from '../../shr/components/ui';
-import { toFa } from '../../shr/utils/fa';
 import { runBench, deleteBenchDb, type BenchRow } from './storageBench';
 import { AppIcon } from '../../shr/icons/AppIcons';
 
@@ -75,7 +74,7 @@ export default function StorageBenchTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
 
-      <SettingsGroup icon="weighing" title="اندازه‌گیری" tone="accent" defaultOpen persist={false}>
+      <SettingsGroup icon="clock" title="اندازه‌گیری" tone="accent" defaultOpen persist={false}>
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.9 }}>
           لاگ‌های واقعی خودت تکثیر می‌شوند (فقط <code>id</code> عوض می‌شود) و در دیتابیس
           آزمایشی <code>pm-bench</code> نوشته می‌شوند. داده‌های واقعی دست نمی‌خورند و
@@ -103,7 +102,7 @@ export default function StorageBenchTab() {
       </SettingsGroup>
 
       {last && (
-        <SettingsGroup icon="target" title="شاخص کلیدی" tone="warn" defaultOpen persist={false}>
+        <SettingsGroup icon="stats" title="شاخص کلیدی" tone="warn" defaultOpen persist={false}>
           <RowGrid>
             <MiniStat
               label="هزینهٔ افزودن یک لاگ"

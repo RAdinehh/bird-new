@@ -5,14 +5,14 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useMemo, useState } from 'react';
-import { Btn, Field, Grid2, Input, NumField, Textarea, AlertBox, Tag, SummaryCard, SummarySection, SummaryRow, Chip } from '../../../shr/components/ui';
+import { Btn, Field, Grid2, Input, NumField, Textarea, Tag, SummaryCard, SummarySection, SummaryRow } from '../../../shr/components/ui';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { UNIT_LABEL, type ItemUnit } from '../../whs/store';
+import { UNIT_LABEL } from '../../whs/store';
 import { QuantityUnitInput, type UnitOption } from '../../../shr/components/ui';
 import { formatQty } from '../../../shr/utils/fa';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import { DEATH_CAUSES, causeLabel, getTotalFeedKg } from '../store';
 import { useWhs } from '../../whs/store';
 import { useFlk } from '../../flk/store';
@@ -21,6 +21,7 @@ import { FieldHint } from '../../../shr/intelligence/FieldHint';
 import { calculateHealthDose } from '../../../shr/calc/formulas/health';
 import { VET_METHOD_OPTIONS } from '../../../shr/constants/vetMethods';
 import type { HealthRoute } from '../../../shr/calc/types';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 function getDoseUnit(u: string | undefined): string {
   if (!u) return 'ml';
@@ -448,8 +449,8 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
     const medsChem = medsTotal - medsHerbal;
 
     const medParts = [];
-    if (medsChem > 0) medParts.push(`${fmt.count(medsChem)} 💊`);
-    if (medsHerbal > 0) medParts.push(`${fmt.count(medsHerbal)} 🌿`);
+    if (medsChem > 0) medParts.push(<>{fmt.count(medsChem)} <AppIcon name="pill_capsule_red" size="1em" /></>);
+    if (medsHerbal > 0) medParts.push(<>{fmt.count(medsHerbal)} <AppIcon name="herbal" size="1em" /></>);
     const medSummary = medParts.join(' + ');
     
     const deathCauses = form.deaths.map(d => d.cause ? causeLabel(d.cause) : '').filter(Boolean).join('، ');
@@ -465,7 +466,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
                   <span style={{ color: exceeds ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
                     {fmt.count(totalDeaths)} {t('bird')}
                   </span>
-                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && '⚠️'}
+                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_warning" size="1em" />}
                 </>
               }
               first={true}

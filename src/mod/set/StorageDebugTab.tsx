@@ -4,7 +4,6 @@ import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useEffect, useState } from 'react';
 import SettingsGroup from './SettingsGroup';
 import { Row, RowGrid, MiniStat, Btn } from '../../shr/components/ui';
-import { toFa } from '../../shr/utils/fa';
 import { readStorageStats, type StorageStats } from './storageDebug';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 

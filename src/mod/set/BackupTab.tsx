@@ -4,9 +4,9 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { exportAll, validateBackup, importAll, getStats, downloadBackup, shareBackup, readFile, formatSize, byteSize, clearAllData, type BackupFile, type BackupStats } from '../../shr/utils/backup';
 import { useSet } from './store';
 import { showConfirmAsync } from '../../cor/store/dialog';
-import { Btn, BtnRow, Field, Grid2, Select, Modal, Input } from '../../shr/components/ui';
+import { Btn, Field, Grid2, Select, Input } from '../../shr/components/ui';
 import { getGoogleDriveConfig, saveGoogleDriveConfig, uploadBackupToGoogleDrive, downloadBackupFromGoogleDrive, type GoogleDriveConfig } from '../../shr/utils/googleDriveBackup';
-import { toFa, parseFaNum } from '../../shr/utils/fa';
+import { parseFaNum } from '../../shr/utils/fa';
 import SettingsGroup from './SettingsGroup';
 import StatsModal from './components/StatsModal';
 import RestoreModal from './components/RestoreModal';
@@ -287,10 +287,10 @@ export default function BackupTab() {
       >
         <Grid2>
           <Btn variant="primary" full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveUpload}>
-            {driveBusy ? <><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="gear_config" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
+            {driveBusy ? <><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="cloud_upload_blue" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
           </Btn>
           <Btn full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveRestore}>
-            <AppIcon name="gear_config" size="1em" style={{ marginLeft: 4 }} />بازیابی از Google Drive
+            <AppIcon name="cloud_download_green" size="1em" style={{ marginLeft: 4 }} />بازیابی از Google Drive
           </Btn>
         </Grid2>
 

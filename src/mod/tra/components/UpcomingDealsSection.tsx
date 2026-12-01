@@ -7,7 +7,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { dueTone, dueLabel } from '../helpers';
 import { computeDealBalance, type Deal } from '../store';
-import { toFa } from '../../../shr/utils/fa';
 
 interface Props {
   deals: Array<{ deal: Deal; days: number | null }>;
@@ -29,7 +28,7 @@ export default function UpcomingDealsSection({ deals, contacts, showUpcoming, on
         style={{ padding: 'var(--pad-normal)', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'var(--warn-soft)' }}
       >
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--warn)' }}>
-          ⏰ {fmt.count(deals.length)} سرسید معامله
+          {fmt.count(deals.length)} سرسید معامله
         </span>
         <div style={{ flex: 1 }} />
         <svg

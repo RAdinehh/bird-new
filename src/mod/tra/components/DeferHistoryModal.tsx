@@ -1,5 +1,4 @@
 import { t } from '../../../shr/domain/dictionary';
-import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DeferHistoryModal — تاریخچه تعویق‌ها (UI Final)
  */
@@ -7,7 +6,6 @@ import { getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { Empty } from '../../../shr/components/ui';
 import { HistoryModalShell } from '../../../shr/components/history/HistoryModalShell';
-import { toFa } from '../../../shr/utils/fa';
 import type { Deferral } from '../types';
 import { format as formatJ, parse as parseJ, differenceInCalendarDays } from 'date-fns-jalali';
 
@@ -84,9 +82,9 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
                     </div>
                   )}
                   {hasReason && (
-                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>📝 {d.reason}</div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>{d.reason}</div>
                   )}
-                  <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--dim)' }}>🕒 ثبت: {toJalaliDate(d.createdAt)}</div>
+                  <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--dim)' }}>ثبت: {toJalaliDate(d.createdAt)}</div>
                 </div>
 
                 {/* بخش چپ: دکمه حذف (سطل زباله) */}

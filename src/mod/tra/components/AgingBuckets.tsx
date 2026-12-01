@@ -9,7 +9,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, type ReactNode } from 'react';
 import { AGING_BUCKETS, type AgingBucket } from '../calc';
-import { toFa } from '../../../shr/utils/fa';
 
 type BucketKey = AgingBucket;
 
