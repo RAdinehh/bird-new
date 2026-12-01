@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { DICTIONARY, t, tIcon, lookupByTerm, type DictionaryKey } from '../shr/domain/dictionary';
 import { normalizePersianText } from '../shr/domain/normalizeFa';
 import { ICON_KEYS } from '../shr/icons/AppIcons';
+import { ICON_ASSET_FILES } from '../shr/icons/iconManifest';
 import { resolveTermIcon } from '../shr/icons/semanticConcepts';
 
 describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
@@ -136,4 +137,67 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
       `Found ${violations.length} hardcoded dictionary terms:\n${violations.slice(0, 20).join('\n')}`,
     ).toEqual([]);
   }, 20_000);
+  it('has zero duplicate dictionary keys across all locale modules', () => {
+    const localesDir = path.resolve(process.cwd(), 'src/shr/domain/locales');
+    const localeFiles = fs.readdirSync(localesDir).filter((f) => f.endsWith('.ts'));
+    expect(localeFiles.length).toBeGreaterThanOrEqual(18);
+
+    const seenKeys = new Map<string, string>();
+    for (const file of localeFiles) {
+      const fp = path.join(localesDir, file);
+      const code = fs.readFileSync(fp, 'utf8');
+      const sf = ts.createSourceFile(fp, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+
+      const visit = (node: ts.Node) => {
+        if (ts.isVariableDeclaration(node) && node.initializer) {
+          let objExpr: ts.Expression = node.initializer;
+          while (ts.isAsExpression(objExpr) || ts.isSatisfiesExpression(objExpr)) {
+            objExpr = objExpr.expression;
+          }
+          if (ts.isObjectLiteralExpression(objExpr)) {
+            for (const prop of objExpr.properties) {
+              if (ts.isPropertyAssignment(prop)) {
+                const keyName = ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name)
+                  ? prop.name.text
+                  : prop.name.getText(sf);
+                expect(
+                  seenKeys.has(keyName),
+                  `Duplicate dictionary key "${keyName}" found in "${file}" (already defined in "${seenKeys.get(keyName)}")`,
+                ).toBe(false);
+                seenKeys.set(keyName, file);
+              }
+            }
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+
+      visit(sf);
+    }
+
+    expect(seenKeys.size).toBe(entries.length);
+  });
+
+  it('has a valid SVG asset file on disk for every registered ICON_KEY', () => {
+    const emojiDir = [
+      path.resolve(process.cwd(), 'public/assets/emojis'),
+      path.resolve(process.cwd(), 'assets/emojis'),
+    ].find((d) => fs.existsSync(d));
+
+    expect(emojiDir, 'Emoji assets directory not found').toBeDefined();
+    const existingFiles = new Set(fs.readdirSync(emojiDir!));
+    const missingAssets: string[] = [];
+
+    for (const key of ICON_KEYS) {
+      const fileName = ICON_ASSET_FILES[key] ?? `${key}.svg`;
+      if (!existingFiles.has(fileName)) {
+        missingAssets.push(`${key} -> ${fileName}`);
+      }
+    }
+
+    expect(
+      missingAssets,
+      ['Missing SVG files for ICON_KEYS:', ...missingAssets].join(' | '),
+    ).toEqual([]);
+  });
 });
