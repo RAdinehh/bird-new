@@ -15,6 +15,20 @@ interface OptionIconProps {
 
 const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
 
+
+const BIRD_KEYS = new Set([
+  'bird', 'chicken', 'adult_bird', 'chick', 'old_rooster',
+  'duck', 'turkey', 'goose', 'swan_goose', 'quail', 'pigeon',
+  'bird_industrial', 'bird_native', 'flock', 'flocks_group',
+]);
+
+function isBirdOrBreedKey(key: string): boolean {
+  return key.startsWith('breed_') || BIRD_KEYS.has(key);
+}
+
+const BIRD_SOFT_SHADOW =
+  'drop-shadow(0 8px 14px rgba(0, 0, 0, 0.24)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.14))';
+
 export function OptionIcon({
   icon,
   concept,

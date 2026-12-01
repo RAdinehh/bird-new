@@ -278,7 +278,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "herbal_oil": "a95b810b",
   "herbal_powder": "a4568f1e",
   "home": "6699ffa7",
-  "humidity": "bfccdee7",
+  "humidity": "4bf52008",
   "image_file": "b2d0e0e9",
   "incubator": "97a012f0",
   "inventory": "da6dbd82",
