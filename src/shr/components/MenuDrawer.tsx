@@ -187,7 +187,7 @@ export default function MenuDrawer() {
                   background: 'var(--' + sec.tone + '-soft)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 12
-                }}>{sec.icon}</div>
+                }}><OptionIcon icon={sec.icon} size={15} /></div>
                 <span style={{
                   fontSize: 'var(--fs-xs)', fontWeight: 700,
                   color: 'var(--' + sec.tone + ')',
