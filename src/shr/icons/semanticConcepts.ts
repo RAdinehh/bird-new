@@ -1,3 +1,4 @@
+import { lookupByTerm } from '../domain/dictionary';
 /**
  * semanticConcepts.ts — لایه مفهوم مرکزی و یکپارچه‌سازی اصطلاحات دامنه
  *
@@ -380,6 +381,8 @@ export const EXACT_TERM_ICON_MAP: Record<string, string> = {
 
 export function resolveTermIcon(label?: string, explicitIcon?: string): string | undefined {
   if (label) {
+    const dictMatch = lookupByTerm(label);
+    if (dictMatch && dictMatch.icon !== 'unknown') return dictMatch.icon;
     const clean = label.trim().replace(/[‌\u200c]/g, '‌');
     if (EXACT_TERM_ICON_MAP[clean]) return EXACT_TERM_ICON_MAP[clean];
   }

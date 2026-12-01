@@ -21,6 +21,8 @@ export const SHR_LOCALE = {
   label_status: { label: 'وضعیت', icon: 'stats' },
   label_other: { label: 'سایر', icon: 'other' },
   label_all: { label: 'همه', icon: 'ui_modules_grid' },
+  label_unit: { label: 'واحد', icon: 'scale' },
+  label_amount: { label: 'مقدار', icon: 'scale' },
   unit_count: { label: 'تعداد', icon: 'pcs', aliases: ['عدد', 'قطعه', 'رأس'] },
   unit_pcs: { label: 'عدد', icon: 'pcs' },
   unit_kg: { label: 'کیلوگرم', icon: 'kg', aliases: ['کیلو'] },
