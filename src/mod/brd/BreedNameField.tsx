@@ -83,9 +83,10 @@ export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: str
   if (n.includes('هومر') || n.includes('هامر') || k.includes('giant-homer')) return 'breed_pigeon_homer';
   if (n.includes('پلاکی') || n.includes('مسافتی') || k.includes('homing')) return 'breed_pigeon_racing';
   if (n.includes('طوقی') || k.includes('toughi')) return 'breed_pigeon_toughi';
-  if (n.includes('قوغاز آفریقایی') || k.includes('swan-goose-african')) return 'breed_swan_goose_african';
-  if (k.includes('white-chinese') || n.includes('سفید چینی') || n.includes('قوغاز بومی') || n.includes('قوغاز سفید') || k.includes('swan-goose-native')) return 'breed_swan_goose_native';
-  if (n.includes('قوغاز') || k.includes('swan')) return 'breed_swan_goose_brown_chinese';
+  if (n.includes('قوغاز آفریقایی') || n.includes('خاکستری آفریقایی') || k.includes('swan-goose-african')) return 'breed_swan_goose_african';
+  if (k.includes('swan-goose-native') || n === 'بومی' || n.includes('قوغاز بومی')) return 'breed_swan_goose_native';
+  if (k.includes('white-chinese') || n.includes('سفید چینی') || n.includes('چینی سفید') || n.includes('قوغاز سفید') || n.includes('قوقاز سفید')) return 'breed_swan_goose_white_chinese';
+  if (k.includes('brown-chinese') || n.includes('قهوه‌ای چینی') || n.includes('قوغاز') || n.includes('قوقاز') || k.includes('swan')) return 'breed_swan_goose_brown_chinese';
   if (n.includes('لیندا') || k.includes('linda')) return 'breed_goose_linda';
   if (n.includes('کانادایی') || k.includes('canada')) return 'breed_canada_g';
 if (n.includes('ایندین ریور') || k.includes('indian-river')) return 'breed_indian_river';
