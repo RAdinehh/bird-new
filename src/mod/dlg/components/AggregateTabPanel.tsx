@@ -884,7 +884,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                   </th>
                   <th style={TH}>ثبت</th>
                   <th style={TH}>{t('mortality')}</th>
-                  <th style={TH}>دان</th>
+                  <th style={TH}>{t('feed_grain')}</th>
                   <th style={TH}>{t('water')}</th>
                   {showAllCols && <th style={TH}>آب/دان</th>}
                   <th style={TH}>{t('egg')}</th>

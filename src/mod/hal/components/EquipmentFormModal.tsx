@@ -425,7 +425,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                   })()} hint="۱۰٬۰۰۰ تا ۳ میلیارد تومان" error={vErrors.unitPrice}>
                     <MoneyField placeholder="۰" min={10000} max={3000000000} value={form.unitPrice} onChange={e => setForm({...form, unitPrice: e.target.value})} />
                   </Field>
-                  <Field label="گارانتی" error={vErrors.warranty}><NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit="ماه" min={0} max={60} /></Field>
+                  <Field label="گارانتی" error={vErrors.warranty}><NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit={dt('label_month')} min={0} max={60} /></Field>
                 </Grid2>
               )}
 
@@ -443,13 +443,13 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                     onChange={v => setForm({ ...form, status: v as EquipmentStatus })}
                   />
                 </Field>
-                <Field label="تاریخ خرید">
-                  <DatePicker value={form.purchasedAt} onChange={v => setForm({...form, purchasedAt: v})} placeholder="انتخاب تاریخ" />
+                <Field label={dt('flock_purchase_date')}>
+                  <DatePicker value={form.purchasedAt} onChange={v => setForm({...form, purchasedAt: v})} placeholder={dt('label_select_date')} />
                 </Field>
               </Grid2>
               {!hasSec && (
                 <Grid2>
-                  <Field label="گارانتی" error={vErrors.warranty}><NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit="ماه" min={0} max={60} /></Field>
+                  <Field label="گارانتی" error={vErrors.warranty}><NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit={dt('label_month')} min={0} max={60} /></Field>
                   <div />
                 </Grid2>
               )}

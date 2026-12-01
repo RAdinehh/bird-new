@@ -11,7 +11,7 @@ import type { Invoice } from '../types';
 type DisputeReason = 'price' | 'quantity' | 'quality' | 'other';
 
 const REASON_LABEL: Record<DisputeReason, string> = {
-  price: 'قیمت',
+  price: t('label_price'),
   quantity: t('unit_count'),
   quality: 'کیفیت',
   other: t('label_other'),

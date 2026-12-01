@@ -102,7 +102,7 @@ export default function HiddenOptionsTab() {
                     padding: '3px 8px', borderRadius: 6,
                     background: 'rgba(217,119,6,.12)', color: 'var(--warn)',
                     flexShrink: 0,
-                  }}>{fmt.count(usageCheck(o.name))} مورد</span>
+                  }}>{fmt.count(usageCheck(o.name))} {t('label_item_count')}</span>
                 )}
                 <Btn size="sm" onClick={() => handleUnhide(o.id, o.name)}>{t('action_restore')}</Btn>
                 <Btn size="sm" variant="danger" onClick={() => handleDelete(o.id, o.name)}>حذف کامل</Btn>

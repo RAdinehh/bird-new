@@ -144,7 +144,7 @@ export default function ProgressTracker({
         )}
         {showRemaining && !done ? (
           <span style={{ color: c, fontWeight: 700 }}>
-            {getGlobalFormat().num(remain)} {unit} مانده
+            {getGlobalFormat().num(remain)} {unit} {t('label_remaining')}
           </span>
         ) : done ? (
           <span style={{ color: 'var(--accent)', fontWeight: 700 }}>آماده</span>

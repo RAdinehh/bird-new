@@ -20,7 +20,7 @@ import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 const TYPE_META: Record<string, { label: string; tone: string }> = {
   create:     { label: 'ثبت اولیه',   tone: 'var(--accent)' },
   reading:    { label: 'اندازه‌گیری',  tone: 'var(--info)' },
-  feed:       { label: 'دان',         tone: 'var(--warn)' },
+  feed:       { label: t('feed_grain'),         tone: 'var(--warn)' },
   water:      { label: t('water'),          tone: 'var(--info)' },
   death:      { label: t('mortality'),       tone: 'var(--danger)' },
   egg:        { label: t('egg'),         tone: 'var(--purple)' },
@@ -198,28 +198,28 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
         if (it.kind === 'merged-reading') {
           return it.events.map(ev => {
             const m = TYPE_META[ev.type] || { label: ev.type || 'رویداد', tone: 'var(--muted)' };
-            return [ev.entryTime || ev.createdAt, m.label, ev.field || '', ev.value ?? '', '', ev.reason || ev.notes || '', ev.revoked ? 'بله' : 'خیر'];
+            return [ev.entryTime || ev.createdAt, m.label, ev.field || '', ev.value ?? '', '', ev.reason || ev.notes || '', ev.revoked ? t('label_yes') : t('label_no')];
           });
         }
         if (it.kind === 'merged-nutrition') {
           return it.events.map(ev => {
             const m = TYPE_META[ev.type] || { label: ev.type || 'رویداد', tone: 'var(--muted)' };
-            return [ev.entryTime || ev.createdAt, m.label, '', ev.amount ?? '', '', '', ev.revoked ? 'بله' : 'خیر'];
+            return [ev.entryTime || ev.createdAt, m.label, '', ev.amount ?? '', '', '', ev.revoked ? t('label_yes') : t('label_no')];
           });
         }
         if (it.kind === 'merged-health') {
           return it.events.map(ev => {
             const m = TYPE_META[ev.type] || { label: ev.type || 'رویداد', tone: 'var(--muted)' };
-            return [ev.entryTime || ev.createdAt, m.label, ev.notes || '', '', '', ev.reason || '', ev.revoked ? 'بله' : 'خیر'];
+            return [ev.entryTime || ev.createdAt, m.label, ev.notes || '', '', '', ev.reason || '', ev.revoked ? t('label_yes') : t('label_no')];
           });
         }
         if (it.kind === 'event') {
           const m = TYPE_META[it.event.type] || { label: it.event.type || 'رویداد', tone: 'var(--muted)' };
-          return [[it.event.entryTime || it.event.createdAt, m.label, it.event.field || '', it.event.before ?? '', it.event.after ?? it.event.value ?? it.event.amount ?? it.event.count ?? '', it.event.reason || it.event.notes || '', it.event.revoked ? 'بله' : 'خیر']];
+          return [[it.event.entryTime || it.event.createdAt, m.label, it.event.field || '', it.event.before ?? '', it.event.after ?? it.event.value ?? it.event.amount ?? it.event.count ?? '', it.event.reason || it.event.notes || '', it.event.revoked ? t('label_yes') : t('label_no')]];
         }
         const c = it.correction;
         const fields = Object.keys(c.changes).map(k => `${FIELD_LABEL[k] || k}: ${(log as any)[k] ?? '—'}→${(c.changes as any)[k] ?? '—'}`).join(' • ');
-        return [[c.timestamp, 'اصلاح', fields, '', '', c.reason, c.revoked ? 'بله' : 'خیر']];
+        return [[c.timestamp, 'اصلاح', fields, '', '', c.reason, c.revoked ? t('label_yes') : t('label_no')]];
       });
       const csv = [headers.join(','), ...rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(','))].join('\n');
       downloadCSV(`dlg-${log.id}.csv`, '\uFEFF' + csv);

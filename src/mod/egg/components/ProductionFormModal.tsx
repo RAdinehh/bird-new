@@ -184,7 +184,7 @@ export default function ProductionFormModal(props: Props) {
         )}
 
         <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} /> وزن (اختیاری)</span></SectionTitle>
-        <Field label="وزن میانگین تخم" hint="اختیاری" error={vErrors.avgWeight}>
+        <Field label="وزن میانگین تخم" hint={t('label_optional')} error={vErrors.avgWeight}>
           <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit={t('unit_gram')} min={0} />
         </Field>
         {!vErrors.avgWeight && <FieldHint fieldPath="egg.avgWeight" value={form.avgWeight} context={{ species: (selectedFlock as any)?.birdKind }} />}

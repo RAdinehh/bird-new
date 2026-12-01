@@ -226,7 +226,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', textAlign: 'center' }}>
           این هشدار تا تاریخ انتخاب‌شده پنهان می‌شود
         </div>
-        <DatePicker value={snoozeDate} onChange={setSnoozeDate} placeholder="انتخاب تاریخ" autoToday />
+        <DatePicker value={snoozeDate} onChange={setSnoozeDate} placeholder={t('label_select_date')} autoToday />
       </Modal>
     </PageContainer>
   );

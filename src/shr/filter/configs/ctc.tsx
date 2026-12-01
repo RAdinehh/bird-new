@@ -43,7 +43,7 @@ export function getCtcContactsConfig(): FilterConfig<Person> {
         compare: (a: Person, b: Person) => (a.city || '').localeCompare(b.city || '', 'fa'),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Person, b: Person) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },

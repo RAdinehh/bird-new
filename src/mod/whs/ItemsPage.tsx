@@ -187,7 +187,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
       for (const it of arr) {
         try { addItem(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -549,7 +549,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
       />
           <div style={{ marginTop: 12 }}>
         <Btn full variant="primary" onClick={() => {
-          const headers = [t('label_name'), t('label_category'), t('label_unit'), 'موجودی', 'حداقل', 'قیمت'];
+          const headers = [t('label_name'), t('label_category'), t('label_unit'), 'موجودی', 'حداقل', t('label_price')];
           const rows = list.map(it => [
             it.name,
             it.category,

@@ -156,8 +156,8 @@ export default function BackupTab() {
   };
 
   const clearAll = async () => {
-    if (!(await showConfirmAsync('تأیید', 'پاک کردن همه‌ی داده‌ها — قابل بازگشت نیست. مطمئن هستید؟', { danger: true, confirmText: 'بله، ادامه' }))) return;
-    if (!(await showConfirmAsync('تأیید', 'این آخرین تأیید است. تمام گله‌ها، معاملات، و تنظیمات پاک می‌شوند.', { danger: true, confirmText: 'بله، ادامه' }))) return;
+    if (!(await showConfirmAsync(t('action_confirm'), 'پاک کردن همه‌ی داده‌ها — قابل بازگشت نیست. مطمئن هستید؟', { danger: true, confirmText: 'بله، ادامه' }))) return;
+    if (!(await showConfirmAsync(t('action_confirm'), 'این آخرین تأیید است. تمام گله‌ها، معاملات، و تنظیمات پاک می‌شوند.', { danger: true, confirmText: 'بله، ادامه' }))) return;
     await clearAllData();
     location.reload();
   };

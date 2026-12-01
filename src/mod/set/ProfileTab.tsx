@@ -136,7 +136,7 @@ export default function ProfileTab() {
           <DatePicker
             value={farm.establishedAt}
             onChange={v => updateSection('farm', { establishedAt: v })}
-            placeholder="انتخاب تاریخ"
+            placeholder={t('label_select_date')}
           />
         </Field>
         <Field label="آدرس">
@@ -181,7 +181,7 @@ export default function ProfileTab() {
             maxLength={16}
             value={bank.cardNo}
             onChange={e => updateSection('bank', { cardNo: e.target.value })}
-            placeholder="شماره"
+            placeholder={t('label_number')}
           />
         </Field>
         <Field label="شماره شبا">

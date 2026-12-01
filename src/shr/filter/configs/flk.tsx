@@ -100,7 +100,7 @@ export function getFlkFlocksConfig(ctx: {
       },
       // ═══ ۷. بخش (multi) ═══
       {
-        key: 'zoneId', label: 'بخش', kind: 'enum',
+        key: 'zoneId', label: t('hall_section'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: ctx.zones.map(z => ({ value: z.id, label: z.name })),
         getValue: (f: Flock) => f.zoneId || '',
@@ -133,7 +133,7 @@ export function getFlkFlocksConfig(ctx: {
         compare: (a: Flock, b: Flock) => (a.initialCount || 0) - (b.initialCount || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Flock, b: Flock) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },

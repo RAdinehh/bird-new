@@ -21,10 +21,10 @@ export const COMMON_PLACEHOLDERS = {
   select: SELECT_PLACEHOLDER,
   number: '۰',
   money: '۰',
-  date: 'انتخاب تاریخ',
-  dateFrom: 'از تاریخ',
-  dateTo: 'تا تاریخ',
-  time: 'انتخاب ساعت',
+  date: t('label_select_date'),
+  dateFrom: t('label_date_from'),
+  dateTo: t('label_date_to'),
+  time: t('label_select_time'),
   notes: t('label_description'),
 } as const;
 
@@ -46,7 +46,7 @@ export const FIELD_META = {
       modalTitle: 'انتخاب گله',
     },
     origin: {
-      label: 'گله مبدأ',
+      label: t('flock_source'),
       placeholder: SELECT_PLACEHOLDER,
       modalTitle: 'انتخاب گله مبدأ',
     },
@@ -97,7 +97,7 @@ export const FIELD_META = {
   },
   zone: {
     base: {
-      label: 'بخش',
+      label: t('hall_section'),
       placeholder: '— بدون بخش —',
       modalTitle: 'انتخاب بخش',
     },
@@ -149,7 +149,7 @@ export const FIELD_META = {
   // فیلدهای پویا (وابسته به واحد یا جهت معامله)
   unitPrice: (unitLabel: string) => ({
     label: `قیمت هر ${unitLabel}`,
-    placeholder: 'قیمت',
+    placeholder: t('label_price'),
   }),
   flockByDirection: (isPurchase: boolean) =>
     isPurchase ? FIELD_META.flock.destination : FIELD_META.flock.origin,

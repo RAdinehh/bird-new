@@ -297,7 +297,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   </div>
                 )}
 
-                <Field label="تاریخ تولید" hint="اختیاری">
+                <Field label="تاریخ تولید" hint={t('label_optional')}>
                   <DatePicker value={form.productionDate} onChange={v => setForm({ ...form, productionDate: v })} />
                 </Field>
               </>
@@ -369,7 +369,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 <FieldHint fieldPath="feed.calcium" value={form.calcium} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="فسفر">
+                <Field label={t('nutrient_phosphorus')}>
                 <NumField value={form.phosphorus || ''} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} />
               </Field>
                 <FieldHint fieldPath="feed.phosphorus" value={form.phosphorus} />
@@ -377,13 +377,13 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             </Grid2>
             <Grid2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="متیونین">
+                <Field label={t('nutrient_methionine')}>
                 <NumField value={form.methionine || ''} onChange={e => setForm({ ...form, methionine: e.target.value })} unit="٪" min={0} />
               </Field>
                 <FieldHint fieldPath="feed.methionine" value={form.methionine} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="لیزین">
+                <Field label={t('nutrient_lysine')}>
                 <NumField value={form.lysine || ''} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} />
               </Field>
                 <FieldHint fieldPath="feed.lysine" value={form.lysine} />
@@ -396,15 +396,15 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           <>
             <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} /> اطلاعات تجهیزات</span></SectionTitle>
             <Grid2>
-              <Field label="تاریخ خرید">
+              <Field label={t('flock_purchase_date')}>
                 <DatePicker value={form.purchaseDate} onChange={v => setForm({ ...form, purchaseDate: v })} />
               </Field>
-              <Field label="گارانتی تا" hint="اختیاری">
+              <Field label="گارانتی تا" hint={t('label_optional')}>
                 <DatePicker value={form.warrantyUntil} onChange={v => setForm({ ...form, warrantyUntil: v })} />
               </Field>
             </Grid2>
             <Grid2>
-              <Field label="سالن استقرار" hint="اختیاری">
+              <Field label="سالن استقرار" hint={t('label_optional')}>
                 <SmartSelect
                   value={form.hallId}
                   placeholder="— بدون سالن —"

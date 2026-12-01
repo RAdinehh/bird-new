@@ -24,8 +24,8 @@ export function getIncHatchesConfig(ctx: {
         key: 'hasGrade', label: 'درجه‌بندی', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (h: HatchResult) => (h.gradeA || h.gradeB) ? 'yes' : 'no',
       },
@@ -42,8 +42,8 @@ export function getIncHatchesConfig(ctx: {
         key: 'hasInvoice', label: 'فاکتور فروش', kind: 'enum',
         icon: <IconDollar size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (h: HatchResult) => h.generatedInvoiceId ? 'yes' : 'no',
       },
@@ -105,8 +105,8 @@ export function getIncDevicesConfig(): FilterConfig<Device> {
         key: 'hasWarranty', label: 'گارانتی', kind: 'enum',
         icon: <IconClock size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (d: Device) => (d.warranty && d.warranty > 0) ? 'yes' : 'no',
       },
@@ -114,8 +114,8 @@ export function getIncDevicesConfig(): FilterConfig<Device> {
         key: 'hasMaintenance', label: 'سابقه تعمیر', kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (d: Device) => (d.maintenanceLogs && d.maintenanceLogs.length > 0) ? 'yes' : 'no',
       },
@@ -127,7 +127,7 @@ export function getIncDevicesConfig(): FilterConfig<Device> {
         compare: (a: Device, b: Device) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'capacity', label: 'ظرفیت', icon: <IconChart size={18} />,
+        key: 'capacity', label: t('hall_capacity'), icon: <IconChart size={18} />,
         hint: 'بر اساس تعداد تخم',
         compare: (a: Device, b: Device) => (a.capacity || 0) - (b.capacity || 0),
       },
@@ -137,12 +137,12 @@ export function getIncDevicesConfig(): FilterConfig<Device> {
         compare: (a: Device, b: Device) => (a.price || 0) - (b.price || 0),
       },
       {
-        key: 'purchasedAt', label: 'تاریخ خرید', icon: <IconCalendar size={18} />,
+        key: 'purchasedAt', label: t('flock_purchase_date'), icon: <IconCalendar size={18} />,
         hint: 'قدیمی‌ترین اول',
         compare: (a: Device, b: Device) => (a.purchasedAt || '').localeCompare(b.purchasedAt || ''),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Device, b: Device) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -217,7 +217,7 @@ export function getIncEntriesConfig(ctx: {
         compare: (a: EggEntry, b: EggEntry) => (a.count || 0) - (b.count || 0),
       },
       {
-        key: 'expectedHatchDate', label: 'تاریخ هچ', icon: <IconCalendar size={18} />,
+        key: 'expectedHatchDate', label: t('flock_hatch_date'), icon: <IconCalendar size={18} />,
         hint: 'نزدیک‌ترین هچ اول',
         compare: (a: EggEntry, b: EggEntry) => (a.expectedHatchDate || '').localeCompare(b.expectedHatchDate || ''),
       },
@@ -263,7 +263,7 @@ export function getIncCandlingsConfig(ctx: {
         multi: true,
       },
       {
-        key: 'stage', label: 'مرحله', kind: 'enum',
+        key: 'stage', label: t('growth_stage'), kind: 'enum',
         icon: <IconChart size={18} />,
         options: [
           { value: '1', label: 'مرحله ۱' },
@@ -281,7 +281,7 @@ export function getIncCandlingsConfig(ctx: {
         compare: (a: Candling, b: Candling) => (a.date || '').localeCompare(b.date || ''),
       },
       {
-        key: 'stage', label: 'مرحله', icon: <IconChart size={18} />,
+        key: 'stage', label: t('growth_stage'), icon: <IconChart size={18} />,
         hint: 'بر اساس مرحله',
         compare: (a: Candling, b: Candling) => (a.stage || 0) - (b.stage || 0),
       },

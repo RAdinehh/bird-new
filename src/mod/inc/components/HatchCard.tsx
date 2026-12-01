@@ -91,10 +91,10 @@ export default function HatchCard(props: HatchCardProps) {
 
  {(h.maleCount || h.femaleCount || h.unknownCount) && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>جنسیت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_gender')}</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
- {h.maleCount ? <Row l="نر"v={fmt.count(h.maleCount)} />: null}
- {h.femaleCount ? <Row l="ماده"v={fmt.count(h.femaleCount)} />: null}
+ {h.maleCount ? <Row l={t('sex_male')}v={fmt.count(h.maleCount)} />: null}
+ {h.femaleCount ? <Row l={t('sex_female')}v={fmt.count(h.femaleCount)} />: null}
  {h.unknownCount ? <Row l="? نامعلوم"v={fmt.count(h.unknownCount)} />: null}
  </div>
  </>

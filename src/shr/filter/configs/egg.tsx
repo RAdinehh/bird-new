@@ -20,8 +20,8 @@ export function getEggProductionsConfig(ctx: {
         key: 'hasBroken', label: t('broken_egg'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (p: EggProduction) => (p.brokenCount && p.brokenCount > 0) ? 'yes' : 'no',
       },
@@ -30,7 +30,7 @@ export function getEggProductionsConfig(ctx: {
         icon: <IconChart size={18} />,
         options: [
           { value: 'yes', label: 'ثبت شده' },
-          { value: 'no', label: 'ثبت نشده' },
+          { value: 'no', label: t('not_recorded') },
         ],
         getValue: (p: EggProduction) => (p.avgWeight && p.avgWeight > 0) ? 'yes' : 'no',
       },

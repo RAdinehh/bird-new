@@ -176,9 +176,9 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
           <RowItem active={v === undefined || v === null} multi={false}
             label={t('label_all')} onClick={() => clearFilter(def.key)} />
           <RowItem active={v === true} multi={false}
-            label="بله" onClick={() => setFilter(def.key, true)} />
+            label={t('label_yes')} onClick={() => setFilter(def.key, true)} />
           <RowItem active={v === false} multi={false}
-            label="خیر" onClick={() => setFilter(def.key, false)} />
+            label={t('label_no')} onClick={() => setFilter(def.key, false)} />
         </div>
       );
     }
@@ -189,7 +189,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 6, alignItems: 'center', width: '100%' }}>
           <DatePicker
             value={a || ''}
-            placeholder="از تاریخ"
+            placeholder={t('label_date_from')}
             onChange={v2 => {
               const nextEnd = b && v2 && v2 > b ? v2 : (b || '');
               setFilter(def.key, [v2, nextEnd]);
@@ -198,7 +198,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
           <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>—</span>
           <DatePicker
             value={b || ''}
-            placeholder="تا تاریخ"
+            placeholder={t('label_date_to')}
             onChange={v2 => {
               const nextStart = a && v2 && v2 < a ? v2 : (a || '');
               setFilter(def.key, [nextStart, v2]);

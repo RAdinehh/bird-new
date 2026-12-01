@@ -53,8 +53,8 @@ export function createFlkSchema(context: ValidationContext = {}) {
     endOfCycleDay: z.number().min(0, 'سن پایان چرخه نمی‌تواند منفی باشد').optional().nullable(),
     vaccineScheduleId: optionalId(),
 
-    hatchDate: persianDateOpt('تاریخ هچ').refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ هچ باید امروز یا قبل‌تر باشد' }).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ هچ باید امروز یا قبل‌تر باشد' }),
-    purchaseDate: persianDateOpt('تاریخ خرید').refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ خرید باید امروز یا قبل‌تر باشد' }).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ خرید باید امروز یا قبل‌تر باشد' }),
+    hatchDate: persianDateOpt(t('flock_hatch_date')).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ هچ باید امروز یا قبل‌تر باشد' }).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ هچ باید امروز یا قبل‌تر باشد' }),
+    purchaseDate: persianDateOpt(t('flock_purchase_date')).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ خرید باید امروز یا قبل‌تر باشد' }).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ خرید باید امروز یا قبل‌تر باشد' }),
     startDate: persianDateOpt('تاریخ شروع').refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ شروع باید امروز یا قبل‌تر باشد' }).refine((v) => !v || v <= formatJ(new Date(), 'yyyy/MM/dd'), { message: 'تاریخ شروع باید امروز یا قبل‌تر باشد' }),
 
     source: z.enum(['purchase', 'hatch']).default('purchase'),
@@ -176,7 +176,7 @@ export function createFlkSchema(context: ValidationContext = {}) {
     if (d.breedId && breeds) {
       const breed = breeds.find(b => b.id === d.breedId);
       if (breed?.purposes && breed.purposes.length > 0 && !breed.purposes.includes(d.type)) {
-        const purposeLabels: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder'), ornamental: 'تزئینی' };
+        const purposeLabels: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder'), ornamental: t('breed_ornamental') };
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: `نژاد «${breed.name}» برای «${purposeLabels[d.type] || d.type}» مناسب نیست`,

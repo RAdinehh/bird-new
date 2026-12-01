@@ -80,9 +80,9 @@ function resolveBirdIcon(rawText: string): string {
   const t = rawText.toLowerCase();
   const concept = detectConceptId(t);
   if (t.includes('duck') || concept === 'water') return 'duck';
-  if (t.includes('turkey') || t.includes('بوقلمون')) return 'turkey';
-  if (t.includes('quail') || t.includes('بلدرچین')) return 'quail';
-  if (t.includes('goose') || t.includes('غاز')) return 'goose';
+  if (t.includes('turkey') || t.includes(dt('turkey'))) return 'turkey';
+  if (t.includes('quail') || t.includes(dt('quail'))) return 'quail';
+  if (t.includes('goose') || t.includes(dt('goose'))) return 'goose';
   return 'chicken';
 }
 
@@ -278,17 +278,17 @@ export default function FlocksModal(props: FlocksModalProps) {
                 const dupes = breedsForBird.filter(x => x.name === b.name);
                 let suffix = '';
                 if (dupes.length > 1) {
-                  const labels: Record<string, string> = { layer: dt('farm_layer'), broiler: dt('farm_broiler'), breeder: dt('farm_breeder'), ornamental: 'تزئینی' };
+                  const labels: Record<string, string> = { layer: dt('farm_layer'), broiler: dt('farm_broiler'), breeder: dt('farm_breeder'), ornamental: dt('breed_ornamental') };
                   const purposeStr = b.purposes && b.purposes.length > 0 ? b.purposes.map((p: string) => labels[p] || p).join('، ') : '';
                   if (purposeStr) suffix = ` (${purposeStr})`;
                 }
                 const parentBird = birds.find(pb => pb.id === form.birdId);
               const t = `${parentBird?.name || ''} ${(parentBird as any)?.birdKind || ''}`.toLowerCase();
               let stdKind = 'chicken';
-              if (t.includes('اردک') || t.includes('duck')) stdKind = 'duck';
-              else if (t.includes('بوقلمون') || t.includes('turkey')) stdKind = 'turkey';
-              else if (t.includes('بلدرچین') || t.includes('quail')) stdKind = 'quail';
-              else if (t.includes('غاز') || t.includes('goose')) stdKind = 'goose';
+              if (t.includes(dt('duck')) || t.includes('duck')) stdKind = 'duck';
+              else if (t.includes(dt('turkey')) || t.includes('turkey')) stdKind = 'turkey';
+              else if (t.includes(dt('quail')) || t.includes('quail')) stdKind = 'quail';
+              else if (t.includes(dt('goose')) || t.includes('goose')) stdKind = 'goose';
               const icon = resolveSpecificBreedIcon(b.id || '', b.name || '', stdKind);
               return { value: b.id, label: `${b.name}${suffix}`, icon };
               })}
@@ -324,7 +324,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             modalTitle="انتخاب سالن"
           />
         </Field>
-        <Field label="بخش">
+        <Field label={dt('hall_section')}>
           <DependentSelect
             hideInternalError={true}
             value={form.zoneId || ''}

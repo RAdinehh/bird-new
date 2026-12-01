@@ -75,8 +75,8 @@ const REASONS = REASON_OPTIONS.map(r => r.value);
 
 const WEIGHT_GENDER_OPTS = [
   { value: '', label: t('status_unknown'), icon: 'unknown' },
-  { value: 'male', label: 'نر', icon: 'sex_male' },
-  { value: 'female', label: 'ماده', icon: 'sex_female' },
+  { value: 'male', label: t('sex_male'), icon: 'sex_male' },
+  { value: 'female', label: t('sex_female'), icon: 'sex_female' },
   { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
 ];
 

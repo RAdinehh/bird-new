@@ -299,7 +299,7 @@ export default function PaymentsSection({
                           {p.method === 'check' && (
                             <>
                               <Grid2>
-                                <Field label={t('check_number')} error={showError?.('payments.' + idx + '.checkNo')} onTouch={() => markTouched?.('payments.' + idx + '.checkNo')}><Input placeholder="شماره" value={p.checkNo} onChange={e => updatePayment(p.id, { checkNo: e.target.value })} dir="ltr" /></Field>
+                                <Field label={t('check_number')} error={showError?.('payments.' + idx + '.checkNo')} onTouch={() => markTouched?.('payments.' + idx + '.checkNo')}><Input placeholder={t('label_number')} value={p.checkNo} onChange={e => updatePayment(p.id, { checkNo: e.target.value })} dir="ltr" /></Field>
                                 <Field label={t('bank')} error={showError?.('payments.' + idx + '.bank')} onTouch={() => markTouched?.('payments.' + idx + '.bank')}><Input placeholder={t('bank')} value={p.bank} onChange={e => updatePayment(p.id, { bank: e.target.value })} /></Field>
                               </Grid2>
                               <Grid2>

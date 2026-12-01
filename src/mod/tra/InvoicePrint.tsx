@@ -30,8 +30,8 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
 
   const catLabel = (() => {
     const list = isSale
-      ? [['chick','جوجه'],['egg',t('table_egg')],['fertile_egg',t('fertile_egg')],['adult',t('adult_bird')],['manure',t('manure')],['feed','دان'],['equipment','وسایل'],['broken',t('broken_egg')],['other',t('label_other')]]
-      : [['egg',t('fertile_egg')],['chick',t('chick')],['adult',t('adult_bird')],['feed','دان'],['medicine','دارو'],['equipment',t('equipment')],['other',t('label_other')]];
+      ? [['chick','جوجه'],['egg',t('table_egg')],['fertile_egg',t('fertile_egg')],['adult',t('adult_bird')],['manure',t('manure')],['feed',t('feed_grain')],['equipment','وسایل'],['broken',t('broken_egg')],['other',t('label_other')]]
+      : [['egg',t('fertile_egg')],['chick',t('chick')],['adult',t('adult_bird')],['feed',t('feed_grain')],['medicine','دارو'],['equipment',t('equipment')],['other',t('label_other')]];
     return (list.find(x => x[0] === invoice.category) || ['', invoice.category])[1];
   })();
 

@@ -185,8 +185,8 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
                   {cell('تعداد فعلی', `${fmtInt(targetItem.count)} پرنده`)}
                   {cell('سن فعلی', `${fmtInt(Math.round(targetItem.ageDays || 0))} روز`)}
                   {target?.mergedInfo?.avgAgeDays != null && cell('سن میانگین وزنی', `${fmtInt(Math.round(target.mergedInfo.avgAgeDays))} روز`)}
-                  {cell('نر', fmtInt(targetItem.maleCount))}
-                  {cell('ماده', fmtInt(targetItem.femaleCount))}
+                  {cell(t('sex_male'), fmtInt(targetItem.maleCount))}
+                  {cell(t('sex_female'), fmtInt(targetItem.femaleCount))}
                   {cell(t('status_unknown'), fmtInt(targetItem.unknownCount))}
                   {mergeDate && cell('تاریخ ادغام', fmt.date(mergeDate))}
                 </div>
@@ -247,8 +247,8 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
                         {cell('سن', `${fmtInt(Math.round(src.ageDays || 0))} روز`)}
                         {cell('اولیه', fmtInt(src.initialCount))}
                         {cell(t('status_unknown'), fmtInt(src.unknownCount))}
-                        {cell('نر', fmtInt(src.maleCount))}
-                        {cell('ماده', fmtInt(src.femaleCount))}
+                        {cell(t('sex_male'), fmtInt(src.maleCount))}
+                        {cell(t('sex_female'), fmtInt(src.femaleCount))}
                         <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', paddingTop: 4 }}>
                           <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', background: 'var(--bg)', border: '1px solid var(--border)', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>{genderStatus}</span>
                         </div>

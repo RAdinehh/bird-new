@@ -166,8 +166,8 @@ export function getArcLogsConfig(ctx: {
         key: 'hasDeaths', label: t('mortality'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (r: ArchiveRecord) => {
           const deaths = r.log?.deaths || [];

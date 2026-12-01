@@ -100,7 +100,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             onChange={v => setForm({ ...form, hallId: v, zoneId: '' })}
           />
         </Field>
-        <Field label="بخش">
+        <Field label={t('hall_section')}>
           <SmartSelect
             value={form.zoneId}
             disabled={!form.hallId}
@@ -118,10 +118,10 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> جنسیت از نتیجه هچ</span> — در صورت نیاز اصلاح کنید
           </div>
           <Grid2>
-            <Field label="نر">
+            <Field label={t('sex_male')}>
               <Input type="text" inputMode="numeric" placeholder="۰" value={form.maleCount ?? ''} onChange={e => setForm({ ...form, maleCount: e.target.value })} />
             </Field>
-            <Field label="ماده">
+            <Field label={t('sex_female')}>
               <Input type="text" inputMode="numeric" placeholder="۰" value={form.femaleCount ?? ''} onChange={e => setForm({ ...form, femaleCount: e.target.value })} />
             </Field>
           </Grid2>
@@ -140,7 +140,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
             <Field label="قیمت هر تخم">
               <Input type="text" inputMode="numeric" dir="ltr" placeholder="۰" value={form.unitPrice ?? ''} onChange={e => setForm({ ...form, unitPrice: e.target.value })} />
             </Field>
-            <Field label="هزینه حمل">
+            <Field label={t('flock_shipping_cost')}>
               <Input type="text" inputMode="numeric" dir="ltr" placeholder="۰" value={form.shippingCost ?? ''} onChange={e => setForm({ ...form, shippingCost: e.target.value })} />
             </Field>
           </Grid2>

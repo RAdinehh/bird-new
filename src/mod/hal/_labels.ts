@@ -33,7 +33,7 @@ export const KIND_LABELS: Record<EquipmentKind, { name: string; icon: string }> 
 };
 
 export const STATUS_LABELS: Record<EquipmentStatus, { name: string; icon: string; tone: string }> = {
-  active:      { name: 'سالم',         icon: 'equip_healthy', tone: 'accent' },
+  active:      { name: t('status_healthy'),         icon: 'equip_healthy', tone: 'accent' },
   broken:      { name: 'خراب',          icon: 'equip_broken', tone: 'danger' },
   maintenance: { name: 'نیاز به سرویس', icon: 'equip_service', tone: 'warn' },
   repairing:   { name: 'در حال تعمیر',  icon: 'equip_repairing', tone: 'warn' },
@@ -46,7 +46,7 @@ export const UNIT_LABELS_EQ: Record<EquipmentUnit, string> = {
   kg: t('unit_kg'),
   m2: 'متر مربع',
   m: 'متر',
-  L: 'لیتر',
+  L: t('unit_liter'),
 };
 
 export const EQUIP_LABELS: Record<string, { name: string; icon: string }> = {

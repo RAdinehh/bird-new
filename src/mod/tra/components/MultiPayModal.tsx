@@ -264,7 +264,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
               <input
                 value={checkNo}
                 onChange={e => setCheckNo(e.target.value)}
-                placeholder="شماره"
+                placeholder={t('label_number')}
                 style={{
                   width: '100%', padding: '10px 12px',
                   background: 'var(--input-bg)', border: '1px solid var(--border)',

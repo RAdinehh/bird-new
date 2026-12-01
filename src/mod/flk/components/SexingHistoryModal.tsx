@@ -68,7 +68,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
     const map = new Map<string, typeof eventsWithMeta>();
     const order: string[] = [];
     for (const item of eventsWithMeta) {
-      const key = item.ev.date === today ? 'امروز' : (item.ev.date || t('status_unknown'));
+      const key = item.ev.date === today ? t('label_today') : (item.ev.date || t('status_unknown'));
       if (!map.has(key)) { map.set(key, []); order.push(key); }
       map.get(key)!.push(item);
     }
@@ -153,7 +153,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                         textAlign: 'center',
                       }}>
                         <div>
-                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>نر</div>
+                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>{t('sex_male')}</div>
                           <div style={{ fontWeight: 700, fontSize: 'var(--fs-base)', color: deltaTone(dM) }}>
                             {fmt(ev.male)}
                             {dM !== 0 && (
@@ -164,7 +164,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                           </div>
                         </div>
                         <div>
-                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>ماده</div>
+                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>{t('sex_female')}</div>
                           <div style={{ fontWeight: 700, fontSize: 'var(--fs-base)', color: deltaTone(dF) }}>
                             {fmt(ev.female)}
                             {dF !== 0 && (

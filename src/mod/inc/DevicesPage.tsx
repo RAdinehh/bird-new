@@ -219,7 +219,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
   const removeMaintenance = async (deviceId: string, logId: string) => {
     const dev = devices.find(d => d.id === deviceId);
     if (!dev) return;
-    if (!await showConfirmAsync('تأیید', 'حذف این رکورد تعمیر؟', { danger: true })) return;
+    if (!await showConfirmAsync(t('action_confirm'), 'حذف این رکورد تعمیر؟', { danger: true })) return;
     const logs = ((dev as any).maintenanceLogs || []).filter((l: any) => l.id !== logId);
     updateDevice(deviceId, { maintenanceLogs: logs } as any);
   };

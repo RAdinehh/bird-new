@@ -147,13 +147,13 @@ export default function BirdCard({
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
  <StatRow label="کل نژاد"value={fmt.count(aggregate.total)} />
  {aggregate.nativeCount >0 && (
- <StatRow label="بومی"value={fmt.count(aggregate.nativeCount)} />
+ <StatRow label={t('breed_native')}value={fmt.count(aggregate.nativeCount)} />
  )}
  {aggregate.industrialCount >0 && (
  <StatRow label="صنعتی"value={fmt.count(aggregate.industrialCount)} />
  )}
  {aggregate.fancyCount >0 && (
- <StatRow label="تزئینی"value={fmt.count(aggregate.fancyCount)} />
+ <StatRow label={t('breed_ornamental')}value={fmt.count(aggregate.fancyCount)} />
  )}
  {aggregate.fcrMin != null && aggregate.fcrMax != null && (
  <StatRow

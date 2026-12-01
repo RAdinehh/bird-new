@@ -25,7 +25,7 @@ import type { HealthRoute } from '../../../shr/calc/types';
 function getDoseUnit(u: string | undefined): string {
   if (!u) return 'ml';
   const lu = u.toLowerCase();
-  if (lu === 'vial') return 'دوز';
+  if (lu === 'vial') return t('unit_dose');
   if (lu === 'ml' || lu === 'l') return 'ml';
   if (lu === 'g' || lu === 'kg') return 'g';
   return u;
@@ -148,7 +148,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  </Field>
  <FieldHint fieldPath="dlg.deathsCount"value={d.count ?? 0} context={{ currentCount: flockAliveCount }} />
  </div>
- <Field label="علت">
+ <Field label={t('label_reason')}>
  <SmartSelect
  value={d.cause || ''}
  onChange={val =>setForm(f =>({ ...f, deaths: f.deaths.map(x =>x.id === d.id ? { ...x, cause: val } : x) }))}
@@ -164,8 +164,8 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               value={d.sex || 'unknown'}
               onChange={v => setForm(f => ({ ...f, deaths: f.deaths.map(x => x.id === d.id ? { ...x, sex: v as 'male' | 'female' | 'unknown' } : x) }))}
               options={[
-                { value: 'male', label: 'نر', icon: 'sex_male' },
-                { value: 'female', label: 'ماده', icon: 'sex_female' },
+                { value: 'male', label: t('sex_male'), icon: 'sex_male' },
+                { value: 'female', label: t('sex_female'), icon: 'sex_female' },
                 { value: 'unknown', label: t('status_unknown'), icon: 'unknown' },
               ]}
               modalTitle="جنسیت تلفات"
@@ -273,7 +273,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
 
  ) : null;
  const doseField = (
- <Field label={<>دوز <HelpIcon text={"**دوز چیست؟**\nدوز، نسخه یا دستور مصرف دامپزشک است (۵ سی‌سی در ۱ لیتر آب).\n\n**تفاوت با مقدار مصرفی:**\n«مقدار مصرفی» کل مقداری است که از انبار کسر می‌شود (۵۰ سی‌سی)."} /></>}>
+ <Field label={<>{t('unit_dose')} <HelpIcon text={"**دوز چیست؟**\nدوز، نسخه یا دستور مصرف دامپزشک است (۵ سی‌سی در ۱ لیتر آب).\n\n**تفاوت با مقدار مصرفی:**\n«مقدار مصرفی» کل مقداری است که از انبار کسر می‌شود (۵۰ سی‌سی)."} /></>}>
  <Input
  placeholder="۰"
  value={v.dose}
@@ -404,7 +404,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
 
  ) : null;
  const doseField = (
- <Field label={<>دوز <HelpIcon text={"**دوز چیست؟**\nدوز، نسخه یا دستور مصرف دامپزشک است (۵ سی‌سی در ۱ لیتر آب).\n\n**تفاوت با مقدار مصرفی:**\n«مقدار مصرفی» کل مقداری است که از انبار کسر می‌شود (۵۰ سی‌سی)."} /></>}>
+ <Field label={<>{t('unit_dose')} <HelpIcon text={"**دوز چیست؟**\nدوز، نسخه یا دستور مصرف دامپزشک است (۵ سی‌سی در ۱ لیتر آب).\n\n**تفاوت با مقدار مصرفی:**\n«مقدار مصرفی» کل مقداری است که از انبار کسر می‌شود (۵۰ سی‌سی)."} /></>}>
  <Input
  placeholder="۰"
  value={m.dose}
@@ -470,7 +470,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               }
               first={true}
             >
-              <SummaryRow label="علت" value={deathCauses || t('status_unknown')} />
+              <SummaryRow label={t('label_reason')} value={deathCauses || t('status_unknown')} />
             </SummarySection>
           )}
 

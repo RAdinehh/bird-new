@@ -273,7 +273,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
                   <LineChart data={trend.days.map(d => ({ label: shortDate(d.date), value: d.healthy }))} color="var(--accent)" height={150} />
                 )}
                 {chartType === 'dual' && (
-                  <DualBarChart data={trend.days.map(d => ({ label: shortDate(d.date), a: d.healthy, b: d.broken }))} colorA="var(--accent)" colorB="var(--warn)" labelA="سالم" labelB="شکسته" height={150} />
+                  <DualBarChart data={trend.days.map(d => ({ label: shortDate(d.date), a: d.healthy, b: d.broken }))} colorA="var(--accent)" colorB="var(--warn)" labelA={t('status_healthy')} labelB="شکسته" height={150} />
                 )}
                 {chartType === 'pie' && (
                   <div style={{ display: 'flex', justifyContent: 'center', padding: '8px 0' }}>
@@ -316,7 +316,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
                       </div>
                       <div style={{ textAlign: 'left' }}>
                         <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--accent)' }}>{fmt.count(r.healthy)}</div>
-                        <div style={{ fontSize: '10px', color: 'var(--muted)' }}>سالم{brokenPct > 0 ? ` • ${fmt.num(brokenPct)}٪ شکسته` : ''}</div>
+                        <div style={{ fontSize: '10px', color: 'var(--muted)' }}>{t('status_healthy')}{brokenPct > 0 ? ` • ${fmt.num(brokenPct)}٪ شکسته` : ''}</div>
                       </div>
                     </div>
                   );

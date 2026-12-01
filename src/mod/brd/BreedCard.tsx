@@ -53,8 +53,8 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n.includes('لاری') || k.includes('lari')) return 'breed_lari';
     if (n.includes('وایندوت') || k.includes('wyandotte')) return 'breed_wyandotte';
   if (n.includes('پلیموت') || k.includes('plymouth')) return 'breed_plymouth_rock';
-  if (k.includes('duck-native') || (n.includes('اردک') && n.includes('بومی'))) return 'breed_duck_native';
-  if (k.includes('turkey-native') || (n.includes('بوقلمون') && n.includes('بومی'))) return 'breed_beauty_t';
+  if (k.includes('duck-native') || (n.includes(t('duck')) && n.includes(t('breed_native')))) return 'breed_duck_native';
+  if (k.includes('turkey-native') || (n.includes(t('turkey')) && n.includes(t('breed_native')))) return 'breed_beauty_t';
   if (k.includes('swan-goose-white-chinese') || n.includes('سفید چینی')) return 'breed_swan_goose_white_chinese';
   if (k.includes('swan-goose-native')) return 'breed_swan_goose_native';
   if (n.includes('استرالوپ') || k.includes('australorp')) return 'breed_australorp';
@@ -69,7 +69,7 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n.includes('گوشتی ایران') || k.includes('iran-broiler')) return 'breed_iran_broiler';
   if (n.includes('لوهمن') || k.includes('lohmann')) return 'breed_lohmann';
   if (n.includes('بوونز') || k.includes('bovan')) return 'breed_bovan';
-  if (n.includes('راس') || k.includes('ross')) return 'breed_ross_308';
+  if (n.includes(t('unit_head')) || k.includes('ross')) return 'breed_ross_308';
   if (n.includes('کاب') || k.includes('cobb')) return 'breed_cobb500';
   if (n.includes('مسکووی') || k.includes('muscovy')) return 'breed_muscovy';
   if (n.includes('پکنی') || k.includes('pekin')) return 'breed_duck_pekin';
@@ -80,14 +80,14 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n.includes('تولوز') || k.includes('toulouse')) return 'breed_goose_toulouse';
   if (n.includes('آفریقایی') || k.includes('african')) return 'breed_swan_goose_african';
   if (n.includes('غاز اوکراینی') || (n.includes('اوکراینی') && speciesKey === 'goose')) return 'breed_goose_ukrainian';
-  if (k.includes('goose-native') || ((n.includes('بومی') || n.includes('محلی')) && speciesKey === 'goose')) return 'breed_goose_native';
+  if (k.includes('goose-native') || ((n.includes(t('breed_native')) || n.includes('محلی')) && speciesKey === 'goose')) return 'breed_goose_native';
   if (n.includes('بیوتی') || k.includes('beauty')) return 'breed_turkey_white';
   if (n.includes('برنز') || k.includes('bronze')) return 'breed_turkey_bronze';
   if (n.includes('بوربون') || k.includes('bourbon')) return 'breed_turkey_bourbon';
   if (n.includes('بلدرچین گوشتی') || k.includes('meat-quail')) return 'breed_quail_broiler';
   if (n.includes('بلدرچین تخم') || k.includes('layer-quail')) return 'breed_quail_layer';
   if (n.includes('بلدرچین مادر') || k.includes('breeder-quail')) return 'breed_quail_english_white';
-    if (speciesKey === 'pigeon' || n.includes('کبوتر')) return 'pigeon';
+    if (speciesKey === 'pigeon' || n.includes(t('pigeon'))) return 'pigeon';
   if (speciesKey === 'swan_goose') return 'swan_goose';
   if (speciesKey === 'duck') return 'duck';
   if (speciesKey === 'goose') return 'goose';

@@ -39,7 +39,7 @@ export const useDialog = create<DialogState>((set) => ({
 /* ============ توابع کمکی ============ */
 
 export function showAlert(message: string, title = '') {
-  useDialog.getState().show({ type: 'alert', title, message, confirmText: 'تأیید' });
+  useDialog.getState().show({ type: 'alert', title, message, confirmText: t('action_confirm') });
 }
 
 export function showSuccess(message: string, title = 'انجام شد') {
@@ -64,7 +64,7 @@ export function showConfirm(
     type: options?.danger ? 'danger' : 'confirm',
     title,
     message,
-    confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : 'تأیید'),
+    confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : t('action_confirm')),
     cancelText: options?.cancelText || t('action_cancel'),
     onConfirm
   });
@@ -92,7 +92,7 @@ export function showPromptAsync(
       type: options.danger ? 'danger' : 'confirm',
       title,
       message,
-      confirmText: options.confirmText || (options.danger ? 'حذف کن' : 'تأیید'),
+      confirmText: options.confirmText || (options.danger ? 'حذف کن' : t('action_confirm')),
       cancelText: options.cancelText || t('action_cancel'),
       input: {
         label: options.label,
@@ -119,7 +119,7 @@ export function showConfirmAsync(
       type: options?.danger ? 'danger' : 'confirm',
       title,
       message,
-      confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : 'تأیید'),
+      confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : t('action_confirm')),
       cancelText: options?.cancelText || t('action_cancel'),
       onConfirm: () => resolve(true),
       onCancel: () => resolve(false)

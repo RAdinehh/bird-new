@@ -64,7 +64,7 @@ export default function FormModal(props: FormModalProps) {
           <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
         </Field>
         <Field label="ساعت ورود" required>
-          <TimePicker value={form.entryTime} onChange={v => setForm({ ...form, entryTime: v })} placeholder="انتخاب ساعت" />
+          <TimePicker value={form.entryTime} onChange={v => setForm({ ...form, entryTime: v })} placeholder={t('label_select_time')} />
         </Field>
       </Grid2>
 

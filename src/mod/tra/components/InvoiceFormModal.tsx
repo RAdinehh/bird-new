@@ -441,10 +441,10 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           const unitDef = uom.units.find((u: UOMUnit) => u.value === currentUnit);
                           const needsWeight = !!(unitDef && unitDef.factor === null);
                           const weightLabel = currentUnit === 'pack'
-                            ? `وزن/حجم هر بسته (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : t('unit_gram')})`
+                            ? `وزن/حجم هر بسته (${uom.baseUnit === 'ml' ? t('unit_ml') : uom.baseUnit === 'dose' ? t('unit_dose') : t('unit_gram')})`
                             : currentUnit === 'vial'
                             ? `تعداد دوز هر ویال`
-                            : `مقدار هر واحد (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'kg' ? t('unit_kg') : t('label_unit')})`;
+                            : `مقدار هر واحد (${uom.baseUnit === 'ml' ? t('unit_ml') : uom.baseUnit === 'dose' ? t('unit_dose') : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'kg' ? t('unit_kg') : t('label_unit')})`;
 
                           const currentUnitDef = uom.units.find((u: UOMUnit) => u.value === currentUnit);
                           const currentUnitLabel = currentUnitDef?.label || t('label_unit');
@@ -464,7 +464,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           const priceRatio = resolveItemPriceFactor(cat, currentUnit, it.unitWeight, effectivePriceUnit, it.liveWeight, it.quantity);
                           const baseQty = (it.quantity || 0) * factor;
                           const liveTotal = Math.round((it.quantity || 0) * priceRatio * (it.unitPrice || 0));
-                          const baseUnitLabel = uom.baseUnit === 'kg' ? t('unit_kg') : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : t('label_unit');
+                          const baseUnitLabel = uom.baseUnit === 'kg' ? t('unit_kg') : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'ml' ? t('unit_ml') : uom.baseUnit === 'dose' ? t('unit_dose') : t('label_unit');
 
                           const showPriceUnit = !hidePriceUnit && priceUnitOptions.length > 1;
                           const showShipping = !otherCfg || otherCfg.showShipping;
@@ -484,7 +484,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
 
                           const healthyField = (cat === 'chick' || cat === 'adult') && isPurchase ? (
                             <Field label="تعداد سالم" error={showError(`items.${idx}.healthyCount`)} onTouch={() => markTouched(`items.${idx}.healthyCount`)}>
-                              <NumField placeholder="سالم" unit={t('bird')} value={it.healthyCount != null && it.healthyCount > 0 ? fmt.code(String(it.healthyCount)) : ''} onChange={e => { const v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || 0; const clamped = v > 0 ? Math.min(v, it.quantity || 0) : null; updateItem(it.id, { healthyCount: clamped }); }} min={0} />
+                              <NumField placeholder={t('status_healthy')} unit={t('bird')} value={it.healthyCount != null && it.healthyCount > 0 ? fmt.code(String(it.healthyCount)) : ''} onChange={e => { const v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || 0; const clamped = v > 0 ? Math.min(v, it.quantity || 0) : null; updateItem(it.id, { healthyCount: clamped }); }} min={0} />
                             </Field>
                           ) : null;
 
@@ -513,7 +513,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
 
                           const unitPriceField = (
                             <Field label={`قیمت هر ${activePriceUnitLabel}`} required error={showError(`items.${idx}.unitPrice`)} onTouch={() => markTouched(`items.${idx}.unitPrice`)}>
-                              <MoneyField placeholder="قیمت" value={it.unitPrice > 0 ? fmt.code(String(it.unitPrice)) : ''} onChange={e => {
+                              <MoneyField placeholder={t('label_price')} value={it.unitPrice > 0 ? fmt.code(String(it.unitPrice)) : ''} onChange={e => {
                                 let val = parseFloat(toEn(e.target.value).replace('٫', '.')) || 0;
                                 if (maxPrice && val > maxPrice) val = maxPrice;
                                 if (val < 0) val = 0;
@@ -536,7 +536,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           );
 
                           const shippingField = (
-                            <Field label="هزینه حمل" error={showError(`items.${idx}.shipping`)} onTouch={() => markTouched(`items.${idx}.shipping`)}>
+                            <Field label={t('flock_shipping_cost')} error={showError(`items.${idx}.shipping`)} onTouch={() => markTouched(`items.${idx}.shipping`)}>
                               <MoneyField placeholder="هزینه" value={it.shipping && it.shipping > 0 ? fmt.code(String(it.shipping)) : ''} onChange={e => updateItem(it.id, { shipping: parseFloat(toEn(e.target.value).replace('٫', '.')) || 0 })} min={0} />
                             </Field>
                           );
@@ -561,7 +561,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                             return (
                               <div style={{ display: (it.quantity || 0) > 0 ? 'contents' : 'none' }}>
                                 <Grid3>
-                                  <Field label="نر" hint={sf ? `موجود: ${fmt.int(sf.maleCount ?? 0)}` : undefined} error={showError(`items.${idx}.maleCount`)} onTouch={() => markTouched(`items.${idx}.maleCount`)}>
+                                  <Field label={t('sex_male')} hint={sf ? `موجود: ${fmt.int(sf.maleCount ?? 0)}` : undefined} error={showError(`items.${idx}.maleCount`)} onTouch={() => markTouched(`items.${idx}.maleCount`)}>
                                     <NumField placeholder="۰" value={it.maleCount != null && it.maleCount > 0 ? fmt.code(String(it.maleCount)) : ''} onChange={e => {
                                       let v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || null;
                                       if (v !== null && v < 0) v = 0;
@@ -576,7 +576,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                                       updateItem(it.id, patch);
                                     }} min={0} max={it.quantity || undefined} />
                                   </Field>
-                                  <Field label="ماده" hint={sf ? `موجود: ${fmt.int(sf.femaleCount ?? 0)}` : undefined} error={showError(`items.${idx}.femaleCount`)} onTouch={() => markTouched(`items.${idx}.femaleCount`)}>
+                                  <Field label={t('sex_female')} hint={sf ? `موجود: ${fmt.int(sf.femaleCount ?? 0)}` : undefined} error={showError(`items.${idx}.femaleCount`)} onTouch={() => markTouched(`items.${idx}.femaleCount`)}>
                                     <NumField placeholder="۰" value={it.femaleCount != null && it.femaleCount > 0 ? fmt.code(String(it.femaleCount)) : ''} onChange={e => {
                                       let v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || null;
                                       if (v !== null && v < 0) v = 0;

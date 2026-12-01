@@ -226,7 +226,7 @@ export default function TodayCard({
                     icon="climate"
                     label="دمای سالن"
                     value={tempToday}
-                    unit={tempToday > 0 ? '°C' : 'ثبت نشده'}
+                    unit={tempToday > 0 ? '°C' : t('not_recorded')}
                     color={tempToday > 26 || (tempToday > 0 && tempToday < 18) ? 'warn' : 'info'}
                     noFormat
                     onClick={() => nav('/dlg')}
@@ -260,14 +260,14 @@ export default function TodayCard({
               icon="water"
               label="آب مصرفی"
               value={waterToday}
-              unit="لیتر"
+              unit={t('unit_liter')}
               color="info"
               onClick={() => nav('/dlg')}
             />
             <KpiCard
               icon="humidity" label="رطوبت سالن"
               value={humidToday}
-              unit={humidToday > 0 ? '٪' : 'ثبت نشده'}
+              unit={humidToday > 0 ? '٪' : t('not_recorded')}
               color={humidToday > 70 ? 'warn' : 'info'}
               noFormat
               onClick={() => nav('/dlg')}

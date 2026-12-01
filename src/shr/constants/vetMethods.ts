@@ -1,8 +1,9 @@
+import { t } from '../domain/dictionary';
 /** constants/vetMethods.ts — منبع یکتای روش‌های مصرف دامپزشکی (طیور) */
 
 export const VET_METHOD_LABEL: Record<string, string> = {
-  water: 'آشامیدنی',
-  drinking_water: 'آشامیدنی',
+  water: t('vaccine_drinking'),
+  drinking_water: t('vaccine_drinking'),
   oral: 'خوراکی',
   injection: 'تزریقی',
   injectable: 'تزریقی',
@@ -16,7 +17,7 @@ export const VET_METHOD_LABEL: Record<string, string> = {
 
 /** لیست کامل برای Select/SmartSelect */
 export const VET_METHOD_OPTIONS = [
-  { value: 'water', label: 'آشامیدنی', icon: 'water' },
+  { value: 'water', label: t('vaccine_drinking'), icon: 'water' },
   { value: 'oral', label: 'خوراکی', icon: 'meds' },
   { value: 'injection', label: 'تزریقی', icon: 'vet_injection' },
   { value: 'feed', label: 'در دان', icon: 'feed' },

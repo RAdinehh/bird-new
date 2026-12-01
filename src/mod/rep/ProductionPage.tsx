@@ -167,7 +167,7 @@ export default function ProductionPage() {
       ) : null}
           <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
-          const headers = ['ماه', 'تخم سالم', 'دان (kg)', t('mortality')];
+          const headers = [t('label_month'), 'تخم سالم', 'دان (kg)', t('mortality')];
           const rows = months.map(m => {
             const e = eggsInMonth(productions, m);
             const fd = feedInMonth(logs, m);

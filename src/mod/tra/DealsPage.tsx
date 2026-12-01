@@ -94,7 +94,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
           available: computeGoodsCap(g, form.id || 'new', deals, Number(h.hatched || 0), form.id ? undefined : form.goods),
           label: t('hatch') + h.date,
           rows: [
-            ['تاریخ هچ', getGlobalFormat().date(h.date)],
+            [t('flock_hatch_date'), getGlobalFormat().date(h.date)],
             ['هچ موفق', `${getGlobalFormat().count(h.hatched || 0)} جوجه`],
             ['نطفه‌داری نشده', getGlobalFormat().count(h.unhatched || 0)],
           ] as Array<[string, string]>,
@@ -193,7 +193,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       for (const it of arr) {
         try { addDeal(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -796,7 +796,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         <Grid2>
           <Field label="شماره قرارداد" error={showError?.('dealNumber')} onTouch={() => markTouched?.('dealNumber')}>
-            <Input placeholder="شماره" value={form.dealNumber} onChange={e => setForm({...form, dealNumber: e.target.value})} />
+            <Input placeholder={t('label_number')} value={form.dealNumber} onChange={e => setForm({...form, dealNumber: e.target.value})} />
           </Field>
           <Field label="نوع معامله" required help={HELP.tra.deal.type} error={showError?.('type')} onTouch={() => markTouched?.('type')}>
             <Select value={form.type} onChange={e => {
@@ -838,10 +838,10 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         <Grid2>
           <Field label="تاریخ شروع" error={showError?.('startDate')} onTouch={() => markTouched?.('startDate')}>
-            <DatePicker value={form.startDate} onChange={v => setForm({...form, startDate: v})} placeholder="از تاریخ" />
+            <DatePicker value={form.startDate} onChange={v => setForm({...form, startDate: v})} placeholder={t('label_date_from')} />
           </Field>
           <Field label="تاریخ پایان" error={showError?.('endDate')} onTouch={() => markTouched?.('endDate')}>
-            <DatePicker value={form.endDate} onChange={v => setForm({...form, endDate: v})} placeholder="تا تاریخ" />
+            <DatePicker value={form.endDate} onChange={v => setForm({...form, endDate: v})} placeholder={t('label_date_to')} />
           </Field>
         </Grid2>
 
@@ -925,7 +925,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         {form.status === 'cancelled' && (
           <Field label="دلیل لغو" required error={showError?.('cancelReason')} onTouch={() => markTouched?.('cancelReason')}>
-            <Textarea placeholder="علت" value={form.cancelReason} onChange={e => setForm({...form, cancelReason: e.target.value})} />
+            <Textarea placeholder={t('label_reason')} value={form.cancelReason} onChange={e => setForm({...form, cancelReason: e.target.value})} />
           </Field>
         )}
 
@@ -1008,7 +1008,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 </Field>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {(g.source || 'flock') === 'flock' && (
-                  <Field label="گله مبدأ" required hint={g.existingFlockId ? (() => {
+                  <Field label={t('flock_source')} required hint={g.existingFlockId ? (() => {
                     const f = flocks.find(x => x.id === g.existingFlockId);
                     if (!f) return undefined;
                     const age = getAgeDays(f);
@@ -1075,7 +1075,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               </Grid2>
             )}
             {g.category === 'adult' && (
-              <Field label="گله مبدأ" required>
+              <Field label={t('flock_source')} required>
                 <SmartSelect
                       value={g.existingFlockId || ''}
                       placeholder={t('label_select_placeholder')}
@@ -1138,7 +1138,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               });
               const noItems = filteredItems.length === 0;
               const noStock = !noItems && !filteredItems.some((it: any) => Number(it.currentStock) > 0);
-              const catLabelMap: Record<string, string> = { feed: 'دان', medicine: 'دارو/واکسن', equipment: t('equipment'), other: 'کالای انباری' };
+              const catLabelMap: Record<string, string> = { feed: t('feed_grain'), medicine: 'دارو/واکسن', equipment: t('equipment'), other: 'کالای انباری' };
               const catName = catLabelMap[g.category || 'other'] || 'کالا';
               const showEmptyWarning = noItems && g.category !== 'other';
               return (
@@ -1260,7 +1260,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   <DatePicker value={dv.date} onChange={v => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, date: v } : x) }))} autoToday />
                 </Field>
                 <Field label="ساعت" hint="برای تمایز چند تحویل هم‌روز" error={showError?.(`deliveries.${di}.time`)} onTouch={() => markTouched?.(`deliveries.${di}.time`)}>
-                  <TimePicker placeholder="انتخاب ساعت" value={dv.time || ''} onChange={v => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, time: v } : x) }))} />
+                  <TimePicker placeholder={t('label_select_time')} value={dv.time || ''} onChange={v => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, time: v } : x) }))} />
                 </Field>
               </Grid2>
               <Grid2>
@@ -1492,7 +1492,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   <>
                     <Grid2>
                       <Field label={t('check_number')} required error={showError?.(`payments.${pi}.checkNo`)} onTouch={() => markTouched?.(`payments.${pi}.checkNo`)}>
-                        <Input value={p.checkNo || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, checkNo: e.target.value } : x) }))} placeholder="شماره" />
+                        <Input value={p.checkNo || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, checkNo: e.target.value } : x) }))} placeholder={t('label_number')} />
                       </Field>
                       <Field label={t('bank')}>
                         <Input value={p.bank || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, bank: e.target.value } : x) }))} placeholder={t('bank')} />
@@ -1556,7 +1556,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flex: 1 }}>
                         <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>تحویل {fmt.count(pg.delivered)}</span>
                         <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>{t('sale')} {fmt.count(pg.sold)}</span>
-                        <span style={{ fontWeight: 700, fontSize: 'var(--fs-xs)', color: pg.inHand < 0 ? 'var(--danger)' : 'var(--accent)' }}>مانده {fmt.count(pg.inHand)}</span>
+                        <span style={{ fontWeight: 700, fontSize: 'var(--fs-xs)', color: pg.inHand < 0 ? 'var(--danger)' : 'var(--accent)' }}>{t('label_remaining')} {fmt.count(pg.inHand)}</span>
                       </div>
                     </div>
                   );

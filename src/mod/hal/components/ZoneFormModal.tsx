@@ -95,7 +95,7 @@ export default function ZoneFormModal({
           />
         </Field>
         <Field
-          label="ظرفیت"
+          label={t('hall_capacity')}
           error={vErrors.capacity || crossError || undefined}
           hint={
             hallCap != null

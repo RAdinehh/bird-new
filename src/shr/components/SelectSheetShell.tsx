@@ -393,7 +393,7 @@ export function SheetGroup({ title, icon, count, children }: GroupProps) {
             fontSize: 'var(--fs-xs, 11px)', fontWeight: 600,
             color: 'var(--muted)',
           }}>
-            {getGlobalFormat().count(count)} مورد
+            {getGlobalFormat().count(count)} {t('label_item_count')}
           </span>
         )}
       </div>

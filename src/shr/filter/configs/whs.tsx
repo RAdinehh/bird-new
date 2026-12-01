@@ -59,7 +59,7 @@ export function getWhsItemsConfig(ctx: { suppliers: Person[] }): FilterConfig<It
         },
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Item, b: Item) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -124,7 +124,7 @@ export function getWhsMovesConfig(ctx: { items: Item[] }): FilterConfig<Movement
         compare: (a: Movement, b: Movement) => (a.quantity || 0) - (b.quantity || 0),
       },
       {
-        key: 'unitPrice', label: 'قیمت واحد', icon: <IconDollar size={18} />,
+        key: 'unitPrice', label: t('label_unit_price'), icon: <IconDollar size={18} />,
         hint: 'قیمت هر واحد',
         compare: (a: Movement, b: Movement) => (a.unitPrice || 0) - (b.unitPrice || 0),
       },

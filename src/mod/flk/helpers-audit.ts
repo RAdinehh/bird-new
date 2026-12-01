@@ -98,7 +98,7 @@ export function eventsToCSV(events: FlockEvent[] | undefined): string {
       e.sex || '',
       e.reason || '',
       e.notes || '',
-      e.revoked ? 'بله' : 'خیر',
+      e.revoked ? t('label_yes') : t('label_no'),
     ]);
   }
   return rows.map(r => r.map(csvCell).join(',')).join('\n');
@@ -213,15 +213,15 @@ const SOURCE_LABEL: Record<string, string> = {
  * header: تاریخ, نوع, مقدار, واحد, جنسیت, روش, یادداشت
  */
 export function consumptionToCSV(events: ConsumptionEvent[] | undefined): string {
-  const header = [t('label_date'), t('label_type'), t('label_amount'), t('label_unit'), 'جنسیت', 'روش', t('label_notes')];
+  const header = [t('label_date'), t('label_type'), t('label_amount'), t('label_unit'), t('label_gender'), 'روش', t('label_notes')];
   const rows: string[][] = [header];
   for (const e of events || []) {
     rows.push([
       e.date || '',
-      e.type === 'feed' ? 'دان' : t('water'),
+      e.type === 'feed' ? t('feed_grain') : t('water'),
       String(e.amount),
       e.unit,
-      e.sex === 'male' ? 'نر' : e.sex === 'female' ? 'ماده' : e.sex === 'mixed' ? 'مخلوط' : '',
+      e.sex === 'male' ? t('sex_male') : e.sex === 'female' ? t('sex_female') : e.sex === 'mixed' ? 'مخلوط' : '',
       SOURCE_LABEL[e.source] || e.source,
       e.notes || '',
     ]);

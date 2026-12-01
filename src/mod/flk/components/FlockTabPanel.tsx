@@ -233,14 +233,14 @@ export default function FlockTabPanel({
       },
       {
         key: 'feed',
-        label: 'دان',
+        label: t('feed_grain'),
         icon: undefined,
         action: async (ids) => {
           const { showPromptAsync } = await import('../../../cor/store/dialog');
           const note = await showPromptAsync(
             'دان گروهی',
             'توضیح دان برای ' + getGlobalFormat().count(ids.length) + ' گله:',
-            { label: 'دان', placeholder: t('label_name'), required: true, confirmText: 'ثبت' }
+            { label: t('feed_grain'), placeholder: t('label_name'), required: true, confirmText: 'ثبت' }
           );
           if (!note?.trim()) return;
           const { useFlk } = await import('../store');

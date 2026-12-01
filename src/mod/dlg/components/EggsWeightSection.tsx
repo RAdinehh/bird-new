@@ -139,14 +139,14 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
  <Field label="وزن (گرم)"error={showError(`weightSamples.${i}.weight`)}>
  <NumField placeholder="۰"value={w.weight} onBlur={() =>markTouched(`weightSamples.${i}.weight`)} onChange={e =>setForm(f =>({ ...f, weightSamples: f.weightSamples.map(x =>x.id === w.id ? { ...x, weight: e.target.value } : x) }))} unit={t('unit_gram')}min={0} />
  </Field>
- <Field label="جنسیت">
+ <Field label={t('label_gender')}>
  <SmartSelect
             value={form.weightGender}
             onChange={v => setForm({ ...form, weightGender: v as any })}
             options={[
               { value: '', label: t('status_unknown'), icon: 'unknown' },
-              { value: 'male', label: 'نر', icon: 'sex_male' },
-              { value: 'female', label: 'ماده', icon: 'sex_female' },
+              { value: 'male', label: t('sex_male'), icon: 'sex_male' },
+              { value: 'female', label: t('sex_female'), icon: 'sex_female' },
               { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
             ]}
             placeholder={t('status_unknown')}

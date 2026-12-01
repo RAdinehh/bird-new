@@ -99,7 +99,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
                     const color = ws.status === 'expired' ? 'var(--danger)' : ws.status === 'expiring' ? 'var(--warn)' : 'var(--text)';
                     return (
                       <span>
-                        گارانتی: <b style={{ color }}>{fmt.count(e.warranty)} ماه</b>
+                        گارانتی: <b style={{ color }}>{fmt.count(e.warranty)} {t('label_month')}</b>
                         {ws.endDate && <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-2xs)' }}> (تا {fmt.date(ws.endDate)}{ws.status === 'expired' ? ' — منقضی' : ws.daysLeft !== null && ws.daysLeft > 0 ? ` — ${fmt.day(ws.daysLeft)} روز مانده` : ''})</span>}
                       </span>
                     );
@@ -124,7 +124,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  ? <EntityLink type="hall"id={hall.id} label={hall.name} />
  : <span style={{ color: 'var(--warn)', fontWeight: 700 }}>در انتظار تخصیص</span>
  } />
- {e.zoneId && <Row l="بخش"v={zoneNames?.get(e.zoneId) || '—'} />}
+ {e.zoneId && <Row l={t('hall_section')}v={zoneNames?.get(e.zoneId) || '—'} />}
  </RowGrid>
  </>
  )}
@@ -135,7 +135,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
  <RowGrid>
  {e.count && <Row l={t('unit_count')}v={`${fmt.count(e.count)} ${getUnitLabel(e.unit)}`} />}
- {e.capacity != null && e.capacity >0 && <Row l="ظرفیت"v={fmt.num(e.capacity)} />}
+ {e.capacity != null && e.capacity >0 && <Row l={t('hall_capacity')}v={fmt.num(e.capacity)} />}
  </RowGrid>
  </>
  )}
@@ -145,8 +145,8 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مالی</div>
  <RowGrid>
- {e.unitPrice && <Row l="قیمت واحد"v={fmt.money(e.unitPrice)} />}
- {e.purchasedAt && <Row l="تاریخ خرید"v={fmt.date(e.purchasedAt)} />}
+ {e.unitPrice && <Row l={t('label_unit_price')}v={fmt.money(e.unitPrice)} />}
+ {e.purchasedAt && <Row l={t('flock_purchase_date')}v={fmt.date(e.purchasedAt)} />}
  {e.warranty && <Row l="گارانتی"v={`${fmt.count(e.warranty)} ماه`} />}
  {value >0 && <Row l="ارزش کل"v={`${fmt.money(value)}`} accent />}
  </RowGrid>

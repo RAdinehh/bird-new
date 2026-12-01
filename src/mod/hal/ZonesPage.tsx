@@ -117,7 +117,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'بخش')
+      toastMsg.deletedBulk(backups.length, t('hall_section'))
     },
     onArchive: async (ids) => {
       const ok = await showConfirmAsync('آرشیو گروهی', `${getGlobalFormat().count(ids.length)} بخش آرشیو شوند؟`, { danger: false });
@@ -125,7 +125,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
       for (const id of ids) {
         try { updateZone(id, { archived: true }); } catch {}
       }
-      toastMsg.archivedBulk(ids.length, 'بخش');
+      toastMsg.archivedBulk(ids.length, t('hall_section'));
       logAction('update', 'hal', 'آرشیو گروهی بخش‌ها: ' + ids.length);
     },
   });
@@ -140,7 +140,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
     try {
       const arr = Array.isArray(item.item) ? item.item : [item.item];
       for (const it of arr) addZone(it);
-      toastMsg.restoredBulk(arr.length, 'بخش')
+      toastMsg.restoredBulk(arr.length, t('hall_section'))
     } catch {
       toastMsg.error('بازگردانی ناموفق')
     }
@@ -272,7 +272,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
     }
     deleteZone(idToDel);
     logAction('delete', 'hal', 'حذف از بخش‌ها');
-    toastMsg.deleted('بخش');
+    toastMsg.deleted(t('hall_section'));
   };
 
   const save = async () => {

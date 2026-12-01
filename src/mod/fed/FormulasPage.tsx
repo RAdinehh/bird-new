@@ -194,7 +194,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
       for (const it of arr) {
         try { addFormula(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -306,16 +306,16 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مواد مغذی</SectionTitle>
  <Grid2>
- <Row l="پروتئین"v={`${fmt.num(n.protein)} ٪`} />
- <Row l="انرژی"v={`${fmt.num(n.energy)} kcal`} />
+ <Row l={t('nutrient_protein')}v={`${fmt.num(n.protein)} ٪`} />
+ <Row l={t('nutrient_energy')}v={`${fmt.num(n.energy)} kcal`} />
  </Grid2>
  <Grid2>
  <Row l={t('calcium')}v={`${fmt.num(n.calcium)} ٪`} />
- <Row l="فسفر"v={`${fmt.num(n.phosphorus)} ٪`} />
+ <Row l={t('nutrient_phosphorus')}v={`${fmt.num(n.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
- <Row l="متیونین"v={`${fmt.num(n.methionine)} ٪`} />
- <Row l="لیزین"v={`${fmt.num(n.lysine)} ٪`} />
+ <Row l={t('nutrient_methionine')}v={`${fmt.num(n.methionine)} ٪`} />
+ <Row l={t('nutrient_lysine')}v={`${fmt.num(n.lysine)} ٪`} />
  </Grid2>
 
  {n.price >0 ? (

@@ -123,8 +123,8 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
     if (!h) return;
     const ok = await showConfirmAsync(t('action_confirm_delete'), 'این هچ حذف شود؟', { danger: true });
     if (!ok) return;
-    if (h.generatedFlockId && await showConfirmAsync('تأیید', 'این هچ یک گله ساخته. گله هم حذف شود؟', { danger: true })) { try { removeFlock(h.generatedFlockId); } catch {} }
-    if (h.generatedInvoiceId && await showConfirmAsync('تأیید', 'این هچ یک فاکتور ساخته. فاکتور هم حذف شود؟', { danger: true })) { try { deleteInvoice(h.generatedInvoiceId); } catch {} }
+    if (h.generatedFlockId && await showConfirmAsync(t('action_confirm'), 'این هچ یک گله ساخته. گله هم حذف شود؟', { danger: true })) { try { removeFlock(h.generatedFlockId); } catch {} }
+    if (h.generatedInvoiceId && await showConfirmAsync(t('action_confirm'), 'این هچ یک فاکتور ساخته. فاکتور هم حذف شود؟', { danger: true })) { try { deleteInvoice(h.generatedInvoiceId); } catch {} }
     deleteHatch(id);
   };
 

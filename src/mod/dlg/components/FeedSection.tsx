@@ -402,7 +402,7 @@ export default function FeedSection({ form, setForm }: Props) {
       <SummaryCard tone="info">
        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)', fontWeight: 700 }}>مجموع آب مصرفی:</span>
-       <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>{fmt.num((int(form.waterFillCount) || 0) * (num(form.waterFillVolume) || 0))} لیتر</span>
+       <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>{fmt.num((int(form.waterFillCount) || 0) * (num(form.waterFillVolume) || 0))} {t('unit_liter')}</span>
      </div>
       </SummaryCard>
      )}
@@ -422,7 +422,7 @@ export default function FeedSection({ form, setForm }: Props) {
       <SummaryCard tone="info">
        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)', fontWeight: 700 }}>مجموع آب مصرفی:</span>
-       <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>{fmt.num(int(form.waterAmount) || 0)} لیتر</span>
+       <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>{fmt.num(int(form.waterAmount) || 0)} {t('unit_liter')}</span>
      </div>
       </SummaryCard>
      )}

@@ -26,8 +26,8 @@ export function getDlgLogsConfig(ctx: {
         key: 'hasDeaths', label: t('mortality'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (l: DailyLog) => (l.deaths && l.deaths.length > 0 && l.deaths.some((d) => (d.count || 0) > 0)) ? 'yes' : 'no',
       },
@@ -35,8 +35,8 @@ export function getDlgLogsConfig(ctx: {
         key: 'hasVaccine', label: t('vaccine'), kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (l: DailyLog) => (l.vaccines && l.vaccines.length > 0) ? 'yes' : 'no',
       },
@@ -44,8 +44,8 @@ export function getDlgLogsConfig(ctx: {
         key: 'hasMed', label: 'دارو', kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (l: DailyLog) => (l.medications && l.medications.length > 0) ? 'yes' : 'no',
       },
@@ -53,8 +53,8 @@ export function getDlgLogsConfig(ctx: {
         key: 'hasWeight', label: 'وزن‌کشی', kind: 'enum',
         icon: <IconChart size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (l: DailyLog) => (l.weightSamples && l.weightSamples.length > 0) ? 'yes' : 'no',
       },

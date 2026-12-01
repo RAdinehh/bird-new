@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { getGlobalFormat } from '../units/useFormat';
 import type { ReactNode } from 'react';
 import type { FilterDef } from './types';
@@ -22,7 +23,7 @@ export function summarizeChip<T>(def: FilterDef<T>, v: any): { text: string; ico
     const [a, b] = v as [number, number];
     return { text: `${a != null ? getGlobalFormat().code(a) : '؟'}–${b != null ? getGlobalFormat().code(b) : '؟'}` };
   }
-  if (def.kind === 'boolean') return { text: v ? 'بله' : 'خیر' };
+  if (def.kind === 'boolean') return { text: v ? t('label_yes') : t('label_no') };
   return { text: getGlobalFormat().code(String(v)) };
 }
 

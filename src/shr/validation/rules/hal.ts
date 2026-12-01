@@ -17,7 +17,7 @@ export function createHallSchema(_ctx: ValidationContext = {}) {
     length: requiredFloatRange('طول', 0.5, 500),
     width: requiredFloatRange('عرض', 0.5, 200),
     height: requiredFloatRange('ارتفاع', 1, 20),
-    capacity: floatRange('ظرفیت', HALL.capacityBirds.min, HALL.capacityBirds.max).nullable().optional(),
+    capacity: floatRange(t('hall_capacity'), HALL.capacityBirds.min, HALL.capacityBirds.max).nullable().optional(),
     targetTemp: floatRange('دمای هدف', TEMP.minRoom, TEMP.maxRoom).nullable().optional(),
     targetHumidity: floatRange('رطوبت هدف', HUMIDITY.min, HUMIDITY.max).nullable().optional(),
     ventilation: floatNonNeg('تهویه', 100000).nullable().optional(),
@@ -38,7 +38,7 @@ export function createHallSchema(_ctx: ValidationContext = {}) {
 export const ZoneSchema = z.object({
   hallId: requiredId(t('hall')),
   name: requiredStr('نام بخش', 2, 50),
-  capacity: optionalFloatRange('ظرفیت', 0, 100000),
+  capacity: optionalFloatRange(t('hall_capacity'), 0, 100000),
   notes: optionalStr(500),
 });
 
@@ -58,11 +58,11 @@ export const EquipmentSchema = z.object({
   // محدوده‌های واقعی صنعت مرغداری
   count: intRange(t('unit_count'), 1, 5_000).nullable().optional(),
   unit: z.enum(['pcs', 'kg', 'm2', 'm', 'L']),
-  unitPrice: floatRange('قیمت واحد', 10_000, 3_000_000_000).nullable().optional(),
-  purchasedAt: persianDateOpt('تاریخ خرید'),
+  unitPrice: floatRange(t('label_unit_price'), 10_000, 3_000_000_000).nullable().optional(),
+  purchasedAt: persianDateOpt(t('flock_purchase_date')),
   warranty: floatRange('گارانتی (ماه)', 0, 60).nullable().optional(),
   // ظرفیت — حداکثر ۱۰ میلیون (برای فن بزرگ یا مخزن)
-  capacity: floatRange('ظرفیت', 1, 100_000).nullable().optional(),
+  capacity: floatRange(t('hall_capacity'), 1, 100_000).nullable().optional(),
   efficiency: floatNonNeg('بازدهی', 10_000).nullable().optional(),
   consumeRate: z.enum(['once', 'per-cycle']).optional(),
   sourceInvoiceId: optionalStr(50),

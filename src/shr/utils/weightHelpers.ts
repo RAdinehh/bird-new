@@ -1,11 +1,12 @@
+import { t } from '../domain/dictionary';
 /** weightHelpers.ts — helperهای نمایش وزن (مشترک بین LogCard و EggsWeightSection) */
 import { getGlobalFormat } from '../units/useFormat';
 
 import { toFa } from './fa';
 
 export const GENDER_LABEL: Record<string, string> = {
-  male: 'نر',
-  female: 'ماده',
+  male: t('sex_male'),
+  female: t('sex_female'),
   mixed: 'مخلوط',
 };
 

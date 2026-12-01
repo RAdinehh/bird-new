@@ -88,8 +88,8 @@ export default function GroupTimeline({ groupId }: Props) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--muted)', paddingBottom: 4 }}>
         <span>قدیمی‌ترین</span>
-        <span>امروز</span>
-        <span>جدیدترین</span>
+        <span>{t('label_today')}</span>
+        <span>{t('label_newest')}</span>
       </div>
 
       <div style={{ position: 'relative', padding: '8px 0' }}>

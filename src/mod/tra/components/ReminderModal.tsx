@@ -29,7 +29,7 @@ const CAT_LABEL: Record<string, string> = {
   egg: t('egg'),
   fertile_egg: t('fertile_egg'),
   broken: t('broken_egg'),
-  feed: 'دان',
+  feed: t('feed_grain'),
   medicine: 'دارو',
   vaccine: t('vaccine'),
   herbal: t('herbal'),
@@ -294,7 +294,7 @@ ${farmName} 🐔`;
         {lastRemindedAt && (() => {
                       const d = daysUntilJalali(lastRemindedAt);
           const ago = d === null ? null : Math.abs(d);
-          const agoLabel = ago === null ? '' : ago === 0 ? 'امروز' : `${fmt.day(ago)} روز پیش`;
+          const agoLabel = ago === null ? '' : ago === 0 ? t('label_today') : `${fmt.day(ago)} روز پیش`;
           return (
             <div style={{
               fontSize: 'var(--fs-xs)',

@@ -77,7 +77,7 @@ export const UNIT_LABELS: Record<string, Record<string, string>> = {
   currency: { rial: 'ریال', toman: t('unit_toman'), usd: 'دلار' },
   temperature: { c: 'سلسیوس °C', f: 'فارنهایت °F' },
   weight: { mg: 'میلی‌گرم', g: t('unit_gram'), kg: t('unit_kg'), ton: 'تن' },
-  volume: { cc: 'سی‌سی', ml: 'میلی‌لیتر', L: 'لیتر', gal: 'گالن' },
+  volume: { cc: 'سی‌سی', ml: t('unit_ml'), L: t('unit_liter'), gal: 'گالن' },
   length: { mm: 'میلی‌متر', cm: 'سانتی‌متر', m: 'متر', km: 'کیلومتر' },
   area: { m2: 'مترمربع', ha: 'هکتار', ft2: 'فوتمربع' },
   time: { s: 'ثانیه', min: 'دقیقه', h: 'ساعت', day: t('unit_day') },

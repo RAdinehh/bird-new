@@ -176,7 +176,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
                   </button>
                   <button type="button" onClick={tryRecovery}
                     style={{ flex: 1, padding: 10, background: 'var(--accent)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700 }}>
-                    تأیید
+                    {t('action_confirm')}
                   </button>
                 </div>
               </>

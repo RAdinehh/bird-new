@@ -325,7 +325,7 @@ export default function ComparisonTable({ orderedCandidates, refCandidate }: Pro
                             color: 'var(--muted)',
                           }}
                         >
-                          ثبت نشده
+                          {t('not_recorded')}
                         </td>
                       );
                     }

@@ -96,7 +96,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 6000);
       }
-      toastMsg.deletedBulk(backups.length, 'مورد');
+      toastMsg.deletedBulk(backups.length, t('label_item_count'));
     },
   });
 

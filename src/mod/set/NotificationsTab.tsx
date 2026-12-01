@@ -74,14 +74,14 @@ export default function NotificationsTab() {
                 <TimePicker
                   value={qh.from}
                   onChange={v => s.updateSection('quietHours', { from: v })}
-                  placeholder="انتخاب ساعت"
+                  placeholder={t('label_select_time')}
                 />
               </Field>
               <Field label="تا ساعت">
                 <TimePicker
                   value={qh.to}
                   onChange={v => s.updateSection('quietHours', { to: v })}
-                  placeholder="انتخاب ساعت"
+                  placeholder={t('label_select_time')}
                 />
               </Field>
             </Grid2>

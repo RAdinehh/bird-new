@@ -220,7 +220,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
       for (const it of arr) {
         try { addIngredient(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -333,8 +333,8 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
               >
  <SectionTitle>ترکیبات</SectionTitle>
  <Grid2>
- <Row l="پروتئین"v={`${fmt.num(it.protein)} ٪`} />
- <Row l="انرژی"v={`${fmt.num(it.energy)} kcal`} />
+ <Row l={t('nutrient_protein')}v={`${fmt.num(it.protein)} ٪`} />
+ <Row l={t('nutrient_energy')}v={`${fmt.num(it.energy)} kcal`} />
  </Grid2>
  <Grid2>
  <Row l="چربی"v={`${fmt.num(it.fat)} ٪`} />
@@ -342,11 +342,11 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
  </Grid2>
  <Grid2>
  <Row l={t('calcium')}v={`${fmt.num(it.calcium)} ٪`} />
- <Row l="فسفر"v={`${fmt.num(it.phosphorus)} ٪`} />
+ <Row l={t('nutrient_phosphorus')}v={`${fmt.num(it.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
- <Row l="متیونین"v={`${fmt.num(it.methionine)} ٪`} />
- <Row l="لیزین"v={`${fmt.num(it.lysine)} ٪`} />
+ <Row l={t('nutrient_methionine')}v={`${fmt.num(it.methionine)} ٪`} />
+ <Row l={t('nutrient_lysine')}v={`${fmt.num(it.lysine)} ٪`} />
  </Grid2>
 
  {(it.minPercent >0 || it.maxPercent >0) && (

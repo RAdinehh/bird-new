@@ -57,7 +57,7 @@ const TONE_LABEL: Record<Tone, string> = {
   'low': 'کم',
   'very-low': 'خیلی کم',
   'over': 'اضافه',
-  'none': 'ثبت نشده',
+  'none': t('not_recorded'),
 };
 
 export function HallEquipSection({ hallId, needInput, legacy }: Props) {
@@ -260,7 +260,7 @@ export function HallEquipSection({ hallId, needInput, legacy }: Props) {
           <span style={{
             fontSize: 'var(--fs-2xs)', fontWeight: 600, padding: 'var(--pad-chip-xs)',
             borderRadius: 'var(--r-sm)', background: 'var(--card-solid)', color: 'var(--muted)',
-          }}>{fmt.count(hallEquips.length)} مورد</span>
+          }}>{fmt.count(hallEquips.length)} {t('label_item_count')}</span>
           <div style={{ display: 'flex', gap: 4, marginRight: 'auto' }}>
             {headerDots.map((t, i) => (
               <span key={i} style={{

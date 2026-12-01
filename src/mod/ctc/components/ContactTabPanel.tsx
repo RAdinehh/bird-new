@@ -321,7 +321,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  {p.position && <Row l="سمت"v={p.position} />}
  {p.startDate && <Row l="تاریخ شروع"v={fmt.date(p.startDate)} />}
  {p.salaryAmount && <Row l={`حقوق ${SALARY_TYPES.find(x =>x[0] === p.salaryType)?.[1] || ''}`} v={fmt.money(p.salaryAmount)} />}
- {p.insurance && <Row l="بیمه"v="دارد"accent />}
+ {p.insurance && <Row l="بیمه"v={t('label_has')}accent />}
  </div>
  </>
  )}

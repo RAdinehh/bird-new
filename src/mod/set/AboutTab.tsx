@@ -113,7 +113,7 @@ export default function AboutTab() {
           full
           variant="danger"
           onClick={async () => {
-            if (await showConfirmAsync('تأیید', 'بازنشانی تنظیمات به حالت اولیه؟', { danger: true, confirmText: 'بله' })) {
+            if (await showConfirmAsync(t('action_confirm'), 'بازنشانی تنظیمات به حالت اولیه؟', { danger: true, confirmText: t('label_yes') })) {
               reset();
               location.reload();
             }

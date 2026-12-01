@@ -118,7 +118,7 @@ export const CATEGORY_LABEL: Record<AlertCategory, string> = {
   litter: t('litter'),
   behavior: 'رفتار پرنده',
   water: t('water'),
-  feed: 'دان',
+  feed: t('feed_grain'),
   mortality: t('mortality'),
   reproduction: 'تخم‌گذاری و جوجه‌کشی',
   other: t('label_other')

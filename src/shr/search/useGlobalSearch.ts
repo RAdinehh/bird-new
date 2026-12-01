@@ -126,7 +126,7 @@ export function useGlobalSearch(query: string): GroupedResult[] {
          ...(l.medications || []).map(m => m.name)])),
 
       fed: [
-        ...(ingredients || []).map(i => mk(i.id, 'fed', i.name, 'ماده', [i.name, i.notes, i.category])),
+        ...(ingredients || []).map(i => mk(i.id, 'fed', i.name, t('sex_female'), [i.name, i.notes, i.category])),
         ...(formulas || []).map(f => mk(f.id, 'fed', f.name, 'فرمول', [f.name, f.notes, f.status])),
       ],
 

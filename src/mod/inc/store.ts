@@ -432,12 +432,12 @@ export function incubationDays(birdName: string): number {
 
 function _fallbackDays(birdName: string): number {
   const n = (birdName || '').toLowerCase();
-  if (n.includes('بوقلمون')) return 28;
-  if (n.includes('اردک')) return 28;
-  if (n.includes('غاز')) return 30;
-  if (n.includes('بلدرچین')) return 18;
+  if (n.includes(t('turkey'))) return 28;
+  if (n.includes(t('duck'))) return 28;
+  if (n.includes(t('goose'))) return 30;
+  if (n.includes(t('quail'))) return 18;
   if (n.includes('قرقاول')) return 24;
-  if (n.includes('کبوتر')) return 17;
+  if (n.includes(t('pigeon'))) return 17;
   return 21;
 }
 

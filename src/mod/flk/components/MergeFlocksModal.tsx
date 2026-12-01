@@ -14,7 +14,7 @@ import { useBrd } from '../../brd/store';
 import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
-const _KIND_LBL: Record<string, string> = { chicken: t('chicken'), duck: 'اردک', turkey: 'بوقلمون', quail: 'بلدرچین', goose: 'غاز' };
+const _KIND_LBL: Record<string, string> = { chicken: t('chicken'), duck: t('duck'), turkey: t('turkey'), quail: t('quail'), goose: t('goose') };
 const _TYPE_LBL: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder') };
 
 const GROUP_COLORS = [

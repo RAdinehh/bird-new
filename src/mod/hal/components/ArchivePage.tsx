@@ -48,7 +48,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
     const ok = await showConfirmAsync(t('action_restore'), `بخش «${z.name}» بازگردانی شود؟`);
     if (!ok) return;
     updateZone(z.id, { archived: false });
-    toastMsg.restoredBulk(1, 'بخش');
+    toastMsg.restoredBulk(1, t('hall_section'));
   };
 
   const restoreEquip = async (e: Equipment) => {
@@ -79,7 +79,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
     const ok = await showConfirmAsync('حذف دائمی', `بخش «${z.name}» برای همیشه حذف شود؟`, { danger: true });
     if (!ok) return;
     deleteZone(z.id);
-    toastMsg.deleted('بخش');
+    toastMsg.deleted(t('hall_section'));
   };
 
   const permDeleteEquip = async (e: Equipment) => {

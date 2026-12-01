@@ -207,7 +207,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
 
                 {isExpanded && (
                   <div style={{ padding: 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' as any, background: 'var(--card)' }}>
-                    <Field label="ظرفیت" hint="حداکثر تعداد تخم">
+                    <Field label={t('hall_capacity')} hint="حداکثر تعداد تخم">
                       <NumField value={String(c.capacity || '')} onChange={e => updateCapacity(c.birdName, parseInt(toEn(e.target.value)) || null)} unit={t('egg')} min={0} placeholder="۰" />
                     </Field>
 

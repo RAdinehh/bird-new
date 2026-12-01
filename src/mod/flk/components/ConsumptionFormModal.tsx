@@ -87,7 +87,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
             value={type}
             modalTitle="انتخاب نوع مصرف"
             options={[
-              { value: 'feed', label: 'دان', icon: 'feed' },
+              { value: 'feed', label: t('feed_grain'), icon: 'feed' },
               { value: 'water', label: t('water'), icon: 'water' },
             ]}
             onChange={v => setType(v as 'feed' | 'water')}
@@ -97,27 +97,27 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
 
       <Grid2>
         {type === 'water' ? (
-          <Field label="جنسیت" hint="آب بین همه مشترک است">
+          <Field label={t('label_gender')} hint="آب بین همه مشترک است">
             <Select value="" disabled>
               <option value="">— بدون تفکیک —</option>
             </Select>
           </Field>
         ) : hasSplit ? (
-          <Field label="جنسیت">
+          <Field label={t('label_gender')}>
             <SmartSelect
               value={sex}
               modalTitle="انتخاب جنسیت"
               options={[
                 { value: '', label: 'کل گله', icon: 'hatch' },
-                { value: 'male', label: 'نر', icon: 'chicken' },
-                { value: 'female', label: 'ماده', icon: 'chicken' },
+                { value: 'male', label: t('sex_male'), icon: 'chicken' },
+                { value: 'female', label: t('sex_female'), icon: 'chicken' },
                 { value: 'mixed', label: 'مخلوط', icon: 'other' },
               ]}
               onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
             />
           </Field>
         ) : (
-          <Field label="جنسیت" hint={`گله «${flock.name}» تفکیک نشده`}>
+          <Field label={t('label_gender')} hint={`گله «${flock.name}» تفکیک نشده`}>
             <Select value="" disabled>
               <option value="">— ابتدا تفکیک کنید —</option>
             </Select>

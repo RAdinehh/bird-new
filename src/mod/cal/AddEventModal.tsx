@@ -88,8 +88,8 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
         <Field label={t('label_date')} required>
           <DatePicker value={date} onChange={setDate}  autoToday />
         </Field>
-        <Field label="ساعت" hint="اختیاری">
-          <TimePicker value={time} onChange={setTime} placeholder="انتخاب ساعت" />
+        <Field label="ساعت" hint={t('label_optional')}>
+          <TimePicker value={time} onChange={setTime} placeholder={t('label_select_time')} />
         </Field>
       </Grid2>
 

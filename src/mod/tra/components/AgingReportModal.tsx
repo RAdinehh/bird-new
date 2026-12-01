@@ -191,10 +191,10 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
       }
     >
       <Grid2>
-        <Field label="از تاریخ">
+        <Field label={t('label_date_from')}>
           <DatePicker value={fromDate} onChange={setFromDate} />
         </Field>
-        <Field label="تا تاریخ">
+        <Field label={t('label_date_to')}>
           <DatePicker value={toDate} onChange={setToDate} autoToday />
         </Field>
       </Grid2>

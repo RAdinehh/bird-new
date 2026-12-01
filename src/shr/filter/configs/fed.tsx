@@ -44,22 +44,22 @@ export function getFedIngredientsConfig(): FilterConfig<Ingredient> {
         compare: (a: Ingredient, b: Ingredient) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'protein', label: 'پروتئین', icon: <IconChart size={18} />,
+        key: 'protein', label: t('nutrient_protein'), icon: <IconChart size={18} />,
         hint: 'درصد پروتئین',
         compare: (a: Ingredient, b: Ingredient) => (a.protein || 0) - (b.protein || 0),
       },
       {
-        key: 'energy', label: 'انرژی', icon: <IconChart size={18} />,
+        key: 'energy', label: t('nutrient_energy'), icon: <IconChart size={18} />,
         hint: 'انرژی متابولیزه',
         compare: (a: Ingredient, b: Ingredient) => (a.energy || 0) - (b.energy || 0),
       },
       {
-        key: 'price', label: 'قیمت', icon: <IconDollar size={18} />,
+        key: 'price', label: t('label_price'), icon: <IconDollar size={18} />,
         hint: 'قیمت هر واحد',
         compare: (a: Ingredient, b: Ingredient) => (a.price || 0) - (b.price || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Ingredient, b: Ingredient) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -89,7 +89,7 @@ export function getFedFormulasConfig(ctx: {
         multi: true,
       },
       {
-        key: 'stage', label: 'مرحله', kind: 'enum',
+        key: 'stage', label: t('growth_stage'), kind: 'enum',
         icon: <IconChart size={18} />,
         options: Object.keys(FED_STAGE_LABEL).map(s => ({
           value: s,
@@ -145,7 +145,7 @@ export function getFedRequirementsConfig(ctx: {
   return {
     filterDefs: [
       {
-        key: 'stage', label: 'مرحله', kind: 'enum',
+        key: 'stage', label: t('growth_stage'), kind: 'enum',
         icon: <IconChart size={18} />,
         options: Object.keys(FED_STAGE_LABEL).map(s => ({
           value: s,
@@ -169,17 +169,17 @@ export function getFedRequirementsConfig(ctx: {
         compare: (a: Requirement, b: Requirement) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'protein', label: 'پروتئین', icon: <IconChart size={18} />,
+        key: 'protein', label: t('nutrient_protein'), icon: <IconChart size={18} />,
         hint: 'درصد پروتئین',
         compare: (a: Requirement, b: Requirement) => (a.protein || 0) - (b.protein || 0),
       },
       {
-        key: 'energy', label: 'انرژی', icon: <IconChart size={18} />,
+        key: 'energy', label: t('nutrient_energy'), icon: <IconChart size={18} />,
         hint: 'انرژی متابولیزه',
         compare: (a: Requirement, b: Requirement) => (a.energy || 0) - (b.energy || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Requirement, b: Requirement) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },

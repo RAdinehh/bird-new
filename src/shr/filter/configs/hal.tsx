@@ -15,7 +15,7 @@ export function getHalZonesConfig(ctx: { halls: Hall[] }): FilterConfig<Zone> {
         getValue: (z: Zone) => z.hallId || '',
       },
       {
-        key: 'hasCapacity', label: 'ظرفیت', kind: 'enum',
+        key: 'hasCapacity', label: t('hall_capacity'), kind: 'enum',
         icon: <IconChart size={18} />,
         options: [
           { value: 'yes', label: 'تعریف شده' },
@@ -31,12 +31,12 @@ export function getHalZonesConfig(ctx: { halls: Hall[] }): FilterConfig<Zone> {
         compare: (a: Zone, b: Zone) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'capacity', label: 'ظرفیت', icon: <IconChart size={18} />,
+        key: 'capacity', label: t('hall_capacity'), icon: <IconChart size={18} />,
         hint: 'بر اساس تعداد',
         compare: (a: Zone, b: Zone) => (a.capacity || 0) - (b.capacity || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Zone, b: Zone) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -71,11 +71,11 @@ export function getHalHallsConfig(ctx: {
         getValue: (h: Hall) => h.breedId || '',
       },
       {
-        key: 'hasZone', label: 'بخش', kind: 'enum',
+        key: 'hasZone', label: t('hall_section'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (h: Hall) => ctx.zones.some(z => z.hallId === h.id) ? 'yes' : 'no',
       },
@@ -83,8 +83,8 @@ export function getHalHallsConfig(ctx: {
         key: 'hasEquip', label: t('equipment'), kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (h: Hall) => ctx.equipment.some(e => e.hallId === h.id) ? 'yes' : 'no',
       },
@@ -92,8 +92,8 @@ export function getHalHallsConfig(ctx: {
         key: 'hasFlock', label: 'گله فعال', kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (h: Hall) => ctx.flocks.some(f => f.hallId === h.id && f.status === 'active') ? 'yes' : 'no',
       },
@@ -110,12 +110,12 @@ export function getHalHallsConfig(ctx: {
         compare: (a: Hall, b: Hall) => ((a.length || 0) * (a.width || 0)) - ((b.length || 0) * (b.width || 0)),
       },
       {
-        key: 'capacity', label: 'ظرفیت', icon: <IconChart size={18} />,
+        key: 'capacity', label: t('hall_capacity'), icon: <IconChart size={18} />,
         hint: 'بر اساس تعداد پرنده',
         compare: (a: Hall, b: Hall) => (a.capacity || 0) - (b.capacity || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Hall, b: Hall) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -193,8 +193,8 @@ export function getHalEquipmentConfig(ctx: {
         key: 'hasWarranty', label: 'گارانتی', kind: 'enum',
         icon: <IconClock size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (e: Equipment) => (e.warranty && e.warranty > 0) ? 'yes' : 'no',
       },
@@ -216,12 +216,12 @@ export function getHalEquipmentConfig(ctx: {
         compare: (a: Equipment, b: Equipment) => ((a.count || 0) * (a.unitPrice || 0)) - ((b.count || 0) * (b.unitPrice || 0)),
       },
       {
-        key: 'purchasedAt', label: 'تاریخ خرید', icon: <IconCalendar size={18} />,
+        key: 'purchasedAt', label: t('flock_purchase_date'), icon: <IconCalendar size={18} />,
         hint: 'قدیمی‌ترین اول',
         compare: (a: Equipment, b: Equipment) => (a.purchasedAt || '').localeCompare(b.purchasedAt || ''),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Equipment, b: Equipment) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },

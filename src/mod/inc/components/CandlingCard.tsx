@@ -46,7 +46,7 @@ export default function CandlingCard(props: CandlingCardProps) {
     const msg = subsequent.length > 0
       ? 'این کندلینگ و ' + fmt.count(subsequent.length) + ' کندلینگ بعدی حذف می‌شوند.\n\nادامه؟'
       : 'این کندلینگ حذف شود؟';
-    if (await showConfirmAsync('تأیید', msg)) {
+    if (await showConfirmAsync(t('action_confirm'), msg)) {
       onDelete(c.id);
       subsequent.forEach(s => onDelete(s.id));
     }
@@ -156,7 +156,7 @@ export default function CandlingCard(props: CandlingCardProps) {
  <span style={{ fontWeight: 700, color: lossPercent >10 ? 'var(--danger)': 'var(--text)'}}>{fmt.code(lossPercent.toFixed(1))}٪</span>
  </div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
- <StatCell label="سالم"value={agg.alive} />
+ <StatCell label={t('status_healthy')}value={agg.alive} />
  <StatCell label="بی‌نطفه"value={agg.infertile} />
  <StatCell label="مرده"value={agg.dead} />
  <StatCell label="شکسته"value={agg.broken} />

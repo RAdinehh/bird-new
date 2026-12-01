@@ -301,10 +301,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         <SectionHeader icon="calendar" title="زمان" />
         <Grid2>
           <Field label="تاریخ ورود" required>
-            <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder="انتخاب تاریخ" autoToday />
+            <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder={t('label_select_date')} autoToday />
           </Field>
           <Field label="ساعت ورود">
-            <TimePicker value={currentRow.entryTime} onChange={v => setCurrentRow(f => ({ ...f, entryTime: v }))} placeholder="انتخاب ساعت" />
+            <TimePicker value={currentRow.entryTime} onChange={v => setCurrentRow(f => ({ ...f, entryTime: v }))} placeholder={t('label_select_time')} />
           </Field>
         </Grid2>
 
@@ -365,7 +365,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 placeholder="— انتخاب نژاد —"
                 modalTitle="انتخاب نژاد"
                 options={breedsForBird.map((b: any) => {
-                  const purposeMap: Record<string, string> = { layer: t('farm_layer'), breeder: t('farm_breeder'), broiler: t('farm_broiler'), ornamental: 'تزئینی' };
+                  const purposeMap: Record<string, string> = { layer: t('farm_layer'), breeder: t('farm_breeder'), broiler: t('farm_broiler'), ornamental: t('breed_ornamental') };
                   const iconMap: Record<string, string> = { layer: 'farm_layer', breeder: 'farm_breeder', broiler: 'farm_broiler', ornamental: 'chicken' };
                   const purposes = b.purposes || [];
                   const sub = purposes.map((p: string) => purposeMap[p] || p).join('، ');
@@ -392,7 +392,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               />
             </div>
             <Field label="طبقات (Tray)">
-              <Input placeholder="شماره" dir="ltr" value={currentRow.trayNumbers} onChange={e => setCurrentRow(f => ({ ...f, trayNumbers: e.target.value }))} />
+              <Input placeholder={t('label_number')} dir="ltr" value={currentRow.trayNumbers} onChange={e => setCurrentRow(f => ({ ...f, trayNumbers: e.target.value }))} />
             </Field>
           </Grid2>
           <Grid2>
@@ -439,7 +439,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               <Field label="قیمت هر تخم">
                 <MoneyField placeholder="۰" value={currentRow.unitPrice} onChange={e => setCurrentRow(f => ({ ...f, unitPrice: e.target.value }))} />
               </Field>
-              <Field label="هزینه حمل">
+              <Field label={t('flock_shipping_cost')}>
                 <MoneyField placeholder="۰" value={currentRow.shippingCost} onChange={e => setCurrentRow(f => ({ ...f, shippingCost: e.target.value }))} />
               </Field>
             </Grid2>

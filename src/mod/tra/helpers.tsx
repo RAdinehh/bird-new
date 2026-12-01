@@ -99,7 +99,7 @@ export function dueTone(days: number | null): 'green' | 'amber' | 'orange' | 're
 export function dueLabel(days: number | null): string {
   if (days === null) return '—';
   if (days < 0) return `${Math.abs(days)} روز گذشته`;
-  if (days === 0) return 'امروز';
+  if (days === 0) return t('label_today');
   return `${days} روز مانده`;
 }
 
@@ -110,7 +110,7 @@ export const CAT_LABEL: Record<string, string> = {
   egg: t('egg'),
   fertile_egg: t('fertile_egg'),
   broken: t('broken_egg'),
-  feed: 'دان',
+  feed: t('feed_grain'),
   medicine: 'دارو',
   vaccine: t('vaccine'),
   herbal: t('herbal'),

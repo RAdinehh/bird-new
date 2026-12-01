@@ -208,7 +208,7 @@ export default function HelpModal() {
       <div style={{
         textAlign: 'center', fontSize: 'var(--fs-xs)', color: 'var(--muted)'
       }}>
-        مرحله {toFaStep(step + 1)} از {toFaStep(STEPS.length)}
+        {t('growth_stage')} {toFaStep(step + 1)} از {toFaStep(STEPS.length)}
       </div>
 
       {/* تیک عدم نمایش مجدد - پایین و سمت راست بدون کادر */}

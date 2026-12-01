@@ -37,8 +37,8 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
         key: 'hasTags', label: 'برچسب', kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (f: DocFile) => (f.tags && f.tags.length > 0) ? 'yes' : 'no',
       },

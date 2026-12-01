@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * HallEquipCatCard — کارت KPI دسته‌ی تجهیز (۲ ستونه، فشرده)
  * الگو: Big Dutchman BigFarmNet + Material 3 KPI Cards
@@ -113,7 +114,7 @@ export default function HallEquipCatCard({ cat, count, tone, pct, onClick }: Pro
           ) : '—'}
         </span>
         <span style={{ color: 'var(--muted)' }}>
-          {fmt.count(count)} مورد
+          {fmt.count(count)} {t('label_item_count')}
         </span>
       </div>
     </button>

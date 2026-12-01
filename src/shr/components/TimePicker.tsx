@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { getGlobalFormat } from '../units/useFormat';
 import { useState, useEffect, useRef } from 'react';
 import { Btn, Sheet } from './ui';
@@ -105,7 +106,7 @@ function WheelColumn({
 export default function TimePicker({
   value,
   onChange,
-  placeholder = 'انتخاب ساعت',
+  placeholder = t('label_select_time'),
   disabled = false,
   required = false,
   error,
@@ -189,7 +190,7 @@ export default function TimePicker({
         </div>
       )}
 
-      <Sheet open={open} onClose={() => setOpen(false)} title="انتخاب ساعت">
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('label_select_time')}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', paddingTop: 4 }}>
           <div style={{ fontSize: 42, fontWeight: 800, color: 'var(--accent)', letterSpacing: 2, direction: 'ltr', fontVariantNumeric: 'tabular-nums' }}>
             {getGlobalFormat().code(hour)}:{getGlobalFormat().code(minute)}

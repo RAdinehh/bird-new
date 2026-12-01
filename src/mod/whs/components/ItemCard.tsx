@@ -146,7 +146,7 @@ export default function ItemCard(props: ItemCardProps) {
  <Row key={eq.id} l="تجهیز متصل"v={createElement(EntityLink, { type: "hall", tab: 'equip', id: eq.id, label: eq.name })} />
  ));
  })()}
- {it.purchaseDate ? <Row l="تاریخ خرید"v={fmt.date(it.purchaseDate)} />: null}
+ {it.purchaseDate ? <Row l={t('flock_purchase_date')}v={fmt.date(it.purchaseDate)} />: null}
  {it.purchasePrice ? <Row l="قیمت خرید"v={fmt.money(it.purchasePrice)} />: null}
  {hall ? <Row l={t('hall')}v={createElement(EntityLink, { type: "hall", id: hall.id, label: hall.name })} />: null}
  {it.equipmentStatus ? <Row l={t('label_status')}v={EQUIP_STATUS[it.equipmentStatus] || it.equipmentStatus} />: null}

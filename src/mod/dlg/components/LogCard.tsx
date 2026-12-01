@@ -178,7 +178,7 @@ export default function LogCard(props: LogCardProps) {
         {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.temperature)}°</span>}
         {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.humidity)}٪</span>}
         {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.feedDelivered)} {t('unit_kg')}</span>}
-        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.waterAmount)} لیتر</span>}
+        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.waterAmount)} {t('unit_liter')}</span>}
       </>}
     >
  {flock ? <Row l={t('flock')}v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}
@@ -274,7 +274,7 @@ export default function LogCard(props: LogCardProps) {
  </Grid2>
  <Grid2>
  {l.weightGender ? (
- <Row l="جنسیت"v={GENDER_LABEL[l.weightGender] || l.weightGender} />
+ <Row l={t('label_gender')}v={GENDER_LABEL[l.weightGender] || l.weightGender} />
  ) : <div />}
  <Row l="ضریب تغییرات"v={`${fmt.num(cv)}٪`} />
  </Grid2>
@@ -448,7 +448,7 @@ export default function LogCard(props: LogCardProps) {
  const formatFieldVal = (v: any) =>{
  if (v === null || v === undefined || v === '') return '—';
  if (k === 'weightGender') {
- const opts: any = { '': t('status_unknown'), 'male': 'نر', 'female': 'ماده', 'mixed': 'مخلوط'};
+ const opts: any = { '': t('status_unknown'), 'male': t('sex_male'), 'female': t('sex_female'), 'mixed': 'مخلوط'};
  return opts[v] || v;
  }
  return fmt.code(String(v));

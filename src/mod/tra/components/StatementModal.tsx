@@ -455,10 +455,10 @@ export default function StatementModal({ open, onClose, kind }: Props) {
         </Field>
         
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, direction: 'rtl' }}>
-          <Field label="از تاریخ">
+          <Field label={t('label_date_from')}>
             <DatePicker value={fromDate} onChange={setFromDate} />
           </Field>
-          <Field label="تا تاریخ">
+          <Field label={t('label_date_to')}>
             <DatePicker value={toDate} onChange={setToDate} autoToday />
           </Field>
         </div>

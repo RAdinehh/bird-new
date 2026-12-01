@@ -15,7 +15,7 @@ export const EQUIP_UNITS_EXTRAS: Record<string, EquipUnitDef> = {
   },
   electrical_panel: {
     primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
-    secondary: { label: 'ظرفیت', unit: 'A', defaultValue: 100, optional: true },
+    secondary: { label: t('hall_capacity'), unit: 'A', defaultValue: 100, optional: true },
     baseUnit: t('unit_pcs'),
     calc: (p, s) => p,
     summaryLabel: t('unit_pcs'),
@@ -57,7 +57,7 @@ export const EQUIP_UNITS_EXTRAS: Record<string, EquipUnitDef> = {
   },
   water_filter: {
     primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
-    secondary: { label: 'ظرفیت', unit: 'L/h', defaultValue: 500, optional: true },
+    secondary: { label: t('hall_capacity'), unit: 'L/h', defaultValue: 500, optional: true },
     baseUnit: t('unit_pcs'),
     calc: (p, s) => p,
     summaryLabel: t('unit_pcs'),
@@ -71,7 +71,7 @@ export const EQUIP_UNITS_EXTRAS: Record<string, EquipUnitDef> = {
   },
   fire_extinguisher: {
     primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
-    secondary: { label: 'ظرفیت', unit: 'kg', defaultValue: 6, optional: true },
+    secondary: { label: t('hall_capacity'), unit: 'kg', defaultValue: 6, optional: true },
     baseUnit: t('unit_pcs'),
     calc: (p, s) => p,
     summaryLabel: t('unit_pcs'),
@@ -174,7 +174,7 @@ export const EQUIP_UNITS_EXTRAS: Record<string, EquipUnitDef> = {
   },
   fogger: {
     primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
-    secondary: { label: 'ظرفیت', unit: 'L/h', defaultValue: 50, optional: true },
+    secondary: { label: t('hall_capacity'), unit: 'L/h', defaultValue: 50, optional: true },
     baseUnit: t('unit_pcs'),
     calc: (p, s) => p,
     summaryLabel: t('unit_pcs'),
@@ -188,7 +188,7 @@ export const EQUIP_UNITS_EXTRAS: Record<string, EquipUnitDef> = {
   },
   swamp_cooler: {
     primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
-    secondary: { label: 'ظرفیت', unit: 'm³/h', defaultValue: 4000 },
+    secondary: { label: t('hall_capacity'), unit: 'm³/h', defaultValue: 4000 },
     baseUnit: 'm³/h',
     calc: (p, s) => p * s,
     summaryLabel: 'm³/h',

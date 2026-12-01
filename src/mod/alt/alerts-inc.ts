@@ -49,7 +49,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
         level: 'critical',
         category: 'reproduction',
         title: 'پنجره هچ باز است',
-        message: getGlobalFormat().count(entry.count || 0) + ' تخم — ' + (days <= 0 ? 'امروز' : getGlobalFormat().count(days) + ' روز تا هچ'),
+        message: getGlobalFormat().count(entry.count || 0) + ' تخم — ' + (days <= 0 ? t('label_today') : getGlobalFormat().count(days) + ' روز تا هچ'),
         source: 'inc',
         sourceId: entry.id + ':hatch-window',
         date: today(), notes: ''

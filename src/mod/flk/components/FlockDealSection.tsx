@@ -209,10 +209,10 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           </Field>
           <Grid2>
             <Field label="شروع تهاتر" error={showError?.('barterStartDate')} onTouch={() => markTouched?.('barterStartDate')}>
-              <DatePicker value={form.barterStartDate || ''} onChange={v => setForm({ ...form, barterStartDate: v })} placeholder="از تاریخ" autoToday />
+              <DatePicker value={form.barterStartDate || ''} onChange={v => setForm({ ...form, barterStartDate: v })} placeholder={t('label_date_from')} autoToday />
             </Field>
             <Field label="پایان تهاتر" error={showError?.('barterEndDate') || (form.barterStartDate && form.barterEndDate && form.barterStartDate >= form.barterEndDate ? 'باید بعد از شروع باشد' : undefined)} onTouch={() => markTouched?.('barterEndDate')}>
-              <DatePicker value={form.barterEndDate || ''} onChange={v => setForm({ ...form, barterEndDate: v })} placeholder="تا تاریخ" min={form.barterStartDate} />
+              <DatePicker value={form.barterEndDate || ''} onChange={v => setForm({ ...form, barterEndDate: v })} placeholder={t('label_date_to')} min={form.barterStartDate} />
             </Field>
           </Grid2>
         </>
@@ -237,7 +237,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           </Grid2>
           {rentAmountNum > 0 && form.rentPeriod !== 'total' && calcDays > 0 && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 4, paddingRight: 2 }}>
-              مبلغ کل دوره ({fmt.count(Math.max(1, Math.ceil(calcDays / (form.rentPeriod === 'season' ? 90 : 30))))} {form.rentPeriod === 'season' ? 'فصل' : 'ماه'}): {fmt.money(totalRentAmount)}
+              مبلغ کل دوره ({fmt.count(Math.max(1, Math.ceil(calcDays / (form.rentPeriod === 'season' ? 90 : 30))))} {form.rentPeriod === 'season' ? 'فصل' : t('label_month')}): {fmt.money(totalRentAmount)}
             </div>
           )}
           <Grid2>
@@ -254,12 +254,12 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               />
             </Field>
             <Field label="شروع اجاره" error={showError?.('rentStartDate')} onTouch={() => markTouched?.('rentStartDate')} required help={HELP.flk.ownership.rentStartDate}>
-              <DatePicker placeholder="از تاریخ" value={form.rentStartDate || ''} onChange={v => setForm({ ...form, rentStartDate: v })} autoToday />
+              <DatePicker placeholder={t('label_date_from')} value={form.rentStartDate || ''} onChange={v => setForm({ ...form, rentStartDate: v })} autoToday />
             </Field>
           </Grid2>
           {form.rentPeriod === 'total' && (
             <Field label="پایان قرارداد" required help={HELP.flk.ownership.rentEndDate} error={showError?.('rentEndDate') || (form.rentStartDate && form.rentEndDate && form.rentStartDate >= form.rentEndDate ? 'باید بعد از شروع باشد' : undefined)} onTouch={() => markTouched?.('rentEndDate')}>
-              <DatePicker placeholder="تا تاریخ" value={form.rentEndDate || ''} onChange={v => setForm({ ...form, rentEndDate: v })} min={form.rentStartDate} />
+              <DatePicker placeholder={t('label_date_to')} value={form.rentEndDate || ''} onChange={v => setForm({ ...form, rentEndDate: v })} min={form.rentStartDate} />
               {rentEndWarn && (
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', paddingRight: 2, marginTop: 4 }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> پایان اجاره بعد از پایان چرخه گله</span> ({cycleEnd}) — مطمئن شو قرارداد رو تمدید می‌کنی

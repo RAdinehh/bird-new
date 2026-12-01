@@ -33,7 +33,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
         <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>
           {hallCapacity.ok ? 'ظرفیت کافیه' : 'اضافه‌بار ' + fmt.count(hallCapacity.over) + ' پرنده'}
         </span>
-        <span style={{ opacity: 0.85 }}>{t('hall')} {hallCapacity.scopeName} · {fmt.count(hallCapacity.capacity)} ظرفیت</span>
+        <span style={{ opacity: 0.85 }}>{t('hall')} {hallCapacity.scopeName} · {fmt.count(hallCapacity.capacity)} {t('hall_capacity')}</span>
       </div>
 
       {hallCapacity.breakdown && (

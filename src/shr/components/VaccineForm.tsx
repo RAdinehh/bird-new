@@ -6,7 +6,7 @@ import { type VaccineDetails } from '../utils/itemDetails';
 export default function VaccineForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const v: VaccineDetails = item.vaccineDetails || {
     name: '', targetDisease: '', injectMethod: '',
-    targetAge: null, doseValue: null, doseUnit: 'میلی‌لیتر', immunityMonths: null,
+    targetAge: null, doseValue: null, doseUnit: t('unit_ml'), immunityMonths: null,
   };
 
   const setV = (patch: Partial<VaccineDetails>) => {
@@ -54,7 +54,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
       </Grid2>
 
       <Grid3>
-        <Field label="دوز">
+        <Field label={t('unit_dose')}>
           <Input
             mode="number"
             value={v.doseValue !== null ? String(v.doseValue) : ''}
@@ -63,9 +63,9 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
         </Field>
         <Field label={t('label_unit')}>
           <Select value={v.doseUnit} onChange={e => setV({ doseUnit: e.target.value })}>
-            <option value="میلی‌لیتر">میلی‌لیتر</option>
+            <option value={t('unit_ml')}>{t('unit_ml')}</option>
             <option value="قطره">قطره</option>
-            <option value="دوز">دوز</option>
+            <option value={t('unit_dose')}>{t('unit_dose')}</option>
           </Select>
         </Field>
         <Field label="دوره ایمنی (ماه)">
@@ -73,7 +73,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
             mode="number"
             value={v.immunityMonths !== null ? String(v.immunityMonths) : ''}
             onChange={e => setV({ immunityMonths: Math.round(parseFaNum(e.target.value)) || null })}
-            unit="ماه" min={0} />
+            unit={t('label_month')} min={0} />
         </Field>
       </Grid3>
     </div>

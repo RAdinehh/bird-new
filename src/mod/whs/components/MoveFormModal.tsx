@@ -121,7 +121,7 @@ export default function MoveFormModal(props: Props) {
             </Field>
             {!showError?.('quantity') && <FieldHint fieldPath={selectedItem ? `whs.qty_${selectedItem.unit}` : ''} value={form.quantity} context={{ itemId: form.itemId }} />}
           </div>
-          <Field label="قیمت واحد">
+          <Field label={t('label_unit_price')}>
             <MoneyField placeholder="۰" value={form.unitPrice} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, unitPrice: e.target.value })} />
           </Field>
         </Grid2>
@@ -134,7 +134,7 @@ export default function MoveFormModal(props: Props) {
             <Field
               label={partyLabel}
               required={partyRequired}
-              hint={partyRequired ? undefined : 'اختیاری'}
+              hint={partyRequired ? undefined : t('label_optional')}
               error={partyRequired ? showError?.('partyId') : undefined}
               onTouch={() => partyRequired && markTouched?.('partyId')}
             >

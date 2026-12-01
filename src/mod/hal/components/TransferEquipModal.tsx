@@ -138,7 +138,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
             </Field>
           )}
           <Field label="تاریخ جابجایی">
-            <DatePicker value={date} onChange={setDate} placeholder="انتخاب تاریخ" autoToday />
+            <DatePicker value={date} onChange={setDate} placeholder={t('label_select_date')} autoToday />
           </Field>
         </Grid2>
 

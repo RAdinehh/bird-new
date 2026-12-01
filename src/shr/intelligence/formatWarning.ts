@@ -52,7 +52,7 @@ const FIELD_LABELS: Record<string, string> = {
   'flk.layingStartDay': 'شروع تخم‌گذاری',
   'flk.endOfCycleDay': 'پایان چرخه',
   'flk.purchasePrice': 'قیمت خرید',
-  'flk.deliveryCost': 'هزینه حمل',
+  'flk.deliveryCost': t('flock_shipping_cost'),
   'inc.temperature': 'دمای دستگاه',
   'inc.humidity': 'رطوبت دستگاه',
   'inc.count': 'تعداد تخم',
@@ -107,8 +107,8 @@ const FIELD_LABELS: Record<string, string> = {
 
 const FALLBACK_FA: Record<string, string> = {
   quantity: t('label_amount'), count: t('unit_count'), amount: t('label_amount'), total: 'مجموع',
-  unitPrice: 'قیمت واحد', price: 'قیمت', value: t('label_amount'),
-  weight: 'وزن', volume: 'حجم', capacity: 'ظرفیت',
+  unitPrice: t('label_unit_price'), price: t('label_price'), value: t('label_amount'),
+  weight: 'وزن', volume: 'حجم', capacity: t('hall_capacity'),
   date: t('label_date'), dueDate: 'مهلت', notes: t('label_notes'),
   discount: 'تخفیف', totalPrice: 'مبلغ کل',
   minStock: 'حداقل موجودی', currentStock: 'موجودی',

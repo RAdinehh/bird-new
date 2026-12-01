@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 /**
  * AgingBuckets.tsx — کامپوننت ژنریک Aging Buckets
@@ -88,7 +89,7 @@ export default function AgingBuckets<T extends { id: string }>({
                   fontSize: 'var(--fs-2xs)', fontWeight: 600, color: 'var(--muted)',
                   padding: '2px 8px', borderRadius: 12, border: '1px solid var(--border)',
                 }}>
-                  {fmt.count(bucketItems.length)} مورد
+                  {fmt.count(bucketItems.length)} {t('label_item_count')}
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center' }}>

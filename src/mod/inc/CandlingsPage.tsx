@@ -260,7 +260,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
             <span><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(summary.totalEntries)} ورودی</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalAlive)} سالم</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalAlive)} {t('status_healthy')}</span>
           </div>
         </div>
       )}

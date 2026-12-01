@@ -123,7 +123,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
                 max={count || 0} min={0} unit={t('unit_pcs')}
               />
             </Field>
-            <Field label="سالم" hint="خودکار">
+            <Field label={t('status_healthy')} hint="خودکار">
               <div style={{
                 height: 38, display: 'flex', alignItems: 'center', justifyContent: 'flex-end',
                 padding: '0 12px',

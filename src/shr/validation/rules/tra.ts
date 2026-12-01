@@ -52,7 +52,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
       unit: optionalStr(20),
       unitWeight: z.number().min(0, 'وزن واحد نمی‌تواند منفی باشد').optional().nullable(),
       quantity: floatPos(t('unit_count'), 1_000_000),
-      unitPrice: floatPos('قیمت واحد', 1_000_000_000_000),
+      unitPrice: floatPos(t('label_unit_price'), 1_000_000_000_000),
       total: floatNonNeg('جمع قلم', 1_000_000_000_000_000),
       itemId: optionalId(),
       movementId: optionalId(),
@@ -85,9 +85,9 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
       femaleCount: z.union([z.literal(''), z.null(), z.undefined(), z.coerce.number().int().min(0, 'تعداد نر نمی‌تواند منفی باشد')]).optional().transform(v => (v === '' || v === null || v === undefined) ? null : Number(v)),
       unknownCount: z.union([z.literal(''), z.null(), z.undefined(), z.coerce.number().int().min(0, 'تعداد نامشخص نمی‌تواند منفی باشد')]).optional().transform(v => (v === '' || v === null || v === undefined) ? null : Number(v)),
       
-      hatchDate: persianDateOpt('تاریخ هچ'),
+      hatchDate: persianDateOpt(t('flock_hatch_date')),
       chickWeight: floatNonNeg('وزن اولیه جوجه', 150).optional(),
-      transportCost: floatNonNeg('هزینه حمل', 1_000_000_000).optional(),
+      transportCost: floatNonNeg(t('flock_shipping_cost'), 1_000_000_000).optional(),
       
       
       eggDate: persianDateOpt('تاریخ تخم'),
@@ -103,8 +103,8 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
       
       feedType: optionalStr(20),
       brand: optionalStr(50),
-      protein: floatNonNeg('پروتئین', 100).optional(),
-      energy: floatNonNeg('انرژی', 10000).optional(),
+      protein: floatNonNeg(t('nutrient_protein'), 100).optional(),
+      energy: floatNonNeg(t('nutrient_energy'), 10000).optional(),
       
       costType: optionalStr(30),
       equipmentCategory: optionalStr(50),
@@ -159,7 +159,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber(t('unit_count')), path: p('quantity') });
       }
       if (!it.unitPrice || Number(it.unitPrice) <= 0) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber('قیمت'), path: p('unitPrice') });
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber(t('label_price')), path: p('unitPrice') });
       }
     }
 
@@ -236,7 +236,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select(t('breed')), path: ['items', String(i), 'breedId'] });
         }
         if (['chick', 'adult'].includes(itCat) && !it.hatchDate) {
-          ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required('تاریخ هچ'), path: ['items', String(i), 'hatchDate'] });
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required(t('flock_hatch_date')), path: ['items', String(i), 'hatchDate'] });
         }
         // هماهنگی با قانون flk.ts: تاریخ هچ باید قبل یا مساوی تاریخ خرید/تحویل باشد
         if (d.type === 'purchase' && !d.isPreorder && ['chick', 'adult'].includes(itCat) && it.hatchDate) {

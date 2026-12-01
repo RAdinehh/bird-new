@@ -123,7 +123,7 @@ export default function HallCard(props: HallCardProps) {
           if (!it) return null;
           return <Tag tone={it.tone}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} /><span>{it.label}</span></span></Tag>;
         })()}
-        {zoneCount > 0 ? <Tag tone="blue">{fmt.int(zoneCount)} بخش</Tag> : null}
+        {zoneCount > 0 ? <Tag tone="blue">{fmt.int(zoneCount)} {t('hall_section')}</Tag> : null}
         {hallFlocks.length > 0 ? <Tag tone="green">{fmt.int(hallFlocks.length)} {t('flock')}</Tag> : null}
       </>}
       stats={<>
@@ -137,7 +137,7 @@ export default function HallCard(props: HallCardProps) {
  <RowGrid>
  <Row l="مساحت"v={`${fmt.num(area)} م²`} />
  <Row l="حجم"v={`${fmt.code(volume.toFixed(1))} م³`} />
- <Row l="ظرفیت"v={h.capacity ? `${fmt.int(h.capacity)} پرنده`: '—'} />
+ <Row l={t('hall_capacity')}v={h.capacity ? `${fmt.int(h.capacity)} پرنده`: '—'} />
  {realCapacity && !h.capacity && (
  <Row l="ظرفیت پیشنهادی"v={`~${fmt.int(realCapacity)}`} accent />
  )}
@@ -178,7 +178,7 @@ export default function HallCard(props: HallCardProps) {
  ? `${fmt.int(airChanges)} بار/ساعت`
  : (h.ventilation && h.ventilation >0)
  ? `${fmt.int(h.ventilation)} m³/h`
- : 'ثبت نشده'
+ : t('not_recorded')
  }
  icon={totalAirflow >0 ? airIcon : undefined}
  hint={totalAirflow >0 ? airAdvice : undefined} />
@@ -188,7 +188,7 @@ export default function HallCard(props: HallCardProps) {
  ? `${fmt.int(lux)} لوکس`
  : (h.light && h.light >0)
  ? `${fmt.int(h.light)} لوکس`
- : 'ثبت نشده'
+ : t('not_recorded')
  }
  icon={totalLightW >0 ? lightIcon : undefined}
  hint={totalLightW >0 ? lightAdvice : undefined} />

@@ -38,7 +38,7 @@ export default function DeferModal({ deferModal, onClose, deferDate, setDeferDat
       title="⏰ تعویق سرسید"
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={handleConfirm}>تأیید</Btn>
+          <Btn variant="primary" onClick={handleConfirm}>{t('action_confirm')}</Btn>
           <Btn onClick={() => onClose()}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
@@ -69,7 +69,7 @@ export default function DeferModal({ deferModal, onClose, deferDate, setDeferDat
             onTouch={() => markTouched('deferReason')}
           >
             <Input 
-              placeholder="علت" 
+              placeholder={t('label_reason')} 
               value={deferReason} 
               onChange={e => setDeferReason(e.target.value)} 
             />

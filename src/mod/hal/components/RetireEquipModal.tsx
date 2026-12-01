@@ -193,7 +193,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
         )}
 
         <Field label="تاریخ خروج">
-          <DatePicker value={soldAt} onChange={setSoldAt} placeholder="انتخاب تاریخ" autoToday />
+          <DatePicker value={soldAt} onChange={setSoldAt} placeholder={t('label_select_date')} autoToday />
         </Field>
 
         <Field label={t('label_notes')}>

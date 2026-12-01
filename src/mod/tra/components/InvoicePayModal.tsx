@@ -157,7 +157,7 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
         <>
           <Grid2>
             <Field label={t('check_number')} required error={showError('checkNo')} onTouch={() => markTouched('checkNo')}>
-              <input value={checkNo} onChange={e => setCheckNo(e.target.value)} placeholder="شماره"
+              <input value={checkNo} onChange={e => setCheckNo(e.target.value)} placeholder={t('label_number')}
                 style={{ width: '100%', padding: 'var(--pad-normal)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)', fontFamily: 'inherit', boxSizing: 'border-box' }} />
             </Field>
             <Field label={t('bank')}>

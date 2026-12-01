@@ -50,8 +50,8 @@ export const UOM_RULES: Record<string, UOMRule> = {
   medicine: {
     baseUnit: 'ml',
     units: [
-      { value: 'ml',   label: 'میلی‌لیتر', factor: 1,    dimension: 'volume' },
-      { value: 'l',    label: 'لیتر',       factor: 1000, dimension: 'volume' },
+      { value: 'ml',   label: t('unit_ml'), factor: 1,    dimension: 'volume' },
+      { value: 'l',    label: t('unit_liter'),       factor: 1000, dimension: 'volume' },
       { value: 'g',    label: t('unit_gram'),        factor: null, dimension: 'mass' },   // unitWeight
       { value: 'kg',   label: t('unit_kg'),    factor: null, dimension: 'mass' },   // unitWeight
       { value: 'vial', label: 'ویال',       factor: null, dimension: 'count' },
@@ -65,7 +65,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
     baseUnit: 'vial',
     units: [
       { value: 'vial', label: 'ویال', factor: 1,    dimension: 'count' },
-      { value: 'dose', label: 'دوز',  factor: null, dimension: 'count' },   // unitWeight = doses/vial
+      { value: 'dose', label: t('unit_dose'),  factor: null, dimension: 'count' },   // unitWeight = doses/vial
       { value: 'pack', label: 'بسته', factor: null, dimension: 'count' },
     ],
     default: 'vial',
@@ -120,12 +120,12 @@ export const UOM_RULES: Record<string, UOMRule> = {
       { value: 'pcs',    label: t('unit_pcs'),     factor: 1,    dimension: 'count' },
       { value: 'kg',     label: t('unit_kg'), factor: 1,    dimension: 'mass' },
       { value: 'ton',    label: 'تن',      factor: 1000, dimension: 'mass' },
-      { value: 'l',      label: 'لیتر',    factor: 1,    dimension: 'volume' },
+      { value: 'l',      label: t('unit_liter'),    factor: 1,    dimension: 'volume' },
       { value: 'bag',    label: 'کیسه',    factor: null, dimension: 'mass' },
       { value: 'roll',   label: 'رول',     factor: 1,    dimension: 'count' },
       { value: 'pack',   label: 'بسته',    factor: null, dimension: 'count' },
       { value: 'day',    label: 'روزکار',  factor: 1,    dimension: 'count' },
-      { value: 'month',  label: 'ماه',     factor: 1,    dimension: 'count' },
+      { value: 'month',  label: t('label_month'),     factor: 1,    dimension: 'count' },
       { value: 'bill',   label: 'قبض',     factor: 1,    dimension: 'count' },
       { value: 'trip',   label: 'دربستی',  factor: 1,    dimension: 'count' },
       { value: 'km',     label: 'کیلومتر', factor: 1,    dimension: 'count' },

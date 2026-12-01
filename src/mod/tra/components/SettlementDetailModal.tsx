@@ -95,8 +95,8 @@ export default function SettlementDetailModal({
       <Row l="شماره قرارداد" v={deal.dealNumber || '—'} />
       <Row l="نوع معامله" v={DEAL_LABEL[deal.type] || deal.type} />
       <Row l="طرف حساب" v={party?.name || '—'} />
-      <Row l="از تاریخ" v={fmt.date(settlement.periodStart)} />
-      <Row l="تا تاریخ" v={fmt.date(settlement.periodEnd)} />
+      <Row l={t('label_date_from')} v={fmt.date(settlement.periodStart)} />
+      <Row l={t('label_date_to')} v={fmt.date(settlement.periodEnd)} />
 
       {/* 📦 فروش‌های دوره */}
       <SectionTitle>📦 فروش‌های دوره ({fmt.count(salesSnapshot.length)})</SectionTitle>
@@ -127,7 +127,7 @@ export default function SettlementDetailModal({
       <Row l="خالص قابل پرداخت" v={`${fmt.money(settlement.netPayable || 0)}`} />
       <Row l="دریافت‌شده" v={`${fmt.money(settlement.paidAmount || 0)}`} />
       <Row
-        l="مانده"
+        l={t('label_remaining')}
         v={
           <span style={{ color: balance > 0 ? 'var(--danger)' : 'var(--accent)' }}>
             {fmt.money(Math.abs(balance))}

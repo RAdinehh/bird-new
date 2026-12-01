@@ -86,7 +86,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
       onToggle={onToggle}
       badge={<Tag tone={statusTone}>{statusLabel}</Tag>}
       stats={<>
-        <StatBox icon="clock" label="مانده" value={fmt.day(remain) + t('unit_day')} tone={remain <= 3 ? 'warn' : 'default'} />
+        <StatBox icon="clock" label={t('label_remaining')} value={fmt.day(remain) + t('unit_day')} tone={remain <= 3 ? 'warn' : 'default'} />
         <Dot />
         <StatBox icon="stats" label="پیشرفت" value={fmt.int(Math.min(100, Math.round(age / Math.max(1, totalDays) * 100))) + '٪'} tone="accent" />
       </>}
@@ -157,7 +157,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مالی</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {e.unitPrice && <Row l="قیمت هر تخم"v={fmt.money(e.unitPrice)} />}
- {(e as any).shippingCost && <Row l="هزینه حمل"v={fmt.money((e as any).shippingCost)} />}
+ {(e as any).shippingCost && <Row l={t('flock_shipping_cost')}v={fmt.money((e as any).shippingCost)} />}
  {e.totalPrice && (
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--input-bg)', color: 'var(--text)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
  <span>جمع تخم:</span><span>{fmt.money(e.totalPrice)}</span>

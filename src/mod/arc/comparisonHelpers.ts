@@ -44,16 +44,16 @@ export const COMPARISON_HELP_TEXT =
   DEFAULT_COMPARISON_HELP;
 
 export const COMPARISON_METRICS: MetricSpec[] = [
-  { key: 'epef', label: 'شاخص تولید', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
-  { key: 'fcr', label: 'ضریب تبدیل', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 2 },
-  { key: 'livabilityPct', label: 'زنده‌مانی', ruleText: 'بیشتر بهتر', better: 'higher', unit: '٪', decimals: 1 },
-  { key: 'brokenEggRatePct', label: t('broken_egg'), ruleText: 'کمتر بهتر', better: 'lower', unit: '٪', decimals: 1 },
-  { key: 'initialCost', label: 'هزینه اولیه', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
-  { key: 'recordedCost', label: 'هزینه تمام‌شده', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
-  { key: 'recordedRevenue', label: 'درآمد ثبت‌شده', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
-  { key: 'totalMortality', label: 'کل تلفات', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
-  { key: 'totalFeedKg', label: 'کل دان', ruleText: 'کمتر بهتر', better: 'lower', unit: 'kg', decimals: 0 },
-  { key: 'totalEggs', label: 'کل تخم', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
+  { key: 'epef', label: 'شاخص تولید', ruleText: t('higher_is_better'), better: 'higher', unit: '', decimals: 0 },
+  { key: 'fcr', label: 'ضریب تبدیل', ruleText: t('lower_is_better'), better: 'lower', unit: '', decimals: 2 },
+  { key: 'livabilityPct', label: 'زنده‌مانی', ruleText: t('higher_is_better'), better: 'higher', unit: '٪', decimals: 1 },
+  { key: 'brokenEggRatePct', label: t('broken_egg'), ruleText: t('lower_is_better'), better: 'lower', unit: '٪', decimals: 1 },
+  { key: 'initialCost', label: 'هزینه اولیه', ruleText: t('lower_is_better'), better: 'lower', unit: '', decimals: 0 },
+  { key: 'recordedCost', label: 'هزینه تمام‌شده', ruleText: t('lower_is_better'), better: 'lower', unit: '', decimals: 0 },
+  { key: 'recordedRevenue', label: 'درآمد ثبت‌شده', ruleText: t('higher_is_better'), better: 'higher', unit: '', decimals: 0 },
+  { key: 'totalMortality', label: 'کل تلفات', ruleText: t('lower_is_better'), better: 'lower', unit: '', decimals: 0 },
+  { key: 'totalFeedKg', label: 'کل دان', ruleText: t('lower_is_better'), better: 'lower', unit: 'kg', decimals: 0 },
+  { key: 'totalEggs', label: 'کل تخم', ruleText: t('higher_is_better'), better: 'higher', unit: '', decimals: 0 },
 ];
 
 export function cleanCandidateTitle(rawLabel: string, fallbackName: string): string {
@@ -78,7 +78,7 @@ export function extractNumericMetric(metric: ComparableFlockMetric, key: string)
 }
 
 export function formatNumFa(val: number | null, decimals: number, unit: string): string {
-  if (val === null || Number.isNaN(val)) return 'ثبت نشده';
+  if (val === null || Number.isNaN(val)) return t('not_recorded');
   const formatted = getGlobalFormat().num(Number(val));
   return unit ? `${formatted} ${unit}` : formatted;
 }

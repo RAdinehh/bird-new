@@ -167,10 +167,10 @@ export default function HatchFormModal(props: HatchFormModalProps) {
 
       <SectionTitle>
         <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
-        {' '}تاریخ هچ
+        {' '}{t('flock_hatch_date')}
       </SectionTitle>
       <Field label={t('label_date')} required>
-        <DatePicker value={formDate} onChange={v => setFormDate(v)} placeholder="انتخاب تاریخ" autoToday />
+        <DatePicker value={formDate} onChange={v => setFormDate(v)} placeholder={t('label_select_date')} autoToday />
       </Field>
 
       <ErrorBox>{err}</ErrorBox>

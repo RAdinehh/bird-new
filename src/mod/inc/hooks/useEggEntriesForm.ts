@@ -135,7 +135,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
           'هچ ردیف‌های دیگر:\n' + conflicts.join('\n') + '\n\n' +
           '💡 برای هچ همزمان، پرنده دوره‌بلندتر رو زودتر وارد کن.\n\n' +
           'ادامه بدهم؟';
-        if (!await showConfirmAsync('تأیید', msg)) return;
+        if (!await showConfirmAsync(t('action_confirm'), msg)) return;
       }
     }
 
@@ -170,7 +170,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
         const percent = Math.round((used / refCap) * 100);
         if (percent > 100) {
           const extra = Math.round((used - refCap) * 10) / 10;
-          const ok = await showConfirmAsync('⚠️ با این ردیف، ظرفیت به ' + getGlobalFormat().num(percent) + '٪ می‌رسد.\n' + 'واحد اضافی — ' + getGlobalFormat().count(extra) + '\n\nادامه بدهم؟', 'تأیید');
+          const ok = await showConfirmAsync('⚠️ با این ردیف، ظرفیت به ' + getGlobalFormat().num(percent) + '٪ می‌رسد.\n' + 'واحد اضافی — ' + getGlobalFormat().count(extra) + '\n\nادامه بدهم؟', t('action_confirm'));
           if (!ok) return;
         }
       }
@@ -302,7 +302,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
     setDraftRows([]);
     setOpen(false);
     toastMsg.info(getGlobalFormat().count(savedCount) + ' ورودی ثبت شد');
-    if (onGoTo && await showConfirmAsync('تأیید', 'به کندلینگ برو؟')) {
+    if (onGoTo && await showConfirmAsync(t('action_confirm'), 'به کندلینگ برو؟')) {
       setTimeout(() => onGoTo('candlings'), 100);
     }
   };
@@ -340,7 +340,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
     if (!entry) return;
     let delInv = false;
     if (entry.generatedInvoiceId) {
-      delInv = await showConfirmAsync('تأیید', 'این ورودی یک فاکتور در معاملات ساخته.\nتایید — فاکتور هم حذف شود\nلغو — فقط ورودی حذف شود', { danger: true });
+      delInv = await showConfirmAsync(t('action_confirm'), 'این ورودی یک فاکتور در معاملات ساخته.\nتایید — فاکتور هم حذف شود\nلغو — فقط ورودی حذف شود', { danger: true });
     }
     if (delInv && entry.generatedInvoiceId) { try { deleteInvoice(entry.generatedInvoiceId); } catch {} }
     deleteEntry(id);

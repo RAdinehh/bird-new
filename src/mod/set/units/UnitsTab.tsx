@@ -157,8 +157,8 @@ export default function UnitsTab() {
             onChange={v => update({ volume: v as VolumeUnit })}
             options={[
               { v: 'cc', l: 'سی‌سی' },
-              { v: 'ml', l: 'میلی‌لیتر' },
-              { v: 'L', l: 'لیتر' },
+              { v: 'ml', l: t('unit_ml') },
+              { v: 'L', l: t('unit_liter') },
             ]}
             preview={fmt.volume(SAMPLE.volume)}
           />

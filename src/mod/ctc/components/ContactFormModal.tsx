@@ -133,7 +133,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             <Field label="آدرس"><Input placeholder="آدرس" value={form.address} onChange={e => setForm({...form, address: e.target.value})} /></Field>
           </Grid2>
 
-          <Field label="جنسیت" hint="برای پیام‌های محترمانه (یادآوری، صورت‌حساب)">
+          <Field label={t('label_gender')} hint="برای پیام‌های محترمانه (یادآوری، صورت‌حساب)">
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {GENDER_OPTIONS.map(opt => {
                 const active = (form.gender || 'unspecified') === opt.value;
@@ -239,7 +239,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                 dir="ltr"
                 inputMode="tel"
                 maxLength={20}
-                placeholder="شماره"
+                placeholder={t('label_number')}
                 value={form.bankAccount?.accountNumber || ''}
                 onChange={e => {
                   const v = toEn(e.target.value).replace(/\D/g, '').slice(0, 20);
@@ -259,7 +259,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                 dir="ltr"
                 inputMode="tel"
                 maxLength={16}
-                placeholder="شماره"
+                placeholder={t('label_number')}
                 value={form.bankAccount?.cardNumber || ''}
                 onChange={e => {
                   const v = toEn(e.target.value).replace(/\D/g, '').slice(0, 16);

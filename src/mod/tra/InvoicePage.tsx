@@ -276,7 +276,7 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
   const undoDelete = () => {
     if (!undoData) return;
     const arr = Array.isArray((undoData as any).item) ? (undoData as any).item : [(undoData as any).item];
-    try { arr.forEach((it: any) => { try { addInvoice(it); } catch {} }); toastMsg.restoredBulk(arr.length, 'مورد'); }
+    try { arr.forEach((it: any) => { try { addInvoice(it); } catch {} }); toastMsg.restoredBulk(arr.length, t('label_item_count')); }
     catch { toastMsg.error('بازگردانی ناموفق'); }
     setUndoData(null);
   };
@@ -293,7 +293,7 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
     if (ms.selectionMode) setExpandedId(null);
   }, [ms.selectionMode]);
 
-  useFab(active && list.length > 0 ? { label: 'علت', onClick: openNew, wakeMode: false } : null);
+  useFab(active && list.length > 0 ? { label: t('label_reason'), onClick: openNew, wakeMode: false } : null);
 
   // ═══ اعتبارسنجی زنده ═══
   // 🆕 Filter empty items/payments to match save() behavior in useInvoiceForm.ts
@@ -561,7 +561,7 @@ return (
                 ? `مبلغ ${fmt.money(rem, { withUnit: false })} تومان بخشیده می‌شود و فاکتور تسویه می‌شود.`
                 : `مبلغ ${fmt.money(rem, { withUnit: false })} تومان از طلب مشتری کسر شده و فاکتور بسته می‌شود.`,
               {
-                label: 'علت',
+                label: t('label_reason'),
                 placeholder: isPurchase
                   ? 'شرح تخفیف یا توافق با فروشنده برای تسویه مانده...'
                   : 'توضیح دلیل عدم وصول یا توافق با مشتری...',
@@ -614,7 +614,7 @@ return (
                 ? `مبلغ ${fmt.money(rem, { withUnit: false })} تومان بخشیده می‌شود و فاکتور تسویه می‌شود.`
                 : `مبلغ ${fmt.money(rem, { withUnit: false })} تومان از طلب مشتری کسر شده و فاکتور بسته می‌شود.`,
               {
-                label: 'علت',
+                label: t('label_reason'),
                 placeholder: isPurchase
                   ? 'شرح تخفیف یا توافق با فروشنده برای تسویه مانده...'
                   : 'توضیح دلیل عدم وصول یا توافق با مشتری...',

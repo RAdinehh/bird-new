@@ -341,7 +341,7 @@ export default function FlockCard(props: FlockCardProps) {
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مکان</div>
  <RowGrid>
  {hall && <Row l={t('hall')}v={<EntityLink type="hall"id={hall.id} label={hall.name} />} />}
- {zone && <Row l="بخش"v={<EntityLink type="zone"id={zone.id} label={zone.name} />} />}
+ {zone && <Row l={t('hall_section')}v={<EntityLink type="zone"id={zone.id} label={zone.name} />} />}
  </RowGrid>
  </>
  )}
@@ -418,7 +418,7 @@ export default function FlockCard(props: FlockCardProps) {
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>هزینه‌ها</div>
  <RowGrid>
  {costs.birdCost >0 && <Row l="قیمت پرنده‌ها"v={fmt.money(costs.birdCost)} />}
- {costs.delivery >0 && <Row l="هزینه حمل"v={fmt.money(costs.delivery)} />}
+ {costs.delivery >0 && <Row l={t('flock_shipping_cost')}v={fmt.money(costs.delivery)} />}
  {costs.other >0 && <Row l={t('label_other')}v={fmt.money(costs.other)} />}
  {dealType === 'rent'&& costs.rentOwed >0 && (
  <>
@@ -551,7 +551,7 @@ export default function FlockCard(props: FlockCardProps) {
  <HelpIcon text={HELP.flk.consumption} />
  </div>
  <RowGrid>
- {cons.feed.total >0 && <Row l="دان"v={`${fmt.int(cons.feed.total)} کیلو`} />}
+ {cons.feed.total >0 && <Row l={t('feed_grain')}v={`${fmt.int(cons.feed.total)} کیلو`} />}
  {cons.medicine.total >0 && <Row l="دارو"v={cons.medicine.cost >0 ? fmt.money(cons.medicine.cost) : `${fmt.int(cons.medicine.total)}`} />}
  {cons.herbal.total >0 && <Row l="دارو گیاهی"v={cons.herbal.cost >0 ? fmt.money(cons.herbal.cost) : `${fmt.int(cons.herbal.total)}`} />}
  {cons.vaccine.total >0 && <Row l={t('vaccine')}v={cons.vaccine.cost >0 ? fmt.money(cons.vaccine.cost) : `${fmt.int(cons.vaccine.total)}`} />}

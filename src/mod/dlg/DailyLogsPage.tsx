@@ -174,7 +174,7 @@ export default function DailyLogsPage() {
 
   const totalActiveLogs = logs.filter(l => (l.status || 'active') === 'active').length;
   const tabs: { id: TabId; label: string }[] = [
-    { id: 'today', label: 'امروز' },
+    { id: 'today', label: t('label_today') },
     { id: 'history', label: 'تاریخچه' },
     ...(archivedLogs.length > 0 ? [{ id: 'archive' as TabId, label: t('action_archive') }] : []),
     { id: 'aggregate', label: 'جمع‌بندی' },

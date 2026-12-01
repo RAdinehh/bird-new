@@ -16,7 +16,7 @@ import { Modal, Btn, Empty } from '../../../shr/components/ui';
 
 const CAT_LABEL: Record<string, string> = {
   chick: 'جوجه', egg: t('egg'), fertile_egg: t('fertile_egg'),
-  adult: t('adult_bird'), feed: 'دان', medicine: 'دارو',
+  adult: t('adult_bird'), feed: t('feed_grain'), medicine: 'دارو',
   vaccine: t('vaccine'), herbal: t('herbal'), equipment: t('equipment'),
   manure: t('manure'), broken: t('broken_egg'), other: t('label_other'),
 };
@@ -176,7 +176,7 @@ export default function ChecksModal({ open, onClose }: Props) {
     const info = STATUS_INFO[row.status];
     const dueLabel = row.daysUntilDue === null ? null
       : row.daysUntilDue < 0 ? `${fmt.day(Math.abs(row.daysUntilDue))} روز گذشته`
-      : row.daysUntilDue === 0 ? 'امروز'
+      : row.daysUntilDue === 0 ? t('label_today')
       : `${fmt.day(row.daysUntilDue)} روز مانده`;
     const dueTone = row.daysUntilDue !== null && row.daysUntilDue <= 3 ? 'var(--danger)'
       : row.daysUntilDue !== null && row.daysUntilDue <= 7 ? 'var(--warn)'

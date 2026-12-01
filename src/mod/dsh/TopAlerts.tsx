@@ -108,7 +108,7 @@ export default function TopAlerts({
                           {party?.name || '—'}
                         </span>
                         <span style={{ color: `var(--${tone})`, fontSize: 'var(--fs-xs)' }}>
-                          {(days ?? 0) < 0 ? `${fmt.day(Math.abs(days ?? 0))} روز گذشته` : (days === 0 ? 'امروز' : `${fmt.day(days ?? 0)} روز مانده`)}
+                          {(days ?? 0) < 0 ? `${fmt.day(Math.abs(days ?? 0))} روز گذشته` : (days === 0 ? t('label_today') : `${fmt.day(days ?? 0)} روز مانده`)}
                         </span>
                         <span style={{ fontWeight: 700, color: `var(--${tone})` }}>
                           {fmt.money(remaining(inv))}

@@ -25,7 +25,7 @@ export default function TransferModal(props: TransferModalProps) {
       open={!!transferModal}
       onClose={onClose}
       title={transferModal ? `تغییر به ${WORKFLOW_LABEL[transferModal.to]}` : ''}
-      footer={<BtnRow><Btn variant="primary" onClick={onConfirm}>تأیید</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={onConfirm}>{t('action_confirm')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
     >
       {transferModal && (
         <>

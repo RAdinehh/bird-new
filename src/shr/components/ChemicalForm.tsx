@@ -11,7 +11,7 @@ import { ToggleChip } from './itemFormHelpers';
 export default function ChemicalForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const c: ChemicalDetails = item.chemicalDetails || {
     name: '', activeIngredient: '', strength: '', form: '',
-    doseValue: null, doseUnit: 'میلی‌لیتر', useMethod: '', withdrawalDays: null,
+    doseValue: null, doseUnit: t('unit_ml'), useMethod: '', withdrawalDays: null,
   };
 
   const setC = (patch: Partial<ChemicalDetails>) => {
@@ -33,7 +33,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
           <Input value={c.name} onChange={e => setC({ name: e.target.value })} placeholder={t('label_name')} />
         </Field>
         <Field label="ماده مؤثره" required>
-          <Input value={c.activeIngredient} onChange={e => setC({ activeIngredient: e.target.value })} placeholder="ماده" />
+          <Input value={c.activeIngredient} onChange={e => setC({ activeIngredient: e.target.value })} placeholder={t('sex_female')} />
         </Field>
       </Grid2>
 
@@ -54,7 +54,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
       </Grid2>
 
       <Grid3>
-        <Field label="دوز">
+        <Field label={t('unit_dose')}>
           <Input
             mode="number"
             value={c.doseValue !== null ? String(c.doseValue) : ''}
@@ -63,7 +63,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
         </Field>
         <Field label={t('label_unit')}>
           <Select value={c.doseUnit} onChange={e => setC({ doseUnit: e.target.value })}>
-            <option value="میلی‌لیتر">میلی‌لیتر</option>
+            <option value={t('unit_ml')}>{t('unit_ml')}</option>
             <option value="میلی‌گرم">میلی‌گرم</option>
             <option value={t('unit_gram')}>{t('unit_gram')}</option>
           </Select>

@@ -116,7 +116,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
               badge={
                 hasLogs
                   ? <Tag tone="accent">{fmt.count(existingLogs.length)} ثبت</Tag>
-                  : <Tag tone="warn">ثبت نشده</Tag>
+                  : <Tag tone="warn">{t('not_recorded')}</Tag>
               }
               isOpen={isExpanded}
               onToggle={() => {

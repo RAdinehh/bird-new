@@ -14,4 +14,10 @@ export const FLK_LOCALE = {
   farm_mixed: { label: 'ترکیبی', icon: 'farm_mixed', aliases: ['دومنظوره'] },
   growth_stages: { label: 'مراحل رشد و سن', icon: 'stats' },
   mortality: { label: 'تلفات', icon: 'mortality', aliases: ['مرگ‌ومیر'] },
+  sex_female: { label: 'ماده', icon: 'tag' },
+  sex_male: { label: 'نر', icon: 'tag' },
+  flock_hatch_date: { label: 'تاریخ هچ', icon: 'tag' },
+  flock_purchase_date: { label: 'تاریخ خرید', icon: 'date' },
+  flock_shipping_cost: { label: 'هزینه حمل', icon: 'tag' },
+  flock_source: { label: 'گله مبدأ', icon: 'tag', aliases: ['گله مبدا'] },
 } as const satisfies Record<string, DictionaryEntry>;

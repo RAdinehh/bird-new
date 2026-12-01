@@ -17,8 +17,8 @@ export function getBrdBreedsConfig(ctx: { birds: Bird[] }): FilterConfig<Breed> 
         key: 'hasStandard', label: 'استاندارد', kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (br: Breed) => br.standardKey ? 'yes' : 'no',
       },
@@ -35,7 +35,7 @@ export function getBrdBreedsConfig(ctx: { birds: Bird[] }): FilterConfig<Breed> 
         compare: (a: Breed, b: Breed) => (a.fcr || 0) - (b.fcr || 0),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Breed, b: Breed) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },
@@ -55,8 +55,8 @@ export function getBrdBirdsConfig(ctx: { breeds: Breed[] }): FilterConfig<Bird> 
         key: 'hasBreeds', label: t('breed'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'yes', label: 'دارد' },
-          { value: 'no', label: 'ندارد' },
+          { value: 'yes', label: t('label_has') },
+          { value: 'no', label: t('label_has_not') },
         ],
         getValue: (b: Bird) => ctx.breeds.some(x => x.birdId === b.id) ? 'yes' : 'no',
       },
@@ -68,7 +68,7 @@ export function getBrdBirdsConfig(ctx: { breeds: Breed[] }): FilterConfig<Bird> 
         compare: (a: Bird, b: Bird) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'createdAt', label: 'جدیدترین', icon: <IconClock size={18} />,
+        key: 'createdAt', label: t('label_newest'), icon: <IconClock size={18} />,
         hint: 'بر اساس تاریخ ایجاد',
         compare: (a: Bird, b: Bird) => (a.createdAt || '').localeCompare(b.createdAt || ''),
       },

@@ -157,16 +157,16 @@ export default function FormulaFormModal(props: Props) {
 
     <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> مواد مغذی محاسبه‌شده</span></SectionTitle>
     <Grid2>
-     <NutrientRow l="پروتئین" value={nutrients.protein} target={selectedReq ? selectedReq.protein : undefined} unit="٪" />
-     <NutrientRow l="انرژی" value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
+     <NutrientRow l={t('nutrient_protein')} value={nutrients.protein} target={selectedReq ? selectedReq.protein : undefined} unit="٪" />
+     <NutrientRow l={t('nutrient_energy')} value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
     </Grid2>
     <Grid2>
      <NutrientRow l={t('calcium')} value={nutrients.calcium} target={selectedReq ? selectedReq.calcium : undefined} unit="٪" />
-     <NutrientRow l="فسفر" value={nutrients.phosphorus} target={selectedReq ? selectedReq.phosphorus : undefined} unit="٪" />
+     <NutrientRow l={t('nutrient_phosphorus')} value={nutrients.phosphorus} target={selectedReq ? selectedReq.phosphorus : undefined} unit="٪" />
     </Grid2>
     <Grid2>
-     <NutrientRow l="متیونین" value={nutrients.methionine} target={selectedReq ? selectedReq.methionine : undefined} unit="٪" />
-     <NutrientRow l="لیزین" value={nutrients.lysine} target={selectedReq ? selectedReq.lysine : undefined} unit="٪" />
+     <NutrientRow l={t('nutrient_methionine')} value={nutrients.methionine} target={selectedReq ? selectedReq.methionine : undefined} unit="٪" />
+     <NutrientRow l={t('nutrient_lysine')} value={nutrients.lysine} target={selectedReq ? selectedReq.lysine : undefined} unit="٪" />
     </Grid2>
 
     {nutrients.price > 0 ? (

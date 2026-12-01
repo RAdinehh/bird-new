@@ -32,7 +32,7 @@ export interface FlockValueResult {
 }
 
 export const KIND_LABEL: Record<string, string> = {
-  chicken: t('chicken'), turkey: 'بوقلمون', goose: 'غاز', duck: 'اردک', quail: 'بلدرچین',
+  chicken: t('chicken'), turkey: t('turkey'), goose: t('goose'), duck: t('duck'), quail: t('quail'),
 };
 
 export function useFlockValue() {

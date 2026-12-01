@@ -215,7 +215,7 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
               <input
                 value={checkNo}
                 onChange={e => setCheckNo(e.target.value)}
-                placeholder="شماره"
+                placeholder={t('label_number')}
                 style={{
                   width: '100%',
                   padding: 'var(--pad-normal)',

@@ -91,7 +91,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
         <Field label={t('label_unit')}>
           <Select value={h.doseUnit} onChange={e => setH({ doseUnit: e.target.value })}>
             <option value={t('unit_gram')}>{t('unit_gram')}</option>
-            <option value="میلی‌لیتر">میلی‌لیتر</option>
+            <option value={t('unit_ml')}>{t('unit_ml')}</option>
             <option value={t('unit_pcs')}>{t('unit_pcs')}</option>
             <option value="قطره">قطره</option>
           </Select>

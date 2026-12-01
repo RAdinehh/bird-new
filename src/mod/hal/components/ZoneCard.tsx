@@ -52,7 +52,7 @@ export default function ZoneCard({
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات بخش</div>
  <RowGrid>
  <Row l={t('hall')}v={hall ? <EntityLink type="hall"id={hall.id} label={hall.name} />: '—'} />
- <Row l="ظرفیت"v={z.capacity ? `${fmt.count(z.capacity)} پرنده`: '—'} />
+ <Row l={t('hall_capacity')}v={z.capacity ? `${fmt.count(z.capacity)} پرنده`: '—'} />
  </RowGrid>
  {flocks.length >0 && (
  <>

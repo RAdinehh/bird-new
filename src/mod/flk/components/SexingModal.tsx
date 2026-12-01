@@ -239,7 +239,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
         </div>
       ) : isIncomplete && autoFillField ? (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--info)', marginBottom: 8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {autoFillField === 'male' ? 'نر' : autoFillField === 'female' ? 'ماده' : t('status_unknown')} = {fmt.count(autoFillValue)} (خودکار — وارد کنید)
+          {autoFillField === 'male' ? t('sex_male') : autoFillField === 'female' ? t('sex_female') : t('status_unknown')} = {fmt.count(autoFillValue)} (خودکار — وارد کنید)
         </div>
       ) : mismatch ? (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', marginBottom: 8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

@@ -321,7 +321,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       map.get(key)!.push(e);
     }
     const sortedKeys = Array.from(map.keys()).sort((a, b) => b.localeCompare(a));
-    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || t('status_unknown')), events: map.get(k)! }));
+    return sortedKeys.map(k => ({ label: k === today ? t('label_today') : (k || t('status_unknown')), events: map.get(k)! }));
   }, [flock.events, filter]);
 
   const auditGroups = useMemo(() => {
@@ -334,7 +334,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       map.get(key)!.push(e);
     }
     const sortedKeys = Array.from(map.keys()).sort((a, b) => b.localeCompare(a));
-    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || t('status_unknown')), events: map.get(k)! }));
+    return sortedKeys.map(k => ({ label: k === today ? t('label_today') : (k || t('status_unknown')), events: map.get(k)! }));
   }, [flock.sexBalanceEvents]);
 
   const visibleData = useMemo(() => {
@@ -545,7 +545,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}>توضیح (اختیاری)</span>
-              <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder="علت" style={{ background: '#ffffff', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', height: 40, padding: '0 var(--sp-3)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', color: 'var(--text)', outline: 'none', width: '100%' }} />
+              <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_reason')} style={{ background: '#ffffff', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', height: 40, padding: '0 var(--sp-3)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', color: 'var(--text)', outline: 'none', width: '100%' }} />
             </div>
           </div>
 
@@ -721,7 +721,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               fontWeight: 700,
               color: 'var(--muted)',
             }}>
-              <span>جنسیت</span>
+              <span>{t('label_gender')}</span>
               <span style={{ textAlign: 'center' }}>اولیه</span>
               <span style={{ textAlign: 'center' }}>{t('mortality')}</span>
               <span style={{ textAlign: 'center' }}>{t('sale')}</span>
@@ -731,7 +731,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
 
             {/* نر — بدون ایموجی */}
             <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr 1fr 1fr', padding: '6px 0', borderBottom: '1px dashed var(--accent-border)', fontSize: 'var(--fs-sm)' }}>
-              <span style={{ color: 'var(--info)', fontWeight: 700 }}>نر</span>
+              <span style={{ color: 'var(--info)', fontWeight: 700 }}>{t('sex_male')}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace' }}>{fmt.count(sexAggregates.init.male)}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.deaths.male > 0 ? 'var(--danger)' : 'var(--muted)' }}>{sexAggregates.deaths.male > 0 ? `-${fmt.count(sexAggregates.deaths.male)}` : '۰'}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.sells.male > 0 ? 'var(--purple)' : 'var(--muted)' }}>{sexAggregates.sells.male > 0 ? `-${fmt.count(sexAggregates.sells.male)}` : '۰'}</span>
@@ -741,7 +741,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
 
             {/* ماده — بدون ایموجی */}
             <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr 1fr 1fr', padding: '6px 0', borderBottom: '1px dashed var(--accent-border)', fontSize: 'var(--fs-sm)' }}>
-              <span style={{ color: 'var(--purple)', fontWeight: 700 }}>ماده</span>
+              <span style={{ color: 'var(--purple)', fontWeight: 700 }}>{t('sex_female')}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace' }}>{fmt.count(sexAggregates.init.female)}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.deaths.female > 0 ? 'var(--danger)' : 'var(--muted)' }}>{sexAggregates.deaths.female > 0 ? `-${fmt.count(sexAggregates.deaths.female)}` : '۰'}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.sells.female > 0 ? 'var(--purple)' : 'var(--muted)' }}>{sexAggregates.sells.female > 0 ? `-${fmt.count(sexAggregates.sells.female)}` : '۰'}</span>
@@ -933,8 +933,8 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
 
       {/* ردیف‌های داده */}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        {renderRow('نر', '♂', ev.before.male, ev.after.male, ev.delta.male, 'var(--info)')}
-        {renderRow('ماده', '♀', ev.before.female, ev.after.female, ev.delta.female, 'var(--purple)')}
+        {renderRow(t('sex_male'), '♂', ev.before.male, ev.after.male, ev.delta.male, 'var(--info)')}
+        {renderRow(t('sex_female'), '♀', ev.before.female, ev.after.female, ev.delta.female, 'var(--purple)')}
         {renderRow(t('status_unknown'), '?', ev.before.unknown, ev.after.unknown, ev.delta.unknown, 'var(--muted)', true)}
       </div>
 

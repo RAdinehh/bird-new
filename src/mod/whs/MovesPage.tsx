@@ -113,7 +113,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
       for (const it of arr) {
         try { addMovement(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -326,7 +326,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
  {m.unitPrice >0 ? (
  <>
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مالی</SectionTitle>
- <Row l="قیمت واحد"v={fmt.money(m.unitPrice)} />
+ <Row l={t('label_unit_price')}v={fmt.money(m.unitPrice)} />
  <div style={{ display: 'flex', justifyContent: 'space-between',
  fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)',
  background: 'var(--accent-soft)', color: 'var(--accent)',

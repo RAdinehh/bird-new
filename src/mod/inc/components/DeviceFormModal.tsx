@@ -158,13 +158,13 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           <Field label="قیمت خرید">
             <MoneyField placeholder="۰" value={form.price} onChange={e => setForm({...form, price: e.target.value})} />
           </Field>
-          <Field label="تاریخ خرید">
+          <Field label={t('flock_purchase_date')}>
             <DatePicker value={form.purchasedAt} onChange={v => setForm({...form, purchasedAt: v})}  autoToday />
           </Field>
         </Grid2>
         <Grid2>
           <Field label="گارانتی (ماه)">
-            <NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit="ماه" min={0} max={120} />
+            <NumField placeholder="۰" value={form.warranty} onChange={e => setForm({...form, warranty: e.target.value})} unit={t('label_month')} min={0} max={120} />
           </Field>
           <Field label="هزینه جانبی" hint="نصب، حمل">
             <MoneyField placeholder="۰" value={form.extraCost} onChange={e => setForm({...form, extraCost: e.target.value})} />

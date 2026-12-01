@@ -384,7 +384,7 @@ export function FilterBar<T>({
         }}>
           <Btn variant="primary" onClick={() => setOpenFilters(false)} full>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <IconCheck size={14} /> تأیید
+              <IconCheck size={14} /> {t('action_confirm')}
             </span>
           </Btn>
           <button type="button" onClick={resetAll} style={{

@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { useState, useEffect, useMemo } from 'react';
 import {
   format, parse, addMonths, subMonths, getDate, setDate, setMonth,
@@ -32,7 +33,7 @@ interface Props {
 export default function DatePicker({
   value,
   onChange,
-  placeholder = 'انتخاب تاریخ',
+  placeholder = t('label_select_date'),
   disabled = false,
   required = false,
   error,
@@ -243,7 +244,7 @@ export default function DatePicker({
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="انتخاب تاریخ"
+        title={t('label_select_date')}
         size="md"
         fullWidth
         z={10050}
@@ -260,7 +261,7 @@ export default function DatePicker({
               <Btn
                 onClick={() => { if (isInRange(todayStr)) { setPending(todayStr); setCursor(new Date()); setView('days'); } }}
                 style={{ flex: 1, height: 34 }}
-              >امروز</Btn>
+              >{t('label_today')}</Btn>
               <Btn
                 onClick={() => { setPending(''); }}
                 style={{ flex: 1, height: 34 }}

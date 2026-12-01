@@ -137,7 +137,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
                 }}>{f.name}</div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color, lineHeight: 1.1 }}>
                   {fmt.int(remain)}
-                  <div style={{ fontSize: 'var(--fs-2xs)', fontWeight: 500, color: 'var(--muted)', marginTop: 1 }}>روز مانده</div>
+                  <div style={{ fontSize: 'var(--fs-2xs)', fontWeight: 500, color: 'var(--muted)', marginTop: 1 }}>{t('days_remaining')}</div>
                 </div>
               </div>
             );
@@ -171,7 +171,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
                 flexShrink: 0, textAlign: 'center', lineHeight: 1.1, color,
               }}>
                 <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{fmt.int(remain)}</div>
-                <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>روز مانده</div>
+                <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{t('days_remaining')}</div>
               </div>
             </div>
           );

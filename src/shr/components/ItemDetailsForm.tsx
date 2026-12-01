@@ -191,11 +191,11 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     if (rawIcon && rawIcon !== 'bird' && rawIcon !== '🐔' && rawIcon !== '🐓') return rawIcon;
     const nm = String(b?.name || '');
     if (nm.includes('قوغاز')) return 'swan_goose';
-    if (nm.includes('غاز')) return 'goose';
-    if (nm.includes('اردک')) return 'duck';
-    if (nm.includes('بوقلمون')) return 'turkey';
-    if (nm.includes('بلدرچین')) return 'quail';
-    if (nm.includes('کبوتر')) return 'pigeon';
+    if (nm.includes(t('goose'))) return 'goose';
+    if (nm.includes(t('duck'))) return 'duck';
+    if (nm.includes(t('turkey'))) return 'turkey';
+    if (nm.includes(t('quail'))) return 'quail';
+    if (nm.includes(t('pigeon'))) return 'pigeon';
     return 'chicken';
   };
 
@@ -216,7 +216,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     else if (bn.includes('برهما') || bk.includes('brahma')) icon = 'breed_brahma';
     else if (bn.includes('آرین') || bk.includes('arian')) icon = 'breed_arian';
     else if (bn.includes('ال‌اس‌ال') || bn.includes('ال اس ال') || bk.includes('lsl')) icon = 'breed_lsl';
-    else if (bn.includes('راس') || bk.includes('ross')) icon = 'breed_ross_308';
+    else if (bn.includes(t('unit_head')) || bk.includes('ross')) icon = 'breed_ross_308';
     else if (bn.includes('کاب') || bk.includes('cobb')) icon = 'breed_cobb500';
     else if (bn.includes('آربور') || bk.includes('arbor')) icon = 'breed_arbor_acres';
     else if (bn.includes('ایندین ریور') || bk.includes('indian-river')) icon = 'breed_indian_river';
@@ -355,7 +355,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               }} options={availableHatches.map(h => ({ value: h.id, label: getGlobalFormat().date(h.date), subtitle: `${getGlobalFormat().count(h.hatched)} جوجه`, icon: 'chick' }))} placeholder={FIELD_META.hatch.origin.placeholder} modalTitle={FIELD_META.hatch.origin.modalTitle} />
             </Field>
           ) : (
-            <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
+            <Field label={t('flock_source')} required error={err('flockId')} onTouch={touch('flockId')}>
               <SmartSelect value={String(item.flockId || '')} onChange={v => {
                 const f = flocks.find(x => x.id === v);
                 const age = computeAgeFromHatch(f?.hatchDate);
@@ -403,22 +403,22 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
           {/* ردیف ۲: تاریخ هچ + سن */}
         <Grid2>
           {isPurchase ? (
-            <Field label="تاریخ هچ" required error={err('hatchDate')} onTouch={touch('hatchDate')} hint={category === 'chick' && (item.ageDays ?? 0) > 14 ? 'سن بیش از ۱۴ روز است (گله دوره قبل یا نیمچه)' : undefined}>
+            <Field label={t('flock_hatch_date')} required error={err('hatchDate')} onTouch={touch('hatchDate')} hint={category === 'chick' && (item.ageDays ?? 0) > 14 ? 'سن بیش از ۱۴ روز است (گله دوره قبل یا نیمچه)' : undefined}>
               <DatePicker value={String(item.hatchDate || '')} onChange={v => {
                 const age = computeAgeFromHatch(v);
                 updateItem({ hatchDate: v, ageDays: age });
-              }} placeholder="انتخاب تاریخ" />
+              }} placeholder={t('label_select_date')} />
             </Field>
           ) : (item.flockId || item.hatchId) && !hatchOverride ? (
-            <Field label="تاریخ هچ" locked>
+            <Field label={t('flock_hatch_date')} locked>
               <LockedValue value={item.hatchDate ? getGlobalFormat().date(item.hatchDate) : '—'} />
             </Field>
           ) : (
-            <Field label="تاریخ هچ" required error={err('hatchDate')} onTouch={touch('hatchDate')}>
+            <Field label={t('flock_hatch_date')} required error={err('hatchDate')} onTouch={touch('hatchDate')}>
               <DatePicker value={String(item.hatchDate || '')} onChange={v => {
                 const age = computeAgeFromHatch(v);
                 updateItem({ hatchDate: v, ageDays: age });
-              }} placeholder="انتخاب تاریخ" />
+              }} placeholder={t('label_select_date')} />
             </Field>
           )}
           {!isPurchase && (item.flockId || item.hatchId) && !hatchOverride ? (
@@ -514,7 +514,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="adult_bird" title="اطلاعات پرنده بالغ" />
         {/* در حالت فروش: گله مبدأ بالاترین اولویت سلسله‌مراتبی را دارد */}
         {!isPurchase && (
-          <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
+          <Field label={t('flock_source')} required error={err('flockId')} onTouch={touch('flockId')}>
             <SmartSelect
               value={String(item.flockId || '')}
               error={err('flockId')}
@@ -557,15 +557,15 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
 
         <Grid2>
           {isLocked ? (
-            <Field label="تاریخ هچ" locked>
+            <Field label={t('flock_hatch_date')} locked>
               <LockedValue value={item.hatchDate ? getGlobalFormat().date(item.hatchDate) : '—'} />
             </Field>
           ) : (
-            <Field label="تاریخ هچ" required error={err('hatchDate')} onTouch={touch('hatchDate')}>
+            <Field label={t('flock_hatch_date')} required error={err('hatchDate')} onTouch={touch('hatchDate')}>
               <DatePicker value={String(item.hatchDate || '')} onChange={v => {
                 const age = computeAgeFromHatch(v);
                 updateItem({ hatchDate: v, ageDays: age });
-              }} placeholder="انتخاب تاریخ" />
+              }} placeholder={t('label_select_date')} />
             </Field>
           )}
           {isLocked ? (
@@ -746,7 +746,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="feed" title="اطلاعات دان" />
         {nameFieldJsx}        {isPurchase ? (
-          renderPurchaseStockSelector('دان', 'انتخاب یا تعریف دان', 'ذرت، کنجاله سویا', feedItems, false)
+          renderPurchaseStockSelector(t('feed_grain'), 'انتخاب یا تعریف دان', 'ذرت، کنجاله سویا', feedItems, false)
         ) : (
           <Field label="کاهش از انبار" error={err('stockItemId')} onTouch={touch('stockItemId')} hint="برای کاهش از موجودی">
             <SmartSelect value={String(item.stockItemId || '')} onChange={v => {
@@ -763,9 +763,9 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         )}
         <Grid2>
           <Field label="تاریخ انقضا">
-            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder="انتخاب تاریخ" />
+            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder={t('label_select_date')} />
           </Field>
-          <Field label={isPurchase ? "گله مقصد" : "گله مبدأ"} hint={isPurchase ? "هزینه به این گله متصل می‌شود" : "کالا از این گله تخصیص می‌یابد"}>
+          <Field label={isPurchase ? "گله مقصد" : t('flock_source')} hint={isPurchase ? "هزینه به این گله متصل می‌شود" : "کالا از این گله تخصیص می‌یابد"}>
             <SmartSelect value={String(item.flockId || '')} onChange={v => {
                 const f = flocks.find(x => x.id === v);
                 updateItem({
@@ -807,7 +807,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         {/* ردیف ۲: تاریخ انقضا + دوره پرهیز */}
         <Grid2>
           <Field label="تاریخ انقضا">
-            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder="انتخاب تاریخ" />
+            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder={t('label_select_date')} />
           </Field>
           {isPurchase && (
             <Field label="دوره پرهیز (روز)" hint="بعد از مصرف، چند روز فروش محصول ممنوع">
@@ -822,12 +822,12 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
             <Input value={String(item.brand || '')} onChange={e => updateItem({ brand: e.target.value })} placeholder="برند" />
           </Field>
           <Field label="شماره بچ" hint="اگر خالی بماند، خودکار ساخته می‌شود">
-            <Input value={String(item.batchNo || '')} onChange={e => updateItem({ batchNo: e.target.value })} placeholder="شماره" />
+            <Input value={String(item.batchNo || '')} onChange={e => updateItem({ batchNo: e.target.value })} placeholder={t('label_number')} />
           </Field>
         </Grid2>
 
         {/* ردیف ۴: گله مقصد (اختیاری) */}
-        <Field label={isPurchase ? "گله مقصد" : "گله مبدأ"} hint="هزینه به این گله متصل می‌شود" help={isPurchase ? "اگر این خرید را برای گله مشخصی انجام داده‌ای، گله را انتخاب کن تا هزینه همان لحظه در سود و زیان آن گله ثبت شود. اگر این کالا برای چند گله یا انبار عمومی خریده شده، این فیلد را خالی بگذار؛ هزینه بعداً هنگام مصرف در «ثبت روزانه» به‌طور خودکار روی گله سرشکن می‌شود." : "اگر این فروش را از گله مشخصی انجام داده‌ای، گله را انتخاب کن تا درآمد همان لحظه در سود و زیان آن گله ثبت شود."}>
+        <Field label={isPurchase ? "گله مقصد" : t('flock_source')} hint="هزینه به این گله متصل می‌شود" help={isPurchase ? "اگر این خرید را برای گله مشخصی انجام داده‌ای، گله را انتخاب کن تا هزینه همان لحظه در سود و زیان آن گله ثبت شود. اگر این کالا برای چند گله یا انبار عمومی خریده شده، این فیلد را خالی بگذار؛ هزینه بعداً هنگام مصرف در «ثبت روزانه» به‌طور خودکار روی گله سرشکن می‌شود." : "اگر این فروش را از گله مشخصی انجام داده‌ای، گله را انتخاب کن تا درآمد همان لحظه در سود و زیان آن گله ثبت شود."}>
           <SmartSelect value={String(item.flockId || '')} onChange={v => {
             const f = flocks.find(x => x.id === v);
             updateItem({ flockId: v, birdId: f?.birdId || item.birdId, breedId: f?.breedId || item.breedId, ageDays: f ? getAgeDays(f) : item.ageDays });
@@ -861,7 +861,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
             modalTitle="انتخاب کالای کود"
           />
         </Field>
-        <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')} hint="گله‌ای که کود از آن تولید شده">
+        <Field label={t('flock_source')} required error={err('flockId')} onTouch={touch('flockId')} hint="گله‌ای که کود از آن تولید شده">
           <SmartSelect value={String(item.flockId || '')} onChange={v => {
                 const f = flocks.find(x => x.id === v);
                 updateItem({
@@ -1009,11 +1009,11 @@ if (category === 'vaccine' || category === 'herbal') {
     const otherCfg = getOtherCostConfig(ct);
     const hasExpiry = (ct === 'biosecurity' && item.unit !== 'flat' && item.unit !== 'service') || (ct === 'other' && item.unit !== 'flat');
     const refLabels: Record<string, { label: string; placeholder: string }> = {
-      fuel:        { label: 'شماره حواله / سهمیه', placeholder: 'اختیاری' },
-      transport:   { label: 'شماره بارنامه / باسکول', placeholder: 'اختیاری' },
-      bedding:     { label: 'شماره قبض باسکول', placeholder: 'اختیاری' },
-      rent:        { label: 'شماره قرارداد', placeholder: 'اختیاری' },
-      vet_lab:     { label: 'شماره جواب آزمایش / نسخه', placeholder: 'اختیاری' },
+      fuel:        { label: 'شماره حواله / سهمیه', placeholder: t('label_optional') },
+      transport:   { label: 'شماره بارنامه / باسکول', placeholder: t('label_optional') },
+      bedding:     { label: 'شماره قبض باسکول', placeholder: t('label_optional') },
+      rent:        { label: 'شماره قرارداد', placeholder: t('label_optional') },
+      vet_lab:     { label: 'شماره جواب آزمایش / نسخه', placeholder: t('label_optional') },
     };
     const showPeriod = ['utilities', 'labor', 'rent'].includes(ct);
 
@@ -1063,7 +1063,7 @@ if (category === 'vaccine' || category === 'herbal') {
             </Grid2>
             <Grid2>
               <Field label="شماره اشتراک">
-                <Input value={String(item.subscriptionNo || '')} onChange={e => updateItem({ subscriptionNo: e.target.value })} placeholder="اختیاری" />
+                <Input value={String(item.subscriptionNo || '')} onChange={e => updateItem({ subscriptionNo: e.target.value })} placeholder={t('label_optional')} />
               </Field>
               <Field label="دوره قبض">
                 <Input value={String(item.periodLabel || '')} onChange={e => updateItem({ periodLabel: e.target.value })} placeholder="دوره" />
@@ -1101,7 +1101,7 @@ if (category === 'vaccine' || category === 'herbal') {
 
         {hasExpiry && (
           <Field label="تاریخ انقضا">
-            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder="انتخاب تاریخ" />
+            <DatePicker value={String(item.expiryDate || '')} onChange={v => updateItem({ expiryDate: v })} placeholder={t('label_select_date')} />
           </Field>
         )}
         {sellerSlot}
@@ -1144,7 +1144,7 @@ if (category === 'vaccine' || category === 'herbal') {
 
         {/* ردیف ۱: گله + تاریخ */}
         <Grid2>
-          <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
+          <Field label={t('flock_source')} required error={err('flockId')} onTouch={touch('flockId')}>
             <SmartSelect value={String(item.flockId || '')} onChange={v => {
                 const f = flocks.find(x => x.id === v);
                 updateItem({
@@ -1156,7 +1156,7 @@ if (category === 'vaccine' || category === 'herbal') {
               }} options={activeFlocks} placeholder={FIELD_META.flock.origin.placeholder} modalTitle="انتخاب گله مبدأ" />
           </Field>
           <Field label="تاریخ تولید تخم">
-            <DatePicker value={String(item.eggDate || '')} onChange={v => updateItem({ eggDate: v })} placeholder="انتخاب تاریخ" autoToday />
+            <DatePicker value={String(item.eggDate || '')} onChange={v => updateItem({ eggDate: v })} placeholder={t('label_select_date')} autoToday />
           </Field>
         </Grid2>
         {nameFieldJsx}

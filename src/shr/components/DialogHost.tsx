@@ -348,7 +348,7 @@ export default function DialogHost() {
             disabled={!!(config.input?.required && !inputValue.trim())}
             style={{ flex: 1, minHeight: 44 }}
           >
-            {config.confirmText || 'تأیید'}
+            {config.confirmText || t('action_confirm')}
           </Btn>
           {isConfirm && (
             <Btn onClick={handleCancel} style={{ flex: 1, minHeight: 44 }}>

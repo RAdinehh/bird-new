@@ -57,7 +57,7 @@ export default function DeviceCard({
               >
  {caps.length >0 && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>ظرفیت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('hall_capacity')}</div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
  {caps.map(c =>(
  <div key={c.birdName} style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)'}}>
@@ -72,9 +72,9 @@ export default function DeviceCard({
  {(d.purchasedAt || d.price || d.warranty) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مالی</div>
- {d.price && <Row l="قیمت"v={fmt.money(d.price)} />}
- {d.purchasedAt && <Row l="تاریخ خرید"v={fmt.date(d.purchasedAt)} />}
- {d.warranty && <Row l="گارانتی"v={fmt.int(d.warranty) + 'ماه'} />}
+ {d.price && <Row l={t('label_price')}v={fmt.money(d.price)} />}
+ {d.purchasedAt && <Row l={t('flock_purchase_date')}v={fmt.date(d.purchasedAt)} />}
+ {d.warranty && <Row l="گارانتی"v={fmt.int(d.warranty) + t('label_month')} />}
  {w && w.expired && (
  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, padding: '4px 8px', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', textAlign: 'center'}}>
  اتمام گارانتی شده ({fmt.date(w.end)})

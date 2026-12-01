@@ -194,7 +194,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
                 const catSet = new Set((inv.items || []).map((it: any) => it.category || inv.category));
                 const labels: Record<string, string> = {
                   egg: t('fertile_egg'), fertile_egg: t('fertile_egg'),
-                  chick: 'جوجه', adult: t('adult_bird'), feed: 'دان',
+                  chick: 'جوجه', adult: t('adult_bird'), feed: t('feed_grain'),
                   medicine: 'دارو', herbal: t('herbal'), vaccine: t('vaccine'),
                   equipment: t('equipment'), manure: t('manure'), broken: 'شکسته', other: t('label_other'),
                 };
@@ -224,7 +224,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  <RowGrid>
  <Row l={inv.type === 'sale'? t('buyer'): t('seller')} v={inv.partyId && partyName ? createElement(EntityLink, { type: 'party', id: inv.partyId, label: partyName }) : (partyName || '—')} />
  <Row l={t('label_date')}v={fmt.date(inv.date)} />
- {inv.number ? <Row l="شماره"v={formatInvoiceNumber(inv.number)} />: null}
+ {inv.number ? <Row l={t('label_number')}v={formatInvoiceNumber(inv.number)} />: null}
  {inv.dueDate ? <Row l="سرسید"v={fmt.date(inv.dueDate)} />: null}
  {linkedFlock ? (
  <Row
@@ -266,7 +266,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  {showDesc ? <Row l="شرح"v={it.description || '—'} />: null}
  {linkedItemFlock && linkedItemFlock.id !== linkedFlock?.id ? <Row l={t('flock')}v={createElement(EntityLink, { type: 'flock', id: linkedItemFlock.id, label: linkedItemFlock.name })} />: null}
  {linkedHall ? <Row l={t('hall')}v={createElement(EntityLink, { type: 'hall', id: linkedHall.id, label: linkedHall.name })} />: null}
- {linkedZone ? <Row l="بخش"v={createElement(EntityLink, { type: 'zone', id: linkedZone.id, label: linkedZone.name })} />: null}
+ {linkedZone ? <Row l={t('hall_section')}v={createElement(EntityLink, { type: 'zone', id: linkedZone.id, label: linkedZone.name })} />: null}
  {linkedHatch ? <Row l={t('hatch')}v={createElement(EntityLink, { type: 'device', tab: 'hatches', id: linkedHatch.id, label: `هچ ${fmt.date(linkedHatch.date)}`})} />: null}
  {linkedEquip ? <Row l={t('equipment_item')}v={createElement(EntityLink, { type: 'hall', tab: 'equip', id: linkedEquip.id, label: linkedEquip.name })} />: null}
  <Row l={t('label_amount')}v={`${formatQty(it.quantity, it.unit || 'pcs')} × ${fmt.money(it.unitPrice || 0, { withUnit: false })}`} />
@@ -384,7 +384,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  <RowGrid>
  <Row
  l="علت اختلاف"
- v={inv.disputeReason === 'price'? 'قیمت': inv.disputeReason === 'quantity'? t('unit_count'): inv.disputeReason === 'quality'? 'کیفیت': t('label_other')}
+ v={inv.disputeReason === 'price'? t('label_price'): inv.disputeReason === 'quantity'? t('unit_count'): inv.disputeReason === 'quality'? 'کیفیت': t('label_other')}
  />
  {inv.disputeOpenedAt ? <Row l="تاریخ ثبت"v={fmt.date(inv.disputeOpenedAt)} />: null}
  </RowGrid>

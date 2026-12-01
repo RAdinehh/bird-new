@@ -81,10 +81,10 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
         <OptionIcon icon="calendar" size={15} /> بازه‌ی تسویه
       </div>
 
-      <Field label="از تاریخ" required>
+      <Field label={t('label_date_from')} required>
         <DatePicker value={effectiveStart} onChange={v => { setPeriodStart(v); setErr(''); if (periodEnd && v > periodEnd) setPeriodEnd(v); }} max={effectiveEnd} autoToday />
       </Field>
-      <Field label="تا تاریخ" required>
+      <Field label={t('label_date_to')} required>
         <DatePicker value={effectiveEnd} onChange={v => { setPeriodEnd(v); setErr(''); }} min={effectiveStart} autoToday />
       </Field>
 

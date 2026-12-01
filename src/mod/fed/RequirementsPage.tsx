@@ -200,7 +200,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
       for (const it of arr) {
         try { addRequirement(it); } catch {}
       }
-      toastMsg.restoredBulk(arr.length, 'مورد')
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
     } catch { toastMsg.error('بازگردانی ناموفق') }
     setUndoData(null);
   };
@@ -286,20 +286,20 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
               >
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مشخصات</SectionTitle>
  <Row l="نوع پرنده"v={r.birdType} />
- <Row l="مرحله"v={stageLabel} />
+ <Row l={t('growth_stage')}v={stageLabel} />
 
  <SectionTitle>نیازهای مغذی</SectionTitle>
  <Grid2>
  <Row l="پروتئین خام"v={`${fmt.num(r.protein)} ٪`} />
- <Row l="انرژی"v={`${fmt.num(r.energy)} kcal/kg`} />
+ <Row l={t('nutrient_energy')}v={`${fmt.num(r.energy)} kcal/kg`} />
  </Grid2>
  <Grid2>
  <Row l={t('calcium')}v={`${fmt.num(r.calcium)} ٪`} />
- <Row l="فسفر"v={`${fmt.num(r.phosphorus)} ٪`} />
+ <Row l={t('nutrient_phosphorus')}v={`${fmt.num(r.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
- <Row l="متیونین"v={`${fmt.num(r.methionine)} ٪`} />
- <Row l="لیزین"v={`${fmt.num(r.lysine)} ٪`} />
+ <Row l={t('nutrient_methionine')}v={`${fmt.num(r.methionine)} ٪`} />
+ <Row l={t('nutrient_lysine')}v={`${fmt.num(r.lysine)} ٪`} />
  </Grid2>
 
  {r.notes ? (
@@ -345,7 +345,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
           <Field label={t('bird')}>
             <Input placeholder={t('bird')} value={form.birdType} onChange={e => setForm({ ...form, birdType: e.target.value })} />
           </Field>
-          <Field label="مرحله">
+          <Field label={t('growth_stage')}>
             <SmartSelect
               value={form.stage}
               onChange={v => v && setForm({ ...form, stage: String(v) })}
@@ -368,15 +368,15 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
         <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> نیازهای مغذی</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label="انرژی"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>
+          <Field label={t('nutrient_energy')}><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>
         </Grid2>
         <Grid2>
           <Field label={t('calcium')}><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label="فسفر"><NumField value={form.phosphorus} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} /></Field>
+          <Field label={t('nutrient_phosphorus')}><NumField value={form.phosphorus} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
         <Grid2>
-          <Field label="متیونین"><NumField value={form.methionine} onChange={e => setForm({ ...form, methionine: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label="لیزین"><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
+          <Field label={t('nutrient_methionine')}><NumField value={form.methionine} onChange={e => setForm({ ...form, methionine: e.target.value })} unit="٪" min={0} /></Field>
+          <Field label={t('nutrient_lysine')}><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
 
         <Field label={t('label_notes')}>

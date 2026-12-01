@@ -147,7 +147,7 @@ export default function ManualEventCard({ event, onChanged }: Props) {
             <DatePicker value={date} onChange={setDate}  autoToday />
           </Field>
           <Field label="ساعت">
-            <TimePicker value={time} onChange={setTime} placeholder="انتخاب ساعت" />
+            <TimePicker value={time} onChange={setTime} placeholder={t('label_select_time')} />
           </Field>
         </Grid2>
         <Field label={t('label_type')}>

@@ -24,7 +24,7 @@ export default function ExportButtons() {
 
   // ============ Excel: فاکتورهای فروش ============
   const exportSales = () => {
-    const headers = ['شماره', t('label_date'), 'مشتری', t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', 'مانده', t('label_status')];
+    const headers = [t('label_number'), t('label_date'), 'مشتری', t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', t('label_remaining'), t('label_status')];
     const rows = invoices
       .filter(i => i.type === 'sale')
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -47,7 +47,7 @@ export default function ExportButtons() {
 
   // ============ Excel: فاکتورهای خرید ============
   const exportPurchases = () => {
-    const headers = ['شماره', t('label_date'), t('seller'), t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', 'مانده', t('label_status')];
+    const headers = [t('label_number'), t('label_date'), t('seller'), t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', t('label_remaining'), t('label_status')];
     const rows = invoices
       .filter(i => i.type === 'purchase')
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -70,7 +70,7 @@ export default function ExportButtons() {
 
   // ============ Excel: تخم‌گذاری ============
   const exportEggs = () => {
-    const headers = [t('label_date'), t('flock'), 'سالم', 'شکسته', 'نرم', 'کثیف', 'جمع', 'وزن میانگین'];
+    const headers = [t('label_date'), t('flock'), t('status_healthy'), 'شکسته', 'نرم', 'کثیف', 'جمع', 'وزن میانگین'];
     const rows = productions
       .sort((a, b) => b.date.localeCompare(a.date))
       .map(p => {
