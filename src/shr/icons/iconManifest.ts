@@ -231,7 +231,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "fan_ceiling": "a4464cd0",
   "fan_tunnel": "b3329a32",
   "farm_breeder": "3bfc176c",
-  "farm_broiler": "cbbe9ec4",
+  "farm_broiler": "21141dc2",
   "farm_layer": "a7cd806d",
   "farm_mixed": "76efc2ee",
   "feed": "560e22ad",
