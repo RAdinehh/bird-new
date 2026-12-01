@@ -12,6 +12,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   form: any;
@@ -83,7 +84,7 @@ export default function FlockIntegrityWarning({ form, setForm }: Props) {
   if (m + f > 0 && u > 0) {
     return (
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7, marginTop: 4 }}>
-        ℹ️ این گله {fmt.count(u)} پرنده با جنسیت نامشخص دارد (از مجموع {fmt.count(cc)}).
+        <AppIcon name="alert_info" size="1em" style={{ marginLeft: 4 }} />این گله {fmt.count(u)} پرنده با جنسیت نامشخص دارد (از مجموع {fmt.count(cc)}).
       </div>
     );
   }

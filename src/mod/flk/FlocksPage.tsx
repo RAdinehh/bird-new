@@ -371,19 +371,19 @@ export default function FlocksPage() {
           if (flock?.sourceInvoiceId) {
             const inv = useTra.getState().invoices.find(i => i.id === flock.sourceInvoiceId);
             const invNum = inv?.number ? `شماره ${inv.number}` : 'مرتبط';
-            extraWarning += `\n\n⚠️ هشدار: این گله به فاکتور خرید ${invNum} متصل است. با آرشیو کردن گله، ارتباط آن با این فاکتور قطع می‌شود.`;
+            extraWarning += `\n\nهشدار: این گله به فاکتور خرید ${invNum} متصل است. با آرشیو کردن گله، ارتباط آن با این فاکتور قطع می‌شود.`;
           }
           
           if (flock?.hatchId) {
-            extraWarning += `\n\n⚠️ هشدار: این گله از یک سند هچری ساخته شده است. با آرشیو کردن گله، ارتباط آن با هچری قطع می‌شود.`;
+            extraWarning += `\n\nهشدار: این گله از یک سند هچری ساخته شده است. با آرشیو کردن گله، ارتباط آن با هچری قطع می‌شود.`;
           }
 
           if (flock?.sourceCategory) {
-            extraWarning += `\n\n⚠️ این گله دارای دسته‌بندی (${flock.sourceCategory}) است.`;
+            extraWarning += `\n\nاین گله دارای دسته‌بندی (${flock.sourceCategory}) است.`;
           }
 
           const okA = await showConfirmAsync(
-            '⚠️ آرشیو (حذف) گله',
+            'آرشیو (حذف) گله',
             `آیا از آرشیو گله «${form.name}» مطمئنید؟\n\nگله از لیست فعال حذف می‌شود ولی داده‌های آن حفظ می‌شوند.${extraWarning}`,
             { confirmText: 'بله، آرشیو کن', cancelText: 'انصراف', danger: true }
           );

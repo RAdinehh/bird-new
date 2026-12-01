@@ -13,6 +13,7 @@ import { useFlk, getAgeDays, type Flock } from '../store';
 import { useBrd } from '../../brd/store';
 import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 const _KIND_LBL: Record<string, string> = { chicken: t('chicken'), duck: t('duck'), turkey: t('turkey'), quail: t('quail'), goose: t('goose') };
 const _TYPE_LBL: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder') };
@@ -266,7 +267,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
                 color: 'var(--text)',
                 fontWeight: 600,
               }}>
-                ℹ️ نتیجه: {fmt.count(total)} پرنده در «{targetFlock?.name}»
+                <AppIcon name="alert_info" size="1em" style={{ marginLeft: 4 }} />نتیجه: {fmt.count(total)} پرنده در «{targetFlock?.name}»
               </div>
             )}
             {enabled && !isValid && (
@@ -282,7 +283,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
         <div style={{ padding: 'var(--pad-normal)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', textAlign: 'center', marginTop: 12 }}>
           {showAll
             ? 'هیچ گروهی با ۲ گله یا بیشتر وجود ندارد — ادغام ممکن نیست.'
-            : 'ℹ️ برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.'}
+            : <><AppIcon name="alert_info" size="1em" style={{ marginLeft: 4 }} />برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.</>}
         </div>
       )}
     </Modal>

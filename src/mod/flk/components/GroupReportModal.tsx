@@ -14,6 +14,7 @@ import GroupTimeline from './GroupTimeline';
 import { toFa } from '../../../shr/utils/fa';
 import { toastMsg } from '../../../cor/store/toast';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 interface Props {
   open: boolean;
@@ -126,8 +127,8 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
         </div>
         {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
           <div style={{ display: 'flex', gap: 12, marginTop: 6, paddingTop: 6, borderTop: '1px solid var(--accent-border)', fontSize: 11 }}>
-            <span>♂ نر: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalMale)}</b></span>
-            <span>♀ ماده: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalFemale)}</b></span>
+            <span><AppIcon name="sex_male" size="0.95em" style={{ marginLeft: 3 }} />{t('sex_male')}: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalMale)}</b></span>
+            <span><AppIcon name="sex_female" size="0.95em" style={{ marginLeft: 3 }} />{t('sex_female')}: <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalFemale)}</b></span>
             {kpi.totalUnknown > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon='alert_info' size={UI_TOKENS.icon.inlineHint} /> نامشخص: <b style={{ color: 'var(--muted)' }}>{fmt.count(kpi.totalUnknown)}</b></span>}
           </div>
         )}
@@ -205,16 +206,16 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 11, color: 'var(--muted)' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b>/{fmt.count(f.initialCount)}</span>
                   {f.sexRatio !== '—' && (
-                    <span title="نسبت خروس به مرغ">♂️♀️ <b style={{ color: 'var(--text)' }}>{f.sexRatio}</b></span>
+                    <span title="نسبت خروس به مرغ"><AppIcon name="sex_male" size="0.95em" /><AppIcon name="sex_female" size="0.95em" style={{ marginLeft: 3 }} /><b style={{ color: 'var(--text)' }}>{f.sexRatio}</b></span>
                   )}
                   {f.profitPerMale !== null && (
                     <span title="سود خالص به ازای هر خروس" style={{ color: f.profitPerMale >= 0 ? 'var(--accent)' : 'var(--danger)', fontWeight: 600 }}>
-                      ♂️ {fmtPerBird(f.profitPerMale)}
+                      <AppIcon name="sex_male" size="0.95em" style={{ marginLeft: 3 }} />{fmtPerBird(f.profitPerMale)}
                     </span>
                   )}
                   {f.profitPerFemale !== null && (
                     <span title="سود خالص به ازای هر مرغ" style={{ color: f.profitPerFemale >= 0 ? 'var(--accent)' : 'var(--danger)', fontWeight: 600 }}>
-                      ♀️ {fmtPerBird(f.profitPerFemale)}
+                      <AppIcon name="sex_female" size="0.95em" style={{ marginLeft: 3 }} />{fmtPerBird(f.profitPerFemale)}
                     </span>
                   )}
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(f.ageDays)} {t('unit_day')}</span>

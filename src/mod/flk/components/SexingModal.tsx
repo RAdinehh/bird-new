@@ -121,8 +121,8 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       u: flock.unknownCount ?? 0,
     };
     const _msg = _isFirst
-      ? `تفکیک اولیه گله «${flock.name}»:\n♂ ${maleNum} · ♀ ${femaleNum} · ? ${unknownNum}\nجمع: ${totalInput} = زنده: ${currentCount}`
-      : `تغییر تفکیک گله «${flock.name}»:\nاز: ♂ ${_before.m} · ♀ ${_before.f} · ? ${_before.u}\nبه: ♂ ${maleNum} · ♀ ${femaleNum} · ? ${unknownNum}\n\nتاریخچه قبلی حفظ می‌شود.`;
+      ? `تفکیک اولیه گله «${flock.name}»:\nنر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\nجمع: ${totalInput} = زنده: ${currentCount}`
+      : `تغییر تفکیک گله «${flock.name}»:\nاز: نر ${_before.m} · ماده ${_before.f} · ? ${_before.u}\nبه: نر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\n\nتاریخچه قبلی حفظ می‌شود.`;
     const _ok = await showConfirmAsync('تأیید تفکیک جنسیت', _msg, {
       confirmText: _isFirst ? 'ثبت تفکیک' : 'اعمال تغییر',
     });

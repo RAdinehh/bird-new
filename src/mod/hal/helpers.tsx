@@ -107,9 +107,9 @@ export function RowWithStatus({
   icon?: string;
   hint?: string;
 }) {
-  const defaultIcon = tone === 'good' ? '✅'
-             : tone === 'warn' ? '⚠️'
-             : tone === 'danger' ? '❌'
+  const defaultIcon = tone === 'good' ? 'status_active'
+             : tone === 'warn' ? 'alert_important'
+             : tone === 'danger' ? 'alert_critical'
              : null;
   const showIcon = icon || defaultIcon;
   return (

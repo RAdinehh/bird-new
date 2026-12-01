@@ -12,6 +12,7 @@ import type { FlockGroup } from '../store';
 import { useGroupKpi } from '../hooks/useGroupKpi';
 import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface GroupKpiRowProps {
   group: FlockGroup;
@@ -45,7 +46,7 @@ export function GroupKpiRow({ group, onOpen }: GroupKpiRowProps) {
     >
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.sectionHeader} /> <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalCurrent)}</b></span>
       {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
-        <span title="نر / ماده">♂ {fmt.count(kpi.totalMale)} / ♀ {fmt.count(kpi.totalFemale)}</span>
+        <span title="نر / ماده"><AppIcon name="sex_male" size="0.95em" style={{ marginLeft: 2 }} />{fmt.count(kpi.totalMale)} / <AppIcon name="sex_female" size="0.95em" style={{ marginLeft: 2 }} />{fmt.count(kpi.totalFemale)}</span>
       )}
       {kpi.totalDeaths > 0 && (
         <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} prefer="svg" size={UI_TOKENS.icon.inlineHint} /><b style={{ color: mortalityTone }}>{fmt.count(kpi.totalDeaths)}</b> ({fmt.num(kpi.mortalityRate)}٪)</span>

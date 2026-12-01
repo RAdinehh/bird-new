@@ -61,7 +61,7 @@ export default function HallCard(props: HallCardProps) {
   const airAdvice = airChanges === 0 ? 'فنی ثبت نشده'
     : airChanges >= 30 ? 'مناسب تابستان' : airChanges >= 15 ? 'مناسب'
     : airChanges >= 8 ? 'ضعیف — احتمال گرمی' : 'بسیار ضعیف — خطر';
-  const airIcon = airChanges === 0 ? '—' : airChanges >= 30 ? '❄️' : airChanges >= 15 ? '✅' : airChanges >= 8 ? '⚠️' : '🔥';
+  const airIcon = airChanges === 0 ? '—' : airChanges >= 30 ? 'cooling_snow' : airChanges >= 15 ? 'status_active' : airChanges >= 8 ? 'alert_important' : 'heating';
 
   // 🆕 بازده لامپ بر اساس نوع: LED=۱۰۰ lm/W, فلورسنت=۶۰, قدیمی=۱۵
   const lampLumensPerW = (type: string) => {
@@ -76,7 +76,7 @@ export default function HallCard(props: HallCardProps) {
   const lightAdvice = lux === 0 ? 'لامپی ثبت نشده'
     : lux >= 30 ? 'روشنایی قوی' : lux >= 20 ? 'مناسب تخم‌گذار'
     : lux >= 10 ? 'مناسب پرورش' : 'کم — احتمال افت تولید';
-  const lightIcon = lux === 0 ? '—' : lux >= 30 ? '☀️' : lux >= 20 ? '🥚' : lux >= 10 ? '🐣' : '🌙';
+  const lightIcon = lux === 0 ? '—' : lux >= 30 ? 'lighting' : lux >= 20 ? 'egg' : lux >= 10 ? 'chick' : 'moon_night';
 
   // 🆕 تراکم از استاندارد نژاد سالن (fallback: ۹)
   const hallStd = h.breedId ? breedStd.byBreedId(h.breedId) : null;

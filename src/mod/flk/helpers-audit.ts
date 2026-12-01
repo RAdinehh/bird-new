@@ -11,7 +11,7 @@ export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string;
   sexing:                 { icon: 'genetics', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
   death:                  { icon: 'mortality', label: t('mortality'),               tone: 'var(--danger)' },
   sale:                   { icon: 'cash', label: t('sale'),                tone: 'var(--purple)' },
-  return:                 { icon: '↩️', label: 'برگشت',              tone: 'var(--info)' },
+  return:                 { icon: 'undo_reset', label: 'برگشت',              tone: 'var(--info)' },
   correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
   merge:                  { icon: 'flocks_group', label: 'ادغام',               tone: 'var(--info)' },
   unmerge:                { icon: 'flock', label: t('action_restore'),          tone: 'var(--info)' },
@@ -21,8 +21,8 @@ export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string;
 /** formatSexDelta — متن کوتاه از delta */
 export function formatSexDelta(d: FlockSexBalanceEvent['delta']): string {
   const parts: string[] = [];
-  if (d.male !== 0) parts.push(`♂ ${d.male > 0 ? '+' : ''}${d.male}`);
-  if (d.female !== 0) parts.push(`♀ ${d.female > 0 ? '+' : ''}${d.female}`);
+  if (d.male !== 0) parts.push(`نر ${d.male > 0 ? '+' : ''}${d.male}`);
+  if (d.female !== 0) parts.push(`ماده ${d.female > 0 ? '+' : ''}${d.female}`);
   if (d.unknown !== 0) parts.push(`? ${d.unknown > 0 ? '+' : ''}${d.unknown}`);
   return parts.join(' · ');
 }
