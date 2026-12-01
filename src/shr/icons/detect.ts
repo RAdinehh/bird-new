@@ -1,3 +1,4 @@
+import { normalizePersianText } from '../domain/normalizeFa';
 import {
   CONCEPT_LIST,
   CONCEPT_REGISTRY,
@@ -14,6 +15,7 @@ export interface ConceptMatch {
 const LETTER_CHAR_RE = /[\p{L}\p{M}]/u;
 
 export function normalizeConceptText(input: string): string {
+  input = normalizePersianText(input);
   return input
     .toLowerCase()
     .replace(/[\u200c\u200b\u200d\ufeff]/g, ' ')

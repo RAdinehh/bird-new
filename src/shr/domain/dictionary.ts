@@ -49,7 +49,7 @@ export const DICTIONARY = {
 export type DictionaryKey = keyof typeof DICTIONARY;
 
 export function t(key: DictionaryKey): string {
-  return DICTIONARY[key].label;
+  return DICTIONARY[key]?.label ?? key;
 }
 
 export function tIcon(key: DictionaryKey): AppIconKey {
