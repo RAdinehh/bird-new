@@ -7,7 +7,7 @@ import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 export type KpiTone = 'accent' | 'warn' | 'danger' | 'info' | 'purple';
 
 interface KpiCardProps {
-  icon: string;
+  icon: React.ReactNode;
   label: string;
   value: number | string;
   unit?: string;

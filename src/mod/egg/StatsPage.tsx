@@ -1,4 +1,5 @@
 import { t } from '../../shr/domain/dictionary';
+import { AppIcon } from '../../shr/icons/AppIcons';
 import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { AlertBox } from '../../shr/components/ui';
@@ -237,11 +238,11 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
             <KpiCard size="lg" icon="egg" label="کل تخم" value={fmt.count(stats.total)} sub={`در ${fmt.day(coverage.days)} روز`} tone="accent" />
             <KpiCard size="lg" icon="cal_30" label="میانگین روزانه" value={canAvg ? fmt.num(stats.avgHealthy) : '—'} sub={canAvg ? 'تخم سالم' : 'داده کم'} tone="info" />
             <KpiCard size="lg" icon="weighing" label="توده تخم" value={`${fmt.num(eggMassKg)} kg`} sub="میانگین ۶۰ گرم" tone="purple" />
-            <KpiCard size="lg" icon="⭐" label="نرخ نطفه‌دار" value={`${fmt.num(stats.fertilePct)}٪`} sub={`${fmt.count(stats.fertile)} تخم`} tone="purple" />
+            <KpiCard size="lg" icon={<AppIcon name="ui_sparkles" size="1.2em" />} label="نرخ نطفه‌دار" value={`${fmt.num(stats.fertilePct)}٪`} sub={`${fmt.count(stats.fertile)} تخم`} tone="purple" />
           </div>
 
           {/* کیفیت تخم */}
-          <StatsCard icon="⭐" title="کیفیت تخم" extra={rangeLabel} />
+          <StatsCard icon={<AppIcon name="ui_sparkles" size="1.1em" />} title="کیفیت تخم" extra={rangeLabel} />
           <div style={{ padding: '14px 16px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <QualityBar icon="fertile_egg" label="نطفه‌دار" pct={stats.fertilePct} count={stats.fertile} total={stats.total} color="var(--purple)" />
             <QualityBar icon="egg" label="خوراکی" pct={stats.eatingPct} count={stats.eating} total={stats.total} color="var(--accent)" />
@@ -306,7 +307,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
               <div style={{ padding: '12px 14px', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {flockRank.map((r, i) => {
                   const brokenPct = r.total > 0 ? Math.round((r.broken / r.total) * 1000) / 10 : 0;
-                  const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${fmt.count(i + 1)}.`;
+                  const medal = i === 0 ? <AppIcon name="medal_gold" size="1.2em" /> : i === 1 ? <AppIcon name="medal_silver" size="1.2em" /> : i === 2 ? <AppIcon name="medal_bronze" size="1.2em" /> : `${fmt.count(i + 1)}.`;
                   return (
                     <div key={r.name} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', background: i === 0 ? 'var(--accent-soft)' : 'var(--input-bg)', borderRadius: 'var(--r-sm)', border: i === 0 ? '1px solid var(--accent-border)' : '1px solid transparent' }}>
                       <span style={{ fontSize: '1.2em', minWidth: 28, textAlign: 'center' }}>{medal}</span>
@@ -380,7 +381,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
 
 // ============ Helpers ============
 
-function StatsCard({ icon, title, extra }: { icon: string; title: string; extra?: string }) {
+function StatsCard({ icon, title, extra }: { icon: React.ReactNode; title: string; extra?: string }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
