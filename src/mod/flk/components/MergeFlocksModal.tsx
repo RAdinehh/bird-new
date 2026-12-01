@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MergeFlocksModal.tsx — ادغام گروهی با انتخاب درون‌گروه
@@ -13,8 +14,8 @@ import { useBrd } from '../../brd/store';
 import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
-const _KIND_LBL: Record<string, string> = { chicken: 'مرغ', duck: 'اردک', turkey: 'بوقلمون', quail: 'بلدرچین', goose: 'غاز' };
-const _TYPE_LBL: Record<string, string> = { layer: 'تخم‌گذار', broiler: 'گوشتی', breeder: 'مادر' };
+const _KIND_LBL: Record<string, string> = { chicken: t('chicken'), duck: 'اردک', turkey: 'بوقلمون', quail: 'بلدرچین', goose: 'غاز' };
+const _TYPE_LBL: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder') };
 
 const GROUP_COLORS = [
   { soft: 'var(--accent-soft)', border: 'var(--accent-border)', text: 'var(--accent)' },
@@ -82,7 +83,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
     }
     return Array.from(map.entries()).map(([key, flocks], idx) => {
       const f0 = flocks[0];
-      const kindLbl = _KIND_LBL[getKindOf(f0)] || 'نامشخص';
+      const kindLbl = _KIND_LBL[getKindOf(f0)] || t('status_unknown');
       const typeLbl = _TYPE_LBL[f0.type] || f0.type;
       return {
         key, flocks,
@@ -167,10 +168,10 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
             <Btn variant="primary" onClick={handleMerge}>
               {enabledGroups.length === 1 ? `ادغام ${fmt.count(enabledGroups[0].sel.size)} گله` : `ادغام ${fmt.count(enabledGroups.length)} گروه`}
             </Btn>
-            <Btn onClick={onClose}>لغو</Btn>
+            <Btn onClick={onClose}>{t('action_cancel')}</Btn>
           </BtnRow>
         ) : (
-          <BtnRow><Btn onClick={onClose}>بستن</Btn></BtnRow>
+          <BtnRow><Btn onClick={onClose}>{t('action_close')}</Btn></BtnRow>
         )
       }
     >
@@ -247,7 +248,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
                         )}
                       </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                        {fmt.count(f.currentCount || 0)} پرنده · {fmt.count(age)} روز
+                        {fmt.count(f.currentCount || 0)} پرنده · {fmt.count(age)} {t('unit_day')}
                       </div>
                     </div>
                   </div>

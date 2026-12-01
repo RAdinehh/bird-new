@@ -77,7 +77,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
         const typeLabel = f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder');
         return {
           available: computeGoodsCap(g, form.id || 'new', deals, Number(f.currentCount || 0), form.id ? undefined : form.goods),
-          label: t('flock') + f.name,
+          label: 'گله ' + f.name,
           rows: [
             [t('label_type'), typeLabel],
             ['سن', `${getGlobalFormat().day(age)} روز`],

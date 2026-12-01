@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 import { format } from 'date-fns-jalali';
 import { persist } from 'zustand/middleware';
@@ -108,19 +109,19 @@ export const LEVEL_COLOR: Record<AlertLevel, string> = {
 };
 
 export const CATEGORY_LABEL: Record<AlertCategory, string> = {
-  stock: 'انبار',
+  stock: t('inventory'),
   vaccine: 'واکسن و دارو',
   payment: 'مالی و پرداخت',
   temp: 'دما و شرایط',
   humidity: 'رطوبت',
   ventilation: 'تهویه',
-  litter: 'بستر',
+  litter: t('litter'),
   behavior: 'رفتار پرنده',
-  water: 'آب',
+  water: t('water'),
   feed: 'دان',
-  mortality: 'تلفات',
+  mortality: t('mortality'),
   reproduction: 'تخم‌گذاری و جوجه‌کشی',
-  other: 'سایر'
+  other: t('label_other')
 };
 
 /** فیلتر هشدارهای فعال */

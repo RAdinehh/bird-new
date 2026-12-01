@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useNavigate } from 'react-router-dom';
 /**
@@ -16,9 +17,9 @@ import type { DailyLog } from '../store';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const TYPE_LABEL: Record<string, { icon: string; label: string }> = {
-  layer:   { icon: 'farm_layer', label: 'تخم‌گذار' },
-  broiler: { icon: 'farm_broiler', label: 'گوشتی' },
-  breeder: { icon: 'farm_breeder', label: 'مادر' },
+  layer:   { icon: 'farm_layer', label: t('farm_layer') },
+  broiler: { icon: 'farm_broiler', label: t('farm_broiler') },
+  breeder: { icon: 'farm_breeder', label: t('farm_breeder') },
 };
 
 const ACCENT_MAP: Record<string, 'accent' | 'warn' | 'purple'> = {

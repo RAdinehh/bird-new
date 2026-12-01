@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useInc, daysToHatch } from '../inc/store';
 import { useDlg } from '../dlg/store';
@@ -92,7 +93,7 @@ export function collectEvents(): CalEvent[] {
           id: 'hatch-' + entry.id,
           date: entry.expectedHatchDate,
           type: 'hatch',
-          title: 'هچ ' + birdName,
+          title: t('hatch') + birdName,
           subtitle: (entry.count || 0) + ' تخم — ' + days + ' روز مانده',
           status: days === 0 ? 'today' : (days < 0 ? 'past' : 'future'),
           icon: 'egg',
@@ -110,7 +111,7 @@ export function collectEvents(): CalEvent[] {
           date: wdStr,
           type: 'hatch',
           title: 'پنجره‌ی هچ',
-          subtitle: (entry.count || 0) + ' تخم',
+          subtitle: (entry.count || 0) + t('egg'),
           status: 'today',
           icon: 'egg',
           refId: entry.id
@@ -381,8 +382,8 @@ export const TYPE_COLORS: Record<EventType, { dot: string; bg: string; text: str
 export const TYPE_LABELS: Record<EventType, string> = {
   hatch: 'جوجه‌کشی',
   vaccine: 'واکسن / دارو',
-  herbal: 'داروی گیاهی',
+  herbal: t('herbal'),
   payment: 'مالی',
-  daily: 'ثبت روزانه',
+  daily: t('action_daily_log'),
   finance: 'یادآوری'
 };

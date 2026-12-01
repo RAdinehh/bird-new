@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { getSmartFeedIcon, type AppIconKey } from '../../shr/icons/AppIcons';
 import { useFormat } from '../../shr/units/useFormat';
@@ -161,7 +162,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
     items: list,
     getId: (x: any) => x.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' ماده اولیه حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' ماده اولیه حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -283,7 +284,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -340,7 +341,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
  <Row l="فیبر"v={`${fmt.num(it.fiber)} ٪`} />
  </Grid2>
  <Grid2>
- <Row l="کلسیم"v={`${fmt.num(it.calcium)} ٪`} />
+ <Row l={t('calcium')}v={`${fmt.num(it.calcium)} ٪`} />
  <Row l="فسفر"v={`${fmt.num(it.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
@@ -371,7 +372,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
  {it.notes && (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{it.notes}</div>
@@ -386,12 +387,12 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
  </Btn>
  ) : (
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این ماده از تمام جیره‌ها هم حذف می‌شود حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این ماده از تمام جیره‌ها هم حذف می‌شود حذف شود؟', { danger: true });
  if (!ok) return;
  deleteIngredient(it.id);
  logAction('delete', 'fed', 'حذف از جیره‌نویسی');
  toastMsg.deleted(it.name)
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  )}
  </div>
  </ExpandableCard>
@@ -400,7 +401,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

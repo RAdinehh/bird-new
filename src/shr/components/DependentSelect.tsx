@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { Select } from './ui';
 import SmartSelect from './SmartSelect';
 
@@ -39,7 +40,7 @@ export default function DependentSelect({
   parentLabel,
   options,
   emptyListMessage,
-  placeholder = '— انتخاب —',
+  placeholder = t('label_select_placeholder'),
   modalTitle,
   autoThreshold = 4,
   disabled = false,

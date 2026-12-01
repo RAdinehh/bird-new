@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
@@ -28,12 +29,12 @@ const CORRECTABLE_FIELDS = [
   { key: 'humidityMax',    label: 'حداکثر رطوبت', unit: '٪' },
   { key: 'feedDelivered',  label: 'دان داده',     unit: 'kg' },
   { key: 'feedRemaining',  label: 'دان باقی',     unit: 'kg' },
-  { key: 'waterAmount',    label: 'آب',           unit: 'L' },
-  { key: 'deathsCount',    label: 'تلفات',        unit: '' },
-  { key: 'eatingEggs',     label: 'خوراکی',       unit: 'عدد' },
-  { key: 'fertileEggs',    label: 'نطفه‌دار',     unit: 'عدد' },
-  { key: 'brokenEggs',     label: 'شکسته',        unit: 'عدد' },
-  { key: 'otherEggs',      label: 'سایر',         unit: 'عدد' },
+  { key: 'waterAmount',    label: t('water'),           unit: 'L' },
+  { key: 'deathsCount',    label: t('mortality'),        unit: '' },
+  { key: 'eatingEggs',     label: 'خوراکی',       unit: t('unit_pcs') },
+  { key: 'fertileEggs',    label: 'نطفه‌دار',     unit: t('unit_pcs') },
+  { key: 'brokenEggs',     label: 'شکسته',        unit: t('unit_pcs') },
+  { key: 'otherEggs',      label: t('label_other'),         unit: t('unit_pcs') },
   { key: 'feedWaste',      label: 'هدر رفته',     unit: 'kg' },
   { key: 'waterFillCount', label: 'دفعات آب',     unit: 'نوبت' },
   { key: 'waterFillVolume',label: 'حجم هر نوبت',  unit: 'L' },
@@ -68,12 +69,12 @@ const REASON_OPTIONS = [
   { value: 'اشتباه خواندن سنسور', label: 'اشتباه خواندن سنسور', icon: 'sensor' },
   { value: 'تایپ اشتباه', label: 'تایپ اشتباه', icon: 'invoice' },
   { value: 'فراموشی ثبت', label: 'فراموشی ثبت', icon: 'other' },
-  { value: 'سایر', label: 'سایر', icon: 'other' },
+  { value: t('label_other'), label: t('label_other'), icon: 'other' },
 ];
 const REASONS = REASON_OPTIONS.map(r => r.value);
 
 const WEIGHT_GENDER_OPTS = [
-  { value: '', label: 'نامشخص', icon: 'unknown' },
+  { value: '', label: t('status_unknown'), icon: 'unknown' },
   { value: 'male', label: 'نر', icon: 'sex_male' },
   { value: 'female', label: 'ماده', icon: 'sex_female' },
   { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
@@ -343,7 +344,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
                   value={values[key] || ''}
                   onChange={v => setVal(key, v)}
                   options={WEIGHT_GENDER_OPTS}
-                  placeholder="نامشخص"
+                  placeholder={t('status_unknown')}
                   modalTitle="جنسیت وزن‌کشی"
                   height={32}
                 />
@@ -563,8 +564,8 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
           />
         </Field>
 
-        <Field label="توضیحات">
-          <Input value={notes} onChange={e => setNotes(e.target.value)} placeholder="توضیحات" />
+        <Field label={t('label_description')}>
+          <Input value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
         </Field>
       </div>
     </Modal>

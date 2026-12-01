@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 import { parse as parseJ, differenceInCalendarDays as diffCalDays, startOfDay } from 'date-fns-jalali';
 import { persist, createJSONStorage } from 'zustand/middleware';
@@ -471,14 +472,14 @@ export const useWhs = create<State>()(
 
 export const CATEGORY_LABEL: Record<ItemCategory, string> = {
   egg: 'تخم مرغ',
-  feed: 'دان و خوراک',
+  feed: t('feed'),
   medicine: 'دارو',
-  vaccine: 'واکسن',
+  vaccine: t('vaccine'),
   herbal: 'گیاه دارویی',
-  equipment: 'تجهیزات',
+  equipment: t('equipment'),
   consumable: 'مصرفی',
-  manure: 'کود',
-  broken: 'تخم شکسته'
+  manure: t('manure'),
+  broken: t('broken_egg')
 };
 
 export const CATEGORY_ICON: Record<ItemCategory, string> = {
@@ -514,17 +515,17 @@ export const CATEGORY_DEFAULTS: Record<ItemCategory, {
   equipment:  { unit: getBaseUnit('equipment'),  storage: 'room',   needsExpiry: false, needsWithdrawal: false, needsBatch: false, needsStorage: false, needsEquipment: true,  title: '' },
   consumable: { unit: getBaseUnit('consumable'),  storage: 'room',   needsExpiry: false, needsWithdrawal: false, needsBatch: false, needsStorage: false, needsEquipment: false, title: '' },
   manure:     { unit: getBaseUnit('manure'),   storage: 'room', needsExpiry: false, needsWithdrawal: false, needsBatch: false, needsStorage: false, needsEquipment: false, title: 'اطلاعات کود' },
-  broken:     { unit: getBaseUnit('broken'),  storage: 'room', needsExpiry: false, needsWithdrawal: false, needsBatch: false, needsStorage: false, needsEquipment: false, title: 'تخم شکسته' } };
+  broken:     { unit: getBaseUnit('broken'),  storage: 'room', needsExpiry: false, needsWithdrawal: false, needsBatch: false, needsStorage: false, needsEquipment: false, title: t('broken_egg') } };
 
 export const UNIT_LABEL: Record<ItemUnit, string> = {
-  kg: 'کیلوگرم', g: 'گرم', l: 'لیتر', L: 'لیتر',  ml: 'میلی‌لیتر',
-  pcs: 'عدد', vial: 'ویال', pack: 'بسته', ton: 'تن', bag: 'کیسه', dose: 'دوز'
+  kg: t('unit_kg'), g: t('unit_gram'), l: 'لیتر', L: 'لیتر',  ml: 'میلی‌لیتر',
+  pcs: t('unit_pcs'), vial: 'ویال', pack: 'بسته', ton: 'تن', bag: 'کیسه', dose: 'دوز'
 };
 
 export const MOVEMENT_REASON: Record<MovementReason, string> = {
   purchase: 'خرید نقدی',
   consumption: 'مصرف',
-  sale: 'فروش',
+  sale: t('sale'),
   gift: 'هدیه',
   loss: 'ضایعات',
   adjustment: 'اصلاح',

@@ -1,10 +1,11 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * types-devices.ts — نوع‌ها و ثابت‌های DevicesPage
  */
 import type { DeviceMode, DeviceStatus, DeviceCapacity } from './store';
 
 export const STATUS_FA: Record<DeviceStatus, string> = {
-  active: 'فعال',
+  active: t('status_active'),
   idle: '⏸ غیرفعال',
   maintenance: 'تعمیر',
   broken: 'خراب',

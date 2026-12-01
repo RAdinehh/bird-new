@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * _typedLabels.ts — دسترسی type-safe به label maps
  * طبق FOUNDATION قانون ۳.۳ (کاهش as any)
@@ -35,7 +36,7 @@ export function getStatusLabel(status: string | undefined): LabelInfo | undefine
 
 export function getUnitLabel(unit: string | undefined): string {
   const m = UNIT_LABELS_EQ as unknown as Record<string, string | undefined>;
-  return m[unit || 'pcs'] || 'عدد';
+  return m[unit || 'pcs'] || t('unit_pcs');
 }
 
 const SUB_LABEL_MAPS: Record<string, string>[] = [

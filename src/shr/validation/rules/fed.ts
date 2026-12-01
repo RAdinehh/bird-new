@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/fed.ts — جیره‌نویسی، مواد اولیه، فرمول
  *
@@ -23,7 +24,7 @@ export const IngredientSchema = z.object({
   energy: floatRange('انرژی', 0, 5000),
   fat: floatRange('چربی', 0, 100),
   fiber: floatRange('فیبر', 0, 100),
-  calcium: floatRange('کلسیم', 0, 50),
+  calcium: floatRange(t('calcium'), 0, 50),
   phosphorus: floatRange('فسفر', 0, 50),
   methionine: floatRange('متیونین', 0, 10),
   lysine: floatRange('لیزین', 0, 10),
@@ -52,7 +53,7 @@ export const RequirementSchema = z.object({
   stage: requiredStr('مرحله', 1, 30),
   protein: floatRange('پروتئین', 0, 100),
   energy: floatRange('انرژی', 0, 5000),
-  calcium: floatRange('کلسیم', 0, 50),
+  calcium: floatRange(t('calcium'), 0, 50),
   phosphorus: floatRange('فسفر', 0, 50),
   methionine: floatRange('متیونین', 0, 10),
   lysine: floatRange('لیزین', 0, 10),

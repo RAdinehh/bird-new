@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * ProductionsPage — ثبت تخم‌گذاری
@@ -89,7 +90,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
     items: list,
     getId: (p: any) => p.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' ثبت تخم‌گذاری حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' ثبت تخم‌گذاری حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       const { productions: __prevProds } = useEgg.getState();
@@ -318,7 +319,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -356,7 +357,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
                 index={fmt.count(i + 1)}
                 iconEmoji="egg"
                 title={fmt.count(healthy2) + ' تخم سالم — ' + (flock?.name || '—')}
-                subtitle={fmt.date(p.date) + (bird ? ' • ' + bird.name : '') + (ageDays > 0 ? ' • ' + fmt.day(ageDays) + ' روز' : '')}
+                subtitle={fmt.date(p.date) + (bird ? ' • ' + bird.name : '') + (ageDays > 0 ? ' • ' + fmt.day(ageDays) + t('unit_day') : '')}
                 isOpen={isOpen}
                 onToggle={() => setExpandedId(isOpen ? null : p.id)}
                 badge={rate > 0 ? <Tag tone={tone}>{fmt.code(rate.toFixed(1))}٪</Tag> : undefined}
@@ -369,12 +370,12 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
                 }
               >
  <SectionTitle>آمار تخم‌گذاری</SectionTitle>
- {p.eatingCount >0 && <Row l="تخم خوراکی"v={fmt.count(p.eatingCount)} />}
- {p.fertileCount >0 && <Row l="تخم نطفه‌دار"v={fmt.count(p.fertileCount)} />}
+ {p.eatingCount >0 && <Row l={t('table_egg')}v={fmt.count(p.eatingCount)} />}
+ {p.fertileCount >0 && <Row l={t('fertile_egg')}v={fmt.count(p.fertileCount)} />}
  <Row l="تخم سالم"v={fmt.count(healthy2)} />
- <Row l="تخم شکسته"v={fmt.count(p.brokenCount)} />
+ <Row l={t('broken_egg')}v={fmt.count(p.brokenCount)} />
  {p.softCount >0 ? <Row l="تخم نرم"v={fmt.count(p.softCount)} />: null}
- {p.dirtyCount >0 ? <Row l="تخم کثیف"v={fmt.count(p.dirtyCount)} />: null}
+ {p.dirtyCount >0 ? <Row l={t('dirty_egg')}v={fmt.count(p.dirtyCount)} />: null}
  <Row l="جمع کل"v={fmt.count((p.totalCount || 0) + (p.brokenCount || 0) + (p.softCount || 0) + (p.dirtyCount || 0))} />
 
  {rate >0 ? (
@@ -387,28 +388,28 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
  {p.avgWeight ? (
  <>
  <SectionTitle>وزن</SectionTitle>
- <Row l="وزن میانگین"v={fmt.num(p.avgWeight) + 'گرم'} />
+ <Row l="وزن میانگین"v={fmt.num(p.avgWeight) + t('unit_gram')} />
  </>
  ) : null}
 
  {p.notes ? (
  <>
- <SectionTitle>یادداشت</SectionTitle>
+ <SectionTitle>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{p.notes}</div>
  </>
  ) : null}
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4 }}>
- <Btn size="sm"onClick={() =>openEdit(p)} style={{ flex: 1 }}>ویرایش</Btn>
+ <Btn size="sm"onClick={() =>openEdit(p)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این تخم‌گذاری حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این تخم‌گذاری حذف شود؟', { danger: true });
  if (!ok) return;
  setUndoData({ item: p });
  setTimeout(() =>setUndoData((cur: any) =>cur && cur.item.id === p.id ? null : cur), 6000);
  deleteProduction(p.id);
  logAction('delete', 'egg', 'حذف از تخم‌ها');
  toastMsg.deleted('تخم‌گذاری '+ (p.date || ''))
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>
             );
@@ -417,7 +418,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

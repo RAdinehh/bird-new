@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { getGlobalFormat } from '../units/useFormat';
 import React, { useState, useEffect } from 'react';
 import { toFa } from '../utils/fa';
@@ -38,7 +39,7 @@ export default function ProgressTracker({
   current,
   target,
   label,
-  unit = 'روز',
+  unit = t('unit_day'),
   color = 'accent',
   showRemaining = true,
   showStart = true,
@@ -136,7 +137,7 @@ export default function ProgressTracker({
       >
         {showStart ? (
           <span>
-            روز <b style={{ color: c }}>{getGlobalFormat().num(current)}</b> از {getGlobalFormat().num(target)} {unit}
+            {t('unit_day')} <b style={{ color: c }}>{getGlobalFormat().num(current)}</b> از {getGlobalFormat().num(target)} {unit}
           </span>
         ) : (
           <span />

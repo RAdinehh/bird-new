@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState } from 'react';
 import SettingsGroup from './SettingsGroup';
@@ -271,7 +272,7 @@ export default function ArchiveSeedTab() {
           <MiniStat label="لاگ در آرشیو" value={fmt.count(count)} />
           <MiniStat label="گله‌های تستی" value={fmt.count(FLOCKS.length)} />
         </RowGrid>
-        <Row l="وضعیت" v={msg || '—'} />
+        <Row l={t('label_status')} v={msg || '—'} />
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
           <Btn disabled={busy} onClick={() => void seedComparisonScenario('two')}>مقایسه ۲ گله</Btn>
           <Btn disabled={busy} onClick={() => void seedComparisonScenario('threeWithActive')}>مقایسه ۳ گله + فعال</Btn>
@@ -282,7 +283,7 @@ export default function ArchiveSeedTab() {
           <Btn disabled={busy} onClick={() => void clear()}>حذف داده تستی</Btn>
         </div>
         <div style={{ marginTop: 10, fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
-          برای تست مقایسه روی گوشی: از <b>تنظیمات → سیستم → داده تستی آرشیو و مقایسه</b> یکی از دکمه‌های «مقایسه ۲ گله» یا «مقایسه ۳ گله + فعال» را بزنید و سپس به صفحهٔ <b>آرشیو</b> بروید.
+          برای تست مقایسه روی گوشی: از <b>تنظیمات → سیستم → داده تستی آرشیو و مقایسه</b> یکی از دکمه‌های «مقایسه ۲ گله» یا «مقایسه ۳ گله + فعال» را بزنید و سپس به صفحهٔ <b>{t('action_archive')}</b> بروید.
         </div>
       </SettingsGroup>
     </div>

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
@@ -103,9 +104,9 @@ export default function ProductionPage() {
       />
       {/* ۳ کارت اصلی */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-        <StatCard icon="egg" label="تخم کل" value={totalEggs} unit="عدد" color="accent" />
+        <StatCard icon="egg" label="تخم کل" value={totalEggs} unit={t('unit_pcs')} color="accent" />
         <StatCard icon="feed" label="دان کل" value={totalFeed} unit="kg" color="warn" />
-        <StatCard icon="mortality" label="تلفات" value={totalDeaths} unit="پرنده" color="danger" />
+        <StatCard icon="mortality" label={t('mortality')} value={totalDeaths} unit={t('bird')} color="danger" />
       </div>
 
       {/* میانگین روزانه */}
@@ -121,7 +122,7 @@ export default function ProductionPage() {
             میانگین تخم روزانه
           </span>
           <span style={{ fontSize: 'var(--fs-md)', color: 'var(--accent)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
-            {fmt.count(Math.round(totalEggs / 180))} عدد
+            {fmt.count(Math.round(totalEggs / 180))} {t('unit_pcs')}
           </span>
         </div>
       ) : null}
@@ -138,7 +139,7 @@ export default function ProductionPage() {
 
       {/* مقایسه تخم و دان */}
       <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'egg_feed')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه تخم و دان</span></span>}>
-        <DualBarChart data={productionVsFeed} colorA="var(--accent)" colorB="var(--warn)" labelA="تخم" labelB="دان (kg)" />
+        <DualBarChart data={productionVsFeed} colorA="var(--accent)" colorB="var(--warn)" labelA={t('egg')} labelB="دان (kg)" />
       </Section>
 
       {/* Hen-Day */}
@@ -166,7 +167,7 @@ export default function ProductionPage() {
       ) : null}
           <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
-          const headers = ['ماه', 'تخم سالم', 'دان (kg)', 'تلفات'];
+          const headers = ['ماه', 'تخم سالم', 'دان (kg)', t('mortality')];
           const rows = months.map(m => {
             const e = eggsInMonth(productions, m);
             const fd = feedInMonth(logs, m);

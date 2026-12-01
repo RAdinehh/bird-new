@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useDashboardData — state و محاسبات Dashboard
  */
@@ -27,7 +28,7 @@ function fcrBorder(diff: number): string {
 }
 
 function moneyUnit(change: number): string {
-  if (change === 0) return 'تومان';
+  if (change === 0) return t('unit_toman');
   const sign = change > 0 ? '+' : '';
   return `تومان • ${sign}${change}٪`;
 }

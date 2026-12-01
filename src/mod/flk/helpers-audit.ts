@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * helpers-audit.ts — metadata برای نمایش sexBalanceEvents
  * فاز ۷.۵ — audit trail نمایش
@@ -8,12 +9,12 @@ export type SexAuditType = FlockSexBalanceEvent['type'];
 
 export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string; tone: string }> = {
   sexing:                 { icon: 'genetics', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
-  death:                  { icon: 'mortality', label: 'تلفات',               tone: 'var(--danger)' },
-  sale:                   { icon: 'cash', label: 'فروش',                tone: 'var(--purple)' },
+  death:                  { icon: 'mortality', label: t('mortality'),               tone: 'var(--danger)' },
+  sale:                   { icon: 'cash', label: t('sale'),                tone: 'var(--purple)' },
   return:                 { icon: '↩️', label: 'برگشت',              tone: 'var(--info)' },
   correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
   merge:                  { icon: 'flocks_group', label: 'ادغام',               tone: 'var(--info)' },
-  unmerge:                { icon: 'flock', label: 'بازگردانی',          tone: 'var(--info)' },
+  unmerge:                { icon: 'flock', label: t('action_restore'),          tone: 'var(--info)' },
   pre_sexing_observation: { icon: 'other',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
 };
 
@@ -87,7 +88,7 @@ const csvCell = (v: any): string => {
  * header: تاریخ,نوع,تعداد,جنس,دلیل,توضیح,لغوشده
  */
 export function eventsToCSV(events: FlockEvent[] | undefined): string {
-  const header = ['تاریخ', 'نوع', 'تعداد', 'جنس', 'دلیل', 'توضیح', 'لغوشده'];
+  const header = [t('label_date'), t('label_type'), t('unit_count'), 'جنس', 'دلیل', 'توضیح', 'لغوشده'];
   const rows: string[][] = [header];
   for (const e of events || []) {
     rows.push([
@@ -108,7 +109,7 @@ export function eventsToCSV(events: FlockEvent[] | undefined): string {
  * header: تاریخ,نوع,نر قبل,ماده قبل,نامشخص قبل,نر بعد,ماده بعد,نامشخص بعد,Δنر,Δماده,Δنامشخص,یادداشت
  */
 export function auditToCSV(events: FlockSexBalanceEvent[] | undefined): string {
-  const header = ['تاریخ', 'نوع', 'نر قبل', 'ماده قبل', 'نامشخص قبل', 'نر بعد', 'ماده بعد', 'نامشخص بعد', 'Δنر', 'Δماده', 'Δنامشخص', 'یادداشت'];
+  const header = [t('label_date'), t('label_type'), 'نر قبل', 'ماده قبل', 'نامشخص قبل', 'نر بعد', 'ماده بعد', 'نامشخص بعد', 'Δنر', 'Δماده', 'Δنامشخص', t('label_notes')];
   const rows: string[][] = [header];
   for (const e of events || []) {
     rows.push([
@@ -212,12 +213,12 @@ const SOURCE_LABEL: Record<string, string> = {
  * header: تاریخ, نوع, مقدار, واحد, جنسیت, روش, یادداشت
  */
 export function consumptionToCSV(events: ConsumptionEvent[] | undefined): string {
-  const header = ['تاریخ', 'نوع', 'مقدار', 'واحد', 'جنسیت', 'روش', 'یادداشت'];
+  const header = [t('label_date'), t('label_type'), t('label_amount'), t('label_unit'), 'جنسیت', 'روش', t('label_notes')];
   const rows: string[][] = [header];
   for (const e of events || []) {
     rows.push([
       e.date || '',
-      e.type === 'feed' ? 'دان' : 'آب',
+      e.type === 'feed' ? 'دان' : t('water'),
       String(e.amount),
       e.unit,
       e.sex === 'male' ? 'نر' : e.sex === 'female' ? 'ماده' : e.sex === 'mixed' ? 'مخلوط' : '',

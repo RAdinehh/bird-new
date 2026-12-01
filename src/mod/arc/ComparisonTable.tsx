@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 /**
  * ComparisonTable.tsx — جدول مقایسه + بهترین گله + هشدارها
@@ -127,7 +128,7 @@ export default function ComparisonTable({ orderedCandidates, refCandidate }: Pro
 
       if (refCandidate.isActive !== c.isActive) {
         warnings.push(
-          `مقایسه ترکیبی (${refCandidate.isActive ? 'مرجع فعال' : 'مرجع آرشیو سرد'} در برابر «${name}» ${c.isActive ? 'فعال' : 'آرشیو سرد'}): در ارزیابی اعداد تجمعی دقت کنید.`
+          `مقایسه ترکیبی (${refCandidate.isActive ? 'مرجع فعال' : 'مرجع آرشیو سرد'} در برابر «${name}» ${c.isActive ? t('status_active') : 'آرشیو سرد'}): در ارزیابی اعداد تجمعی دقت کنید.`
         );
       }
 

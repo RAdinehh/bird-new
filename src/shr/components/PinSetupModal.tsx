@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { OptionIcon } from './OptionIcon';
 /**
  * PinSetupModal.tsx — ویزارد راه‌اندازی PIN
@@ -89,7 +90,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
             {step === 'recovery' && 'مرحله ۳ از ۳ — کد بازیابی'}
             {step === 'done' && 'انجام شد'}
           </div>
-          <button onClick={handleClose} aria-label="بستن"
+          <button onClick={handleClose} aria-label={t('action_close')}
             style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--btn-bg)', border: '1px solid var(--border)', color: 'var(--muted)', cursor: 'pointer', fontSize: 15, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontFamily: 'inherit' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ display: 'block' }}><path d="M18 6 6 18M6 6l12 12" /></svg></button>
         </div>
 
@@ -166,7 +167,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
               const isBack = k === 'X';
               return (
                 <button key={i} type="button" onClick={() => isBack ? back() : press(k)}
-                  aria-label={isBack ? 'حذف' : k}
+                  aria-label={isBack ? t('action_delete') : k}
                   style={{
                     height: 52, borderRadius: 'var(--r-md)',
                     background: isBack ? 'transparent' : 'var(--input-bg)',

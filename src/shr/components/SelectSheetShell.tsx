@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * SelectSheetShell.tsx — پوسته مشترک Bottom Sheet (استاندارد Bird-new)
  *
@@ -275,7 +276,7 @@ export default function SelectSheetShell({
                 <IconSearch />
               </button>
             )}
-            <button type="button" onClick={onClose} aria-label="بستن" style={BTN_BASE}>
+            <button type="button" onClick={onClose} aria-label={t('action_close')} style={BTN_BASE}>
               <IconClose />
             </button>
           </div>

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
@@ -115,7 +116,7 @@ export default function FlockReportPage() {
           گله‌های فعال
         </div>
         <div style={{ fontSize: 'var(--fs-2xl)', fontWeight: 700, color: 'var(--accent)' }}>
-          {fmt.count(activeFlocks.length)} گله
+          {fmt.count(activeFlocks.length)} {t('flock')}
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 4 }}>
           جمع پرنده: {fmt.count(activeFlocks.reduce((a, f) => a + (f.currentCount || f.initialCount || 0), 0))}
@@ -162,13 +163,13 @@ export default function FlockReportPage() {
               </div>
             </div>
             <Tag tone={d.lifecycle.color === 'green' ? 'green' : d.lifecycle.color === 'amber' ? 'amber' : 'blue'}>
-              {fmt.count(d.flockCount)} پرنده
+              {fmt.count(d.flockCount)} {t('bird')}
             </Tag>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
             <StatCard icon="egg" label="تخم کل" value={fmt.count(d.totalEggs)} color="accent" />
-            <StatCard icon="mortality" label="تلفات" value={fmt.code(d.mortality.toFixed(1)) + '٪'} color="danger" />
+            <StatCard icon="mortality" label={t('mortality')} value={fmt.code(d.mortality.toFixed(1)) + '٪'} color="danger" />
             <StatCard icon="egg" label="نرخ تخم‌گذاری" value={fmt.code(d.avgHenDay.toFixed(1)) + '٪'} color="info" />
             <StatCard icon="feed" label="دان مصرفی" value={fmt.num(d.totalFeed) + ' kg'} color="warn" />
             {d.avgBroken > 0 ? <StatCard icon="broken_egg" label="شکسته" value={fmt.code(d.avgBroken.toFixed(1)) + '٪'} color="warn" /> : null}
@@ -194,7 +195,7 @@ export default function FlockReportPage() {
       ) : null}
           <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
-          const headers = ['گله', 'نوع', 'تعداد', 'تخم کل', 'تلفات٪', 'تخم‌گذاری٪', 'دان (kg)', 'شکسته٪', 'رکوردها'];
+          const headers = [t('flock'), t('label_type'), t('unit_count'), 'تخم کل', 'تلفات٪', 'تخم‌گذاری٪', 'دان (kg)', 'شکسته٪', 'رکوردها'];
           const rows = flockData.map(d => [
             d.flock.name,
             d.flock.type,

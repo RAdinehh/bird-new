@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/dlg.tsx */
 import { IconActivity, IconChart, IconClock, IconUser, IconCalendar, IconPackage } from '../../icons';
 import type { DailyLog } from '../../../mod/dlg/store';
@@ -15,14 +16,14 @@ export function getDlgLogsConfig(ctx: {
         getValue: (l: DailyLog) => l.date || '',
       },
       {
-        key: 'flockId', label: 'گله', kind: 'enum',
+        key: 'flockId', label: t('flock'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.flocks.map(f => ({ value: f.id, label: f.name })),
         getValue: (l: DailyLog) => l.flockId || '',
         multi: true,
       },
       {
-        key: 'hasDeaths', label: 'تلفات', kind: 'enum',
+        key: 'hasDeaths', label: t('mortality'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },
@@ -31,7 +32,7 @@ export function getDlgLogsConfig(ctx: {
         getValue: (l: DailyLog) => (l.deaths && l.deaths.length > 0 && l.deaths.some((d) => (d.count || 0) > 0)) ? 'yes' : 'no',
       },
       {
-        key: 'hasVaccine', label: 'واکسن', kind: 'enum',
+        key: 'hasVaccine', label: t('vaccine'), kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },
@@ -60,7 +61,7 @@ export function getDlgLogsConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: DailyLog, b: DailyLog) => (a.date || '').localeCompare(b.date || ''),
       },
@@ -82,15 +83,15 @@ export function getDlgLogsConfig(ctx: {
     ],
     groupDefs: [
       {
-        key: 'flockId', label: 'گله',
+        key: 'flockId', label: t('flock'),
         getKey: (l: DailyLog) => l.flockId || 'unknown',
         getLabel: (key: string, ctx: any) => {
           const f = ctx?.flocks?.find((x: any) => x.id === key);
-          return f?.name || 'نامشخص';
+          return f?.name || t('status_unknown');
         },
       },
       {
-        key: 'date', label: 'تاریخ',
+        key: 'date', label: t('label_date'),
         getKey: (l: DailyLog) => l.date || 'unknown',
         getLabel: (key: string) => key,
       },

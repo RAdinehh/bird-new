@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** components/ui/Btn.tsx */
 import React, { forwardRef } from 'react';
 
@@ -69,7 +70,7 @@ export function BtnRow({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-export function DeleteBtn({ onClick, title = 'حذف', size = 'md' }: {
+export function DeleteBtn({ onClick, title = t('action_delete'), size = 'md' }: {
   onClick: () => void; title?: string; size?: 'sm' | 'md';
 }) {
   const dim = size === 'sm' ? 44 : 44;

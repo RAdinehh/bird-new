@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SexingHistoryModal — تاریخچه تفکیک جنسیت گله
@@ -67,7 +68,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
     const map = new Map<string, typeof eventsWithMeta>();
     const order: string[] = [];
     for (const item of eventsWithMeta) {
-      const key = item.ev.date === today ? 'امروز' : (item.ev.date || 'نامشخص');
+      const key = item.ev.date === today ? 'امروز' : (item.ev.date || t('status_unknown'));
       if (!map.has(key)) { map.set(key, []); order.push(key); }
       map.get(key)!.push(item);
     }
@@ -174,7 +175,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                           </div>
                         </div>
                         <div>
-                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>نامشخص</div>
+                          <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)', marginBottom: 1 }}>{t('status_unknown')}</div>
                           <div style={{ fontWeight: 700, fontSize: 'var(--fs-base)', color: deltaTone(dU) }}>
                             {fmt(ev.unknown)}
                             {dU !== 0 && (

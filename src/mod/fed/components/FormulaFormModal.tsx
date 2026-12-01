@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from '../store';
 import { getSmartFeedIcon, type AppIconKey } from '../../../shr/icons/AppIcons';
@@ -48,10 +49,10 @@ export default function FormulaFormModal(props: Props) {
     open={open}
     onClose={() => setOpen(false)}
     title={form.id ? 'ویرایش جیره' : 'ساخت جیره جدید'}
-    footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+    footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
    >
     <Field label="نام جیره" required>
-     <Input placeholder="نام" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+     <Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
     </Field>
 
     <Grid2>
@@ -64,11 +65,11 @@ export default function FormulaFormModal(props: Props) {
         label: c.name,
         subtitle: (r => r.name)(c),
        }))}
-       placeholder="— انتخاب —"
+       placeholder={t('label_select_placeholder')}
        modalTitle="انتخاب نیاز"
       />
      </Field>
-     <Field label="تاریخ">
+     <Field label={t('label_date')}>
       <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
      </Field>
     </Grid2>
@@ -113,7 +114,7 @@ export default function FormulaFormModal(props: Props) {
          <>
          <SmartSelect
          value={line.ingredientId}
-         placeholder="— انتخاب —"
+         placeholder={t('label_select_placeholder')}
          modalTitle="انتخاب ماده اولیه"
          options={available.map((i) => ({ value: String(i.id), label: String(i.name), subtitle: fmt.num(i.protein) + "٪ پروتئین", icon: getSmartFeedIcon(i.name, ((CATEGORY_ICON as Record<string, string>)[String(i.category)] || 'feed') as AppIconKey) }))}
          onChange={(val: string) => updateLine(line.id, { ingredientId: val })}
@@ -160,7 +161,7 @@ export default function FormulaFormModal(props: Props) {
      <NutrientRow l="انرژی" value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
     </Grid2>
     <Grid2>
-     <NutrientRow l="کلسیم" value={nutrients.calcium} target={selectedReq ? selectedReq.calcium : undefined} unit="٪" />
+     <NutrientRow l={t('calcium')} value={nutrients.calcium} target={selectedReq ? selectedReq.calcium : undefined} unit="٪" />
      <NutrientRow l="فسفر" value={nutrients.phosphorus} target={selectedReq ? selectedReq.phosphorus : undefined} unit="٪" />
     </Grid2>
     <Grid2>
@@ -177,15 +178,15 @@ export default function FormulaFormModal(props: Props) {
      </div>
     ) : null}
 
-    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={UI_TOKENS.icon.inlineHint} /> وضعیت</span></SectionTitle>
+    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={UI_TOKENS.icon.inlineHint} /> {t('label_status')}</span></SectionTitle>
     <Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value as 'draft' | 'active' | 'archived' })}>
      <option value="draft">پیش‌نویس</option>
-     <option value="active">فعال</option>
-     <option value="archived">آرشیو</option>
+     <option value="active">{t('status_active')}</option>
+     <option value="archived">{t('action_archive')}</option>
     </Select>
 
-    <Field label="یادداشت">
-      <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
+    <Field label={t('label_notes')}>
+      <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
      </Field>
 
     <ErrorBox>{err}</ErrorBox>

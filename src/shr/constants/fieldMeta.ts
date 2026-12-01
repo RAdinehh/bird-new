@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * constants/fieldMeta.ts — منبع واحد حقیقت برای برچسب، پلیس‌هولدر و عنوان مودال فیلدها
  *
@@ -14,7 +15,7 @@ export interface FieldMetaEntry {
   readonly modalTitle: string;
 }
 
-export const SELECT_PLACEHOLDER = '— انتخاب —' as const;
+export const SELECT_PLACEHOLDER = t('label_select_placeholder');
 
 export const COMMON_PLACEHOLDERS = {
   select: SELECT_PLACEHOLDER,
@@ -24,23 +25,23 @@ export const COMMON_PLACEHOLDERS = {
   dateFrom: 'از تاریخ',
   dateTo: 'تا تاریخ',
   time: 'انتخاب ساعت',
-  notes: 'توضیحات',
+  notes: t('label_description'),
 } as const;
 
 export const FIELD_META = {
   bird: {
-    label: 'پرنده',
+    label: t('bird'),
     placeholder: SELECT_PLACEHOLDER,
     modalTitle: 'انتخاب پرنده',
   },
   breed: {
-    label: 'نژاد',
+    label: t('breed'),
     placeholder: SELECT_PLACEHOLDER,
     modalTitle: 'انتخاب نژاد',
   },
   flock: {
     base: {
-      label: 'گله',
+      label: t('flock'),
       placeholder: SELECT_PLACEHOLDER,
       modalTitle: 'انتخاب گله',
     },
@@ -74,7 +75,7 @@ export const FIELD_META = {
   },
   hall: {
     base: {
-      label: 'سالن',
+      label: t('hall'),
       placeholder: SELECT_PLACEHOLDER,
       modalTitle: 'انتخاب سالن',
     },
@@ -107,12 +108,12 @@ export const FIELD_META = {
     },
   },
   category: {
-    label: 'دسته',
+    label: t('label_category'),
     placeholder: SELECT_PLACEHOLDER,
     modalTitle: 'انتخاب دسته',
   },
   unit: {
-    label: 'واحد',
+    label: t('label_unit'),
     placeholder: SELECT_PLACEHOLDER,
     modalTitle: 'انتخاب واحد',
   },

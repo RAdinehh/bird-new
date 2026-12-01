@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * TodayCard — بخش «امروز در یک نگاه»: Benchmark گله + 9 KpiCard
@@ -201,7 +202,7 @@ export default function TodayCard({
                     icon="egg"
                     label="تخم امروز"
                     value={eggsToday}
-                    unit="عدد"
+                    unit={t('unit_pcs')}
                     color="accent"
                     onClick={() => nav('/egg')}
                   />
@@ -209,7 +210,7 @@ export default function TodayCard({
                     icon="mortality"
                     label="تلفات امروز"
                     value={deathsToday}
-                    unit="پرنده"
+                    unit={t('bird')}
                     color={deathTone}
                     onClick={() => nav('/dlg')}
                   />
@@ -249,9 +250,9 @@ export default function TodayCard({
                     onClick={() => nav('/dlg')}
                   />
                             <KpiCard
-              icon="broken_egg" label="تخم شکسته"
+              icon="broken_egg" label={t('broken_egg')}
               value={brokenToday}
-              unit="عدد"
+              unit={t('unit_pcs')}
               color={brokenToday > 0 ? 'warn' : 'info'}
               onClick={() => nav('/egg')}
             />

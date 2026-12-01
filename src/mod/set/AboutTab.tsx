@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet } from './store';
@@ -74,10 +75,10 @@ export default function AboutTab() {
           gridTemplateColumns: '1fr 1fr',
           gap: 8,
         }}>
-          <StatCard icon="chicken" value={counts.birds} label="پرنده" tone="accent" />
-          <StatCard icon="tag" value={counts.breeds} label="نژاد" tone="info" />
-          <StatCard icon="contact_user" value={counts.suppliers} label="فروشنده" tone="purple" />
-          <StatCard icon="monthly_purchase" value={counts.purchases} label="خرید" tone="warn" />
+          <StatCard icon="chicken" value={counts.birds} label={t('bird')} tone="accent" />
+          <StatCard icon="tag" value={counts.breeds} label={t('breed')} tone="info" />
+          <StatCard icon="contact_user" value={counts.suppliers} label={t('seller')} tone="purple" />
+          <StatCard icon="monthly_purchase" value={counts.purchases} label={t('purchase')} tone="warn" />
         </div>
       </Section>
 

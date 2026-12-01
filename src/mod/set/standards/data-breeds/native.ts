@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
 const BASE_CHICKEN_ENV: EnvRange[] = [
@@ -45,7 +46,7 @@ export const MARANDI: BirdStandard = {
   source: 'موسسه تحقیقات علوم دامی کشور / دانشگاه تبریز',
   publishYear: 2024,
   region: 'iran',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['layer', 'dual', 'broiler', 'breeder', 'ornamental'],
   primaryPurpose: 'layer',
@@ -100,7 +101,7 @@ export const GOLPAYGANI: BirdStandard = {
   source: 'موسسه تحقیقات علوم دامی کشور / دانشگاه اصفهان',
   publishYear: 2024,
   region: 'iran',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['dual', 'layer', 'broiler', 'breeder'],
   primaryPurpose: 'dual',
@@ -134,7 +135,7 @@ export const GOLIN: BirdStandard = {
   source: 'مراکز تحقیقات طیور بومی ایران',
   publishYear: 2024,
   region: 'iran',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['layer', 'dual', 'breeder'],
   primaryPurpose: 'layer',
@@ -167,7 +168,7 @@ export const CHICKEN_NATIVE: BirdStandard = {
   source: 'میانگین مزارع پرورش طیور بومی ایران',
   publishYear: 2024,
   region: 'iran',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['dual', 'layer', 'broiler', 'breeder'],
   primaryPurpose: 'dual',

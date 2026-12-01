@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * useMasterRedirect — هدایت کاربر به Master Data
  *
@@ -43,7 +44,7 @@ export function useMasterRedirect() {
             >
               رفتن به تنظیمات
             </Btn>
-            <Btn onClick={dismiss}>بستن</Btn>
+            <Btn onClick={dismiss}>{t('action_close')}</Btn>
           </BtnRow>
         }
       >

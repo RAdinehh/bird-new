@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * DevicesPage — دستگاه‌های انکوباسیون (ظرفیت، تعمیرات، گارانتی)
@@ -240,7 +241,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
     items: list,
     getId: (d: any) => d.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' دستگاه حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' دستگاه حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -277,7 +278,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
             background: 'none', border: 'none',
             color: 'var(--warn)', fontWeight: 700, cursor: 'pointer',
             fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '4px 10px',
-          }}>بازگردانی</button>
+          }}>{t('action_restore')}</button>
         </div>
       )}
       <HelpBanner
@@ -313,7 +314,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -363,7 +364,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

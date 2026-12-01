@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 // QuickActions.tsx - بخش 9: دسترسی سریع
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -39,9 +40,9 @@ export default function QuickActions() {
         <QuickAction icon="chicken" label="پرنده و نژاد" onClick={() => nav('/brd')} />
         <QuickAction icon="hall" label="سالن‌ها" onClick={() => nav('/hal')} />
         <QuickAction icon="flock" label="گله‌ها" onClick={() => nav('/flk')} />
-        <QuickAction icon="inventory" label="انبار" onClick={() => nav('/whs')} />
-        <QuickAction icon="daily_log" label="ثبت روزانه" onClick={() => nav('/dlg')} />
-        <QuickAction icon="cash" label="معاملات" onClick={() => nav('/tra')} />
+        <QuickAction icon="inventory" label={t('inventory')} onClick={() => nav('/whs')} />
+        <QuickAction icon="daily_log" label={t('action_daily_log')} onClick={() => nav('/dlg')} />
+        <QuickAction icon="cash" label={t('trades')} onClick={() => nav('/tra')} />
       </div>
     </>
   );

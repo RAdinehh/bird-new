@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * useFlockValue — محاسبه ارزش روز گله
  * - تشخیص چندمنبعی گونه (breedId, breedName, birdId, sourceInvoice, items)
@@ -31,7 +32,7 @@ export interface FlockValueResult {
 }
 
 export const KIND_LABEL: Record<string, string> = {
-  chicken: 'مرغ', turkey: 'بوقلمون', goose: 'غاز', duck: 'اردک', quail: 'بلدرچین',
+  chicken: t('chicken'), turkey: 'بوقلمون', goose: 'غاز', duck: 'اردک', quail: 'بلدرچین',
 };
 
 export function useFlockValue() {

@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 /**
  * broilers.ts — استانداردهای مرجع مرغ گوشتی
  * منابع: کاتالوگ‌های رسمی Aviagen Ross 308 (زربال ۱۴۰۵)، Cobb 500 (2022)،
@@ -63,7 +64,7 @@ export const ROSS_308: BirdStandard = {
   source: 'Aviagen / مرغ اجداد زربال',
   publishYear: 2022,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['broiler'],
   primaryPurpose: 'broiler',
@@ -117,7 +118,7 @@ export const COBB_500: BirdStandard = {
   source: 'Cobb-Vantress',
   publishYear: 2022,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['broiler'],
   primaryPurpose: 'broiler',
@@ -177,7 +178,7 @@ export const INDIAN_RIVER: BirdStandard = {
   source: 'Aviagen (Indian River)',
   publishYear: 2022,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['broiler'],
   primaryPurpose: 'broiler',
@@ -228,7 +229,7 @@ export const ARBOR_ACRES_PLUS: BirdStandard = {
   source: 'Aviagen (Arbor Acres Plus)',
   publishYear: 2022,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['broiler'],
   primaryPurpose: 'broiler',
@@ -279,7 +280,7 @@ export const IRAN_BROILER: BirdStandard = {
   source: 'موسسه تحقیقات علوم دامی کشور (سویه آرین)',
   publishYear: 2024,
   region: 'iran',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['broiler'],
   primaryPurpose: 'broiler',

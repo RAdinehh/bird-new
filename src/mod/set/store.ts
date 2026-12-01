@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 import type { BirdStandard } from './standards';
 import type { StandardOverrides } from './standards/_override';
@@ -259,20 +260,20 @@ export const useSet = create<State>()(
 );
 
 export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: string }> = {
-  dsh: { name: 'داشبورد', desc: 'نمای کلی و شاخص‌ها', icon: 'home' },
+  dsh: { name: t('dashboard_overview'), desc: 'نمای کلی و شاخص‌ها', icon: 'home' },
   brd: { name: 'پرنده و نژاد', desc: 'مدیریت پرنده‌ها و نژادها', icon: 'chicken' },
   hal: { name: 'سالن‌ها', desc: 'مدیریت سالن و تجهیزات', icon: 'hall' },
   ctc: { name: 'مخاطبین', desc: 'مشتری، فروشنده، کارگر', icon: 'contact_user' },
   flk: { name: 'گله‌ها', desc: 'گله‌های تخم‌گذار، گوشتی، مادر', icon: 'flock' },
   inc: { name: 'جوجه‌کشی', desc: 'دستگاه، ورودی تخم، کندلینگ، هچ', icon: 'hatch' },
   egg: { name: 'تخم‌ها', desc: 'تخم‌گذاری و انبار تخم', icon: 'egg' },
-  dlg: { name: 'ثبت روزانه', desc: 'چک‌لیست روزانه سالن', icon: 'daily_log' },
-  whs: { name: 'انبار', desc: 'مواد، دارو، واکسن، گیاهان', icon: 'inventory' },
+  dlg: { name: t('action_daily_log'), desc: 'چک‌لیست روزانه سالن', icon: 'daily_log' },
+  whs: { name: t('inventory'), desc: 'مواد، دارو، واکسن، گیاهان', icon: 'inventory' },
   fed: { name: 'جیره‌نویسی', desc: 'فرمول و نیاز غذایی', icon: 'feed' },
-  tra: { name: 'معاملات', desc: 'خرید، فروش، معاملات خاص', icon: 'cash' },
+  tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'cash' },
   rep: { name: 'گزارش‌ها', desc: 'تحلیل مالی و تولید', icon: 'stats' },
   alt: { name: 'هشدارها', desc: 'هشدارهای بحرانی و مهم', icon: 'alert_bell' },
-  cal: { name: 'تقویم', desc: 'تقویم تخصصی مرغداری', icon: 'calendar' },
+  cal: { name: t('calendar_view'), desc: 'تقویم تخصصی مرغداری', icon: 'calendar' },
   doc: { name: 'اسناد', desc: 'فایل‌ها و تصاویر', icon: 'attachment' },
-  set: { name: 'تنظیمات', desc: 'همیشه فعال', icon: 'ui_modules_grid' }
+  set: { name: t('settings'), desc: 'همیشه فعال', icon: 'ui_modules_grid' }
 };

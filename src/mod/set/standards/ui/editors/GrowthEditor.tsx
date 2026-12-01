@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { RangeCard, CompactField, FieldsGrid } from '../components';
 import { useFormat } from '../../../../../shr/units/useFormat';
 import type { GrowthRange } from '../../types';
@@ -24,14 +25,14 @@ export function GrowthEditor({
               label="وزن"
               value={r.weightG}
               onChange={v => update(i, { weightG: v ?? 0 })}
-              unit="گرم"
+              unit={t('unit_gram')}
             />
             <CompactField
               decimals={1}
           label="ADG"
               value={r.adgG}
               onChange={v => update(i, { adgG: v ?? 0 })}
-              unit="گرم"
+              unit={t('unit_gram')}
             />
             <CompactField
               decimals={2}

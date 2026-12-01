@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * CandlingCard.tsx — کارت یک گروه کندلینگ (بر اساس ورودی تخم)
  *
@@ -59,7 +60,7 @@ export default function CandlingCard(props: CandlingCardProps) {
       subtitle={`${deviceName || '—'} • ${fmt.count(entryTotal)} تخم • ${fmt.code(entryDate || '—')}`}
       isOpen={isOpen}
       onToggle={onToggle}
-      badge={<Tag tone={lossTone}>تلفات {fmt.code(lossPercent.toFixed(0))}٪</Tag>}
+      badge={<Tag tone={lossTone}>{t('mortality')} {fmt.code(lossPercent.toFixed(0))}٪</Tag>}
       stats={<>
         <StatBox icon="genetics" label="نطفه" value={fmt.int(Math.round(fertilePercent)) + '٪'} tone="accent" />
         <Dot />

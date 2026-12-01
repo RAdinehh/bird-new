@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * HallEquipModals — سه Modal (جزئیات، افزودن، ویرایش)
  */
@@ -155,13 +156,13 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
                       {e.capacity != null && <span>{fmt.num(e.capacity)}{detailUnit === 'm³/h' ? ' m³/h' : detailUnit === 'W' ? ' W' : ''}</span>}
                     </div>
                   </div>
-                  <button type="button" onClick={() => openEdit(e)} aria-label="ویرایش" style={{
+                  <button type="button" onClick={() => openEdit(e)} aria-label={t('action_edit')} style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)',
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}><OptionIcon icon="edit" size={UI_TOKENS.icon.inlineHint} /></button>
-                  <button type="button" onClick={() => removeEquip(e.id, e.name)} aria-label="حذف" style={{
+                  <button type="button" onClick={() => removeEquip(e.id, e.name)} aria-label={t('action_delete')} style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)',
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
@@ -179,8 +180,8 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
         title={`افزودن ${getCategoryLabel(pickerCat)?.name || pickerCat}`}
         footer={
           <div style={{ display: 'flex', gap: 6 }}>
-            <Btn variant="primary" onClick={saveNewEquip} disabled={!pickerName.trim()} style={{ flex: 1 }}>ذخیره</Btn>
-            <Btn onClick={() => setPicker(false)} style={{ flex: 1 }}>لغو</Btn>
+            <Btn variant="primary" onClick={saveNewEquip} disabled={!pickerName.trim()} style={{ flex: 1 }}>{t('action_save')}</Btn>
+            <Btn onClick={() => setPicker(false)} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
           </div>
         }
       >
@@ -203,15 +204,15 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
 
         <Field label="نام تجهیز" required error={err}>
           <Input
-            placeholder="نام"
+            placeholder={t('label_name')}
             value={pickerName}
             onChange={e => setPickerName(e.target.value)}
           />
         </Field>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          <Field label="تعداد">
-            <NumField placeholder="۰" value={pickerCount} onChange={e => setPickerCount(e.target.value)} unit="عدد" min={0} />
+          <Field label={t('unit_count')}>
+            <NumField placeholder="۰" value={pickerCount} onChange={e => setPickerCount(e.target.value)} unit={t('unit_pcs')} min={0} />
           </Field>
           {(() => {
             const def = getEquipUnit(pickerType);
@@ -236,17 +237,17 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
       <Modal
         open={!!editId}
         onClose={() => setEditId(null)}
-        title={currentEdit?.name || 'ویرایش'}
+        title={currentEdit?.name || t('action_edit')}
         footer={
           <div style={{ display: 'flex', gap: 6 }}>
-            <Btn variant="primary" onClick={saveEdit} style={{ flex: 1 }}>ذخیره</Btn>
-            <Btn onClick={() => setEditId(null)} style={{ flex: 1 }}>لغو</Btn>
+            <Btn variant="primary" onClick={saveEdit} style={{ flex: 1 }}>{t('action_save')}</Btn>
+            <Btn onClick={() => setEditId(null)} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
           </div>
         }
       >
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          <Field label="تعداد">
-            <NumField placeholder="۰" value={editCount} onChange={e => setEditCount(e.target.value)} unit="عدد" min={0} />
+          <Field label={t('unit_count')}>
+            <NumField placeholder="۰" value={editCount} onChange={e => setEditCount(e.target.value)} unit={t('unit_pcs')} min={0} />
           </Field>
           {(() => {
             const def = currentEdit ? getEquipUnit(currentEdit.type) : null;

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 /**
  * ContactFormModal — فرم افزودن/ویرایش مخاطب
@@ -45,7 +46,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
 
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش مخاطب' : 'افزودن مخاطب'}
-          footer={<BtnRow><Btn variant="primary" onClick={onSave}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}>
+          footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
           <Field label="نقش‌ها" required hint="یک شخص می‌تواند چند نقش داشته باشد">
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {(['customer', 'supplier', 'worker'] as Role[]).map(r => (
@@ -88,7 +89,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             </Field>
           )}
           <Grid2>
-            <Field label="نام" required><Input placeholder="نام" value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></Field>
+            <Field label={t('label_name')} required><Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></Field>
             <Field label="تلفن"><PhoneField placeholder="۰۹..." value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} /></Field>
             {(form.roles || []).includes('customer') && (
               <Field label="سقف اعتبار" hint="خالی = بدون سقف">
@@ -102,7 +103,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                     const v = parseInt(cleaned, 10) || 0;
                     setForm({ ...form, creditLimit: v > 0 ? v : null });
                   }}
-                  unit="تومان"
+                  unit={t('unit_toman')}
                 />
               
                 {form.id && (() => {
@@ -161,7 +162,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
           <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={form.bankAccount?.bank ? `bank_${form.bankAccount.bank}` : 'cash'} size={UI_TOKENS.icon.fieldControl} />اطلاعات بانکی (اختیاری)</span></div>
 
           <Grid2>
-            <Field label="بانک" hint={(() => {
+            <Field label={t('bank')} hint={(() => {
               const card = form.bankAccount?.cardNumber || '';
               if (card.length < 4) return undefined;
               const det = findBankByCardBin(card);
@@ -212,9 +213,9 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                     icon: b.icon,
                   })),
                 ]}
-                groupLabels={{ gov: 'دولتی', private: 'خصوصی', other: 'سایر' }}
+                groupLabels={{ gov: 'دولتی', private: 'خصوصی', other: t('label_other') }}
                 groupIcons={{ gov: 'hall', private: 'cash', other: 'other' }}
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="انتخاب بانک"
               />
             </Field>
@@ -306,8 +307,8 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             />
           </Field>
 
-          <Field label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />یادداشت</span> as any}>
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+          <Field label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />{t('label_notes')}</span> as any}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
           </Field>
           <ErrorBox>{err}</ErrorBox>
         </Modal>

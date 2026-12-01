@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -130,7 +131,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
     const ok = await showConfirmAsync(
       'تأیید بازگردانی',
       `گله «${selectedSrc.flockName}» با ${fmt.count(selectedSrc.count || 0)} پرنده به حالت فعال بازمی‌گردد.`,
-      { confirmText: 'بازگردانی' }
+      { confirmText: t('action_restore') }
     );
     if (!ok) return;
     try {
@@ -160,8 +161,8 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
       size="lg"
       footer={
         sortedSources.length > 0
-          ? <BtnRow><Btn variant="primary" onClick={handleConfirm} disabled={!effectiveSelectedId}>بازگردانی</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>
-          : <BtnRow><Btn onClick={onClose}>بستن</Btn></BtnRow>
+          ? <BtnRow><Btn variant="primary" onClick={handleConfirm} disabled={!effectiveSelectedId}>{t('action_restore')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>
+          : <BtnRow><Btn onClick={onClose}>{t('action_close')}</Btn></BtnRow>
       }
     >
       {sourceItems.length === 0 && !targetItem ? (
@@ -176,7 +177,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
                 <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /> گله اصلی (فعلی)</span>
-                <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--info, #0284c7)', background: 'var(--info-soft, rgba(2,132,199,.08))', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>فعال</span>
+                <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--info, #0284c7)', background: 'var(--info-soft, rgba(2,132,199,.08))', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>{t('status_active')}</span>
               </div>
               <div style={{ padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', marginBottom: 8 }}>{targetItem.flockName}</div>
@@ -186,7 +187,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
                   {target?.mergedInfo?.avgAgeDays != null && cell('سن میانگین وزنی', `${fmtInt(Math.round(target.mergedInfo.avgAgeDays))} روز`)}
                   {cell('نر', fmtInt(targetItem.maleCount))}
                   {cell('ماده', fmtInt(targetItem.femaleCount))}
-                  {cell('نامشخص', fmtInt(targetItem.unknownCount))}
+                  {cell(t('status_unknown'), fmtInt(targetItem.unknownCount))}
                   {mergeDate && cell('تاریخ ادغام', fmt.date(mergeDate))}
                 </div>
               </div>
@@ -215,7 +216,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
                   const genderStatus = c === 0 ? '—'
                     : (m === 0 && f === 0 && u === c) ? 'همه نامشخص'
                     : (u === 0 && (m + f === c)) ? 'تفکیک‌شده'
-                    : 'ترکیبی';
+                    : t('farm_mixed');
                   return (
                     <div
                       key={src.flockId}
@@ -242,10 +243,10 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
                         {isSelected && <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--accent)', fontWeight: 700 }}>انتخاب‌شده</span>}
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 12 }}>
-                        {cell('تعداد', `${fmtInt(src.count)} پرنده`)}
+                        {cell(t('unit_count'), `${fmtInt(src.count)} پرنده`)}
                         {cell('سن', `${fmtInt(Math.round(src.ageDays || 0))} روز`)}
                         {cell('اولیه', fmtInt(src.initialCount))}
-                        {cell('نامشخص', fmtInt(src.unknownCount))}
+                        {cell(t('status_unknown'), fmtInt(src.unknownCount))}
                         {cell('نر', fmtInt(src.maleCount))}
                         {cell('ماده', fmtInt(src.femaleCount))}
                         <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', paddingTop: 4 }}>
@@ -264,7 +265,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
             <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)' }}>
               <SectionHeader icon="stats" title="پیش‌بینی بازگردانی:" />
               <div style={{ color: 'var(--text)', lineHeight: 1.7 }}>
-                • <b>{selectedSrc?.flockName}</b> ← فعال با <b>{fmtInt(prediction.sourceAfter)}</b> پرنده
+                • <b>{selectedSrc?.flockName}</b> ← فعال با <b>{fmtInt(prediction.sourceAfter)}</b> {t('bird')}
                 <br />
                 • <b>{targetItem?.flockName}</b> ← <b>{fmtInt(prediction.targetAfter)}</b> پرنده ({fmtInt(targetItem?.count)} − {fmtInt(prediction.sourceAfter)})
                 {prediction.remainingSources > 0 && (

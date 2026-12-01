@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * api/hatchActions.ts — منطق اتصال هچ به گله، فاکتور و حذف
  *
@@ -79,9 +80,9 @@ export function buildSaleInvoiceFromHatch(params: {
     category: 'chick',
     items: [{
       id: 'chick-' + Date.now(),
-      name: 'جوجه یک‌روزه',
+      name: t('chick'),
       quantity: count,
-      unit: 'عدد',
+      unit: t('unit_pcs'),
       unitPrice,
       total,
     }] as any,

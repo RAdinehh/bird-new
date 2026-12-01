@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useEggEntriesForm — state + منطق فرم ورودی تخم
  *
@@ -98,11 +99,11 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
     setRowErr('');
     const cnt = parseInt(toEn(currentRow.count)) || 0;
     if (!currentRow.count.trim()) { setRowErr(MSG.required('تعداد تخم')); return; }
-    if (cnt <= 0) { setRowErr(MSG.positiveNumber('تعداد')); return; }
+    if (cnt <= 0) { setRowErr(MSG.positiveNumber(t('unit_count'))); return; }
     if (!currentRow.entryDate.trim()) { setRowErr(MSG.required('تاریخ ورود')); return; }
-    if (currentRow.dealType === 'purchase' && !currentRow.dealData.sellerId) { setRowErr(MSG.select('فروشنده')); return; }
+    if (currentRow.dealType === 'purchase' && !currentRow.dealData.sellerId) { setRowErr(MSG.select(t('seller'))); return; }
     if (currentRow.dealType === 'partnership' && !currentRow.dealData.partnerId) { setRowErr(MSG.select('شریک')); return; }
-    if (currentRow.dealType === 'own' && !currentRow.flockId) { setRowErr(MSG.select('گله')); return; }
+    if (currentRow.dealType === 'own' && !currentRow.flockId) { setRowErr(MSG.select(t('flock'))); return; }
 
     // چک آماده بودن گله
     if (currentRow.dealType === 'own' && currentRow.flockId) {
@@ -118,12 +119,12 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
     // چک هچ همزمان
     if (draftRows.length > 0 && currentRow.entryDate) {
       const curBird = birds.find(b => b.id === currentRow.birdId);
-      const curHatchDate = addDaysJalali(currentRow.entryDate, incubationDays(curBird?.name || 'مرغ'));
+      const curHatchDate = addDaysJalali(currentRow.entryDate, incubationDays(curBird?.name || t('chicken')));
       const conflicts: string[] = [];
       draftRows.forEach(r => {
         if (editingRowId && r._id === editingRowId) return;
         const rBird = birds.find(b => b.id === r.birdId);
-        const rHatchDate = addDaysJalali(r.entryDate, incubationDays(rBird?.name || 'مرغ'));
+        const rHatchDate = addDaysJalali(r.entryDate, incubationDays(rBird?.name || t('chicken')));
         if (rHatchDate && curHatchDate && rHatchDate !== curHatchDate) {
           conflicts.push('ردیف ' + rBird?.name + ' → هچ ' + rHatchDate);
         }
@@ -219,7 +220,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
     draftRows.forEach(row => {
       try {
         const bird = birds.find(b => b.id === row.birdId);
-        const birdName = bird?.name || 'مرغ';
+        const birdName = bird?.name || t('chicken');
         const expectedHatchDate = addDaysJalali(row.entryDate, incubationDays(birdName));
         const dealData: Record<string, any> = {};
         for (const [k, v] of Object.entries(row.dealData)) {
@@ -271,7 +272,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
             if (totalAmount > 0) {
               const invId = addInvoice({
                 type: 'purchase', date: row.entryDate, partyId: row.dealData.sellerId, category: 'egg',
-                items: [{ id: 'egg-' + Date.now(), name: 'تخم نطفه‌دار', quantity: count || 0, unit: 'عدد', unitPrice: unitPrice || 0, total: (count || 0) * (unitPrice || 0) }],
+                items: [{ id: 'egg-' + Date.now(), name: t('fertile_egg'), quantity: count || 0, unit: t('unit_pcs'), unitPrice: unitPrice || 0, total: (count || 0) * (unitPrice || 0) }],
                 total: totalAmount, payments: [], dueDate: row.entryDate,
                 relatedFlockId: '', relatedEntryId: newId, notes: 'خرید تخم — ' + (device.name || ''),
               } as any);

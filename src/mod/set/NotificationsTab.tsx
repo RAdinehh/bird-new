@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet } from './store';
 import { Btn, Field, Grid2, Input } from '../../shr/components/ui';
@@ -57,11 +58,11 @@ export default function NotificationsTab() {
       <SettingsGroup
         icon="bell_notify"
         title="ساعات سکوت"
-        subtitle={qh.enabled ? `${qh.from} تا ${qh.to}` : 'غیرفعال'}
+        subtitle={qh.enabled ? `${qh.from} تا ${qh.to}` : t('status_inactive')}
         tone="purple"
       >
         <ToggleRow
-          label="فعال"
+          label={t('status_active')}
           sub="در این ساعات اعلان غیر‌بحرانی نیاید"
           value={qh.enabled}
           onChange={() => s.updateSection('quietHours', { enabled: !qh.enabled })}

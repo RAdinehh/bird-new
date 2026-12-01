@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -352,8 +353,8 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
   const handleExportCSV = () => {
     if (buckets.length === 0) return;
     const headers = [
-      'دوره', 'از', 'تا', 'تعداد لاگ', 'تلفات',
-      'دان (kg)', 'آب (L)', 'نسبت آب/دان', 'تخم', 'دما °C', 'رطوبت ٪',
+      'دوره', 'از', 'تا', 'تعداد لاگ', t('mortality'),
+      'دان (kg)', 'آب (L)', 'نسبت آب/دان', t('egg'), 'دما °C', 'رطوبت ٪',
     ];
     const rows = buckets.map((b) => [
       b.label,
@@ -882,11 +883,11 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                     دوره
                   </th>
                   <th style={TH}>ثبت</th>
-                  <th style={TH}>تلفات</th>
+                  <th style={TH}>{t('mortality')}</th>
                   <th style={TH}>دان</th>
-                  <th style={TH}>آب</th>
+                  <th style={TH}>{t('water')}</th>
                   {showAllCols && <th style={TH}>آب/دان</th>}
-                  <th style={TH}>تخم</th>
+                  <th style={TH}>{t('egg')}</th>
                   <th style={{ ...TH, paddingInlineEnd: 8 }}>دما</th>
                   {showAllCols && (
                     <th style={{ ...TH, paddingInlineEnd: 8 }}>رطوبت</th>

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
@@ -143,7 +144,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
                 {/* ردیف ۳: تعداد + مبلغ + تاریخ هچ + تاریخ فاکتور */}
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <span style={{ color: 'var(--accent)', fontWeight: 700 }}>
-                    {fmt.count(totalQty)} پرنده
+                    {fmt.count(totalQty)} {t('bird')}
                   </span>
                   {inv.total > 0 && <span>· {fmt.money(inv.total)}</span>}
                   {firstBird.hatchDate && <span>· هچ: {fmt.date(firstBird.hatchDate)}</span>}
@@ -156,7 +157,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
       )}
 
       <BtnRow>
-        <Btn variant="primary" onClick={onClose}>بستن</Btn>
+        <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>
       </BtnRow>
     </Modal>
   );

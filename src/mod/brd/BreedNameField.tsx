@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * BreedNameField.tsx — فیلد نام نژاد با Bottom Sheet
  *
@@ -72,7 +73,7 @@ export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: str
   const k = (key || '').toLowerCase();
   const n = (nameFa || '').trim();
   if (k.includes('marandi') || n.includes('مرندی')) return 'breed_marandi';
-  if (k.includes('chicken-native') || ((kind === 'chicken' || n.includes('مرغ')) && n.includes('بومی'))) return 'breed_chicken_native';
+  if (k.includes('chicken-native') || ((kind === 'chicken' || n.includes(t('chicken'))) && n.includes('بومی'))) return 'breed_chicken_native';
   if (k.includes('brahma') || n.includes('برهما')) return 'breed_brahma';
   if (k.includes('arian') || n.includes('آرین')) return 'breed_arian';
   if (k.includes('lsl') || n.includes('ال‌اس‌ال') || n.includes('ال اس ال')) return 'breed_lsl';
@@ -139,8 +140,8 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
     if (kind === 'pigeon' || n.includes('کبوتر')) return 'pigeon';
   if (kind === 'swan_goose') return 'swan_goose';
   if (kind === 'quail' || n.includes('بلدرچین')) {
-    if (n.includes('تخم')) return 'breed_quail_layer';
-    if (n.includes('مادر')) return 'breed_quail_english_white';
+    if (n.includes(t('egg'))) return 'breed_quail_layer';
+    if (n.includes(t('farm_breeder'))) return 'breed_quail_english_white';
     return 'breed_quail_broiler';
   }
   return getSharedBreedIcon(kind || key);
@@ -334,7 +335,7 @@ export default function BreedNameField({
         footer={
           <BtnRow>
             <Btn variant="primary" onClick={() => { navigate(getMasterPath('breedStandard')); setNotFound(null); }}>رفتن به تنظیمات</Btn>
-            <Btn onClick={() => setNotFound(null)}>بستن</Btn>
+            <Btn onClick={() => setNotFound(null)}>{t('action_close')}</Btn>
           </BtnRow>
         }
       >
@@ -353,7 +354,7 @@ export default function BreedNameField({
       onSubmit={handleCustom}
       hideCustom
       options={options}
-      placeholder="نام"
+      placeholder={t('label_name')}
       title={title}
       error={error}
       hideInternalError={hideInternalError}

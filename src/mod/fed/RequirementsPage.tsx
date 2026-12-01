@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import SmartSelect from '../../shr/components/SmartSelect';
 import { useFormat } from '../../shr/units/useFormat';
@@ -32,7 +33,7 @@ interface F {
 }
 
 const empty = (): F => ({
-  name: '', birdType: 'مرغ', stage: 'layer',
+  name: '', birdType: t('chicken'), stage: 'layer',
   protein: '', energy: '',
   calcium: '', phosphorus: '',
   methionine: '', lysine: '',
@@ -87,7 +88,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
     items: list,
     getId: (x: any) => x.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' نیاز حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' نیاز حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -245,7 +246,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -293,7 +294,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
  <Row l="انرژی"v={`${fmt.num(r.energy)} kcal/kg`} />
  </Grid2>
  <Grid2>
- <Row l="کلسیم"v={`${fmt.num(r.calcium)} ٪`} />
+ <Row l={t('calcium')}v={`${fmt.num(r.calcium)} ٪`} />
  <Row l="فسفر"v={`${fmt.num(r.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
@@ -303,7 +304,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
  {r.notes ? (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{r.notes}</div>
@@ -311,14 +312,14 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
  ) : null}
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4 }}>
- <Btn size="sm"onClick={() =>openEdit(r)} style={{ flex: 1 }}>ویرایش</Btn>
+ <Btn size="sm"onClick={() =>openEdit(r)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این نیاز حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این نیاز حذف شود؟', { danger: true });
  if (!ok) return;
  deleteRequirement(r.id);
  logAction('delete', 'fed', 'حذف از جیره‌نویسی');
  toastMsg.deleted((r as any).name || (r as any).label || 'نیاز')
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>
             );
@@ -326,7 +327,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 
@@ -334,15 +335,15 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش نیاز' : 'افزودن نیاز غذایی'}
-        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <Field label="نام نیاز" required>
-          <Input placeholder="نام" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          <Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
         </Field>
 
         <Grid2>
-          <Field label="پرنده">
-            <Input placeholder="پرنده" value={form.birdType} onChange={e => setForm({ ...form, birdType: e.target.value })} />
+          <Field label={t('bird')}>
+            <Input placeholder={t('bird')} value={form.birdType} onChange={e => setForm({ ...form, birdType: e.target.value })} />
           </Field>
           <Field label="مرحله">
             <SmartSelect
@@ -370,7 +371,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
           <Field label="انرژی"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>
         </Grid2>
         <Grid2>
-          <Field label="کلسیم"><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
+          <Field label={t('calcium')}><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="فسفر"><NumField value={form.phosphorus} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
         <Grid2>
@@ -378,8 +379,8 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
           <Field label="لیزین"><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
 
-        <Field label="یادداشت">
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
+        <Field label={t('label_notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </Field>
 
         <ErrorBox>{err}</ErrorBox>

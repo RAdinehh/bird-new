@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 import { getGlobalFormat } from '../../units/useFormat';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -72,7 +73,7 @@ export function BadgeOverflow({ badges, max = 2, modalTitle = 'برچسب‌ها
               <button
                 type="button"
                 onClick={() => setShowAll(false)}
-                aria-label="بستن"
+                aria-label={t('action_close')}
                 style={{
                   width: 32, height: 32, borderRadius: 8,
                   background: 'var(--input-bg)',

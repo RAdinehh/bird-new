@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { getGlobalFormat } from '../../shr/units/useFormat';
@@ -23,7 +24,7 @@ export default function ExportButtons() {
 
   // ============ Excel: فاکتورهای فروش ============
   const exportSales = () => {
-    const headers = ['شماره', 'تاریخ', 'مشتری', 'دسته', 'قیمت نهایی', 'پرداخت‌شده', 'مانده', 'وضعیت'];
+    const headers = ['شماره', t('label_date'), 'مشتری', t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', 'مانده', t('label_status')];
     const rows = invoices
       .filter(i => i.type === 'sale')
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -46,7 +47,7 @@ export default function ExportButtons() {
 
   // ============ Excel: فاکتورهای خرید ============
   const exportPurchases = () => {
-    const headers = ['شماره', 'تاریخ', 'فروشنده', 'دسته', 'قیمت نهایی', 'پرداخت‌شده', 'مانده', 'وضعیت'];
+    const headers = ['شماره', t('label_date'), t('seller'), t('label_category'), 'قیمت نهایی', 'پرداخت‌شده', 'مانده', t('label_status')];
     const rows = invoices
       .filter(i => i.type === 'purchase')
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -69,7 +70,7 @@ export default function ExportButtons() {
 
   // ============ Excel: تخم‌گذاری ============
   const exportEggs = () => {
-    const headers = ['تاریخ', 'گله', 'سالم', 'شکسته', 'نرم', 'کثیف', 'جمع', 'وزن میانگین'];
+    const headers = [t('label_date'), t('flock'), 'سالم', 'شکسته', 'نرم', 'کثیف', 'جمع', 'وزن میانگین'];
     const rows = productions
       .sort((a, b) => b.date.localeCompare(a.date))
       .map(p => {
@@ -90,12 +91,12 @@ export default function ExportButtons() {
 
   // ============ Excel: گله‌ها ============
   const exportFlocks = () => {
-    const headers = ['نام', 'نوع', 'پرنده', 'نژاد', 'سالن', 'تعداد اولیه', 'تعداد فعلی', 'سن (روز)', 'تاریخ شروع'];
+    const headers = [t('label_name'), t('label_type'), t('bird'), t('breed'), t('hall'), 'تعداد اولیه', 'تعداد فعلی', 'سن (روز)', 'تاریخ شروع'];
     const rows = flocks.map(f => {
       const b = birds.find(x => x.id === f.birdId);
       return [
         f.name,
-        f.type === 'layer' ? 'تخم‌گذار' : f.type === 'broiler' ? 'گوشتی' : 'مادر',
+        f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder'),
         b?.name || '—',
         '—',
         '—',
@@ -110,19 +111,19 @@ export default function ExportButtons() {
 
   // ============ Excel: مخاطبین ============
   const exportContacts = () => {
-    const headers = ['نام', 'تلفن', 'شهر', 'نقش‌ها'];
+    const headers = [t('label_name'), 'تلفن', 'شهر', 'نقش‌ها'];
     const rows = contacts.map(c => [
       c.name,
       c.phone,
       c.city,
-      c.roles.map(r => r === 'customer' ? 'مشتری' : r === 'supplier' ? 'فروشنده' : 'کارگر').join('، ')
+      c.roles.map(r => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : 'کارگر').join('، ')
     ]);
     exportTableToCSV('گزارش-مخاطبین', headers, rows);
   };
 
   // ============ Excel: ثبت روزانه ============
   const exportDailyLogs = () => {
-    const headers = ['تاریخ', 'گله', 'دما', 'رطوبت', 'دان (kg)', 'آب (L)', 'تلفات'];
+    const headers = [t('label_date'), t('flock'), 'دما', 'رطوبت', 'دان (kg)', 'آب (L)', t('mortality')];
     const rows = logs
       .sort((a, b) => b.date.localeCompare(a.date))
       .map(l => {
@@ -188,12 +189,12 @@ export default function ExportButtons() {
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'excel')} size={UI_TOKENS.icon.sectionHeader} /><span>خروجی Excel (CSV)</span></span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <Btn size="sm" onClick={exportSales}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales')} size={UI_TOKENS.icon.inlineHint} /><span>فروش</span></span></Btn>
-          <Btn size="sm" onClick={exportPurchases}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'purchases')} size={UI_TOKENS.icon.inlineHint} /><span>خرید</span></span></Btn>
+          <Btn size="sm" onClick={exportSales}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales')} size={UI_TOKENS.icon.inlineHint} /><span>{t('sale')}</span></span></Btn>
+          <Btn size="sm" onClick={exportPurchases}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'purchases')} size={UI_TOKENS.icon.inlineHint} /><span>{t('purchase')}</span></span></Btn>
           <Btn size="sm" onClick={exportEggs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} /><span>تخم‌گذاری</span></span></Btn>
           <Btn size="sm" onClick={exportFlocks}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'flock')} size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span></Btn>
           <Btn size="sm" onClick={exportContacts}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="contact_user" size={UI_TOKENS.icon.inlineHint} /><span>مخاطبین</span></span></Btn>
-          <Btn size="sm" onClick={exportDailyLogs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>ثبت روزانه</span></span></Btn>
+          <Btn size="sm" onClick={exportDailyLogs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>{t('action_daily_log')}</span></span></Btn>
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           فایل‌های CSV در Excel و Google Sheets باز می‌شوند

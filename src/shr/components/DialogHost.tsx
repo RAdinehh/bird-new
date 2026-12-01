@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { useDialog, type DialogType } from '../../cor/store/dialog';
 import { Btn } from './ui';
@@ -351,7 +352,7 @@ export default function DialogHost() {
           </Btn>
           {isConfirm && (
             <Btn onClick={handleCancel} style={{ flex: 1, minHeight: 44 }}>
-              {config.cancelText || 'لغو'}
+              {config.cancelText || t('action_cancel')}
             </Btn>
           )}
         </div>

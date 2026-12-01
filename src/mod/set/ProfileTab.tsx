@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useState } from 'react';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useSet } from './store';
@@ -36,7 +37,7 @@ export default function ProfileTab() {
             <Input
               value={user.name}
               onChange={e => updateSection('user', { name: e.target.value })}
-              placeholder="نام"
+              placeholder={t('label_name')}
             />
           </Field>
           <Field label="نقش">
@@ -75,7 +76,7 @@ export default function ProfileTab() {
           <Input
             value={farm.name}
             onChange={e => updateSection('farm', { name: e.target.value })}
-            placeholder="نام"
+            placeholder={t('label_name')}
           />
         </Field>
         <Grid2>
@@ -84,9 +85,9 @@ export default function ProfileTab() {
               value={farm.type}
               onChange={e => updateSection('farm', { type: e.target.value })}
             >
-              <option value="layer">تخم‌گذار</option>
-              <option value="broiler">گوشتی</option>
-              <option value="breeder">مادر</option>
+              <option value="layer">{t('farm_layer')}</option>
+              <option value="broiler">{t('farm_broiler')}</option>
+              <option value="breeder">{t('farm_breeder')}</option>
               <option value="hatchery">جوجه‌کشی</option>
               <option value="mixed">مخلوط</option>
             </Select>
@@ -164,12 +165,12 @@ export default function ProfileTab() {
             <Input
               value={bank.bankName}
               onChange={e => updateSection('bank', { bankName: e.target.value })}
-              placeholder="بانک"
+              placeholder={t('bank')}
             />
           </Field>
           <Field label="صاحب حساب">
             <Input
-              placeholder="نام"
+              placeholder={t('label_name')}
               value={bank.accountHolder}
               onChange={e => updateSection('bank', { accountHolder: e.target.value })}
             />
@@ -231,7 +232,7 @@ export default function ProfileTab() {
                 <option value="15">۱۵ دقیقه</option>
                 <option value="30">۳۰ دقیقه</option>
                 <option value="60">۱ ساعت</option>
-                <option value="0">غیرفعال</option>
+                <option value="0">{t('status_inactive')}</option>
               </Select>
             </Field>
           </Grid2>

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * _equipHelpers.ts — helperهای HallEquipSection
  */
@@ -40,7 +41,7 @@ export function unitForCategory(cat: string, list: { unit?: string; type?: strin
     if (cat === 'lighting') return 'W';
     if (cat === 'litter') return 'kg';
     if (cat === 'heating') return 'kW';
-    return 'عدد';
+    return t('unit_pcs');
   }
   return getEquipUnit(list[0].type || '').baseUnit;
 }

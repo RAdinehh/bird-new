@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from '../components/OptionIcon';
 import type { ReactNode, CSSProperties } from 'react';
 import { Input } from '../components/ui';
@@ -57,7 +58,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
                 textAlign: 'center',
                 transition: 'all var(--dur-fast) var(--ease-out)',
               }}>
-              همه
+              {t('label_all')}
             </button>
             {displayOptions.map(o => {
               const active = isMulti ? arr.includes(o.value) : v === o.value;
@@ -110,7 +111,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
             <RowItem
               active={noneActive}
               multi={isMulti}
-              label="همه"
+              label={t('label_all')}
               onClick={() => { isMulti ? setFilter(def.key, []) : clearFilter(def.key); }}
             />
             {displayOptions.map(o => {
@@ -143,7 +144,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           <button type="button"
             onClick={() => { isMulti ? setFilter(def.key, []) : clearFilter(def.key); }}
-            style={chipIn(noneActive)}>همه</button>
+            style={chipIn(noneActive)}>{t('label_all')}</button>
           {displayOptions.map(o => {
             const active = isMulti ? arr.includes(o.value) : v === o.value;
             return (
@@ -173,7 +174,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <RowItem active={v === undefined || v === null} multi={false}
-            label="همه" onClick={() => clearFilter(def.key)} />
+            label={t('label_all')} onClick={() => clearFilter(def.key)} />
           <RowItem active={v === true} multi={false}
             label="بله" onClick={() => setFilter(def.key, true)} />
           <RowItem active={v === false} multi={false}

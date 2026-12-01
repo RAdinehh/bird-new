@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/brd.ts — پرنده و نژاد
  */
@@ -18,7 +19,7 @@ export type BirdFormDataZ = z.infer<typeof BirdSchema>;
 
 // ═══ نژاد ═══
 export const BreedSchema = z.object({
-  birdId: requiredId('پرنده'),
+  birdId: requiredId(t('bird')),
   name: requiredStr('نام نژاد', 1, 100),
   fcr: floatRange('FCR', 0.5, 5).nullable().optional(),
   standardKey: optionalStr(100),

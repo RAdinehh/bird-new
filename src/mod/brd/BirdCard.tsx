@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { createElement } from 'react';
 import { useFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
@@ -110,11 +111,11 @@ export default function BirdCard({
 
   const handleDelete = async () => {
     const warn = getBirdDeleteWarning([b.id]);
-    const ok = await showConfirmAsync('تأیید حذف', `این پرنده حذف شود؟${warn}`, { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), `این پرنده حذف شود؟${warn}`, { danger: true });
     if (!ok) return;
     onDelete(b.id, b);
     logAction('delete', 'brd', 'حذف از پرنده و نژاد');
-    toastMsg.deleted('پرنده');
+    toastMsg.deleted(t('bird'));
   };
 
   return (
@@ -127,7 +128,7 @@ export default function BirdCard({
       subtitle=""
       isOpen={isOpen}
       onToggle={onToggle}
-      badge={<Tag tone="blue">{fmt.count(birdBreeds.length)} نژاد</Tag>}
+      badge={<Tag tone="blue">{fmt.count(birdBreeds.length)} {t('breed')}</Tag>}
       stats={
         <>
                     {category && <span style={{

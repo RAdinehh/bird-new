@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * needs.ts — محاسبه نیازهای انکوباسیون (مشابه hal/needs.ts)
  *
@@ -77,7 +78,7 @@ export function needEggStorageDays(ageDays: number, maxDays = 7): NeedResult | n
   if (ageDays < 0) return null;
   return {
     value: ageDays,
-    unit: 'روز',
+    unit: t('unit_day'),
     formula: `${ageDays} روز از ورود`,
     level: ageDays <= maxDays ? 'ok' : ageDays <= maxDays + 2 ? 'warn' : 'critical',
   };

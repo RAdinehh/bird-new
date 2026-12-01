@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useDlgSave — منطق ذخیره‌سازی ثبت روزانه
  *
@@ -442,7 +443,7 @@ export function useDlgSave(params: UseDlgSaveParams) {
           }
         }
 
-        toastMsg.saved('ثبت روزانه');
+        toastMsg.saved(t('action_daily_log'));
 
         try {
           const ctxIntel = { flockSize: flockAliveCount, currentCount: flockAliveCount, femaleCount: selectedFlock?.femaleCount ?? undefined };
@@ -495,7 +496,7 @@ export function useDlgSave(params: UseDlgSaveParams) {
   }> => {
     // D5.5/B3 — تأیید (در bulk delete skip می‌شود)
     if (!opts.skipConfirm) {
-      const ok = await showConfirmAsync('تأیید حذف', 'این ثبت روزانه و داده‌های مرتبط حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_confirm_delete'), 'این ثبت روزانه و داده‌های مرتبط حذف شوند؟', { danger: true });
       if (!ok) return { ok: false, undoData: null, hadCascades: false };
     }
 

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * api/equipmentCalc.ts — توابع کمکی EquipmentPage
  */
@@ -100,7 +101,7 @@ export function calcEquipNeed(
       const need = Math.ceil(count / stdPerUnit);
       return {
         need,
-        unit: def.primary.unit || "عدد",
+        unit: def.primary.unit || t('unit_pcs'),
         desc: count + " راس ÷ " + stdPerUnit + " راس/واحد",
         source,
         birdCount: count,

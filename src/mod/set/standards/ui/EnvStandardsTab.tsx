@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,7 +16,7 @@ import { AddBirdModal } from './AddBirdModal';
 // تشخیص birdKind از نام پرنده
 function detectKind(name: string): string {
   const n = name.trim().toLowerCase();
-  if (n.includes('مرغ') || n.includes('جوجه')) return 'chicken';
+  if (n.includes(t('chicken')) || n.includes('جوجه')) return 'chicken';
   if (n.includes('اردک')) return 'duck';
   if (n.includes('بوقلمون')) return 'turkey';
   if (n.includes('بلدرچین')) return 'quail';
@@ -337,7 +338,7 @@ export default function EnvStandardsTab() {
         textAlign: 'center',
         padding: '4px 0',
       }}>
-        {fmt.int(totalBreeds)} نژاد در {fmt.int(Object.keys(grouped).length)} پرنده
+        {fmt.int(totalBreeds)} نژاد در {fmt.int(Object.keys(grouped).length)} {t('bird')}
       </div>
 
       <Btn onClick={() => setShowAddModal(true)} full>+ افزودن نژاد جدید</Btn>

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from "../../../shr/units/useFormat";
 /**
  * CategoryPicker — انتخاب دسته‌ی تجهیز (Bottom Sheet + Portal)
@@ -60,7 +61,7 @@ export default function CategoryPicker({ open, onClose, onPick, grouped }: Props
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>افزودن دسته تجهیز</div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>کدام دسته؟</div>
           </div>
-          <button type="button" onClick={onClose} aria-label="بستن" style={{
+          <button type="button" onClick={onClose} aria-label={t('action_close')} style={{
             width: 40, height: 40, borderRadius: 'var(--r-md)',
             border: '1px solid var(--border)', background: 'transparent',
             color: 'var(--muted)', fontSize: 'var(--fs-md)', cursor: 'pointer',

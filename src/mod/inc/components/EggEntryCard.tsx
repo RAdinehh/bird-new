@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useTra } from '../../tra/store';
 import { formatInvoiceNumber } from '../../tra/calc';
@@ -85,21 +86,21 @@ export default function EggEntryCard(props: EggEntryCardProps) {
       onToggle={onToggle}
       badge={<Tag tone={statusTone}>{statusLabel}</Tag>}
       stats={<>
-        <StatBox icon="clock" label="مانده" value={fmt.day(remain) + ' روز'} tone={remain <= 3 ? 'warn' : 'default'} />
+        <StatBox icon="clock" label="مانده" value={fmt.day(remain) + t('unit_day')} tone={remain <= 3 ? 'warn' : 'default'} />
         <Dot />
         <StatBox icon="stats" label="پیشرفت" value={fmt.int(Math.min(100, Math.round(age / Math.max(1, totalDays) * 100))) + '٪'} tone="accent" />
       </>}
     >
  {(() =>{
- const lbl = hatchWindow ? 'پنجره هچ باز است': locked ? 'در Lock-down': ('روز '+ fmt.day(age) + 'از '+ fmt.day(totalDays));
- return <ProgressTracker current={age} target={totalDays} label={lbl} unit="روز"color={hatchWindow ? 'purple': locked ? 'warn': 'accent'} />;
+ const lbl = hatchWindow ? 'پنجره هچ باز است': locked ? 'در Lock-down': (t('unit_day')+ fmt.day(age) + 'از '+ fmt.day(totalDays));
+ return <ProgressTracker current={age} target={totalDays} label={lbl} unit={t('unit_day')}color={hatchWindow ? 'purple': locked ? 'warn': 'accent'} />;
  })()}
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  <Row l="دستگاه"v={dev?.name || '—'} />
- <Row l="پرنده"v={(bird?.name || '—') + (breed ? '• '+ breed.name : '')} />
- <Row l="تعداد"v={fmt.count(e.count || 0) + 'تخم'} />
+ <Row l={t('bird')}v={(bird?.name || '—') + (breed ? '• '+ breed.name : '')} />
+ <Row l={t('unit_count')}v={fmt.count(e.count || 0) + t('egg')} />
  {e.sampleWeightInitial && e.sampleWeightCurrent && (() =>{
  const pct = calcWeightLossPct(e.sampleWeightInitial, e.sampleWeightCurrent);
  if (pct === null) return null;
@@ -131,14 +132,14 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  return <Row l={`هدف امروز (روز ${fmt.day(age)})`} v={`${fmt.num(exp.temp)}°C / ${fmt.num(exp.humidity)}٪`} />;
  })()}
  {e.trayNumbers && <Row l="طبقات"v={e.trayNumbers} />}
- <Row l="وضعیت"v={(ENTRY_STATUS_LABEL as any)[e.status]} />
+ <Row l={t('label_status')}v={(ENTRY_STATUS_LABEL as any)[e.status]} />
  </div>
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>منبع</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
- <Row l="نوع" v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={e.dealType === 'own' ? 'hall' : e.dealType === 'partnership' ? 'deal_partnership' : e.dealType === 'purchase' ? 'monthly_purchase' : e.dealType === 'rent' ? 'deal_rental' : 'deal_consignment'} size={UI_TOKENS.icon.inlineHint} />{(DEAL_LABEL as any)[e.dealType]}</span>} />
- {e.dealType === 'own'&& (e as any).flockId && <Row l="گله"v={(flocks.find((f) =>f.id === (e as any).flockId)?.name) || '—'} />}
- {e.dealType === 'purchase'&& sellerName && <Row l="فروشنده"v={String(sellerName)} />}
+ <Row l={t('label_type')} v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={e.dealType === 'own' ? 'hall' : e.dealType === 'partnership' ? 'deal_partnership' : e.dealType === 'purchase' ? 'monthly_purchase' : e.dealType === 'rent' ? 'deal_rental' : 'deal_consignment'} size={UI_TOKENS.icon.inlineHint} />{(DEAL_LABEL as any)[e.dealType]}</span>} />
+ {e.dealType === 'own'&& (e as any).flockId && <Row l={t('flock')}v={(flocks.find((f) =>f.id === (e as any).flockId)?.name) || '—'} />}
+ {e.dealType === 'purchase'&& sellerName && <Row l={t('seller')}v={String(sellerName)} />}
  {e.dealType === 'partnership'&& partnerName && <Row l="شریک"v={String(partnerName)} />}
  {e.dealType === 'partnership'&& e.dealData.partnerPercent && <Row l="درصد شریک"v={fmt.num(e.dealData.partnerPercent) + '٪'} />}
  {e.dealType === 'rent'&& lessorName && <Row l="اجاره‌دهنده"v={String(lessorName)} />}
@@ -168,7 +169,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
 
  {e.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{e.notes}</div>
  </>
  )}

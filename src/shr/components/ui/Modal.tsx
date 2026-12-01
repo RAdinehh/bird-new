@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** components/ui/Modal.tsx */
 import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -148,7 +149,7 @@ export function Modal({
             const text = (btn.textContent || '').trim();
             const aria = btn.getAttribute('aria-label') || '';
             const isClose = /^[✕×xX]$/.test(text)
-              || aria.includes('بستن')
+              || aria.includes(t('action_close'))
               || aria.includes('close')
               || aria.includes('Close');
             if (!isClose) { target = btn; break; }
@@ -316,7 +317,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="بستن"
+            aria-label={t('action_close')}
             style={{
               width: 36,
               height: 36,

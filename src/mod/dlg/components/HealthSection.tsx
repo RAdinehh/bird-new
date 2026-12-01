@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * HealthSection — تلفات + واکسن + دارو
  */
@@ -140,10 +141,10 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  {expandedId === 'd-'+ d.id && (<>
  <Grid2>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
- <Field label="تعداد"error={showError('deathsCount') || showError('deaths')} onTouch={() =>markTouched('deathsCount')}>
+ <Field label={t('unit_count')}error={showError('deathsCount') || showError('deaths')} onTouch={() =>markTouched('deathsCount')}>
  <NumField placeholder="۰"value={d.count ? String(d.count) : ''}
  onChange={e =>setForm(f =>({ ...f, deaths: f.deaths.map(x =>x.id === d.id ? { ...x, count: parseInt(toEn(e.target.value)) || 0 } : x) }))}
- min={0} max={flockAliveCount || undefined} unit="پرنده"/>
+ min={0} max={flockAliveCount || undefined} unit={t('bird')}/>
  </Field>
  <FieldHint fieldPath="dlg.deathsCount"value={d.count ?? 0} context={{ currentCount: flockAliveCount }} />
  </div>
@@ -152,7 +153,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  value={d.cause || ''}
  onChange={val =>setForm(f =>({ ...f, deaths: f.deaths.map(x =>x.id === d.id ? { ...x, cause: val } : x) }))}
  options={causeOptions}
- placeholder="— انتخاب —"
+ placeholder={t('label_select_placeholder')}
  modalTitle="علت تلفات"
  />
  </Field>
@@ -165,14 +166,14 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               options={[
                 { value: 'male', label: 'نر', icon: 'sex_male' },
                 { value: 'female', label: 'ماده', icon: 'sex_female' },
-                { value: 'unknown', label: 'نامشخص', icon: 'unknown' },
+                { value: 'unknown', label: t('status_unknown'), icon: 'unknown' },
               ]}
               modalTitle="جنسیت تلفات"
             />
  </Field>
  )}
- <Field label="توضیحات">
- <Textarea rows={2} placeholder="توضیحات"value={d.notes || ''}
+ <Field label={t('label_description')}>
+ <Textarea rows={2} placeholder={t('label_description')}value={d.notes || ''}
  onChange={e =>setForm(f =>({ ...f, deaths: f.deaths.map(x =>x.id === d.id ? { ...x, notes: e.target.value } : x) }))} />
  </Field>
  </>)}
@@ -186,7 +187,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
      data-focus-id={'health-vaccine-' + v.id}
      variant="inner"
      accent="accent"
-     title={v.name || 'واکسن ' + fmt.count(i + 1)}
+     title={v.name || t('vaccine') + fmt.count(i + 1)}
      subtitle={`${v.dose ? 'دوز: ' + fmt.code(v.dose) : 'بدون دوز'}${v.itemId ? ' • از انبار' : ''}`}
      isOpen={expandedId === 'v-' + v.id}
      onToggle={() => setExpandedId(expandedId === 'v-' + v.id ? null : 'v-' + v.id)}
@@ -195,7 +196,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  
  {expandedId === 'v-'+ v.id && (<>
  {vaccineItems.length >0 && (
- <Field label={<>از انبار <Tag tone="blue">{fmt.count(vaccineItems.length)} نوع</Tag></>} autoFrom="انبار (مصرف کسر می‌شه)">
+ <Field label={<>از انبار <Tag tone="blue">{fmt.count(vaccineItems.length)} {t('label_type')}</Tag></>} autoFrom="انبار (مصرف کسر می‌شه)">
  <SmartSelect
  value={v.itemId || ''}
  onChange={id =>setForm(f =>({
@@ -216,7 +217,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  )}
  <Grid2>
  <Field label="نام واکسن"required>
- <Input placeholder="نام"value={v.name} onChange={e =>setForm(f =>({ ...f, vaccines: f.vaccines.map(x =>x.id === v.id ? { ...x, name: e.target.value } : x) }))} />
+ <Input placeholder={t('label_name')}value={v.name} onChange={e =>setForm(f =>({ ...f, vaccines: f.vaccines.map(x =>x.id === v.id ? { ...x, name: e.target.value } : x) }))} />
  </Field>
  <Field label="روش مصرف">
  <SmartSelect
@@ -308,7 +309,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
      variant="inner"
      accent="accent"
      title={m.name || 'دارو ' + fmt.count(i + 1)}
-     subtitle={`${m.dose ? 'دوز: ' + fmt.code(m.dose) : 'بدون دوز'}${isHerbal ? ' • گیاهی' : m.withdrawalDays ? ' • پرهیز: ' + m.withdrawalDays + ' روز' : ''}`}
+     subtitle={`${m.dose ? 'دوز: ' + fmt.code(m.dose) : 'بدون دوز'}${isHerbal ? ' • گیاهی' : m.withdrawalDays ? ' • پرهیز: ' + m.withdrawalDays + t('unit_day') : ''}`}
      isOpen={expandedId === 'm-' + m.id}
      onToggle={() => setExpandedId(expandedId === 'm-' + m.id ? null : 'm-' + m.id)}
      onDelete={() => setForm(f => ({ ...f, medications: f.medications.filter(x => x.id !== m.id) }))}
@@ -346,8 +347,8 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  </Field>
  )}
  <Grid2>
- <Field label="نام">
- <Input placeholder="نام"value={m.name} onChange={e =>setForm(f =>({ ...f, medications: f.medications.map(x =>x.id === m.id ? { ...x, name: e.target.value } : x) }))} />
+ <Field label={t('label_name')}>
+ <Input placeholder={t('label_name')}value={m.name} onChange={e =>setForm(f =>({ ...f, medications: f.medications.map(x =>x.id === m.id ? { ...x, name: e.target.value } : x) }))} />
  </Field>
  <Field label="روش مصرف">
  <SmartSelect
@@ -418,7 +419,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  placeholder="۰"
  value={m.withdrawalDays !== null && m.withdrawalDays !== undefined ? String(m.withdrawalDays) : ''}
  onChange={e =>setForm(f =>({ ...f, medications: f.medications.map(x =>x.id === m.id ? { ...x, withdrawalDays: e.target.value === ''? null : (parseInt(toEn(e.target.value)) || null) } : x) }))}
- unit="روز"min={0}
+ unit={t('unit_day')}min={0}
  />
  </Field>
  ) : null;
@@ -462,14 +463,14 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               meta={
                 <>
                   <span style={{ color: exceeds ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
-                    {fmt.count(totalDeaths)} پرنده
+                    {fmt.count(totalDeaths)} {t('bird')}
                   </span>
                   {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && '⚠️'}
                 </>
               }
               first={true}
             >
-              <SummaryRow label="علت" value={deathCauses || 'نامشخص'} />
+              <SummaryRow label="علت" value={deathCauses || t('status_unknown')} />
             </SummarySection>
           )}
 

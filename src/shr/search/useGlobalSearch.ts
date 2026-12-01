@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { useMemo, useDeferredValue } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useFlk } from '../../mod/flk/store';
@@ -67,12 +68,12 @@ export function useGlobalSearch(query: string): GroupedResult[] {
         .map(f => mk(f.id, 'flk', f.name,
           [birdMap.get(f.birdId), breedMap.get(f.breedId), hallMap.get(f.hallId)].filter(Boolean).join(' • '),
           [f.name, f.notes, f.source, birdMap.get(f.birdId), breedMap.get(f.breedId), hallMap.get(f.hallId),
-           f.type === 'layer' ? 'تخم‌گذار' : f.type === 'broiler' ? 'گوشتی' : 'مادر',
+           f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder'),
            f.initialCount, f.currentCount, f.hatchDate, f.purchaseDate, f.startDate,
            f.archivedReason, f.purchasePrice])),
 
       arc: (flocks || []).filter(f => f.status === 'archived' || f.status === 'sold')
-        .map(f => mk(f.id, 'arc', f.name, f.archivedReason || 'آرشیو',
+        .map(f => mk(f.id, 'arc', f.name, f.archivedReason || t('action_archive'),
           [f.name, f.notes, f.archivedReason])),
 
       hal: (halls || []).map(h => mk(h.id, 'hal', h.name, h.code || h.address || '',
@@ -102,7 +103,7 @@ export function useGlobalSearch(query: string): GroupedResult[] {
           [inv.number, inv.notes, inv.category, partyMap.get(inv.partyId),
            inv.total, inv.date, inv.dueDate, inv.workflowStatus,
            ...(inv.items || []).map((x: any) => itemMap.get(x.itemId) || x.name || '')])),
-        ...(deals || []).map(d => mk(d.id, 'tra', 'معامله ' + (partyMap.get(d.partyId) || ''),
+        ...(deals || []).map(d => mk(d.id, 'tra', t('trade') + (partyMap.get(d.partyId) || ''),
           d.description,
           [d.description, d.notes, partyMap.get(d.partyId), d.type])),
       ],
@@ -110,7 +111,7 @@ export function useGlobalSearch(query: string): GroupedResult[] {
       egg: [
         ...(productions || []).map(p => mk(p.id, 'egg', 'تولید ' + p.date, p.notes,
           [p.notes, p.date])),
-        ...(eggSales || []).map(s => mk(s.id, 'egg', 'فروش ' + s.date,
+        ...(eggSales || []).map(s => mk(s.id, 'egg', t('sale') + s.date,
           partyMap.get(s.customerId) || '', [s.notes, s.date, partyMap.get(s.customerId)])),
       ],
 
@@ -133,8 +134,8 @@ export function useGlobalSearch(query: string): GroupedResult[] {
         [a.title, a.message, a.notes, a.category, a.source])),
 
       brd: [
-        ...(birds || []).map(b => mk(b.id, 'brd', b.name, 'پرنده', [b.name])),
-        ...(breeds || []).map(b => mk(b.id, 'brd', b.name, 'نژاد', [b.name])),
+        ...(birds || []).map(b => mk(b.id, 'brd', b.name, t('bird'), [b.name])),
+        ...(breeds || []).map(b => mk(b.id, 'brd', b.name, t('breed'), [b.name])),
       ],
     };
 

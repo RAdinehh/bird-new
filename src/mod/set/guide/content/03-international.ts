@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { GuideChapter } from '../types';
 
 export const CHAPTER_INTERNATIONAL: GuideChapter = {
@@ -22,7 +23,7 @@ export const CHAPTER_INTERNATIONAL: GuideChapter = {
     {
       title: 'جیره غذایی Ross 308 (Aviagen 2022)',
       table: {
-        headers: ['فاز', 'روز', 'پروتئین (٪)', 'انرژی (kcal/kg)', 'لیزین (٪)'],
+        headers: ['فاز', t('unit_day'), 'پروتئین (٪)', 'انرژی (kcal/kg)', 'لیزین (٪)'],
         rows: [
           ['استارتر', '۰-۱۰', '۲۲.۵', '۳۰۰۰', '۱.۴۴'],
           ['گروئر', '۱۱-۲۴', '۲۱.۰', '۳۱۰۰', '۱.۱۰'],
@@ -34,7 +35,7 @@ export const CHAPTER_INTERNATIONAL: GuideChapter = {
     {
       title: 'جیره غذایی Cobb 500 (Cobb 2022)',
       table: {
-        headers: ['فاز', 'روز', 'پروتئین (٪)', 'انرژی (kcal/kg)', 'لیزین (٪)'],
+        headers: ['فاز', t('unit_day'), 'پروتئین (٪)', 'انرژی (kcal/kg)', 'لیزین (٪)'],
         rows: [
           ['استارتر', '۰-۱۰', '۲۱.۵', '۳۰۰۰', '۱.۲۶'],
           ['گروئر', '۱۱-۲۲', '۱۹.۵', '۳۱۰۰', '۱.۱۰'],
@@ -68,7 +69,7 @@ export const CHAPTER_INTERNATIONAL: GuideChapter = {
       table: {
         headers: ['گونه', 'دوره (روز)', 'دمای ستر (°C)', 'رطوبت ستر (٪)'],
         rows: [
-          ['مرغ', '۲۱', '۳۷.۶', '۵۸'],
+          [t('chicken'), '۲۱', '۳۷.۶', '۵۸'],
           ['بلدرچین', '۱۷-۱۸', '۳۷.۵', '۵۵-۶۰'],
           ['اردک', '۲۸', '۳۷.۵', '۶۰-۷۰'],
           ['بوقلمون', '۲۸', '۳۷.۵', '۵۵'],

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -175,7 +176,7 @@ export default function AppearanceTab() {
                   }}
                 >
                   {slot === 0 ? (
-                    <option value="dsh">داشبورد</option>
+                    <option value="dsh">{t('dashboard_overview')}</option>
                   ) : (
                     <>
                       <option value="">— خالی —</option>

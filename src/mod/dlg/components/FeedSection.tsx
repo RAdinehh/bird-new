@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * FeedSection — تغذیه و آب
  * IDEA-25: پشتیبانی چند منبع دان (backward-compatible)
@@ -37,10 +38,10 @@ interface Props {
 
 function getFeedUnitOpts(src: FeedSource, feedItems: any[]): UnitOption[] {
   if (src.type === 'formula') {
-    return [{ value: 'kg', label: 'کیلوگرم', factor: 1 }];
+    return [{ value: 'kg', label: t('unit_kg'), factor: 1 }];
   }
   const it = feedItems.find((x: any) => x.id === src.refId);
-  if (!it) return [{ value: 'kg', label: 'کیلوگرم', factor: 1 }];
+  if (!it) return [{ value: 'kg', label: t('unit_kg'), factor: 1 }];
   const baseUnit = it.unit as string;
   const opts: UnitOption[] = [{ value: baseUnit, label: (UNIT_LABEL as any)[baseUnit] || baseUnit, factor: 1 }];
   (it.subUnits || []).forEach((su: any) => {
@@ -185,33 +186,33 @@ export default function FeedSection({ form, setForm }: Props) {
  return (
   <>
    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
-        <Field label="دانخوری">
+        <Field label={t('feeder')}>
           <SmartSelect
             value={form.feedMethod || ''}
             onChange={v => setForm(f => ({ ...f, feedMethod: v as 'scoop' | 'bag' | 'semi_auto' | 'auto_sensor' | 'auto_chain' | '', feedMethodSource: v === (f.feedMethodFromHall || '') ? 'hall' : 'manual' }))}
             options={FEED_METHOD_OPTIONS}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب دانخوری"
           />
           <OverrideHint
             overridden={form.feedMethodSource === 'manual' && form.feedMethod !== (form.feedMethodFromHall || '')}
             stdValue={FEED_METHOD_OPTIONS.find(o => o.value === form.feedMethodFromHall)?.label || null}
-            label="سالن"
+            label={t('hall')}
             onReset={() => setForm(f => ({ ...f, feedMethod: (f.feedMethodFromHall || '') as any, feedMethodSource: 'hall' }))}
           />
         </Field>
-        <Field label="آبخوری">
+        <Field label={t('drinker')}>
           <SmartSelect
             value={form.waterMethod || ''}
             onChange={v => setForm(f => ({ ...f, waterMethod: v as 'manual' | 'nipple' | 'trough' | 'tank' | '', waterMethodSource: v === (f.waterMethodFromHall || '') ? 'hall' : 'manual' }))}
             options={WATER_METHOD_OPTIONS}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب آبخوری"
           />
           <OverrideHint
             overridden={form.waterMethodSource === 'manual' && form.waterMethod !== (form.waterMethodFromHall || '')}
             stdValue={WATER_METHOD_OPTIONS.find(o => o.value === form.waterMethodFromHall)?.label || null}
-            label="سالن"
+            label={t('hall')}
             onReset={() => setForm(f => ({ ...f, waterMethod: (f.waterMethodFromHall || '') as any, waterMethodSource: 'hall' }))}
           />
         </Field>
@@ -238,7 +239,7 @@ export default function FeedSection({ form, setForm }: Props) {
     const isExpanded = expandedSourceId === src.id;
     const title = f?.name || it?.name || 'منبع جدید';
     const subtitle = f ? 'جیره آماده' : it ? 'دان تکی' : 'هنوز منبعی انتخاب نشده';
-    const unitLabel = UNIT_LABEL['kg'] || 'کیلوگرم';
+    const unitLabel = UNIT_LABEL['kg'] || t('unit_kg');
 
     return (
      <ExpandableCard
@@ -274,12 +275,12 @@ export default function FeedSection({ form, setForm }: Props) {
  ]}
  groupLabels={{ formula: 'جیره‌ها', item: 'دان تکی'}}
  groupIcons={{ formula: '', item: ''}}
- placeholder="— انتخاب —"
+ placeholder={t('label_select_placeholder')}
  modalTitle="انتخاب منبع"
  />
  </Field>
  <QuantityUnitInput layout="grid"
- label="مقدار"
+ label={t('label_amount')}
  value={src.displayValue !== undefined ? src.displayValue : (src.quantity >0 ? src.quantity : '')}
  unit={src.displayUnit || 'kg'}
  options={getFeedUnitOpts(src, feedItems)}
@@ -309,7 +310,7 @@ export default function FeedSection({ form, setForm }: Props) {
  const need = src.quantity >0 ? (line.percent / 100) * src.quantity : 0;
  const after = stockItem ? stockItem.currentStock - need : 0;
  const unavailable = stockItem && after < 0;
- const unitLabelIng = UNIT_LABEL[stockItem?.unit || 'kg'] || 'کیلوگرم';
+ const unitLabelIng = UNIT_LABEL[stockItem?.unit || 'kg'] || t('unit_kg');
  const isLast = lineIdx === f.lines.length - 1;
 
  return (

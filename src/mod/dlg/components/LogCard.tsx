@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { createElement } from "react";
 /**
@@ -70,10 +71,10 @@ const FIELD_LABEL: Record<string, string> = {
   waterAmount: 'آب مصرفی',
   waterFillCount: 'دفعات آب',
   waterFillVolume: 'حجم هر نوبت',
-  deathsCount: 'تلفات',
-  eatingEggs: 'تخم خوراکی',
-  fertileEggs: 'تخم نطفه‌دار',
-  brokenEggs: 'تخم شکسته',
+  deathsCount: t('mortality'),
+  eatingEggs: t('table_egg'),
+  fertileEggs: t('fertile_egg'),
+  brokenEggs: t('broken_egg'),
   otherEggs: 'تخم سایر',
   weightGender: 'جنسیت وزن',
 };
@@ -162,7 +163,7 @@ export default function LogCard(props: LogCardProps) {
   const allBadges: BadgeItem[] = [];
   if (hasCorrections) allBadges.push({ key: 'corrections', node: <Tag tone="blue">اصلاح‌شده</Tag> });
   if (l.deathsCount > 0) {
-    allBadges.push({ key: 'deaths', node: <Tag tone={isMortalityHigh ? "amber" : "blue"}>{fmt.count(l.deathsCount)} تلفات</Tag> });
+    allBadges.push({ key: 'deaths', node: <Tag tone={isMortalityHigh ? "amber" : "blue"}>{fmt.count(l.deathsCount)} {t('mortality')}</Tag> });
   }
 
   return (
@@ -176,11 +177,11 @@ export default function LogCard(props: LogCardProps) {
       stats={<>
         {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.temperature)}°</span>}
         {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.humidity)}٪</span>}
-        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.feedDelivered)} کیلوگرم</span>}
+        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.feedDelivered)} {t('unit_kg')}</span>}
         {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.waterAmount)} لیتر</span>}
       </>}
     >
- {flock ? <Row l="گله"v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}
+ {flock ? <Row l={t('flock')}v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}
  <LogSection title="محیط">
  <Grid2>
  {l.temperature !== null && <Row l="دما"v={`${fmt.num(l.temperature)} °C`} warn={tIsBad} />}
@@ -192,7 +193,7 @@ export default function LogCard(props: LogCardProps) {
  <Row l="بازه رطوبت"v={`${l.humidityMin !== null ? fmt.num(l.humidityMin) : '—'} تا ${l.humidityMax !== null ? fmt.num(l.humidityMax) : '—'} ٪`} warn={humMismatch} />
  )}
  {l.ventilation !== 'ok'&& <Row l="تهویه"v={VENTILATION_LABEL[l.ventilation] || '—'} />}
- {l.litter !== 'dry'&& <Row l="بستر"v={LITTER_LABEL[l.litter] || '—'} />}
+ {l.litter !== 'dry'&& <Row l={t('litter')}v={LITTER_LABEL[l.litter] || '—'} />}
  </Grid2>
  </LogSection>
 
@@ -221,7 +222,7 @@ export default function LogCard(props: LogCardProps) {
  return <Row l="دان/پرنده"v={`${fmt.code(g.toFixed(1))} گرم`} warn={isWarn} />;
  })()}
  {l.feedRemaining !== null && <Row l="باقیمانده"v={`${fmt.num(l.feedRemaining)} کیلوگرم`} />}
- {l.waterAmount !== null && <Row l="آب"v={`${fmt.num(l.waterAmount)} لیتر`} />}
+ {l.waterAmount !== null && <Row l={t('water')}v={`${fmt.num(l.waterAmount)} لیتر`} />}
  {l.waterFillCount !== null && l.waterFillVolume !== null && (
  <Row l="روش آب"v={`${fmt.num(l.waterFillCount)} بار × ${fmt.num(l.waterFillVolume)} لیتر`} />
  )}
@@ -235,14 +236,14 @@ export default function LogCard(props: LogCardProps) {
  )}
 
  {((l.eatingEggs || 0) + (l.fertileEggs || 0) + (l.brokenEggs || 0) + (l.otherEggs || 0)) >0 && (
- <LogSection title="تخم">
+ <LogSection title={t('egg')}>
  <Grid2>
  {l.eatingEggs ? <Row l="خوراکی"v={fmt.count(l.eatingEggs)} />: null}
  {l.fertileEggs ? <Row l="نطفه‌دار"v={fmt.count(l.fertileEggs)} />: null}
  </Grid2>
  <Grid2>
  {l.brokenEggs ? <Row l="شکسته"v={fmt.count(l.brokenEggs)} />: null}
- {l.otherEggs ? <Row l="سایر"v={fmt.count(l.otherEggs)} />: null}
+ {l.otherEggs ? <Row l={t('label_other')}v={fmt.count(l.otherEggs)} />: null}
  </Grid2>
  <Row l="مجموع"v={fmt.num((l.eatingEggs||0)+(l.fertileEggs||0)+(l.brokenEggs||0)+(l.otherEggs||0))} />
  </LogSection>
@@ -298,7 +299,7 @@ export default function LogCard(props: LogCardProps) {
  {hasDeaths && (
  <Grid2>
  {deaths.map(d =>(
- <Row key={d.id} l="تلفات"v={`${fmt.num(d.count)} پرنده`} warn={isMortalityHigh} />
+ <Row key={d.id} l={t('mortality')}v={`${fmt.num(d.count)} پرنده`} warn={isMortalityHigh} />
  ))}
  </Grid2>
  )}
@@ -313,7 +314,7 @@ export default function LogCard(props: LogCardProps) {
  methodLabel,
  v.quantity ? `مقدار ${fmt.num(v.quantity)} ${v.unit || ''}`: null,
  ].filter(Boolean).join('• ');
- return <Row key={v.id} l="واکسن"v={detail} />;
+ return <Row key={v.id} l={t('vaccine')}v={detail} />;
  })}
  </div>
  )}
@@ -338,7 +339,7 @@ export default function LogCard(props: LogCardProps) {
  })()}
 
  {l.notes && (
- <LogSection title="یادداشت">
+ <LogSection title={t('label_notes')}>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{l.notes}</div>
  </LogSection>
  )}
@@ -432,7 +433,7 @@ export default function LogCard(props: LogCardProps) {
  cursor: 'pointer',
  fontFamily: 'inherit',
  }}
- >لغو</button>
+ >{t('action_cancel')}</button>
  )}
  </div>
 
@@ -447,7 +448,7 @@ export default function LogCard(props: LogCardProps) {
  const formatFieldVal = (v: any) =>{
  if (v === null || v === undefined || v === '') return '—';
  if (k === 'weightGender') {
- const opts: any = { '': 'نامشخص', 'male': 'نر', 'female': 'ماده', 'mixed': 'مخلوط'};
+ const opts: any = { '': t('status_unknown'), 'male': 'نر', 'female': 'ماده', 'mixed': 'مخلوط'};
  return opts[v] || v;
  }
  return fmt.code(String(v));

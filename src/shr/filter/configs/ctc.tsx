@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/ctc.tsx */
 import { IconTag, IconClock, IconUser } from '../../icons';
 import { OptionIcon } from '../../components/OptionIcon';
@@ -32,7 +33,7 @@ export function getCtcContactsConfig(): FilterConfig<Person> {
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Person, b: Person) => a.name.localeCompare(b.name, 'fa'),
       },

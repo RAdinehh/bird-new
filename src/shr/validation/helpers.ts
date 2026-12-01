@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * validation/helpers.ts — اسکیماهای پایه و ابزارها
  */
@@ -154,13 +155,13 @@ const normalizeJalali = (v: unknown): unknown =>
     ? v.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
     : v;
 
-export const persianDate = (label = 'تاریخ') =>
+export const persianDate = (label = t('label_date')) =>
   z.preprocess(normalizeJalali,
     z.string({ required_error: `${label} را وارد کنید` })
       .regex(JALALI_RE, `${label} باید به شکل ۱۴۰۵/۰۷/۱۱ باشد`)
   );
 
-export const persianDateOpt = (label = 'تاریخ') =>
+export const persianDateOpt = (label = t('label_date')) =>
   z.union([
     z.literal(''),
     z.undefined(),
@@ -171,14 +172,14 @@ function todayJalali(): string {
   return formatJ(new Date(), 'yyyy/MM/dd');
 }
 
-export const persianDateNotFuture = (label = 'تاریخ') =>
+export const persianDateNotFuture = (label = t('label_date')) =>
   z.preprocess(normalizeJalali,
     z.string({ required_error: `${label} را وارد کنید` })
       .regex(JALALI_RE, `${label} نامعتبر است`)
       .refine(v => v <= todayJalali(), `${label} نمی‌تواند در آینده باشد`)
   );
 
-export const persianDatePast = (label = 'تاریخ') =>
+export const persianDatePast = (label = t('label_date')) =>
   z.preprocess(normalizeJalali,
     z.string({ required_error: `${label} را وارد کنید` })
       .regex(JALALI_RE, `${label} نامعتبر است`)

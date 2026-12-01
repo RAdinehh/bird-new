@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../../../shr/components/SectionHeader';
 /**
  * HousingSection.tsx — گروه ۴: تأسیسات
@@ -80,7 +81,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
       {/* تجهیزات — نسبتها */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          تجهیزات
+          {t('equipment')}
         </div>
 
         {/* دانخوری — نمایش فقط (پیچیده‌تر از فیلد تکی) */}
@@ -88,7 +89,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
           padding: '8px 12px', background: 'var(--input-bg)',
           borderRadius: 'var(--r-md)', marginBottom: 8,
         }}>
-          <div style={{ fontSize: 10.5, color: 'var(--muted)', fontWeight: 700, marginBottom: 4 }}>دانخوری</div>
+          <div style={{ fontSize: 10.5, color: 'var(--muted)', fontWeight: 700, marginBottom: 4 }}>{t('feeder')}</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: 11.5 }}>
             <div>بشقابی: <b>{std.equipment.feeder.panBirdsPerUnit ?? '—'}</b></div>
             <div>زنجیری: <b>{std.equipment.feeder.chainCmPerBird ?? '—'}</b></div>
@@ -102,7 +103,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
           padding: '8px 12px', background: 'var(--input-bg)',
           borderRadius: 'var(--r-md)', marginBottom: 8,
         }}>
-          <div style={{ fontSize: 10.5, color: 'var(--muted)', fontWeight: 700, marginBottom: 4 }}>آبخوری</div>
+          <div style={{ fontSize: 10.5, color: 'var(--muted)', fontWeight: 700, marginBottom: 4 }}>{t('drinker')}</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: 11.5 }}>
             <div>نیپل: <b>{std.equipment.drinker.nippleBirdsPerUnit ?? '—'}</b></div>
             <div>کاپ: <b>{std.equipment.drinker.cupBirdsPerUnit ?? '—'}</b></div>
@@ -139,7 +140,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
       {/* بستر */}
       {std.litter && (
         <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-          <SectionHeader icon="litter" title="بستر" />
+          <SectionHeader icon="litter" title={t('litter')} />
           <LitterEditor
             litter={std.litter}
             onChange={(litter: any) => updateBird({ litter })}

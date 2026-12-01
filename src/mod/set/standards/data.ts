@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * data.ts — استانداردهای پیش‌فرض صنعتی و بومی (نسخه ۲)
  *
@@ -54,7 +55,7 @@ const CHICKEN_INCUBATION: IncubationStandard = {
 // ═══════════════════════════════════════════════
 const BROILER: BirdStandard = {
   key: 'broiler',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   nameFa: 'مرغ گوشتی',
   nameEn: 'Broiler (Ross 308)',
@@ -147,7 +148,7 @@ const BROILER: BirdStandard = {
 // ═══════════════════════════════════════════════
 const LAYER: BirdStandard = {
   key: 'layer',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   nameFa: 'مرغ تخم‌گذار',
   nameEn: 'Layer (Hy-Line Brown)',

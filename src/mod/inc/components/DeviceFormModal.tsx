@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DeviceFormModal — فرم افزودن/ویرایش دستگاه
@@ -38,7 +39,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
 
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش دستگاه' : 'افزودن دستگاه'}
-        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}>
+        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
 
         <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> مشخصات اصلی</span></SectionTitle>
         <Field label="نام دستگاه" required hint={
@@ -47,7 +48,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
             : undefined
         }>
           <Input
-            placeholder="نام"
+            placeholder={t('label_name')}
             value={form.name}
             onChange={e => setForm({...form, name: e.target.value})}
             error={form.name && devices.some(x => x.id !== form.id && x.name.trim() === form.name.trim()) ? ' ' : undefined}
@@ -66,13 +67,13 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
               onChange={v => setForm({...form, mode: v as DeviceMode})}
             />
           </Field>
-          <Field label="وضعیت" required>
+          <Field label={t('label_status')} required>
             <SmartSelect
               value={form.status}
               modalTitle="وضعیت دستگاه"
               options={[
-                { value: 'active', label: 'فعال', icon: 'status_active' },
-                { value: 'idle', label: 'غیرفعال', icon: 'status_inactive' },
+                { value: 'active', label: t('status_active'), icon: 'status_active' },
+                { value: 'idle', label: t('status_inactive'), icon: 'status_inactive' },
                 { value: 'maintenance', label: 'در حال تعمیر', icon: 'equip_repairing' },
                 { value: 'broken', label: 'خراب', icon: 'equip_broken' },
               ]}
@@ -91,15 +92,15 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
         <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={UI_TOKENS.icon.inlineHint} /> مشخصات فنی</span></SectionTitle>
         <Grid2>
           <Field label="تعداد راگ" hint="قفسه">
-            <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit="عدد" min={0} />
+            <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit={t('unit_pcs')} min={0} />
           </Field>
           <Field label="تعداد سبد" hint="Tray">
-            <NumField placeholder="۰" value={form.trays} onChange={e => setForm({...form, trays: e.target.value})} unit="عدد" min={0} />
+            <NumField placeholder="۰" value={form.trays} onChange={e => setForm({...form, trays: e.target.value})} unit={t('unit_pcs')} min={0} />
           </Field>
         </Grid2>
         <Grid2>
           <Field label="تعداد فن">
-            <NumField placeholder="۰" value={form.fans} onChange={e => setForm({...form, fans: e.target.value})} unit="عدد" min={0} />
+            <NumField placeholder="۰" value={form.fans} onChange={e => setForm({...form, fans: e.target.value})} unit={t('unit_pcs')} min={0} />
           </Field>
           <Field label="توان موتور">
             <NumField placeholder="۰" value={form.motorPower} onChange={e => setForm({...form, motorPower: e.target.value})} unit="W" min={0} />
@@ -107,10 +108,10 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
         </Grid2>
         <Grid2>
           <Field label="سنسور دما">
-            <NumField placeholder="۰" value={form.tempSensors} onChange={e => setForm({...form, tempSensors: e.target.value})} unit="عدد" min={0} />
+            <NumField placeholder="۰" value={form.tempSensors} onChange={e => setForm({...form, tempSensors: e.target.value})} unit={t('unit_pcs')} min={0} />
           </Field>
           <Field label="سنسور رطوبت">
-            <NumField placeholder="۰" value={form.humiditySensors} onChange={e => setForm({...form, humiditySensors: e.target.value})} unit="عدد" min={0} />
+            <NumField placeholder="۰" value={form.humiditySensors} onChange={e => setForm({...form, humiditySensors: e.target.value})} unit={t('unit_pcs')} min={0} />
           </Field>
         </Grid2>
 
@@ -175,8 +176,8 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> یادداشت</span></SectionTitle>
-        <Input placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> {t('label_notes')}</span></SectionTitle>
+        <Input placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
 
         <ErrorBox>{err}</ErrorBox>
       </Modal>

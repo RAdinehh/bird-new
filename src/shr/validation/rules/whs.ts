@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/whs.ts — انبار، کالا، گردش
  */
@@ -15,8 +16,8 @@ const UNITS = ['kg', 'g', 'L', 'ml', 'pcs', 'vial', 'pack'] as const;
 export function createItemSchema(_ctx: ValidationContext = {}) {
   return z.object({
     name: requiredStr('نام کالا', 2, 80),
-    category: oneOf('دسته', CATEGORIES),
-    unit: oneOf('واحد', UNITS),
+    category: oneOf(t('label_category'), CATEGORIES),
+    unit: oneOf(t('label_unit'), UNITS),
     minStock: floatNonNeg('حد هشدار', 1_000_000),
     currentStock: floatNonNeg('موجودی فعلی', 10_000_000),
     lastPrice: floatNonNeg('آخرین قیمت', 100_000_000_000),
@@ -48,10 +49,10 @@ export function createMovementSchema(_ctx: ValidationContext = {}) {
   return z.object({
     itemId: requiredId('کالا'),
     type: oneOf('نوع گردش', ['in', 'out', 'adjust'] as const),
-    quantity: floatNonNeg('مقدار', 1_000_000_000),
+    quantity: floatNonNeg(t('label_amount'), 1_000_000_000),
     unitPrice: floatNonNeg('قیمت واحد', 1_000_000_000_000),
     reason: oneOf('دلیل', ['purchase', 'consumption', 'sale', 'gift', 'loss', 'adjustment', 'return'] as const),
-    date: persianDate('تاریخ'),
+    date: persianDate(t('label_date')),
     partyId: optionalId(),
     notes: optionalStr(500),
     flockId: optionalId(),
@@ -63,7 +64,7 @@ export function createMovementSchema(_ctx: ValidationContext = {}) {
     if (data.type !== 'adjust' && data.quantity <= 0) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: MSG.positiveNumber('مقدار'),
+        message: MSG.positiveNumber(t('label_amount')),
         path: ['quantity'],
       });
     }

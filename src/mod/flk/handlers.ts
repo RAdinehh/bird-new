@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { bus } from '../../cor/events';
 import { useFlk } from './store';
 
@@ -43,7 +44,7 @@ export function registerFlkHandlers(): () => void {
           weak: 'ضعف',
           deformity: 'نقص مادرزادی',
           old_age: 'پیری',
-          unknown: 'نامشخص',
+          unknown: t('status_unknown'),
         };
         const causes = (deaths || [])
           .map((d) => causeMap[d.cause] || d.cause)
@@ -64,10 +65,10 @@ export function registerFlkHandlers(): () => void {
             if (_bySex.female > 0) flkState.addEvent(flockId, { date, type: 'death', count: _bySex.female, sex: 'female', reason: causes || undefined, notes: 'ثبت روزانه (ماده)' });
             if (_bySex.unknown > 0) flkState.addEvent(flockId, { date, type: 'death', count: _bySex.unknown, sex: 'mixed', reason: causes || undefined, notes: 'ثبت روزانه (نامشخص)' });
           } else {
-            flkState.addEvent(flockId, { date, type: 'death', count: delta, sex: 'mixed', reason: causes || undefined, notes: 'ثبت روزانه' });
+            flkState.addEvent(flockId, { date, type: 'death', count: delta, sex: 'mixed', reason: causes || undefined, notes: t('action_daily_log') });
           }
         } else {
-          flkState.addEvent(flockId, { date, type: 'death', count: delta, sex: 'mixed', reason: causes || undefined, notes: 'ثبت روزانه' });
+          flkState.addEvent(flockId, { date, type: 'death', count: delta, sex: 'mixed', reason: causes || undefined, notes: t('action_daily_log') });
         }
       }
 

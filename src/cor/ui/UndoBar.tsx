@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -50,7 +51,7 @@ export default function UndoBar({ label, onUndo, onDismiss, duration = 5000 }: U
       <button
         type="button"
         onClick={onUndo}
-        aria-label="بازگردانی"
+        aria-label={t('action_restore')}
         style={{
           background: 'rgba(255,255,255,0.18)',
           border: '1px solid rgba(255,255,255,0.3)',
@@ -64,13 +65,13 @@ export default function UndoBar({ label, onUndo, onDismiss, duration = 5000 }: U
           flexShrink: 0,
         }}
       >
-        بازگردانی
+        {t('action_restore')}
       </button>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="بستن"
+          aria-label={t('action_close')}
           style={{
             background: 'transparent',
             border: 'none',

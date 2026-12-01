@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockGroupsModal.tsx — انتخاب گروه برای یک گله
@@ -138,7 +139,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
         <Btn variant="primary" onClick={handleSave}>
           ذخیره ({fmt.count(localSelected.size)} انتخاب)
         </Btn>
-        <Btn onClick={onClose}>لغو</Btn>
+        <Btn onClick={onClose}>{t('action_cancel')}</Btn>
       </BtnRow>
     </Modal>
   );

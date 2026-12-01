@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * index.tsx — تنظیمات (۵ تب اصلی)
@@ -44,7 +45,7 @@ interface GroupDef {
 
 const GROUPS: GroupDef[] = [
   {
-    label: 'تنظیمات',
+    label: t('settings'),
     icon: '',
     tabs: [
       { id: 'account',       label: 'حساب کاربری',   icon: 'user_account' },

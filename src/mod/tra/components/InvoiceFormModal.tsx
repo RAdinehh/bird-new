@@ -501,7 +501,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
 
                           const qtyField = (
                             <Field label={otherCfg?.qtyLabel || t('unit_count')} required error={showError(`items.${idx}.quantity`)} onTouch={() => markTouched(`items.${idx}.quantity`)}>
-                              <NumField placeholder={otherCfg?.qtyLabel === 'مدت' ? 'مدت' : otherCfg?.qtyLabel === t('label_amount') ? t('label_amount') : t('unit_count')} value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
+                              <NumField placeholder={otherCfg?.qtyLabel === 'مدت' ? 'مدت' : otherCfg?.qtyLabel === 'مقدار' ? t('label_amount') : t('unit_count')} value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
                                 let val = parseFloat(toEn(e.target.value).replace('٫', '.')) || 0;
                                 const max = getQuantityMax(cat);
                                 if (max && val > max) val = max;

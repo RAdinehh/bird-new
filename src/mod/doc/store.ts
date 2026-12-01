@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { openDB, type IDBPDatabase } from 'idb';
 
 const DB_NAME = 'pm-docs';
@@ -26,7 +27,7 @@ export const CATEGORY_LABEL: Record<DocCategory, string> = {
   audio: 'صدا',
   video: 'ویدیو',
   excel: 'Excel',
-  other: 'سایر'
+  other: t('label_other')
 };
 
 export const CATEGORY_ICON: Record<DocCategory, string> = {
@@ -39,12 +40,12 @@ export const CATEGORY_ICON: Record<DocCategory, string> = {
 };
 
 export const LINKED_TYPE_LABEL: Record<string, string> = {
-  flk: 'گله',
-  hal: 'سالن',
+  flk: t('flock'),
+  hal: t('hall'),
   ctc: 'مخاطب',
   inc: 'جوجه‌کشی',
-  whs: 'انبار',
-  tra: 'معامله',
+  whs: t('inventory'),
+  tra: t('trade'),
   none: 'بدون اتصال'
 };
 

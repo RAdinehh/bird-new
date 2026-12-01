@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 import { useState } from 'react';
@@ -243,7 +244,7 @@ export default function GuideTab() {
 
         <AccordionSection
           icon="hatch"
-          title="مراحل رشد و سن"
+          title={t('growth_stages')}
           count={stagesChapters.length}
           defaultOpen
         >

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockList — لیست گله‌های فعال Dashboard
@@ -87,7 +88,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                             }}>
                               <span>{bird?.name || '—'}</span>
                               <span style={{ color: 'var(--border)' }}>|</span>
-                              <span>{fmt.day(age)} روز</span>
+                              <span>{fmt.day(age)} {t('unit_day')}</span>
                               <span style={{ color: 'var(--border)' }}>|</span>
                               <span>{fmt.count(flockCount)} قطعه</span>
                               {flockHenDay > 0 && (<>
@@ -123,7 +124,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                               {/* اعداد دو سر — بالای نوار */}
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700, marginBottom: 12, paddingRight: 2, paddingLeft: 2 }}>
                                 <span>۱</span>
-                                <span>{fmt.day(cycleDays)} روز</span>
+                                <span>{fmt.day(cycleDays)} {t('unit_day')}</span>
                               </div>
 
                               {/* نوار + بج متحرک */}

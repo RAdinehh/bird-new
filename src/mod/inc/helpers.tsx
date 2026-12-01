@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * helpers.tsx — helperهای مشترک ماژول inc
  */
@@ -58,5 +59,5 @@ export function getIncubationDefault(birdName: string) {
   for (const [key, val] of Object.entries(INCUBATION_DEFAULTS)) {
     if (n.includes(normalizeBird(key))) return val;
   }
-  return INCUBATION_DEFAULTS['مرغ'];
+  return INCUBATION_DEFAULTS[t('chicken')];
 }

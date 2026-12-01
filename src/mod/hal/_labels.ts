@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * _labels.ts — برچسب‌های فارسی برای تجهیزات، سالن، بخش
  * از store.ts جدا شد برای شکستن فایل‌های بزرگ
@@ -11,11 +12,11 @@ import type {
 
 export const CATEGORY_LABELS: Record<EquipmentCategory, { name: string; icon: string }> = {
   ventilation:     { name: 'تهویه', icon: 'ventilation' },
-  feeding:         { name: 'دانخوری', icon: 'feeder' },
-  drinking:        { name: 'آبخوری', icon: 'drinker' },
+  feeding:         { name: t('feeder'), icon: 'feeder' },
+  drinking:        { name: t('drinker'), icon: 'drinker' },
   heating:         { name: 'گرمایش', icon: 'heating' },
   lighting:        { name: 'روشنایی', icon: 'lighting' },
-  litter:          { name: 'بستر', icon: 'litter' },
+  litter:          { name: t('litter'), icon: 'litter' },
   cooling:         { name: 'سرمایش', icon: 'cooling' },
   water_treatment: { name: 'آب‌رسانی', icon: 'water_system' },
   power:           { name: 'برق', icon: 'power' },
@@ -37,12 +38,12 @@ export const STATUS_LABELS: Record<EquipmentStatus, { name: string; icon: string
   maintenance: { name: 'نیاز به سرویس', icon: 'equip_service', tone: 'warn' },
   repairing:   { name: 'در حال تعمیر',  icon: 'equip_repairing', tone: 'warn' },
   retired:     { name: 'اسقاط شده',      icon: 'equip_retired', tone: 'gray' },
-  archived:    { name: 'آرشیو',         icon: 'equip_archived', tone: 'gray' },
+  archived:    { name: t('action_archive'),         icon: 'equip_archived', tone: 'gray' },
 };
 
 export const UNIT_LABELS_EQ: Record<EquipmentUnit, string> = {
-  pcs: 'عدد',
-  kg: 'کیلوگرم',
+  pcs: t('unit_pcs'),
+  kg: t('unit_kg'),
   m2: 'متر مربع',
   m: 'متر',
   L: 'لیتر',
@@ -130,9 +131,9 @@ export const EQUIP_LABELS: Record<string, { name: string; icon: string }> = {
   fan:     { name: 'فن', icon: 'ventilation' },
   heater:  { name: 'هیتر', icon: 'heating' },
   cooler:  { name: 'کولر', icon: 'cooling' },
-  drinker: { name: 'آبخوری', icon: 'drinker' },
-  feeder:  { name: 'دانخوری', icon: 'feeder' },
-  other:   { name: 'سایر', icon: 'other' },
+  drinker: { name: t('drinker'), icon: 'drinker' },
+  feeder:  { name: t('feeder'), icon: 'feeder' },
+  other:   { name: t('label_other'), icon: 'other' },
 };
 
 /** واحد ظرفیت هر نوع تجهیز */

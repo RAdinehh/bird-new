@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useEffect, useState } from 'react';
@@ -40,7 +41,7 @@ export default function StorageDebugTab() {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
         <SettingsGroup icon="alert_important" title="خطا در خواندن" tone="danger" defaultOpen persist={false}>
-          <Row l="پیام" v={stats?.error ?? 'نامشخص'} warn />
+          <Row l="پیام" v={stats?.error ?? t('status_unknown')} warn />
           <Btn onClick={() => void load()}>تلاش دوباره</Btn>
         </SettingsGroup>
       </div>
@@ -75,10 +76,10 @@ export default function StorageDebugTab() {
         )}
       </SettingsGroup>
 
-      <SettingsGroup icon="tag" title="وضعیت" tone="purple" persist={false}>
+      <SettingsGroup icon="tag" title={t('label_status')} tone="purple" persist={false}>
         <RowGrid>
           {statuses.map(([s, n]) => (
-            <Row key={s} l={s === 'archived' ? 'آرشیوشده' : 'فعال'} v={fmt.count(n)} />
+            <Row key={s} l={s === 'archived' ? 'آرشیوشده' : t('status_active')} v={fmt.count(n)} />
           ))}
         </RowGrid>
       </SettingsGroup>

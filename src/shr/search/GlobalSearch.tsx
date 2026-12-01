@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from '../components/OptionIcon';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -206,7 +207,7 @@ export default function GlobalSearch({ open, onClose }: Props) {
             <ScopeChip
               active={scope === 'all'}
               onClick={() => setScope('all')}
-              label={'همه'}
+              label={t('label_all')}
               count={groups.reduce((s, g) => s + g.hits.length, 0)}
             />
             {availableScopes.map(s => {

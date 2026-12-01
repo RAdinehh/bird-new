@@ -1,3 +1,4 @@
+import { t as dt } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * FlocksPage — گله‌ها (carousel tabs مثل hal)
@@ -194,14 +195,14 @@ export default function FlocksPage() {
 
   const tabs = useMemo(() => {
     const base: { id: TabId; label: string }[] = [
-      { id: 'all', label: 'فعال' },
-      { id: 'breeder', label: 'مادر' },
-      { id: 'layer', label: 'تخم‌گذار' },
-      { id: 'broiler', label: 'گوشتی' },
+      { id: 'all', label: dt('status_active') },
+      { id: 'breeder', label: dt('farm_breeder') },
+      { id: 'layer', label: dt('farm_layer') },
+      { id: 'broiler', label: dt('farm_broiler') },
     ];
-    if (pausedCount > 0) base.push({ id: 'paused', label: 'غیرفعال' });
+    if (pausedCount > 0) base.push({ id: 'paused', label: dt('status_inactive') });
     if (hiddenCount > 0) base.push({ id: 'hidden', label: 'پنهان' });
-    if (archivedCount > 0) base.push({ id: 'archived', label: 'آرشیو' });
+    if (archivedCount > 0) base.push({ id: 'archived', label: dt('action_archive') });
     return base;
   }, [pausedCount, hiddenCount, archivedCount]);
 
@@ -473,7 +474,7 @@ export default function FlocksPage() {
                     items: [{
                       id: 'item-' + Date.now(),
                       description: 'گله ' + form.name + ' — ' + _qty + ' پرنده',
-                      unit: 'پرنده',
+                      unit: dt('bird'),
                       quantity: _qty,
                       unitPrice: _unitPrice,
                       total: _qty * _unitPrice,

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -38,16 +39,16 @@ import { useHal } from '../../hal/store';
 const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string }[] = [
   { value: 'data_entry_error', label: 'خطای ثبت', icon: 'invoice' },
   { value: 'found_stock', label: 'موجودی پیدا شده', icon: 'inventory' },
-  { value: 'unknown', label: 'نامشخص', icon: 'unknown' },
+  { value: 'unknown', label: t('status_unknown'), icon: 'unknown' },
 ];
 
 const TYPE_INFO: Record<FlockEventType, { icon: string; label: string; tone: string }> = {
   add:        { icon: 'other', label: 'افزودن',  tone: 'var(--accent)' },
-  sell:       { icon: 'cash', label: 'فروش',    tone: 'var(--purple)' },
-  death:      { icon: 'mortality', label: 'تلفات',   tone: 'var(--danger)' },
+  sell:       { icon: 'cash', label: t('sale'),    tone: 'var(--purple)' },
+  death:      { icon: 'mortality', label: t('mortality'),   tone: 'var(--danger)' },
   transfer:   { icon: 'other', label: 'انتقال',  tone: 'var(--info)' },
   correction: { icon: 'daily_log', label: 'اصلاح',   tone: 'var(--warn)' },
-  cull:       { icon: 'x',  label: 'حذف',    tone: 'var(--warn)' },
+  cull:       { icon: 'x',  label: t('action_delete'),    tone: 'var(--warn)' },
 };
 
 const FILTER_TYPES: FlockEventType[] = ['death', 'sell', 'correction'];
@@ -320,7 +321,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       map.get(key)!.push(e);
     }
     const sortedKeys = Array.from(map.keys()).sort((a, b) => b.localeCompare(a));
-    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || 'نامشخص'), events: map.get(k)! }));
+    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || t('status_unknown')), events: map.get(k)! }));
   }, [flock.events, filter]);
 
   const auditGroups = useMemo(() => {
@@ -333,7 +334,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       map.get(key)!.push(e);
     }
     const sortedKeys = Array.from(map.keys()).sort((a, b) => b.localeCompare(a));
-    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || 'نامشخص'), events: map.get(k)! }));
+    return sortedKeys.map(k => ({ label: k === today ? 'امروز' : (k || t('status_unknown')), events: map.get(k)! }));
   }, [flock.sexBalanceEvents]);
 
   const visibleData = useMemo(() => {
@@ -426,7 +427,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           {flock.dealType && flock.dealType !== 'own' && (
             <span style={{ fontSize: 10, color: 'var(--purple)', fontWeight: 600 }}>
               {flock.dealType === 'partnership' && 'شراکتی'}
-              {flock.dealType === 'consignment' && 'امانی'}
+              {flock.dealType === 'consignment' && t('deal_consignment')}
               {flock.dealType === 'rent' && 'اجاره'}
             </span>
           )}
@@ -464,7 +465,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           {totalCount > 0 ? (
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
               <span style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600, marginLeft: 4 }}>فیلتر:</span>
-              <Chip active={filter === 'all'} onClick={() => setFilter('all')}>همه</Chip>
+              <Chip active={filter === 'all'} onClick={() => setFilter('all')}>{t('label_all')}</Chip>
               {FILTER_TYPES.map(t => {
                 const n = typeCounts.get(t) || 0;
                 if (n === 0) return null;
@@ -565,7 +566,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               cursor: (num === 0 || newCount < 0) ? 'not-allowed' : 'pointer',
               transition: 'all 0.2s'
             }}>{(num === 0) ? 'مقدار را وارد کنید' : (newCount < 0 ? 'موجودی کافی نیست' : '✓ ثبت اصلاح')}</button>
-            <button type="button" onClick={() => { setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ height: 40, background: 'var(--card)', color: 'var(--muted)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer' }}>لغو</button>
+            <button type="button" onClick={() => { setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ height: 40, background: 'var(--card)', color: 'var(--muted)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer' }}>{t('action_cancel')}</button>
           </div>
         </div>
       )}
@@ -722,9 +723,9 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             }}>
               <span>جنسیت</span>
               <span style={{ textAlign: 'center' }}>اولیه</span>
-              <span style={{ textAlign: 'center' }}>تلفات</span>
-              <span style={{ textAlign: 'center' }}>فروش</span>
-              <span style={{ textAlign: 'center', cursor: 'help' }} title="اصلاحات دستی، ادغام/انتقال یا خروج بدون سند">سایر</span>
+              <span style={{ textAlign: 'center' }}>{t('mortality')}</span>
+              <span style={{ textAlign: 'center' }}>{t('sale')}</span>
+              <span style={{ textAlign: 'center', cursor: 'help' }} title="اصلاحات دستی، ادغام/انتقال یا خروج بدون سند">{t('label_other')}</span>
               <span style={{ textAlign: 'center' }}>فعلی</span>
             </div>
 
@@ -750,7 +751,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
 
             {/* نامشخص — بدون ایموجی */}
             <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr 1fr 1fr', padding: '6px 0', fontSize: 'var(--fs-sm)' }}>
-              <span style={{ color: 'var(--muted)', fontWeight: 700 }}>نامشخص</span>
+              <span style={{ color: 'var(--muted)', fontWeight: 700 }}>{t('status_unknown')}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace' }}>{fmt.count(sexAggregates.init.unknown)}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.deaths.unknown > 0 ? 'var(--danger)' : 'var(--muted)' }}>{sexAggregates.deaths.unknown > 0 ? `-${fmt.count(sexAggregates.deaths.unknown)}` : '۰'}</span>
               <span style={{ textAlign: 'center', fontFamily: 'monospace', color: sexAggregates.sells.unknown > 0 ? 'var(--purple)' : 'var(--muted)' }}>{sexAggregates.sells.unknown > 0 ? `-${fmt.count(sexAggregates.sells.unknown)}` : '۰'}</span>
@@ -934,7 +935,7 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {renderRow('نر', '♂', ev.before.male, ev.after.male, ev.delta.male, 'var(--info)')}
         {renderRow('ماده', '♀', ev.before.female, ev.after.female, ev.delta.female, 'var(--purple)')}
-        {renderRow('نامشخص', '?', ev.before.unknown, ev.after.unknown, ev.delta.unknown, 'var(--muted)', true)}
+        {renderRow(t('status_unknown'), '?', ev.before.unknown, ev.after.unknown, ev.delta.unknown, 'var(--muted)', true)}
       </div>
 
       {/* توضیح */}

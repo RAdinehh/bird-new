@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SellModal.tsx — ثبت فروش جوجه از نتیجه‌ی هچ
@@ -48,12 +49,12 @@ export default function SellModal(props: SellModalProps) {
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={onSell}>ثبت فاکتور</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
-      <Field label="خریدار" required>
+      <Field label={t('buyer')} required>
         {customers.length === 0 ? (
           <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>
             مخاطبی نیست
@@ -69,11 +70,11 @@ export default function SellModal(props: SellModalProps) {
         )}
       </Field>
       <Grid2>
-        <Field label="تعداد" required>
+        <Field label={t('unit_count')} required>
           <NumField
             value={form.count}
             onChange={e => setForm({ ...form, count: e.target.value })}
-            max={maxCount} min={0} unit="عدد"
+            max={maxCount} min={0} unit={t('unit_pcs')}
           />
         </Field>
         <Field label="قیمت هر جوجه" required>
@@ -83,7 +84,7 @@ export default function SellModal(props: SellModalProps) {
           />
         </Field>
       </Grid2>
-      <Field label="تاریخ">
+      <Field label={t('label_date')}>
         <DatePicker
           value={form.date}
           onChange={v => setForm({ ...form, date: v })}

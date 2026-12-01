@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * shr/units/uom.ts — منبع یکتای واحد اندازه‌گیری (UOM)
  *
@@ -27,18 +28,18 @@ export interface UOMRule {
 /** آیا واحد انتخابی نیاز به unitWeight (ضریب دستی) دارد؟ */
 export const UOM_RULES: Record<string, UOMRule> = {
   // ═══ دام و طیور — تک واحدی ═══
-  chick:       { baseUnit: 'pcs', units: [{ value: 'pcs', label: 'عدد', factor: 1, dimension: 'count' }], default: 'pcs' },
-  adult:       { baseUnit: 'pcs', units: [{ value: 'pcs', label: 'عدد', factor: 1, dimension: 'count' }], default: 'pcs' },
-  egg:         { baseUnit: 'pcs', units: [{ value: 'pcs', label: 'عدد', factor: 1, dimension: 'count' }], default: 'pcs' },
-  fertile_egg: { baseUnit: 'pcs', units: [{ value: 'pcs', label: 'عدد', factor: 1, dimension: 'count' }], default: 'pcs' },
-  broken:      { baseUnit: 'pcs', units: [{ value: 'pcs', label: 'عدد', factor: 1, dimension: 'count' }], default: 'pcs' },
+  chick:       { baseUnit: 'pcs', units: [{ value: 'pcs', label: t('unit_pcs'), factor: 1, dimension: 'count' }], default: 'pcs' },
+  adult:       { baseUnit: 'pcs', units: [{ value: 'pcs', label: t('unit_pcs'), factor: 1, dimension: 'count' }], default: 'pcs' },
+  egg:         { baseUnit: 'pcs', units: [{ value: 'pcs', label: t('unit_pcs'), factor: 1, dimension: 'count' }], default: 'pcs' },
+  fertile_egg: { baseUnit: 'pcs', units: [{ value: 'pcs', label: t('unit_pcs'), factor: 1, dimension: 'count' }], default: 'pcs' },
+  broken:      { baseUnit: 'pcs', units: [{ value: 'pcs', label: t('unit_pcs'), factor: 1, dimension: 'count' }], default: 'pcs' },
 
   // ═══ دان — پایه کیلوگرم ═══
   feed: {
     baseUnit: 'kg',
     units: [
-      { value: 'kg',  label: 'کیلوگرم', factor: 1,     dimension: 'mass' },
-      { value: 'g',   label: 'گرم',     factor: 0.001, dimension: 'mass' },
+      { value: 'kg',  label: t('unit_kg'), factor: 1,     dimension: 'mass' },
+      { value: 'g',   label: t('unit_gram'),     factor: 0.001, dimension: 'mass' },
       { value: 'ton', label: 'تن',      factor: 1000,  dimension: 'mass' },
       { value: 'bag', label: 'کیسه (۲۵ کیلو)', factor: 25, dimension: 'mass' },
     ],
@@ -51,8 +52,8 @@ export const UOM_RULES: Record<string, UOMRule> = {
     units: [
       { value: 'ml',   label: 'میلی‌لیتر', factor: 1,    dimension: 'volume' },
       { value: 'l',    label: 'لیتر',       factor: 1000, dimension: 'volume' },
-      { value: 'g',    label: 'گرم',        factor: null, dimension: 'mass' },   // unitWeight
-      { value: 'kg',   label: 'کیلوگرم',    factor: null, dimension: 'mass' },   // unitWeight
+      { value: 'g',    label: t('unit_gram'),        factor: null, dimension: 'mass' },   // unitWeight
+      { value: 'kg',   label: t('unit_kg'),    factor: null, dimension: 'mass' },   // unitWeight
       { value: 'vial', label: 'ویال',       factor: null, dimension: 'count' },
       { value: 'pack', label: 'بسته',       factor: null, dimension: 'count' },
     ],
@@ -74,8 +75,8 @@ export const UOM_RULES: Record<string, UOMRule> = {
   herbal: {
     baseUnit: 'g',
     units: [
-      { value: 'g',    label: 'گرم',     factor: 1,    dimension: 'mass' },
-      { value: 'kg',   label: 'کیلوگرم', factor: 1000, dimension: 'mass' },
+      { value: 'g',    label: t('unit_gram'),     factor: 1,    dimension: 'mass' },
+      { value: 'kg',   label: t('unit_kg'), factor: 1000, dimension: 'mass' },
       { value: 'pack', label: 'بسته',    factor: null, dimension: 'count' },
     ],
     default: 'g',
@@ -85,8 +86,8 @@ export const UOM_RULES: Record<string, UOMRule> = {
   equipment: {
     baseUnit: 'pcs',
     units: [
-      { value: 'pcs', label: 'عدد',     factor: 1, dimension: 'count' },
-      { value: 'kg',  label: 'کیلوگرم', factor: 1, dimension: 'mass' },
+      { value: 'pcs', label: t('unit_pcs'),     factor: 1, dimension: 'count' },
+      { value: 'kg',  label: t('unit_kg'), factor: 1, dimension: 'mass' },
     ],
     default: 'pcs',
   },
@@ -95,7 +96,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
   consumable: {
     baseUnit: 'pcs',
     units: [
-      { value: 'pcs',  label: 'عدد',  factor: 1,    dimension: 'count' },
+      { value: 'pcs',  label: t('unit_pcs'),  factor: 1,    dimension: 'count' },
       { value: 'pack', label: 'بسته', factor: null, dimension: 'count' },
     ],
     default: 'pcs',
@@ -105,7 +106,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
   manure: {
     baseUnit: 'kg',
     units: [
-      { value: 'kg',  label: 'کیلوگرم', factor: 1,    dimension: 'mass' },
+      { value: 'kg',  label: t('unit_kg'), factor: 1,    dimension: 'mass' },
       { value: 'ton', label: 'تن',      factor: 1000, dimension: 'mass' },
       { value: 'bag', label: 'کیسه',    factor: 25,   dimension: 'mass' },
     ],
@@ -116,8 +117,8 @@ export const UOM_RULES: Record<string, UOMRule> = {
   other: {
     baseUnit: 'pcs',
     units: [
-      { value: 'pcs',    label: 'عدد',     factor: 1,    dimension: 'count' },
-      { value: 'kg',     label: 'کیلوگرم', factor: 1,    dimension: 'mass' },
+      { value: 'pcs',    label: t('unit_pcs'),     factor: 1,    dimension: 'count' },
+      { value: 'kg',     label: t('unit_kg'), factor: 1,    dimension: 'mass' },
       { value: 'ton',    label: 'تن',      factor: 1000, dimension: 'mass' },
       { value: 'l',      label: 'لیتر',    factor: 1,    dimension: 'volume' },
       { value: 'bag',    label: 'کیسه',    factor: null, dimension: 'mass' },
@@ -175,17 +176,17 @@ export interface OtherCostConfig {
 }
 
 const OTHER_COST_MAP: Record<string, OtherCostConfig> = {
-  fuel:        { units: ['l', 'pcs'],                       defaultUnit: 'l',     isFlat: false, sectionTitle: 'مشخصات سوخت',          qtyLabel: 'مقدار',       showShipping: true,  showPriceUnit: false },
-  bedding:     { units: ['kg', 'ton', 'bag'],               defaultUnit: 'kg',    isFlat: false, sectionTitle: 'مشخصات بستر',          qtyLabel: 'مقدار',       showShipping: true,  showPriceUnit: true  },
-  biosecurity: { units: ['l', 'kg', 'bag', 'flat'],          defaultUnit: 'l',     isFlat: false, sectionTitle: 'ضدعفونی و شست‌وشو',     qtyLabel: 'مقدار',       showShipping: true,  showPriceUnit: true  },
-  packaging:   { units: ['pcs', 'pack', 'roll', 'kg'],       defaultUnit: 'pcs',   isFlat: false, sectionTitle: 'مشخصات بسته‌بندی',      qtyLabel: 'تعداد',       showShipping: true,  showPriceUnit: true  },
-  utilities:   { units: ['bill'],                           defaultUnit: 'bill',  isFlat: true,  sectionTitle: 'اطلاعات قبض',          qtyLabel: 'تعداد',       priceLabel: 'مبلغ قبض',   showShipping: false, showPriceUnit: false },
+  fuel:        { units: ['l', 'pcs'],                       defaultUnit: 'l',     isFlat: false, sectionTitle: 'مشخصات سوخت',          qtyLabel: t('label_amount'),       showShipping: true,  showPriceUnit: false },
+  bedding:     { units: ['kg', 'ton', 'bag'],               defaultUnit: 'kg',    isFlat: false, sectionTitle: 'مشخصات بستر',          qtyLabel: t('label_amount'),       showShipping: true,  showPriceUnit: true  },
+  biosecurity: { units: ['l', 'kg', 'bag', 'flat'],          defaultUnit: 'l',     isFlat: false, sectionTitle: 'ضدعفونی و شست‌وشو',     qtyLabel: t('label_amount'),       showShipping: true,  showPriceUnit: true  },
+  packaging:   { units: ['pcs', 'pack', 'roll', 'kg'],       defaultUnit: 'pcs',   isFlat: false, sectionTitle: 'مشخصات بسته‌بندی',      qtyLabel: t('unit_count'),       showShipping: true,  showPriceUnit: true  },
+  utilities:   { units: ['bill'],                           defaultUnit: 'bill',  isFlat: true,  sectionTitle: 'اطلاعات قبض',          qtyLabel: t('unit_count'),       priceLabel: 'مبلغ قبض',   showShipping: false, showPriceUnit: false },
   labor:       { units: ['day', 'month', 'flat'],            defaultUnit: 'day',   isFlat: false, sectionTitle: 'دستمزد و کارگر',       qtyLabel: 'مدت',         showShipping: false, showPriceUnit: false },
   transport:   { units: ['trip', 'ton', 'km'],              defaultUnit: 'trip',  isFlat: false, sectionTitle: 'اطلاعات حمل و نقل',    qtyLabel: 'تعداد / مقدار', showShipping: false, showPriceUnit: false },
-  maintenance: { units: ['flat'],                           defaultUnit: 'flat',  isFlat: true,  sectionTitle: 'تعمیرات و نگهداری',     qtyLabel: 'تعداد',       priceLabel: 'مبلغ تعمیر', showShipping: false, showPriceUnit: false },
-  vet_lab:     { units: ['visit', 'sample', 'flat'],         defaultUnit: 'visit', isFlat: false, sectionTitle: 'دامپزشکی و آزمایشگاه', qtyLabel: 'تعداد',       showShipping: false, showPriceUnit: false },
+  maintenance: { units: ['flat'],                           defaultUnit: 'flat',  isFlat: true,  sectionTitle: 'تعمیرات و نگهداری',     qtyLabel: t('unit_count'),       priceLabel: 'مبلغ تعمیر', showShipping: false, showPriceUnit: false },
+  vet_lab:     { units: ['visit', 'sample', 'flat'],         defaultUnit: 'visit', isFlat: false, sectionTitle: 'دامپزشکی و آزمایشگاه', qtyLabel: t('unit_count'),       showShipping: false, showPriceUnit: false },
   rent:        { units: ['month', 'day'],                   defaultUnit: 'month', isFlat: false, sectionTitle: 'اطلاعات اجاره',        qtyLabel: 'مدت',         showShipping: false, showPriceUnit: false },
-  other:       { units: ['pcs', 'kg', 'l', 'pack', 'flat'],  defaultUnit: 'pcs',   isFlat: false, sectionTitle: 'مشخصات قلم',           qtyLabel: 'مقدار',       showShipping: true,  showPriceUnit: false },
+  other:       { units: ['pcs', 'kg', 'l', 'pack', 'flat'],  defaultUnit: 'pcs',   isFlat: false, sectionTitle: 'مشخصات قلم',           qtyLabel: t('label_amount'),       showShipping: true,  showPriceUnit: false },
 };
 
 export function getOtherCostConfig(costType?: string): OtherCostConfig {

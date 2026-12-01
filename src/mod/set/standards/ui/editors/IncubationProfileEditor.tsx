@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 /**
  * IncubationProfileEditor — ویرایشگر پروفایل دما/رطوبت روز‌به‌روز
  * طبق استاندارد Ross 308 / Cobb / Aviagen
@@ -109,13 +110,13 @@ export function IncubationProfileEditor({
                 label="از روز"
                 value={p.dayFrom}
                 onChange={(v) => update(i, { dayFrom: v ?? 0 })}
-                unit="روز"
+                unit={t('unit_day')}
               />
               <CompactField
                 label="تا روز"
                 value={p.dayTo}
                 onChange={(v) => update(i, { dayTo: v ?? 0 })}
-                unit="روز"
+                unit={t('unit_day')}
               />
               <CompactField
                 label="دما"

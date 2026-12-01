@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import { UI_TOKENS } from '../../../../shr/ui/uiTokens';
 import { SectionHeader } from '../../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
@@ -33,7 +34,7 @@ export default function ImportExportPanel({ onImported }: Props) {
     try {
       const json = exportStandards(mode);
       downloadStandardsJSON(json);
-      const label = mode === 'all' ? 'همه' : mode === 'custom-only' ? 'سفارشی' : 'تغییر یافته';
+      const label = mode === 'all' ? t('label_all') : mode === 'custom-only' ? 'سفارشی' : 'تغییر یافته';
       showToast(`صادرات ${label} انجام شد`, 'success');
     } catch (e: any) {
       showToast('خطا در صادرات', 'error');
@@ -284,7 +285,7 @@ function ImportPreviewModal({
             </ActionBtn>
           </div>
           <ActionBtn onClick={onCancel} disabled={busy} variant="outline">
-            لغو
+            {t('action_cancel')}
           </ActionBtn>
         </div>
       </div>

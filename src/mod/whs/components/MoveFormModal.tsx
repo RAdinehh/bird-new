@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * MoveFormModal — فرم افزودن/ویرایش حرکت انبار
  */
@@ -51,7 +52,7 @@ export default function MoveFormModal(props: Props) {
         open={open}
         onClose={() => setOpen(false)}
         title="ثبت گردش انبار"
-        footer={<BtnRow><Btn variant="primary" onClick={onSave}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <Grid2>
           <Field label="نوع گردش" required error={showError?.('type')} onTouch={() => markTouched?.('type')}>
@@ -104,14 +105,14 @@ export default function MoveFormModal(props: Props) {
             groupIcons={Object.fromEntries(
               Object.entries(CATEGORY_ICON).map(([k, v]) => [k, v])
             ) as Record<string, string>}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب کالای انبار"
           />
         </Field>
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="تعداد" required error={showError?.('quantity')} onTouch={() => markTouched?.('quantity')}>
+            <Field label={t('unit_count')} required error={showError?.('quantity')} onTouch={() => markTouched?.('quantity')}>
               <NumField placeholder="۰"
                 value={form.quantity}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, quantity: e.target.value })}
@@ -127,7 +128,7 @@ export default function MoveFormModal(props: Props) {
 
         {!isAdjustment ? (
           <Grid2>
-            <Field label="تاریخ" required error={showError?.('date')} onTouch={() => markTouched?.('date')}>
+            <Field label={t('label_date')} required error={showError?.('date')} onTouch={() => markTouched?.('date')}>
               <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })}  autoToday />
             </Field>
             <Field
@@ -157,7 +158,7 @@ export default function MoveFormModal(props: Props) {
                     value: c.id,
                     label: c.name,
                     subtitle: c.roles.length > 0
-                      ? c.roles.map((r) => r === 'customer' ? 'مشتری' : r === 'supplier' ? 'فروشنده' : 'کارگر').join('، ')
+                      ? c.roles.map((r) => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : 'کارگر').join('، ')
                       : undefined,
                     icon: 'contact_user',
                 }))}
@@ -168,13 +169,13 @@ export default function MoveFormModal(props: Props) {
             </Field>
           </Grid2>
         ) : (
-          <Field label="تاریخ" required error={showError?.('date')} onTouch={() => markTouched?.('date')}>
+          <Field label={t('label_date')} required error={showError?.('date')} onTouch={() => markTouched?.('date')}>
             <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })}  autoToday />
           </Field>
         )}
 
-        <Field label="یادداشت" error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, notes: e.target.value })} />
+        <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, notes: e.target.value })} />
           </Field>
 
         {err && <ErrorBox>{err}</ErrorBox>}

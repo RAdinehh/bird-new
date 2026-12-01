@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * FaqModal — مودال سؤالات متداول
  */
@@ -23,14 +24,14 @@ export default function FaqModal({ open, onClose }: Props) {
       open={open}
       onClose={handleClose}
       title="سؤالات متداول"
-      footer={<Btn variant="primary" full onClick={handleClose}>بستن</Btn>}
+      footer={<Btn variant="primary" full onClick={handleClose}>{t('action_close')}</Btn>}
     >
       {/* ═══ مودال سوالات متداول ═══ */}
       <Modal
         open={open}
         onClose={handleClose}
         title="سؤالات متداول"
-        footer={<Btn variant="primary" full onClick={handleClose}>بستن</Btn>}
+        footer={<Btn variant="primary" full onClick={handleClose}>{t('action_close')}</Btn>}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {FAQS.map((f: any, i: number) => {

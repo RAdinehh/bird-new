@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
@@ -78,16 +79,16 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
       <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /> داده اصلی</span></div>
 
       <Grid2>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker value={date} onChange={setDate} />
         </Field>
-        <Field label="نوع" required>
+        <Field label={t('label_type')} required>
           <SmartSelect
             value={type}
             modalTitle="انتخاب نوع مصرف"
             options={[
               { value: 'feed', label: 'دان', icon: 'feed' },
-              { value: 'water', label: 'آب', icon: 'water' },
+              { value: 'water', label: t('water'), icon: 'water' },
             ]}
             onChange={v => setType(v as 'feed' | 'water')}
           />
@@ -145,11 +146,11 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
         </Select>
       </Field>
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <Textarea
           value={notes}
           onChange={e => setNotes(e.target.value)}
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           rows={2}
         />
       </Field>
@@ -170,7 +171,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
 
       <BtnRow>
         <Btn variant="primary" onClick={handleSave}>ثبت</Btn>
-        <Btn onClick={onClose}>لغو</Btn>
+        <Btn onClick={onClose}>{t('action_cancel')}</Btn>
       </BtnRow>
     </Modal>
   );

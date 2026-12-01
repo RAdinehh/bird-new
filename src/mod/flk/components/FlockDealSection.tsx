@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -28,8 +29,8 @@ interface Props {
 const DEAL_TYPE_LABEL: Record<string, string> = {
   own: 'مالکیت',
   partnership: 'شراکتی',
-  consignment: 'امانی',
-  rent: 'اجاره‌ای',
+  consignment: t('deal_consignment'),
+  rent: t('deal_rental'),
   barter: 'تهاتر',
 };
 
@@ -139,9 +140,9 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           options={[
             { value: 'own', label: 'مالکیت', icon: 'deal_own' },
             { value: 'partnership', label: 'شراکتی', icon: 'deal_partnership' },
-            { value: 'consignment', label: 'امانی', icon: 'deal_consignment' },
-            { value: 'barter', label: 'تهاتری', icon: 'deal_barter' },
-            { value: 'rent', label: 'اجاره‌ای', icon: 'deal_rental' },
+            { value: 'consignment', label: t('deal_consignment'), icon: 'deal_consignment' },
+            { value: 'barter', label: t('deal_barter'), icon: 'deal_barter' },
+            { value: 'rent', label: t('deal_rental'), icon: 'deal_rental' },
           ]}
           onChange={(newType: string) => {
             const patch: any = { dealType: newType };
@@ -158,7 +159,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           <Field label="شریک" error={showError?.('partnerId')} onTouch={() => markTouched?.('partnerId')} required help={HELP.flk.ownership.partner}>
             <SmartSelect
               value={form.partnerId || ''}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب شریک"
               options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, partnerId: val })}
@@ -179,7 +180,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
         <Field label="امانت‌دهنده" error={showError?.('consignorId')} onTouch={() => markTouched?.('consignorId')} required help={HELP.flk.ownership.consignor}>
           <SmartSelect
               value={form.consignorId || ''}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب امانت‌دهنده"
               options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, consignorId: val })}
@@ -193,7 +194,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             <Field label="طرف تهاتر" error={showError?.('barterPartyId')} onTouch={() => markTouched?.('barterPartyId')} required>
               <SmartSelect
               value={form.barterPartyId || ''}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب طرف تهاتر"
               options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, barterPartyId: val })}
@@ -223,7 +224,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             <Field label="اجاره‌دهنده" error={showError?.('lessorId')} onTouch={() => markTouched?.('lessorId')} required help={HELP.flk.ownership.lessor}>
               <SmartSelect
               value={form.lessorId || ''}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب موجر"
               options={contacts.map((c) => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
               onChange={(val: string) => setForm({ ...form, lessorId: val })}
@@ -307,12 +308,12 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             </button>
           ) : (
             <div style={{ width: '100%', height: 38, background: 'var(--bg)', border: '1px dashed var(--border)', borderRadius: 'var(--r-md)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> حداکثر {maxPayments} پرداخت</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> حداکثر {maxPayments} {t('payment')}</span>
             </div>
           ))}
           {nearLimit && canAddPayment && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', textAlign: 'center' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {paymentCount} از {maxPayments} پرداخت</span> — نزدیک به حداکثر
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {paymentCount} از {maxPayments} {t('payment')}</span> — نزدیک به حداکثر
             </div>
           )}
           {(form.rentPayments || []).length > 0 && (

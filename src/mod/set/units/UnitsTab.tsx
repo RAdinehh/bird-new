@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * UnitsTab.tsx — واحدها و قالب‌بندی (۲ ستونه)
  */
@@ -122,7 +123,7 @@ export default function UnitsTab() {
             value={units.currency}
             onChange={v => update({ currency: v as CurrencyUnit })}
             options={[
-              { v: 'toman', l: 'تومان' },
+              { v: 'toman', l: t('unit_toman') },
               { v: 'rial', l: 'ریال' },
               { v: 'usd', l: 'دلار' },
             ]}
@@ -144,8 +145,8 @@ export default function UnitsTab() {
             onChange={v => update({ weight: v as WeightUnit })}
             options={[
               { v: 'mg', l: 'میلی‌گرم' },
-              { v: 'g', l: 'گرم' },
-              { v: 'kg', l: 'کیلوگرم' },
+              { v: 'g', l: t('unit_gram') },
+              { v: 'kg', l: t('unit_kg') },
               { v: 'ton', l: 'تن' },
             ]}
             preview={fmt.weight(SAMPLE.weight)}
@@ -263,7 +264,7 @@ export default function UnitsTab() {
             preview={fmt.int(SAMPLE.number)}
           />
           <UnitCard
-            icon="calendar" label="تقویم"
+            icon="calendar" label={t('calendar_view')}
             value={units.dateFormat}
             onChange={v => update({ dateFormat: v as DateFormat })}
             options={[

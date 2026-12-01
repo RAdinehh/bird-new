@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/ctc.ts — مخاطبین
  */
@@ -9,7 +10,7 @@ import type { ValidationContext } from '../types';
 
 export function createContactSchema(_ctx: ValidationContext = {}) {
   return z.object({
-    name: requiredStr('نام', 2, 100),
+    name: requiredStr(t('label_name'), 2, 100),
     roles: z.array(z.enum(['customer', 'supplier', 'worker'])).min(1, 'حداقل یک نقش انتخاب کنید'),
     phone: phoneIR('شماره تماس'),
     landline: optionalStr(20),

@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 /**
  * VentilationEditor — تهویه دقیق
  */
@@ -80,7 +81,7 @@ export default function VentilationEditor({ std, def, updateBird }: Props) {
           <option value="tunnel">تونلی</option>
           <option value="cross">عرضی</option>
           <option value="natural">طبیعی</option>
-          <option value="combined">ترکیبی</option>
+          <option value="combined">{t('farm_mixed')}</option>
         </Select>
       </F>
     </>

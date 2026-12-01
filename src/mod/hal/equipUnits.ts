@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * equipUnits.ts — API اصلی واحدها و فرمول‌های تجهیزات
  *
@@ -40,9 +41,9 @@ export const EQUIP_UNITS: Record<string, EquipUnitDef> = {
 /** خروجی امن — اگه زیرنوع ناشناس بود */
 export function getEquipUnit(type: string): EquipUnitDef {
   return EQUIP_UNITS[type] || {
-    primary: { label: 'تعداد', unit: 'عدد', defaultValue: 1 },
-    baseUnit: 'عدد',
+    primary: { label: t('unit_count'), unit: t('unit_pcs'), defaultValue: 1 },
+    baseUnit: t('unit_pcs'),
     calc: (p: number) => p,
-    summaryLabel: 'عدد',
+    summaryLabel: t('unit_pcs'),
   };
 }

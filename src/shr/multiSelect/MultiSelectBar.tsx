@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from '../components/OptionIcon';
 /**
  * MultiSelectBar — نوار شناور پایین صفحه برای Multi-Select
@@ -19,8 +20,8 @@ interface Props<T> {
 
 export default function MultiSelectBar<T>({
   ms,
-  deleteLabel = 'حذف',
-  archiveLabel = 'آرشیو',
+  deleteLabel = t('action_delete'),
+  archiveLabel = t('action_archive'),
 }: Props<T>) {
   const [menuOpen, setMenuOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -264,7 +265,7 @@ export default function MultiSelectBar<T>({
           type="button"
           onClick={ms.exitSelection}
           aria-label="لغو انتخاب"
-          title="لغو"
+          title={t('action_cancel')}
           style={{
             ...iconBtn,
             background: 'transparent',

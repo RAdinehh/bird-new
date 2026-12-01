@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * store.ts — Zustand store ماژول inc (Device, EggEntry, Candling, Hatch)
  */
@@ -358,15 +359,15 @@ export const DEVICE_MODE_LABEL: Record<DeviceMode, string> = {
 };
 
 export const DEVICE_STATUS_LABEL: Record<DeviceStatus, string> = {
-  active: 'فعال', idle: 'خاموش', maintenance: 'تعمیر', broken: 'خراب'
+  active: t('status_active'), idle: 'خاموش', maintenance: 'تعمیر', broken: 'خراب'
 };
 
 export const DEAL_LABEL: Record<DealType, string> = {
   own: 'گله خودم',
   purchase: 'خریداری',
   partnership: 'شراکتی',
-  rent: 'اجاره‌ای',
-  consignment: 'امانی'
+  rent: t('deal_rental'),
+  consignment: t('deal_consignment')
 };
 
 export const ENTRY_STATUS_LABEL: Record<EntryStatus, string> = {

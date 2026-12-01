@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -290,9 +291,9 @@ export default function GroupsPage({ open, onClose }: Props) {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6, paddingTop: 8, borderTop: '1px dashed var(--border)' }}>
-          <Btn size="sm" onClick={() => handleEdit(node)} style={{ flex: 1 }}>ویرایش</Btn>
-          <Btn size="sm" onClick={() => handleArchive(node)} style={{ flex: 1 }}>آرشیو</Btn>
-          <Btn size="sm" onClick={() => handleDelete(node)} style={{ flex: 1, color: 'var(--danger)' }}>حذف</Btn>
+          <Btn size="sm" onClick={() => handleEdit(node)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
+          <Btn size="sm" onClick={() => handleArchive(node)} style={{ flex: 1 }}>{t('action_archive')}</Btn>
+          <Btn size="sm" onClick={() => handleDelete(node)} style={{ flex: 1, color: 'var(--danger)' }}>{t('action_delete')}</Btn>
         </div>
         <GroupKpiRow group={node} onOpen={() => setReportGroupId(node.id)} />
       </div>
@@ -438,14 +439,14 @@ export default function GroupsPage({ open, onClose }: Props) {
           )}
 
 
-          <Field label="توضیحات" hint="چی این گروه رو از بقیه جدا می‌کنه؟">
-            <Textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="توضیحات" rows={2} />
+          <Field label={t('label_description')} hint="چی این گروه رو از بقیه جدا می‌کنه؟">
+            <Textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder={t('label_description')} rows={2} />
           </Field>
 
           {err && <ErrorBox>{err}</ErrorBox>}
           <BtnRow>
-            <Btn variant="primary" onClick={handleSave}>{editingId ? 'ذخیره' : 'ایجاد'}</Btn>
-            <Btn onClick={() => { setShowForm(false); setForm(EMPTY_FORM); setEditingId(null); }}>لغو</Btn>
+            <Btn variant="primary" onClick={handleSave}>{editingId ? t('action_save') : 'ایجاد'}</Btn>
+            <Btn onClick={() => { setShowForm(false); setForm(EMPTY_FORM); setEditingId(null); }}>{t('action_cancel')}</Btn>
           </BtnRow>
         </>
       )}
@@ -466,7 +467,7 @@ export default function GroupsPage({ open, onClose }: Props) {
         <div style={{ flex: 1, display: 'flex', gap: 4 }}>
           <button type="button" onClick={() => fileInputRef.current?.click()} title="Import JSON" aria-label="Import" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /></button>
           <button type="button" onClick={handleExport} disabled={groups.length === 0} title="Export JSON" aria-label="Export" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: groups.length === 0 ? 'not-allowed' : 'pointer', opacity: groups.length === 0 ? 0.4 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} prefer="svg" size={UI_TOKENS.icon.inlineHint} /></button>
-          <button type="button" onClick={() => setComparisonOpen(true)} disabled={groups.length < 2} title="مقایسه" aria-label="مقایسه" style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: groups.length < 2 ? 'not-allowed' : 'pointer', opacity: groups.length < 2 ? 0.4 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'groups')} prefer="svg" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button" onClick={() => setComparisonOpen(true)} disabled={groups.length < 2} title={t('action_compare')} aria-label={t('action_compare')} style={{ flex: 1, height: 40, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--btn-bg)', color: 'var(--muted)', cursor: groups.length < 2 ? 'not-allowed' : 'pointer', opacity: groups.length < 2 ? 0.4 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}><OptionIcon icon={resolveCategoryIconKey('compare', 'groups')} prefer="svg" size={UI_TOKENS.icon.inlineHint} /></button>
         </div>
       </div>
       )}

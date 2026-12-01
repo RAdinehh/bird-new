@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from './OptionIcon';
 import { useState, useEffect } from 'react';
 import { useUI } from '../../cor/store/ui';
@@ -37,7 +38,7 @@ const STEPS = [
   },
   {
     icon: undefined,
-    title: 'ثبت روزانه',
+    title: t('action_daily_log'),
     desc: 'هر روز از بخش «ثبت روزانه» برای پایش دقیق گله‌ها استفاده کنید:\n\n• ثبت دما و رطوبت محیط پرورش\n• ثبت مقدار دان و آب مصرفی\n• ثبت تلفات همراه با علت آن\n• ثبت واکسن، دارو و داروگیاهی\n• ثبت وزن‌کشی و یادداشت‌های روزانه',
     accent: 'warn'
   },

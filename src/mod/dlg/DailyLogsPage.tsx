@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * DailyLogsPage — ثبت روزانه (carousel tabs مثل hal)
  */
@@ -175,7 +176,7 @@ export default function DailyLogsPage() {
   const tabs: { id: TabId; label: string }[] = [
     { id: 'today', label: 'امروز' },
     { id: 'history', label: 'تاریخچه' },
-    ...(archivedLogs.length > 0 ? [{ id: 'archive' as TabId, label: 'آرشیو' }] : []),
+    ...(archivedLogs.length > 0 ? [{ id: 'archive' as TabId, label: t('action_archive') }] : []),
     { id: 'aggregate', label: 'جمع‌بندی' },
   ];
 

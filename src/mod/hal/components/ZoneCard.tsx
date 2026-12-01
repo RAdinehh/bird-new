@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ZoneCard — کارت بخش (استخراج‌شده از ZonesPage طبق FOUNDATION ۳.۳)
@@ -42,7 +43,7 @@ export default function ZoneCard({
       subtitle=""
       isOpen={isOpen}
       onToggle={onToggle}
-      badge={z.capacity ? <Tag tone="purple">{fmt.count(z.capacity)} پرنده</Tag> : undefined}
+      badge={z.capacity ? <Tag tone="purple">{fmt.count(z.capacity)} {t('bird')}</Tag> : undefined}
       stats={<>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall" size={15} /> سالن: {hall ? <b><EntityLink type="hall" id={hall.id} label={hall.name} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
         {z.capacity && <span>ظرفیت: <b style={{ color: 'var(--text)' }}>{fmt.count(z.capacity)}</b></span>}
@@ -50,7 +51,7 @@ export default function ZoneCard({
     >
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات بخش</div>
  <RowGrid>
- <Row l="سالن"v={hall ? <EntityLink type="hall"id={hall.id} label={hall.name} />: '—'} />
+ <Row l={t('hall')}v={hall ? <EntityLink type="hall"id={hall.id} label={hall.name} />: '—'} />
  <Row l="ظرفیت"v={z.capacity ? `${fmt.count(z.capacity)} پرنده`: '—'} />
  </RowGrid>
  {flocks.length >0 && (
@@ -64,7 +65,7 @@ export default function ZoneCard({
  <span style={{ fontWeight: 600 }}>
  <EntityLink type="flock"id={fl.id} label={fl.name} />
  </span>
- <span style={{ color: 'var(--muted)'}}>{fmt.count(fl.currentCount || fl.initialCount || 0)} پرنده</span>
+ <span style={{ color: 'var(--muted)'}}>{fmt.count(fl.currentCount || fl.initialCount || 0)} {t('bird')}</span>
  </div>
  ))}
  </div>
@@ -72,7 +73,7 @@ export default function ZoneCard({
  )}
  {z.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{z.notes}</div>

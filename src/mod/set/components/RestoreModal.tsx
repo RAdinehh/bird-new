@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * RestoreModal — مودال بازیابی پشتیبان
  */
@@ -27,7 +28,7 @@ export default function RestoreModal({ open, onClose, preview, previewTotalRecor
         footer={
           <BtnRow>
             <Btn variant="primary" onClick={onConfirm}>بازیابی کن</Btn>
-            <Btn onClick={() => { onClose() }}>لغو</Btn>
+            <Btn onClick={() => { onClose() }}>{t('action_cancel')}</Btn>
           </BtnRow>
         }
       >
@@ -53,7 +54,7 @@ export default function RestoreModal({ open, onClose, preview, previewTotalRecor
                 <div style={{ fontWeight: 700 }}>{fmt.code(preview.schemaVersion)}</div>
               </div>
               <div>
-                <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>تاریخ</div>
+                <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>{t('label_date')}</div>
                 <div style={{ fontWeight: 700 }}>{preview.exportedAt.slice(0, 10)}</div>
               </div>
               <div>

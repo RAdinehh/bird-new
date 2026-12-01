@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/tra.tsx */
 import { getGlobalFormat } from '../../units/useFormat';
 
@@ -27,7 +28,7 @@ export function getTraDealsConfig(ctx: {
       },
       // ═══ ۲. وضعیت ═══
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'open', label: 'باز' },
@@ -48,12 +49,12 @@ export function getTraDealsConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: Deal, b: Deal) => (a.date || '').localeCompare(b.date || ''),
       },
       {
-        key: 'value', label: 'مبلغ', icon: <IconDollar size={18} />,
+        key: 'value', label: t('amount_money'), icon: <IconDollar size={18} />,
         hint: 'ارزش معامله',
         compare: (a: Deal, b: Deal) => (a.value || 0) - (b.value || 0),
       },
@@ -172,15 +173,15 @@ export function getTraInvoicesConfig(ctx: {
         key: 'type', label: 'نوع فاکتور', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'purchase', label: 'خرید' },
-          { value: 'sale', label: 'فروش' },
+          { value: 'purchase', label: t('purchase') },
+          { value: 'sale', label: t('sale') },
         ],
         getValue: (i: Invoice) => i.type || '',
         multi: true,
       },
       // ═══ ۲. دسته ═══
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: ctx.categories.map(([v, l]) => ({ value: v, label: l })),
         getValue: (i: Invoice) => i.category || '',
@@ -237,7 +238,7 @@ export function getTraInvoicesConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: Invoice, b: Invoice) => (a.date || '').localeCompare(b.date || ''),
       },
@@ -264,14 +265,14 @@ export function getTraInvoicesConfig(ctx: {
         getLabel: (key: string) => ctx.partyNames[key] || 'بدون طرف حساب',
       },
       {
-        key: 'date', label: 'تاریخ',
+        key: 'date', label: t('label_date'),
         getKey: (i: Invoice) => i.date || 'unknown',
         getLabel: (key: string) => getGlobalFormat().code(key),
       },
       {
         key: 'category', label: 'دسته کالا',
         getKey: (i: Invoice) => i.category || 'unknown',
-        getLabel: (key: string) => ctx.categories.find(([v]) => v === key)?.[1] || 'نامشخص',
+        getLabel: (key: string) => ctx.categories.find(([v]) => v === key)?.[1] || t('status_unknown'),
       },
       {
         key: 'workflow', label: 'وضعیت پرداخت',

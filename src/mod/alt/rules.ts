@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useAlt, type AlertLevel, type AlertCategory } from './store';
 import { useWhs, stockWarning, expiryWarning, daysToExpiry } from '../whs/store';
@@ -161,7 +162,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'payment',
         title: 'یادآور پیگیری',
-        message: 'فاکتور ' + (inv.number || '—') + ' — امروز موعد یادآوری است',
+        message: t('invoice') + (inv.number || '—') + ' — امروز موعد یادآوری است',
         source: 'tra',
         sourceId: inv.id + ':reminder-today',
         date: today(), notes: ''
@@ -175,7 +176,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'critical',
         category: 'payment',
         title: 'قول پرداخت رد شده',
-        message: 'فاکتور ' + (inv.number || '—') + ' — طرف حساب به قول خود عمل نکرده',
+        message: t('invoice') + (inv.number || '—') + ' — طرف حساب به قول خود عمل نکرده',
         source: 'tra',
         sourceId: inv.id + ':promise-broken',
         date: today(), notes: ''
@@ -188,7 +189,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'payment',
         title: 'تعویق مکرر',
-        message: 'فاکتور ' + (inv.number || '—') + ' — ' + getGlobalFormat().num(inv.deferrals.length) + ' بار تعویق شده است',
+        message: t('invoice') + (inv.number || '—') + ' — ' + getGlobalFormat().num(inv.deferrals.length) + ' بار تعویق شده است',
         source: 'tra',
         sourceId: inv.id + ':frequent-deferrals',
         date: today(), notes: ''
@@ -202,7 +203,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'critical',
         category: 'payment',
         title: 'چک برگشتی',
-        message: 'فاکتور ' + (inv.number || '—') + ' — ' + getGlobalFormat().num(_bouncedChecks.length) + ' چک برگشتی',
+        message: t('invoice') + (inv.number || '—') + ' — ' + getGlobalFormat().num(_bouncedChecks.length) + ' چک برگشتی',
         source: 'tra',
         sourceId: inv.id + ':bounced-check',
         date: today(), notes: ''
@@ -216,7 +217,7 @@ export function detectAllAlerts(): RuleAlert[] {
           level: 'critical',
           category: 'payment',
           title: 'طلب معوق ' + getGlobalFormat().num(days) + ' روزه',
-          message: 'فاکتور ' + (inv.number || '—') + ' — مانده ' + getGlobalFormat().money(rem) + ' ت',
+          message: t('invoice') + (inv.number || '—') + ' — مانده ' + getGlobalFormat().money(rem) + ' ت',
           source: 'tra',
           sourceId: inv.id + ':overdue-receivable',
           date: today(), notes: ''
@@ -239,7 +240,7 @@ export function detectAllAlerts(): RuleAlert[] {
           level: 'critical',
           category: 'payment',
           title: 'بدهی معوق ' + getGlobalFormat().num(days) + ' روزه',
-          message: 'فاکتور ' + (inv.number || '—') + ' — مانده ' + getGlobalFormat().money(rem) + ' ت',
+          message: t('invoice') + (inv.number || '—') + ' — مانده ' + getGlobalFormat().money(rem) + ' ت',
           source: 'tra',
           sourceId: inv.id + ':overdue-payable',
           date: today(), notes: ''
@@ -362,7 +363,7 @@ export function detectAllAlerts(): RuleAlert[] {
       alerts.push({
         level: 'critical',
         category: 'mortality',
-        title: 'تلفات بالا در ' + (flock?.name || 'گله'),
+        title: 'تلفات بالا در ' + (flock?.name || t('flock')),
         message: getGlobalFormat().num(deaths) + ' مورد در ' + getGlobalFormat().date(log.date) + ' (' + getGlobalFormat().num(mortality) + ' در هزار، حداکثر ' + getGlobalFormat().num(maxMortalityPerThousand) + ')',
         source: 'dlg',
         sourceId: log.id + ':high-mortality',
@@ -403,7 +404,7 @@ export function detectAllAlerts(): RuleAlert[] {
           level: 'critical',
           category: 'temp',
           title: 'دمای بحرانی: ' + getGlobalFormat().num(log.temperature) + '°C',
-          message: 'در ' + (flock?.name || 'گله') + ' — محدوده: ' + getGlobalFormat().num(criticalLow) + '-' + getGlobalFormat().num(criticalHigh) + '°C — تاریخ ' + getGlobalFormat().date(log.date),
+          message: 'در ' + (flock?.name || t('flock')) + ' — محدوده: ' + getGlobalFormat().num(criticalLow) + '-' + getGlobalFormat().num(criticalHigh) + '°C — تاریخ ' + getGlobalFormat().date(log.date),
           source: 'dlg',
           sourceId: log.id + ':temp-critical',
           date: log.date, notes: ''
@@ -426,7 +427,7 @@ export function detectAllAlerts(): RuleAlert[] {
             level: 'important',
             category: 'humidity',
             title: 'رطوبت خارج بازه: ' + getGlobalFormat().num(log.humidity) + '٪',
-            message: 'در ' + (flock?.name || 'گله') + ' — محدوده: ' + getGlobalFormat().num(humMin) + '-' + getGlobalFormat().num(humMax) + '٪ — تاریخ ' + getGlobalFormat().date(log.date),
+            message: 'در ' + (flock?.name || t('flock')) + ' — محدوده: ' + getGlobalFormat().num(humMin) + '-' + getGlobalFormat().num(humMax) + '٪ — تاریخ ' + getGlobalFormat().date(log.date),
             source: 'dlg',
             sourceId: log.id + ':humidity',
             date: log.date, notes: ''
@@ -441,7 +442,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'ventilation',
         title: 'تهویه ضعیف',
-        message: 'در ' + (flock?.name || 'گله') + ' — بررسی فن‌ها و دریچه‌ها — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — بررسی فن‌ها و دریچه‌ها — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':ventilation-low',
         date: log.date, notes: ''
@@ -454,7 +455,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'litter',
         title: 'بستر مرطوب',
-        message: 'در ' + (flock?.name || 'گله') + ' — خطر آمونیاک و بیماری — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — خطر آمونیاک و بیماری — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':litter-wet',
         date: log.date, notes: ''
@@ -464,7 +465,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'info',
         category: 'litter',
         title: 'بستر کلوخه',
-        message: 'در ' + (flock?.name || 'گله') + ' — نیاز به زیر و رو کردن — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — نیاز به زیر و رو کردن — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':litter-clumped',
         date: log.date, notes: ''
@@ -477,7 +478,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'behavior',
         title: 'پرنده‌های بی‌حال',
-        message: 'در ' + (flock?.name || 'گله') + ' — احتمال بیماری — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — احتمال بیماری — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':behavior-lethargic',
         date: log.date, notes: ''
@@ -490,7 +491,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'behavior',
         title: 'سرفه — بیماری تنفسی محتمل',
-        message: 'در ' + (flock?.name || 'گله') + ' — بررسی فوری — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — بررسی فوری — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':sound-cough',
         date: log.date, notes: ''
@@ -503,7 +504,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'behavior',
         title: 'عطسه — بیماری تنفسی محتمل',
-        message: 'در ' + (flock?.name || 'گله') + ' — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':sound-sneeze',
         date: log.date, notes: ''
@@ -516,7 +517,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'important',
         category: 'behavior',
         title: 'توزیع گوشه‌گیر',
-        message: 'در ' + (flock?.name || 'گله') + ' — احتمال سرما یا استرس — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — احتمال سرما یا استرس — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':distribution-cornered',
         date: log.date, notes: ''
@@ -533,7 +534,7 @@ export function detectAllAlerts(): RuleAlert[] {
             level: 'important',
             category: 'water',
             title: 'نسبت آب/دان بالا: ' + getGlobalFormat().num(ratio),
-            message: 'در ' + (flock?.name || 'گله') + ' — احتمال بیماری یا گرما — تاریخ ' + getGlobalFormat().date(log.date),
+            message: 'در ' + (flock?.name || t('flock')) + ' — احتمال بیماری یا گرما — تاریخ ' + getGlobalFormat().date(log.date),
             source: 'dlg',
             sourceId: log.id + ':water-ratio-high',
             date: log.date, notes: ''
@@ -543,7 +544,7 @@ export function detectAllAlerts(): RuleAlert[] {
             level: 'info',
             category: 'water',
             title: 'نسبت آب/دان پایین: ' + getGlobalFormat().num(ratio),
-            message: 'در ' + (flock?.name || 'گله') + ' — بررسی آبخوری — تاریخ ' + getGlobalFormat().date(log.date),
+            message: 'در ' + (flock?.name || t('flock')) + ' — بررسی آبخوری — تاریخ ' + getGlobalFormat().date(log.date),
             source: 'dlg',
             sourceId: log.id + ':water-ratio-low',
             date: log.date, notes: ''
@@ -558,7 +559,7 @@ export function detectAllAlerts(): RuleAlert[] {
         level: 'info',
         category: 'feed',
         title: 'دان مصرف محاسبه نشد',
-        message: 'در ' + (flock?.name || 'گله') + ' — ' + getGlobalFormat().num(log.feedDelivered) + ' kg داده شد ولی مصرف صفر — تاریخ ' + getGlobalFormat().date(log.date),
+        message: 'در ' + (flock?.name || t('flock')) + ' — ' + getGlobalFormat().num(log.feedDelivered) + ' kg داده شد ولی مصرف صفر — تاریخ ' + getGlobalFormat().date(log.date),
         source: 'dlg',
         sourceId: log.id + ':feed-no-consumed',
         date: log.date, notes: ''
@@ -584,7 +585,7 @@ export function detectAllAlerts(): RuleAlert[] {
       alerts.push({
         level: 'important',
         category: 'reproduction',
-        title: 'افت تخم‌گذاری در ' + (flock?.name || 'گله'),
+        title: 'افت تخم‌گذاری در ' + (flock?.name || t('flock')),
         message: 'نرخ: ' + getGlobalFormat().num(rate) + '٪ در ' + getGlobalFormat().date(p.date),
         source: 'egg',
         sourceId: p.id + ':low-rate',

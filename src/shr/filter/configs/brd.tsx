@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/brd.tsx */
 import { IconActivity, IconTag, IconChart, IconClock, IconUser } from '../../icons';
 import type { Breed, Bird } from '../../../mod/brd/store';
@@ -7,7 +8,7 @@ export function getBrdBreedsConfig(ctx: { birds: Bird[] }): FilterConfig<Breed> 
   return {
     filterDefs: [
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birds.map(b => ({ value: b.id, label: b.name })),
         getValue: (br: Breed) => br.birdId || '',
@@ -51,7 +52,7 @@ export function getBrdBirdsConfig(ctx: { breeds: Breed[] }): FilterConfig<Bird> 
   return {
     filterDefs: [
       {
-        key: 'hasBreeds', label: 'نژاد', kind: 'enum',
+        key: 'hasBreeds', label: t('breed'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },
@@ -62,7 +63,7 @@ export function getBrdBirdsConfig(ctx: { breeds: Breed[] }): FilterConfig<Bird> 
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Bird, b: Bird) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },

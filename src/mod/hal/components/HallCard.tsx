@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HallCard — کارت نمایش یک سالن (با محاسبات هوشمند)
@@ -94,12 +95,12 @@ export default function HallCard(props: HallCardProps) {
   const flockStandard = flockBreedId ? breedStd.byBreedId(flockBreedId) : null;
 
   const handleDelete = async () => {
-    const ok = await showConfirmAsync('تأیید حذف', 'این سالن حذف شود؟', { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), 'این سالن حذف شود؟', { danger: true });
     if (!ok) return;
     onUndo(h);
     onDelete(h.id);
     logAction('delete', 'hal', 'حذف از سالن‌ها');
-    toastMsg.deleted('سالن');
+    toastMsg.deleted(t('hall'));
   };
 
   return (
@@ -112,18 +113,18 @@ export default function HallCard(props: HallCardProps) {
           const st = h.status || (hallFlocks.length > 0 ? 'active' : 'empty');
           type Tone = 'green' | 'gray' | 'blue' | 'warn' | 'red' | 'purple' | 'accent' | 'dim' | 'amber' | 'info' | 'danger';
           const map: Record<string, { icon: string; label: string; tone: Tone }> = {
-            active:     { icon: 'stock',      label: 'فعال',      tone: 'green' },
+            active:     { icon: 'stock',      label: t('status_active'),      tone: 'green' },
             empty:      { icon: 'hall', label: 'خالی',      tone: 'gray' },
             sanitizing: { icon: 'cleaning', label: 'ضدعفونی',   tone: 'blue' },
             maintenance:{ icon: 'hand_tools', label: 'تعمیر',     tone: 'warn' },
-            inactive:   { icon: 'archive_box',label: 'غیرفعال',   tone: 'red' },
+            inactive:   { icon: 'archive_box',label: t('status_inactive'),   tone: 'red' },
           };
           const it = map[st];
           if (!it) return null;
           return <Tag tone={it.tone}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} /><span>{it.label}</span></span></Tag>;
         })()}
         {zoneCount > 0 ? <Tag tone="blue">{fmt.int(zoneCount)} بخش</Tag> : null}
-        {hallFlocks.length > 0 ? <Tag tone="green">{fmt.int(hallFlocks.length)} گله</Tag> : null}
+        {hallFlocks.length > 0 ? <Tag tone="green">{fmt.int(hallFlocks.length)} {t('flock')}</Tag> : null}
       </>}
       stats={<>
         {area > 0 && <span>مساحت: <b style={{ color: 'var(--text)' }}>{fmt.num(area)} م²</b></span>}
@@ -146,8 +147,8 @@ export default function HallCard(props: HallCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>هویت</div>
  <RowGrid>
- {h.birdId && <Row l="پرنده"v={<EntityLink type="bird"id={h.birdId} label={birdNames?.get(h.birdId) || '—'} />} />}
- {h.breedId && <Row l="نژاد"v={<EntityLink type="breed"id={h.breedId} label={breedNames?.get(h.breedId) || '—'} badge badgeBg="var(--purple-soft)"/>} />}
+ {h.birdId && <Row l={t('bird')}v={<EntityLink type="bird"id={h.birdId} label={birdNames?.get(h.birdId) || '—'} />} />}
+ {h.breedId && <Row l={t('breed')}v={<EntityLink type="breed"id={h.breedId} label={breedNames?.get(h.breedId) || '—'} badge badgeBg="var(--purple-soft)"/>} />}
  {h.responsibleId && <Row l="مسئول"v={<EntityLink type="party"id={h.responsibleId} label={workerNames?.get(h.responsibleId) || '—'} />} />}
  {h.responsibleId && <div />}
  </RowGrid>
@@ -219,7 +220,7 @@ export default function HallCard(props: HallCardProps) {
 
  {h.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{h.notes}</div>
  </>
  )}

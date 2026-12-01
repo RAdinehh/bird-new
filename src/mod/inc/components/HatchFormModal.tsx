@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -73,7 +74,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
           >
             ذخیره ({fmt.count(editingId ? 1 : selectedIds.size)})
           </Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -92,7 +93,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
               const dev = devicesById[e.deviceId];
               return {
                 value: e.id,
-                label: (bird?.name || '—') + ' • ' + fmt.count(e.count || 0) + ' تخم',
+                label: (bird?.name || '—') + ' • ' + fmt.count(e.count || 0) + t('egg'),
                 subtitle: fmt.date(e.entryDate) + ' • ' + (dev?.name || ''),
                 icon: 'fertile_egg',
               };
@@ -168,7 +169,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
         <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
         {' '}تاریخ هچ
       </SectionTitle>
-      <Field label="تاریخ" required>
+      <Field label={t('label_date')} required>
         <DatePicker value={formDate} onChange={v => setFormDate(v)} placeholder="انتخاب تاریخ" autoToday />
       </Field>
 
@@ -205,26 +206,26 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
     <>
       <Grid2>
         <Field label="جوجه هچ‌شده" required>
-          <NumField value={d.hatched} onChange={ev => update({ hatched: ev.target.value })} min={0} unit="عدد" />
+          <NumField value={d.hatched} onChange={ev => update({ hatched: ev.target.value })} min={0} unit={t('unit_pcs')} />
         </Field>
         <Field label="هچ‌نشده">
-          <NumField value={d.unhatched} onChange={ev => update({ unhatched: ev.target.value })} min={0} unit="عدد" />
+          <NumField value={d.unhatched} onChange={ev => update({ unhatched: ev.target.value })} min={0} unit={t('unit_pcs')} />
         </Field>
       </Grid2>
       <Grid2>
         <Field label="مرده در پوسته">
-          <NumField value={d.deadInShell} onChange={ev => update({ deadInShell: ev.target.value })} min={0} unit="عدد" />
+          <NumField value={d.deadInShell} onChange={ev => update({ deadInShell: ev.target.value })} min={0} unit={t('unit_pcs')} />
         </Field>
         <Field label="نوک‌زده">
-          <NumField value={d.pipped} onChange={ev => update({ pipped: ev.target.value })} min={0} unit="عدد" />
+          <NumField value={d.pipped} onChange={ev => update({ pipped: ev.target.value })} min={0} unit={t('unit_pcs')} />
         </Field>
       </Grid2>
       <Grid2>
-        <Field label="سایر">
-          <NumField value={d.other} onChange={ev => update({ other: ev.target.value })} min={0} unit="عدد" />
+        <Field label={t('label_other')}>
+          <NumField value={d.other} onChange={ev => update({ other: ev.target.value })} min={0} unit={t('unit_pcs')} />
         </Field>
         <Field label="وزن متوسط">
-          <NumField value={d.avgWeight} onChange={ev => update({ avgWeight: ev.target.value })} min={0} unit="گرم" />
+          <NumField value={d.avgWeight} onChange={ev => update({ avgWeight: ev.target.value })} min={0} unit={t('unit_gram')} />
         </Field>
       </Grid2>
 
@@ -246,10 +247,10 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           </div>
           <Grid2>
             <Field label="درجه A">
-              <NumField value={d.gradeA} onChange={ev => update({ gradeA: ev.target.value })} max={hatchedNum - gB} min={0} unit="عدد" />
+              <NumField value={d.gradeA} onChange={ev => update({ gradeA: ev.target.value })} max={hatchedNum - gB} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="درجه B">
-              <NumField value={d.gradeB} onChange={ev => update({ gradeB: ev.target.value })} max={hatchedNum - gA} min={0} unit="عدد" />
+              <NumField value={d.gradeB} onChange={ev => update({ gradeB: ev.target.value })} max={hatchedNum - gA} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
           <StatusBar
@@ -261,18 +262,18 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           <SectionHeader icon="scale" title="جنسیت و وزن" />
           <Grid2>
             <Field label="♂ نر">
-              <NumField value={d.maleCount} onChange={ev => update({ maleCount: ev.target.value })} max={hatchedNum - f_ - u} min={0} unit="عدد" />
+              <NumField value={d.maleCount} onChange={ev => update({ maleCount: ev.target.value })} max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="♀ ماده">
-              <NumField value={d.femaleCount} onChange={ev => update({ femaleCount: ev.target.value })} max={hatchedNum - m - u} min={0} unit="عدد" />
+              <NumField value={d.femaleCount} onChange={ev => update({ femaleCount: ev.target.value })} max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
           <Grid2>
             <Field label="? نامعلوم">
-              <NumField value={d.unknownCount} onChange={ev => update({ unknownCount: ev.target.value })} max={hatchedNum - m - f_} min={0} unit="عدد" />
+              <NumField value={d.unknownCount} onChange={ev => update({ unknownCount: ev.target.value })} max={hatchedNum - m - f_} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="وزن متوسط" hint="۲۰-۶۰ گرم">
-              <NumField value={d.avgWeight} onChange={ev => update({ avgWeight: ev.target.value })} min={0} max={60} unit="گرم" />
+              <NumField value={d.avgWeight} onChange={ev => update({ avgWeight: ev.target.value })} min={0} max={60} unit={t('unit_gram')} />
             </Field>
           </Grid2>
           <StatusBar
@@ -283,8 +284,8 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
         </>
       )}
 
-      <Field label="یادداشت">
-        <Textarea value={d.notes || ''} onChange={ev => update({ notes: ev.target.value })} placeholder="توضیحات" />
+      <Field label={t('label_notes')}>
+        <Textarea value={d.notes || ''} onChange={ev => update({ notes: ev.target.value })} placeholder={t('label_description')} />
       </Field>
     </>
   );

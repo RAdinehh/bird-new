@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 import { getGlobalFormat } from '../../units/useFormat';
 import { NumField } from './Input';
 import { Select } from './Select';
@@ -36,7 +37,7 @@ export function QuantityUnitInput({ value, onChange, unit, onUnitChange, options
     return (
       <>
         <div style={{ minWidth: 0, gridColumn: options.length === 1 ? 'span 2' : undefined }}>
-          <Field label={label || "مقدار"} error={error} onTouch={onTouch}>
+          <Field label={label || t('label_amount')} error={error} onTouch={onTouch}>
             <NumField
               placeholder={placeholder || '۰'}
               value={value}
@@ -48,7 +49,7 @@ export function QuantityUnitInput({ value, onChange, unit, onUnitChange, options
         </div>
         {options.length > 1 && (
           <div style={{ minWidth: 0 }}>
-            <Field label="واحد">
+            <Field label={t('label_unit')}>
               <Select value={unit} onChange={e => onUnitChange(e.target.value)}>
                 {options.map(o => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -81,7 +82,7 @@ export function QuantityUnitInput({ value, onChange, unit, onUnitChange, options
         </div>
         {options.length > 1 && (
           <div style={{ flex: 1, minWidth: 0 }}>
-            <Field label="واحد">
+            <Field label={t('label_unit')}>
               <Select value={unit} onChange={e => onUnitChange(e.target.value)}>
                 {options.map(o => (
                   <option key={o.value} value={o.value}>{o.label}</option>

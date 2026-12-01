@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SexingModal — تفکیک جنسیت گله (اولین یا بازشماری)
@@ -175,7 +176,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
           <HelpIcon text={HELP.flk.sexing} />
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-          تعداد زنده: <b style={{ color: 'var(--text)' }}>{fmt.count(currentCount)}</b> پرنده
+          تعداد زنده: <b style={{ color: 'var(--text)' }}>{fmt.count(currentCount)}</b> {t('bird')}
         </div>
       </div>
 
@@ -185,7 +186,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
             value={maleStr}
             onChange={e => setMaleStr(e.target.value)}
             placeholder="۰"
-            unit="پرنده"
+            unit={t('bird')}
           />
         </Field>
         <Field label="تعداد ماده" required>
@@ -193,7 +194,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
             value={femaleStr}
             onChange={e => setFemaleStr(e.target.value)}
             placeholder="۰"
-            unit="پرنده"
+            unit={t('bird')}
           />
         </Field>
       </Grid2>
@@ -204,7 +205,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
             value={unknownStr}
             onChange={e => setUnknownStr(e.target.value)}
             placeholder="۰"
-            unit="پرنده"
+            unit={t('bird')}
           />
         </Field>
         <Field label="جمع کل">
@@ -238,11 +239,11 @@ export default function SexingModal({ open, onClose, flock }: Props) {
         </div>
       ) : isIncomplete && autoFillField ? (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--info)', marginBottom: 8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {autoFillField === 'male' ? 'نر' : autoFillField === 'female' ? 'ماده' : 'نامشخص'} = {fmt.count(autoFillValue)} (خودکار — وارد کنید)
+          {autoFillField === 'male' ? 'نر' : autoFillField === 'female' ? 'ماده' : t('status_unknown')} = {fmt.count(autoFillValue)} (خودکار — وارد کنید)
         </div>
       ) : mismatch ? (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', marginBottom: 8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {fmt.count(Math.abs(diff))} پرنده {diff > 0 ? 'بیشتر' : 'کمتر'} از موجودی ({fmt.count(currentCount)})
+          {fmt.count(Math.abs(diff))} {t('bird')} {diff > 0 ? 'بیشتر' : 'کمتر'} از موجودی ({fmt.count(currentCount)})
         </div>
       ) : null}
 
@@ -250,8 +251,8 @@ export default function SexingModal({ open, onClose, flock }: Props) {
         <DatePicker value={date} onChange={setDate} />
       </Field>
 
-      <Field label="یادداشت">
-        <Input value={note} onChange={e => setNote(e.target.value)} placeholder="توضیحات" />
+      <Field label={t('label_notes')}>
+        <Input value={note} onChange={e => setNote(e.target.value)} placeholder={t('label_description')} />
       </Field>
 
       <div style={{

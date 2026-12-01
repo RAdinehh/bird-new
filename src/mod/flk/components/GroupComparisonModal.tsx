@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -50,7 +51,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
 
   const rows: KpiRow[] = [
     {
-      label: 'گله',
+      label: t('flock'),
       values: kpis.map(({ kpi }) => ({ display: fmt.count(kpi.flockCount), raw: kpi.flockCount })),
     },
     {
@@ -58,7 +59,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
       values: kpis.map(({ kpi }) => ({ display: fmt.count(kpi.totalCurrent), raw: kpi.totalCurrent })),
     },
     {
-      label: 'تلفات',
+      label: t('mortality'),
       values: kpis.map(({ kpi }) => ({
         display: fmt.count(kpi.totalDeaths) + ' (' + fmt.num(kpi.mortalityRate) + '٪)',
         raw: kpi.mortalityRate,
@@ -70,7 +71,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
       values: kpis.map(({ kpi }) => ({ display: fmtMoney(kpi.totalCost), raw: kpi.totalCost })),
     },
     {
-      label: 'فروش',
+      label: t('sale'),
       values: kpis.map(({ kpi }) => ({ display: fmtMoney(kpi.totalRevenue), raw: kpi.totalRevenue, better: 'high' })),
     },
     {
@@ -180,7 +181,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
       )}
 
       <BtnRow>
-        <Btn variant="primary" onClick={onClose}>بستن</Btn>
+        <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>
       </BtnRow>
     </Modal>
   );

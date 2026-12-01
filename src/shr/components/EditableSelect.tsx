@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import EmojiPicker from './EmojiPicker';
 /**
  * EditableSelect.tsx — انتخاب‌گر با قابلیت افزودن/ویرایش/حذف
@@ -174,7 +175,7 @@ export default function EditableSelect({
           </>
         ) : (
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {placeholder || '— انتخاب —'}
+            {placeholder || t('label_select_placeholder')}
           </span>
         )}
       </span>
@@ -259,7 +260,7 @@ export default function EditableSelect({
 
   const renderActions = (c: CustomOption) => (
     <>
-      <button type="button" aria-label="حذف" title="حذف"
+      <button type="button" aria-label={t('action_delete')} title={t('action_delete')}
         onClick={(e) => removeItem(e, c.id, c.name)}
         style={{
           width: 34, height: 34, borderRadius: 10,
@@ -273,7 +274,7 @@ export default function EditableSelect({
       >
         <Trash2 size={17} strokeWidth={2.2} />
       </button>
-      <button type="button" aria-label="ویرایش" title="ویرایش"
+      <button type="button" aria-label={t('action_edit')} title={t('action_edit')}
         onClick={(e) => { e.stopPropagation(); openEdit(c.id); }}
         style={{
           width: 34, height: 34, borderRadius: 10,
@@ -309,9 +310,9 @@ export default function EditableSelect({
   // ═══ Form view ═══
   const formView = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <Field label="نام">
+      <Field label={t('label_name')}>
         <Input
-          placeholder="نام"
+          placeholder={t('label_name')}
           value={formName}
           onChange={e => setFormName(e.target.value)}
         />
@@ -363,8 +364,8 @@ export default function EditableSelect({
         }
         footer={view === 'form' ? (
           <>
-            <Btn variant="primary" onClick={saveItem} disabled={!formName.trim()} style={{ flex: 1 }}>ذخیره</Btn>
-            <Btn onClick={backToList} style={{ flex: 1 }}>لغو</Btn>
+            <Btn variant="primary" onClick={saveItem} disabled={!formName.trim()} style={{ flex: 1 }}>{t('action_save')}</Btn>
+            <Btn onClick={backToList} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
           </>
         ) : undefined}
       >

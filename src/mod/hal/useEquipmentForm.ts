@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * useEquipmentForm — state و logic فرم تجهیزات
  */
@@ -120,7 +121,7 @@ export function useEquipmentForm() {
   const saveAndNext = (addEquip: (e: Omit<Equipment, 'id' | 'createdAt' | 'updatedAt'>) => string) => {
     if (!form.name.trim()) { setErr('نام تجهیز را وارد کنید'); return; }
     addEquip(buildPayload());
-    toastMsg.added(form.name || 'تجهیز');
+    toastMsg.added(form.name || t('equipment_item'));
     setForm((f) => ({
       ...f,
       id: '', name: '', count: '', unitPrice: '', purchasedAt: '',

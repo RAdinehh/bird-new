@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * BirdNameField.tsx — انتخاب پرنده (گونه) با Bottom Sheet
  *
@@ -40,7 +41,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
   // signal از parent
   useEffect(() => {
     if (openManageSignal && openManageSignal > 0) {
-      setNotFound(value || 'پرنده');
+      setNotFound(value || t('bird'));
     }
   }, [openManageSignal, value]);
 
@@ -112,7 +113,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
               setNotFound(null);
               navigate(getMasterPath('species'));
             }}>رفتن به تنظیمات</Btn>
-            <Btn onClick={() => setNotFound(null)}>بستن</Btn>
+            <Btn onClick={() => setNotFound(null)}>{t('action_close')}</Btn>
           </BtnRow>
         }
       >
@@ -132,7 +133,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
         onSubmit={handleCustomText}
         hideCustom
         options={options}
-        placeholder="نام"
+        placeholder={t('label_name')}
         title="انتخاب پرنده"
         error={error}
         hideInternalError

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { findFlockPurchaseInvoice } from '../../tra/invoiceLinks';
 import { formatInvoiceNumber } from '../../tra/calc';
@@ -69,7 +70,7 @@ const GROUP_PRIORITY: Record<FlockGroupType, number> = {
 
 const DEAL_BADGE: Record<string, { label: string; emoji: string }> = {
   partnership: { label: 'شراکتی', emoji: 'deal_partnership' },
-  consignment: { label: 'امانی', emoji: 'deal_consignment' },
+  consignment: { label: t('deal_consignment'), emoji: 'deal_consignment' },
   rent: { label: 'اجاره', emoji: 'deal_rental' },
 };
 
@@ -206,7 +207,7 @@ export default function FlockCard(props: FlockCardProps) {
   }
 
   if (isArchived) {
-    allBadges.push({ key: 'archived', node: <Tag tone="gray">آرشیو</Tag> });
+    allBadges.push({ key: 'archived', node: <Tag tone="gray">{t('action_archive')}</Tag> });
   } else {
     allBadges.push({
       key: 'lifecycle',
@@ -281,7 +282,7 @@ export default function FlockCard(props: FlockCardProps) {
       onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${f.name}»`} />}
       stats={<>
-        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} روز</b></span>}
+        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} {t('unit_day')}</b></span>}
         {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
         {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }} title="در دست طرف"><OptionIcon icon="deal_consignment" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(consignmentCount)}</b></span>}
         {f.initialCount != null && f.currentCount != null && (() => {
@@ -300,7 +301,7 @@ export default function FlockCard(props: FlockCardProps) {
                 </span>
               )}
               {deaths > 0 && (
-                <span style={{ color: danger ? 'var(--danger)' : 'var(--warn)', fontWeight: danger ? 700 : 500 }} title="تلفات">
+                <span style={{ color: danger ? 'var(--danger)' : 'var(--warn)', fontWeight: danger ? 700 : 500 }} title={t('mortality')}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
                 </span>
               )}
@@ -326,10 +327,10 @@ export default function FlockCard(props: FlockCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>پرنده و نژاد</div>
  <RowGrid>
- {bird && <Row l="پرنده"v={<EntityLink type="bird"id={bird.id} label={bird.name} />} />}
- {breed && <Row l="نژاد"v={<EntityLink type="breed"id={breed.id} label={breed.name} badge badgeBg="var(--purple-soft)"/>} />}
+ {bird && <Row l={t('bird')}v={<EntityLink type="bird"id={bird.id} label={bird.name} />} />}
+ {breed && <Row l={t('breed')}v={<EntityLink type="breed"id={breed.id} label={breed.name} badge badgeBg="var(--purple-soft)"/>} />}
  {!breed && f.breedKind === 'mixed'&& f.breedLabel && (
- <Row l="نژاد"v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 700, padding: '3px 8px', borderRadius: 'var(--r-sm)', background: 'var(--dim-soft, var(--input-bg))', color: 'var(--muted)'}}>{f.breedLabel} <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 400, color: 'var(--dim)'}}>(مختلط)</span></span>} />
+ <Row l={t('breed')}v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-sm)', fontWeight: 700, padding: '3px 8px', borderRadius: 'var(--r-sm)', background: 'var(--dim-soft, var(--input-bg))', color: 'var(--muted)'}}>{f.breedLabel} <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 400, color: 'var(--dim)'}}>(مختلط)</span></span>} />
  )}
  </RowGrid>
  </>
@@ -339,7 +340,7 @@ export default function FlockCard(props: FlockCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مکان</div>
  <RowGrid>
- {hall && <Row l="سالن"v={<EntityLink type="hall"id={hall.id} label={hall.name} />} />}
+ {hall && <Row l={t('hall')}v={<EntityLink type="hall"id={hall.id} label={hall.name} />} />}
  {zone && <Row l="بخش"v={<EntityLink type="zone"id={zone.id} label={zone.name} />} />}
  </RowGrid>
  </>
@@ -354,7 +355,7 @@ export default function FlockCard(props: FlockCardProps) {
  const dev = entry ? incState.devices?.find((d) =>d.id === entry.deviceId) : undefined;
  return [
  h ? createElement(Row, { key: 'hatch', l: 'هچ مبدأ', v: createElement(EntityLink, { type: 'device', tab: 'hatches', id: h.id, label: h.date ? `هچ ${h.date}`: 'مشاهده هچ'}) }) : null,
- dev ? createElement(Row, { key: 'dev', l: 'دستگاه جوجه‌کشی', v: createElement(EntityLink, { type: 'device', id: dev.id, label: dev.name }) }) : null
+ dev ? createElement(Row, { key: 'dev', l: t('incubator'), v: createElement(EntityLink, { type: 'device', id: dev.id, label: dev.name }) }) : null
  ];
  })()}
  {_effectiveInvoiceId && (
@@ -369,8 +370,8 @@ export default function FlockCard(props: FlockCardProps) {
  const unmatched = Math.max(0, (f.initialCount ?? 0) - (f.currentCount ?? 0) - evSales - evDeaths - consignmentCount);
  return (
  <>
- {evDeaths >0 && <Row l="تلفات"v={`${fmt.int(evDeaths)} (${getGlobalFormat().num((evDeaths / (f.initialCount || 1)) * 100)}٪)`} />}
- {evSales >0 && <Row l="فروش"v={fmt.int(evSales)} />}
+ {evDeaths >0 && <Row l={t('mortality')}v={`${fmt.int(evDeaths)} (${getGlobalFormat().num((evDeaths / (f.initialCount || 1)) * 100)}٪)`} />}
+ {evSales >0 && <Row l={t('sale')}v={fmt.int(evSales)} />}
  {consignmentCount >0 && <Row l="در دست طرف"v={fmt.int(consignmentCount)} />}
  {unmatched >0 && <Row l="تعدیل نامشخص"v={`${fmt.int(unmatched)} (بررسی کنید)`} accent />}
  </>
@@ -405,8 +406,8 @@ export default function FlockCard(props: FlockCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>تاریخ‌ها</div>
  <RowGrid>
- {f.hatchDate && <Row l="هچ"v={getGlobalFormat().date(f.hatchDate)} />}
- {f.purchaseDate && <Row l="خرید"v={getGlobalFormat().date(f.purchaseDate)} />}
+ {f.hatchDate && <Row l={t('hatch')}v={getGlobalFormat().date(f.hatchDate)} />}
+ {f.purchaseDate && <Row l={t('purchase')}v={getGlobalFormat().date(f.purchaseDate)} />}
  {f.startDate && <Row l="شروع"v={getGlobalFormat().date(f.startDate)} />}
  </RowGrid>
  </>
@@ -418,7 +419,7 @@ export default function FlockCard(props: FlockCardProps) {
  <RowGrid>
  {costs.birdCost >0 && <Row l="قیمت پرنده‌ها"v={fmt.money(costs.birdCost)} />}
  {costs.delivery >0 && <Row l="هزینه حمل"v={fmt.money(costs.delivery)} />}
- {costs.other >0 && <Row l="سایر"v={fmt.money(costs.other)} />}
+ {costs.other >0 && <Row l={t('label_other')}v={fmt.money(costs.other)} />}
  {dealType === 'rent'&& costs.rentOwed >0 && (
  <>
  <Row l={`اجاره انباشته (${rentPeriodLabel[dealData.rentPeriod || 'monthly'] || 'ماهانه'})`} v={fmt.money(costs.rentOwed)} />
@@ -467,7 +468,7 @@ export default function FlockCard(props: FlockCardProps) {
  const dev = entry ? incState.devices?.find((d) =>d.id === entry.deviceId) : undefined;
  return [
  h ? createElement(Row, { key: 'hatch', l: 'هچ مبدأ', v: createElement(EntityLink, { type: 'device', tab: 'hatches', id: h.id, label: h.date ? `هچ ${h.date}`: 'مشاهده هچ'}) }) : null,
- dev ? createElement(Row, { key: 'dev', l: 'دستگاه جوجه‌کشی', v: createElement(EntityLink, { type: 'device', id: dev.id, label: dev.name }) }) : null
+ dev ? createElement(Row, { key: 'dev', l: t('incubator'), v: createElement(EntityLink, { type: 'device', id: dev.id, label: dev.name }) }) : null
  ];
  })()}
  {f.sourceInvoiceId && (
@@ -512,7 +513,7 @@ export default function FlockCard(props: FlockCardProps) {
  padding: '1px 6px',
  borderRadius: 4,
  fontWeight: 600,
- }}>از {getGlobalFormat().count(_count)} گله</span>
+ }}>از {getGlobalFormat().count(_count)} {t('flock')}</span>
  </div>
  <button
  type="button"
@@ -553,8 +554,8 @@ export default function FlockCard(props: FlockCardProps) {
  {cons.feed.total >0 && <Row l="دان"v={`${fmt.int(cons.feed.total)} کیلو`} />}
  {cons.medicine.total >0 && <Row l="دارو"v={cons.medicine.cost >0 ? fmt.money(cons.medicine.cost) : `${fmt.int(cons.medicine.total)}`} />}
  {cons.herbal.total >0 && <Row l="دارو گیاهی"v={cons.herbal.cost >0 ? fmt.money(cons.herbal.cost) : `${fmt.int(cons.herbal.total)}`} />}
- {cons.vaccine.total >0 && <Row l="واکسن"v={cons.vaccine.cost >0 ? fmt.money(cons.vaccine.cost) : `${fmt.int(cons.vaccine.total)}`} />}
- {cons.other.total >0 && <Row l="سایر"v={cons.other.cost >0 ? fmt.money(cons.other.cost) : `${fmt.int(cons.other.total)}`} />}
+ {cons.vaccine.total >0 && <Row l={t('vaccine')}v={cons.vaccine.cost >0 ? fmt.money(cons.vaccine.cost) : `${fmt.int(cons.vaccine.total)}`} />}
+ {cons.other.total >0 && <Row l={t('label_other')}v={cons.other.cost >0 ? fmt.money(cons.other.cost) : `${fmt.int(cons.other.total)}`} />}
  {cons.totalCost >0 && <Row l="جمع هزینه"v={fmt.money(cons.totalCost)} accent />}
  {cons.totalCost === 0 && hasAnyQty && (
  <Row l="جمع مصرف"v="قیمت‌ها در انبار ثبت نشده"accent />
@@ -572,7 +573,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {f.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{f.notes}</div>
  </>
  )}
@@ -592,7 +593,7 @@ export default function FlockCard(props: FlockCardProps) {
  { ...ACTION_PRESETS.HISTORY, onClick: () =>setHistoryOpen(true), priority: 40 },
  { label: 'گروه‌ها', onClick: onOpenGroups, variant: 'outline', priority: 70 },
  { label: f.hidden ? 'نمایان': 'پنهان', onClick: onToggleHidden, variant: 'outline', priority: 80 },
- { label: f.paused ? 'فعال': 'غیرفعال', onClick: onTogglePaused, variant: 'outline', priority: 90 }
+ { label: f.paused ? t('status_active'): t('status_inactive'), onClick: onTogglePaused, variant: 'outline', priority: 90 }
  ]} />
  </>
  )}

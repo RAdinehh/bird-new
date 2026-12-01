@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * PickHatchModal.tsx — انتخاب هچ از inc
@@ -83,7 +84,7 @@ export default function PickHatchModal({ open, onClose, onSelect }: Props) {
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--muted)', display: 'flex', gap: 6, alignItems: 'center' }}>
                   {device && <span>· {device.name}</span>}
-                  {entry && entry.count && <span>· از {fmt.count(entry.count)} تخم</span>}
+                  {entry && entry.count && <span>· از {fmt.count(entry.count)} {t('egg')}</span>}
                 </div>
               </button>
             );
@@ -92,7 +93,7 @@ export default function PickHatchModal({ open, onClose, onSelect }: Props) {
       )}
 
       <BtnRow>
-        <Btn variant="primary" onClick={onClose}>بستن</Btn>
+        <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>
       </BtnRow>
     </Modal>
   );

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -117,7 +118,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
           hint={form.vaccineScheduleId ? undefined : 'اگه انتخاب کنی، واکسن‌ها خودکار به تقویم اضافه می‌شن'}
           autoFrom={form.vaccineScheduleId ? (() => {
             const sch = getSchedule(form.vaccineScheduleId);
-            return sch ? `تقویم • ${sch.items.length} مرحله` : 'تقویم';
+            return sch ? `تقویم • ${sch.items.length} مرحله` : t('calendar_view');
           })() : undefined}
         >
           <SmartSelect
@@ -134,9 +135,9 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       )}
 
-      <SectionHeader icon="daily_log" title="یادداشت" />
-      <Field label="یادداشت">
-        <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
+      <SectionHeader icon="daily_log" title={t('label_notes')} />
+      <Field label={t('label_notes')}>
+        <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
       </Field>
     </>
   );

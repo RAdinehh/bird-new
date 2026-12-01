@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ActiveIncubations — لیست جوجه‌کشی‌های فعال
@@ -71,7 +72,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                             {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> قرنطینه هچ</span> : fmt.day(days) + ' روز مانده'}
                           </div>
                         </div>
-                        {window ? <Tag tone="purple">هچ</Tag> : locked ? <Tag tone="amber">قفل</Tag> : <Tag tone="blue">{fmt.day(days)} روز</Tag>}
+                        {window ? <Tag tone="purple">{t('hatch')}</Tag> : locked ? <Tag tone="amber">قفل</Tag> : <Tag tone="blue">{fmt.day(days)} {t('unit_day')}</Tag>}
                       </div>
                     );
                   })}

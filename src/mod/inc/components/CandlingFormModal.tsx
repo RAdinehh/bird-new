@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CandlingFormModal.tsx — فرم ثبت/ویرایش کندلینگ
@@ -91,7 +92,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           >
             ذخیره ({fmt.count(editingId ? 1 : selectedIds.size)})
           </Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -119,10 +120,10 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           <NumField
             value={modalDay}
             onChange={e => setModalDay(e.target.value)}
-            unit="روز" min={1} max={30}
+            unit={t('unit_day')} min={1} max={30}
           />
         </Field>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker
             value={modalDate}
             onChange={v => setModalDate(v)}

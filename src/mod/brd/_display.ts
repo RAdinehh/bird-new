@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * _display.ts — helperهای نمایش پرنده و نژاد
  *
@@ -15,7 +16,7 @@ export interface KindInfo {
 }
 
 export const KIND_MAP: Record<string, KindInfo> = {
-  chicken:    { emoji: 'chicken', label: 'مرغ' },
+  chicken:    { emoji: 'chicken', label: t('chicken') },
   duck:       { emoji: 'duck', label: 'اردک' },
   turkey:     { emoji: 'turkey', label: 'بوقلمون' },
   quail:      { emoji: 'quail', label: 'بلدرچین' },
@@ -25,8 +26,8 @@ export const KIND_MAP: Record<string, KindInfo> = {
 };
 
 export function getKindInfo(kind?: string): KindInfo {
-  if (!kind) return { emoji: 'breed', label: 'پرنده' };
-  return KIND_MAP[kind] || { emoji: 'breed', label: 'پرنده' };
+  if (!kind) return { emoji: 'breed', label: t('bird') };
+  return KIND_MAP[kind] || { emoji: 'breed', label: t('bird') };
 }
 
 // ═══ purpose ═══
@@ -37,9 +38,9 @@ export interface PurposeInfo {
 }
 
 export const PURPOSE_MAP: Record<string, PurposeInfo> = {
-  broiler:    { emoji: 'farm_broiler', label: 'گوشتی',    tone: 'green' },
-  layer:      { emoji: 'egg', label: 'تخم‌گذار', tone: 'green' },
-  breeder:    { emoji: 'farm_breeder', label: 'مادر',     tone: 'purple' },
+  broiler:    { emoji: 'farm_broiler', label: t('farm_broiler'),    tone: 'green' },
+  layer:      { emoji: 'egg', label: t('farm_layer'), tone: 'green' },
+  breeder:    { emoji: 'farm_breeder', label: t('farm_breeder'),     tone: 'purple' },
   dual:       { emoji: 'farm_mixed', label: 'دو منظوره', tone: 'green' },
   ornamental: { emoji: 'bird', label: 'تزئینی',   tone: 'amber' },
 };

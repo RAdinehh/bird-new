@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { GuideChapter } from '../types';
 
 export const CHAPTER_IRAN: GuideChapter = {
@@ -27,7 +28,7 @@ export const CHAPTER_IRAN: GuideChapter = {
     {
       title: 'تراکم پرورش',
       table: {
-        headers: ['نوع پرنده', 'تراکم (پرنده/m²)', 'توضیحات'],
+        headers: ['نوع پرنده', 'تراکم (پرنده/m²)', t('label_description')],
         rows: [
           ['گوشتی صنعتی', '۱۰-۱۲', 'در پایان دوره'],
           ['گوشتی بومی', '۷-۱۰', 'کاهش با سن'],
@@ -44,7 +45,7 @@ export const CHAPTER_IRAN: GuideChapter = {
     {
       title: 'تجهیزات (نسبت به تعداد پرنده)',
       table: {
-        headers: ['تجهیز', 'نسبت', 'استاندارد ایران'],
+        headers: [t('equipment_item'), 'نسبت', 'استاندارد ایران'],
         rows: [
           ['نیپل', 'پرنده/عدد', '۱۰-۱۲'],
           ['کاپ آبخوری', 'پرنده/عدد', '۲۰-۲۵'],

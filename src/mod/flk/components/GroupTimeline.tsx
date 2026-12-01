@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GroupTimeline.tsx — Gantt تاریخچه عضویت گله‌ها در گروه
@@ -150,7 +151,7 @@ export default function GroupTimeline({ groupId }: Props) {
                     overflow: 'hidden',
                     whiteSpace: 'nowrap',
                   }}>
-                    {fmt.count(Math.abs(r.endOffset - r.startOffset))} روز
+                    {fmt.count(Math.abs(r.endOffset - r.startOffset))} {t('unit_day')}
                   </div>
                 </div>
                 <div style={{ width: 110, fontSize: 10, color: 'var(--muted)', flexShrink: 0, textAlign: 'left' }}>

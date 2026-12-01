@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useSet, MODULE_LABELS } from './store';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -113,7 +114,7 @@ export default function ModulesTab() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <FeatureToggle
           icon="meds"
-          title="واکسن"
+          title={t('vaccine')}
           desc="واکسن‌ها: فرم ثبت روزانه، برنامه واکسن گله، هشدار انقضا، تقویم"
           featureKey="vaccine"
         />

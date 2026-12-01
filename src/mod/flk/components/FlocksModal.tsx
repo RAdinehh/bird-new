@@ -1,3 +1,4 @@
+import { t as dt } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -150,13 +151,13 @@ export default function FlocksModal(props: FlocksModalProps) {
       footer={
         <BtnRow>
           {form.id && form.status === 'archived' && onRestore && (
-            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} /> بازگردانی</span></Btn>
+            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} /> {dt('action_restore')}</span></Btn>
           )}
           {form.id && form.status !== 'archived' && onArchive && (
-            <Btn onClick={onArchive}>آرشیو</Btn>
+            <Btn onClick={onArchive}>{dt('action_archive')}</Btn>
           )}
-          <Btn variant="primary" onClick={onSave} disabled={props.saving}>ذخیره</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn variant="primary" onClick={onSave} disabled={props.saving}>{dt('action_save')}</Btn>
+          <Btn onClick={onClose}>{dt('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -164,7 +165,7 @@ export default function FlocksModal(props: FlocksModalProps) {
       <Grid2>
   <Field label="نام گله" required error={showError('name')} onTouch={() => markTouched('name')}>
     <Input
-      placeholder="نام"
+      placeholder={dt('label_name')}
       value={form.name}
       onChange={e => setForm({ ...form, name: e.target.value })}
     />
@@ -174,9 +175,9 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.type}
             modalTitle="انتخاب نوع گله"
             options={[
-              { value: 'layer', label: 'تخم‌گذار', icon: 'farm_layer' },
-              { value: 'broiler', label: 'گوشتی', icon: 'farm_broiler' },
-              { value: 'breeder', label: 'مادر', icon: 'farm_breeder' },
+              { value: 'layer', label: dt('farm_layer'), icon: 'farm_layer' },
+              { value: 'broiler', label: dt('farm_broiler'), icon: 'farm_broiler' },
+              { value: 'breeder', label: dt('farm_breeder'), icon: 'farm_breeder' },
             ]}
             onChange={async (val: string) => {
             const newType = val as 'layer' | 'broiler' | 'breeder';
@@ -233,7 +234,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
             <SectionHeader icon="chicken" title="پرنده و نژاد" />
       <Grid2>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> پرنده</span> : "پرنده"} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> {dt('bird')}</span> : dt('bird')} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
             value={form.birdId}
             onChange={v => !isSourceLinked && setForm(f => ({ ...f, birdId: v, breedId: '' }))}
@@ -242,17 +243,17 @@ export default function FlocksModal(props: FlocksModalProps) {
               label: c.name,
               icon: resolveBirdIcon(`${c.name || ''} ${(c as any).birdKind || ''}`),
             }))}
-            placeholder="— انتخاب —"
+            placeholder={dt('label_select_placeholder')}
             modalTitle="انتخاب پرنده"
             disabled={isSourceLinked}
           />
         </Field>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> نژاد</span> : "نژاد"} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> {dt('breed')}</span> : dt('breed')} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
           {form.breedKind === 'mixed' ? (
             <Input
               value={form.breedLabel || ''}
               onChange={e => !isSourceLinked && setForm(f => ({ ...f, breedLabel: e.target.value }))}
-              placeholder="نژاد"
+              placeholder={dt('breed')}
             disabled={isSourceLinked && !!form.breedId}
             />
           ) : (
@@ -272,12 +273,12 @@ export default function FlocksModal(props: FlocksModalProps) {
                 }
               }}
               parentValue={form.birdId}
-              parentLabel="پرنده"
+              parentLabel={dt('bird')}
               options={breedsForBird.map(b => {
                 const dupes = breedsForBird.filter(x => x.name === b.name);
                 let suffix = '';
                 if (dupes.length > 1) {
-                  const labels: Record<string, string> = { layer: 'تخم‌گذار', broiler: 'گوشتی', breeder: 'مادر', ornamental: 'تزئینی' };
+                  const labels: Record<string, string> = { layer: dt('farm_layer'), broiler: dt('farm_broiler'), breeder: dt('farm_breeder'), ornamental: 'تزئینی' };
                   const purposeStr = b.purposes && b.purposes.length > 0 ? b.purposes.map((p: string) => labels[p] || p).join('، ') : '';
                   if (purposeStr) suffix = ` (${purposeStr})`;
                 }
@@ -292,7 +293,7 @@ export default function FlocksModal(props: FlocksModalProps) {
               return { value: b.id, label: `${b.name}${suffix}`, icon };
               })}
               emptyListMessage="این پرنده هنوز نژادی ندارد — از بخش «پرنده و نژاد» اضافه کنید"
-              placeholder="— انتخاب —"
+              placeholder={dt('label_select_placeholder')}
               modalTitle="انتخاب نژاد"
             />
           )}
@@ -319,7 +320,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.hallId}
             onChange={v => setForm(f => ({ ...f, hallId: v, zoneId: '' }))}
             options={halls.map(c => ({ value: c.id, label: c.name, icon: 'hall' }))}
-            placeholder="— انتخاب —"
+            placeholder={dt('label_select_placeholder')}
             modalTitle="انتخاب سالن"
           />
         </Field>
@@ -329,7 +330,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             value={form.zoneId || ''}
             onChange={v => setForm(f => ({ ...f, zoneId: v }))}
             parentValue={form.hallId}
-            parentLabel="سالن"
+            parentLabel={dt('hall')}
             options={zonesForHall.map(z => ({ value: z.id, label: z.name, icon: 'hall_zones' }))}
             emptyListMessage="این سالن هنوز بخشی ندارد — از تب «بخش‌ها» اضافه کنید"
             emptyMode="select"
@@ -339,7 +340,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </Field>
       </Grid2>
 
-      <SectionHeader icon="stats" title="تعداد" />
+      <SectionHeader icon="stats" title={dt('unit_count')} />
 
       {(form.type === 'layer' || form.type === 'breeder') && (
         <Grid2>
@@ -352,7 +353,7 @@ export default function FlocksModal(props: FlocksModalProps) {
                 value={form.layingStartDay || (formLaying ? String(formLaying) : '')}
                 onChange={e => { setForm({ ...form, layingStartDay: e.target.value }); setLayingFromStd(false); }}
                 placeholder={fmt.int(formLaying)}
-                unit="روز"
+                unit={dt('unit_day')}
                 max={250}
                 min={100}
               />
@@ -369,7 +370,7 @@ export default function FlocksModal(props: FlocksModalProps) {
                 value={form.endOfCycleDay || ''}
                 onChange={e => setForm({ ...form, endOfCycleDay: e.target.value })}
                 placeholder={formStd?.biology?.endOfCycleDay ? fmt.int(formStd.biology.endOfCycleDay) : '—'}
-                unit="روز"
+                unit={dt('unit_day')}
                 max={600}
                 min={100}
               />
@@ -396,7 +397,7 @@ export default function FlocksModal(props: FlocksModalProps) {
               initialCount: v,
               currentCount: (!f.currentCount || f.currentCount === f.initialCount) ? v : f.currentCount,
             }));
-          }} unit="پرنده" min={1} max={100000} />
+          }} unit={dt('bird')} min={1} max={100000} />
         </Field>
         <Field label="تعداد فعلی" hint="اگه خالی بمونه = تعداد اولیه" error={showError('currentCount')} onTouch={() => markTouched('currentCount')}>
           <NumField placeholder="۰" value={form.currentCount} onChange={e => {
@@ -406,7 +407,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             const fe = parseInt(toEn(form.femaleCount || '0')) || 0;
             const newUnknown = Math.max(0, cc - m - fe);
             setForm({ ...form, currentCount: ccStr, unknownCount: cc > 0 ? String(newUnknown) : form.unknownCount });
-          }} unit="پرنده" min={1} max={100000} />
+          }} unit={dt('bird')} min={1} max={100000} />
         </Field>
       </Grid2>
 
@@ -427,7 +428,7 @@ export default function FlocksModal(props: FlocksModalProps) {
                     maleCount: e.target.value,
                     unknownCount: cc > 0 ? String(newUnknown) : form.unknownCount,
                   });
-                }} min={0} max={100000} unit="پرنده" />
+                }} min={0} max={100000} unit={dt('bird')} />
               </Field>
               {!showError('maleCount') && <FieldHint fieldPath="flk.maleCount" value={form.maleCount} context={{ initialCount: form.initialCount }} />}
             </div>
@@ -443,13 +444,13 @@ export default function FlocksModal(props: FlocksModalProps) {
                     femaleCount: e.target.value,
                     unknownCount: cc > 0 ? String(newUnknown) : form.unknownCount,
                   });
-                }} min={0} max={100000} unit="پرنده" />
+                }} min={0} max={100000} unit={dt('bird')} />
               </Field>
               {!showError('femaleCount') && <FieldHint fieldPath="flk.femaleCount" value={form.femaleCount} context={{ initialCount: form.initialCount }} />}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
             <Field label="تعداد نامشخص" error={showError('unknownCount')} onTouch={() => markTouched('unknownCount')}>
-              <NumField placeholder="۰" value={form.unknownCount || ''} onChange={e => setForm({ ...form, unknownCount: e.target.value })} min={0} max={100000} unit="پرنده" />
+              <NumField placeholder="۰" value={form.unknownCount || ''} onChange={e => setForm({ ...form, unknownCount: e.target.value })} min={0} max={100000} unit={dt('bird')} />
             </Field>
             {!showError('unknownCount') && <FieldHint fieldPath="flk.unknownCount" value={form.unknownCount} context={{ initialCount: form.initialCount }} />}
           </div>

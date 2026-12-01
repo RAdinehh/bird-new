@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * UpcomingFlocks — گله‌های نزدیک به شروع تخم‌گذاری
@@ -161,9 +162,9 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 }}>{f.name}</div>
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <span>سن: <b style={{ color: 'var(--text)' }}>{fmt.count(age)}</b> روز</span>
+                  <span>سن: <b style={{ color: 'var(--text)' }}>{fmt.count(age)}</b> {t('unit_day')}</span>
                   <span aria-hidden>·</span>
-                  <span>شروع: <b style={{ color: 'var(--text)' }}>{fmt.count(startDay)}</b> روز</span>
+                  <span>شروع: <b style={{ color: 'var(--text)' }}>{fmt.count(startDay)}</b> {t('unit_day')}</span>
                 </div>
               </div>
               <div style={{

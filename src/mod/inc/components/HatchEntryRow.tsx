@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HatchEntryRow.tsx — ردیف ورودی تخم در فرم ثبت هچ
@@ -109,7 +110,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
           style={{ width: 20, height: 20, accentColor: 'var(--accent)', cursor: 'pointer', flexShrink: 0 }}
         />
         <span style={{ flex: 1, fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
-          {birdName || '—'} • {fmt.count(e.count || 0)} تخم
+          {birdName || '—'} • {fmt.count(e.count || 0)} {t('egg')}
         </span>
         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{deviceName || ''}</span>
         <span style={{
@@ -156,7 +157,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             border: '1px solid var(--border)', borderRadius: 'var(--r-sm)',
             display: 'flex', flexDirection: 'column', gap: 4, fontSize: 'var(--fs-xs)',
           }}>
-            <InfoRow l="پرنده" v={birdName || '—'} />
+            <InfoRow l={t('bird')} v={birdName || '—'} />
             <InfoRow l="تعداد کل" v={`${fmt.count(e.count || 0)} تخم`} />
             <InfoRow l="تاریخ ورود" v={fmt.date(e.entryDate)} />
             <InfoRow l="روز انکوباسیون" v={`روز ${fmt.day(daysAgo(e.entryDate))}`} accent />
@@ -184,44 +185,44 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             fontWeight: 700, textAlign: 'center',
           }}>
             {calc.byStage.length > 0
-              ? 'سقف این هچ: ' + fmt.count(base) + ' تخم نطفه‌دار'
-              : 'بدون کندلینگ — سقف: ' + fmt.count(base) + ' تخم'}
+              ? 'سقف این هچ: ' + fmt.count(base) + t('fertile_egg')
+              : 'بدون کندلینگ — سقف: ' + fmt.count(base) + t('egg')}
           </div>
 
           <Grid2>
             <Field label="جوجه هچ‌شده" required>
               <NumField placeholder="۰" value={d.hatched}
                 onChange={ev => onUpdate({ hatched: ev.target.value })}
-                max={Math.max(0, base - uh - ds - pp - ot)} min={0} unit="عدد" />
+                max={Math.max(0, base - uh - ds - pp - ot)} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="هچ‌نشده">
               <NumField placeholder="۰" value={d.unhatched}
                 onChange={ev => onUpdate({ unhatched: ev.target.value })}
-                max={Math.max(0, base - h - ds - pp - ot)} min={0} unit="عدد" />
+                max={Math.max(0, base - h - ds - pp - ot)} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
           <Grid2>
             <Field label="مرده در پوسته">
               <NumField placeholder="۰" value={d.deadInShell}
                 onChange={ev => onUpdate({ deadInShell: ev.target.value })}
-                max={Math.max(0, base - h - uh - pp - ot)} min={0} unit="عدد" />
+                max={Math.max(0, base - h - uh - pp - ot)} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="نوک‌زده">
               <NumField placeholder="۰" value={d.pipped}
                 onChange={ev => onUpdate({ pipped: ev.target.value })}
-                max={Math.max(0, base - h - uh - ds - ot)} min={0} unit="عدد" />
+                max={Math.max(0, base - h - uh - ds - ot)} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
           <Grid2>
-            <Field label="سایر">
+            <Field label={t('label_other')}>
               <NumField value={d.other}
                 onChange={ev => onUpdate({ other: ev.target.value })}
-                max={Math.max(0, base - h - uh - ds - pp)} min={0} unit="عدد" />
+                max={Math.max(0, base - h - uh - ds - pp)} min={0} unit={t('unit_pcs')} />
             </Field>
             <Field label="وزن متوسط" hint="۲۰-۶۰ گرم">
               <NumField placeholder="۰" value={d.avgWeight}
                 onChange={ev => onUpdate({ avgWeight: ev.target.value })}
-                min={0} max={60} unit="گرم" />
+                min={0} max={60} unit={t('unit_gram')} />
             </Field>
           </Grid2>
 
@@ -261,12 +262,12 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 <Field label="درجه A">
                   <NumField value={d.gradeA}
                     onChange={ev => onUpdate({ gradeA: ev.target.value })}
-                    max={hatchedNum - gB} min={0} unit="عدد" />
+                    max={hatchedNum - gB} min={0} unit={t('unit_pcs')} />
                 </Field>
                 <Field label="درجه B">
                   <NumField value={d.gradeB}
                     onChange={ev => onUpdate({ gradeB: ev.target.value })}
-                    max={hatchedNum - gA} min={0} unit="عدد" />
+                    max={hatchedNum - gA} min={0} unit={t('unit_pcs')} />
                 </Field>
               </Grid2>
               <ProgressBar
@@ -280,24 +281,24 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 <Field label="♂ نر">
                   <NumField value={d.maleCount}
                     onChange={ev => onUpdate({ maleCount: ev.target.value })}
-                    max={hatchedNum - f_ - u} min={0} unit="عدد" />
+                    max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
                 </Field>
                 <Field label="♀ ماده">
                   <NumField value={d.femaleCount}
                     onChange={ev => onUpdate({ femaleCount: ev.target.value })}
-                    max={hatchedNum - m - u} min={0} unit="عدد" />
+                    max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
                 </Field>
               </Grid2>
               <Grid2>
                 <Field label="? نامعلوم">
                   <NumField value={d.unknownCount}
                     onChange={ev => onUpdate({ unknownCount: ev.target.value })}
-                    max={hatchedNum - m - f_} min={0} unit="عدد" />
+                    max={hatchedNum - m - f_} min={0} unit={t('unit_pcs')} />
                 </Field>
                 <Field label="وزن متوسط" hint="۲۰-۶۰ گرم">
                   <NumField value={d.avgWeight}
                     onChange={ev => onUpdate({ avgWeight: ev.target.value })}
-                    min={0} max={60} unit="گرم" />
+                    min={0} max={60} unit={t('unit_gram')} />
                 </Field>
               </Grid2>
               <ProgressBar
@@ -308,11 +309,11 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             </>
           )}
 
-          <Field label="یادداشت">
+          <Field label={t('label_notes')}>
             <Textarea
               value={d.notes || ''}
               onChange={ev => onUpdate({ notes: ev.target.value })}
-              placeholder="توضیحات"
+              placeholder={t('label_description')}
             />
           </Field>
 

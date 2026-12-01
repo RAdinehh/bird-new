@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * EnvironmentSection — محیط و پرنده
@@ -85,7 +86,7 @@ export default function EnvironmentSection({ form, setForm, vErrors, showError, 
             modalTitle="وضعیت تهویه"
           />
         </Field>
-        <Field label="بستر">
+        <Field label={t('litter')}>
           <SmartSelect
             value={form.litter}
             onChange={v => setForm({ ...form, litter: v })}
@@ -105,7 +106,7 @@ export default function EnvironmentSection({ form, setForm, vErrors, showError, 
             value={form.behavior}
             onChange={v => setForm({ ...form, behavior: v })}
             options={[
-              { value: 'active', label: 'فعال' },
+              { value: 'active', label: t('status_active') },
               { value: 'lethargic', label: 'بی‌حال' },
               { value: 'excited', label: 'پرهیجان' },
             ]}

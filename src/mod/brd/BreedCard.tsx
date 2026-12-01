@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import type { Bird, Breed } from './store';
 import { toFa } from '../../shr/utils/fa';
@@ -162,7 +163,7 @@ function getRelevantFields(stdData: any, purposes: string[]): Array<{ icon: stri
       if (last?.adgG) fields.push({ icon: 'profit_trend', label: 'ADG', value: `${getGlobalFormat().num(last.adgG)} گرم` });
     }
     if (stdData.mortalityTotalPct) {
-      fields.push({ icon: 'mortality', label: 'تلفات', value: `${getGlobalFormat().num(stdData.mortalityTotalPct)}٪` });
+      fields.push({ icon: 'mortality', label: t('mortality'), value: `${getGlobalFormat().num(stdData.mortalityTotalPct)}٪` });
     }
   }
 
@@ -188,11 +189,11 @@ export default function BreedCard({
 
   const handleDelete = async () => {
     const warn = getBreedDeleteWarning([b.id]);
-    const ok = await showConfirmAsync('تأیید حذف', `این نژاد حذف شود؟${warn}`, { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), `این نژاد حذف شود؟${warn}`, { danger: true });
     if (!ok) return;
     onDelete(b.id, b);
     logAction('delete', 'brd', 'حذف از پرنده و نژاد');
-    toastMsg.deleted('نژاد');
+    toastMsg.deleted(t('breed'));
   };
 
   return (

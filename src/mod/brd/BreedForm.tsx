@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { detectConceptId } from '../../shr/icons/detect';
 import { useFormat } from '../../shr/units/useFormat';
@@ -37,9 +38,9 @@ export const EMPTY_BREED_FORM: BreedFormData = {
 };
 
 const PURPOSE_OPTIONS = [
-  { key: 'layer',       label: 'تخم‌گذار', icon: 'farm_layer' },
-  { key: 'breeder',     label: 'مادر',     icon: 'farm_breeder' },
-  { key: 'broiler',     label: 'گوشتی',    icon: 'farm_broiler' },
+  { key: 'layer',       label: t('farm_layer'), icon: 'farm_layer' },
+  { key: 'breeder',     label: t('farm_breeder'),     icon: 'farm_breeder' },
+  { key: 'broiler',     label: t('farm_broiler'),    icon: 'farm_broiler' },
   { key: 'ornamental',  label: 'تزئینی',   icon: 'ornamental' },
   { key: 'racing',      label: 'مسافتی',   icon: 'pigeon' },
   { key: 'high_flying', label: 'پرشی',     icon: 'pigeon' },
@@ -187,10 +188,10 @@ export default function BreedForm({
       open={open}
       onClose={onClose}
       title={initialData.id ? 'ویرایش نژاد' : 'افزودن نژاد'}
-      footer={<BtnRow><Btn variant="primary" onClick={onSubmit}>ذخیره</Btn><Btn onClick={onClose}>لغو</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={onSubmit}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
     >
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        <Field label="پرنده" required error={errors.birdId?.message}>
+        <Field label={t('bird')} required error={errors.birdId?.message}>
           <Controller
             name="birdId"
             control={control}
@@ -210,7 +211,7 @@ export default function BreedForm({
                         const icon = (k === 'swan_goose' || c.name?.includes('قوغاز')) ? 'swan_goose' : (k === 'pigeon' || c.name?.includes('کبوتر')) ? 'pigeon' : (k === 'goose') ? 'goose' : (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'farm_broiler' : 'chicken';
                         return { value: c.id, label: c.name, icon };
                 })}
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="انتخاب پرنده"
               />
             )}
@@ -288,10 +289,10 @@ export default function BreedForm({
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
             {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> روز {fmt.day(std.biology.layingStartDay)}</div>}
+            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
             {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
             {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.inlineHint} /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
-            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} /> هچ {fmt.num(std.production.hatchabilityPct)}٪</div>}
+            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} /> {t('hatch')} {fmt.num(std.production.hatchabilityPct)}٪</div>}
           </div>
           </StandardInfoBox>
         )}

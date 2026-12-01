@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 /**
  * LightingEditor — برنامه نوری
  */
@@ -47,10 +48,10 @@ export default function LightingEditor({ std, def, updateBird }: Props) {
           <option value="LED">LED</option>
           <option value="CFL">CFL</option>
           <option value="incandescent">رشته‌ای</option>
-          <option value="mixed">ترکیبی</option>
+          <option value="mixed">{t('farm_mixed')}</option>
         </Select>
       </F>
-      <F label="یادداشت">
+      <F label={t('label_notes')}>
         <input
           type="text"
           value={lp?.notes || ''}

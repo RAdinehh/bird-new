@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * backup.ts — موتور پشتیبان‌گیری و بازیابی
  * استاندارد: ALCOA+ / 21 CFR Part 11
@@ -46,17 +47,17 @@ const BACKUP_KEY_ARCHIVE_LOGS = '__archive_logs';
 const BACKUP_KEY_ARCHIVE_SUMMARIES = '__archive_summaries';
 
 export const MODULE_LABELS: Record<string, string> = {
-  'pm-settings': 'تنظیمات',
+  'pm-settings': t('settings'),
   'pm-brd': 'پرنده و نژاد',
-  'pm-hal': 'سالن',
+  'pm-hal': t('hall'),
   'pm-ctc': 'مخاطبین',
-  'pm-flk': 'گله',
+  'pm-flk': t('flock'),
   'pm-inc': 'جوجه‌کشی',
-  'pm-egg': 'تخم',
-  'pm-dlg': 'ثبت روزانه',
-  'pm-whs': 'انبار',
+  'pm-egg': t('egg'),
+  'pm-dlg': t('action_daily_log'),
+  'pm-whs': t('inventory'),
   'pm-fed': 'جیره‌نویسی',
-  'pm-tra': 'معاملات',
+  'pm-tra': t('trades'),
   'pm-recycle-tra': 'سطل بازیافت معاملات',
   'pm-recycle-tra-deals': 'سطل بازیافت معاملات (جزئیات)',
   'pm-alt': 'هشدارها',

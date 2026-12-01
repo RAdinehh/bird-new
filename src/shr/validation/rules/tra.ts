@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/tra.ts — فاکتور خرید/فروش
  */
@@ -17,14 +18,14 @@ function paymentRefine(dateLabel: string) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required(dateLabel), path: ['date'] });
     }
     if (data.method === 'check' && (!data.checkNo || data.checkNo.trim().length === 0)) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required('شماره چک'), path: ['checkNo'] });
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required(t('check_number')), path: ['checkNo'] });
     }
   };
 }
 
 export const PaymentSchema = z.object({
   date: persianDateOpt('تاریخ پرداخت'),
-  amount: floatPos('مبلغ', 1_000_000_000_000),
+  amount: floatPos(t('amount_money'), 1_000_000_000_000),
   method: oneOf('روش', ['cash', 'card', 'check'] as const),
   type: oneOf('نوع پرداخت', ['regular', 'advance', 'refund', 'settlement'] as const).optional(),
   checkNo: optionalStr(50),
@@ -42,7 +43,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
   const vPrevInvoice = (ctx as any).prevInvoice as any | undefined;
   return z.object({
     type: oneOf('نوع فاکتور', ['purchase', 'sale'] as const),
-    date: persianDate('تاریخ'),
+    date: persianDate(t('label_date')),
     partyId: requiredId('طرف حساب'),
     category: optionalStr(40),
     items: z.array(z.object({
@@ -50,7 +51,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
       description: optionalStr(200),
       unit: optionalStr(20),
       unitWeight: z.number().min(0, 'وزن واحد نمی‌تواند منفی باشد').optional().nullable(),
-      quantity: floatPos('تعداد', 1_000_000),
+      quantity: floatPos(t('unit_count'), 1_000_000),
       unitPrice: floatPos('قیمت واحد', 1_000_000_000_000),
       total: floatNonNeg('جمع قلم', 1_000_000_000_000_000),
       itemId: optionalId(),
@@ -124,7 +125,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
     relatedDealId: optionalId(),
     notes: optionalStr(2000),
     paymentTerms: oneOf('شرایط پرداخت', ['cash', 'installment', 'custom'] as const).optional(),
-    workflowStatus: oneOf('وضعیت', ['draft', 'confirmed', 'received', 'paid'] as const).optional(),
+    workflowStatus: oneOf(t('label_status'), ['draft', 'confirmed', 'received', 'paid'] as const).optional(),
     isPreorder: z.boolean().optional(),
     deliveryDate: persianDateOpt('تاریخ تحویل'),
   }).superRefine((data, ctx) => {
@@ -143,7 +144,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select('طرف حساب'), path: ['partyId'] });
     }
     if (!d.category) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select('دسته'), path: ['category'] });
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select(t('label_category')), path: ['category'] });
     }
 
     // 🆕 چک‌های اجباری هر قلم
@@ -155,7 +156,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required('نام کالا'), path: p('description') });
       }
       if (!it.quantity || Number(it.quantity) <= 0) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber('تعداد'), path: p('quantity') });
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber(t('unit_count')), path: p('quantity') });
       }
       if (!it.unitPrice || Number(it.unitPrice) <= 0) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.positiveNumber('قیمت'), path: p('unitPrice') });
@@ -232,7 +233,7 @@ export function createInvoiceSchema(ctx: ValidationContext = {}) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.birdRequired(), path: ['items', String(i), 'birdId'] });
         }
         if (!it.breedId) {
-          ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select('نژاد'), path: ['items', String(i), 'breedId'] });
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.select(t('breed')), path: ['items', String(i), 'breedId'] });
         }
         if (['chick', 'adult'].includes(itCat) && !it.hatchDate) {
           ctx.addIssue({ code: z.ZodIssueCode.custom, message: MSG.required('تاریخ هچ'), path: ['items', String(i), 'hatchDate'] });
@@ -582,9 +583,9 @@ const DealPaymentSchema = z.object({
 
 export const DealSchema = z.object({
   type: z.enum(['consignment', 'partnership', 'barter', 'conditional'] as const),
-  date: persianDate('تاریخ'),
+  date: persianDate(t('label_date')),
   partyId: requiredId('طرف معامله'),
-  description: requiredStr('توضیحات', 2, 300),
+  description: requiredStr(t('label_description'), 2, 300),
   value: floatNonNeg('ارزش', 1_000_000_000_000).optional(),
   percent: floatRange('درصد', 0, 100).nullable().optional(),
   dueDate: persianDateOpt('سرسید'),
@@ -675,7 +676,7 @@ export const DealSchema = z.object({
 const SettlementDeliverySchema = z.object({
   id: z.string(),
   goodId: requiredId('کالا'),
-  date: persianDate('تاریخ'),
+  date: persianDate(t('label_date')),
   time: z.string().optional().or(z.literal('')),
   type: z.enum(['out', 'return', 'loss']),
   quantity: z.number().nonnegative(),
@@ -689,7 +690,7 @@ const SettlementDeliverySchema = z.object({
 const SettlementSaleSchema = z.object({
   id: z.string(),
   goodId: requiredId('کالا'),
-  date: persianDate('تاریخ'),
+  date: persianDate(t('label_date')),
   quantity: z.number().nonnegative(),
   unitPrice: z.number().nonnegative(),
   notes: optionalStr(200),
@@ -697,7 +698,7 @@ const SettlementSaleSchema = z.object({
 
 const SettlementPaymentSchema = z.object({
   id: z.string(),
-  date: persianDate('تاریخ'),
+  date: persianDate(t('label_date')),
   amount: z.number().nonnegative(),
   direction: z.enum(['in', 'out']),
   method: z.enum(['cash', 'card', 'check']),
@@ -706,7 +707,7 @@ const SettlementPaymentSchema = z.object({
 
 export const SettlementSchema = z.object({
   id: z.string(),
-  dealId: requiredId('معامله'),
+  dealId: requiredId(t('trade')),
   periodStart: persianDate('شروع دوره'),
   periodEnd: persianDate('پایان دوره'),
   deliveriesSnapshot: z.array(SettlementDeliverySchema).default([]),
@@ -741,7 +742,7 @@ export type InvoiceFormData = z.infer<ReturnType<typeof createInvoiceSchema>>;
  */
 function basePaymentFormSchema(maxAmount: number) {
   return z.object({
-    date: persianDateOpt('تاریخ'),
+    date: persianDateOpt(t('label_date')),
     amount: z
       .number()
       .positive('مبلغ باید بیشتر از صفر باشد')
@@ -760,11 +761,11 @@ function basePaymentFormSchema(maxAmount: number) {
 export function getDealPaymentFormSchema(maxAmount: number) {
   return basePaymentFormSchema(maxAmount)
     .extend({ direction: oneOf('جهت', ['in', 'out'] as const) })
-    .superRefine(paymentRefine('تاریخ'));
+    .superRefine(paymentRefine(t('label_date')));
 }
 
 export function getInvoicePaymentFormSchema(maxAmount: number) {
-  return basePaymentFormSchema(maxAmount).superRefine(paymentRefine('تاریخ'));
+  return basePaymentFormSchema(maxAmount).superRefine(paymentRefine(t('label_date')));
 }
 
 

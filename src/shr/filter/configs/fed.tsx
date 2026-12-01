@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/fed.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconDollar, IconClock, IconUser, IconCalendar, IconPackage } from '../../icons';
 import { type Ingredient, type Formula, type Requirement, CATEGORY_LABEL as FED_CAT_LABEL, CATEGORY_ICON as FED_CAT_ICON, STAGE_LABEL as FED_STAGE_LABEL } from '../../../mod/fed/store';
@@ -7,7 +8,7 @@ export function getFedIngredientsConfig(): FilterConfig<Ingredient> {
   return {
     filterDefs: [
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: Object.keys(FED_CAT_LABEL).map(c => ({
           value: c,
@@ -38,7 +39,7 @@ export function getFedIngredientsConfig(): FilterConfig<Ingredient> {
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Ingredient, b: Ingredient) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
@@ -77,12 +78,12 @@ export function getFedFormulasConfig(ctx: {
   return {
     filterDefs: [
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'draft', label: 'پیش‌نویس' },
-          { value: 'active', label: 'فعال' },
-          { value: 'archived', label: 'آرشیو' },
+          { value: 'active', label: t('status_active') },
+          { value: 'archived', label: t('action_archive') },
         ],
         getValue: (f: Formula) => f.status || 'draft',
         multi: true,
@@ -110,7 +111,7 @@ export function getFedFormulasConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: Formula, b: Formula) => (a.date || '').localeCompare(b.date || ''),
       },
@@ -163,7 +164,7 @@ export function getFedRequirementsConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Requirement, b: Requirement) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },

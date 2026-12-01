@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * resolve.ts — توابع Priority Chain (نسخه ۳ — با پشتیبانی وراثت، جنسیت و ضریب تعدیل مزرعه)
  *
@@ -19,9 +20,9 @@ import { DEFAULT_STANDARDS, FALLBACK_ENV, FALLBACK_FEED, FALLBACK_GROWTH } from 
 
 function buildNameToKey(): Record<string, string> {
   const map: Record<string, string> = {};
-  map['گوشتی'] = 'broiler';
+  map[t('farm_broiler')] = 'broiler';
   map['مرغ گوشتی'] = 'broiler';
-  map['تخم‌گذار'] = 'layer';
+  map[t('farm_layer')] = 'layer';
   map['مرغ تخم‌گذار'] = 'layer';
   map['گلین'] = 'golin';
   Object.values(DEFAULT_STANDARDS).forEach((std) => {
@@ -306,7 +307,7 @@ export function getStandardsGroupedByBird(
   const groups: Record<string, BirdStandard[]> = {};
   Object.entries(all).forEach(([key, std]) => {
     if (hiddenKeys.has(key) || hiddenKeys.has(std.key)) return;
-    const bird = std.birdName || 'سایر';
+    const bird = std.birdName || t('label_other');
     if (!groups[bird]) groups[bird] = [];
     groups[bird].push(std);
   });

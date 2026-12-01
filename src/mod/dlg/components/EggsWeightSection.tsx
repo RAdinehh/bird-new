@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -51,7 +52,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
     const lbl = cvText(result.cvPct);
     return (
      <div style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.7 }}>
-      <div>میانگین: <b>{fmt.num(avgG)} گرم</b> • یکنواختی: <b>{fmt.num(result.uniformityPct)}٪</b></div>
+      <div>میانگین: <b>{fmt.num(avgG)} {t('unit_gram')}</b> • یکنواختی: <b>{fmt.num(result.uniformityPct)}٪</b></div>
       <div style={{ color: lbl.color, fontWeight: 700 }}>CV {fmt.num(result.cvPct)}٪ — {lbl.text}</div>
      </div>
     );
@@ -64,7 +65,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
    const lbl = cvText(cv);
    return (
     <div style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.7 }}>
-     <div>میانگین: <b>{fmt.num(avg)} گرم</b></div>
+     <div>میانگین: <b>{fmt.num(avg)} {t('unit_gram')}</b></div>
      <div style={{ color: lbl.color, fontWeight: 700 }}>CV {fmt.num(cv)}٪ — {lbl.text}</div>
     </div>
    );
@@ -77,25 +78,25 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
   <>
      <Grid2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label="تخم خوراکی" error={showError('eatingEggs')}>
-        <NumField placeholder="۰" value={form.eatingEggs} onChange={e => setForm({...form, eatingEggs: e.target.value})} unit="عدد" min={0} max={flockAliveCount || undefined} />
+       <Field label={t('table_egg')} error={showError('eatingEggs')}>
+        <NumField placeholder="۰" value={form.eatingEggs} onChange={e => setForm({...form, eatingEggs: e.target.value})} unit={t('unit_pcs')} min={0} max={flockAliveCount || undefined} />
        </Field>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label="تخم نطفه‌دار" error={showError('fertileEggs')}>
-        <NumField placeholder="۰" value={form.fertileEggs} onChange={e => setForm({...form, fertileEggs: e.target.value})} unit="عدد" min={0} />
+       <Field label={t('fertile_egg')} error={showError('fertileEggs')}>
+        <NumField placeholder="۰" value={form.fertileEggs} onChange={e => setForm({...form, fertileEggs: e.target.value})} unit={t('unit_pcs')} min={0} />
        </Field>
       </div>
      </Grid2>
      <Grid2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
        <Field label={<span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="broken_egg" size={UI_TOKENS.icon.inlineHint} /><span>شکسته</span></span>} error={showError('brokenEggs')}>
-        <NumField placeholder="۰" value={form.brokenEggs} onChange={e => setForm({...form, brokenEggs: e.target.value})} unit="عدد" min={0} />
+        <NumField placeholder="۰" value={form.brokenEggs} onChange={e => setForm({...form, brokenEggs: e.target.value})} unit={t('unit_pcs')} min={0} />
        </Field>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label="سایر" help="همه تخم‌های غیرسالم را اینجا وارد کنید: نرم، کثیف، ترک‌خورده یا هر مورد دیگر. تفکیک دقیق در صفحه «تخم‌گذاری» موجود است." error={showError('otherEggs')}>
-        <NumField placeholder="۰" value={form.otherEggs} onChange={e => setForm({...form, otherEggs: e.target.value})} unit="عدد" min={0} />
+       <Field label={t('label_other')} help="همه تخم‌های غیرسالم را اینجا وارد کنید: نرم، کثیف، ترک‌خورده یا هر مورد دیگر. تفکیک دقیق در صفحه «تخم‌گذاری» موجود است." error={showError('otherEggs')}>
+        <NumField placeholder="۰" value={form.otherEggs} onChange={e => setForm({...form, otherEggs: e.target.value})} unit={t('unit_pcs')} min={0} />
        </Field>
       </div>
      </Grid2>
@@ -136,19 +137,19 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
  {expandedId === w.id && (<>
  <Grid2>
  <Field label="وزن (گرم)"error={showError(`weightSamples.${i}.weight`)}>
- <NumField placeholder="۰"value={w.weight} onBlur={() =>markTouched(`weightSamples.${i}.weight`)} onChange={e =>setForm(f =>({ ...f, weightSamples: f.weightSamples.map(x =>x.id === w.id ? { ...x, weight: e.target.value } : x) }))} unit="گرم"min={0} />
+ <NumField placeholder="۰"value={w.weight} onBlur={() =>markTouched(`weightSamples.${i}.weight`)} onChange={e =>setForm(f =>({ ...f, weightSamples: f.weightSamples.map(x =>x.id === w.id ? { ...x, weight: e.target.value } : x) }))} unit={t('unit_gram')}min={0} />
  </Field>
  <Field label="جنسیت">
  <SmartSelect
             value={form.weightGender}
             onChange={v => setForm({ ...form, weightGender: v as any })}
             options={[
-              { value: '', label: 'نامشخص', icon: 'unknown' },
+              { value: '', label: t('status_unknown'), icon: 'unknown' },
               { value: 'male', label: 'نر', icon: 'sex_male' },
               { value: 'female', label: 'ماده', icon: 'sex_female' },
               { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
             ]}
-            placeholder="نامشخص"
+            placeholder={t('status_unknown')}
             modalTitle="جنسیت وزن‌کشی"
           />
  </Field>

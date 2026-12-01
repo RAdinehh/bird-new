@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/inc.ts — جوجه‌کشی، نوربینی، نتیجه هچ
  */
@@ -12,7 +13,7 @@ import type { ValidationContext } from '../types';
 export const EggEntrySchema = z.object({
   deviceId: requiredId('دستگاه'),
   hatchGroupId: optionalId(),
-  birdId: requiredId('پرنده'),
+  birdId: requiredId(t('bird')),
   breedId: optionalId(),
   count: intPos('تعداد تخم', 1_000_000).nullable().optional(),
   entryDate: persianDateOpt('تاریخ ورود'),
@@ -32,7 +33,7 @@ export const EggEntrySchema = z.object({
 export const CandlingSchema = z.object({
   eggEntryId: requiredId('ورودی تخم'),
   stage: intPos('مرحله', 10),
-  date: persianDateOpt('تاریخ'),
+  date: persianDateOpt(t('label_date')),
   alive: intNonNeg('زنده', 1_000_000).nullable().optional(),
   infertile: intNonNeg('نطفه‌نگرفته', 1_000_000).nullable().optional(),
   dead: intNonNeg('تلف‌شده', 1_000_000).nullable().optional(),
@@ -63,7 +64,7 @@ export const HatchResultSchema = z.object({
   unhatched: intNonNeg('هچ‌نشده', 1_000_000).nullable().optional(),
   deadInShell: intNonNeg('تلف در پوسته', 1_000_000).nullable().optional(),
   pipped: intNonNeg('نوک‌زده', 1_000_000).nullable().optional(),
-  other: intNonNeg('سایر', 1_000_000).nullable().optional(),
+  other: intNonNeg(t('label_other'), 1_000_000).nullable().optional(),
   gradeA: intNonNeg('درجه A', 1_000_000).nullable().optional(),
   gradeB: intNonNeg('درجه B', 1_000_000).nullable().optional(),
   maleCount: intNonNeg('نر', 1_000_000).nullable().optional(),

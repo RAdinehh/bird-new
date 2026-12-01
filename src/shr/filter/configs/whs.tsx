@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/whs.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconDollar, IconClock, IconUser, IconCalendar } from '../../icons';
 import { CATEGORY_LABEL, CATEGORY_ICON, stockWarning, expiryWarning, MOVEMENT_REASON, type Item, type ItemCategory, type Movement } from '../../../mod/whs/store';
@@ -8,7 +9,7 @@ export function getWhsItemsConfig(ctx: { suppliers: Person[] }): FilterConfig<It
   return {
     filterDefs: [
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: (Object.keys(CATEGORY_LABEL) as ItemCategory[]).map(c => ({
           value: c,
@@ -81,7 +82,7 @@ export function getWhsMovesConfig(ctx: { items: Item[] }): FilterConfig<Movement
   return {
     filterDefs: [
       {
-        key: 'type', label: 'نوع', kind: 'enum',
+        key: 'type', label: t('label_type'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'in', label: 'ورود', icon: 'export_doc' },
@@ -113,12 +114,12 @@ export function getWhsMovesConfig(ctx: { items: Item[] }): FilterConfig<Movement
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'بر اساس تاریخ ثبت',
         compare: (a: Movement, b: Movement) => (a.date || '').localeCompare(b.date || ''),
       },
       {
-        key: 'quantity', label: 'مقدار', icon: <IconChart size={18} />,
+        key: 'quantity', label: t('label_amount'), icon: <IconChart size={18} />,
         hint: 'بر اساس تعداد',
         compare: (a: Movement, b: Movement) => (a.quantity || 0) - (b.quantity || 0),
       },
@@ -140,7 +141,7 @@ export function getWhsWarningsConfig(): FilterConfig<Item> {
   return {
     filterDefs: [
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: (Object.keys(CATEGORY_LABEL) as ItemCategory[]).map(c => ({
           value: c,

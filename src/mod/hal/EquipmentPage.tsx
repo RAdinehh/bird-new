@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
 import { getGlobalFormat } from "../../shr/units/useFormat";
 /**
@@ -180,7 +181,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
     items: list,
     getId: (e: Equipment) => e.id,
     onDelete: async (ids) => {
-      const ok = await showConfirmAsync('حذف گروهی', `${getGlobalFormat().count(ids.length)} تجهیز حذف شوند؟`, { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), `${getGlobalFormat().count(ids.length)} تجهیز حذف شوند؟`, { danger: true });
       if (!ok) return;
       const backups: Equipment[] = [];
       for (const id of ids) {
@@ -193,14 +194,14 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'تجهیز')
+      toastMsg.deletedBulk(backups.length, t('equipment_item'))
       logAction('delete', 'hal', 'حذف گروهی تجهیزات: ' + backups.length);
     },
     onArchive: async (ids) => {
       for (const id of ids) {
         try { updateEquip(id, { status: 'archived' }); } catch {}
       }
-      toastMsg.archivedBulk(ids.length, 'تجهیز');
+      toastMsg.archivedBulk(ids.length, t('equipment_item'));
       logAction('update', 'hal', 'آرشیو گروهی تجهیزات: ' + ids.length);
     },
   });
@@ -216,7 +217,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
         const { id, createdAt, updatedAt, ...rest } = e;
         addEquip(rest);
       });
-      toastMsg.restored(items.length > 1 ? 'تجهیزات' : 'تجهیز');
+      toastMsg.restored(items.length > 1 ? t('equipment') : t('equipment_item'));
     } catch (err) {
       toastMsg.error('بازگردانی ناموفق');
     }
@@ -296,7 +297,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
               cursor: 'pointer',
             }}
           >
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -343,7 +344,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
       )}
 
       {/* نوار شناور Multi-Select */}
-      <MultiSelectBar ms={ms} deleteLabel="حذف" archiveLabel="آرشیو" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} archiveLabel={t('action_archive')} />
 
       {/* فاصله‌ی پایین برای نوار شناور */}
       {ms.selectionMode && <div style={{ height: 90 }} />}
@@ -433,7 +434,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
             }
           }
 
-          logAction('update', 'hal', `${info.reason === 'sale' ? 'فروش' : 'اسقاط'} (${qty} عدد): ${eq.name} — ${info.reason === 'sale' ? getGlobalFormat().money(info.salePrice) : 'بدون مبلغ'}`);
+          logAction('update', 'hal', `${info.reason === 'sale' ? t('sale') : 'اسقاط'} (${qty} عدد): ${eq.name} — ${info.reason === 'sale' ? getGlobalFormat().money(info.salePrice) : 'بدون مبلغ'}`);
           toastMsg.success(
             info.reason === 'sale'
               ? (saleInvoiceId ? 'فروش و فاکتور معاملات ثبت شد' : 'فروش ثبت شد')

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuid } from 'uuid';
@@ -49,9 +50,9 @@ export const useManual = create<State>()(
 );
 
 export const TYPE_OPTIONS: { id: EventType; label: string; icon: string }[] = [
-  { id: 'daily', label: 'ثبت روزانه', icon: 'daily' },
+  { id: 'daily', label: t('action_daily_log'), icon: 'daily' },
   { id: 'vaccine', label: 'واکسن / دارو', icon: 'vaccine' },
-  { id: 'herbal', label: 'داروی گیاهی', icon: 'herbal' },
+  { id: 'herbal', label: t('herbal'), icon: 'herbal' },
   { id: 'hatch', label: 'جوجه‌کشی', icon: 'hatch' },
   { id: 'payment', label: 'مالی', icon: 'cash' },
   { id: 'finance', label: 'یادآوری', icon: 'reminder' }

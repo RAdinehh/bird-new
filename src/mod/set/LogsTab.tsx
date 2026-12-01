@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useEffect } from 'react';
@@ -14,12 +15,12 @@ type Tab = 'activity' | 'errors';
 
 const ACTION_LABEL: Record<string, string> = {
   add: 'افزودن',
-  update: 'ویرایش',
-  delete: 'حذف',
+  update: t('action_edit'),
+  delete: t('action_delete'),
   export: 'خروجی',
   import: 'ورودی',
-  restore: 'بازگردانی',
-  other: 'سایر',
+  restore: t('action_restore'),
+  other: t('label_other'),
 };
 
 const ACTION_TONE: Record<string, string> = {
@@ -265,7 +266,7 @@ export default function LogsTab() {
  {timeStr}
  </div>
 
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginTop: 4 }}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>نوع</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginTop: 4 }}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_type')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>
  {log.type}
  </div>
@@ -320,7 +321,7 @@ export default function LogsTab() {
         open={showClear}
         onClose={() => setShowClear(false)}
         title="پاک کردن لاگ‌ها"
-        footer={<BtnRow><Btn variant="danger" onClick={handleClear}>پاک کن</Btn><Btn onClick={() => setShowClear(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="danger" onClick={handleClear}>پاک کن</Btn><Btn onClick={() => setShowClear(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <div style={{ textAlign: 'center', fontSize: 'var(--fs-md)', lineHeight: 1.9 }}>
           {tab === 'activity'

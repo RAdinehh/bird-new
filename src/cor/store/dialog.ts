@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 
 export type DialogType = 'alert' | 'success' | 'error' | 'confirm' | 'danger' | 'info';
@@ -64,7 +65,7 @@ export function showConfirm(
     title,
     message,
     confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : 'تأیید'),
-    cancelText: options?.cancelText || 'لغو',
+    cancelText: options?.cancelText || t('action_cancel'),
     onConfirm
   });
 }
@@ -92,7 +93,7 @@ export function showPromptAsync(
       title,
       message,
       confirmText: options.confirmText || (options.danger ? 'حذف کن' : 'تأیید'),
-      cancelText: options.cancelText || 'لغو',
+      cancelText: options.cancelText || t('action_cancel'),
       input: {
         label: options.label,
         placeholder: options.placeholder,
@@ -119,7 +120,7 @@ export function showConfirmAsync(
       title,
       message,
       confirmText: options?.confirmText || (options?.danger ? 'حذف کن' : 'تأیید'),
-      cancelText: options?.cancelText || 'لغو',
+      cancelText: options?.cancelText || t('action_cancel'),
       onConfirm: () => resolve(true),
       onCancel: () => resolve(false)
     });

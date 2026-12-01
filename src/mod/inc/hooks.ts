@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * hooks.ts — هوک‌های reactive برای انکوباسیون
  * از standards (تنظیمات) می‌خونه
@@ -25,13 +26,13 @@ export interface ResolvedProfile {
 export function useIncubationProfile(birdName: string | undefined): ResolvedProfile {
   const settings = useSet();
   const custom = (settings as any).customStandards || {};
-  const fallback = getIncubationDefault(birdName || 'مرغ');
+  const fallback = getIncubationDefault(birdName || t('chicken'));
 
   const inc = getIncubation(birdName || '', { customStandards: custom });
 
   if (inc) {
     return {
-      birdName: birdName || 'مرغ',
+      birdName: birdName || t('chicken'),
       setterTemp: inc.setterTemp,
       setterHumidity: inc.setterHumidity,
       hatcherTemp: inc.hatcherTemp,
@@ -43,7 +44,7 @@ export function useIncubationProfile(birdName: string | undefined): ResolvedProf
   }
 
   return {
-    birdName: birdName || 'مرغ',
+    birdName: birdName || t('chicken'),
     ...fallback,
     isCustom: false,
   };

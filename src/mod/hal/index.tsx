@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useAutoCenterTab } from '../../shr/hooks/useAutoCenterTab';
 /**
  * index.tsx — بخش hal
@@ -14,7 +15,7 @@ import { useHal } from './store';
 const BASE_TABS = [
   { id: 'halls', label: 'سالن‌ها' },
   { id: 'zones', label: 'بخش‌ها' },
-  { id: 'equip', label: 'تجهیزات' },
+  { id: 'equip', label: t('equipment') },
 ];
 
 type TabId = 'halls' | 'zones' | 'equip' | 'archive';

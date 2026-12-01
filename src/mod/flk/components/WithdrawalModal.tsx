@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * WithdrawalModal — نمایش وضعیت دوره پرهیز دارو
@@ -57,7 +58,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
       onClose={onClose}
       title="مدیریت دوره پرهیز"
       size="md"
-      footer={<BtnRow><Btn onClick={onClose} full>بستن</Btn></BtnRow>}
+      footer={<BtnRow><Btn onClick={onClose} full>{t('action_close')}</Btn></BtnRow>}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
         {items.length === 0 ? (
@@ -118,7 +119,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /> گله‌های درگیر</span>
               </span>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>
-                {fmt.count(items.length)} گله
+                {fmt.count(items.length)} {t('flock')}
               </span>
             </div>
 
@@ -151,7 +152,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
                       </div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, flexShrink: 0 }}>
-                      <Tag tone={tone}>{fmt.count(days)} روز</Tag>
+                      <Tag tone={tone}>{fmt.count(days)} {t('unit_day')}</Tag>
                       <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--dim)' }}>
                         {fmt.date(it.aw.until)}
                       </span>

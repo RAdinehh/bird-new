@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ProductionFormModal — فرم افزودن/ویرایش تولید تخم
@@ -56,26 +57,26 @@ export default function ProductionFormModal(props: Props) {
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش تخم‌گذاری' : 'ثبت تخم‌گذاری'}
-        footer={<BtnRow><Btn variant="primary" onClick={onSave}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <Grid2>
-          <Field label="گله" required>
+          <Field label={t('flock')} required>
             <SmartSelect
               value={form.flockId}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب گله"
               options={activeFlocks.map((f) => ({ value: String(f.id), label: String(f.name), icon: 'flock' }))}
               onChange={(val: string) => setForm({ ...form, flockId: val })}
             />
           </Field>
-          <Field label="تاریخ" required>
+          <Field label={t('label_date')} required>
             <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })}  autoToday />
           </Field>
         </Grid2>
 
         {flockCount > 0 ? (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600, textAlign: 'center' }}>
-            تعداد گله: {fmt.count(flockCount)} پرنده
+            تعداد گله: {fmt.count(flockCount)} {t('bird')}
           </div>
         ) : null}
 
@@ -83,14 +84,14 @@ export default function ProductionFormModal(props: Props) {
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="تخم خوراکی">
-              <NumField placeholder="۰" value={form.eatingCount} onChange={(e: any) => setForm({ ...form, eatingCount: e.target.value })} unit="عدد" min={0} integer />
+            <Field label={t('table_egg')}>
+              <NumField placeholder="۰" value={form.eatingCount} onChange={(e: any) => setForm({ ...form, eatingCount: e.target.value })} unit={t('unit_pcs')} min={0} integer />
             </Field>
             {!vErrors.eatingCount && <FieldHint fieldPath="egg.eatingCount" value={form.eatingCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="تخم نطفه‌دار" error={vErrors.fertileCount}>
-              <NumField placeholder="۰" value={form.fertileCount} onChange={(e: any) => setForm({ ...form, fertileCount: e.target.value })} unit="عدد" min={0} integer />
+            <Field label={t('fertile_egg')} error={vErrors.fertileCount}>
+              <NumField placeholder="۰" value={form.fertileCount} onChange={(e: any) => setForm({ ...form, fertileCount: e.target.value })} unit={t('unit_pcs')} min={0} integer />
             </Field>
             {!vErrors.fertileCount && <FieldHint fieldPath="egg.fertileCount" value={form.fertileCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
           </div>
@@ -116,21 +117,21 @@ export default function ProductionFormModal(props: Props) {
 
                 <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label="تخم شکسته" error={vErrors.brokenCount}>
-              <NumField placeholder="۰" value={form.brokenCount} onChange={(e: any) => setForm({ ...form, brokenCount: e.target.value })} unit="عدد" min={0} integer />
+            <Field label={t('broken_egg')} error={vErrors.brokenCount}>
+              <NumField placeholder="۰" value={form.brokenCount} onChange={(e: any) => setForm({ ...form, brokenCount: e.target.value })} unit={t('unit_pcs')} min={0} integer />
             </Field>
             {!vErrors.brokenCount && <FieldHint fieldPath="egg.brokenCount" value={form.brokenCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
             <Field label="تخم نرم" error={vErrors.softCount}>
-              <NumField placeholder="۰" value={form.softCount} onChange={(e: any) => setForm({ ...form, softCount: e.target.value })} unit="عدد" min={0} integer />
+              <NumField placeholder="۰" value={form.softCount} onChange={(e: any) => setForm({ ...form, softCount: e.target.value })} unit={t('unit_pcs')} min={0} integer />
             </Field>
             {!vErrors.softCount && <FieldHint fieldPath="egg.softCount" value={form.softCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
           </div>
         </Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label="تخم کثیف" error={vErrors.dirtyCount}>
-            <NumField placeholder="۰" value={form.dirtyCount} onChange={(e: any) => setForm({ ...form, dirtyCount: e.target.value })} unit="عدد" min={0} integer />
+          <Field label={t('dirty_egg')} error={vErrors.dirtyCount}>
+            <NumField placeholder="۰" value={form.dirtyCount} onChange={(e: any) => setForm({ ...form, dirtyCount: e.target.value })} unit={t('unit_pcs')} min={0} integer />
           </Field>
           {!vErrors.dirtyCount && <FieldHint fieldPath="egg.dirtyCount" value={form.dirtyCount} context={{ femaleCount: (selectedFlock as any)?.femaleCount ?? flockCount }} />}
         </div>
@@ -161,7 +162,7 @@ export default function ProductionFormModal(props: Props) {
             ) : null}
             <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--accent-border)', paddingTop: 6, marginTop: 2 }}>
               <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--accent)', fontWeight: 700 }}>جمع کل:</span>
-              <span style={{ fontSize: 'var(--fs-md)', color: 'var(--accent)', fontWeight: 700 }}>{fmt.count(totalEggs)} عدد</span>
+              <span style={{ fontSize: 'var(--fs-md)', color: 'var(--accent)', fontWeight: 700 }}>{fmt.count(totalEggs)} {t('unit_pcs')}</span>
             </div>
             {flockCount > 0 && healthy > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
@@ -184,12 +185,12 @@ export default function ProductionFormModal(props: Props) {
 
         <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} /> وزن (اختیاری)</span></SectionTitle>
         <Field label="وزن میانگین تخم" hint="اختیاری" error={vErrors.avgWeight}>
-          <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit="گرم" min={0} />
+          <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit={t('unit_gram')} min={0} />
         </Field>
         {!vErrors.avgWeight && <FieldHint fieldPath="egg.avgWeight" value={form.avgWeight} context={{ species: (selectedFlock as any)?.birdKind }} />}
 
-        <Field label="یادداشت">
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={(e: any) => setForm({ ...form, notes: e.target.value })} />
+        <Field label={t('label_notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={(e: any) => setForm({ ...form, notes: e.target.value })} />
           </Field>
 
         <ErrorBox>{err}</ErrorBox>

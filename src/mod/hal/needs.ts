@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * needs.ts — محاسبه نیاز تجهیزات بر اساس استاندارد و گله
  */
@@ -69,7 +70,7 @@ export function needDrinker(inp: NeedInput): CategoryNeed | null {
   // 🆕 به‌جای تعداد تجهیز، ظرفیت پرنده برمی‌گردونیم تا با calcInstalled هم‌واحد باشه
   return {
     value: inp.birdCount,
-    unit: 'پرنده',
+    unit: t('bird'),
     formula: `${inp.birdCount} پرنده`,
   };
 }
@@ -80,7 +81,7 @@ export function needFeeder(inp: NeedInput): CategoryNeed | null {
   // 🆕 ظرفیت پرنده
   return {
     value: inp.birdCount,
-    unit: 'پرنده',
+    unit: t('bird'),
     formula: `${inp.birdCount} پرنده`,
   };
 }

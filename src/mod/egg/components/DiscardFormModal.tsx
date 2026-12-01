@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DiscardFormModal — فرم ثبت دور ریخت تخم
@@ -37,7 +38,7 @@ const REASON_LABELS: Record<EggDiscardReason, string> = {
   broken_handling: 'شکستن در جابجایی',
   expired: 'تاریخ گذشته',
   contaminated: 'آلوده',
-  other: 'سایر',
+  other: t('label_other'),
 };
 
 export default function DiscardFormModal(props: Props) {
@@ -52,20 +53,20 @@ export default function DiscardFormModal(props: Props) {
       title="ثبت دور ریخت تخم"
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={onSave}>ذخیره</Btn>
-          <Btn onClick={() => setOpen(false)}>لغو</Btn>
+          <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
+          <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       <Grid2>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker
             value={form.date}
             onChange={v => setForm({ ...form, date: v })}
             autoToday
           />
         </Field>
-        <Field label="نوع" required>
+        <Field label={t('label_type')} required>
           <SmartSelect
             value={form.type}
             modalTitle="نوع تخم"
@@ -80,12 +81,12 @@ export default function DiscardFormModal(props: Props) {
       </Grid2>
 
       <Grid2>
-        <Field label="تعداد" required>
+        <Field label={t('unit_count')} required>
           <NumField
             placeholder="۰"
             value={form.count}
             onChange={e => setForm({ ...form, count: e.target.value })}
-            unit="عدد"
+            unit={t('unit_pcs')}
             min={0}
           />
         </Field>
@@ -105,10 +106,10 @@ export default function DiscardFormModal(props: Props) {
         </Field>
       </Grid2>
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <Textarea
           rows={2}
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           value={form.notes}
           onChange={e => setForm({ ...form, notes: e.target.value })}
         />
@@ -124,7 +125,7 @@ export default function DiscardFormModal(props: Props) {
           color: 'var(--warn)',
           fontWeight: 600,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {num(form.count)} تخم {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {num(form.count)} {t('egg')} {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
         </div>
       )}
 

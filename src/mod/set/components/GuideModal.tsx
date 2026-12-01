@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GuideModal — مودال راهنمای کاربری
@@ -17,7 +18,7 @@ export default function GuideModal({ open, onClose }: Props) {
       open={open}
       onClose={onClose}
       title="راهنمای کاربری"
-      footer={<Btn variant="primary" full onClick={onClose}>بستن</Btn>}
+      footer={<Btn variant="primary" full onClick={onClose}>{t('action_close')}</Btn>}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {GUIDE_SECTIONS.map((sec: any, i: number) => (

@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from '../components/OptionIcon';
 /**
  * filter/FilterBar.tsx — نوار فیلتر و مرتب‌سازی مرکزی
@@ -50,7 +51,7 @@ export function FilterBar<T>({
   groupDefs,
   recycleCount = 0,
   onOpenRecycleBin,
-  recycleLabel = 'فاکتور',
+  recycleLabel = t('invoice'),
 }: Props<T>) {
   const [openFilters, setOpenFilters] = useState(false);
   const [openSort, setOpenSort] = useState(false);
@@ -61,7 +62,7 @@ export function FilterBar<T>({
     if (groupDefs) return groupDefs.find(g => g.key === val)?.label || 'گروه';
     const fallback: Record<string, string> = {
       partyId: 'طرف حساب',
-      date: 'تاریخ',
+      date: t('label_date'),
       category: 'دسته کالا',
       workflow: 'وضعیت پرداخت',
     };
@@ -408,7 +409,7 @@ export function FilterBar<T>({
                 ? groupDefs.map(g => ({ val: g.key, label: g.label }))
                 : [
                     { val: 'partyId', label: 'طرف حساب' },
-                    { val: 'date', label: 'تاریخ' },
+                    { val: 'date', label: t('label_date') },
                     { val: 'category', label: 'دسته کالا' },
                     { val: 'workflow', label: 'وضعیت پرداخت' }
                   ])

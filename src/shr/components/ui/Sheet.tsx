@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** components/ui/Sheet.tsx */
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -95,7 +96,7 @@ export function Sheet({
           <button
             type="button"
             onClick={onClose}
-            aria-label="بستن"
+            aria-label={t('action_close')}
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               width: 32, height: 32, flexShrink: 0,

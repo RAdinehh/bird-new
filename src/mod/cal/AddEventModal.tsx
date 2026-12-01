@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { IconCalendar, IconNote, IconSyringe, IconLeaf, IconEgg, IconDollar, IconBell } from '../../shr/icons';
@@ -70,8 +71,8 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><IconCalendar size={16} /> افزودن رویداد</span>}
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={handleSave}>ذخیره</Btn>
-          <Btn onClick={handleCancel}>لغو</Btn>
+          <Btn variant="primary" onClick={handleSave}>{t('action_save')}</Btn>
+          <Btn onClick={handleCancel}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -84,7 +85,7 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
       </Field>
 
       <Grid2>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker value={date} onChange={setDate}  autoToday />
         </Field>
         <Field label="ساعت" hint="اختیاری">
@@ -100,9 +101,9 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
         </Select>
       </Field>
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
             <Textarea
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           value={notes}
           onChange={e => setNotes(e.target.value)}
         />

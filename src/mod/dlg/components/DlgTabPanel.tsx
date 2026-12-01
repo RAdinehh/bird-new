@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * DlgTabPanel — محتوای یک تب از ثبت روزانه (carousel)
  */
@@ -153,9 +154,9 @@ const summarizeColdLogFa = (log?: DailyLog): string => {
 };
 
 const getMonthKeyFa = (dateStr?: string): string => {
-  if (!dateStr) return "نامشخص";
+  if (!dateStr) return t('status_unknown');
   const match = dateStr.trim().match(/^(1[34]\d{2})\/(\d{2})/);
-  if (!match) return "نامشخص";
+  if (!match) return t('status_unknown');
   return `${fmt.code(match[1])}/${fmt.code(match[2])}`;
 };
 
@@ -250,7 +251,7 @@ useEffect(() => {
     items: logs,
     getId: (l: DailyLog) => l.id,
     onDelete: async (ids) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' ثبت روزانه حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' ثبت روزانه حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: DailyLog[] = [];
       let deletedCount = 0;
@@ -391,12 +392,12 @@ useEffect(() => {
               fontSize: '10px', fontWeight: 600, cursor: 'pointer',
             }}
           >
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" archiveLabel="آرشیو" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} archiveLabel={t('action_archive')} />
 
       {visibleList.length === 0 ? (
         <Empty
@@ -501,7 +502,7 @@ useEffect(() => {
                           disabled={alreadyInHot || coldRestoringId === item.id}
                           onClick={() => handleRestoreColdItem(item.id)}
                         >
-                          {alreadyInHot ? "موجود در ثبت‌های فعال" : coldRestoringId === item.id ? "در حال بازگردانی..." : "بازگردانی"}
+                          {alreadyInHot ? "موجود در ثبت‌های فعال" : coldRestoringId === item.id ? "در حال بازگردانی..." : t('action_restore')}
                         </Btn>
                       </div>
                       {summaryFa && (

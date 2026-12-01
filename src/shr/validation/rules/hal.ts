@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/hal.ts — سالن، بخش، تجهیزات
  */
@@ -29,20 +30,20 @@ export function createHallSchema(_ctx: ValidationContext = {}) {
     builtAt: persianDateOpt('تاریخ ساخت'),
     lastSanitizedAt: persianDateOpt('آخرین ضدعفونی'),
     notes: optionalStr(1000),
-    birdId: requiredId('پرنده'),
-    breedId: requiredId('نژاد'),
+    birdId: requiredId(t('bird')),
+    breedId: requiredId(t('breed')),
   });
 }
 
 export const ZoneSchema = z.object({
-  hallId: requiredId('سالن'),
+  hallId: requiredId(t('hall')),
   name: requiredStr('نام بخش', 2, 50),
   capacity: optionalFloatRange('ظرفیت', 0, 100000),
   notes: optionalStr(500),
 });
 
 export const EquipmentSchema = z.object({
-  hallId: requiredId('سالن'),
+  hallId: requiredId(t('hall')),
   /** 🆕 بخش اختیاری */
   zoneId: optionalStr(50),
   // 🆕 نوع دارایی اختیاری — از type خودکار محاسبه می‌شه
@@ -55,7 +56,7 @@ export const EquipmentSchema = z.object({
   type: requiredId('نوع تجهیز'),
   name: requiredStr('نام تجهیز', 2, 50),
   // محدوده‌های واقعی صنعت مرغداری
-  count: intRange('تعداد', 1, 5_000).nullable().optional(),
+  count: intRange(t('unit_count'), 1, 5_000).nullable().optional(),
   unit: z.enum(['pcs', 'kg', 'm2', 'm', 'L']),
   unitPrice: floatRange('قیمت واحد', 10_000, 3_000_000_000).nullable().optional(),
   purchasedAt: persianDateOpt('تاریخ خرید'),

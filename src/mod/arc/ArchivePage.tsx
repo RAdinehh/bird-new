@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
@@ -466,10 +467,10 @@ export default function ArchivePage() {
         rows.map(record => ({ storeKey: 'flk' as const, storeLabel: 'گله‌های بسته', record }))
       ),
       listArchived(undefined, ARCHIVE_STORES.tra).then(rows =>
-        rows.map(record => ({ storeKey: 'tra' as const, storeLabel: 'معاملات', record }))
+        rows.map(record => ({ storeKey: 'tra' as const, storeLabel: t('trades'), record }))
       ),
       listArchived(undefined, ARCHIVE_STORES.whs).then(rows =>
-        rows.map(record => ({ storeKey: 'whs' as const, storeLabel: 'انبار', record }))
+        rows.map(record => ({ storeKey: 'whs' as const, storeLabel: t('inventory'), record }))
       ),
       listArchived(undefined, ARCHIVE_STORES.inc).then(rows =>
         rows.map(record => ({ storeKey: 'inc' as const, storeLabel: 'جوجه‌کشی', record }))
@@ -634,7 +635,7 @@ export default function ArchivePage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           {kind === 'logs' && arcLogs.length > 0 && (
             <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-              در {fmt.count(new Set(arcLogs.map(r => r.flockId || '—')).size)} گله
+              در {fmt.count(new Set(arcLogs.map(r => r.flockId || '—')).size)} {t('flock')}
             </span>
           )}
           {kind === 'stores' && storeEntries.length > 0 && (
@@ -825,7 +826,7 @@ export default function ArchivePage() {
                                 disabled={isBusy}
                                 onClick={() => handleRestoreStoreEntry(entry)}
                               >
-                                {isBusy ? '…' : 'بازگردانی'}
+                                {isBusy ? '…' : t('action_restore')}
                               </Btn>
                             </div>
                           );
@@ -891,7 +892,7 @@ export default function ArchivePage() {
             const ageDays = getAgeDays(f);
             const costs = calcCosts(f);
             const isOpen = expandedId === f.id;
-            const statusLabel = f.status === 'sold' ? 'فروخته‌شده' : 'آرشیو';
+            const statusLabel = f.status === 'sold' ? 'فروخته‌شده' : t('action_archive');
 
             return (
               <ExpandableCard
@@ -906,25 +907,25 @@ export default function ArchivePage() {
                 badge={<Tag tone={f.status === 'sold' ? 'green' : 'gray'}>{statusLabel}</Tag>}
                 stats={
                   <>
-                    <span>سن نهایی: <b style={{ color: 'var(--text)' }}>{fmt.day(ageDays)} روز</b></span>
+                    <span>سن نهایی: <b style={{ color: 'var(--text)' }}>{fmt.day(ageDays)} {t('unit_day')}</b></span>
                     {f.currentCount ? <span>تعداد: <b style={{ color: 'var(--text)' }}>{fmt.count(f.currentCount)}</b></span> : null}
                     {f.updatedAt ? <span>آرشیو: <b style={{ color: 'var(--text)' }}>{formatArchiveIsoLabel(f.updatedAt.slice(0, 10)) || fmt.code(f.updatedAt.slice(0, 10))}</b></span> : null}
                   </>
                 }
               >
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات گله</SectionTitle>
- <Row l="پرنده"v={bird?.name || '—'} />
- <Row l="نژاد"v={breed?.name || '—'} />
- <Row l="سالن"v={hall?.name || '—'} />
- <Row l="نوع"v={f.type === 'layer'? 'تخم‌گذار': f.type === 'broiler'? 'گوشتی': 'مادر'} />
+ <Row l={t('bird')}v={bird?.name || '—'} />
+ <Row l={t('breed')}v={breed?.name || '—'} />
+ <Row l={t('hall')}v={hall?.name || '—'} />
+ <Row l={t('label_type')}v={f.type === 'layer'? t('farm_layer'): f.type === 'broiler'? t('farm_broiler'): t('farm_breeder')} />
  <Row l="منبع"v={SOURCE_LABEL[f.source] || '—'} />
  <Row l="تعداد اولیه"v={f.initialCount ? fmt.count(f.initialCount) : '—'} />
  {f.currentCount ? <Row l="تعداد نهایی"v={fmt.count(f.currentCount)} />: null}
  <Row l="سن نهایی"v={fmt.day(ageDays) + 'روز ('+ formatAge(ageDays) + ')'} />
 
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>تاریخ‌ها</SectionTitle>
- {f.hatchDate ? <Row l="هچ"v={fmt.date(f.hatchDate)} />: null}
- {f.purchaseDate ? <Row l="خرید"v={fmt.date(f.purchaseDate)} />: null}
+ {f.hatchDate ? <Row l={t('hatch')}v={fmt.date(f.hatchDate)} />: null}
+ {f.purchaseDate ? <Row l={t('purchase')}v={fmt.date(f.purchaseDate)} />: null}
  {f.startDate ? <Row l="شروع"v={fmt.date(f.startDate)} />: null}
 
  {costs.total >0 ? (
@@ -937,7 +938,7 @@ export default function ArchivePage() {
 
  {f.notes ? (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{f.notes}</div>
  </>
  ) : null}
@@ -948,7 +949,7 @@ export default function ArchivePage() {
  const ok = await showConfirmAsync('حذف نهایی گله', 'حذف کامل «'+ f.name + '»؟\n\nاین عمل قابل بازگشت نیست. برای همیشه پاک می‌شود.', { danger: true, confirmText: 'حذف کن'});
  if (!ok) return;
  remove(f.id);
- toastMsg.deleted('گله')
+ toastMsg.deleted(t('flock'))
  }} style={{ flex: 1 }}>حذف نهایی</Btn>
  </div>
  </ExpandableCard>
@@ -1082,7 +1083,7 @@ function LogsArchiveTab({
                       finally { setBusy(null); }
                     }}
                   >
-                    {busy === r.id ? '…' : 'بازگردانی'}
+                    {busy === r.id ? '…' : t('action_restore')}
                   </Btn>
                 </div>
               ))}

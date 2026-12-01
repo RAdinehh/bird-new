@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * MaintenanceModal.tsx — ثبت رکورد تعمیر برای دستگاه
  */
@@ -29,14 +30,14 @@ export default function MaintenanceModal(props: MaintenanceModalProps) {
       title="ثبت تعمیر"
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={onSave}>ذخیره</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
         </Field>
         <Field label="نوع تعمیر" required>
@@ -53,9 +54,9 @@ export default function MaintenanceModal(props: MaintenanceModalProps) {
             onChange={e => setForm({ ...form, cost: e.target.value })}
           />
         </Field>
-        <Field label="توضیحات">
+        <Field label={t('label_description')}>
           <Textarea
-            placeholder="توضیحات"
+            placeholder={t('label_description')}
             value={form.description}
             onChange={e => setForm({ ...form, description: e.target.value })}
           />

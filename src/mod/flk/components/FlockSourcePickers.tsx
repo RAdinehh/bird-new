@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockSourcePickers.tsx — انتخاب فاکتور خرید / هچ
@@ -116,7 +117,7 @@ export default function FlockSourcePickers({ form, setForm, onOpenInvoicePicker,
               }}
             >
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {form.hatchId ? 'هچ ' + fmt.date(form.hatchDate || '') : '— انتخاب از هچ —'}
+                {form.hatchId ? t('hatch') + fmt.date(form.hatchDate || '') : '— انتخاب از هچ —'}
               </span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--dim)" strokeWidth="2.5">
                 <path d="m6 9 6 6 6-6"/>

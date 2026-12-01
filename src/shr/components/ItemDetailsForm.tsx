@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { getSmartFeedIcon } from '../icons/AppIcons';
 import { OptionIcon } from './OptionIcon';
 import { AppIconKey } from '../icons/AppIcons';
@@ -167,7 +168,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     }
     if (typeof f.currentCount === 'number') parts.push(getGlobalFormat().count(f.currentCount) + ' قطعه');
     const age = getAgeDays(f);
-    if (age != null && age >= 0) parts.push('سن ' + getGlobalFormat().day(age) + ' روز');
+    if (age != null && age >= 0) parts.push('سن ' + getGlobalFormat().day(age) + t('unit_day'));
     return { value: f.id, label: f.name, icon: 'flock' };
   });
 
@@ -306,11 +307,11 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         placeholder={
           category === 'feed' ? 'ذرت، سویا، کنجاله' :
           category === 'medicine' ? 'آنتی‌بیوتیک، ویتامین' :
-          category === 'herbal' ? 'نام' :
+          category === 'herbal' ? t('label_name') :
           category === 'vaccine' ? 'نیوکاسل، برونشیت' :
           category === 'equipment' ? 'آبخوری نیپل، هیتر گازی' :
-          category === 'chick' ? 'نام' :
-          category === 'egg' || category === 'fertile_egg' ? 'تخم نطفه‌دار' :
+          category === 'chick' ? t('label_name') :
+          category === 'egg' || category === 'fertile_egg' ? t('fertile_egg') :
           category === 'adult' ? 'مرغ مادر' :
           category === 'manure' ? 'کود مرغی' :
           'نام کالا یا شرح'
@@ -384,10 +385,10 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         {/* --- بخش ۱: هویت پرنده --- */}
         <Grid2>
           <Field label={FIELD_META.bird.label} required error={err('birdId')} onTouch={touch('birdId')}>
-            <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.bird.modalTitle} disabled={!!item.existingFlockId || (!isPurchase && !!item.flockId)} />
+            <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder={t('label_select_placeholder')} modalTitle={FIELD_META.bird.modalTitle} disabled={!!item.existingFlockId || (!isPurchase && !!item.flockId)} />
           </Field>
           <Field label={FIELD_META.breed.label} required error={err('breedId')} onTouch={touch('breedId')}>
-            <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.breed.modalTitle} disabled={!!item.existingFlockId || (!isPurchase && !!item.flockId)} />
+            <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder={t('label_select_placeholder')} modalTitle={FIELD_META.breed.modalTitle} disabled={!!item.existingFlockId || (!isPurchase && !!item.flockId)} />
             {item.birdId && breedsForBird.length === 0 && (
               <div style={{ color: 'var(--warn)', fontSize: 11, marginTop: 4, fontWeight: 600 }}>
                 برای این پرنده هنوز نژادی ثبت نشده است. ابتدا از بخش «پرنده و نژاد» نژاد تعریف کنید.
@@ -438,7 +439,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 } else {
                   updateItem({ ageDays: null });
                 }
-              }} unit="روز" min={0} placeholder="۰" />
+              }} unit={t('unit_day')} min={0} placeholder="۰" />
             </Field>
           )}
         </Grid2>
@@ -481,10 +482,10 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         {isPurchase && (
           <Grid2>
             <Field label="سالن مقصد">
-              <SmartSelect value={String(item.hallId || '')} onChange={v => updateItem({ hallId: v, zoneId: '' })} options={hallOptions} placeholder="— انتخاب —" modalTitle="انتخاب سالن مقصد" />
+              <SmartSelect value={String(item.hallId || '')} onChange={v => updateItem({ hallId: v, zoneId: '' })} options={hallOptions} placeholder={t('label_select_placeholder')} modalTitle="انتخاب سالن مقصد" />
             </Field>
             <Field label="بخش مقصد">
-              <SmartSelect value={String(item.zoneId || '')} onChange={v => updateItem({ zoneId: v })} options={zoneOptions} placeholder="— انتخاب —" disabled={!item.hallId} modalTitle="انتخاب بخش مقصد" />
+              <SmartSelect value={String(item.zoneId || '')} onChange={v => updateItem({ zoneId: v })} options={zoneOptions} placeholder={t('label_select_placeholder')} disabled={!item.hallId} modalTitle="انتخاب بخش مقصد" />
             </Field>
           </Grid2>
         )}
@@ -496,7 +497,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               let v = parseFaNum(e.target.value) || null;
               if (isPurchase && v !== null && v > 100) v = 100;
               updateItem({ chickWeight: v });
-            }} unit="گرم" min={isPurchase ? 20 : 0} max={isPurchase ? 100 : 50000} />
+            }} unit={t('unit_gram')} min={isPurchase ? 20 : 0} max={isPurchase ? 100 : 50000} />
           </Field>
           {quantityField}
         </Grid2>
@@ -540,11 +541,11 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
 
         {/* --- بخش ۱: هویت مشتق‌شده از گله --- */}
         <Grid2>
-          <Field label={FIELD_META.bird.label} required error={err('birdId')} onTouch={touch('birdId')} lockedFrom={isSaleLocked ? "گله" : undefined}>
-            <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.bird.modalTitle} disabled={isLocked} />
+          <Field label={FIELD_META.bird.label} required error={err('birdId')} onTouch={touch('birdId')} lockedFrom={isSaleLocked ? t('flock') : undefined}>
+            <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder={t('label_select_placeholder')} modalTitle={FIELD_META.bird.modalTitle} disabled={isLocked} />
           </Field>
-          <Field label={FIELD_META.breed.label} required error={err('breedId')} onTouch={touch('breedId')} lockedFrom={isSaleLocked ? "گله" : undefined}>
-            <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.breed.modalTitle} disabled={isLocked || !item.birdId} />
+          <Field label={FIELD_META.breed.label} required error={err('breedId')} onTouch={touch('breedId')} lockedFrom={isSaleLocked ? t('flock') : undefined}>
+            <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder={t('label_select_placeholder')} modalTitle={FIELD_META.breed.modalTitle} disabled={isLocked || !item.birdId} />
           </Field>
         </Grid2>
         {hasIncompatibleBreedsOnly && (
@@ -585,7 +586,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 } else {
                   updateItem({ ageDays: null });
                 }
-              }} unit="روز" min={0} placeholder="۰" />
+              }} unit={t('unit_day')} min={0} placeholder="۰" />
             </Field>
           )}
         </Grid2>
@@ -626,10 +627,10 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
 
             <Grid2>
               <Field label="سالن مقصد">
-                <SmartSelect value={String(item.hallId || '')} onChange={v => updateItem({ hallId: v, zoneId: '' })} options={hallOptions} placeholder="— انتخاب —" modalTitle="انتخاب سالن مقصد" />
+                <SmartSelect value={String(item.hallId || '')} onChange={v => updateItem({ hallId: v, zoneId: '' })} options={hallOptions} placeholder={t('label_select_placeholder')} modalTitle="انتخاب سالن مقصد" />
               </Field>
               <Field label="بخش مقصد">
-                <SmartSelect value={String(item.zoneId || '')} onChange={v => updateItem({ zoneId: v })} options={zoneOptions} placeholder="— انتخاب —" disabled={!item.hallId} modalTitle="انتخاب بخش مقصد" />
+                <SmartSelect value={String(item.zoneId || '')} onChange={v => updateItem({ zoneId: v })} options={zoneOptions} placeholder={t('label_select_placeholder')} disabled={!item.hallId} modalTitle="انتخاب بخش مقصد" />
               </Field>
             </Grid2>
           </>
@@ -638,15 +639,15 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
         {/* --- بخش ۳: مقدار و فروش --- */}
         <Grid2>
           <Field label="وزن زنده (کیلوگرم)" hint="برای محاسبه قیمت">
-            <Input mode="number" value={item.liveWeight != null && item.liveWeight > 0 ? String(item.liveWeight) : ''} onChange={e => updateItem({ liveWeight: parseFaNum(e.target.value) || null })} unit="کیلوگرم" min={0} placeholder="۰" />
+            <Input mode="number" value={item.liveWeight != null && item.liveWeight > 0 ? String(item.liveWeight) : ''} onChange={e => updateItem({ liveWeight: parseFaNum(e.target.value) || null })} unit={t('unit_kg')} min={0} placeholder="۰" />
           </Field>
           <Field label="قیمت بر حسب">
             <SmartSelect
               value={String(item.priceUnit || 'perBird')}
               modalTitle="انتخاب مبنای قیمت"
               options={[
-                { value: 'perBird', label: 'پرنده', icon: 'chicken' },
-                { value: 'perKg', label: 'کیلوگرم', icon: 'scale' },
+                { value: 'perBird', label: t('bird'), icon: 'chicken' },
+                { value: 'perKg', label: t('unit_kg'), icon: 'scale' },
               ]}
               onChange={v => updateItem({ priceUnit: v })}
             />
@@ -660,14 +661,14 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               <SmartSelect
                 value={String(item.saleReason || '')}
                 modalTitle="انتخاب دلیل فروش"
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 options={[
                   { value: 'culling', label: 'کالینگ', icon: 'flock' },
                   { value: 'sick', label: 'بیماری', icon: 'meds' },
                   { value: 'old_age', label: 'پایان‌دوره', icon: 'chicken' },
                   { value: 'surplus', label: 'مازاد گله', icon: 'stats' },
                   { value: 'breeding_stock', label: 'فروش مولد' },
-                  { value: 'other', label: 'سایر' },
+                  { value: 'other', label: t('label_other') },
                 ]}
                 onChange={v => updateItem({ saleReason: v })}
               />
@@ -757,7 +758,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 unitPrice: wItem?.lastPrice || item.unitPrice,
                 description: wItem?.name || item.description,
               });
-            }} options={feedItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: getSmartFeedIcon(i.name, 'feed') }))} placeholder="— انتخاب —" modalTitle="انتخاب کالای انبار" />
+            }} options={feedItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: getSmartFeedIcon(i.name, 'feed') }))} placeholder={t('label_select_placeholder')} modalTitle="انتخاب کالای انبار" />
           </Field>
         )}
         <Grid2>
@@ -799,7 +800,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 unitPrice: wItem?.lastPrice || item.unitPrice,
                 description: wItem?.name || item.description,
               });
-            }} options={medItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: 'meds' }))} placeholder="— انتخاب —" modalTitle="انتخاب دارو یا واکسن" />
+            }} options={medItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: 'meds' }))} placeholder={t('label_select_placeholder')} modalTitle="انتخاب دارو یا واکسن" />
           </Field>
         )}
 
@@ -810,7 +811,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
           </Field>
           {isPurchase && (
             <Field label="دوره پرهیز (روز)" hint="بعد از مصرف، چند روز فروش محصول ممنوع">
-              <Input mode="number" value={item.withdrawalDays != null && item.withdrawalDays > 0 ? String(item.withdrawalDays) : ''} onChange={e => updateItem({ withdrawalDays: Math.round(parseFaNum(e.target.value)) || null })} unit="روز" min={0} max={365} />
+              <Input mode="number" value={item.withdrawalDays != null && item.withdrawalDays > 0 ? String(item.withdrawalDays) : ''} onChange={e => updateItem({ withdrawalDays: Math.round(parseFaNum(e.target.value)) || null })} unit={t('unit_day')} min={0} max={365} />
             </Field>
           )}
         </Grid2>
@@ -856,7 +857,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               });
             }}
             options={manureItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: 'manure' }))}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب کالای کود"
           />
         </Field>
@@ -883,14 +884,14 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
       { value: 'heating', label: 'گرمایش', icon: 'heating' },
       { value: 'cooling', label: 'سرمایش', icon: 'cooling' },
       { value: 'ventilation', label: 'تهویه', icon: 'ventilation' },
-      { value: 'feeding', label: 'دانخوری', icon: 'feeder' },
-      { value: 'drinking', label: 'آبخوری', icon: 'drinker' },
+      { value: 'feeding', label: t('feeder'), icon: 'feeder' },
+      { value: 'drinking', label: t('drinker'), icon: 'drinker' },
       { value: 'lighting', label: 'روشنایی', icon: 'lighting' },
       { value: 'cleaning', label: 'شست‌وشو', icon: 'cleaning' },
       { value: 'weighing', label: 'ترازو', icon: 'weighing' },
       { value: 'power', label: 'برق', icon: 'generator' },
       { value: 'cage', label: 'قفس', icon: 'cage' },
-      { value: 'other', label: 'سایر', icon: 'hand_tools' },
+      { value: 'other', label: t('label_other'), icon: 'hand_tools' },
     ];
     const EQUIP_KINDS = [
       { value: 'asset', label: 'تجهیز دائمی' , icon: 'equipment' },
@@ -904,7 +905,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
             <SmartSelect
               value={String(item.equipmentCategory || '')}
               modalTitle="انتخاب دسته تجهیزات"
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               options={EQUIP_CATEGORIES}
               onChange={v => updateItem({ equipmentCategory: v, equipmentType: '' })}
             />
@@ -913,7 +914,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
             <SmartSelect
               value={String(item.equipmentKind || item.equipmentType || '')}
               modalTitle="انتخاب نوع تجهیز"
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               options={EQUIP_KINDS}
               disabled={!item.equipmentCategory}
               onChange={v => updateItem({ equipmentKind: v, equipmentType: v })}
@@ -931,10 +932,10 @@ if (category === 'egg' || category === 'fertile_egg') {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>      <SecTitle icon="egg" title="اطلاعات تخم" />
       <Grid2>
         <Field label={FIELD_META.bird.label} required error={err('birdId')} onTouch={touch('birdId')}>
-          <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder="— انتخاب —" modalTitle={FIELD_META.bird.modalTitle} />
+          <SmartSelect value={String(item.birdId || '')} error={err('birdId')} onChange={v => updateItem({ birdId: v, breedId: '' })} options={birdOptions} placeholder={t('label_select_placeholder')} modalTitle={FIELD_META.bird.modalTitle} />
         </Field>
         <Field label={FIELD_META.breed.label} required error={err('breedId')} onTouch={touch('breedId')}>
-          <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder="— انتخاب —"
+          <SmartSelect value={String(item.breedId || '')} error={err('breedId')} onChange={v => updateItem({ breedId: v })} options={breedOptions} placeholder={t('label_select_placeholder')}
             disabled={!item.birdId} modalTitle={FIELD_META.breed.modalTitle} />
         </Field>
       </Grid2>
@@ -951,7 +952,7 @@ if (category === 'egg' || category === 'fertile_egg') {
 // ========== واکسن و داروی گیاهی ==========
 if (category === 'vaccine' || category === 'herbal') {
     const subItems = (whsItems || []).filter(w => w.category === category);
-    const subLabel = category === 'vaccine' ? 'واکسن' : 'داروی گیاهی';
+    const subLabel = category === 'vaccine' ? t('vaccine') : t('herbal');
     const subExample = category === 'vaccine' ? 'واکسن نیوکاسل، برونشیت' : 'عرقیات، سیر';
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="meds" title={category === 'vaccine' ? 'اطلاعات واکسن' : 'اطلاعات داروی گیاهی'} />
@@ -979,7 +980,7 @@ if (category === 'vaccine' || category === 'herbal') {
                 });
               }}
               options={subItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: category === 'herbal' ? 'herbal' : 'meds' }))}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle={category === 'vaccine' ? 'انتخاب واکسن' : 'انتخاب داروی گیاهی'}
             />
           </Field>
@@ -993,7 +994,7 @@ if (category === 'vaccine' || category === 'herbal') {
   if (category === 'other') {
     const COST_TYPES = [
       { value: 'fuel', label: 'سوخت', icon: 'fuel' },
-      { value: 'bedding', label: 'بستر', icon: 'litter' },
+      { value: 'bedding', label: t('litter'), icon: 'litter' },
       { value: 'biosecurity', label: 'ضدعفونی', icon: 'biosecurity' },
       { value: 'vet_lab', label: 'دامپزشکی', icon: 'vet_lab' },
       { value: 'labor', label: 'دستمزد', icon: 'labor' },
@@ -1002,7 +1003,7 @@ if (category === 'vaccine' || category === 'herbal') {
       { value: 'maintenance', label: 'تعمیرات', icon: 'equipment' },
       { value: 'packaging', label: 'بسته‌بندی', icon: 'inventory' },
       { value: 'rent', label: 'اجاره', icon: 'rent' },
-      { value: 'other', label: 'سایر', icon: 'other' },
+      { value: 'other', label: t('label_other'), icon: 'other' },
     ];
     const ct = String(item.costType || '');
     const otherCfg = getOtherCostConfig(ct);
@@ -1023,7 +1024,7 @@ if (category === 'vaccine' || category === 'herbal') {
               <SmartSelect
                 value={ct}
                 modalTitle="انتخاب زیرمجموعه"
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 options={COST_TYPES}
                 onChange={v => {
                   const cfg = getOtherCostConfig(v);
@@ -1163,7 +1164,7 @@ if (category === 'vaccine' || category === 'herbal') {
         {/* ردیف ۲: تعداد شکسته + تعداد کل */}
         <Grid2>
           <Field label="تعداد شکسته" hint="اختیاری — جزئیات">
-            <Input mode="number" value={item.brokenEggCount != null && item.brokenEggCount > 0 ? String(item.brokenEggCount) : ''} onChange={e => updateItem({ brokenEggCount: Math.round(parseFaNum(e.target.value)) || null })} unit="عدد" min={0} />
+            <Input mode="number" value={item.brokenEggCount != null && item.brokenEggCount > 0 ? String(item.brokenEggCount) : ''} onChange={e => updateItem({ brokenEggCount: Math.round(parseFaNum(e.target.value)) || null })} unit={t('unit_pcs')} min={0} />
           </Field>
 
         </Grid2>
@@ -1183,7 +1184,7 @@ if (category === 'vaccine' || category === 'herbal') {
               });
             }}
             options={brokenItems.map(i => ({ value: i.id, label: i.name, subtitle: `موجودی ${formatQty(i.currentStock, i.unit)}`, icon: 'broken_egg' }))}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب کالای تخم شکسته"
           />
         </Field>

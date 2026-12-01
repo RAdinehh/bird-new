@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { toFa } from '../../../shr/utils/fa';
 import { Btn, Select, Tag } from '../../../shr/components/ui';
@@ -130,8 +131,8 @@ export default function DeviceCard({
  <button
  type="button"
  onClick={() =>onRemoveMaintenance(m.id)}
- title="حذف"
- aria-label="حذف"
+ title={t('action_delete')}
+ aria-label={t('action_delete')}
  style={{
  position: 'absolute',
  top: 3,
@@ -164,7 +165,7 @@ export default function DeviceCard({
 
  {d.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 8, background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{d.notes}</div>
  </>
  )}

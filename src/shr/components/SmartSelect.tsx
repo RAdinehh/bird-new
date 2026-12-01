@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { resolveTermIcon } from '../icons/semanticConcepts';
 /**
  * SmartSelect.tsx — انتخاب‌گر یکپارچه روی SelectSheetShell (بدون منوی بومی اندروید)
@@ -43,7 +44,7 @@ interface Props {
 
 export default function SmartSelect({
   value, onChange, options,
-  placeholder = '— انتخاب —',
+  placeholder = t('label_select_placeholder'),
   groupLabels = {}, groupIcons = {},
   autoThreshold = 4,
   disabled = false,

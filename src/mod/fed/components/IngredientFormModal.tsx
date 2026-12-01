@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { getWhsItemIcon } from '../../whs/helpers';
 import { getSmartFeedIcon, type AppIconKey } from '../../../shr/icons/AppIcons';
@@ -32,7 +33,7 @@ export default function IngredientFormModal(props: Props) {
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش ماده' : 'افزودن ماده اولیه'}
-        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         {!form.id && (
           <Field label="انتخاب از کتابخانه" hint="یکی از مواد پیش‌فرض را انتخاب کنید">
@@ -51,11 +52,11 @@ export default function IngredientFormModal(props: Props) {
         )}
 
         <Field label="نام ماده" required>
-          <Input placeholder="نام" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          <Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
         </Field>
 
         <Grid2>
-          <Field label="دسته" required>
+          <Field label={t('label_category')} required>
             <SmartSelect
               value={form.category}
               onChange={v => v && setForm({ ...form, category: v as IngredientCategory })}
@@ -82,7 +83,7 @@ export default function IngredientFormModal(props: Props) {
           <Field label="فیبر"><NumField value={form.fiber} onChange={e => setForm({ ...form, fiber: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
         <Grid2>
-          <Field label="کلسیم"><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
+          <Field label={t('calcium')}><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="فسفر"><NumField value={form.phosphorus} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
         <Grid2>
@@ -107,13 +108,13 @@ export default function IngredientFormModal(props: Props) {
                 subtitle: (i => i.name)(c),
                 icon: c.icon || getWhsItemIcon(c.name, c.category),
               }))}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب کالا"
             />
         </Field>
 
-        <Field label="یادداشت">
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
+        <Field label={t('label_notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </Field>
 
         <ErrorBox>{err}</ErrorBox>

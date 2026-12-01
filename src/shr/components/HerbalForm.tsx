@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { Field, Grid2, Grid3, Input, Select, HelpIcon } from './ui';
 import SmartSelect from './SmartSelect';
 import { FORM_DESC, USE_METHOD_DESC } from '../constants/herbal';
@@ -12,7 +13,7 @@ import { ToggleChip } from './itemFormHelpers';
 export default function HerbalForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const h: HerbalDetails = item.herbalDetails || {
     name: '', temperament: '', properties: [], form: '',
-    doseValue: null, doseUnit: 'گرم', useMethod: '', durationDays: null, times: [],
+    doseValue: null, doseUnit: t('unit_gram'), useMethod: '', durationDays: null, times: [],
   };
 
   const setH = (patch: Partial<HerbalDetails>) => {
@@ -40,7 +41,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
       </div>
 
       <Field label="نام دوا" required>
-        <Input value={h.name} onChange={e => setH({ name: e.target.value })} placeholder="نام" />
+        <Input value={h.name} onChange={e => setH({ name: e.target.value })} placeholder={t('label_name')} />
       </Field>
 
       <Grid2>
@@ -55,7 +56,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
             value={h.form}
             onChange={v => setH({ form: v as MedicineForm })}
             options={Object.entries(FORM_LABEL).map(([k, v]) => ({ value: k, label: v }))}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب نوع دوا"
           />
         </Field>
@@ -87,11 +88,11 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
             onChange={e => setH({ doseValue: parseFaNum(e.target.value) || null })}
             unit={h.doseUnit} min={0} />
         </Field>
-        <Field label="واحد">
+        <Field label={t('label_unit')}>
           <Select value={h.doseUnit} onChange={e => setH({ doseUnit: e.target.value })}>
-            <option value="گرم">گرم</option>
+            <option value={t('unit_gram')}>{t('unit_gram')}</option>
             <option value="میلی‌لیتر">میلی‌لیتر</option>
-            <option value="عدد">عدد</option>
+            <option value={t('unit_pcs')}>{t('unit_pcs')}</option>
             <option value="قطره">قطره</option>
           </Select>
         </Field>
@@ -103,7 +104,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
             value={h.useMethod}
             onChange={v => setH({ useMethod: v as MedicineUseMethod })}
             options={Object.entries(USE_METHOD_LABEL).map(([k, v]) => ({ value: k, label: v }))}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب نحوه مصرف"
           />
         </Field>
@@ -112,7 +113,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
             mode="number"
             value={h.durationDays !== null ? String(h.durationDays) : ''}
             onChange={e => setH({ durationDays: Math.round(parseFaNum(e.target.value)) || null })}
-            unit="روز" min={0} />
+            unit={t('unit_day')} min={0} />
         </Field>
       </Grid2>
 

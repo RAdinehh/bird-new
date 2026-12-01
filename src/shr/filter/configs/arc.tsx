@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/arc.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconClock, IconUser, IconCalendar } from '../../icons';
 import { type Flock, getAgeDays as flkGetAgeDays } from '../../../mod/flk/store';
@@ -54,8 +55,8 @@ const ARCHIVE_REASON_OPTIONS = Object.entries(ARCHIVE_REASON_LABELS).map(([value
 
 const STORE_OPTIONS = [
   { value: 'flk', label: 'گله‌ها', icon: 'flock' },
-  { value: 'tra', label: 'معاملات', icon: 'invoice' },
-  { value: 'whs', label: 'انبار', icon: 'inventory' },
+  { value: 'tra', label: t('trades'), icon: 'invoice' },
+  { value: 'whs', label: t('inventory'), icon: 'inventory' },
   { value: 'inc', label: 'جوجه‌کشی', icon: 'incubator' },
 ];
 
@@ -71,10 +72,10 @@ export function getArcArchiveConfig(ctx: {
         getValue: (f: Flock) => toComparableJalaliDate(f.updatedAt || f.startDate || ''),
       },
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'archived', label: 'آرشیو', icon: 'archive_box' },
+          { value: 'archived', label: t('action_archive'), icon: 'archive_box' },
           { value: 'sold', label: 'فروخته شده', icon: 'cash' },
         ],
         getValue: (f: Flock) => f.status || 'archived',
@@ -84,22 +85,22 @@ export function getArcArchiveConfig(ctx: {
         key: 'type', label: 'نوع گله', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'layer', label: 'تخم‌گذار', icon: 'farm_layer' },
-          { value: 'broiler', label: 'گوشتی', icon: 'farm_broiler' },
-          { value: 'breeder', label: 'مادر', icon: 'farm_breeder' },
+          { value: 'layer', label: t('farm_layer'), icon: 'farm_layer' },
+          { value: 'broiler', label: t('farm_broiler'), icon: 'farm_broiler' },
+          { value: 'breeder', label: t('farm_breeder'), icon: 'farm_breeder' },
         ],
         getValue: (f: Flock) => f.type || '',
         multi: true,
       },
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birds.map(b => ({ value: b.id, label: b.name })),
         getValue: (f: Flock) => f.birdId || '',
         multi: true,
       },
       {
-        key: 'hallId', label: 'سالن', kind: 'enum',
+        key: 'hallId', label: t('hall'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: ctx.halls.map(h => ({ value: h.id, label: h.name })),
         getValue: (f: Flock) => f.hallId || '',
@@ -148,7 +149,7 @@ export function getArcLogsConfig(ctx: {
         getValue: (r: ArchiveRecord) => toComparableJalaliDate(r.date || ''),
       },
       {
-        key: 'flockId', label: 'گله', kind: 'enum',
+        key: 'flockId', label: t('flock'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.flocks.map(f => ({ value: f.id, label: f.name })),
         getValue: (r: ArchiveRecord) => r.flockId || '',
@@ -162,7 +163,7 @@ export function getArcLogsConfig(ctx: {
         multi: true,
       },
       {
-        key: 'hasDeaths', label: 'تلفات', kind: 'enum',
+        key: 'hasDeaths', label: t('mortality'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },

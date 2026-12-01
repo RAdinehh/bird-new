@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * HallsPage — سالن‌ها
  */
@@ -133,7 +134,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
       } else {
         msg += `این سالن هیچ بخش، تجهیز یا گله فعالی ندارد.`;
       }
-      const ok = await showConfirmAsync('حذف گروهی', msg, { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), msg, { danger: true });
       if (!ok) return;
       const backups: Hall[] = [];
       for (const id of ids) {
@@ -146,7 +147,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'سالن')
+      toastMsg.deletedBulk(backups.length, t('hall'))
     },
     onArchive: async (ids) => {
       const ok = await showConfirmAsync('آرشیو گروهی', `${getGlobalFormat().count(ids.length)} سالن آرشیو شوند؟`, { danger: false });
@@ -154,7 +155,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
       for (const id of ids) {
         try { updateHall(id, { archived: true }); } catch {}
       }
-      toastMsg.archivedBulk(ids.length, 'سالن');
+      toastMsg.archivedBulk(ids.length, t('hall'));
     },
   });
 
@@ -281,7 +282,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         const { id, createdAt, updatedAt, ...rest } = h;
         addHall(rest);
       });
-      toastMsg.restored(items.length > 1 ? 'سالن‌ها' : 'سالن');
+      toastMsg.restored(items.length > 1 ? 'سالن‌ها' : t('hall'));
     } catch (err) {
       toastMsg.error('بازگردانی ناموفق');
     }
@@ -323,7 +324,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -373,7 +374,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         </>
       )}
 
-      {!open && <MultiSelectBar ms={ms} deleteLabel="حذف" />}
+      {!open && <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />}
 
       {ms.selectionMode && !open && <div style={{ height: 90 }} />}
 

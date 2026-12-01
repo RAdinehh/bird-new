@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * ZoneFormModal — مودال فرم بخش (Zone)
  * استخراج‌شده از ZonesPage طبق FOUNDATION ۳.۳ (فایل ≤ ۴۰۰ خط)
@@ -50,17 +51,17 @@ export default function ZoneFormModal({
       title={isEdit ? 'ویرایش بخش' : 'افزودن بخش'}
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={save}>ذخیره</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn variant="primary" onClick={save}>{t('action_save')}</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
-      <Field label="سالن" required error={vErrors.hallId}>
+      <Field label={t('hall')} required error={vErrors.hallId}>
         <SmartSelect
           value={form.hallId}
           onChange={v => setForm((f) => ({ ...f, hallId: v }))}
           options={halls.map(c => ({ value: c.id, label: c.name, icon: 'hall' }))}
-          placeholder="— انتخاب —"
+          placeholder={t('label_select_placeholder')}
           modalTitle="انتخاب سالن"
         />
       </Field>
@@ -108,16 +109,16 @@ export default function ZoneFormModal({
             placeholder="۰"
             value={form.capacity}
             onChange={e => { onErrorClear?.(); setForm({ ...form, capacity: e.target.value }); }}
-            unit="پرنده"
+            unit={t('bird')}
             min={0}
             max={hallRemaining != null && hallRemaining > 0 ? hallRemaining : 100000}
           />
         </Field>
       </Grid2>
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <Textarea
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           value={form.notes}
           onChange={e => setForm({ ...form, notes: e.target.value })}
         />

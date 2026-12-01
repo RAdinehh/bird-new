@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/hal.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconDollar, IconClock, IconUser, IconCalendar, IconPackage } from '../../icons';
 import { type Zone, type Hall, type Equipment, EQUIP_LABELS, STATUS_LABELS, CATEGORY_LABELS } from '../../../mod/hal/store';
@@ -8,7 +9,7 @@ export function getHalZonesConfig(ctx: { halls: Hall[] }): FilterConfig<Zone> {
   return {
     filterDefs: [
       {
-        key: 'hallId', label: 'سالن', kind: 'enum',
+        key: 'hallId', label: t('hall'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.halls.map(h => ({ value: h.id, label: h.name })),
         getValue: (z: Zone) => z.hallId || '',
@@ -25,7 +26,7 @@ export function getHalZonesConfig(ctx: { halls: Hall[] }): FilterConfig<Zone> {
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Zone, b: Zone) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
@@ -58,13 +59,13 @@ export function getHalHallsConfig(ctx: {
   return {
     filterDefs: [
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birdNames.map(b => ({ value: b.id, label: b.name })),
         getValue: (h: Hall) => h.birdId || '',
       },
       {
-        key: 'breedId', label: 'نژاد', kind: 'enum',
+        key: 'breedId', label: t('breed'), kind: 'enum',
         icon: <IconTag size={18} />,
         options: ctx.breeds.map(b => ({ value: b.id, label: b.name })),
         getValue: (h: Hall) => h.breedId || '',
@@ -79,7 +80,7 @@ export function getHalHallsConfig(ctx: {
         getValue: (h: Hall) => ctx.zones.some(z => z.hallId === h.id) ? 'yes' : 'no',
       },
       {
-        key: 'hasEquip', label: 'تجهیزات', kind: 'enum',
+        key: 'hasEquip', label: t('equipment'), kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },
@@ -136,7 +137,7 @@ export function getHalEquipmentConfig(ctx: {
     filterDefs: [
       // ═══ ۱. وضعیت ═══
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: Object.entries(STATUS_LABELS as Record<string, { icon: string; name: string }>).map(([k, v]) => ({
           value: k,
@@ -146,14 +147,14 @@ export function getHalEquipmentConfig(ctx: {
       },
       // ═══ ۲. مکان ═══
       {
-        key: 'hallId', label: 'سالن', kind: 'enum',
+        key: 'hallId', label: t('hall'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.halls.map(h => ({ value: h.id, label: h.name })),
         getValue: (e: Equipment) => e.hallId || '',
       },
       // ═══ ۲. دسته‌بندی ═══
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: Object.entries((CATEGORY_LABELS || {}) as Record<string, { icon: string; name: string }>).map(([k, v]) => ({
           value: k,
@@ -164,7 +165,7 @@ export function getHalEquipmentConfig(ctx: {
       },
       // ═══ ۴. نوع (خودکار از زیرنوع) ═══
       {
-        key: 'kind', label: 'نوع', kind: 'enum',
+        key: 'kind', label: t('label_type'), kind: 'enum',
         icon: <IconPackage size={18} />,
         options: [
           { value: 'asset', label: 'دارایی ثابت' },
@@ -200,12 +201,12 @@ export function getHalEquipmentConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'name', label: 'نام', icon: <IconTag size={18} />,
+        key: 'name', label: t('label_name'), icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Equipment, b: Equipment) => (a.name || '').localeCompare(b.name || '', 'fa'),
       },
       {
-        key: 'count', label: 'تعداد', icon: <IconChart size={18} />,
+        key: 'count', label: t('unit_count'), icon: <IconChart size={18} />,
         hint: 'بر اساس تعداد',
         compare: (a: Equipment, b: Equipment) => (a.count || 0) - (b.count || 0),
       },

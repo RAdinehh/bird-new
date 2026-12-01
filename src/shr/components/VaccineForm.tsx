@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { Field, Grid2, Grid3, Input, Select } from './ui';
 import { parseFaNum } from '../utils/fa';
 import { type VaccineDetails } from '../utils/itemDetails';
@@ -24,7 +25,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
 
       <Grid2>
         <Field label="نام واکسن" required>
-          <Input value={v.name} onChange={e => setV({ name: e.target.value })} placeholder="نام" />
+          <Input value={v.name} onChange={e => setV({ name: e.target.value })} placeholder={t('label_name')} />
         </Field>
         <Field label="بیماری هدف">
           <Input value={v.targetDisease} onChange={e => setV({ targetDisease: e.target.value })} placeholder="بیماری" />
@@ -34,7 +35,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
       <Grid2>
         <Field label="روش تزریق">
           <Select value={v.injectMethod} onChange={e => setV({ injectMethod: e.target.value })}>
-            <option value="">— انتخاب —</option>
+            <option value="">{t('label_select_placeholder')}</option>
             <option value="زیرجلدی">زیرجلدی</option>
             <option value="عضلانی">عضلانی</option>
             <option value="قطره چشمی">قطره چشمی</option>
@@ -48,7 +49,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
             mode="number"
             value={v.targetAge !== null ? String(v.targetAge) : ''}
             onChange={e => setV({ targetAge: Math.round(parseFaNum(e.target.value)) || null })}
-            unit="روز" min={0} />
+            unit={t('unit_day')} min={0} />
         </Field>
       </Grid2>
 
@@ -60,7 +61,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
             onChange={e => setV({ doseValue: parseFaNum(e.target.value) || null })}
             unit={v.doseUnit} min={0} />
         </Field>
-        <Field label="واحد">
+        <Field label={t('label_unit')}>
           <Select value={v.doseUnit} onChange={e => setV({ doseUnit: e.target.value })}>
             <option value="میلی‌لیتر">میلی‌لیتر</option>
             <option value="قطره">قطره</option>

@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { RangeCard, CompactField, FieldsGrid } from '../components';
 import type { LitterStandard, LitterMaterial } from '../../types';
 
@@ -107,7 +108,7 @@ export function LitterEditor({
             label="عمر مفید"
             value={litter.lifetimeDays}
             onChange={(v) => update({ lifetimeDays: v ?? 0 })}
-            unit="روز"
+            unit={t('unit_day')}
           />
           <CompactField
             label="تعویض در دوره"

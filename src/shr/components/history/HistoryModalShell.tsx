@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 import type { ReactNode } from 'react';
 import { Modal, Btn, BtnRow } from '../ui';
 
@@ -39,7 +40,7 @@ export function HistoryModalShell({
         <BtnRow>
           {footerExtra}
           {onExport && <Btn onClick={onExport}>CSV</Btn>}
-          <Btn onClick={onClose}>بستن</Btn>
+          <Btn onClick={onClose}>{t('action_close')}</Btn>
         </BtnRow>
       }
     >

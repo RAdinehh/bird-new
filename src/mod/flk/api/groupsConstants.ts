@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * groupsConstants.ts — constants گروه
  * جدا شده از GroupsPage.tsx
@@ -40,11 +41,11 @@ export const TYPE_ICON_MAP: Record<FlockGroupType, string> = TYPE_OPTIONS.reduce
 }, {} as Record<FlockGroupType, string>);
 
 export const NAME_PLACEHOLDER: Record<FlockGroupType, string> = {
-  season: 'نام',
-  breed: 'نام',
-  cohort: 'نام',
-  farm: 'نام',
-  owner: 'نام',
-  custom: 'نام',
-  smart: 'نام',
+  season: t('label_name'),
+  breed: t('label_name'),
+  cohort: t('label_name'),
+  farm: t('label_name'),
+  owner: t('label_name'),
+  custom: t('label_name'),
+  smart: t('label_name'),
 };

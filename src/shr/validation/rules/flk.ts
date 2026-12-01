@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/flk.ts — قوانین گله
  *
@@ -35,8 +36,8 @@ export function createFlkSchema(context: ValidationContext = {}) {
         )
       : requiredStr('نام گله', 2, 50),
     type: z.enum(['layer', 'broiler', 'breeder']),
-    birdId: requiredId('پرنده'),
-    breedId: requiredId('نژاد'),
+    birdId: requiredId(t('bird')),
+    breedId: requiredId(t('breed')),
     hallId: z.string().optional(),
     zoneId: optionalId(),
 
@@ -175,7 +176,7 @@ export function createFlkSchema(context: ValidationContext = {}) {
     if (d.breedId && breeds) {
       const breed = breeds.find(b => b.id === d.breedId);
       if (breed?.purposes && breed.purposes.length > 0 && !breed.purposes.includes(d.type)) {
-        const purposeLabels: Record<string, string> = { layer: 'تخم‌گذار', broiler: 'گوشتی', breeder: 'مادر', ornamental: 'تزئینی' };
+        const purposeLabels: Record<string, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder'), ornamental: 'تزئینی' };
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: `نژاد «${breed.name}» برای «${purposeLabels[d.type] || d.type}» مناسب نیست`,
@@ -298,7 +299,7 @@ export type FlkFormData = z.infer<ReturnType<typeof createFlkSchema>>;
 export function createBrdSchema(_context: ValidationContext = {}) {
   return z.object({
     name: requiredStr('نام نژاد', 2, 50),
-    birdId: requiredId('پرنده'),
+    birdId: requiredId(t('bird')),
     fcr: z.union([
       z.literal(''),
       z.undefined(),

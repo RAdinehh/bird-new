@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { createElement } from "react";
 /**
  * HatchCard.tsx — کارت نتیجه‌ی یک هچ
@@ -50,7 +51,7 @@ export default function HatchCard(props: HatchCardProps) {
                 stats={<>
                   <StatBox icon="stats" label="نرخ" value={fmt.code(hr.toFixed(0)) + '٪'} tone={hr >= 70 ? 'accent' : 'warn'} />
                   <Dot />
-                  <StatBox icon="egg" label="تخم" value={fmt.count(total)} />
+                  <StatBox icon="egg" label={t('egg')} value={fmt.count(total)} />
                 </>}
               >
  {isComplete && <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700, padding: 'var(--pad-tight)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', textAlign: 'center'}}>تکمیل — همه تخم‌ها شمارش شدن</div>}
@@ -75,7 +76,7 @@ export default function HatchCard(props: HatchCardProps) {
  <Row l="هچ‌نشده"v={fmt.count(h.unhatched || 0)} />
  {h.deadInShell ? <Row l="مرده در پوسته"v={fmt.count(h.deadInShell)} />: null}
  {h.pipped ? <Row l="نوک‌زده"v={fmt.count(h.pipped)} />: null}
- {h.other ? <Row l="سایر"v={fmt.count(h.other)} />: null}
+ {h.other ? <Row l={t('label_other')}v={fmt.count(h.other)} />: null}
  </div>
 
  {(h.gradeA || h.gradeB) && (
@@ -99,7 +100,7 @@ export default function HatchCard(props: HatchCardProps) {
  </>
  )}
 
- {h.avgWeight ? <><div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>وزن</div><Row l="وزن متوسط"v={fmt.num(h.avgWeight) + 'گرم'} /></>: null}
+ {h.avgWeight ? <><div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>وزن</div><Row l="وزن متوسط"v={fmt.num(h.avgWeight) + t('unit_gram')} /></>: null}
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>نرخ‌ها</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -122,7 +123,7 @@ export default function HatchCard(props: HatchCardProps) {
 
  {h.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{h.notes}</div>
  </>
  )}
@@ -131,8 +132,8 @@ export default function HatchCard(props: HatchCardProps) {
  <div style={{ padding: 10, background: 'var(--input-bg)', border: '1px dashed var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', textAlign: 'center'}}>مرحله بعد:</div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
- <Btn size="sm"onClick={onOpenFlock}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>گله</Btn>
- <Btn size="sm"onClick={onOpenSell}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>فروش</Btn>
+ <Btn size="sm"onClick={onOpenFlock}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('flock')}</Btn>
+ <Btn size="sm"onClick={onOpenSell}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('sale')}</Btn>
  </div>
  </div>
  )}

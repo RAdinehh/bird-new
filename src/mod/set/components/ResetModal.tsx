@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ResetModal — مودال پاک کردن همه داده‌ها
@@ -21,7 +22,7 @@ export default function ResetModal({ open, onClose, onConfirm }: Props) {
         footer={
           <BtnRow>
             <Btn variant="danger" onClick={onConfirm}>بله، پاک کن</Btn>
-            <Btn onClick={() => onClose()}>لغو</Btn>
+            <Btn onClick={() => onClose()}>{t('action_cancel')}</Btn>
           </BtnRow>
         }
       >

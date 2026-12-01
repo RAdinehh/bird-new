@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /** تعریف منابع جستجوی سراسری — فقط این فایل رو برای اضافه/کم کردن ماژول دست بزن */
 
 export interface SourceDef {
@@ -11,15 +12,15 @@ export const SOURCES: SourceDef[] = [
   { id: 'flk', label: 'گله‌ها',     icon: 'chicken', route: '/flk' },
   { id: 'hal', label: 'سالن‌ها',    icon: 'hall', route: '/hal' },
   { id: 'ctc', label: 'مخاطبین',    icon: 'contact_user', route: '/ctc' },
-  { id: 'whs', label: 'انبار',      icon: 'inventory', route: '/whs' },
-  { id: 'tra', label: 'معاملات',    icon: 'cash', route: '/tra' },
+  { id: 'whs', label: t('inventory'),      icon: 'inventory', route: '/whs' },
+  { id: 'tra', label: t('trades'),    icon: 'cash', route: '/tra' },
   { id: 'egg', label: 'تخم‌مرغ',    icon: 'egg', route: '/egg' },
   { id: 'inc', label: 'جوجه‌کشی',   icon: 'hatch', route: '/inc' },
-  { id: 'dlg', label: 'ثبت روزانه', icon: 'daily_log', route: '/dlg' },
+  { id: 'dlg', label: t('action_daily_log'), icon: 'daily_log', route: '/dlg' },
   { id: 'fed', label: 'جیره',       icon: 'grain', route: '/fed' },
   { id: 'alt', label: 'هشدارها',    icon: 'alert_bell', route: '/alt' },
   { id: 'brd', label: 'پرندگان',    icon: 'chicken', route: '/brd' },
-  { id: 'arc', label: 'آرشیو',      icon: 'storage_disk', route: '/arc' },
+  { id: 'arc', label: t('action_archive'),      icon: 'storage_disk', route: '/arc' },
 ];
 
 /** ترتیب نمایش — مهم‌ترها اول */

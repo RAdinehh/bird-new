@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from './store';
 import { getWhsItemIcon } from './helpers';
@@ -103,7 +104,7 @@ const empty = (): F => ({
     calcium: '', phosphorus: '', methionine: '', lysine: ''
 });
 
-const EQUIP_STATUS: Record<string, string> = { active: 'فعال', repair: 'در تعمیر', scrapped: 'اسقاط' };
+const EQUIP_STATUS: Record<string, string> = { active: t('status_active'), repair: 'در تعمیر', scrapped: 'اسقاط' };
 
 export default function ItemsPage({ active = true }: { active?: boolean } = {}) {
   const fmt = useFormat();
@@ -456,7 +457,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -528,7 +529,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 
@@ -548,7 +549,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
       />
           <div style={{ marginTop: 12 }}>
         <Btn full variant="primary" onClick={() => {
-          const headers = ['نام', 'دسته', 'واحد', 'موجودی', 'حداقل', 'قیمت'];
+          const headers = [t('label_name'), t('label_category'), t('label_unit'), 'موجودی', 'حداقل', 'قیمت'];
           const rows = list.map(it => [
             it.name,
             it.category,
@@ -557,7 +558,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
             it.minStock || 0,
             it.lastPrice || 0,
           ]);
-          exportTableToCSV('انبار', headers, rows);
+          exportTableToCSV(t('inventory'), headers, rows);
         }}>دانلود CSV</Btn>
       </div>
 </PageContainer>

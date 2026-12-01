@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { Field, Grid2, Grid3, Input, Select } from './ui';
 import { parseFaNum } from '../utils/fa';
 import {
@@ -29,7 +30,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
 
       <Grid2>
         <Field label="نام دارو" required>
-          <Input value={c.name} onChange={e => setC({ name: e.target.value })} placeholder="نام" />
+          <Input value={c.name} onChange={e => setC({ name: e.target.value })} placeholder={t('label_name')} />
         </Field>
         <Field label="ماده مؤثره" required>
           <Input value={c.activeIngredient} onChange={e => setC({ activeIngredient: e.target.value })} placeholder="ماده" />
@@ -60,16 +61,16 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
             onChange={e => setC({ doseValue: parseFaNum(e.target.value) || null })}
             unit={c.doseUnit} min={0} />
         </Field>
-        <Field label="واحد">
+        <Field label={t('label_unit')}>
           <Select value={c.doseUnit} onChange={e => setC({ doseUnit: e.target.value })}>
             <option value="میلی‌لیتر">میلی‌لیتر</option>
             <option value="میلی‌گرم">میلی‌گرم</option>
-            <option value="گرم">گرم</option>
+            <option value={t('unit_gram')}>{t('unit_gram')}</option>
           </Select>
         </Field>
         <Field label="روش مصرف">
           <Select value={c.useMethod} onChange={e => setC({ useMethod: e.target.value })}>
-            <option value="">— انتخاب —</option>
+            <option value="">{t('label_select_placeholder')}</option>
             <option value="تزریقی">تزریقی</option>
             <option value="خوراکی">خوراکی</option>
             <option value="مخلوط در آب">مخلوط در آب</option>
@@ -83,7 +84,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
           mode="number"
           value={c.withdrawalDays !== null ? String(c.withdrawalDays) : ''}
           onChange={e => setC({ withdrawalDays: Math.round(parseFaNum(e.target.value)) || null })}
-          unit="روز" min={0} />
+          unit={t('unit_day')} min={0} />
       </Field>
     </div>
   );

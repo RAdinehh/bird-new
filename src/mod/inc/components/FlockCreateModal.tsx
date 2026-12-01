@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockCreateModal.tsx — ساخت گله‌ی جدید از نتیجه‌ی هچ
@@ -60,37 +61,37 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={onCreate}>ساخت گله</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
       <Field label="نام گله" required>
         <Input
-          placeholder="نام"
+          placeholder={t('label_name')}
           value={form.name}
           onChange={e => setForm({ ...form, name: e.target.value })}
         />
       </Field>
       <Grid2>
-        <Field label="نوع" required>
+        <Field label={t('label_type')} required>
           <SmartSelect
             value={form.type}
             modalTitle="انتخاب نوع گله"
             options={[
-              { value: 'layer', label: 'تخم‌گذار', icon: 'egg' },
-              { value: 'broiler', label: 'گوشتی', icon: 'meat' },
-              { value: 'breeder', label: 'مادر', icon: 'chicken' },
+              { value: 'layer', label: t('farm_layer'), icon: 'egg' },
+              { value: 'broiler', label: t('farm_broiler'), icon: 'meat' },
+              { value: 'breeder', label: t('farm_breeder'), icon: 'chicken' },
             ]}
             onChange={v => setForm({ ...form, type: v })}
           />
         </Field>
-        <Field label="تعداد">
-          <Input placeholder="۰" value={String(count || 0)} readOnly dir="ltr" unit="پرنده" />
+        <Field label={t('unit_count')}>
+          <Input placeholder="۰" value={String(count || 0)} readOnly dir="ltr" unit={t('bird')} />
         </Field>
       </Grid2>
       <Grid2>
-        <Field label="سالن">
+        <Field label={t('hall')}>
           <SmartSelect
             value={form.hallId}
             placeholder="— انتخاب سالن —"
@@ -124,7 +125,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
               <Input type="text" inputMode="numeric" placeholder="۰" value={form.femaleCount ?? ''} onChange={e => setForm({ ...form, femaleCount: e.target.value })} />
             </Field>
           </Grid2>
-          <Field label="نامشخص" hint="پرنده‌هایی که جنسیتشان معلوم نیست">
+          <Field label={t('status_unknown')} hint="پرنده‌هایی که جنسیتشان معلوم نیست">
             <Input type="text" inputMode="numeric" placeholder="۰" value={form.unknownCount ?? ''} onChange={e => setForm({ ...form, unknownCount: e.target.value })} />
           </Field>
         </>
@@ -154,7 +155,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
               <div style={{ padding: 10, background: 'var(--input-bg)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> محاسبه: ({fmt.count(eggCount)} تخم × {fmt.money(uPrice)}) + {fmt.money(shipCost)} حمل</div>
                 <div style={{ color: 'var(--accent)', fontWeight: 700, marginTop: 4 }}>
-                  ➜ میانگین قیمت هر جوجه: {fmt.money(perChick, { withUnit: false })} تومان
+                  ➜ میانگین قیمت هر جوجه: {fmt.money(perChick, { withUnit: false })} {t('unit_toman')}
                 </div>
               </div>
             );

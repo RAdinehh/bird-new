@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from "../../../shr/units/useFormat";
@@ -36,25 +37,25 @@ export default function ArchivePage({ active = true }: Props = {}) {
   const total = archivedHalls.length + archivedZones.length + archivedEquip.length;
 
   const restoreHall = async (h: Hall) => {
-    const ok = await showConfirmAsync('بازگردانی', `سالن «${h.name}» بازگردانی شود؟`);
+    const ok = await showConfirmAsync(t('action_restore'), `سالن «${h.name}» بازگردانی شود؟`);
     if (!ok) return;
     updateHall(h.id, { archived: false });
-    toastMsg.restoredBulk(1, 'سالن');
+    toastMsg.restoredBulk(1, t('hall'));
     logAction('update', 'hal', 'بازگردانی سالن: ' + h.name);
   };
 
   const restoreZone = async (z: Zone) => {
-    const ok = await showConfirmAsync('بازگردانی', `بخش «${z.name}» بازگردانی شود؟`);
+    const ok = await showConfirmAsync(t('action_restore'), `بخش «${z.name}» بازگردانی شود؟`);
     if (!ok) return;
     updateZone(z.id, { archived: false });
     toastMsg.restoredBulk(1, 'بخش');
   };
 
   const restoreEquip = async (e: Equipment) => {
-    const ok = await showConfirmAsync('بازگردانی', `تجهیز «${e.name}» بازگردانی شود؟`);
+    const ok = await showConfirmAsync(t('action_restore'), `تجهیز «${e.name}» بازگردانی شود؟`);
     if (!ok) return;
     updateEquip(e.id, { status: 'active' });
-    toastMsg.restoredBulk(1, 'تجهیز');
+    toastMsg.restoredBulk(1, t('equipment_item'));
   };
 
   const permDeleteHall = async (h: Hall) => {
@@ -66,7 +67,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
     const ok = await showConfirmAsync('حذف دائمی', `سالن «${h.name}» برای همیشه حذف شود؟`, { danger: true });
     if (!ok) return;
     deleteHall(h.id);
-    toastMsg.deleted('سالن');
+    toastMsg.deleted(t('hall'));
   };
 
   const permDeleteZone = async (z: Zone) => {
@@ -85,13 +86,13 @@ export default function ArchivePage({ active = true }: Props = {}) {
     const ok = await showConfirmAsync('حذف دائمی', `تجهیز «${e.name}» برای همیشه حذف شود؟`, { danger: true });
     if (!ok) return;
     deleteEquip(e.id);
-    toastMsg.deleted('تجهیز');
+    toastMsg.deleted(t('equipment_item'));
   };
 
   const segmented: { id: Seg; label: string; count: number }[] = [
     { id: 'halls', label: 'سالن‌ها', count: archivedHalls.length },
     { id: 'zones', label: 'بخش‌ها', count: archivedZones.length },
-    { id: 'equip', label: 'تجهیزات', count: archivedEquip.length },
+    { id: 'equip', label: t('equipment'), count: archivedEquip.length },
   ];
 
   return (
@@ -145,10 +146,10 @@ export default function ArchivePage({ active = true }: Props = {}) {
                   gap: 'var(--sp-2)',
                   flexWrap: 'wrap',
                 }}>
-                  <Tag tone="gray">آرشیو</Tag>
+                  <Tag tone="gray">{t('action_archive')}</Tag>
                   <span style={{ flex: 1, fontWeight: 700 }}>{h.name}</span>
-                  <Btn size="sm" variant="primary" onClick={() => restoreHall(h)}>بازگردانی</Btn>
-                  <Btn size="sm" onClick={() => permDeleteHall(h)}>حذف</Btn>
+                  <Btn size="sm" variant="primary" onClick={() => restoreHall(h)}>{t('action_restore')}</Btn>
+                  <Btn size="sm" onClick={() => permDeleteHall(h)}>{t('action_delete')}</Btn>
                 </div>
               ))
             )
@@ -172,10 +173,10 @@ export default function ArchivePage({ active = true }: Props = {}) {
                   gap: 'var(--sp-2)',
                   flexWrap: 'wrap',
                 }}>
-                  <Tag tone="gray">آرشیو</Tag>
+                  <Tag tone="gray">{t('action_archive')}</Tag>
                   <span style={{ flex: 1, fontWeight: 700 }}>{z.name}</span>
-                  <Btn size="sm" variant="primary" onClick={() => restoreZone(z)}>بازگردانی</Btn>
-                  <Btn size="sm" onClick={() => permDeleteZone(z)}>حذف</Btn>
+                  <Btn size="sm" variant="primary" onClick={() => restoreZone(z)}>{t('action_restore')}</Btn>
+                  <Btn size="sm" onClick={() => permDeleteZone(z)}>{t('action_delete')}</Btn>
                 </div>
               ))
             )
@@ -199,10 +200,10 @@ export default function ArchivePage({ active = true }: Props = {}) {
                   gap: 'var(--sp-2)',
                   flexWrap: 'wrap',
                 }}>
-                  <Tag tone="gray">آرشیو</Tag>
+                  <Tag tone="gray">{t('action_archive')}</Tag>
                   <span style={{ flex: 1, fontWeight: 700 }}>{e.name}</span>
-                  <Btn size="sm" variant="primary" onClick={() => restoreEquip(e)}>بازگردانی</Btn>
-                  <Btn size="sm" onClick={() => permDeleteEquip(e)}>حذف</Btn>
+                  <Btn size="sm" variant="primary" onClick={() => restoreEquip(e)}>{t('action_restore')}</Btn>
+                  <Btn size="sm" onClick={() => permDeleteEquip(e)}>{t('action_delete')}</Btn>
                 </div>
               ))
             )

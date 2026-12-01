@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * TransferEquipModal — جابجایی تجهیز بین سالن‌ها و بخش‌ها (Odoo standard)
@@ -82,7 +83,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
           >
             تایید جابجایی
           </Btn>
-          <Btn onClick={handleClose} style={{ flex: 1 }}>لغو</Btn>
+          <Btn onClick={handleClose} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
         </div>
       }
     >
@@ -101,7 +102,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
         <Field label="به سالن" required>
           <SmartSelect
             value={toHallId}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب سالن مقصد"
             options={halls.filter((h) => !h.archived).map((h) => ({ value: String(h.id), label: String(h.name), icon: 'hall' }))}
             onChange={(val: string) => {
@@ -141,11 +142,11 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
           </Field>
         </Grid2>
 
-        <Field label="یادداشت">
+        <Field label={t('label_notes')}>
           <Input
             value={note}
             onChange={e => setNote(e.target.value)}
-            placeholder="توضیحات"
+            placeholder={t('label_description')}
           />
         </Field>
       </div>

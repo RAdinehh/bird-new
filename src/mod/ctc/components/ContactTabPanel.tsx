@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 /**
  * ContactTabPanel — محتوای یک تب از مخاطبین (carousel)
@@ -107,7 +108,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
     items: list,
     getId: (p: Person) => p.id,
     onDelete: async (ids) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' مخاطب حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' مخاطب حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: Person[] = [];
       for (const id of ids) {
@@ -194,7 +195,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
               cursor: 'pointer',
             }}
           >
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -289,7 +290,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'customer')} size={UI_TOKENS.icon.inlineHint} />اطلاعات مشتری</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
- <Row l="نوع"v={CUSTOMER_TYPES.find(x =>x[0] === p.customerType)?.[1] || '—'} />
+ <Row l={t('label_type')}v={CUSTOMER_TYPES.find(x =>x[0] === p.customerType)?.[1] || '—'} />
  {p.trustScore && <Row l="اعتبار"v={`${fmt.num(p.trustScore)} از ۱۰`} />}
  {p.defaultDiscount && <Row l="تخفیف پیش‌فرض"v={`${fmt.num(p.defaultDiscount)}٪`} />}
  </div>
@@ -327,7 +328,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
  {p.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} />{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{p.notes}</div>
@@ -350,16 +351,16 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  </Btn>
  </div>
  <div style={{ display: 'flex', gap: 'var(--sp-2)'}}>
- <Btn size="sm"onClick={() =>onEdit(p)} style={{ flex: 1 }}>ویرایش</Btn>
+ <Btn size="sm"onClick={() =>onEdit(p)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این مخاطب حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مخاطب حذف شود؟', { danger: true });
  if (!ok) return;
  setUndoData({ item: p });
  setTimeout(() =>setUndoData((cur) =>cur && !Array.isArray(cur.item) && cur.item.id === p.id ? null : cur), 6000);
  remove(p.id);
  logAction('delete', 'ctc', 'حذف از مخاطبین');
  toastMsg.deleted('مخاطب');
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>
             );
@@ -367,7 +368,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
     </PageContainer>
   );
 }

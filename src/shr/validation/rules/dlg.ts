@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/dlg.ts — قوانین ثبت روزانه
  *
@@ -29,8 +30,8 @@ export function createDlgSchema(context: ValidationContext = {}) {
   const flockAlive = context.flockCurrentCount ?? context.flockCount ?? 0;
 
   return z.object({
-    flockId: requiredId('گله'),
-    date: persianDateNotFuture('تاریخ'),
+    flockId: requiredId(t('flock')),
+    date: persianDateNotFuture(t('label_date')),
     entryTime: optionalStr(10),
 
     // محیط
@@ -64,13 +65,13 @@ export function createDlgSchema(context: ValidationContext = {}) {
     waterMethod: z.string().optional().default(''),
 
     // تخم‌گذاری
-    eatingEggs: intRange('تخم خوراکی', 0, 100000),
-    fertileEggs: intRange('تخم نطفه‌دار', 0, 100000),
-    brokenEggs: intRange('تخم شکسته', 0, 100000),
+    eatingEggs: intRange(t('table_egg'), 0, 100000),
+    fertileEggs: intRange(t('fertile_egg'), 0, 100000),
+    brokenEggs: intRange(t('broken_egg'), 0, 100000),
     otherEggs: intRange('تخم سایر', 0, 100000),
 
     // تلفات
-    deathsCount: intRange('تلفات', 0, 100000),
+    deathsCount: intRange(t('mortality'), 0, 100000),
     deaths: z.array(z.object({
       id: z.string(),
       count: z.union([z.number(), z.null()]),

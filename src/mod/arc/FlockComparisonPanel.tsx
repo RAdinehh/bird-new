@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
@@ -78,7 +79,7 @@ const COMPARISON_METRICS: MetricSpec[] = [
   { key: 'epef', label: 'شاخص تولید', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
   { key: 'fcr', label: 'ضریب تبدیل', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 2 },
   { key: 'livabilityPct', label: 'زنده‌مانی', ruleText: 'بیشتر بهتر', better: 'higher', unit: '٪', decimals: 1 },
-  { key: 'brokenEggRatePct', label: 'تخم شکسته', ruleText: 'کمتر بهتر', better: 'lower', unit: '٪', decimals: 1 },
+  { key: 'brokenEggRatePct', label: t('broken_egg'), ruleText: 'کمتر بهتر', better: 'lower', unit: '٪', decimals: 1 },
   { key: 'initialCost', label: 'هزینه اولیه', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
   { key: 'recordedCost', label: 'هزینه تمام‌شده', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
   { key: 'recordedRevenue', label: 'درآمد ثبت‌شده', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
@@ -114,7 +115,7 @@ function extractCandidateYear(metric: ComparableFlockMetric): string {
     const jMatch = normalizeDigits(j).match(/^(1[34]\d{2})[/-]/);
     if (jMatch) return jMatch[1];
   }
-  return 'نامشخص';
+  return t('status_unknown');
 }
 
 function extractNumericMetric(metric: ComparableFlockMetric, key: string): number | null {
@@ -417,7 +418,7 @@ export default function FlockComparisonPanel({
           </div>
           {refCandidate && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-              مرجع: {getTitle(refCandidate)} • {fmt.count(orderedCandidates.length)} از {fmt.count(MAX_FLOCKS)} گله
+              مرجع: {getTitle(refCandidate)} • {fmt.count(orderedCandidates.length)} از {fmt.count(MAX_FLOCKS)} {t('flock')}
             </div>
           )}
         </div>
@@ -764,7 +765,7 @@ export default function FlockComparisonPanel({
           </CardSection>
 
           <CardSection
-            title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی گزارش</span></span>}
+            title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} /><span>{t('action_export')}</span></span>}
             meta={`${fmt.count(orderedCandidates.length)} از ${fmt.count(MAX_FLOCKS)} گله`}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -811,7 +812,7 @@ export default function FlockComparisonPanel({
         }
         footer={
           <Btn size="sm" full onClick={() => setPickerMode(null)}>
-            بستن
+            {t('action_close')}
           </Btn>
         }
       >

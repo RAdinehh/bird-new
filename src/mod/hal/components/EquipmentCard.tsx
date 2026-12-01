@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { findEquipmentPurchaseInvoice } from '../../tra/invoiceLinks';
 import { useTra } from '../../tra/store';
 import { formatInvoiceNumber } from '../../tra/calc';
@@ -53,7 +54,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
 
   const _cm = allCustomOpts.find(o => o.key.startsWith('hal.equip.type.') && o.name === e.type);
   const _isDeleted = _cm ? _cm.hidden === true : false;
-  const meta = EQUIP_LABELS[e.type] || (_cm ? { name: _cm.name, icon: _cm.icon } : { name: 'سایر', icon: 'other' });
+  const meta = EQUIP_LABELS[e.type] || (_cm ? { name: _cm.name, icon: _cm.icon } : { name: t('label_other'), icon: 'other' });
   const value = calcEquipValue(e);
 
   return (
@@ -108,8 +109,8 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  {/* طبقه‌بندی */}
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>طبقه‌بندی</div>
  <RowGrid>
- <Row l="نوع"v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{meta.name}{_isDeleted && (<span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, padding: 'var(--pad-chip-xs)', borderRadius: 'var(--r-sm)', background: 'rgba(217,119,6,.14)', color: 'var(--warn)', letterSpacing: '.3px'}}>حذف‌شده</span>)}</span>} />
- <Row l="دسته"v={`${getCategoryLabel(e.category)?.icon || ''} ${getCategoryLabel(e.category)?.name || ''}`} />
+ <Row l={t('label_type')}v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{meta.name}{_isDeleted && (<span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, padding: 'var(--pad-chip-xs)', borderRadius: 'var(--r-sm)', background: 'rgba(217,119,6,.14)', color: 'var(--warn)', letterSpacing: '.3px'}}>حذف‌شده</span>)}</span>} />
+ <Row l={t('label_category')}v={`${getCategoryLabel(e.category)?.icon || ''} ${getCategoryLabel(e.category)?.name || ''}`} />
  <Row l="نوع دارایی"v={`${getKindLabel(kindForType(e.type))?.icon || ''} ${getKindLabel(kindForType(e.type))?.name || ''}`} />
  </RowGrid>
 
@@ -118,7 +119,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مکان</div>
  <RowGrid>
- <Row l="سالن"v={
+ <Row l={t('hall')}v={
  hall
  ? <EntityLink type="hall"id={hall.id} label={hall.name} />
  : <span style={{ color: 'var(--warn)', fontWeight: 700 }}>در انتظار تخصیص</span>
@@ -133,7 +134,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
  <RowGrid>
- {e.count && <Row l="تعداد"v={`${fmt.count(e.count)} ${getUnitLabel(e.unit)}`} />}
+ {e.count && <Row l={t('unit_count')}v={`${fmt.count(e.count)} ${getUnitLabel(e.unit)}`} />}
  {e.capacity != null && e.capacity >0 && <Row l="ظرفیت"v={fmt.num(e.capacity)} />}
  </RowGrid>
  </>
@@ -158,7 +159,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>طرف تجاری</div>
  <RowGrid>
  {e.supplierId && <Row l="تأمین‌کننده"v={<EntityLink type="party"id={e.supplierId} label={supplierNames?.get(e.supplierId) || '—'} />} />}
-                {_effectiveInvoiceId && <Row l="فاکتور خرید" v={<EntityLink type="invoice" id={_effectiveInvoiceId} label={_linkedPurchaseInv?.number ? formatInvoiceNumber(_linkedPurchaseInv.number) : (invoiceNumbers?.get(_effectiveInvoiceId) || "\u0641\u0627\u06a9\u062a\u0648\u0631")} />} />}
+                {_effectiveInvoiceId && <Row l="فاکتور خرید" v={<EntityLink type="invoice" id={_effectiveInvoiceId} label={_linkedPurchaseInv?.number ? formatInvoiceNumber(_linkedPurchaseInv.number) : (invoiceNumbers?.get(_effectiveInvoiceId) || t('invoice'))} />} />}
  {e.warehouseItemId && <Row l="کالای انبار"v={<EntityLink type="item"id={e.warehouseItemId} label={whsItemNames?.get(e.warehouseItemId) || '—'} />} />}
  </RowGrid>
  </>
@@ -190,7 +191,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)'}}>
  <span style={{ color: 'var(--muted)'}}>نوع خروج:</span>
- <b>{e.saleInfo.reason === 'sale'? 'فروش': 'اسقاط'}</b>
+ <b>{e.saleInfo.reason === 'sale'? t('sale'): 'اسقاط'}</b>
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)'}}>
  <span style={{ color: 'var(--muted)'}}>قیمت خرید:</span>
@@ -236,7 +237,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  {/* یادداشت */}
  {e.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>یادداشت</div>
+ <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{e.notes}</div>
  </>
  )}

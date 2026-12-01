@@ -1,9 +1,10 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { GuideChapter } from '../types';
 
 export const CHAPTER_EQUIPMENT: GuideChapter = {
   id: 'equipment',
   group: 'standards',
-  title: 'تجهیزات',
+  title: t('equipment'),
   icon: 'equipment',
   subtitle: 'آبخوری، دانخوری، تهویه، گرمایش، روشنایی',
   sections: [
@@ -13,7 +14,7 @@ export const CHAPTER_EQUIPMENT: GuideChapter = {
         'انتخاب نوع آبخوری بستگی به سن پرنده، سیستم پرورش و بودجه دارد:',
       ],
       table: {
-        headers: ['نوع', 'پرنده/عدد', 'مزایا', 'معایب'],
+        headers: [t('label_type'), 'پرنده/عدد', 'مزایا', 'معایب'],
         rows: [
           ['نیپل', '۸-۱۲', 'بهداشتی، صرفه‌جویی آب', 'هزینه اولیه بالا، نیاز به فشار آب'],
           ['کاپ', '۲۰-۲۵', 'بهداشتی، مناسب جوجه', 'نیاز به تنظیم ارتفاع'],
@@ -26,7 +27,7 @@ export const CHAPTER_EQUIPMENT: GuideChapter = {
     {
       title: 'دانخوری‌ها',
       table: {
-        headers: ['نوع', 'پرنده/عدد', 'کاربرد'],
+        headers: [t('label_type'), 'پرنده/عدد', 'کاربرد'],
         rows: [
           ['بشقابی (Pan)', '۸۰-۹۰', 'مرغ گوشتی — پرکاربردترین'],
           ['زنجیری (Chain)', '۱۰-۱۲ cm/پرنده', 'مرغ مادر، تخم‌گذار'],
@@ -69,7 +70,7 @@ export const CHAPTER_EQUIPMENT: GuideChapter = {
     {
       title: 'گرمایش',
       table: {
-        headers: ['نوع', 'کاربرد', 'نکات'],
+        headers: [t('label_type'), 'کاربرد', 'نکات'],
         rows: [
           ['هیتر تابشی', 'جوجه‌های تازه', 'گرمای موضعی، ارزان'],
           ['هیتر جت', 'سالن‌های بزرگ', 'توزیع یکنواخت، مصرف بالا'],

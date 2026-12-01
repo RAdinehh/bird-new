@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useState, useRef } from 'react';
@@ -90,9 +91,9 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleUpload} disabled={uploading || file === null}>
-            {uploading ? 'در حال ذخیره...' : 'ذخیره'}
+            {uploading ? 'در حال ذخیره...' : t('action_save')}
           </Btn>
-          <Btn onClick={handleCancel}>لغو</Btn>
+          <Btn onClick={handleCancel}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -185,8 +186,8 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       </Field>
 
       {/* یادداشت */}
-      <Field label="یادداشت">
-            <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="توضیحات" />
+      <Field label={t('label_notes')}>
+            <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
           </Field>
 
       <ErrorBox>{err}</ErrorBox>

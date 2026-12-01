@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useEffect, useMemo } from 'react';
@@ -212,7 +213,7 @@ export default function FilesPage() {
             <BtnRow>
               <Btn variant="primary" onClick={() => openFile(previewFile)}>باز کردن</Btn>
               <Btn onClick={() => downloadFile(previewFile)}>دانلود</Btn>
-              <Btn onClick={() => setPreviewId(null)}>بستن</Btn>
+              <Btn onClick={() => setPreviewId(null)}>{t('action_close')}</Btn>
             </BtnRow>
           ) : null
         }

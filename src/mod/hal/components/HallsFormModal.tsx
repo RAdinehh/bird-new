@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * HallsFormModal — فرم افزودن/ویرایش سالن
@@ -171,7 +172,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
   const { hint: capHint } = useOverride({
     current: capCurrent, stdValue: stdCapacity ?? null,
     onReset: () => setForm((f: HallFormData) => ({ ...f, capacity: stdCapacity != null ? String(stdCapacity) : '' })),
-    unit: 'پرنده', decimals: 0,
+    unit: t('bird'), decimals: 0,
   });
 
   const tempCurrent = form.targetTemp ? parseFloat(toEn(form.targetTemp)) || null : null;
@@ -191,22 +192,22 @@ export default function HallsFormModal(props: HallsFormModalProps) {
   const humAtStandard = stdHumidity != null && humCurrent != null && humCurrent === stdHumidity;
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش سالن' : 'افزودن سالن'}
-        footer={<BtnRow><Btn variant="primary" onClick={save}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}>
+        footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="tag" size={UI_TOKENS.icon.sectionHeader} /><span>هویت و مدیریت</span></span></div>
         <Grid2>
           <Field label="نام سالن" required error={vErrors.name}>
-            <Input placeholder="نام" value={form.name} onChange={e => { onErrorClear?.(); setForm({...form, name: e.target.value}); }} />
+            <Input placeholder={t('label_name')} value={form.name} onChange={e => { onErrorClear?.(); setForm({...form, name: e.target.value}); }} />
           </Field>
           <Field label="وضعیت سالن" help={HELP.hal.status}>
             <SmartSelect
               value={form.status || 'empty'}
               modalTitle="وضعیت سالن"
               options={[
-                { value: 'active', label: 'فعال', icon: 'hall_active' },
+                { value: 'active', label: t('status_active'), icon: 'hall_active' },
                 { value: 'empty', label: 'خالی', icon: 'hall_empty' },
                 { value: 'sanitizing', label: 'در حال ضدعفونی', icon: 'hall_sanitizing' },
                 { value: 'maintenance', label: 'تعمیر', icon: 'equip_repair' },
-                { value: 'inactive', label: 'غیرفعال', icon: 'status_inactive' },
+                { value: 'inactive', label: t('status_inactive'), icon: 'status_inactive' },
               ]}
               onChange={v => setForm({...form, status: v})}
             />
@@ -218,13 +219,13 @@ export default function HallsFormModal(props: HallsFormModalProps) {
               value={form.responsibleId || ''}
               onChange={v => setForm({...form, responsibleId: v})}
               options={workers.map((w: Person) => ({ value: w.id, label: w.name, subtitle: w.phone, icon: 'contact_user' }))}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب مسئول"
             />
           </Field>
         )}
         <Grid2>
-            <Field label="پرنده" required error={vErrors.birdId}>
+            <Field label={t('bird')} required error={vErrors.birdId}>
               <SmartSelect
                 value={form.birdId || ''}
                 onChange={v => setForm({...form, birdId: v, breedId: ''})}
@@ -237,21 +238,21 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                   else if (t.includes('غاز') || t.includes('goose')) emoji = 'goose';
                   return { value: b.id, label: b.name, icon: emoji };
                 })}
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="انتخاب پرنده"
               />
             </Field>
-            <Field label="نژاد" required error={vErrors.breedId}>
+            <Field label={t('breed')} required error={vErrors.breedId}>
               <DependentSelect
                 value={form.breedId}
                 onChange={v => setForm({...form, breedId: v})}
                 parentValue={form.birdId || ''}
-                parentLabel="پرنده"
+                parentLabel={t('bird')}
                 options={breedsForBird.map((b: Breed) => {
                   const purposeMap: Record<string, string> = {
-                    layer: 'تخم‌گذار',
-                    breeder: 'مادر',
-                    broiler: 'گوشتی',
+                    layer: t('farm_layer'),
+                    breeder: t('farm_breeder'),
+                    broiler: t('farm_broiler'),
                     ornamental: 'زینتی',
                   };
                   const purposeLabels = (b.purposes || []).map((p: string) => purposeMap[p] || p);
@@ -272,7 +273,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                   };
                 })}
                 emptyMode="select"
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="انتخاب نژاد"
                 hideInternalError
               />
@@ -299,7 +300,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
           return (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--sp-2)', alignItems: 'start' }}>
               <Field label="ظرفیت" autoFrom={autoFields.has("capacity") ? "استاندارد" : undefined} error={vErrors.capacity} warning={warnMsg} autoHideMs={0}>
-                <NumField placeholder="۰" value={form.capacity} onChange={e => { setForm({...form, capacity: e.target.value}); clearAuto("capacity"); }} unit="پرنده" min={0} />
+                <NumField placeholder="۰" value={form.capacity} onChange={e => { setForm({...form, capacity: e.target.value}); clearAuto("capacity"); }} unit={t('bird')} min={0} />
               </Field>
               <Field label={<span style={{ visibility: 'hidden' }}>محاسبه</span>}>
                 {calcCap != null ? (
@@ -375,8 +376,8 @@ export default function HallsFormModal(props: HallsFormModalProps) {
         </Field>
         <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginTop: 4 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} /><span>یادداشت و آدرس</span></span></div>
         <Field label="آدرس سالن"><Input placeholder="آدرس" value={form.address} onChange={e => setForm({...form, address: e.target.value})} /></Field>
-        <Field label="یادداشت">
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+        <Field label={t('label_notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
           </Field>
         <ErrorBox>{err}</ErrorBox>
       </Modal>

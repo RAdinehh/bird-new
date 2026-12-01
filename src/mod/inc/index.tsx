@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useAutoCenterTab } from '../../shr/hooks/useAutoCenterTab';
 /**
  * index.tsx — بخش inc
@@ -14,7 +15,7 @@ const tabs = [
   { id: 'devices', label: 'دستگاه‌ها' },
   { id: 'eggs', label: 'ورودی تخم' },
   { id: 'candlings', label: 'کندلینگ' },
-  { id: 'hatches', label: 'هچ' },
+  { id: 'hatches', label: t('hatch') },
 ] as const;
 type TabId = typeof tabs[number]['id'];
 

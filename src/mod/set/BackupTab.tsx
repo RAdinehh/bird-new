@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { exportAll, validateBackup, importAll, getStats, downloadBackup, shareBackup, readFile, formatSize, byteSize, clearAllData, type BackupFile, type BackupStats } from '../../shr/utils/backup';
@@ -233,11 +234,11 @@ export default function BackupTab() {
       <SettingsGroup
         icon="sys_storage"
         title="پشتیبان خودکار"
-        subtitle={s.autoBackup.enabled ? `هر ${fmt.int(s.autoBackup.intervalHours)} ساعت` : 'غیرفعال'}
+        subtitle={s.autoBackup.enabled ? `هر ${fmt.int(s.autoBackup.intervalHours)} ساعت` : t('status_inactive')}
         tone="purple"
       >
         <ToggleRow
-          label="فعال"
+          label={t('status_active')}
           sub="در localStorage — بدون ارسال به سرور"
           value={s.autoBackup.enabled}
           onChange={() => s.updateSection('autoBackup', { enabled: !s.autoBackup.enabled })}

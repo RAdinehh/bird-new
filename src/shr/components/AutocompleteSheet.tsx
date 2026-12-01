@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * AutocompleteSheet.tsx — فیلد ورودی با Bottom Sheet (استاندارد SelectSheetShell)
  *
@@ -279,7 +280,7 @@ export default function AutocompleteSheet({
           <>
             {Object.keys(grouped).length > 1 ? (
             Object.entries(grouped).map(([key, g]) => (
-              <SheetGroup key={key} title={g.label || 'سایر'} icon={g.icon} count={g.items.length}>
+              <SheetGroup key={key} title={g.label || t('label_other')} icon={g.icon} count={g.items.length}>
                 {g.items.map(opt => (
                   <SheetItem
                     key={opt.value}

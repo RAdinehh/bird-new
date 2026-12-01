@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /** HallEquipSection — تجهیزات سالن (بازطراحی تک‌خطی) */
 import { useState, useMemo, useEffect } from 'react';
@@ -284,7 +285,7 @@ export function HallEquipSection({ hallId, needInput, legacy }: Props) {
             {issueCount > 0 ? (
               <>
                 <OptionIcon icon="alert_important" size={16} /> <span style={{ fontWeight: 700, color: 'var(--warn)' }}>
-                  {fmt.count(issueCount)} دسته
+                  {fmt.count(issueCount)} {t('label_category')}
                 </span>{' '}
                 نیاز به توجه داره
               </>

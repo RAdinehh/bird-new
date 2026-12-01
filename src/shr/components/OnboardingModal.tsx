@@ -1,12 +1,13 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
 import { useState } from 'react';
 import { Btn } from './ui';
 
 const TYPES = [
-  { id: 'layer', label: 'تخم‌گذار', icon: undefined },
-  { id: 'broiler', label: 'گوشتی', icon: undefined },
-  { id: 'breeder', label: 'مادر', icon: undefined },
+  { id: 'layer', label: t('farm_layer'), icon: undefined },
+  { id: 'broiler', label: t('farm_broiler'), icon: undefined },
+  { id: 'breeder', label: t('farm_breeder'), icon: undefined },
   { id: 'hatchery', label: 'جوجه‌کشی', icon: undefined },
 ];
 
@@ -26,7 +27,7 @@ export default function OnboardingModal({ onClose, onFinish }: { onClose: () => 
       <div style={{ background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-2xl)', width: '100%', maxWidth: 420, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderBottom: '1px solid var(--border)' }}>
           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700 }}>مرحله {step + 1} از {total}</div>
-          <button onClick={onClose} aria-label="بستن" style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--btn-bg)', border: '1px solid var(--border)', color: 'var(--muted)', cursor: 'pointer', fontSize: 15, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontFamily: 'inherit' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ display: 'block' }}><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+          <button onClick={onClose} aria-label={t('action_close')} style={{ width: 36, height: 36, borderRadius: 'var(--r-md)', background: 'var(--btn-bg)', border: '1px solid var(--border)', color: 'var(--muted)', cursor: 'pointer', fontSize: 15, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontFamily: 'inherit' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ display: 'block' }}><path d="M18 6 6 18M6 6l12 12" /></svg></button>
         </div>
         <div style={{ padding: '24px 20px', display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
           <div style={{ fontSize: 56, width: 100, height: 100, background: 'var(--accent-soft)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon={step === 0 ? 'ui_wave' : step === 1 ? 'chicken' : 'ui_sparkles'} size={52} /></div>

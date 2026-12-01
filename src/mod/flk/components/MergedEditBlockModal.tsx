@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MergedEditBlockModal — راهنمای ویرایش گله ادغام‌شده
@@ -31,7 +32,7 @@ export default function MergedEditBlockModal({ open, onClose, onUnmerge, flockNa
       <div style={{ padding: 'var(--pad-normal)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16 }}>
         <OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} />
         <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.8, color: 'var(--text)' }}>
-          گله <b>«{flockName}»</b> از ادغام چند گله دیگر ساخته شده است و داده‌های آن با گله اصلی یکی شده است.
+          {t('flock')} <b>«{flockName}»</b> از ادغام چند گله دیگر ساخته شده است و داده‌های آن با گله اصلی یکی شده است.
           <br /><br />
           برای ویرایش، ابتدا باید گله‌هایی که در آن ادغام شده‌اند را از این گله جدا (بازگردانی) کنید.
         </div>

@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
 import React, { useEffect, useState } from 'react';
@@ -87,7 +88,7 @@ export default function ExpandableCard({
           role="button"
           tabIndex={0}
           aria-expanded={isOpen}
-          aria-label={(isOpen ? 'بستن ' : 'باز کردن ') + title}
+          aria-label={(isOpen ? t('action_close') : 'باز کردن ') + title}
           onClick={() => { if (onTap) onTap(); else onToggle(); }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -120,7 +121,7 @@ export default function ExpandableCard({
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onDelete(); }}
-                aria-label="حذف"
+                aria-label={t('action_delete')}
                 style={{
                   background: 'var(--danger-soft)',
                   border: '1px solid var(--danger)',
@@ -185,7 +186,7 @@ export default function ExpandableCard({
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
-        aria-label={(isOpen ? 'بستن ' : 'باز کردن ') + title}
+        aria-label={(isOpen ? t('action_close') : 'باز کردن ') + title}
         onClick={() => {
           // ۱. توی حالت انتخاب → toggle فوری
           if (isSelectionMode && id && ms) {

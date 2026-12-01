@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /** constants/herbal.ts — استاندارد طب سنتی دامپزشکی پرندگان */
 
 // 📦 نوع دوا — لیبل: اصطلاح اصیل | HelpIcon: ترجمه + توضیح
@@ -9,7 +10,7 @@ export const FORM_LABEL: Record<string, string> = {
   roghan: 'روغن',
   hab: 'حب (قرص)',
   sharbat: 'شربت / معجون',
-  other: 'سایر',
+  other: t('label_other'),
 };
 
 export const FORM_DESC: Record<string, string> = {

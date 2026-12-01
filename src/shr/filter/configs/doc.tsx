@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/doc.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconCalendar } from '../../icons';
 import { type DocFile, CATEGORY_LABEL as DOC_CAT_LABEL, CATEGORY_ICON as DOC_CAT_ICON } from '../../../mod/doc/store';
@@ -7,7 +8,7 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
   return {
     filterDefs: [
       {
-        key: 'category', label: 'دسته', kind: 'enum',
+        key: 'category', label: t('label_category'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: (Object.keys(DOC_CAT_LABEL) as Array<keyof typeof DOC_CAT_LABEL>).map(c => ({
           value: c,
@@ -21,12 +22,12 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
         key: 'linkedType', label: 'اتصال', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'flk', label: 'گله', icon: 'flock' },
-          { value: 'hal', label: 'سالن', icon: 'hall' },
+          { value: 'flk', label: t('flock'), icon: 'flock' },
+          { value: 'hal', label: t('hall'), icon: 'hall' },
           { value: 'ctc', label: 'مخاطب', icon: 'contact_user' },
           { value: 'inc', label: 'جوجه‌کشی', icon: 'incubator' },
-          { value: 'whs', label: 'انبار', icon: 'inventory' },
-          { value: 'tra', label: 'معاملات', icon: 'invoice' },
+          { value: 'whs', label: t('inventory'), icon: 'inventory' },
+          { value: 'tra', label: t('trades'), icon: 'invoice' },
           { value: 'none', label: 'بدون اتصال', icon: 'unknown' },
         ],
         getValue: (f: DocFile) => f.linkedType || 'none',
@@ -59,7 +60,7 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
         compare: (a: DocFile, b: DocFile) => (a.size || 0) - (b.size || 0),
       },
       {
-        key: 'category', label: 'دسته', icon: <IconFolder size={18} />,
+        key: 'category', label: t('label_category'), icon: <IconFolder size={18} />,
         hint: 'بر اساس نوع فایل',
         compare: (a: DocFile, b: DocFile) => (a.category || '').localeCompare(b.category || ''),
       },

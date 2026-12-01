@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { Btn, Field, Input, Modal, ErrorBox } from '../../../../shr/components/ui';
@@ -17,7 +18,7 @@ export function AddBirdModal({
 }) {
   const [customNameFa, setCustomNameFa] = useState('');
   const [customNameEn, setCustomNameEn] = useState('');
-  const [customBirdName, setCustomBirdName] = useState('مرغ');
+  const [customBirdName, setCustomBirdName] = useState(t('chicken'));
   const [templateKey, setTemplateKey] = useState<string>('marandi');
   const [err, setErr] = useState('');
 
@@ -27,7 +28,7 @@ export function AddBirdModal({
   const reset = () => {
     setCustomNameFa('');
     setCustomNameEn('');
-    setCustomBirdName('مرغ');
+    setCustomBirdName(t('chicken'));
     setTemplateKey('marandi');
     setErr('');
   };
@@ -55,7 +56,7 @@ export function AddBirdModal({
       footer={
         <div style={{ display: 'flex', gap: 6, flexDirection: 'column' }}>
           <Btn onClick={handleAdd} variant="primary" full>افزودن</Btn>
-          <Btn onClick={onClose} full>لغو</Btn>
+          <Btn onClick={onClose} full>{t('action_cancel')}</Btn>
         </div>
       }
     >
@@ -63,7 +64,7 @@ export function AddBirdModal({
         <Input
           value={customBirdName}
           onChange={e => setCustomBirdName(e.target.value)}
-          placeholder="نام"
+          placeholder={t('label_name')}
           list="bird-species-list"
         />
         <datalist id="bird-species-list">
@@ -73,7 +74,7 @@ export function AddBirdModal({
         </datalist>
       </Field>
       <Field label="نام نژاد (فارسی)" required>
-        <Input value={customNameFa} onChange={e => setCustomNameFa(e.target.value)} placeholder="نام" />
+        <Input value={customNameFa} onChange={e => setCustomNameFa(e.target.value)} placeholder={t('label_name')} />
       </Field>
       <Field label="نام نژاد (انگلیسی)">
         <Input value={customNameEn} onChange={e => setCustomNameEn(e.target.value)} placeholder="Lari" />

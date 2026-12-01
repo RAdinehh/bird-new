@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { BirdPurpose, BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
 const BASE_CHICKEN_ENV: EnvRange[] = [
@@ -34,7 +35,7 @@ function makeOrnamental(
   return {
     key, standardTier: 'derived', derivedFromKey: 'golpaygani',
     source: 'استاندارد پرورش پرندگان زینتی و اصیل', publishYear: 2024, region: 'iran',
-    birdName: 'مرغ', birdKind: 'chicken', purposes: [...purposes], primaryPurpose: primary,
+    birdName: t('chicken'), birdKind: 'chicken', purposes: [...purposes], primaryPurpose: primary,
     nameFa, nameEn, category: 'fancy',
     capabilities: { hasFcr: false, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },
     biology: { sexualMaturityDay: 180, layingStartDay: 185, peakLayingDay: 240, endOfCycleDay: 730, cullDay: 1095, incubationDays: 21, maleFemaleRatio: 6 },

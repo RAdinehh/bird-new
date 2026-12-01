@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * StatsModal — مودال آمار داده‌ها
  */
@@ -21,7 +22,7 @@ export default function StatsModal({ open, onClose, stats }: Props) {
         open={open}
         onClose={() => onClose()}
         title="آمار داده‌ها"
-        footer={<Btn variant="primary" full onClick={() => onClose()}>بستن</Btn>}
+        footer={<Btn variant="primary" full onClick={() => onClose()}>{t('action_close')}</Btn>}
       >
         <div style={{
           padding: 'var(--pad-comfy)',

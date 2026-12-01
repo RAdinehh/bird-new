@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useState } from 'react';
 import { useFlockValue, KIND_LABEL } from '../../../shr/hooks/useFlockValue';
@@ -68,13 +69,13 @@ export default function FlockValueSection({ flock }: Props) {
           borderRadius: 'var(--r-sm)',
           textAlign: 'center',
           fontSize: 'var(--fs-sm)',
-          color: (result.reason || '').includes('نامشخص') || (result.reason || '').includes('نژاد') ? 'var(--warn)' : 'var(--muted)',
+          color: (result.reason || '').includes(t('status_unknown')) || (result.reason || '').includes(t('breed')) ? 'var(--warn)' : 'var(--muted)',
         }}>
-          {(result.reason || '').includes('نامشخص') || (result.reason || '').includes('نژاد')
+          {(result.reason || '').includes(t('status_unknown')) || (result.reason || '').includes(t('breed'))
             ? result.reason
             : result.reason === 'قیمت تعریف نشده'
-              ? `قیمت «${KIND_LABEL[result.kind] || 'پرنده'}» تعریف نشده — روی دکمه ویرایش بزنید`
-              : (result.reason || 'نامشخص')}
+              ? `قیمت «${KIND_LABEL[result.kind] || t('bird')}» تعریف نشده — روی دکمه ویرایش بزنید`
+              : (result.reason || t('status_unknown'))}
         </div>
         <QuickPricesModal
           open={pricesOpen}
@@ -94,11 +95,11 @@ export default function FlockValueSection({ flock }: Props) {
         <Row l="تعداد زنده" v={fmtInt(currentCount)} />
         {showDeaths ? (
           <Row
-            l="تلفات"
+            l={t('mortality')}
             v={<span style={{ color: 'var(--danger)' }}>{fmtInt(deaths)} ({fmtDec(deathsPct, 1)}٪)</span>}
           />
         ) : (
-          <Row l="تلفات" v="۰" />
+          <Row l={t('mortality')} v="۰" />
         )}
         <div style={{ gridColumn: '1 / -1' }}>
           <Row l="ارزش بازار" v={`${fmtInt(result.value)} تومان`} accent />

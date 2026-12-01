@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SettingsGroup from '../../../SettingsGroup';
@@ -209,7 +210,7 @@ export default function IdentitySection({ std, def, updateBird, setOverride, cle
       {/* یادداشت — textarea */}
       <div style={{ marginTop: 10 }}>
         <div style={{ fontSize: 11.5, color: 'var(--muted)', fontWeight: 600, marginBottom: 4 }}>
-          یادداشت
+          {t('label_notes')}
         </div>
         <textarea
           value={std.notes || ''}

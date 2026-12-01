@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { IconCalendar } from '../../shr/icons';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo } from 'react';
@@ -214,9 +215,9 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
             <span style={{ width: 8, height: 8, borderRadius: '50%', background: c.dot }} />
             <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
               {type === 'hatch' ? 'جوجه‌کشی' :
-               type === 'vaccine' ? 'واکسن' :
+               type === 'vaccine' ? t('vaccine') :
                type === 'payment' ? 'مالی' :
-               type === 'herbal' ? 'گیاهی' : type === 'daily' ? 'روزانه' : 'سایر'}
+               type === 'herbal' ? 'گیاهی' : type === 'daily' ? 'روزانه' : t('label_other')}
             </span>
           </div>
         ))}

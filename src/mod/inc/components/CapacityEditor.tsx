@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CapacityEditor.tsx — ویرایش ظرفیت و مشخصات هر پرنده در دستگاه
@@ -137,7 +138,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
             background: 'none', border: 'none',
             color: 'var(--warn)', fontWeight: 700, cursor: 'pointer',
             fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '2px 8px',
-          }}>بازگردانی</button>
+          }}>{t('action_restore')}</button>
         </div>
       )}
 
@@ -207,7 +208,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                 {isExpanded && (
                   <div style={{ padding: 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' as any, background: 'var(--card)' }}>
                     <Field label="ظرفیت" hint="حداکثر تعداد تخم">
-                      <NumField value={String(c.capacity || '')} onChange={e => updateCapacity(c.birdName, parseInt(toEn(e.target.value)) || null)} unit="تخم" min={0} placeholder="۰" />
+                      <NumField value={String(c.capacity || '')} onChange={e => updateCapacity(c.birdName, parseInt(toEn(e.target.value)) || null)} unit={t('egg')} min={0} placeholder="۰" />
                     </Field>
 
                     <button type="button" onClick={() => fillProfile(c.birdName)} style={{
@@ -244,10 +245,10 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                     <Grid2>
                       <OvNumField label="مدت کل" hint="از ورود تا هچ" defValue={d.totalDays}
                         value={c.totalDays} onChange={(e: any) => updateCapacityFull(c.birdName, { totalDays: parseInt(toEn(e.target.value)) || 0 })}
-                        unit="روز" min={0} max={60} placeholder="۲۱" />
+                        unit={t('unit_day')} min={0} max={60} placeholder="۲۱" />
                       <OvNumField label="روز قفل" hint="Lockdown" defValue={d.lockdownDay}
                         value={c.lockdownDay} onChange={(e: any) => updateCapacityFull(c.birdName, { lockdownDay: parseInt(toEn(e.target.value)) || 0 })}
-                        unit="روز" min={0} max={60} placeholder="۱۸" />
+                        unit={t('unit_day')} min={0} max={60} placeholder="۱۸" />
                     </Grid2>
                   </div>
                 )}

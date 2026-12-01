@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * alerts-inc.ts — هشدارهای جوجه‌کشی و انکوباسیون
  * جدا شده از rules.ts
@@ -58,7 +59,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
         level: 'info',
         category: 'reproduction',
         title: 'نزدیک هچ',
-        message: getGlobalFormat().count(days) + ' روز تا هچ ' + getGlobalFormat().count(entry.count || 0) + ' تخم',
+        message: getGlobalFormat().count(days) + ' روز تا هچ ' + getGlobalFormat().count(entry.count || 0) + t('egg'),
         source: 'inc',
         sourceId: entry.id + ':hatch-near',
         date: today(), notes: ''
@@ -115,7 +116,7 @@ export function detectIncAlerts(alerts: RuleAlert[]): void {
           alerts.push({
             level: far ? 'critical' : 'important',
             category: 'reproduction',
-            title: (tooFast ? 'کاهش وزن تخم سریع' : 'کاهش وزن تخم کند') + ' — ' + getGlobalFormat().count(entry.count || 0) + ' تخم',
+            title: (tooFast ? 'کاهش وزن تخم سریع' : 'کاهش وزن تخم کند') + ' — ' + getGlobalFormat().count(entry.count || 0) + t('egg'),
             message: 'کاهش وزن: ' + getGlobalFormat().num(pct) + '٪ (هدف: ' + getGlobalFormat().num(minPct) + '-' + getGlobalFormat().num(maxPct) + '٪) — روز ' + getGlobalFormat().count(age) + (tooFast ? ' رطوبت کم است' : ' رطوبت زیاد است'),
             source: 'inc',
             sourceId: entry.id + ':weight-loss',

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
@@ -130,7 +131,7 @@ export default function ComparePage() {
                 میانگین تخم ماهانه
               </div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--accent)', marginTop: 4 }}>
-                {fmt.count(Math.round(avgEggs))} عدد
+                {fmt.count(Math.round(avgEggs))} {t('unit_pcs')}
               </div>
             </div>
           </div>
@@ -143,8 +144,8 @@ export default function ComparePage() {
           data={currentData.map(d => ({ label: d.label, a: d.sales, b: d.purchases }))}
           colorA="var(--accent)"
           colorB="var(--warn)"
-          labelA="فروش"
-          labelB="خرید"
+          labelA={t('sale')}
+          labelB={t('purchase')}
         />
       </Section>
 

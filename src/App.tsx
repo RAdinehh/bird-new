@@ -1,3 +1,4 @@
+import { t } from './shr/domain/dictionary';
 import { useEffect, useState } from 'react';
 import { safeStorage } from './shr/utils/storage';
 import { BrowserRouter, useLocation } from 'react-router-dom';
@@ -34,12 +35,12 @@ import DebugPanel from './cor/events/DebugPanel';
 import FloatingAdd from './cor/ui/FloatingAdd';
 
 const TITLES: Record<string, string> = {
-  '/': 'داشبورد', '/brd': 'پرنده‌ها و نژادها', '/hal': 'سالن‌ها', '/flk': 'گله‌ها',
-  '/inc': 'جوجه‌کشی', '/egg': 'تخم‌ها', '/dlg': 'ثبت روزانه', '/whs': 'انبار',
+  '/': t('dashboard_overview'), '/brd': 'پرنده‌ها و نژادها', '/hal': 'سالن‌ها', '/flk': 'گله‌ها',
+  '/inc': 'جوجه‌کشی', '/egg': 'تخم‌ها', '/dlg': t('action_daily_log'), '/whs': t('inventory'),
   '/fed': 'جیره‌نویسی', '/rep': 'گزارش‌ها', '/ctc': 'مخاطبین',
   '/alt': 'هشدارها',
-  '/cal': 'تقویم',
-  '/doc': 'اسناد و فایل‌ها', '/arc': 'آرشیو', '/set': 'تنظیمات', '/tra': 'معاملات'
+  '/cal': t('calendar_view'),
+  '/doc': 'اسناد و فایل‌ها', '/arc': t('action_archive'), '/set': t('settings'), '/tra': t('trades')
 };
 
 const FIRST_VISIT_KEY = 'pm-onboarding-done';

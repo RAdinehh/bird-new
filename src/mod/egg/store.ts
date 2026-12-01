@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * store.ts — Zustand store تخم
  */
@@ -195,14 +196,14 @@ export const EGG_TYPE_LABEL: Record<EggType, string> = {
 };
 
 export const UNIT_LABEL: Record<string, string> = {
-  piece: 'عدد',
+  piece: t('unit_pcs'),
   shikan: 'شانه (۳۰ عدد)',
   box: 'جعبه (۱۰ عدد)',
   carton: 'کارتن (۳۶۰ عدد)'
 };
 
 export const PAYMENT_LABEL: Record<string, string> = {
-  cash: 'نقدی',
+  cash: t('pay_cash'),
   card: 'کارت',
   debt: 'نسیه'
 };

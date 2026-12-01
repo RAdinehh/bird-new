@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFlk } from '../flk/store';
 import { useTra } from '../tra/store';
 import EntityLink from '../../shr/components/EntityLink';
@@ -83,7 +84,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
     items: list,
     getId: (x: Movement) => x.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' تراکنش حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' تراکنش حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: Movement[] = [];
       for (const id of ids) {
@@ -213,7 +214,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
       : contacts.filter(c => c.roles.includes('customer') || c.roles.includes('supplier'));
   const partyRequired = isPurchase || isSale;
   const partyLabel = isPurchase
-    ? 'فروشنده'
+    ? t('seller')
     : isSale
       ? 'مشتری'
       : 'طرف معامله';
@@ -268,7 +269,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -314,12 +315,12 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
               >
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات گردش</SectionTitle>
  <Row l="کالا"v={item ? createElement(EntityLink, { type: "item", id: item.id, label: item.name }) : '—'} />
- <Row l="نوع"v={m.type === 'in'? 'ورود': 'خروج'} />
+ <Row l={t('label_type')}v={m.type === 'in'? 'ورود': 'خروج'} />
  <Row l="دلیل"v={MOVEMENT_REASON[m.reason]} />
- <Row l="تاریخ"v={fmt.date(m.date)} />
- <Row l="مقدار"v={item ? formatQty(m.quantity, item.unit) : fmt.num(m.quantity)} />
+ <Row l={t('label_date')}v={fmt.date(m.date)} />
+ <Row l={t('label_amount')}v={item ? formatQty(m.quantity, item.unit) : fmt.num(m.quantity)} />
  {party ? <Row l="طرف معامله"v={createElement(EntityLink, { type: "party", id: party.id, label: party.name })} />: null}
- {moveFlock ? <Row l="گله"v={createElement(EntityLink, { type: "flock", id: moveFlock.id, label: moveFlock.name })} />: null}
+ {moveFlock ? <Row l={t('flock')}v={createElement(EntityLink, { type: "flock", id: moveFlock.id, label: moveFlock.name })} />: null}
  {moveInv ? <Row l="فاکتور مبدأ"v={createElement(EntityLink, { type: "invoice", id: moveInv.id, label: moveInv.number ? `فاکتور #${moveInv.number}`: 'مشاهده فاکتور'})} />: null}
 
  {m.unitPrice >0 ? (
@@ -338,7 +339,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
 
  {m.notes ? (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{m.notes}</div>
@@ -346,13 +347,13 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
  ) : null}
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4 }}>
- <Btn size="sm"onClick={() =>openEdit(m)} style={{ flex: 1 }}>ویرایش</Btn>
+ <Btn size="sm"onClick={() =>openEdit(m)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
  <Btn size="sm"onClick={async () =>{
- const idToDel = m.id; const ok = await showConfirmAsync('تأیید حذف', 'این مورد حذف شود؟', { danger: true }); if (!ok) return; const item = movements.find((x) =>x.id === idToDel); if (item) { setUndoData({ item }); setTimeout(() =>setUndoData((cur) =>cur && !Array.isArray(cur.item) && cur.item.id === item.id ? null : cur), 6000); } deleteMovement(idToDel);
+ const idToDel = m.id; const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مورد حذف شود؟', { danger: true }); if (!ok) return; const item = movements.find((x) =>x.id === idToDel); if (item) { setUndoData({ item }); setTimeout(() =>setUndoData((cur) =>cur && !Array.isArray(cur.item) && cur.item.id === item.id ? null : cur), 6000); } deleteMovement(idToDel);
  logAction('delete', 'whs', 'حذف از انبار');
  const itemName = item ? (items.find(x =>x.id === item.itemId)?.name || 'گردش') : 'گردش';
  toastMsg.deleted(itemName)
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>
             );
@@ -360,7 +361,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/inc.tsx */
 import { IconActivity, IconTag, IconChart, IconDollar, IconClock, IconUser, IconCalendar, IconPackage } from '../../icons';
 import { type HatchResult, type Device, type EggEntry, type Candling, DEVICE_MODE_LABEL, DEVICE_STATUS_LABEL, DEAL_LABEL, ENTRY_STATUS_LABEL } from '../../../mod/inc/store';
@@ -49,7 +50,7 @@ export function getIncHatchesConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: HatchResult, b: HatchResult) => (a.date || '').localeCompare(b.date || ''),
       },
@@ -91,7 +92,7 @@ export function getIncDevicesConfig(): FilterConfig<Device> {
         multi: true,
       },
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconTag size={18} />,
         options: (Object.keys(DEVICE_STATUS_LABEL) as Array<keyof typeof DEVICE_STATUS_LABEL>).map(s => ({
           value: s,
@@ -168,7 +169,7 @@ export function getIncEntriesConfig(ctx: {
         multi: true,
       },
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birds.map(b => ({ value: b.id, label: b.name })),
         getValue: (e: EggEntry) => e.birdId || '',
@@ -185,7 +186,7 @@ export function getIncEntriesConfig(ctx: {
         multi: true,
       },
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: (Object.keys(ENTRY_STATUS_LABEL) as Array<keyof typeof ENTRY_STATUS_LABEL>).map(s => ({
           value: s,
@@ -252,7 +253,7 @@ export function getIncCandlingsConfig(ctx: {
         multi: true,
       },
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birds.map(b => ({ value: b.id, label: b.name })),
         getValue: (c: Candling) => {
@@ -275,7 +276,7 @@ export function getIncCandlingsConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: Candling, b: Candling) => (a.date || '').localeCompare(b.date || ''),
       },

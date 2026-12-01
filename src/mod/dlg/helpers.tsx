@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 /**
  * helpers.tsx — helperهای مشترک ماژول dlg
@@ -60,7 +61,7 @@ export function FormGroup({ id, icon, title, sub, open, onToggle, children }: Fo
         role="button"
         tabIndex={0}
         aria-expanded={open}
-        aria-label={(open ? 'بستن ' : 'باز کردن ') + title}
+        aria-label={(open ? t('action_close') : 'باز کردن ') + title}
         onClick={onToggle}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

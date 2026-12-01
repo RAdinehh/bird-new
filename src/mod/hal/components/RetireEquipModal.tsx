@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * RetireEquipModal — فروش یا اسقاط تجهیز (SAP standard + اتصال به معاملات)
@@ -110,7 +111,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
           >
             {reason === 'scrap' ? 'تایید اسقاط' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_sales" size={UI_TOKENS.icon.inlineHint} /><span>ثبت فروش</span></span>}
           </Btn>
-          <Btn onClick={handleClose} style={{ flex: 1 }}>لغو</Btn>
+          <Btn onClick={handleClose} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
         </div>
       }
     >
@@ -147,19 +148,19 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
                 />
               </Field>
               {contacts.length > 0 ? (
-                <Field label="خریدار" required={createInvoice}>
+                <Field label={t('buyer')} required={createInvoice}>
                   <SmartSelect
                     value={partyId}
-                    placeholder="— انتخاب —"
+                    placeholder={t('label_select_placeholder')}
                     modalTitle="انتخاب خریدار"
                     options={contacts.map(c => ({ value: String(c.id), label: String(c.name) }))}
                     onChange={(val: string) => setPartyId(val)}
                   />
                 </Field>
               ) : (
-                <Field label="خریدار">
+                <Field label={t('buyer')}>
                   <Input
-                    placeholder="نام"
+                    placeholder={t('label_name')}
                     value={buyer}
                     onChange={e => setBuyer(e.target.value)}
                   />
@@ -195,9 +196,9 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
           <DatePicker value={soldAt} onChange={setSoldAt} placeholder="انتخاب تاریخ" autoToday />
         </Field>
 
-        <Field label="یادداشت">
+        <Field label={t('label_notes')}>
           <Input
-            placeholder="توضیحات"
+            placeholder={t('label_description')}
             value={note}
             onChange={e => setNote(e.target.value)}
           />

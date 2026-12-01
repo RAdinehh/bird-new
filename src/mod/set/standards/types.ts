@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * types.ts — انواع استانداردهای محیطی، تغذیه‌ای، رشد، تولیدی و بازده لاشه
  *
@@ -39,7 +40,7 @@ export type BirdPurpose =
   | 'high_flying'; // پرشی (کبوتر)
 
 export const BIRD_KIND_LABEL: Record<string, string> = {
-  chicken: 'مرغ',
+  chicken: t('chicken'),
   turkey: 'بوقلمون',
   duck: 'اردک',
   goose: 'غاز',
@@ -49,8 +50,8 @@ export const BIRD_KIND_LABEL: Record<string, string> = {
 };
 
 export const BIRD_PURPOSE_LABEL: Record<BirdPurpose, string> = {
-  broiler: 'گوشتی',
-  layer: 'تخم‌گذار',
+  broiler: t('farm_broiler'),
+  layer: t('farm_layer'),
   breeder: 'مولد',
   dual: 'دومنظوره',
   ornamental: 'زینتی',

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * HatchesPage — هچ، تفکیک، ساخت گله، فروش، validation
  */
@@ -111,7 +112,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
     try {
       const arr: any[] = Array.isArray(undoData.hatch) ? undoData.hatch : [undoData.hatch];
       for (const h of arr) addHatch(h);
-      toastMsg.restoredBulk(arr.length, 'هچ')
+      toastMsg.restoredBulk(arr.length, t('hatch'))
     } catch {}
     setUndoData(null);
   };
@@ -120,7 +121,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
   const doDelete = async (id: string) => {
     const h = hatches.find(x => x.id === id) as any;
     if (!h) return;
-    const ok = await showConfirmAsync('تأیید حذف', 'این هچ حذف شود؟', { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), 'این هچ حذف شود؟', { danger: true });
     if (!ok) return;
     if (h.generatedFlockId && await showConfirmAsync('تأیید', 'این هچ یک گله ساخته. گله هم حذف شود؟', { danger: true })) { try { removeFlock(h.generatedFlockId); } catch {} }
     if (h.generatedInvoiceId && await showConfirmAsync('تأیید', 'این هچ یک فاکتور ساخته. فاکتور هم حذف شود؟', { danger: true })) { try { deleteInvoice(h.generatedInvoiceId); } catch {} }
@@ -213,7 +214,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
     items: filtered,
     getId: (h: any) => h.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' هچ حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' هچ حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -226,7 +227,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
         setUndoData({ hatch: backups });
         setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.hatch) && cur.hatch.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'هچ')
+      toastMsg.deletedBulk(backups.length, t('hatch'))
       logAction('delete', 'inc', 'حذف گروهی هچ: ' + backups.length);
     },
   });
@@ -260,7 +261,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
             background: 'none', border: 'none', color: 'var(--warn)',
             fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             fontSize: 'var(--fs-sm)', padding: '4px 10px',
-          }}>بازگردانی</button>
+          }}>{t('action_restore')}</button>
         </div>
       )}
       <HelpBanner
@@ -282,7 +283,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
           <button type="button"
             onClick={ms.selectedIds.size === filtered.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === filtered.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === filtered.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -393,7 +394,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
         onClose={() => setOpen(false)}
       />
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

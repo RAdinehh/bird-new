@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { zustandHybridStorage } from '../../cor/storage/hybridStorage';
@@ -715,7 +716,7 @@ export const useFlk = create<State>()(
             direction: sign as 1 | -1,
             sex: ev.sex,
             reasonCode: 'data_entry_error',
-            reason: 'لغو ' + (EVENT_LABEL[ev.type] || ev.type),
+            reason: t('action_cancel') + (EVENT_LABEL[ev.type] || ev.type),
             notes: 'لغو رویداد ' + ev.id.slice(0, 8),
             linkedEventId: eventId,
             createdAt: now(),
@@ -854,7 +855,7 @@ export const useFlk = create<State>()(
           id: uuid(), date: todayJ(), type: 'unmerge' as const,
           before: _ub, after: _ua,
           delta: { male: _ua.male - _ub.male, female: _ua.female - _ub.female, unknown: _ua.unknown - _ub.unknown },
-          note: 'بازگردانی ' + sourceToRestore.flockName, createdAt: now(),
+          note: t('action_restore') + sourceToRestore.flockName, createdAt: now(),
         };
         set({
           flocks: state.flocks.map(f => {

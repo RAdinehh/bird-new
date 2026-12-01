@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { AlertBox } from '../../shr/components/ui';
@@ -195,7 +196,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
             { value: '7', label: '۷ روز اخیر', icon: 'cal_7' },
             { value: '30', label: '۳۰ روز اخیر', icon: 'cal_30' },
             { value: '90', label: '۹۰ روز اخیر', icon: 'cal_90' },
-            { value: 'all', label: 'همه', icon: 'cal_all' },
+            { value: 'all', label: t('label_all'), icon: 'cal_all' },
           ]}
           onChange={v => setRange(v as Range)}
         />
@@ -246,7 +247,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
             <QualityBar icon="egg" label="خوراکی" pct={stats.eatingPct} count={stats.eating} total={stats.total} color="var(--accent)" />
             <QualityBar icon="broken_egg" label="شکسته" pct={stats.brokenPct} count={stats.broken} total={stats.total} color="var(--warn)" />
             {stats.other > 0 && (
-              <QualityBar icon="other" label="سایر" pct={stats.otherPct} count={stats.other} total={stats.total} color="var(--muted)" />
+              <QualityBar icon="other" label={t('label_other')} pct={stats.otherPct} count={stats.other} total={stats.total} color="var(--muted)" />
             )}
           </div>
 
@@ -281,7 +282,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
                         { label: 'خوراکی', value: stats.eating, color: 'var(--accent)' },
                         { label: 'نطفه‌دار', value: stats.fertile, color: 'var(--purple)' },
                         { label: 'شکسته', value: stats.broken, color: 'var(--warn)' },
-                        { label: 'سایر', value: stats.other, color: 'var(--muted)' },
+                        { label: t('label_other'), value: stats.other, color: 'var(--muted)' },
                       ].filter(x => x.value > 0)}
                       size={170}
                     />
@@ -359,7 +360,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
       )}
           <div style={{ marginTop: 12 }}>
         <Btn full variant="primary" onClick={() => {
-          const headers = ['تاریخ', 'گله', 'خوراکی', 'نطفه‌دار', 'شکسته', 'نرم', 'کثیف', 'کل'];
+          const headers = [t('label_date'), t('flock'), 'خوراکی', 'نطفه‌دار', 'شکسته', 'نرم', 'کثیف', 'کل'];
           const rows = filtered.map(p => [
             p.date,
             p.flockId,

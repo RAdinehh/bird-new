@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useFlk } from '../../flk/store';
 import { useHal } from '../../hal/store';
 import { useTra } from '../../tra/store';
@@ -23,7 +24,7 @@ import { CardActions } from '../../../shr/components/ui';
 import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
 
 const EQUIP_STATUS: Record<string, string> = {
-  active: 'فعال', repair: 'در تعمیر', scrapped: 'اسقاط',
+  active: t('status_active'), repair: 'در تعمیر', scrapped: 'اسقاط',
 };
 
 export interface ItemCardProps {
@@ -57,7 +58,7 @@ export default function ItemCard(props: ItemCardProps) {
   else if (it.currentStock === 0) accent = 'dim';
 
   const handleDelete = async () => {
-    const ok = await showConfirmAsync('تأیید حذف', 'این مورد حذف شود؟', { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مورد حذف شود؟', { danger: true });
     if (!ok) return;
     onUndo(it);
     onDelete(it.id);
@@ -98,14 +99,14 @@ export default function ItemCard(props: ItemCardProps) {
       </>}
     >
  <SectionTitle>مشخصات قلم</SectionTitle>
- <Row l="دسته"v={(CATEGORY_LABEL as any)[it.category]} />
- <Row l="واحد"v={(UNIT_LABEL as any)[it.unit]} />
+ <Row l={t('label_category')}v={(CATEGORY_LABEL as any)[it.category]} />
+ <Row l={t('label_unit')}v={(UNIT_LABEL as any)[it.unit]} />
  <Row l="موجودی فعلی"v={formatQty(it.currentStock, it.unit)} />
  {it.minStock >0 ? <Row l="حداقل موجودی"v={`${fmt.num(it.minStock)} ${(UNIT_LABEL as any)[it.unit]}`} />: null}
  {it.avgPrice && it.avgPrice >0 ? <Row l="قیمت میانگین"v={fmt.money(getAvgPrice(it))} />: null}
  {it.lastPrice >0 ? <Row l="آخرین قیمت خرید"v={fmt.money(it.lastPrice)} />: null}
  {sup ? <Row l="تأمین‌کننده"v={createElement(EntityLink, { type: "party", id: sup.id, label: sup.name })} />: null}
- {hall ? <Row l="سالن"v={createElement(EntityLink, { type: "hall", id: hall.id, label: hall.name })} />: null}
+ {hall ? <Row l={t('hall')}v={createElement(EntityLink, { type: "hall", id: hall.id, label: hall.name })} />: null}
 
  {it.currentStock >0 && it.lastPrice >0 ? (
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
@@ -147,8 +148,8 @@ export default function ItemCard(props: ItemCardProps) {
  })()}
  {it.purchaseDate ? <Row l="تاریخ خرید"v={fmt.date(it.purchaseDate)} />: null}
  {it.purchasePrice ? <Row l="قیمت خرید"v={fmt.money(it.purchasePrice)} />: null}
- {hall ? <Row l="سالن"v={createElement(EntityLink, { type: "hall", id: hall.id, label: hall.name })} />: null}
- {it.equipmentStatus ? <Row l="وضعیت"v={EQUIP_STATUS[it.equipmentStatus] || it.equipmentStatus} />: null}
+ {hall ? <Row l={t('hall')}v={createElement(EntityLink, { type: "hall", id: hall.id, label: hall.name })} />: null}
+ {it.equipmentStatus ? <Row l={t('label_status')}v={EQUIP_STATUS[it.equipmentStatus] || it.equipmentStatus} />: null}
  {it.warrantyUntil ? <Row l="گارانتی تا"v={fmt.date(it.warrantyUntil)} />: null}
  </>
  ) : null}
@@ -176,7 +177,7 @@ export default function ItemCard(props: ItemCardProps) {
 
  {it.notes ? (
  <>
- <SectionTitle>یادداشت</SectionTitle>
+ <SectionTitle>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{it.notes}</div>
  </>
  ) : null}

@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { OptionIcon } from './OptionIcon';
 /**
  * LockScreen.tsx — قفل PIN + Recovery Code
@@ -127,7 +128,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
             if (k === '') return <div key={i} />;
             const isBack = k === 'X';
             return (
-              <button key={i} type="button" onClick={() => isBack ? back() : press(k)} aria-label={isBack ? 'حذف' : k}
+              <button key={i} type="button" onClick={() => isBack ? back() : press(k)} aria-label={isBack ? t('action_delete') : k}
                 style={{ height: 64, borderRadius: 'var(--r-lg)', background: isBack ? 'transparent' : 'var(--card)', border: isBack ? 'none' : '1px solid var(--border)', fontSize: 'var(--fs-xl)', fontWeight: 700, color: isBack ? 'var(--muted)' : 'var(--text)', cursor: 'pointer', fontFamily: 'inherit' }}>
                 {isBack ? '⌫' : k}
               </button>
@@ -171,7 +172,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
                 <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
                   <button type="button" onClick={() => setShowRecovery(false)}
                     style={{ flex: 1, padding: 10, background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}>
-                    لغو
+                    {t('action_cancel')}
                   </button>
                   <button type="button" onClick={tryRecovery}
                     style={{ flex: 1, padding: 10, background: 'var(--accent)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700 }}>
@@ -209,7 +210,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button type="button" onClick={() => setShowWipe(false)}
                     style={{ flex: 1, padding: 10, background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}>
-                    لغو
+                    {t('action_cancel')}
                   </button>
                   <button type="button" onClick={() => setWipeStep(1)}
                     style={{ flex: 1, padding: 10, background: 'var(--danger)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700 }}>
@@ -227,7 +228,7 @@ export default function LockScreen({ onUnlock }: { onUnlock: () => void }) {
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button type="button" onClick={() => setShowWipe(false)}
                     style={{ flex: 1, padding: 10, background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600 }}>
-                    لغو
+                    {t('action_cancel')}
                   </button>
                   <button type="button" onClick={wipeData}
                     style={{ flex: 1, padding: 10, background: 'var(--danger)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700 }}>

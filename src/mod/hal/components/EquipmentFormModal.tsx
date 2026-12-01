@@ -1,3 +1,4 @@
+import { t as dt } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 /**
  * EquipmentFormModal — فرم افزودن/ویرایش تجهیز
@@ -61,15 +62,15 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش تجهیز' : 'افزودن تجهیز'}
-        footer={<div style={{ display: "flex", gap: 'var(--sp-2)' }}><Btn variant="primary" onClick={save} style={{ flex: 1 }}>ذخیره</Btn><Btn onClick={() => setOpen(false)} style={{ flex: 1 }}>لغو</Btn></div>}>
+        footer={<div style={{ display: "flex", gap: 'var(--sp-2)' }}><Btn variant="primary" onClick={save} style={{ flex: 1 }}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)} style={{ flex: 1 }}>{dt('action_cancel')}</Btn></div>}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}>📍 محل نصب</div>
         <Grid2>
-          <Field label="سالن" required error={vErrors.hallId}>
+          <Field label={dt('hall')} required error={vErrors.hallId}>
             <SmartSelect
               value={form.hallId}
               onChange={v => setForm((f) => ({ ...f, hallId: v, zoneId: '' }))}
               options={halls.map(c => ({ value: c.id, label: c.name, icon: 'hall' }))}
-              placeholder="— انتخاب —"
+              placeholder={dt('label_select_placeholder')}
               modalTitle="انتخاب سالن"
             />
           </Field>
@@ -78,7 +79,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
               value={form.zoneId || ''}
               onChange={v => setForm((f) => ({ ...f, zoneId: v }))}
               parentValue={form.hallId}
-              parentLabel="سالن"
+              parentLabel={dt('hall')}
               options={zones.filter((z: Zone) => z.hallId === form.hallId).map((z: Zone) => ({ value: z.id, label: z.name, icon: 'hall_zones' }))}
               emptyListMessage="این سالن هنوز بخشی ندارد — از تب «بخش‌ها» اضافه کنید"
               emptyMode="select"
@@ -91,7 +92,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
         <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}>🏷 هویت</div>
         <Grid2>
-          <Field label="دسته" required error={vErrors.category}>
+          <Field label={dt('label_category')} required error={vErrors.category}>
             <SmartSelect
               value={form.category || 'auxiliary'}
               onChange={(cat: string) => {
@@ -116,7 +117,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                 label: v.name,
                 icon: v.icon,
               }))}
-              placeholder="— انتخاب —"
+              placeholder={dt('label_select_placeholder')}
               modalTitle="انتخاب دسته"
             />
           </Field>
@@ -168,7 +169,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
               value={form.supplierId || ''}
               onChange={v => setForm({...form, supplierId: v})}
               options={suppliers.map((s: Person) => ({ value: s.id, label: s.name, subtitle: s.phone, icon: 'contact_user' }))}
-              placeholder="— انتخاب —"
+              placeholder={dt('label_select_placeholder')}
               modalTitle="انتخاب تأمین‌کننده"
             />
           </Field>
@@ -181,7 +182,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
           return (
             <>
               <Grid2>
-                <Field label={def.primary.label || "تعداد"} error={vErrors.count}>
+                <Field label={def.primary.label || dt('unit_count')} error={vErrors.count}>
                   <NumField placeholder="۰" value={form.count} onChange={e => setForm({...form, count: e.target.value})} unit={def.primary.unit || getUnitLabel(form.unit || 'pcs')} min={1} max={5000} />
                 </Field>
                 {hasSec ? (
@@ -190,7 +191,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                     autoFrom={autoFields.has('capacity') && String(form.capacity) === String(def.secondary!.defaultValue) ? 'استاندارد' : undefined}
                     help={(() => {
                       const t = form.type || 'other';
-                      const typeLabel = getEquipLabel(t)?.name || 'تجهیز';
+                      const typeLabel = getEquipLabel(t)?.name || dt('equipment_item');
                       const hintText = def.secondary?.hint;
                       const USAGE_NOTES: Record<string, string> = {
                         fan_tunnel: 'در انتهای سالن نصب می‌شود؛ سرعت باد طولی در تابستان حدود ۲ تا ۲٫۵ متر بر ثانیه ایجاد می‌کند.',
@@ -430,7 +431,7 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
               <SectionHeader icon="cash" title="مالی و وضعیت" />
               <Grid2>
-                <Field label="وضعیت">
+                <Field label={dt('label_status')}>
                   <SmartSelect
                     value={form.status || 'active'}
                     modalTitle="انتخاب وضعیت تجهیز"

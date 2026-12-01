@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../../../shr/components/OptionIcon';
 /**
@@ -50,7 +51,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="سن بلوغ جنسی"
             value={std.biology.sexualMaturityDay}
             defaultValue={def.biology.sexualMaturityDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={2000}
             onOverride={onOver('biology.sexualMaturityDay')}
@@ -60,7 +61,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="سن تخم‌گذاری"
             value={std.biology.layingStartDay}
             defaultValue={def.biology.layingStartDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={2000}
             onOverride={onOver('biology.layingStartDay')}
@@ -73,7 +74,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="سن کشتار"
             value={std.biology.cullDay}
             defaultValue={def.biology.cullDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={2000}
             onOverride={onOver('biology.cullDay')}
@@ -96,7 +97,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="سن پیک تولید"
             value={std.biology.peakLayingDay}
             defaultValue={def.biology.peakLayingDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={2000}
             onOverride={onOver('biology.peakLayingDay')}
@@ -106,7 +107,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="پایان چرخه"
             value={std.biology.endOfCycleDay}
             defaultValue={def.biology.endOfCycleDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={2000}
             onOverride={onOver('biology.endOfCycleDay')}
@@ -125,7 +126,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
               label="تخم در سال"
               value={std.production.eggsPerYear}
               defaultValue={def.production?.eggsPerYear ?? null}
-              unit="عدد"
+              unit={t('unit_pcs')}
               type="number"
               min={0} max={1000}
               onOverride={onOver('production.eggsPerYear')}
@@ -135,7 +136,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
               label="وزن تخم"
               value={std.production.eggWeightG}
               defaultValue={def.production?.eggWeightG ?? null}
-              unit="گرم"
+              unit={t('unit_gram')}
               type="number"
               min={10} max={200}
             decimals={1}
@@ -160,7 +161,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
               label="طول چرخه"
               value={std.production.cycleDays}
               defaultValue={def.production?.cycleDays ?? null}
-              unit="روز"
+              unit={t('unit_day')}
               type="number"
               min={1} max={2000}
               onOverride={onOver('production.cycleDays')}
@@ -204,7 +205,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="کل دوره"
             value={std.incubation.totalDays}
             defaultValue={def.incubation.totalDays}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={60}
             onOverride={onOver('incubation.totalDays')}
@@ -214,7 +215,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             label="روز Lockdown"
             value={std.incubation.lockdownDay}
             defaultValue={def.incubation.lockdownDay}
-            unit="روز"
+            unit={t('unit_day')}
             type="number"
             min={1} max={60}
             onOverride={onOver('incubation.lockdownDay')}

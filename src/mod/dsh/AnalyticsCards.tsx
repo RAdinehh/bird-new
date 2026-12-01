@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * AnalyticsCards — بخش‌های 2+3+4: سلامت گله، عملکرد تولیدی، مالی این ماه
@@ -89,7 +90,7 @@ export default function AnalyticsCards({
                     color={henDayTone}
                   />
                   <MiniStat
-                    label="تخم شکسته"
+                    label={t('broken_egg')}
                     value={brokenRate7}
                     suffix="٪"
                     color={brokenTone}
@@ -238,7 +239,7 @@ export default function AnalyticsCards({
                     icon={profit >= 0 ? 'profit_trend' : 'monthly_loss'}
                   label={profit >= 0 ? 'سود ماه' : 'زیان ماه'}
                     value={Math.abs(profit)}
-                    unit="تومان"
+                    unit={t('unit_toman')}
                     color={profit >= 0 ? 'accent' : 'danger'}
                     onClick={() => nav('/rep')}
                   />
@@ -246,7 +247,7 @@ export default function AnalyticsCards({
                     icon="inventory"
                     label="ارزش انبار"
                     value={inventoryValue}
-                    unit="تومان"
+                    unit={t('unit_toman')}
                     color="info"
                     onClick={() => nav('/whs')}
                   />

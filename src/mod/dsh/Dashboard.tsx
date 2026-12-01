@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { PageContainer } from '../../shr/components/ui';
 import BenchmarkCard from './BenchmarkCard';
 import EquipmentCard from './EquipmentCard';
@@ -53,7 +54,7 @@ export default function Dashboard() {
           {hasData && (
         <div style={{ marginTop: 12 }}>
                 <Btn full variant="primary" onClick={() => {
-                  const headers = ['شاخص', 'مقدار'];
+                  const headers = ['شاخص', t('label_amount')];
                   const rows = [
                     ['گله‌های فعال', activeFlocks.length],
                     ['نرخ بقا٪', survivalRate.toFixed(2)],
@@ -66,7 +67,7 @@ export default function Dashboard() {
                     ['مطالبات', receivables],
                     ['ارزش انبار', inventoryValue],
                   ];
-                  exportTableToCSV('داشبورد', headers, rows);
+                  exportTableToCSV(t('dashboard_overview'), headers, rows);
                 }}>دانلود CSV</Btn>
               </div>
       )}

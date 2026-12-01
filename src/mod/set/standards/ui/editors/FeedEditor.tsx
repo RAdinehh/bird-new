@@ -1,3 +1,4 @@
+import { t } from '../../../../../shr/domain/dictionary';
 import { RangeCard, CompactField, FieldsGrid } from '../components';
 import { useFormat } from '../../../../../shr/units/useFormat';
 import type { FeedRange } from '../../types';
@@ -28,10 +29,10 @@ export function FeedEditor({
               label="دان"
               value={r.feedG}
               onChange={v => update(i, { feedG: v ?? 0 })}
-              unit="گرم"
+              unit={t('unit_gram')}
             />
             <CompactField
-              label="آب"
+              label={t('water')}
               value={r.waterMl}
               onChange={v => update(i, { waterMl: v ?? 0 })}
               unit="ml"
@@ -68,7 +69,7 @@ export function FeedEditor({
               />
               <CompactField
                 decimals={2}
-          label="کلسیم"
+          label={t('calcium')}
                 value={r.calciumPct ?? null}
                 onChange={v => update(i, { calciumPct: v ?? undefined })}
                 unit="٪"

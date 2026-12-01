@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useAutoCenterTab } from '../../shr/hooks/useAutoCenterTab';
 /**
  * index.tsx — بخش rep
@@ -12,8 +13,8 @@ import ComparePage from './ComparePage';
 const tabs = [
   { id: 'financial', label: 'مالی' },
   { id: 'production', label: 'تولید' },
-  { id: 'flock', label: 'گله' },
-  { id: 'compare', label: 'مقایسه' }
+  { id: 'flock', label: t('flock') },
+  { id: 'compare', label: t('action_compare') }
 ] as const;
 
 type TabId = typeof tabs[number]['id'];

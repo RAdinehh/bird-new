@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 import type { BirdStandard, EnvRange, FeedRange, SpaceStandard, EquipmentRatios, IncubationStandard, LitterStandard, MortalityRange } from '../types';
 
 const BASE_CHICKEN_ENV: EnvRange[] = [
@@ -42,7 +43,7 @@ const LAYER_MORT: MortalityRange[] = [
 function makeLayer(key: string, nameFa: string, nameEn: string, source: string, peak: number, eggs: number, eggW: number, adultW: number, fcr: number, notes: string): BirdStandard {
   return {
     key, standardTier: 'official', source, publishYear: 2024, region: 'international',
-    birdName: 'مرغ', birdKind: 'chicken', purposes: ['layer'], primaryPurpose: 'layer',
+    birdName: t('chicken'), birdKind: 'chicken', purposes: ['layer'], primaryPurpose: 'layer',
     breederStandardKey: 'hy-line-brown-breeder',
     nameFa, nameEn, category: 'industrial',
     capabilities: { hasFcr: true, hasEggProduction: true, hasIncubation: true, hasCarcassYield: false },

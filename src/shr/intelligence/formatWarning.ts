@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * intelligence/formatWarning.ts — پیام‌های استاندارد GOV.UK
  *
@@ -32,9 +33,9 @@ const FIELD_LABELS: Record<string, string> = {
   'dlg.waterAmount': 'مقدار آب',
   'dlg.waterFillVolume': 'حجم آب',
   'dlg.waterFillCount': 'تعداد بار آب',
-  'dlg.eatingEggs': 'تخم خوراکی',
-  'dlg.fertileEggs': 'تخم نطفه‌دار',
-  'dlg.brokenEggs': 'تخم شکسته',
+  'dlg.eatingEggs': t('table_egg'),
+  'dlg.fertileEggs': t('fertile_egg'),
+  'dlg.brokenEggs': t('broken_egg'),
   'dlg.otherEggs': 'سایر تخم‌ها',
   'dlg.deathsCount': 'تعداد تلفات',
   'dlg.dose': 'دوز دارو',
@@ -66,11 +67,11 @@ const FIELD_LABELS: Record<string, string> = {
   'hal.targetHumidity': 'رطوبت هدف',
   'hal.zoneCapacity': 'ظرفیت بخش',
   'hal.density': 'تراکم',
-  'egg.eatingCount': 'تخم خوراکی',
-  'egg.fertileCount': 'تخم نطفه‌دار',
-  'egg.brokenCount': 'تخم شکسته',
+  'egg.eatingCount': t('table_egg'),
+  'egg.fertileCount': t('fertile_egg'),
+  'egg.brokenCount': t('broken_egg'),
   'egg.softCount': 'تخم نرم',
-  'egg.dirtyCount': 'تخم کثیف',
+  'egg.dirtyCount': t('dirty_egg'),
   'egg.avgWeight': 'وزن تخم',
   'dlg.humidityMin': 'حداقل رطوبت',
   'dlg.humidityMax': 'حداکثر رطوبت',
@@ -105,10 +106,10 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 const FALLBACK_FA: Record<string, string> = {
-  quantity: 'مقدار', count: 'تعداد', amount: 'مقدار', total: 'مجموع',
-  unitPrice: 'قیمت واحد', price: 'قیمت', value: 'مقدار',
+  quantity: t('label_amount'), count: t('unit_count'), amount: t('label_amount'), total: 'مجموع',
+  unitPrice: 'قیمت واحد', price: 'قیمت', value: t('label_amount'),
   weight: 'وزن', volume: 'حجم', capacity: 'ظرفیت',
-  date: 'تاریخ', dueDate: 'مهلت', notes: 'یادداشت',
+  date: t('label_date'), dueDate: 'مهلت', notes: t('label_notes'),
   discount: 'تخفیف', totalPrice: 'مبلغ کل',
   minStock: 'حداقل موجودی', currentStock: 'موجودی',
 };

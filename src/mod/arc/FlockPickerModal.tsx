@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -76,7 +77,7 @@ export default function FlockPickerModal({
     const map = new Map<string, ComparisonCandidate[]>();
     filteredCandidates.forEach((c) => {
       const date = c.metric.firstDate || c.metric.lastDate || '';
-      const year = date.slice(0, 4) || 'نامشخص';
+      const year = date.slice(0, 4) || t('status_unknown');
       if (!map.has(year)) map.set(year, []);
       map.get(year)!.push(c);
     });
@@ -126,7 +127,7 @@ export default function FlockPickerModal({
                 : f === 'active'
                   ? candidates.filter(getIsActive).length
                   : candidates.filter((c) => !getIsActive(c)).length;
-              const label = f === 'all' ? 'همه' : f === 'active' ? 'فعال' : 'آرشیو';
+              const label = f === 'all' ? t('label_all') : f === 'active' ? t('status_active') : t('action_archive');
               return (
                 <button
                   key={f}
@@ -193,12 +194,12 @@ export default function FlockPickerModal({
                                 {getTitle(c)}
                               </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>
-                                {isActiveFlock ? 'فعال' : 'آرشیو'} • {fmt.day(getDays(c))} روز
+                                {isActiveFlock ? t('status_active') : t('action_archive')} • {fmt.day(getDays(c))} {t('unit_day')}
                               </div>
                             </div>
                           </div>
                     <Tag tone={isRef ? 'info' : isActiveFlock ? 'green' : 'gray'}>
-                      {isRef ? 'مرجع' : isActiveFlock ? 'فعال' : 'آرشیو'}
+                      {isRef ? 'مرجع' : isActiveFlock ? t('status_active') : t('action_archive')}
                     </Tag>
                   </button>
                 );
@@ -231,7 +232,7 @@ export default function FlockPickerModal({
                                 {getTitle(c)}
                               </div>
                     <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>
-                                {isActiveFlock ? 'فعال' : 'آرشیو'} • {fmt.day(getDays(c))} روز
+                                {isActiveFlock ? t('status_active') : t('action_archive')} • {fmt.day(getDays(c))} {t('unit_day')}
                               </div>
                             </div>
                           </div>

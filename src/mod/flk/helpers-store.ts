@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * helpers-store.ts — برچسب‌ها و توابع کمکی flk
  * جدا شده از store.ts
@@ -10,13 +11,13 @@ import { todayJ } from './api/flocksCalc';
 import type { Flock, FlockType, FlockStatus, FlockGroupRule } from './store';
 import { useTra } from '../tra/store';
 
-export const TYPE_LABEL: Record<FlockType, string> = { layer: 'تخم‌گذار', broiler: 'گوشتی', breeder: 'مادر' };
-export const STATUS_LABEL: Record<FlockStatus, string> = { active: 'فعال', archived: 'آرشیو', sold: 'فروخته‌شده', merged: 'ادغام‌شده' };
+export const TYPE_LABEL: Record<FlockType, string> = { layer: t('farm_layer'), broiler: t('farm_broiler'), breeder: t('farm_breeder') };
+export const STATUS_LABEL: Record<FlockStatus, string> = { active: t('status_active'), archived: t('action_archive'), sold: 'فروخته‌شده', merged: 'ادغام‌شده' };
 export const SOURCE_LABEL: Record<string, string> = { purchase: 'خریداری', hatch: 'جوجه‌کشی خودم' };
 
 export const EVENT_LABEL: Record<string, string> = {
-  add: 'افزودن', sell: 'فروش', death: 'تلفات',
-  transfer: 'انتقال', correction: 'اصلاح', cull: 'حذف',
+  add: 'افزودن', sell: t('sale'), death: t('mortality'),
+  transfer: 'انتقال', correction: 'اصلاح', cull: t('action_delete'),
 };
 
 export function toJalali(iso: string): string {
@@ -115,7 +116,7 @@ export function getLifecycle(
   if (ageDays <= 28) return { stage: 'chick', label: 'جوجه', color: 'green', progress: p };
   if (ageDays <= start - 14) return { stage: 'grower', label: 'نیمچه', color: 'blue', progress: p };
   if (ageDays <= start) return { stage: 'prelayer', label: 'پیش‌تخم‌گذار', color: 'amber', progress: p };
-  if (ageDays <= cycle) return { stage: 'layer', label: 'تخم‌گذار', color: 'green', progress: p };
+  if (ageDays <= cycle) return { stage: 'layer', label: t('farm_layer'), color: 'green', progress: p };
   return { stage: 'end', label: 'پایان دوره', color: 'gray', progress: 100 };
 }
 

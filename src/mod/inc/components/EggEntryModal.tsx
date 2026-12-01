@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -86,7 +87,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       footer={
         <BtnRow>
           <Btn onClick={saveAll} disabled={draftRows.length === 0}>ذخیره همه ({fmt.count(draftRows.length)})</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -105,7 +106,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
           <OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} /><span>انتخاب دستگاه</span>
         </div>
-        <SmartSelect value={multiDeviceId} onChange={v => setMultiDeviceId(v)} options={devices.map(c => ({ value: c.id, label: c.name, icon: 'incubator' }))} placeholder="— انتخاب —" modalTitle="انتخاب دستگاه" />
+        <SmartSelect value={multiDeviceId} onChange={v => setMultiDeviceId(v)} options={devices.map(c => ({ value: c.id, label: c.name, icon: 'incubator' }))} placeholder={t('label_select_placeholder')} modalTitle="انتخاب دستگاه" />
         {liveUsage && liveUsage.total > 0 && (
           <div style={{
             padding: 'var(--pad-normal)',
@@ -156,7 +157,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                     {fmt.count(i + 1)}. {DEAL_LABEL[r.dealType]} • {bird?.name || '—'}
                   </span>
                   <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--' + accentColor + ')', direction: 'ltr' }}>
-                    {fmt.count(Number(r.count) || 0)} تخم
+                    {fmt.count(Number(r.count) || 0)} {t('egg')}
                   </span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
@@ -168,8 +169,8 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   <button
                     type="button"
                     onClick={() => removeRow(r._id)}
-                    title="حذف"
-                    aria-label="حذف"
+                    title={t('action_delete')}
+                    aria-label={t('action_delete')}
                     style={{
                       background: 'var(--danger-soft)',
                       border: '1px solid var(--danger)',
@@ -207,15 +208,15 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: 'hall' },
               { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'deal_partnership' },
               { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'monthly_purchase' },
-              { value: 'rent', label: 'اجاره‌ای', subtitle: 'اجاره ظرفیت / دستگاه', icon: 'deal_rental' },
-              { value: 'consignment', label: 'امانی', subtitle: 'دریافت امانی از طرف مقابل', icon: 'deal_consignment' },
+              { value: 'rent', label: t('deal_rental'), subtitle: 'اجاره ظرفیت / دستگاه', icon: 'deal_rental' },
+              { value: 'consignment', label: t('deal_consignment'), subtitle: 'دریافت امانی از طرف مقابل', icon: 'deal_consignment' },
             ]}
             onChange={v => setCurrentRow(f => ({ ...f, dealType: v as DealType, dealData: {}, flockId: '' }))}
           />
         </Field>
 
         {currentRow.dealType === 'own' && (
-          <Field label="گله" required>
+          <Field label={t('flock')} required>
             {(() => {
               const activeFlocks = flocks.filter((fl) => fl.status === 'active' && !fl.paused);
               const readyFlocks = activeFlocks.filter((fl) => {
@@ -228,12 +229,12 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               return (
                 <SmartSelect
                   value={currentRow.flockId}
-                  placeholder="— انتخاب —"
+                  placeholder={t('label_select_placeholder')}
                   modalTitle="انتخاب گله"
                   options={readyFlocks.map((fl) => {
                     const brd = birds.find((b) => b.id === fl.birdId);
                     const r = flockReadyForEggs(fl, brd);
-                    return { value: String(fl.id), label: String(fl.name), subtitle: fmt.day(r.ageDays) + " روز", icon: 'flock' };
+                    return { value: String(fl.id), label: String(fl.name), subtitle: fmt.day(r.ageDays) + t('unit_day'), icon: 'flock' };
                   })}
                   onChange={(val: string) => {
                     const fl = flocks.find((x) => x.id === val);
@@ -246,13 +247,13 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         )}
 
         {currentRow.dealType === 'purchase' && (
-          <Field label="فروشنده" required>
+          <Field label={t('seller')} required>
             {suppliers.length === 0 ? (
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>فروشنده‌ای نیست</div>
             ) : (
               <SmartSelect
                   value={currentRow.dealData.sellerId || ''}
-                  placeholder="— انتخاب —"
+                  placeholder={t('label_select_placeholder')}
                   modalTitle="انتخاب فروشنده"
                   options={suppliers.map((p) => ({ value: String(p.id), label: String(p.name), icon: 'contact_user' }))}
                   onChange={(val: string) => setD("sellerId", val)}
@@ -344,7 +345,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             </label>
             {currentRow.dealStatus === 'withdrawn' && (
               <Grid2>
-                <Field label="تاریخ"><DatePicker value={currentRow.dealWithdrawnAt} onChange={v => setCurrentRow(f => ({ ...f, dealWithdrawnAt: v }))} autoToday /></Field>
+                <Field label={t('label_date')}><DatePicker value={currentRow.dealWithdrawnAt} onChange={v => setCurrentRow(f => ({ ...f, dealWithdrawnAt: v }))} autoToday /></Field>
                 <Field label="دلیل"><Input value={currentRow.dealWithdrawnReason} onChange={e => setCurrentRow(f => ({ ...f, dealWithdrawnReason: e.target.value }))} /></Field>
               </Grid2>
             )}
@@ -354,17 +355,17 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
           <SectionHeader icon="egg" title="مشخصات تخم" />
           <Grid2>
-            <Field label="پرنده" required>
-              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => { const n = String(c.name || ''); const bIcon = c.icon || (/اردک/i.test(n) ? 'duck' : /بوقلمون/i.test(n) ? 'turkey' : /بلدرچین/i.test(n) ? 'quail' : /غاز/i.test(n) ? 'goose' : 'chicken'); return { value: c.id, label: c.name, icon: bIcon }; })} placeholder="— انتخاب —" modalTitle="انتخاب پرنده" />
+            <Field label={t('bird')} required>
+              <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => { const n = String(c.name || ''); const bIcon = c.icon || (/اردک/i.test(n) ? 'duck' : /بوقلمون/i.test(n) ? 'turkey' : /بلدرچین/i.test(n) ? 'quail' : /غاز/i.test(n) ? 'goose' : 'chicken'); return { value: c.id, label: c.name, icon: bIcon }; })} placeholder={t('label_select_placeholder')} modalTitle="انتخاب پرنده" />
             </Field>
-            <Field label="نژاد">
+            <Field label={t('breed')}>
               <SmartSelect
                 value={currentRow.breedId}
                 disabled={!currentRow.birdId}
                 placeholder="— انتخاب نژاد —"
                 modalTitle="انتخاب نژاد"
                 options={breedsForBird.map((b: any) => {
-                  const purposeMap: Record<string, string> = { layer: 'تخم‌گذار', breeder: 'مادر', broiler: 'گوشتی', ornamental: 'تزئینی' };
+                  const purposeMap: Record<string, string> = { layer: t('farm_layer'), breeder: t('farm_breeder'), broiler: t('farm_broiler'), ornamental: 'تزئینی' };
                   const iconMap: Record<string, string> = { layer: 'farm_layer', breeder: 'farm_breeder', broiler: 'farm_broiler', ornamental: 'chicken' };
                   const purposes = b.purposes || [];
                   const sub = purposes.map((p: string) => purposeMap[p] || p).join('، ');
@@ -382,7 +383,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
     </div>
   )}
   <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد تخم'} required>
-                <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit="عدد" min={0} max={999999} disabled={sourceLinked} />
+                <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit={t('unit_pcs')} min={0} max={999999} disabled={sourceLinked} />
               </Field>
               <FieldHint
                 fieldPath="inc.count"
@@ -395,11 +396,11 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             </Field>
           </Grid2>
           <Grid2>
-            <Field label="وزن نمونه اولیه" hint="گرم">
-              <NumField placeholder="۰" value={currentRow.sampleWeightInitial} onChange={e => setCurrentRow(f => ({ ...f, sampleWeightInitial: e.target.value }))} unit="گرم" min={20} max={100} />
+            <Field label="وزن نمونه اولیه" hint={t('unit_gram')}>
+              <NumField placeholder="۰" value={currentRow.sampleWeightInitial} onChange={e => setCurrentRow(f => ({ ...f, sampleWeightInitial: e.target.value }))} unit={t('unit_gram')} min={20} max={100} />
             </Field>
-            <Field label="وزن نمونه فعلی" hint="گرم">
-              <NumField placeholder="۰" value={currentRow.sampleWeightCurrent} onChange={e => setCurrentRow(f => ({ ...f, sampleWeightCurrent: e.target.value }))} unit="گرم" min={20} max={100} />
+            <Field label="وزن نمونه فعلی" hint={t('unit_gram')}>
+              <NumField placeholder="۰" value={currentRow.sampleWeightCurrent} onChange={e => setCurrentRow(f => ({ ...f, sampleWeightCurrent: e.target.value }))} unit={t('unit_gram')} min={20} max={100} />
             </Field>
           </Grid2>
           {(() => {
@@ -455,15 +456,15 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </div>
         )}
 
-        <Field label="یادداشت">
-          <Textarea placeholder="توضیحات" value={currentRow.notes} onChange={e => setCurrentRow(f => ({ ...f, notes: e.target.value }))} />
+        <Field label={t('label_notes')}>
+          <Textarea placeholder={t('label_description')} value={currentRow.notes} onChange={e => setCurrentRow(f => ({ ...f, notes: e.target.value }))} />
         </Field>
 
         <div style={{ display: 'flex', gap: 6 }}>
           <Btn full onClick={addRowToList}>
             {editingRowId ? 'به‌روزرسانی ردیف' : '+ افزودن به لیست'}
           </Btn>
-          {editingRowId && <Btn onClick={resetCurrentRow}>لغو</Btn>}
+          {editingRowId && <Btn onClick={resetCurrentRow}>{t('action_cancel')}</Btn>}
         </div>
       </div>
     </Modal>

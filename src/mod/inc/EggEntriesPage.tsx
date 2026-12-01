@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * EggEntriesPage — ورودی تخم به دستگاه‌های انکوباسیون (Multi-row + Draft Auto-Save)
@@ -199,7 +200,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
       <div key={row._id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', marginBottom: 4 }}>
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
           <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {fmt.count(idx + 1)}. {DEAL_LABEL[row.dealType]} • {bird?.name || '—'} • {fmt.count(Number(row.count) || 0)} تخم
+            {fmt.count(idx + 1)}. {DEAL_LABEL[row.dealType]} • {bird?.name || '—'} • {fmt.count(Number(row.count) || 0)} {t('egg')}
           </span>
           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {party} • {fmt.date(row.entryDate)}
@@ -232,7 +233,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
             background: 'none', border: 'none', color: 'var(--warn)',
             fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             fontSize: 'var(--fs-sm)', padding: '4px 10px',
-          }}>بازگردانی</button>
+          }}>{t('action_restore')}</button>
         </div>
       )}
       <FilterBar
@@ -287,7 +288,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
                 onToggle={() => setExpandedId(isOpen ? null : e.id)}
                 onEdit={() => openEdit(e)}
                 onDelete={async () => {
-                  const ok = await showConfirmAsync('تأیید حذف', 'این ورودی تخم حذف شود؟', { danger: true });
+                  const ok = await showConfirmAsync(t('action_confirm_delete'), 'این ورودی تخم حذف شود؟', { danger: true });
                   if (!ok) return;
                   deleteEntryWithCascade(e.id);
                 }}

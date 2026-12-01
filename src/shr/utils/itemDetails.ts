@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * انواع و فیلدهای اختصاصی دسته‌های خرید/فروش
  */
@@ -29,7 +30,7 @@ export const EGG_TYPE_LABEL: Record<EggType, string> = {
   small: '🥚 کوچک',
   broken: '💔 شکسته',
   dirty: '🟤 کثیف/لکه‌دار',
-  other: 'سایر',
+  other: t('label_other'),
 };
 
 export const SALE_REASON_LABEL: Record<SaleReason, string> = {
@@ -37,7 +38,7 @@ export const SALE_REASON_LABEL: Record<SaleReason, string> = {
   broken: 'خرابی',
   unneeded: 'بی‌نیازی',
   replacement: 'جایگزینی',
-  other: 'سایر',
+  other: t('label_other'),
 };
 
 // ============ داروی گیاهی (طب سنتی) ============

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockTabPanel — محتوای یک تب از گله‌ها (carousel)
@@ -159,7 +160,7 @@ export default function FlockTabPanel({
         setUndoData({ flock: backups });
         setTimeout(() => setUndoData((cur) => cur && Array.isArray(cur.flock) && cur.flock.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'گله');
+      toastMsg.deletedBulk(backups.length, t('flock'));
       logAction('delete', 'flk', 'حذف گروهی: ' + backups.length);
     },
     onArchive: async (ids) => {
@@ -170,7 +171,7 @@ export default function FlockTabPanel({
         for (const id of ids) {
           try { restore(id); } catch { /* silent */ }
         }
-        toastMsg.restoredBulk(ids.length, 'گله');
+        toastMsg.restoredBulk(ids.length, t('flock'));
         logAction('update', 'flk', 'بازگردانی گروهی ' + ids.length);
         return;
       }
@@ -180,7 +181,7 @@ export default function FlockTabPanel({
       for (const id of ids) {
         try { archive(id); } catch { /* silent */ }
       }
-      toastMsg.archivedBulk(ids.length, 'گله');
+      toastMsg.archivedBulk(ids.length, t('flock'));
       logAction('update', 'flk', 'آرشیو گروهی ' + ids.length);
       triggerBadge('archived');
     },
@@ -203,14 +204,14 @@ export default function FlockTabPanel({
     onCustomActions: tab !== 'archived' ? [
       {
         key: 'vaccine',
-        label: 'واکسن',
+        label: t('vaccine'),
         icon: undefined,
         action: async (ids) => {
           const { showPromptAsync } = await import('../../../cor/store/dialog');
           const note = await showPromptAsync(
             'واکسن گروهی',
             'نام واکسن برای ' + getGlobalFormat().count(ids.length) + ' گله:',
-            { label: 'واکسن', placeholder: 'نام', required: true, confirmText: 'ثبت' }
+            { label: t('vaccine'), placeholder: t('label_name'), required: true, confirmText: 'ثبت' }
           );
           if (!note?.trim()) return;
           const { useFlk } = await import('../store');
@@ -239,7 +240,7 @@ export default function FlockTabPanel({
           const note = await showPromptAsync(
             'دان گروهی',
             'توضیح دان برای ' + getGlobalFormat().count(ids.length) + ' گله:',
-            { label: 'دان', placeholder: 'نام', required: true, confirmText: 'ثبت' }
+            { label: 'دان', placeholder: t('label_name'), required: true, confirmText: 'ثبت' }
           );
           if (!note?.trim()) return;
           const { useFlk } = await import('../store');
@@ -269,7 +270,7 @@ export default function FlockTabPanel({
           for (const f of selectedFlocks) {
             lines.push('## ' + f.name);
             lines.push('- تعداد: ' + getGlobalFormat().count(f.currentCount || 0) + ' / ' + getGlobalFormat().count(f.initialCount || 0));
-            lines.push('- وضعیت: ' + (f.status === 'active' ? 'فعال' : f.status));
+            lines.push('- وضعیت: ' + (f.status === 'active' ? t('status_active') : f.status));
             lines.push('');
           }
           const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
@@ -280,7 +281,7 @@ export default function FlockTabPanel({
           a.click();
           URL.revokeObjectURL(url);
           toastMsg.success('گزارش دانلود شد');
-          logAction('export', 'flk', 'گزارش گروهی: ' + ids.length + ' گله');
+          logAction('export', 'flk', 'گزارش گروهی: ' + ids.length + t('flock'));
         },
       },
     ] : [],
@@ -317,7 +318,7 @@ export default function FlockTabPanel({
     const arr = Array.isArray(undoData.flock) ? undoData.flock : [undoData.flock];
     try {
       arr.forEach(f => add(f));
-      toastMsg.restoredBulk(arr.length, 'گله');
+      toastMsg.restoredBulk(arr.length, t('flock'));
     } catch {
       toastMsg.error('بازگردانی ناموفق');
     }
@@ -390,7 +391,7 @@ export default function FlockTabPanel({
               cursor: 'pointer',
             }}
           >
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -460,7 +461,7 @@ export default function FlockTabPanel({
                       'پیشنهاد: آرشیو کن (به‌جای حذف).'
                     : 'این گله حذف شود؟';
                   const ok = await showConfirmAsync(
-                    refs ? 'هشدار ارجاع' : 'تأیید حذف',
+                    refs ? 'هشدار ارجاع' : t('action_confirm_delete'),
                     msg,
                     { danger: true },
                   );
@@ -492,7 +493,7 @@ export default function FlockTabPanel({
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" archiveLabel={tab === 'archived' ? 'بازگردانی' : 'آرشیو'} />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} archiveLabel={tab === 'archived' ? t('action_restore') : t('action_archive')} />
       <MergeFlocksModal
         open={mergeModalOpen}
         onClose={handleMergeClose}

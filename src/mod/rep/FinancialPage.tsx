@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
@@ -19,7 +20,7 @@ function ParetoCard({ invoices }: { invoices: any[] }) {
     const map: Record<string, number> = {};
     invoices.filter((i: any) => i.type === 'purchase').forEach((inv: any) => {
       (inv.items || []).forEach((it: any) => {
-        const name = it.name || 'سایر';
+        const name = it.name || t('label_other');
         const amount = it.total || ((it.quantity || 0) * (it.unitPrice || 0));
         map[name] = (map[name] || 0) + amount;
       });
@@ -144,7 +145,7 @@ export default function FinancialPage() {
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--accent)', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
                 {fmt.money(receivables, { withUnit: false })}
               </div>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>تومان</div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{t('unit_toman')}</div>
             </div>
           ) : null}
           {payables > 0 ? (
@@ -153,7 +154,7 @@ export default function FinancialPage() {
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--warn)', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
                 {fmt.money(payables, { withUnit: false })}
               </div>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>تومان</div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{t('unit_toman')}</div>
             </div>
           ) : null}
         </div>
@@ -171,7 +172,7 @@ export default function FinancialPage() {
 
       {/* جریان نقدی */}
       <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'cashflow')} size={UI_TOKENS.icon.inlineHint} /><span>جریان نقدی</span></span>}>
-        <DualBarChart data={cashData} colorA="var(--accent)" colorB="var(--danger)" labelA="دریافت" labelB="پرداخت" />
+        <DualBarChart data={cashData} colorA="var(--accent)" colorB="var(--danger)" labelA="دریافت" labelB={t('payment')} />
       </Section>
 
       {/* روند سود */}

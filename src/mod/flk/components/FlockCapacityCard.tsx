@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockCapacityCard.tsx — کارت ظرفیت سالن + breakdown بخش‌ها
@@ -32,7 +33,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
         <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>
           {hallCapacity.ok ? 'ظرفیت کافیه' : 'اضافه‌بار ' + fmt.count(hallCapacity.over) + ' پرنده'}
         </span>
-        <span style={{ opacity: 0.85 }}>سالن {hallCapacity.scopeName} · {fmt.count(hallCapacity.capacity)} ظرفیت</span>
+        <span style={{ opacity: 0.85 }}>{t('hall')} {hallCapacity.scopeName} · {fmt.count(hallCapacity.capacity)} ظرفیت</span>
       </div>
 
       {hallCapacity.breakdown && (
@@ -42,7 +43,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
             <span style={{ display: 'flex', gap: 'var(--sp-3)', flexShrink: 0 }}>
               {hallCapacity.breakdown.noZone.used > 0 ? (
                 <>
-                  <span>{fmt.count(hallCapacity.breakdown.noZone.used)} پرنده</span>
+                  <span>{fmt.count(hallCapacity.breakdown.noZone.used)} {t('bird')}</span>
                   <span style={{ opacity: 0.75, minWidth: 60, textAlign: 'left' }}>({fmt.count(hallCapacity.breakdown.noZone.remaining)} خالی)</span>
                 </>
               ) : (
@@ -84,7 +85,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
       )}
 
       <div style={{ paddingTop: 6, marginTop: 6, borderTop: '1px dashed currentColor', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--sp-2)', flexWrap: 'wrap' }}>
-        <span>این گله: <b>{fmt.count(hallCapacity.total - hallCapacity.current)}</b> پرنده</span>
+        <span>این گله: <b>{fmt.count(hallCapacity.total - hallCapacity.current)}</b> {t('bird')}</span>
         <span style={{ fontWeight: 700 }}>
           مجموع {fmt.count(hallCapacity.total)} از {fmt.count(hallCapacity.capacity)}
           {' · '}

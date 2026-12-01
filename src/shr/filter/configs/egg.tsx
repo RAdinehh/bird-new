@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/egg.tsx */
 import { IconActivity, IconChart, IconClock, IconUser, IconCalendar } from '../../icons';
 import type { EggProduction } from '../../../mod/egg/store';
@@ -9,14 +10,14 @@ export function getEggProductionsConfig(ctx: {
   return {
     filterDefs: [
       {
-        key: 'flockId', label: 'گله', kind: 'enum',
+        key: 'flockId', label: t('flock'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.flocks.map(f => ({ value: f.id, label: f.name })),
         getValue: (p: EggProduction) => p.flockId || '',
         multi: true,
       },
       {
-        key: 'hasBroken', label: 'تخم شکسته', kind: 'enum',
+        key: 'hasBroken', label: t('broken_egg'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
           { value: 'yes', label: 'دارد' },
@@ -36,7 +37,7 @@ export function getEggProductionsConfig(ctx: {
     ],
     sortDefs: [
       {
-        key: 'date', label: 'تاریخ', icon: <IconCalendar size={18} />,
+        key: 'date', label: t('label_date'), icon: <IconCalendar size={18} />,
         hint: 'جدیدترین اول',
         compare: (a: EggProduction, b: EggProduction) => (a.date || '').localeCompare(b.date || ''),
       },

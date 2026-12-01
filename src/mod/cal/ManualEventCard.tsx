@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { IconTag, IconClock, IconNote, IconSyringe, IconLeaf, IconEgg, IconDollar, IconBell } from '../../shr/icons';
@@ -125,8 +126,8 @@ export default function ManualEventCard({ event, onChanged }: Props) {
           ) : null}
 
           <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
-            <Btn size="sm" onClick={() => setEditOpen(true)} style={{ flex: 1 }}>ویرایش</Btn>
-            <Btn size="sm" onClick={() => setConfirmOpen(true)} style={{ flex: 1 }}>حذف</Btn>
+            <Btn size="sm" onClick={() => setEditOpen(true)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
+            <Btn size="sm" onClick={() => setConfirmOpen(true)} style={{ flex: 1 }}>{t('action_delete')}</Btn>
           </div>
         </div>
       </div>
@@ -136,26 +137,26 @@ export default function ManualEventCard({ event, onChanged }: Props) {
         open={editOpen}
         onClose={() => setEditOpen(false)}
         title="ویرایش رویداد"
-        footer={<BtnRow><Btn variant="primary" onClick={handleSave}>ذخیره</Btn><Btn onClick={() => setEditOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={handleSave}>{t('action_save')}</Btn><Btn onClick={() => setEditOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <Field label="عنوان" required>
           <Input placeholder="عنوان" value={title} onChange={e => setTitle(e.target.value)} />
         </Field>
         <Grid2>
-          <Field label="تاریخ" required>
+          <Field label={t('label_date')} required>
             <DatePicker value={date} onChange={setDate}  autoToday />
           </Field>
           <Field label="ساعت">
             <TimePicker value={time} onChange={setTime} placeholder="انتخاب ساعت" />
           </Field>
         </Grid2>
-        <Field label="نوع">
+        <Field label={t('label_type')}>
           <Select value={type} onChange={e => setType(e.target.value as any)}>
             {TYPE_OPTIONS.map(o => <option key={o.id} value={o.id} data-icon={EVENT_TYPE_ICONS[o.id]}>{o.label}</option>)}
           </Select>
         </Field>
-        <Field label="یادداشت">
-            <Textarea placeholder="توضیحات" value={notes} onChange={e => setNotes(e.target.value)} />
+        <Field label={t('label_notes')}>
+            <Textarea placeholder={t('label_description')} value={notes} onChange={e => setNotes(e.target.value)} />
           </Field>
       </Modal>
 
@@ -164,10 +165,10 @@ export default function ManualEventCard({ event, onChanged }: Props) {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         title="حذف رویداد"
-        footer={<BtnRow><Btn variant="danger" onClick={handleDelete}>حذف کن</Btn><Btn onClick={() => setConfirmOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="danger" onClick={handleDelete}>حذف کن</Btn><Btn onClick={() => setConfirmOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <div style={{ textAlign: 'center', fontSize: 'var(--fs-md)', lineHeight: 1.9 }}>
-          حذف <b>{event.title}</b>؟
+          {t('action_delete')} <b>{event.title}</b>؟
           <br />
           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>این عمل قابل بازگشت نیست.</span>
         </div>

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * comparisonHelpers.ts — توابع کمکی و ثابت‌های مقایسه گله‌ها
  * (استخراج‌شده از FlockComparisonPanel.tsx — فاز رفکتور)
@@ -46,7 +47,7 @@ export const COMPARISON_METRICS: MetricSpec[] = [
   { key: 'epef', label: 'شاخص تولید', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },
   { key: 'fcr', label: 'ضریب تبدیل', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 2 },
   { key: 'livabilityPct', label: 'زنده‌مانی', ruleText: 'بیشتر بهتر', better: 'higher', unit: '٪', decimals: 1 },
-  { key: 'brokenEggRatePct', label: 'تخم شکسته', ruleText: 'کمتر بهتر', better: 'lower', unit: '٪', decimals: 1 },
+  { key: 'brokenEggRatePct', label: t('broken_egg'), ruleText: 'کمتر بهتر', better: 'lower', unit: '٪', decimals: 1 },
   { key: 'initialCost', label: 'هزینه اولیه', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
   { key: 'recordedCost', label: 'هزینه تمام‌شده', ruleText: 'کمتر بهتر', better: 'lower', unit: '', decimals: 0 },
   { key: 'recordedRevenue', label: 'درآمد ثبت‌شده', ruleText: 'بیشتر بهتر', better: 'higher', unit: '', decimals: 0 },

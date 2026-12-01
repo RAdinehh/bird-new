@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * AlertsPage — هشدارها (carousel tabs مثل hal)
  */
@@ -64,7 +65,7 @@ export default function AlertsPage() {
           onClick={() => { setInstant(); setTab('active'); }}
           style={tabStyle(tab === 'active')}
         >
-          فعال
+          {t('status_active')}
           {counts.total > 0 ? (
             <span style={{
               fontSize: 12,

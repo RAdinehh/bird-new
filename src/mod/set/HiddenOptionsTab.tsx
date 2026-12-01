@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useCustomOptions } from '../../shr/store/customOptions';
 import { Empty, Btn, PageContainer } from '../../shr/components/ui';
@@ -103,7 +104,7 @@ export default function HiddenOptionsTab() {
                     flexShrink: 0,
                   }}>{fmt.count(usageCheck(o.name))} مورد</span>
                 )}
-                <Btn size="sm" onClick={() => handleUnhide(o.id, o.name)}>بازگردانی</Btn>
+                <Btn size="sm" onClick={() => handleUnhide(o.id, o.name)}>{t('action_restore')}</Btn>
                 <Btn size="sm" variant="danger" onClick={() => handleDelete(o.id, o.name)}>حذف کامل</Btn>
               </div>
             ))}

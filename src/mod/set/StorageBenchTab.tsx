@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useState } from 'react';
 import SettingsGroup from './SettingsGroup';
@@ -129,7 +130,7 @@ export default function StorageBenchTab() {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr>
-                  <th style={head}>تعداد</th>
+                  <th style={head}>{t('unit_count')}</th>
                   <th style={head}>حجم</th>
                   <th style={head}>افزودن یک لاگ</th>
                   <th style={head}>serialize</th>

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * TopAlerts — 3 کارت بالای داشبورد: هشدارهای تجمیعی + سرسیدهای نزدیک + چک‌های در جریان
@@ -146,7 +147,7 @@ export default function TopAlerts({
                       >
                         <span style={{ fontWeight: 600 }}>{party?.name || '—'}</span>
                         <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>
-                          چک {pay.checkNo || '—'} • {pay.bank || '—'}
+                          {t('pay_check')} {pay.checkNo || '—'} • {pay.bank || '—'}
                         </span>
                         <span style={{ fontWeight: 700, color: 'var(--amber)' }}>
                           {fmt.money(pay.amount)}

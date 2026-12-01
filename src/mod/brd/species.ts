@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * species.ts — گونه‌های پرنده (سطح ۱ مدل داده)
  *
@@ -23,7 +24,7 @@ export interface Species {
 }
 
 export const DEFAULT_SPECIES: Species[] = [
-  { kind: 'chicken',    nameFa: 'مرغ',      nameEn: 'Chicken',    icon: 'chicken',    builtIn: true },
+  { kind: 'chicken',    nameFa: t('chicken'),      nameEn: 'Chicken',    icon: 'chicken',    builtIn: true },
   { kind: 'turkey',     nameFa: 'بوقلمون',  nameEn: 'Turkey',     icon: 'turkey',     builtIn: true },
   { kind: 'duck',       nameFa: 'اردک',     nameEn: 'Duck',       icon: 'duck',       builtIn: true },
   { kind: 'goose',      nameFa: 'غاز',      nameEn: 'Goose',      icon: 'goose',      builtIn: true },

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * store.ts — Zustand store ثبت روزانه
  */
@@ -602,7 +603,7 @@ export const LITTER_LABEL: Record<string, string> = {
   dry: 'خشک', wet: 'مرطوب', clumped: 'کلوخه'
 };
 export const BEHAVIOR_LABEL: Record<string, string> = {
-  active: 'فعال', lethargic: 'بی‌حال', excited: 'پرهیجان'
+  active: t('status_active'), lethargic: 'بی‌حال', excited: 'پرهیجان'
 };
 export const DISTRIBUTION_LABEL: Record<string, string> = {
   uniform: 'یکنواخت', cornered: 'گوشه‌گیر'
@@ -621,7 +622,7 @@ export const DEATH_CAUSES: [string, string][] = [
   ['weakness',     'ضعف'],
   ['egg_disorder', 'اختلال تخم'],
   ['culling',      'حذف فنی'],
-  ['other',        'سایر'],
+  ['other',        t('label_other')],
 ];
 
 /** نگاشت کلیدهای قدیمی به کلیدهای جدید (سازگاری داده‌های گذشته) */

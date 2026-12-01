@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
@@ -177,7 +178,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
 
  <SectionTitle>اطلاعات</SectionTitle>
  <Row l="سطح"v={LEVEL_LABEL[a.level]} />
- <Row l="دسته"v={CATEGORY_LABEL[a.category]} />
+ <Row l={t('label_category')}v={CATEGORY_LABEL[a.category]} />
  <Row l="منبع"v={a.source} />
  <Row l="تاریخ هشدار"v={fmt.date(a.date)} />
  {a.status === 'snoozed'&& a.snoozeUntil ? (
@@ -187,26 +188,26 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
  <div style={{ display: 'flex', gap: 6, paddingTop: 4, flexWrap: 'wrap'}}>
  {a.status === 'active'? (
  <>
- <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>بستن</Btn>
+ <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>{t('action_close')}</Btn>
  <Btn size="sm"onClick={() =>setSnoozeId(a.id)} style={{ flex: 1 }}>تعویق</Btn>
  </>
  ) : a.status === 'snoozed'? (
  <>
- <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>بستن</Btn>
- <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>فعال</Btn>
+ <Btn size="sm"onClick={() =>{ dismiss(a.id); setExpandedId(null); }} style={{ flex: 1 }}>{t('action_close')}</Btn>
+ <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>{t('status_active')}</Btn>
  </>
  ) : (
  <>
  <Btn size="sm"onClick={() =>restore(a.id)} style={{ flex: 1 }}>بازیابی</Btn>
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این هشدار حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این هشدار حذف شود؟', { danger: true });
  if (!ok) return;
  setUndoData({ item: a });
  setTimeout(() =>setUndoData((cur) =>cur && cur.item.id === a.id ? null : cur), 6000);
  remove(a.id);
  logAction('delete', 'alt', 'حذف از هشدارها');
  toastMsg.deleted('هشدار');
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </>
  )}
  </div>
@@ -220,7 +221,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
         open={snoozeId !== null}
         onClose={() => { setSnoozeId(null); setSnoozeDate(''); }}
         title="تعویق هشدار"
-        footer={<BtnRow><Btn variant="primary" onClick={confirmSnooze}>ذخیره</Btn><Btn onClick={() => { setSnoozeId(null); setSnoozeDate(''); }}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={confirmSnooze}>{t('action_save')}</Btn><Btn onClick={() => { setSnoozeId(null); setSnoozeDate(''); }}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', textAlign: 'center' }}>
           این هشدار تا تاریخ انتخاب‌شده پنهان می‌شود

@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 import { useUI } from '../../cor/store/ui';
 import { Btn, Modal } from './ui';
 
@@ -14,15 +15,15 @@ const SHORTCUTS: { group: string; items: [string, string][] }[] = [
   {
     group: 'ناوبری سریع',
     items: [
-      ['Ctrl + 1', 'داشبورد'],
+      ['Ctrl + 1', t('dashboard_overview')],
       ['Ctrl + 2', 'پرنده‌ها'],
       ['Ctrl + 3', 'سالن‌ها'],
       ['Ctrl + 4', 'گله‌ها'],
       ['Ctrl + 5', 'جوجه‌کشی'],
-      ['Ctrl + 6', 'ثبت روزانه'],
-      ['Ctrl + 7', 'انبار'],
+      ['Ctrl + 6', t('action_daily_log')],
+      ['Ctrl + 7', t('inventory')],
       ['Ctrl + 8', 'گزارش‌ها'],
-      ['Ctrl + 9', 'تنظیمات']
+      ['Ctrl + 9', t('settings')]
     ]
   }
 ];

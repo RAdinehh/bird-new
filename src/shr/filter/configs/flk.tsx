@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /** filter/configs/flk.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconClock, IconUser } from '../../icons';
 import { type Flock, isLayingReady, daysUntilLaying } from '../../../mod/flk/store';
@@ -15,12 +16,12 @@ export function getFlkFlocksConfig(ctx: {
     filterDefs: [
       // ═══ ۱. وضعیت ═══
       {
-        key: 'status', label: 'وضعیت', kind: 'enum',
+        key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'active', label: 'فعال' },
+          { value: 'active', label: t('status_active') },
           { value: 'hidden', label: 'پنهان' },
-          { value: 'archived', label: 'آرشیو' },
+          { value: 'archived', label: t('action_archive') },
           { value: 'sold', label: 'فروخته شده' },
         ],
         getValue: (f: Flock) => {
@@ -66,16 +67,16 @@ export function getFlkFlocksConfig(ctx: {
         key: 'type', label: 'نوع گله', kind: 'enum',
         icon: <IconTag size={18} />,
         options: [
-          { value: 'layer', label: 'تخم‌گذار' },
-          { value: 'broiler', label: 'گوشتی' },
-          { value: 'breeder', label: 'مادر' },
+          { value: 'layer', label: t('farm_layer') },
+          { value: 'broiler', label: t('farm_broiler') },
+          { value: 'breeder', label: t('farm_breeder') },
         ],
         getValue: (f: Flock) => f.type || '',
         multi: true,
       },
       // ═══ ۴. نژاد ═══
       {
-        key: 'breedId', label: 'نژاد', kind: 'enum',
+        key: 'breedId', label: t('breed'), kind: 'enum',
         icon: <IconTag size={18} />,
         options: ctx.breeds.map(b => ({ value: b.id, label: b.name })),
         getValue: (f: Flock) => f.breedId || '',
@@ -83,7 +84,7 @@ export function getFlkFlocksConfig(ctx: {
       },
       // ═══ ۵. پرنده ═══
       {
-        key: 'birdId', label: 'پرنده', kind: 'enum',
+        key: 'birdId', label: t('bird'), kind: 'enum',
         icon: <IconUser size={18} />,
         options: ctx.birds.map(b => ({ value: b.id, label: b.name })),
         getValue: (f: Flock) => f.birdId || '',
@@ -91,7 +92,7 @@ export function getFlkFlocksConfig(ctx: {
       },
       // ═══ ۶. سالن (multi) ═══
       {
-        key: 'hallId', label: 'سالن', kind: 'enum',
+        key: 'hallId', label: t('hall'), kind: 'enum',
         icon: <IconFolder size={18} />,
         options: ctx.halls.map(h => ({ value: h.id, label: h.name })),
         getValue: (f: Flock) => f.hallId || '',

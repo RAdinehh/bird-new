@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * components/ui/Select.tsx — انتخاب‌گر یکپارچه روی SelectSheetShell (بدون منوی بومی اندروید)
  *
@@ -18,7 +19,7 @@ interface ParsedOption {
   group?: string;
 }
 
-const GENERIC_EMPTY_LABELS = new Set(["— انتخاب —", "— انتخاب کنید —", "انتخاب", "انتخاب کنید"]);
+const GENERIC_EMPTY_LABELS = new Set([t('label_select_placeholder'), "— انتخاب کنید —", "انتخاب", "انتخاب کنید"]);
 
 function extractText(node: React.ReactNode): string {
   if (node == null || typeof node === "boolean") return "";
@@ -176,7 +177,7 @@ export function Select({
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>
           {currentOption?.icon ? <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>{currentOption.icon}</span> : null}
-          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{currentOption ? currentOption.label : "— انتخاب —"}</span>
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{currentOption ? currentOption.label : t('label_select_placeholder')}</span>
         </span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"
           fill="none" stroke="var(--muted)" strokeWidth="2"

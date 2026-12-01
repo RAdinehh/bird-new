@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -29,7 +30,7 @@ const TYPE_LABEL: Record<FlockGroupType, string> = {
 };
 
 const STATUS_LABEL: Record<string, string> = {
-  active: 'فعال', archived: 'آرشیو', sold: 'فروخته‌شده', merged: 'ادغام‌شده',
+  active: t('status_active'), archived: t('action_archive'), sold: 'فروخته‌شده', merged: 'ادغام‌شده',
 };
 
 function fmtMoney(n: number): string {
@@ -104,11 +105,11 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
             <div style={{ fontWeight: 700 }}>{fmt.count(kpi.flockCount)} ({fmt.count(kpi.liveFlockCount)} فعال)</div>
           </div>
           <div>
-            <div style={{ color: 'var(--muted)', fontSize: 10 }}>پرنده</div>
+            <div style={{ color: 'var(--muted)', fontSize: 10 }}>{t('bird')}</div>
             <div style={{ fontWeight: 700 }}>{fmt.count(kpi.totalCurrent)} از {fmt.count(kpi.totalInitial)}</div>
           </div>
           <div>
-            <div style={{ color: 'var(--muted)', fontSize: 10 }}>تلفات</div>
+            <div style={{ color: 'var(--muted)', fontSize: 10 }}>{t('mortality')}</div>
             <div style={{ fontWeight: 700, color: mortalityTone }}>
               {fmt.count(kpi.totalDeaths)} ({fmt.num(kpi.mortalityRate)}٪)
             </div>
@@ -216,7 +217,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
                       ♀️ {fmtPerBird(f.profitPerFemale)}
                     </span>
                   )}
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(f.ageDays)} روز</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(f.ageDays)} {t('unit_day')}</span>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> {fmtMoney(f.cost)}</span>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><OptionIcon icon="profit_trend" size={UI_TOKENS.icon.inlineHint} /> {fmtMoney(f.revenue)}</span>
                   <span style={{ color: fTone, fontWeight: 700 }}>{f.profit >= 0 ? '+' : ''}{fmtMoney(f.profit)}</span>
@@ -232,7 +233,7 @@ export default function GroupReportModal({ open, onClose, groupId }: Props) {
 
       <BtnRow>
         <Btn onClick={handleExportCSV} disabled={kpi.byFlock.length === 0}>CSV</Btn>
-        <Btn variant="primary" onClick={onClose}>بستن</Btn>
+        <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>
       </BtnRow>
     </Modal>
   );

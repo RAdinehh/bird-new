@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
@@ -65,8 +66,8 @@ export default function BenchmarkCard() {
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 10px', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
         <span style={{ flex: 1 }}>متریک</span>
-        <span style={{ width: 70, textAlign: 'center' }}>فعال</span>
-        <span style={{ width: 70, textAlign: 'center' }}>آرشیو</span>
+        <span style={{ width: 70, textAlign: 'center' }}>{t('status_active')}</span>
+        <span style={{ width: 70, textAlign: 'center' }}>{t('action_archive')}</span>
         <span style={{ width: 70, textAlign: 'center' }}>تغییر</span>
       </div>
       <Row icon="mortality" label="تلفات ٪" active={activeAvgMort} arch={archAvgMort} cmp={cmpMort} lowerBetter />

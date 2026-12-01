@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo, useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
@@ -86,7 +87,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
     getId: (b: any) => b.id,
     onDelete: async (ids: string[]) => {
       const warn = getBirdDeleteWarning(ids);
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' پرنده حذف شوند؟' + warn, { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' پرنده حذف شوند؟' + warn, { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -100,7 +101,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
         setUndoData({ item: backups, breeds: removedBreeds } as any);
         setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 6000);
       }
-      toastMsg.deletedBulk(backups.length, 'پرنده')
+      toastMsg.deletedBulk(backups.length, t('bird'))
     },
   });
 
@@ -183,7 +184,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
         birds: [...st.birds, ...arr.filter((b: any) => !st.birds.some(x => x.id === b.id))],
         breeds: [...st.breeds, ...brArr.filter((br: any) => !st.breeds.some(x => x.id === br.id))],
       }));
-      toastMsg.restored('پرنده')
+      toastMsg.restored(t('bird'))
     } catch (err) {
       toastMsg.error('بازگردانی ناموفق')
     }
@@ -232,10 +233,10 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
       {ms.selectionMode && list.length > 1 && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
           <button type="button"
-            aria-label={ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            aria-label={ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: 'var(--pad-btn-sm)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-2xs)', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -277,7 +278,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

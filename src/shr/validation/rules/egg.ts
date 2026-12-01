@@ -1,3 +1,4 @@
+import { t } from '../../domain/dictionary';
 /**
  * validation/rules/egg.ts — قوانین تخم‌گذاری
  *
@@ -33,13 +34,13 @@ interface EggRaw {
 
 export function createEggSchema(context: ValidationContext = {}) {
   return z.object({
-    flockId: requiredId('گله'),
-    date: persianDateNotFuture('تاریخ'),
-    eatingCount: intRange('تخم خوراکی', 0, MAX_EGG),
-    fertileCount: intRange('تخم نطفه‌دار', 0, MAX_EGG),
-    brokenCount: intRange('تخم شکسته', 0, MAX_EGG),
+    flockId: requiredId(t('flock')),
+    date: persianDateNotFuture(t('label_date')),
+    eatingCount: intRange(t('table_egg'), 0, MAX_EGG),
+    fertileCount: intRange(t('fertile_egg'), 0, MAX_EGG),
+    brokenCount: intRange(t('broken_egg'), 0, MAX_EGG),
     softCount: intRange('تخم نرم', 0, MAX_EGG),
-    dirtyCount: intRange('تخم کثیف', 0, MAX_EGG),
+    dirtyCount: intRange(t('dirty_egg'), 0, MAX_EGG),
     avgWeight: z.union([
       z.literal(''),
       z.undefined(),

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * ZonesPage — بخش‌های سالن
@@ -103,7 +104,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         if (totalEquip > 0) delMsg += '• ' + `${getGlobalFormat().count(totalEquip)} تجهیز\n`;
         delMsg += 'اتصال‌شون به این بخش‌ها قطع می‌شه.';
       }
-      const ok = await showConfirmAsync('حذف گروهی', delMsg, { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), delMsg, { danger: true });
       if (!ok) return;
       const backups: Zone[] = [];
       for (const id of ids) {
@@ -262,7 +263,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
       if (equipCount > 0) delMsg += '• ' + `${getGlobalFormat().count(equipCount)} تجهیز\n`;
       delMsg += 'اتصال‌شون قطع می‌شه.';
     }
-    const ok = await showConfirmAsync('تأیید حذف', delMsg, { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), delMsg, { danger: true });
     if (!ok) return;
     const item = zones.find((x: Zone) => x.id === idToDel);
     if (item) {
@@ -386,7 +387,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
           <button type="button"
             onClick={ms.selectedIds.size === zones.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === zones.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === zones.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -422,7 +423,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

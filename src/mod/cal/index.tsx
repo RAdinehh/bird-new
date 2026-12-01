@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useState, useMemo } from 'react';
 import { collectEvents, type EventType, type CalEvent } from './store';
@@ -8,12 +9,12 @@ import { toFa } from '../../shr/utils/fa';
 import { useFab } from '../../shr/hooks/useFab';
 
 const FILTERS: { id: EventType | 'all'; label: string }[] = [
-  { id: 'all', label: 'همه' },
+  { id: 'all', label: t('label_all') },
   { id: 'hatch', label: 'جوجه‌کشی' },
   { id: 'vaccine', label: 'واکسن / دارو' },
-  { id: 'herbal', label: 'داروی گیاهی' },
+  { id: 'herbal', label: t('herbal') },
   { id: 'payment', label: 'مالی' },
-  { id: 'daily', label: 'ثبت روزانه' }
+  { id: 'daily', label: t('action_daily_log') }
 ];
 
 export default function Cal() {

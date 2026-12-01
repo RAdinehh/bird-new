@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SmartRuleEditor.tsx — ویرایشگر قانون گروه هوشمند
@@ -47,7 +48,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
 
   type AgeStage = 'all' | 'chick' | 'pullet' | 'adult' | 'old' | 'custom';
   const STAGES: Array<{ key: AgeStage; label: string; min?: number; max?: number }> = [
-    { key: 'all', label: 'همه' },
+    { key: 'all', label: t('label_all') },
     { key: 'chick', label: 'جوجه (۰-۶۰ روز)', min: 0, max: 60 },
     { key: 'pullet', label: 'نیمچه (۶۰-۱۴۰ روز)', min: 60, max: 140 },
     { key: 'adult', label: 'بالغ (۱۴۰-۵۰۰ روز)', min: 140, max: 500 },
@@ -106,22 +107,22 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       <Grid2>
         <Field label="نوع گله" hint={!rule.type ? 'خالی = همه انواع گله' : undefined}>
           <Select value={rule.type || ''} onChange={e => update({ type: e.target.value as FlockGroupRule['type'] || undefined })}>
-            <option value="">همه</option>
-            <option value="layer">تخم‌گذار</option>
-            <option value="broiler">گوشتی</option>
-            <option value="breeder">مادر</option>
+            <option value="">{t('label_all')}</option>
+            <option value="layer">{t('farm_layer')}</option>
+            <option value="broiler">{t('farm_broiler')}</option>
+            <option value="breeder">{t('farm_breeder')}</option>
           </Select>
         </Field>
-        <Field label="نژاد" hint={!rule.breedId ? 'نژاد خاص — خالی = همه' : undefined}>
+        <Field label={t('breed')} hint={!rule.breedId ? 'نژاد خاص — خالی = همه' : undefined}>
           <SmartSelect
             value={rule.breedId || ''}
-            placeholder="همه"
+            placeholder={t('label_all')}
             modalTitle="انتخاب نژاد"
             options={breeds.map((b) => {
               const purposeMap: Record<string, string> = {
-                layer: "تخم‌گذار",
-                breeder: "مادر",
-                broiler: "گوشتی",
+                layer: t('farm_layer'),
+                breeder: t('farm_breeder'),
+                broiler: t('farm_broiler'),
                 ornamental: "زینتی",
               };
               const rawPurposes = Array.isArray(Reflect.get(b, "purposes"))
@@ -140,20 +141,20 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       </Grid2>
 
       <Grid2>
-        <Field label="سالن" hint={!rule.hallId ? 'محل نگهداری — خالی = همه' : undefined}>
+        <Field label={t('hall')} hint={!rule.hallId ? 'محل نگهداری — خالی = همه' : undefined}>
           <SmartSelect
             value={rule.hallId || ''}
-            placeholder="همه"
+            placeholder={t('label_all')}
             modalTitle="انتخاب سالن"
             options={halls.map((h) => ({ value: String(h.id), label: String(h.name) }))}
             onChange={(val: string) => update({ hallId: val || undefined })}
           />
         </Field>
-        <Field label="وضعیت" hint={!rule.status ? 'وضعیت گله — خالی = همه' : undefined}>
+        <Field label={t('label_status')} hint={!rule.status ? 'وضعیت گله — خالی = همه' : undefined}>
           <Select value={rule.status || ''} onChange={e => update({ status: e.target.value as FlockGroupRule['status'] || undefined })}>
-            <option value="">همه</option>
-            <option value="active">فعال</option>
-            <option value="archived">آرشیو</option>
+            <option value="">{t('label_all')}</option>
+            <option value="active">{t('status_active')}</option>
+            <option value="archived">{t('action_archive')}</option>
             <option value="sold">فروخته‌شده</option>
           </Select>
         </Field>
@@ -162,7 +163,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       <Grid2>
         <Field label="منبع" hint={!rule.source ? 'گله‌ها از کجا اومدن — خالی = همه' : undefined}>
           <Select value={rule.source || ''} onChange={e => update({ source: e.target.value || undefined })}>
-            <option value="">همه</option>
+            <option value="">{t('label_all')}</option>
             <option value="purchase">خریداری</option>
             <option value="hatch">جوجه‌کشی خودم</option>
             <option value="gift">اهدا</option>

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FormModal — فرم افزودن/ویرایش ثبت روزانه
@@ -57,9 +58,9 @@ export default function FormModal(props: FormModalProps) {
 
   return (
     <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش ثبت روزانه' : 'ثبت روزانه جدید'}
-      footer={<BtnRow><Btn variant="primary" onClick={save}>ذخیره</Btn><Btn onClick={onClose}>لغو</Btn></BtnRow>}>
+      footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}>
       <Grid2>
-        <Field label="تاریخ" required error={showError('date')} onTouch={() => markTouched('date')}>
+        <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
         </Field>
         <Field label="ساعت ورود" required>
@@ -68,7 +69,7 @@ export default function FormModal(props: FormModalProps) {
       </Grid2>
 
       <Field
-          label={form.id ? <span>گله <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'گله'}
+          label={form.id ? <span>{t('flock')} <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : t('flock')}
           hint={form.id ? 'در حالت ویرایش امکان تغییر گله نیست' : undefined}
           required
           error={showError('flockId')}
@@ -81,7 +82,7 @@ export default function FormModal(props: FormModalProps) {
             value: f.id, label: f.name, icon: 'flock',
             subtitle: f.currentCount ? `${fmt.count(f.currentCount)} پرنده` : undefined,
           }))}
-          placeholder="— انتخاب —"
+          placeholder={t('label_select_placeholder')}
           modalTitle="انتخاب گله"
             disabled={Boolean(form.id)}
         />
@@ -113,10 +114,10 @@ export default function FormModal(props: FormModalProps) {
         medicineEnabled={medicineEnabled} showError={showError} markTouched={markTouched} />
 
       <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="notes" size={UI_TOKENS.icon.inlineHint} /> یادداشت روز</span></SectionTitle>
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <Textarea
           rows={3}
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           value={form.notes}
           onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
         />

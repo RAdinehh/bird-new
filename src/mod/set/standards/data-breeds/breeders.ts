@@ -1,3 +1,4 @@
+import { t } from '../../../../shr/domain/dictionary';
 /**
  * breeders.ts — استانداردهای مرجع گله مادر / مولد (Parent Stock)
  * منابع: مرغ اجداد زربال ۱۴۰۵ / Aviagen Ross 308 FF (2021)،
@@ -57,7 +58,7 @@ export const ROSS_308_BREEDER: BirdStandard = {
   source: 'مرغ اجداد زربال ۱۴۰۵ / Aviagen',
   publishYear: 2021,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',
@@ -126,7 +127,7 @@ export const INDIAN_RIVER_BREEDER: BirdStandard = {
   source: 'Aviagen (Indian River PS)',
   publishYear: 2021,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',
@@ -190,7 +191,7 @@ export const ARBOR_ACRES_PLUS_BREEDER: BirdStandard = {
   source: 'Aviagen (Arbor Acres Plus PS)',
   publishYear: 2021,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',
@@ -254,7 +255,7 @@ export const COBB_500_BREEDER: BirdStandard = {
   source: 'Cobb-Vantress',
   publishYear: 2022,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',
@@ -314,7 +315,7 @@ export const HY_LINE_BROWN_BREEDER: BirdStandard = {
   source: 'Hy-Line International',
   publishYear: 2024,
   region: 'international',
-  birdName: 'مرغ',
+  birdName: t('chicken'),
   birdKind: 'chicken',
   purposes: ['breeder'],
   primaryPurpose: 'breeder',

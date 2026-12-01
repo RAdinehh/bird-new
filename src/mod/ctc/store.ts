@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { toEn } from '../../shr/utils/fa';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
@@ -98,7 +99,7 @@ export const BANKS: BankInfo[] = [
   { key: 'ghavamin', label: 'بانک قوامین (ادغام سپه)', shortLabel: 'قوامین', code: '052', group: 'private', icon: 'bank_ghavamin' },
   { key: 'kosar', label: 'مؤسسه اعتباری کوثر (ادغام سپه)', shortLabel: 'کوثر', code: '073', group: 'private', icon: 'bank_kosar' },
   { key: 'mehreghtesad', label: 'بانک مهر اقتصاد (ادغام سپه)', shortLabel: 'مهر اقتصاد', code: '079', group: 'private', icon: 'bank_mehreghtesad' },
-  { key: 'other', label: 'سایر بانک‌ها', shortLabel: 'سایر', code: '', group: 'other', icon: 'bank_other' },
+  { key: 'other', label: 'سایر بانک‌ها', shortLabel: t('label_other'), code: '', group: 'other', icon: 'bank_other' },
 ];
 
 export const BANKS_BY_GROUP = {
@@ -318,7 +319,7 @@ export const useCtc = create<State>()(
 
 export const ROLE_LABEL: Record<Role, string> = {
   customer: 'مشتری',
-  supplier: 'فروشنده',
+  supplier: t('seller'),
   worker: 'کارگر'
 };
 
@@ -333,16 +334,16 @@ export const CUSTOMER_TYPES: [string, string][] = [
   ['retail', 'خرده'],
   ['restaurant', 'رستوران'],
   ['shop', 'مغازه'],
-  ['other', 'سایر']
+  ['other', t('label_other')]
 ];
 
 export const SUPPLIER_TYPES: [string, string][] = [
-  ['egg', 'تخم نطفه‌دار'],
-  ['chick', 'جوجه یک‌روزه'],
-  ['adult', 'پرنده بالغ'],
+  ['egg', t('fertile_egg')],
+  ['chick', t('chick')],
+  ['adult', t('adult_bird')],
   ['feed', 'دان و مواد اولیه'],
   ['medicine', 'دارو و واکسن'],
-  ['equipment', 'تجهیزات']
+  ['equipment', t('equipment')]
 ];
 
 export const SALARY_TYPES: [string, string][] = [

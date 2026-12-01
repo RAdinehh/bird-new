@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * CandlingEntryRow.tsx — ردیف انتخاب یک ورودی تخم در فرم کندلینگ
@@ -81,7 +82,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
           }}
         />
         <span style={{ flex: 1, fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
-          {birdName || '—'} • {fmt.count(count)} تخم
+          {birdName || '—'} • {fmt.count(count)} {t('egg')}
         </span>
         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{fmt.date(entryDate)}</span>
       </label>
@@ -119,7 +120,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
                 placeholder="۰"
                 value={d.infertile}
                 onChange={ev => onUpdate({ infertile: ev.target.value })}
-                max={count || 0} min={0} unit="عدد"
+                max={count || 0} min={0} unit={t('unit_pcs')}
               />
             </Field>
             <Field label="سالم" hint="خودکار">
@@ -131,7 +132,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
                 borderRadius: 'var(--r-md)',
                 fontSize: 'var(--fs-base)', fontWeight: 700,
                 color: _over ? 'var(--danger)' : 'var(--accent)',
-              }}>{fmt.count(_alive)} عدد</div>
+              }}>{fmt.count(_alive)} {t('unit_pcs')}</div>
             </Field>
           </Grid2>
           <Grid2>
@@ -139,14 +140,14 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
               <NumField
                 placeholder="۰" value={d.dead}
                 onChange={ev => onUpdate({ dead: ev.target.value })}
-                max={count || 0} min={0} unit="عدد"
+                max={count || 0} min={0} unit={t('unit_pcs')}
               />
             </Field>
             <Field label="شکسته">
               <NumField
                 placeholder="۰" value={d.broken}
                 onChange={ev => onUpdate({ broken: ev.target.value })}
-                max={count || 0} min={0} unit="عدد"
+                max={count || 0} min={0} unit={t('unit_pcs')}
               />
             </Field>
           </Grid2>
@@ -171,7 +172,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
             <Field label="دلیل بی‌نطفه">
               <SmartSelect
                 value={d.infertileReason}
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="دلیل بی‌نطفه"
                 options={INFERTILE_REASONS.filter(([v]) => !!v).map(([v, l]) => {
                   const t = String(v + " " + l);
@@ -184,7 +185,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
             <Field label="دلیل مرگ">
               <SmartSelect
                 value={d.deadReason}
-                placeholder="— انتخاب —"
+                placeholder={t('label_select_placeholder')}
                 modalTitle="دلیل مرگ جنین"
                 options={DEAD_REASONS.filter(([v]) => !!v).map(([v, l]) => {
                   const t = String(v + " " + l);

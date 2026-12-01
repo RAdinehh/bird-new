@@ -1,3 +1,4 @@
+import { t } from '../domain/dictionary';
 /**
  * types.ts — تایپ‌های واحدها
  *
@@ -73,13 +74,13 @@ export const DEFAULT_UNITS: Units = {
 
 // ═══ برچسب‌های فارسی ═══
 export const UNIT_LABELS: Record<string, Record<string, string>> = {
-  currency: { rial: 'ریال', toman: 'تومان', usd: 'دلار' },
+  currency: { rial: 'ریال', toman: t('unit_toman'), usd: 'دلار' },
   temperature: { c: 'سلسیوس °C', f: 'فارنهایت °F' },
-  weight: { mg: 'میلی‌گرم', g: 'گرم', kg: 'کیلوگرم', ton: 'تن' },
+  weight: { mg: 'میلی‌گرم', g: t('unit_gram'), kg: t('unit_kg'), ton: 'تن' },
   volume: { cc: 'سی‌سی', ml: 'میلی‌لیتر', L: 'لیتر', gal: 'گالن' },
   length: { mm: 'میلی‌متر', cm: 'سانتی‌متر', m: 'متر', km: 'کیلومتر' },
   area: { m2: 'مترمربع', ha: 'هکتار', ft2: 'فوتمربع' },
-  time: { s: 'ثانیه', min: 'دقیقه', h: 'ساعت', day: 'روز' },
+  time: { s: 'ثانیه', min: 'دقیقه', h: 'ساعت', day: t('unit_day') },
   numberFormat: { fa: 'فارسی', en: 'انگلیسی' },
   thousandSep: { fa: '٬ فارسی', en: ', انگلیسی', space: 'فاصله', dot: '. نقطه', slash: '/ اسلش', none: 'هیچ' },
   dateFormat: { jalali: 'شمسی', gregorian: 'میلادی' },
@@ -87,11 +88,11 @@ export const UNIT_LABELS: Record<string, Record<string, string>> = {
 
 // ═══ برچسب کوتاه (برای کنار عدد) ═══
 export const UNIT_SHORT: Record<string, Record<string, string>> = {
-  currency: { rial: 'ریال', toman: 'تومان', usd: '$' },
+  currency: { rial: 'ریال', toman: t('unit_toman'), usd: '$' },
   temperature: { c: '°C', f: '°F' },
   weight: { mg: 'mg', g: 'g', kg: 'kg', ton: 't' },
   volume: { cc: 'cc', ml: 'ml', L: 'L', gal: 'gal' },
   length: { mm: 'mm', cm: 'cm', m: 'm', km: 'km' },
   area: { m2: 'm²', ha: 'ha', ft2: 'ft²' },
-  time: { s: 'ث', min: 'دق', h: 'س', day: 'روز' },
+  time: { s: 'ث', min: 'دق', h: 'س', day: t('unit_day') },
 };

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { bus } from '../../cor/events';
 import { useWhs } from './store';
 import type { TraInvoiceItemRef } from '../../cor/events/events';
@@ -74,8 +75,8 @@ export function registerWhsHandlers(): () => void {
 
 const EGG_NAME_MAP: Record<string, string> = {
   eating: 'تخم مرغ',
-  fertile: 'تخم نطفه‌دار',
-  consumption: 'تخم شکسته',
+  fertile: t('fertile_egg'),
+  consumption: t('broken_egg'),
 };
 
 function ensureEggItem(kind: 'eating' | 'fertile' | 'consumption'): string {

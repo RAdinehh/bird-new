@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo , useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
@@ -51,7 +52,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
     items: list,
     getId: (x: any) => x.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', fmt.count(ids.length) + ' فرمول حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' فرمول حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -239,7 +240,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -257,7 +258,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
             const isOpen = !ms.selectionMode && expandedId === f.id;
             const req = requirements.find(r => r.id === f.requirementId);
             const n = calcNutrients(f.lines, ingredients);
-            const statusLabel = f.status === 'active' ? 'فعال' : f.status === 'archived' ? 'آرشیو' : 'پیش‌نویس';
+            const statusLabel = f.status === 'active' ? t('status_active') : f.status === 'archived' ? t('action_archive') : 'پیش‌نویس';
             const statusTone: 'green' | 'gray' | 'amber' = f.status === 'active' ? 'green' : f.status === 'archived' ? 'gray' : 'amber';
 
             return (
@@ -309,7 +310,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
  <Row l="انرژی"v={`${fmt.num(n.energy)} kcal`} />
  </Grid2>
  <Grid2>
- <Row l="کلسیم"v={`${fmt.num(n.calcium)} ٪`} />
+ <Row l={t('calcium')}v={`${fmt.num(n.calcium)} ٪`} />
  <Row l="فسفر"v={`${fmt.num(n.phosphorus)} ٪`} />
  </Grid2>
  <Grid2>
@@ -332,7 +333,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
  {f.notes ? (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
  padding: 'var(--pad-normal)', background: 'var(--input-bg)',
  borderRadius: 'var(--r-sm)'}}>{f.notes}</div>
@@ -340,14 +341,14 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
  ) : null}
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4 }}>
- <Btn size="sm"onClick={() =>openEdit(f)} style={{ flex: 1 }}>ویرایش</Btn>
+ <Btn size="sm"onClick={() =>openEdit(f)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
  <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync('تأیید حذف', 'این فرمول حذف شود؟', { danger: true });
+ const ok = await showConfirmAsync(t('action_confirm_delete'), 'این فرمول حذف شود؟', { danger: true });
  if (!ok) return;
  deleteFormula(f.id);
  logAction('delete', 'fed', 'حذف از جیره‌نویسی');
  toastMsg.deleted(f.name)
- }} style={{ flex: 1 }}>حذف</Btn>
+ }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>
             );
@@ -355,7 +356,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
         </>
       )}
 
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

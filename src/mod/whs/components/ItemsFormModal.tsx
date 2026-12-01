@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ItemsFormModal — فرم افزودن/ویرایش قلم انبار
@@ -43,11 +44,11 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش قلم' : 'افزودن قلم'}
-        footer={<BtnRow><Btn variant="primary" onClick={save}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         <Grid2>
           <Field label="نام قلم" required error={showError?.('name')} onTouch={() => markTouched?.('name')}>
-            <Input placeholder="نام" value={form.name} onChange={e => { const nextName = e.target.value; setForm((f: any) => ({ ...f, name: nextName, icon: f.iconManual ? f.icon : getWhsItemIcon(nextName, f.category, (CATEGORY_ICON as any)[f.category]) })); }} />
+            <Input placeholder={t('label_name')} value={form.name} onChange={e => { const nextName = e.target.value; setForm((f: any) => ({ ...f, name: nextName, icon: f.iconManual ? f.icon : getWhsItemIcon(nextName, f.category, (CATEGORY_ICON as any)[f.category]) })); }} />
           </Field>
           <Field label="تأمین‌کننده" hint="فقط فروشنده‌ها">
             <SmartSelect
@@ -58,7 +59,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 label: c.name,
                 subtitle: (s => s.phone || undefined)(c),
               }))}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب فروشنده"
             />
           </Field>
@@ -71,18 +72,18 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             modalTitle="انتخاب آیکون کالا"
             onChange={v => setForm((f: any) => ({ ...f, icon: v, iconManual: true }))}
             options={[
-              { value: 'corn', label: 'ذرت', icon: 'corn', group: 'دان و خوراک' },
-              { value: 'wheat', label: 'گندم', icon: 'wheat', group: 'دان و خوراک' },
-              { value: 'barley', label: 'جو', icon: 'barley', group: 'دان و خوراک' },
-              { value: 'bran', label: 'سبوس گندم', icon: 'bran', group: 'دان و خوراک' },
-              { value: 'soybean_meal', label: 'کنجاله سویا', icon: 'soybean_meal', group: 'دان و خوراک' },
-              { value: 'canola_meal', label: 'کنجاله کلزا / کانولا', icon: 'canola_meal', group: 'دان و خوراک' },
-              { value: 'sunflower_meal', label: 'کنجاله آفتابگردان', icon: 'sunflower_meal', group: 'دان و خوراک' },
-              { value: 'sesame_meal', label: 'کنجاله کنجد', icon: 'sesame_meal', group: 'دان و خوراک' },
-              { value: 'fish_meal', label: 'پودر ماهی', icon: 'fish_meal', group: 'دان و خوراک' },
-              { value: 'alfalfa', label: 'یونجه خشک', icon: 'alfalfa', group: 'دان و خوراک' },
-              { value: 'oil', label: 'روغن', icon: 'oil', group: 'دان و خوراک' },
-              { value: 'feed', label: 'خوراک آماده / کنسانتره', icon: 'feed', group: 'دان و خوراک' },
+              { value: 'corn', label: 'ذرت', icon: 'corn', group: t('feed') },
+              { value: 'wheat', label: 'گندم', icon: 'wheat', group: t('feed') },
+              { value: 'barley', label: 'جو', icon: 'barley', group: t('feed') },
+              { value: 'bran', label: 'سبوس گندم', icon: 'bran', group: t('feed') },
+              { value: 'soybean_meal', label: 'کنجاله سویا', icon: 'soybean_meal', group: t('feed') },
+              { value: 'canola_meal', label: 'کنجاله کلزا / کانولا', icon: 'canola_meal', group: t('feed') },
+              { value: 'sunflower_meal', label: 'کنجاله آفتابگردان', icon: 'sunflower_meal', group: t('feed') },
+              { value: 'sesame_meal', label: 'کنجاله کنجد', icon: 'sesame_meal', group: t('feed') },
+              { value: 'fish_meal', label: 'پودر ماهی', icon: 'fish_meal', group: t('feed') },
+              { value: 'alfalfa', label: 'یونجه خشک', icon: 'alfalfa', group: t('feed') },
+              { value: 'oil', label: 'روغن', icon: 'oil', group: t('feed') },
+              { value: 'feed', label: 'خوراک آماده / کنسانتره', icon: 'feed', group: t('feed') },
               { value: 'premix', label: 'پرمیکس / ویتامین', icon: 'premix', group: 'مکمل و مواد معدنی' },
               { value: 'amino_acid', label: 'اسید آمینه (لیزین / متیونین)', icon: 'amino_acid', group: 'مکمل و مواد معدنی' },
               { value: 'calcium_powder', label: 'کلسیم / دی‌کلسیم فسفات', icon: 'calcium_powder', group: 'مکمل و مواد معدنی' },
@@ -93,16 +94,16 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               { value: 'meds', label: 'دارو', icon: 'meds', group: 'بهداشت و درمان' },
               { value: 'vet_injection', label: 'واکسن / تزریقی', icon: 'vet_injection', group: 'بهداشت و درمان' },
               { value: 'herbal', label: 'گیاه دارویی', icon: 'herbal', group: 'بهداشت و درمان' },
-              { value: 'equipment', label: 'تجهیزات', icon: 'equipment', group: 'سایر' },
-              { value: 'inventory', label: 'مصرفی / عمومی', icon: 'inventory', group: 'سایر' },
-              { value: 'egg', label: 'تخم مرغ / نطفه‌دار', icon: 'egg', group: 'سایر' },
-              { value: 'manure', label: 'کود', icon: 'manure', group: 'سایر' },
+              { value: 'equipment', label: t('equipment'), icon: 'equipment', group: t('label_other') },
+              { value: 'inventory', label: 'مصرفی / عمومی', icon: 'inventory', group: t('label_other') },
+              { value: 'egg', label: 'تخم مرغ / نطفه‌دار', icon: 'egg', group: t('label_other') },
+              { value: 'manure', label: t('manure'), icon: 'manure', group: t('label_other') },
             ]}
           />
         </Field>
 
         <Grid2>
-          <Field label="دسته" required error={showError?.('category')} onTouch={() => markTouched?.('category')}>
+          <Field label={t('label_category')} required error={showError?.('category')} onTouch={() => markTouched?.('category')}>
             <SmartSelect
               value={form.category}
               modalTitle="دسته‌بندی کالا"
@@ -128,7 +129,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               }}
             />
           </Field>
-          <Field label="واحد" error={showError?.('unit')} onTouch={() => markTouched?.('unit')}>
+          <Field label={t('label_unit')} error={showError?.('unit')} onTouch={() => markTouched?.('unit')}>
             <SmartSelect
               value={form.unit}
               modalTitle="واحد اندازه‌گیری"
@@ -150,7 +151,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingBottom: 8, borderBottom: '1px dashed var(--border)' }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                   <div style={{ flex: 1 }}>
-                    <Input placeholder="نام" value={su.name} onChange={e => {
+                    <Input placeholder={t('label_name')} value={su.name} onChange={e => {
                       const newSubs = (form.subUnits || []).map((s: any, i: number) => i === idx ? { ...s, name: e.target.value } : s);
                       setForm({ ...form, subUnits: newSubs });
                     }} />
@@ -185,7 +186,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 <NumField placeholder="۰" value={form.initialStock} onChange={e => setForm({ ...form, initialStock: e.target.value })} unit={(UNIT_LABEL as any)[form.unit]} min={0} />
               </Field>
               <Field label="حداقل موجودی" hint="هشدار کمبود" error={showError?.('minStock')} onTouch={() => markTouched?.('minStock')}>
-                <NumField placeholder="۰" unit={(UNIT_LABEL as any)[form.unit] || 'عدد'} value={form.minStock} onChange={e => setForm({ ...form, minStock: e.target.value })} min={0} />
+                <NumField placeholder="۰" unit={(UNIT_LABEL as any)[form.unit] || t('unit_pcs')} value={form.minStock} onChange={e => setForm({ ...form, minStock: e.target.value })} min={0} />
               </Field>
             </Grid2>
             <Field label="قیمت اولیه" hint="اختیاری — برای محاسبه قیمت میانگین" error={showError?.('lastPrice')} onTouch={() => markTouched?.('lastPrice')}>
@@ -204,12 +205,12 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               }}>
                 <span>{fmt.num(currentStockForEdit)}</span>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>
-                  {(UNIT_LABEL as any)[form.unit] || 'عدد'}
+                  {(UNIT_LABEL as any)[form.unit] || t('unit_pcs')}
                 </span>
               </div>
             </Field>
             <Field label="حداقل موجودی" hint="هشدار کمبود" error={showError?.('minStock')} onTouch={() => markTouched?.('minStock')}>
-              <NumField placeholder="۰" unit={(UNIT_LABEL as any)[form.unit] || 'عدد'} value={form.minStock} onChange={e => setForm({ ...form, minStock: e.target.value })} min={0} />
+              <NumField placeholder="۰" unit={(UNIT_LABEL as any)[form.unit] || t('unit_pcs')} value={form.minStock} onChange={e => setForm({ ...form, minStock: e.target.value })} min={0} />
             </Field>
           </Grid2>
         )}
@@ -229,7 +230,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 {extras.needsWithdrawal && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
                     <Field label="دوره منع مصرف" error={showError?.('withdrawalDays')} onTouch={() => markTouched?.('withdrawalDays')}>
-                    <NumField placeholder="۰" value={form.withdrawalDays} onChange={e => setForm({ ...form, withdrawalDays: e.target.value })} unit="روز" min={0} />
+                    <NumField placeholder="۰" value={form.withdrawalDays} onChange={e => setForm({ ...form, withdrawalDays: e.target.value })} unit={t('unit_day')} min={0} />
                   </Field>
                     {!showError?.('withdrawalDays') && <FieldHint fieldPath="whs.withdrawalDays" value={form.withdrawalDays} />}
                   </div>
@@ -318,7 +319,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               <Field label="نوع دان">
                 <SmartSelect
                   value={form.feedType || ''}
-                  placeholder="— انتخاب —"
+                  placeholder={t('label_select_placeholder')}
                   modalTitle="نوع دان"
                   options={[
                     { value: 'starter', label: 'آغازین (Starter)', icon: 'hatch' },
@@ -362,7 +363,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             </Grid2>
             <Grid2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="کلسیم">
+                <Field label={t('calcium')}>
                 <NumField value={form.calcium || ''} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} />
               </Field>
                 <FieldHint fieldPath="feed.calcium" value={form.calcium} />
@@ -412,12 +413,12 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   onChange={(val: string) => setForm({ ...form, hallId: val })}
                 />
               </Field>
-              <Field label="وضعیت">
+              <Field label={t('label_status')}>
                 <SmartSelect
                   value={form.equipmentStatus}
                   modalTitle="وضعیت تجهیز"
                   options={[
-                    { value: 'active', label: 'فعال', icon: 'other' },
+                    { value: 'active', label: t('status_active'), icon: 'other' },
                     { value: 'repair', label: 'در تعمیر', icon: 'hand_tools' },
                     { value: 'scrapped', label: 'اسقاط', icon: 'x' },
                   ]}
@@ -431,8 +432,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           </>
         )}
 
-        <Field label="یادداشت" error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
+        <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </Field>
 
         {err && <ErrorBox>{err}</ErrorBox>}

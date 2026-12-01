@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useMemo } from 'react';
 import type { Bird } from './store';
 import BirdNameField, { type BirdPresetPick } from './BirdNameField';
@@ -110,7 +111,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
 
   return (
     <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش پرنده' : 'افزودن پرنده'} contentGap={14}
-      footer={<BtnRow><Btn variant="primary" onClick={onSave}>ذخیره</Btn><Btn onClick={onClose}>لغو</Btn></BtnRow>}>
+      footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}>
       <Field label="نام پرنده" required hint="انتخاب یا تایپ" error={showError?.('name')} onTouch={() => markTouched?.('name')}>
         <BirdNameField
           value={form.name}

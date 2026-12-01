@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * EquipmentCard — کارت خلاصه تجهیزات در Dashboard
@@ -63,7 +64,7 @@ export default function EquipmentCard({ nav }: Props) {
   if (equipment.length === 0) {
     return (
       <div style={{ marginTop: 14 }}>
-        <SectionTitle icon="equipment">تجهیزات</SectionTitle>
+        <SectionTitle icon="equipment">{t('equipment')}</SectionTitle>
         <MiniEmpty icon="equipment" title="تجهیزی ثبت نشده" hint="از بخش انبار → اقلام، تجهیزات رو ثبت کن" />
       </div>
     );
@@ -75,14 +76,14 @@ export default function EquipmentCard({ nav }: Props) {
 
   return (
     <div style={{ marginTop: 14 }}>
-      <SectionTitle icon="equipment">تجهیزات</SectionTitle>
+      <SectionTitle icon="equipment">{t('equipment')}</SectionTitle>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
         <KpiCard
           icon="cash"
           label="ارزش تجهیزات"
           value={stats.totalValue}
-          unit="تومان"
+          unit={t('unit_toman')}
           color="accent"
           onClick={() => nav('/whs/items')}
         />
@@ -97,7 +98,7 @@ export default function EquipmentCard({ nav }: Props) {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 8 }}>
-        <MiniStat icon="equip_healthy" label="فعال" value={stats.active} suffix="" color="accent" />
+        <MiniStat icon="equip_healthy" label={t('status_active')} value={stats.active} suffix="" color="accent" />
         <MiniStat icon="hand_tools" label="تعمیر" value={stats.repair} suffix="" color="warn" />
         <MiniStat icon="equip_broken" label="اسقاط" value={stats.scrapped} suffix="" color="danger" />
       </div>

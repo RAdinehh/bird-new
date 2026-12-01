@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DlgHistoryModal.tsx — تاریخچه کامل رویدادهای یک لاگ
@@ -20,10 +21,10 @@ const TYPE_META: Record<string, { label: string; tone: string }> = {
   create:     { label: 'ثبت اولیه',   tone: 'var(--accent)' },
   reading:    { label: 'اندازه‌گیری',  tone: 'var(--info)' },
   feed:       { label: 'دان',         tone: 'var(--warn)' },
-  water:      { label: 'آب',          tone: 'var(--info)' },
-  death:      { label: 'تلفات',       tone: 'var(--danger)' },
-  egg:        { label: 'تخم',         tone: 'var(--purple)' },
-  vaccine:    { label: 'واکسن',       tone: 'var(--accent)' },
+  water:      { label: t('water'),          tone: 'var(--info)' },
+  death:      { label: t('mortality'),       tone: 'var(--danger)' },
+  egg:        { label: t('egg'),         tone: 'var(--purple)' },
+  vaccine:    { label: t('vaccine'),       tone: 'var(--accent)' },
   medication: { label: 'دارو',        tone: 'var(--warn)' },
   weight:     { label: 'وزن',         tone: 'var(--info)' },
   correction: { label: 'اصلاح',       tone: 'var(--warn)' },
@@ -192,7 +193,7 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
   const handleExport = () => {
     if (!log) return;
     try {
-      const headers = ['زمان', 'نوع', 'فیلد', 'قبل', 'بعد', 'دلیل', 'لغو شده'];
+      const headers = ['زمان', t('label_type'), 'فیلد', 'قبل', 'بعد', 'دلیل', 'لغو شده'];
       const rows = items.flatMap(it => {
         if (it.kind === 'merged-reading') {
           return it.events.map(ev => {
@@ -279,7 +280,7 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
   onClick={() => setFilterSheetOpen(true)}
 >
   <span>فیلتر:</span>
-  <b>{filter === 'all' ? 'همه' : (TYPE_META[filter as DlgEventType]?.label || 'اصلاح')}</b>
+  <b>{filter === 'all' ? t('label_all') : (TYPE_META[filter as DlgEventType]?.label || 'اصلاح')}</b>
   <span style={{ opacity: 0.6, marginRight: 4 }}>▾</span>
 </Btn>
         </div>
@@ -293,7 +294,7 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
   onClick={() => { setFilter('all'); setFilterSheetOpen(false); }}
   style={{ width: '100%', justifyContent: 'space-between' }}
 >
-  <span>همه</span>
+  <span>{t('label_all')}</span>
   <span>({fmt.count(items.length)})</span>
 </Btn>
           {Array.from(typeCounts.entries()).map(([type, count]) => {
@@ -419,7 +420,7 @@ function EventRow({ ev, isLatest, onRevoke }: { ev: DlgEvent; isLatest: boolean;
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
           {isRevoked && <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--danger)' }}>لغو شده</span>}
           {isLatest && !isRevoked && (
-            <Btn size="sm" variant="danger-outline" onClick={onRevoke} style={{ padding: '2px 8px', height: 24, minHeight: 'unset', fontSize: 'var(--fs-xs)' }}>لغو</Btn>
+            <Btn size="sm" variant="danger-outline" onClick={onRevoke} style={{ padding: '2px 8px', height: 24, minHeight: 'unset', fontSize: 'var(--fs-xs)' }}>{t('action_cancel')}</Btn>
           )}
         </div>
       </div>
@@ -466,7 +467,7 @@ function CorrectionRow({ corr, log, beforeLog, isLatest, onRevoke }: { corr: Non
         <div style={{ display: 'flex', gap: 6 }}>
           {isRevoked && <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--danger)' }}>لغو شده</span>}
           {isLatest && !isRevoked && (
-            <Btn size="sm" variant="danger-outline" onClick={onRevoke} style={{ padding: '2px 8px', height: 24, minHeight: 'unset', fontSize: 'var(--fs-xs)' }}>لغو</Btn>
+            <Btn size="sm" variant="danger-outline" onClick={onRevoke} style={{ padding: '2px 8px', height: 24, minHeight: 'unset', fontSize: 'var(--fs-xs)' }}>{t('action_cancel')}</Btn>
           )}
         </div>
       </div>
@@ -493,7 +494,7 @@ function MergedReadingRow({ events }: { events: DlgEvent[] }) {
         {events.map(ev => (
           <Row
             key={ev.id}
-            l={FIELD_LABEL[ev.field || ''] || ev.field || 'مقدار'}
+            l={FIELD_LABEL[ev.field || ''] || ev.field || t('label_amount')}
             v={<span style={{ fontFamily: 'monospace', color: 'var(--info)' }}>{getGlobalFormat().num(ev.value ?? 0)}</span>}
           />
         ))}
@@ -519,9 +520,9 @@ function MergedHealthRow({ events }: { events: DlgEvent[] }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         {events.map(ev => {
           let l = '', v = '';
-          if (ev.type === 'vaccine') { l = 'واکسن'; v = ev.notes || 'ثبت شده'; }
+          if (ev.type === 'vaccine') { l = t('vaccine'); v = ev.notes || 'ثبت شده'; }
           else if (ev.type === 'medication') { l = 'دارو'; v = ev.notes || 'ثبت شده'; }
-          else if (ev.type === 'death') { l = 'تلفات'; v = `${getGlobalFormat().num(ev.count || 0)} عدد`; }
+          else if (ev.type === 'death') { l = t('mortality'); v = `${getGlobalFormat().num(ev.count || 0)} عدد`; }
           else if (ev.type === 'activity') { l = 'فعالیت'; v = ev.notes || 'ثبت شده'; }
           return <Row key={ev.id} l={l} v={<span style={{ fontFamily: 'monospace', color: 'var(--accent)' }}>{v}</span>} />;
         })}

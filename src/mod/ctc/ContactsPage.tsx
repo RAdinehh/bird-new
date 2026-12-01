@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useAutoCenterTab } from '../../shr/hooks/useAutoCenterTab';
 /**
  * ContactsPage — مخاطبین (carousel tabs مثل hal)
@@ -140,7 +141,7 @@ export default function ContactsPage() {
   const tabCount = (t: TabId) => t === 'all' ? contacts.length : contacts.filter(c => c.roles.includes(t as Role)).length;
 
   const tabs: { id: TabId; label: string }[] = [
-    { id: 'all', label: 'همه' },
+    { id: 'all', label: t('label_all') },
     { id: 'customer', label: 'مشتریان' },
     { id: 'supplier', label: 'فروشندگان' },
     { id: 'worker', label: 'کارگران' },
