@@ -1,25 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="broilerMeat" x1="20%" y1="15%" x2="85%" y2="85%">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="55%" stop-color="#D97706"/>
-      <stop offset="100%" stop-color="#9A3412"/>
-    </linearGradient>
-    <linearGradient id="broilerHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="broilerBone" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="100%" stop-color="#E7E5E4"/>
-    </linearGradient>
-  </defs>
-  <path d="M84 36 L104 20 C108 16 114 17 117 21 C119 24 118 28 116 31 C119 33 121 37 119 41 C117 45 111 46 107 43 L90 54 Z"
-        fill="url(#broilerBone)" stroke="#A8A29E" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M24 98 C12 86 12 64 26 50 C40 36 62 34 78 40 C86 43 92 49 90 57 C88 65 82 72 78 82 C72 96 58 110 42 110 C34 110 29 104 24 98 Z"
-        fill="url(#broilerMeat)" stroke="#7C2D12" stroke-width="3.6" stroke-linejoin="round"/>
-  <path d="M30 56 C41 45 58 43 70 47 C62 52 46 58 34 72 C28 67 27 60 30 56 Z"
-        fill="url(#broilerHighlight)"/>
-  <path d="M44 68 Q54 63 63 67" fill="none" stroke="#7C2D12" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
-  <path d="M38 80 Q50 75 60 79" fill="none" stroke="#7C2D12" stroke-width="2.6" stroke-linecap="round" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 116 116">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- گردن کوتاه بالای سینه -->
+    <path d="M54 20 C54 14 74 14 74 20 L76 30 L52 30 Z" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
+    <!-- بدنه و سینه پهن مرغ گوشتی -->
+    <path d="M36 42 C36 28 92 28 92 42 C96 58 92 84 78 96 C69 103 59 103 50 96 C36 84 32 58 36 42 Z"
+          fill="#F59E0B" stroke="#92400E" stroke-width="4"/>
+    <!-- برجستگی سینه -->
+    <path d="M48 38 C56 34 72 34 80 38 C76 54 70 68 64 74 C58 68 52 54 48 38 Z"
+          fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+    <!-- ران چپ -->
+    <path d="M37 64 C24 66 20 82 28 94 C33 101 42 100 47 92 C50 86 48 74 44 68 Z"
+          fill="#D97706" stroke="#92400E" stroke-width="3.6"/>
+    <!-- سر استخوان ران چپ -->
+    <path d="M31 97 L25 107 C22 110 25 114 29 112 C31 114 35 112 34 108 L39 99 Z"
+          fill="#FEF3C7" stroke="#92400E" stroke-width="2.8"/>
+    <!-- ران راست -->
+    <path d="M91 64 C104 66 108 82 100 94 C95 101 86 100 81 92 C78 86 80 74 84 68 Z"
+          fill="#D97706" stroke="#92400E" stroke-width="3.6"/>
+    <!-- سر استخوان ران راست -->
+    <path d="M97 97 L103 107 C106 110 103 114 99 112 C97 114 93 112 94 108 L89 99 Z"
+          fill="#FEF3C7" stroke="#92400E" stroke-width="2.8"/>
+  </g>
 </svg>

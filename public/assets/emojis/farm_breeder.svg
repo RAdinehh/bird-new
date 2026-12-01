@@ -7,6 +7,6 @@
     <path d="M50 64 C62 60 74 66 72 78 C70 86 56 86 48 78 Z" fill="#D97706" stroke="#92400E" stroke-width="3.2"/>
     <circle cx="44" cy="40" r="3.8" fill="#0F172A"/>
     <circle cx="42.8" cy="38.8" r="1.2" fill="#FFFFFF"/>
-    <path d="M94 78 C84 78 78 92 78 104 C78 114 85 120 94 120 C103 120 110 114 110 104 C110 92 104 78 94 78 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
+    <path d="M95 88 C88 88 84 98 84 106 C84 113 89 117 95 117 C101 117 106 113 106 106 C106 98 102 88 95 88 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5"/>
   </g>
 </svg>
