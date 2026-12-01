@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * TransferModal — تغییر وضعیت workflow فاکتور
  */
@@ -24,14 +25,14 @@ export default function TransferModal(props: TransferModalProps) {
       open={!!transferModal}
       onClose={onClose}
       title={transferModal ? `تغییر به ${WORKFLOW_LABEL[transferModal.to]}` : ''}
-      footer={<BtnRow><Btn variant="primary" onClick={onConfirm}>تأیید</Btn><Btn onClick={onClose}>لغو</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={onConfirm}>تأیید</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
     >
       {transferModal && (
         <>
-          <Field label="تاریخ" error={dateError}><DatePicker value={transferDate} onChange={v => setTransferDate(v)} autoToday /></Field>
+          <Field label={t('label_date')} error={dateError}><DatePicker value={transferDate} onChange={v => setTransferDate(v)} autoToday /></Field>
           {(transferModal.to === 'received' || transferModal.to === 'paid') && (
-            <Field label="یادداشت">
-              <Textarea placeholder="توضیحات" value={transferNote} onChange={e => setTransferNote(e.target.value)} />
+            <Field label={t('label_notes')}>
+              <Textarea placeholder={t('label_description')} value={transferNote} onChange={e => setTransferNote(e.target.value)} />
             </Field>
           )}
         </>

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useInvoiceSelection — مدیریت Multi-Select فاکتورها
  */
@@ -37,11 +38,11 @@ export function useInvoiceSelection({ list, invoices, deleteInvoice, setUndoData
         const linkedOk = await showConfirmAsync(
           '⚠️ فاکتورهای متصل',
           linked.length + ' فاکتور به ' + totalFlocks + ' گله و ' + totalSettlements + ' تسویه وصل است. حذف آن‌ها باعث قطع ارتباط می‌شود. ادامه؟',
-          { danger: true, confirmText: 'حذف' }
+          { danger: true, confirmText: t('action_delete') }
         );
         if (!linkedOk) return;
       }
-      const ok = await showConfirmAsync('حذف گروهی', getGlobalFormat().count(ids.length) + ' فاکتور حذف شوند؟', { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), getGlobalFormat().count(ids.length) + ' فاکتور حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: any[] = [];
       for (const id of ids) {
@@ -54,7 +55,7 @@ export function useInvoiceSelection({ list, invoices, deleteInvoice, setUndoData
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'فاکتور');
+      toastMsg.deletedBulk(backups.length, t('invoice'));
     },
   });
 }

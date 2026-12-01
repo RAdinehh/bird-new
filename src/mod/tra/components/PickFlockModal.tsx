@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useState, useMemo } from 'react';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -119,7 +120,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
             ) : (
               <Tag tone="amber">بدون فاکتور</Tag>
             )}
-            {isArchived ? <Tag tone="gray">آرشیو</Tag> : null}
+            {isArchived ? <Tag tone="gray">{t('action_archive')}</Tag> : null}
           </div>
         </div>
 
@@ -154,7 +155,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
       }
       footer={
         <BtnRow>
-          <Btn variant="primary" onClick={handleClose}>بستن</Btn>
+          <Btn variant="primary" onClick={handleClose}>{t('action_close')}</Btn>
         </BtnRow>
       }
     >

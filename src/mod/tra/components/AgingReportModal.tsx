@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * AgingReportModal.tsx — گزارش Aging (تحلیل سنی بدهی/طلب)
  * استاندارد: SAP FBL5N
@@ -75,7 +76,7 @@ export default function AgingReportModal({ open, onClose }: Props) {
       const bucket = inv.dueDate ? agingBucketFromDue(inv) : bucketFromDate(inv.date, today);
       raw.push({
         kind: 'invoice',
-        name: `${inv.type === 'sale' ? 'فروش' : 'خرید'} ${inv.number || inv.id.slice(0, 6)}`,
+        name: `${inv.type === 'sale' ? t('sale') : t('purchase')} ${inv.number || inv.id.slice(0, 6)}`,
         partyName: party?.name || '—',
         amount: rem,
         bucket,
@@ -131,10 +132,10 @@ export default function AgingReportModal({ open, onClose }: Props) {
   const totalSum = rows.reduce((s, r) => s + r.amount, 0);
 
   const handleCSV = () => {
-    const headers = ['ردیف', 'نوع', 'نام', 'طرف حساب', 'مبلغ (تومان)', 'باکت'];
+    const headers = ['ردیف', t('label_type'), t('label_name'), 'طرف حساب', 'مبلغ (تومان)', 'باکت'];
     const data = rows.map((r, i) => [
       i + 1,
-      r.kind === 'invoice' ? 'فاکتور' : 'معامله',
+      r.kind === 'invoice' ? t('invoice') : t('trade'),
       r.name,
       r.partyName,
       r.amount,
@@ -185,7 +186,7 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
         <ModalFooter actions={[
           { label: 'CSV', role: 'primary', onClick: handleCSV, disabled: rows.length === 0 },
           { label: 'چاپ', role: 'secondary', onClick: handlePrint, disabled: rows.length === 0 },
-          { label: 'بستن', role: 'secondary', onClick: onClose },
+          { label: t('action_close'), role: 'secondary', onClick: onClose },
         ]} />
       }
     >
@@ -205,13 +206,13 @@ td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
       ) : (
         <>
           <div style={{ marginTop: 8, marginBottom: 8, fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-            مجموع: {getGlobalFormat().count(totalCount)} مورد — {getGlobalFormat().money(totalSum, { withUnit: false })} تومان
+            مجموع: {getGlobalFormat().count(totalCount)} مورد — {getGlobalFormat().money(totalSum, { withUnit: false })} {t('unit_toman')}
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fs-sm)' }}>
             <thead>
               <tr style={{ background: 'var(--input-bg)' }}>
                 <th style={{ padding: 8, textAlign: 'right' }}>باکت</th>
-                <th style={{ padding: 8, textAlign: 'center' }}>تعداد</th>
+                <th style={{ padding: 8, textAlign: 'center' }}>{t('unit_count')}</th>
                 <th style={{ padding: 8, textAlign: 'left' }}>مجموع (تومان)</th>
               </tr>
             </thead>

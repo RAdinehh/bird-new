@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
 import { useState, useEffect } from 'react';
@@ -63,7 +64,7 @@ export default function RecycleBinModal({ open, onClose }: Props) {
   const handleRestore = (id: string) => {
     const ok = restoreInvoice(id);
     if (ok) {
-      toastMsg.restored('فاکتور');
+      toastMsg.restored(t('invoice'));
       try { logAction('restore', 'tra', 'بازیابی فاکتور از سبد: ' + id); } catch { /* silent */ }
       
       // 🆕 ۱. حذف فوری آیتم از لیست سبد بازیابی (تا کاربر ببیند از سبد خارج شد)
@@ -148,7 +149,7 @@ export default function RecycleBinModal({ open, onClose }: Props) {
                     اقلام: {itemsText || '—'}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ color: 'var(--text)', fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{fmt.money(inv.total, { withUnit: false })} تومان</span>
+                    <span style={{ color: 'var(--text)', fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{fmt.money(inv.total, { withUnit: false })} {t('unit_toman')}</span>
                     <Tag style={{ background: badgeBg, color: badgeColor }}>{fmt.day(days)} روز مونده</Tag>
                   </div>
                 </div>

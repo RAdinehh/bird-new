@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * DealsPage — معاملات خاص
@@ -73,15 +74,15 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       if (f) {
         const age = getAgeDays(f);
         const lc = getLifecycle(f.type, age, f.endOfCycleDay ?? null, null, f.layingStartDay ?? null);
-        const typeLabel = f.type === 'layer' ? 'تخم‌گذار' : f.type === 'broiler' ? 'گوشتی' : 'مادر';
+        const typeLabel = f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder');
         return {
           available: computeGoodsCap(g, form.id || 'new', deals, Number(f.currentCount || 0), form.id ? undefined : form.goods),
-          label: 'گله' + f.name,
+          label: t('flock') + f.name,
           rows: [
-            ['نوع', typeLabel],
+            [t('label_type'), typeLabel],
             ['سن', `${getGlobalFormat().day(age)} روز`],
             ['فاز', lc.label],
-            ['وضعیت', f.status === 'active' ? 'فعال' : 'غیرفعال'],
+            [t('label_status'), f.status === 'active' ? t('status_active') : t('status_inactive')],
           ] as Array<[string, string]>,
         };
       }
@@ -91,7 +92,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       if (h) {
         return {
           available: computeGoodsCap(g, form.id || 'new', deals, Number(h.hatched || 0), form.id ? undefined : form.goods),
-          label: 'هچ' + h.date,
+          label: t('hatch') + h.date,
           rows: [
             ['تاریخ هچ', getGlobalFormat().date(h.date)],
             ['هچ موفق', `${getGlobalFormat().count(h.hatched || 0)} جوجه`],
@@ -105,9 +106,9 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       if (it) {
         return {
           available: Number(it.currentStock || 0),
-          label: 'انبار' + it.name,
+          label: t('inventory') + it.name,
           rows: [
-            ['واحد', resolveUnitLabel(it.unit) || it.unit],
+            [t('label_unit'), resolveUnitLabel(it.unit) || it.unit],
             ['قیمت آخرین', (it.lastPrice || 0) > 0 ? getGlobalFormat().money(Number(it.lastPrice)) : '—'],
           ] as Array<[string, string]>,
         };
@@ -118,9 +119,9 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       if (it) {
         return {
           available: Number(it.currentStock || 0),
-          label: 'انبار' + it.name,
+          label: t('inventory') + it.name,
           rows: [
-            ['واحد', resolveUnitLabel(it.unit) || it.unit],
+            [t('label_unit'), resolveUnitLabel(it.unit) || it.unit],
           ] as Array<[string, string]>,
         };
       }
@@ -201,7 +202,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
     items: list,
     getId: (x: any) => x.id,
     onDelete: async (ids: string[]) => {
-      const ok = await showConfirmAsync('حذف گروهی', `${getGlobalFormat().count(ids.length)} معامله حذف شوند؟`, { danger: true });
+      const ok = await showConfirmAsync(t('action_bulk_delete'), `${getGlobalFormat().count(ids.length)} معامله حذف شوند؟`, { danger: true });
       if (!ok) return;
       const _lInvC = ids.filter(id => invoices.some((inv: any) => inv.relatedDealId === id)).length;
       const _lFlkC = ids.filter(id => flocks.some((f: any) => f.dealData?.dealId === id)).length;
@@ -224,7 +225,7 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
         setUndoData({ item: backups });
         setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
       }
-      toastMsg.deletedBulk(backups.length, 'معامله')
+      toastMsg.deletedBulk(backups.length, t('trade'))
     },
   });
 
@@ -309,11 +310,11 @@ export default function DealsPage({ active = true }: { active?: boolean } = {}) 
       if (flkCount > 0) parts.push(`${getGlobalFormat().count(flkCount)} گله`);
       extraMsg = '\n\n⚠️ این معامله به ' + parts.join(' و ') + ' وصله. با حذف، این ارتباط قطع می‌شه.';
     }
-    const ok = await showConfirmAsync('تأیید حذف', 'این معامله حذف شود؟' + extraMsg, { danger: true });
+    const ok = await showConfirmAsync(t('action_confirm_delete'), 'این معامله حذف شود؟' + extraMsg, { danger: true });
     if (!ok) return;
     handleDeleteDeal(d.id);
     logAction('delete', 'tra', 'حذف از معاملات');
-    toastMsg.deleted('معامله');
+    toastMsg.deleted(t('trade'));
   };
 
   const handleDeleteDeal = (id: string): void => {
@@ -478,7 +479,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
       {/* KPI row */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginBottom: 8 }}>
         <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}>
-          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>فعال</div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{t('status_active')}</div>
           <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 700, color: 'var(--accent)' }}>{fmt.count(stats.active)}</div>
         </div>
         <div style={{ padding: 'var(--pad-normal)', background: 'var(--info-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}>
@@ -507,7 +508,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         toggleSort={toggleSort} sortStack={sortStack} appendSort={appendSort}
         recycleCount={listDeletedDeals().length}
         onOpenRecycleBin={() => setRecycleOpen(true)}
-        recycleLabel="معامله"
+        recycleLabel={t('trade')}
         resetAll={resetAll}
         hasActiveFilters={hasActiveFilters}
         total={total}
@@ -525,7 +526,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-2xs)', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -550,13 +551,13 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             const _ag = dealAging(d);
             if (_ag) {
               const _tone = _ag.tone === 'ok' ? 'green' : _ag.tone === 'warn' ? 'amber' : 'danger';
-              dealBadges.push({ key: 'age', node: <Tag tone={_tone as any}>{fmt.day(_ag.days)} روز</Tag> });
+              dealBadges.push({ key: 'age', node: <Tag tone={_tone as any}>{fmt.day(_ag.days)} {t('unit_day')}</Tag> });
             }
             if (relatedInvoices.length > 0) {
-              dealBadges.push({ key: 'inv', node: <Tag tone="info">{fmt.count(relatedInvoices.length)} فاکتور</Tag> });
+              dealBadges.push({ key: 'inv', node: <Tag tone="info">{fmt.count(relatedInvoices.length)} {t('invoice')}</Tag> });
             }
             if (relatedFlocks.length > 0) {
-              dealBadges.push({ key: 'flk', node: <Tag tone="green">{fmt.count(relatedFlocks.length)} گله</Tag> });
+              dealBadges.push({ key: 'flk', node: <Tag tone="green">{fmt.count(relatedFlocks.length)} {t('flock')}</Tag> });
             }
             return (
               <ExpandableCard
@@ -633,20 +634,20 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
  {(d.payments || []).map(p =>(
  <Row
  key={p.id}
- l={`${p.direction === 'in'? 'دریافت': 'پرداخت'} • ${p.method === 'cash'? 'نقدی': p.method === 'card'? 'کارت': 'چک'} • ${fmt.date(p.date)}`}
- v={fmt.money(p.amount || 0, { withUnit: false }) + 'تومان'}
+ l={`${p.direction === 'in'? 'دریافت': t('payment')} • ${p.method === 'cash'? t('pay_cash'): p.method === 'card'? 'کارت': t('pay_check')} • ${fmt.date(p.date)}`}
+ v={fmt.money(p.amount || 0, { withUnit: false }) + t('unit_toman')}
  />
  ))}
  </div>
  </>
  )}
 
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>توضیحات</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_description')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{d.description}</div>
 
  {d.notes ? (
  <>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>یادداشت</SectionTitle>
+ <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{d.notes}</div>
  </>
  ) : null}
@@ -780,7 +781,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           }}
         />
       )}
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 
@@ -788,7 +789,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش معامله' : 'ثبت معامله خاص'}
-        footer={<BtnRow><Btn variant="primary" onClick={save}>ذخیره</Btn><Btn onClick={() => setOpen(false)}>لغو</Btn></BtnRow>}
+        footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         {/* ═══ 📋 اطلاعات قرارداد ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📋 اطلاعات قرارداد</div>
@@ -822,14 +823,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               value={form.partyId}
               onChange={v => setForm({...form, partyId: v})}
               options={contacts.filter(c => c.roles?.includes('customer') || c.roles?.includes('supplier')).map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: 'contact_user' }))}
-              placeholder="— انتخاب —"
+              placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب طرف معامله"
             />
           </Field>
         </Grid2>
 
-        <Field label="توضیحات" required error={showError?.('description')} onTouch={() => markTouched?.('description')}>
-          <Textarea placeholder="توضیحات" value={form.description} onChange={e => setForm({...form, description: e.target.value})} />
+        <Field label={t('label_description')} required error={showError?.('description')} onTouch={() => markTouched?.('description')}>
+          <Textarea placeholder={t('label_description')} value={form.description} onChange={e => setForm({...form, description: e.target.value})} />
         </Field>
 
         {/* ═══ محدوده زمانی ═══ */}
@@ -914,7 +915,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         {/* ═══ 📊 وضعیت ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>📊 وضعیت</div>
 
-        <Field label="وضعیت" help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
+        <Field label={t('label_status')} help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
           <Select value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
             <option value="open">🟢 باز</option>
             <option value="settled">✅ تسویه‌شده</option>
@@ -943,14 +944,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <Select value={g.category || ''} onChange={e => {
               const newCat = (e.target.value || undefined) as any;
               const DEFAULT_NAMES: Record<string, string> = {
-                chick: 'جوجه یک‌روزه', adult: 'پرنده بالغ', egg: 'تخم خوراکی', fertile_egg: 'تخم نطفه‌دار'
+                chick: t('chick'), adult: t('adult_bird'), egg: t('table_egg'), fertile_egg: t('fertile_egg')
               };
               setForm(f => ({
                 ...f,
                 goods: f.goods.map(x => {
                   if (x.id !== g.id) return x;
                   const DEFAULT_NAMES: Record<string, string> = {
-                    chick: 'جوجه یک‌روزه', adult: 'پرنده بالغ', egg: 'تخم خوراکی', fertile_egg: 'تخم نطفه‌دار'
+                    chick: t('chick'), adult: t('adult_bird'), egg: t('table_egg'), fertile_egg: t('fertile_egg')
                   };
                   return {
                     id: x.id,
@@ -979,7 +980,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 <option value="feed">🌾 دان و مواد اولیه</option>
                 <option value="medicine">💊 دارو و واکسن</option>
                 <option value="equipment">🔧 تجهیزات</option>
-                <option value="other">سایر</option>
+                <option value="other">{t('label_other')}</option>
               </optgroup>
             </Select>
           </Field>
@@ -1012,12 +1013,12 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     if (!f) return undefined;
                     const age = getAgeDays(f);
                     const lc = getLifecycle(f.type, age, f.endOfCycleDay ?? null, null, f.layingStartDay ?? null);
-                    const fType = f.type === 'layer' ? 'تخم‌گذار' : f.type === 'broiler' ? 'گوشتی' : 'مادر';
+                    const fType = f.type === 'layer' ? t('farm_layer') : f.type === 'broiler' ? t('farm_broiler') : t('farm_breeder');
                     return '📊 موجودی: ' + getGlobalFormat().count(f.currentCount || 0) + ' | سن: ' + getGlobalFormat().day(age) + ' روز | ' + fType + ' | ' + lc.label;
                   })() : undefined}>
                     <SmartSelect
                       value={g.existingFlockId || ''}
-                      placeholder="— انتخاب —"
+                      placeholder={t('label_select_placeholder')}
                       modalTitle="انتخاب گله مبدأ"
                       options={flocks.filter(f => f.status === 'active').map(f => {
                         const hasStock = (f.currentCount || 0) > 0;
@@ -1042,7 +1043,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   })() : undefined}>
                     <SmartSelect
                       value={g.hatchId || ''}
-                      placeholder="— انتخاب —"
+                      placeholder={t('label_select_placeholder')}
                       modalTitle="انتخاب هچ مبدأ"
                       disabled={hatches.length === 0}
                       options={hatches.map(h => {
@@ -1077,7 +1078,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <Field label="گله مبدأ" required>
                 <SmartSelect
                       value={g.existingFlockId || ''}
-                      placeholder="— انتخاب —"
+                      placeholder={t('label_select_placeholder')}
                       modalTitle="انتخاب گله مبدأ"
                       options={flocks.filter(f => f.status === 'active').map(f => {
                         const hasStock = (f.currentCount || 0) > 0;
@@ -1112,7 +1113,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   <Field label="کالای تخم (انبار)" required hint={g.stockItemId ? '📊 تخم تولیدشده از گله — کاهش از انبار' : undefined}>
                     <SmartSelect
                       value={g.stockItemId || ''}
-                      placeholder={noEgg ? '— هیچ تخمی موجود نیست —' : '— انتخاب —'}
+                      placeholder={noEgg ? '— هیچ تخمی موجود نیست —' : t('label_select_placeholder')}
                       modalTitle="انتخاب کالای تخم"
                       disabled={noEgg}
                       options={eggItems.map((it: any) => ({
@@ -1137,7 +1138,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               });
               const noItems = filteredItems.length === 0;
               const noStock = !noItems && !filteredItems.some((it: any) => Number(it.currentStock) > 0);
-              const catLabelMap: Record<string, string> = { feed: 'دان', medicine: 'دارو/واکسن', equipment: 'تجهیزات', other: 'کالای انباری' };
+              const catLabelMap: Record<string, string> = { feed: 'دان', medicine: 'دارو/واکسن', equipment: t('equipment'), other: 'کالای انباری' };
               const catName = catLabelMap[g.category || 'other'] || 'کالا';
               const showEmptyWarning = noItems && g.category !== 'other';
               return (
@@ -1155,7 +1156,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   <Field label="کالای انبار" required>
                     <SmartSelect
                       value={g.stockItemId || ''}
-                      placeholder={showEmptyWarning ? '— هیچ کالایی موجود نیست —' : '— انتخاب —'}
+                      placeholder={showEmptyWarning ? '— هیچ کالایی موجود نیست —' : t('label_select_placeholder')}
                       modalTitle="انتخاب کالای انبار"
                       disabled={showEmptyWarning}
                       options={filteredItems.map((it: any) => ({
@@ -1187,10 +1188,10 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             )}
 
           <Field label="نام کالا" required error={showError?.(`goods.${gi}.name`)} onTouch={() => markTouched?.(`goods.${gi}.name`)}>
-              <Input placeholder="نام" value={g.name} onChange={e => setForm(f => ({ ...f, goods: f.goods.map(x => x.id === g.id ? { ...x, name: e.target.value } : x) }))} />
+              <Input placeholder={t('label_name')} value={g.name} onChange={e => setForm(f => ({ ...f, goods: f.goods.map(x => x.id === g.id ? { ...x, name: e.target.value } : x) }))} />
             </Field>
           <Grid2>
-            <Field label="مقدار" required error={showError?.(`goods.${gi}.quantity`)} onTouch={() => markTouched?.(`goods.${gi}.quantity`)}>
+            <Field label={t('label_amount')} required error={showError?.(`goods.${gi}.quantity`)} onTouch={() => markTouched?.(`goods.${gi}.quantity`)}>
               <NumField placeholder="۰" value={String(g.quantity || '')} onChange={e => setForm(f => ({ ...f, goods: f.goods.map(x => x.id === g.id ? { ...x, quantity: Number(toEn(e.target.value)) || 0 } : x) }))} min={1} max={(() => { const cap = getSourceInfo(g)?.available; return cap !== undefined ? Math.max(cap, g.quantity || 0) : 1_000_000; })()} />
               {(() => {
                 const srcInfo = getSourceInfo(g);
@@ -1210,7 +1211,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               })()}
               {Number(g.quantity) > 0 && <FieldHint fieldPath="tra.deal.quantity" value={g.quantity} />}
             </Field>
-            <Field label="واحد" error={showError?.(`goods.${gi}.unit`)} onTouch={() => markTouched?.(`goods.${gi}.unit`)}>
+            <Field label={t('label_unit')} error={showError?.(`goods.${gi}.unit`)} onTouch={() => markTouched?.(`goods.${gi}.unit`)}>
               {(() => {
                 const units = getUOM(g.category)?.units || getUOM('other')?.units || [];
                 if (units.length === 1) {
@@ -1230,7 +1231,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </div>
       ))}
 
-      <button type="button" onClick={() => setForm(f => ({ ...f, goods: [...f.goods, { id: crypto.randomUUID(), name: 'جوجه یک‌روزه', quantity: 0, unit: 'pcs', category: 'chick', source: 'flock' }] }))} style={{ width: '100%', height: 40, padding: 0, boxSizing: 'border-box', background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 4 }}>+ {form.goods.length === 0 ? 'افزودن اولین کالا' : 'افزودن کالای دیگر'}</button>
+      <button type="button" onClick={() => setForm(f => ({ ...f, goods: [...f.goods, { id: crypto.randomUUID(), name: t('chick'), quantity: 0, unit: 'pcs', category: 'chick', source: 'flock' }] }))} style={{ width: '100%', height: 40, padding: 0, boxSizing: 'border-box', background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 4 }}>+ {form.goods.length === 0 ? 'افزودن اولین کالا' : 'افزودن کالای دیگر'}</button>
 
       {/* تحویل‌ها */}
       {form.goods.length > 0 && (
@@ -1255,7 +1256,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 <button type="button" onClick={() => setForm(f => ({ ...f, deliveries: f.deliveries.filter(x => x.id !== dv.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
               </div>
               <Grid2>
-                <Field label="تاریخ" required error={showError?.(`deliveries.${di}.date`)} onTouch={() => markTouched?.(`deliveries.${di}.date`)}>
+                <Field label={t('label_date')} required error={showError?.(`deliveries.${di}.date`)} onTouch={() => markTouched?.(`deliveries.${di}.date`)}>
                   <DatePicker value={dv.date} onChange={v => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, date: v } : x) }))} autoToday />
                 </Field>
                 <Field label="ساعت" hint="برای تمایز چند تحویل هم‌روز" error={showError?.(`deliveries.${di}.time`)} onTouch={() => markTouched?.(`deliveries.${di}.time`)}>
@@ -1263,7 +1264,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 </Field>
               </Grid2>
               <Grid2>
-                <Field label="نوع" required error={showError?.(`deliveries.${di}.type`)} onTouch={() => markTouched?.(`deliveries.${di}.type`)}>
+                <Field label={t('label_type')} required error={showError?.(`deliveries.${di}.type`)} onTouch={() => markTouched?.(`deliveries.${di}.type`)}>
                   <Select value={dv.type} onChange={e => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, type: e.target.value as any } : x) }))}>
                     <option value="out">📤 تحویل</option>
                     <option value="return">↩️ برگشت</option>
@@ -1274,14 +1275,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 <Field label="کالا" required error={showError?.(`deliveries.${di}.goodId`)} onTouch={() => markTouched?.(`deliveries.${di}.goodId`)}>
                   <SmartSelect
                     value={dv.goodId}
-                    placeholder="— انتخاب —"
+                    placeholder={t('label_select_placeholder')}
                     modalTitle="انتخاب کالا"
                     options={form.goods.map(g => ({ value: g.id, label: g.name || '—' }))}
                     onChange={val => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, goodId: val } : x) }))}
                   />
                 </Field>
               </Grid2>
-              <Field label="مقدار" required error={showError?.(`deliveries.${di}.quantity`)} onTouch={() => markTouched?.(`deliveries.${di}.quantity`)}>
+              <Field label={t('label_amount')} required error={showError?.(`deliveries.${di}.quantity`)} onTouch={() => markTouched?.(`deliveries.${di}.quantity`)}>
                 <NumField placeholder="۰" value={String(dv.quantity || '')} onChange={e => {
                   const raw = Number(toEn(e.target.value)) || 0;
                   const good = form.goods.find(x => x.id === dv.goodId);
@@ -1359,17 +1360,17 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             return (
               <div key={s.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>فروش {fmt.count(si + 1)} — {fmt.money(total)}</span>
+                  <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>{t('sale')} {fmt.count(si + 1)} — {fmt.money(total)}</span>
                   <button type="button" onClick={() => setForm(f => ({ ...f, sales: f.sales.filter(x => x.id !== s.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
                 </div>
                 <Grid2>
-                  <Field label="تاریخ" required error={showError?.(`sales.${si}.date`)} onTouch={() => markTouched?.(`sales.${si}.date`)}>
+                  <Field label={t('label_date')} required error={showError?.(`sales.${si}.date`)} onTouch={() => markTouched?.(`sales.${si}.date`)}>
                     <DatePicker value={s.date} onChange={v => setForm(f => ({ ...f, sales: f.sales.map(x => x.id === s.id ? { ...x, date: v } : x) }))} autoToday />
                   </Field>
                   <Field label="کالا" required error={showError?.(`sales.${si}.goodId`)} onTouch={() => markTouched?.(`sales.${si}.goodId`)}>
                     <SmartSelect
                       value={s.goodId}
-                      placeholder="— انتخاب —"
+                      placeholder={t('label_select_placeholder')}
                       modalTitle="انتخاب کالا"
                       options={form.goods.map(g => ({ value: g.id, label: g.name || '—' }))}
                       onChange={val => setForm(f => ({ ...f, sales: f.sales.map(x => x.id === s.id ? { ...x, goodId: val } : x) }))}
@@ -1377,7 +1378,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                   </Field>
                 </Grid2>
                 <Grid2>
-                  <Field label="مقدار" required error={showError?.(`sales.${si}.quantity`)} onTouch={() => markTouched?.(`sales.${si}.quantity`)}>
+                  <Field label={t('label_amount')} required error={showError?.(`sales.${si}.quantity`)} onTouch={() => markTouched?.(`sales.${si}.quantity`)}>
                     <NumField placeholder="۰" value={String(s.quantity || '')} onChange={e => {
                       const raw = Number(toEn(e.target.value)) || 0;
                       const cap = computeSaleCap(s.goodId, form.deliveries, form.sales, s.id);
@@ -1395,7 +1396,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     {Number(s.quantity) > 0 && <FieldHint fieldPath="tra.deal.quantity" value={s.quantity} />}
                   </Field>
                   <Field label="قیمت هر واحد" required error={showError?.(`sales.${si}.unitPrice`)} onTouch={() => markTouched?.(`sales.${si}.unitPrice`)}>
-                    <NumField placeholder="۰" value={String(s.unitPrice || '')} onChange={e => setForm(f => ({ ...f, sales: f.sales.map(x => x.id === s.id ? { ...x, unitPrice: Number(toEn(e.target.value)) || 0 } : x) }))} unit="تومان" min={0} max={1_000_000_000_000} />
+                    <NumField placeholder="۰" value={String(s.unitPrice || '')} onChange={e => setForm(f => ({ ...f, sales: f.sales.map(x => x.id === s.id ? { ...x, unitPrice: Number(toEn(e.target.value)) || 0 } : x) }))} unit={t('unit_toman')} min={0} max={1_000_000_000_000} />
                     {Number(s.unitPrice) > 0 && <FieldHint fieldPath="tra.deal.unitPrice" value={s.unitPrice} />}
                   </Field>
                 </Grid2>
@@ -1434,10 +1435,10 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <button type="button" onClick={() => setForm(f => ({ ...f, payments: f.payments.filter(x => x.id !== p.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
           </div>
           <Grid2>
-            <Field label="تاریخ" required error={showError?.(`payments.${pi}.date`)} onTouch={() => markTouched?.(`payments.${pi}.date`)}>
+            <Field label={t('label_date')} required error={showError?.(`payments.${pi}.date`)} onTouch={() => markTouched?.(`payments.${pi}.date`)}>
               <DatePicker value={p.date} onChange={v => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, date: v } : x) }))} autoToday />
             </Field>
-            <Field label="مبلغ" required error={showError?.(`payments.${pi}.amount`)} onTouch={() => markTouched?.(`payments.${pi}.amount`)}>
+            <Field label={t('amount_money')} required error={showError?.(`payments.${pi}.amount`)} onTouch={() => markTouched?.(`payments.${pi}.amount`)}>
               <MoneyField showWords={false} placeholder="۰" value={p.amount > 0 ? fmt.raw.digits(String(p.amount), fmt.units.numberFormat) : ''} onChange={e => { 
                 const raw = parseFloat(toEn(e.target.value).replace('٫', '.')) || 0; 
                 const cap = computePaymentCap(calc.myShare, form.payments, p.id);
@@ -1490,11 +1491,11 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 {p.method === 'check' && (
                   <>
                     <Grid2>
-                      <Field label="شماره چک" required error={showError?.(`payments.${pi}.checkNo`)} onTouch={() => markTouched?.(`payments.${pi}.checkNo`)}>
+                      <Field label={t('check_number')} required error={showError?.(`payments.${pi}.checkNo`)} onTouch={() => markTouched?.(`payments.${pi}.checkNo`)}>
                         <Input value={p.checkNo || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, checkNo: e.target.value } : x) }))} placeholder="شماره" />
                       </Field>
-                      <Field label="بانک">
-                        <Input value={p.bank || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, bank: e.target.value } : x) }))} placeholder="بانک" />
+                      <Field label={t('bank')}>
+                        <Input value={p.bank || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, bank: e.target.value } : x) }))} placeholder={t('bank')} />
                       </Field>
                     </Grid2>
                     <Field label="سرسید چک">
@@ -1502,8 +1503,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     </Field>
                   </>
                 )}
-                <Field label="توضیحات">
-                  <Input value={p.notes || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, notes: e.target.value } : x) }))} placeholder="توضیحات" />
+                <Field label={t('label_description')}>
+                  <Input value={p.notes || ''} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, notes: e.target.value } : x) }))} placeholder={t('label_description')} />
                 </Field>
         </div>
       ))}
@@ -1554,7 +1555,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                       <span style={{ fontWeight: 600, fontSize: 'var(--fs-sm)', color: 'var(--text)', flexShrink: 0, maxWidth: '40%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{pg.name}</span>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flex: 1 }}>
                         <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>تحویل {fmt.count(pg.delivered)}</span>
-                        <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>فروش {fmt.count(pg.sold)}</span>
+                        <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>{t('sale')} {fmt.count(pg.sold)}</span>
                         <span style={{ fontWeight: 700, fontSize: 'var(--fs-xs)', color: pg.inHand < 0 ? 'var(--danger)' : 'var(--accent)' }}>مانده {fmt.count(pg.inHand)}</span>
                       </div>
                     </div>
@@ -1594,8 +1595,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </div>
       )}
 
-      <Field label="یادداشت" error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
-            <Textarea placeholder="توضیحات" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+      <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
+            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
           </Field>
 
         {err && <ErrorBox>{err}</ErrorBox>}

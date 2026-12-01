@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ReminderModal.tsx — ثبت یادآوری برای فاکتور
@@ -23,18 +24,18 @@ import type { Invoice } from '../types';
 import { computeDealBalance, dealDaysUntilDue } from '../calc';
 
 const CAT_LABEL: Record<string, string> = {
-  chick: 'جوجه یک‌روزه',
-  adult: 'پرنده بالغ',
-  egg: 'تخم',
-  fertile_egg: 'تخم نطفه‌دار',
-  broken: 'تخم شکسته',
+  chick: t('chick'),
+  adult: t('adult_bird'),
+  egg: t('egg'),
+  fertile_egg: t('fertile_egg'),
+  broken: t('broken_egg'),
   feed: 'دان',
   medicine: 'دارو',
-  vaccine: 'واکسن',
-  herbal: 'داروی گیاهی',
-  equipment: 'تجهیزات',
-  manure: 'کود',
-  other: 'سایر',
+  vaccine: t('vaccine'),
+  herbal: t('herbal'),
+  equipment: t('equipment'),
+  manure: t('manure'),
+  other: t('label_other'),
 };
 
 function getFarmName(state: unknown): string {
@@ -219,14 +220,14 @@ ${farmName} 🐔`;
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleSave}>ثبت یادآوری</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       {/* Context box */}
       <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 3 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800 }}>{salutation} {party?.name || '—'}</div>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>📦 {itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} تومان</strong></div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>📦 {itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} {t('unit_toman')}</strong></div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="calendar" size={13} /> {daysPhrase}</div>
       </div>
 
@@ -239,7 +240,7 @@ ${farmName} 🐔`;
           </button>
         ))}
         <button type="button" onClick={() => setChannel('')} style={{ ...chipStyle(isCustomChannel), flex: '1 1 auto', padding: '6px 8px', fontSize: 'var(--fs-sm)', minWidth: '70px', whiteSpace: 'nowrap' }}>
-          سایر
+          {t('label_other')}
         </button>
       </div>
       {isCustomChannel && (
@@ -257,7 +258,7 @@ ${farmName} 🐔`;
         <Textarea placeholder="متن" value={message} onChange={e => setMessage(e.target.value)} rows={isMessageExpanded ? 8 : 4} maxHeight={isMessageExpanded ? 240 : 120} />
         <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: 4 }}>
           <button type="button" onClick={() => setIsMessageExpanded(v => !v)} style={{ background: 'transparent', border: 'none', color: 'var(--muted)', fontSize: 'var(--fs-xs)', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'underline', textUnderlineOffset: 2, padding: 0 }}>
-            {isMessageExpanded ? 'بستن' : 'باز کردن'}
+            {isMessageExpanded ? t('action_close') : 'باز کردن'}
           </button>
       </div>
 
@@ -285,7 +286,7 @@ ${farmName} 🐔`;
             value={fmt.code(intervalDaysStr)}
             onChange={e => handleDaysChange(e.target.value)}
             placeholder="دستی"
-            unit="روز"
+            unit={t('unit_day')}
             inputMode="tel"
             style={{ textAlign: 'center' }}
           />
@@ -317,7 +318,7 @@ ${farmName} 🐔`;
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>یادداشت داخلی (اختیاری)</span>
       </div>
       <div>
-        <Input value={note} onChange={e => setNote(e.target.value)} placeholder="توضیحات" />
+        <Input value={note} onChange={e => setNote(e.target.value)} placeholder={t('label_description')} />
       </div>
     </Modal>
   );

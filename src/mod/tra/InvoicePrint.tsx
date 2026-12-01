@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * InvoicePrint.tsx — بخش tra
  */
@@ -29,8 +30,8 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
 
   const catLabel = (() => {
     const list = isSale
-      ? [['chick','جوجه'],['egg','تخم خوراکی'],['fertile_egg','تخم نطفه‌دار'],['adult','پرنده بالغ'],['manure','کود'],['feed','دان'],['equipment','وسایل'],['broken','تخم شکسته'],['other','سایر']]
-      : [['egg','تخم نطفه‌دار'],['chick','جوجه یک‌روزه'],['adult','پرنده بالغ'],['feed','دان'],['medicine','دارو'],['equipment','تجهیزات'],['other','سایر']];
+      ? [['chick','جوجه'],['egg',t('table_egg')],['fertile_egg',t('fertile_egg')],['adult',t('adult_bird')],['manure',t('manure')],['feed','دان'],['equipment','وسایل'],['broken',t('broken_egg')],['other',t('label_other')]]
+      : [['egg',t('fertile_egg')],['chick',t('chick')],['adult',t('adult_bird')],['feed','دان'],['medicine','دارو'],['equipment',t('equipment')],['other',t('label_other')]];
     return (list.find(x => x[0] === invoice.category) || ['', invoice.category])[1];
   })();
 
@@ -38,7 +39,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
     const farmName = settings.farm.name || 'مرغداری';
     const farmAddr = settings.farm.address || '';
     const farmPhone = settings.farm.phone || '';
-    const bankInfo = settings.bank.bankName ? 'بانک ' + settings.bank.bankName : '';
+    const bankInfo = settings.bank.bankName ? t('bank') + settings.bank.bankName : '';
 
     const itemsRows = invoice.items.map(it => (
       '<tr>' +
@@ -144,8 +145,8 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
       ${invoice.notes ? '<div style="margin-top: 10px; padding: 8px 10px; background: #f8fafc; border-radius: 6px; font-size: 11px; line-height: 36.8;"><b>یادداشت:</b> ' + invoice.notes + '</div>' : ''}
 
       <div class="signature">
-        <div class="sig-box">مهر و امضای ${isSale ? 'فروشنده' : 'خریدار'}</div>
-        <div class="sig-box">مهر و امضای ${isSale ? 'خریدار' : 'فروشنده'}</div>
+        <div class="sig-box">مهر و امضای ${isSale ? t('seller') : t('buyer')}</div>
+        <div class="sig-box">مهر و امضای ${isSale ? t('buyer') : t('seller')}</div>
       </div>
 
       <div class="footer">
@@ -186,7 +187,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
           <div style={{ flex: 1, fontSize: 'var(--fs-lg)', fontWeight: 700 }}>
             پیش‌نمایش {title}
           </div>
-          <button aria-label="حذف"
+          <button aria-label={t('action_delete')}
             onClick={onClose}
             style={{
               width: 32, height: 32, borderRadius: 'var(--r-md)',
@@ -225,7 +226,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
               <thead>
                 <tr style={{ background: '#f1f5f9' }}>
                   <th style={{ padding: 4, border: '1px solid #cbd5e1', textAlign: 'right' }}>شرح</th>
-                  <th style={{ padding: 4, border: '1px solid #cbd5e1', textAlign: 'right' }}>تعداد</th>
+                  <th style={{ padding: 4, border: '1px solid #cbd5e1', textAlign: 'right' }}>{t('unit_count')}</th>
                   <th style={{ padding: 4, border: '1px solid #cbd5e1', textAlign: 'right' }}>جمع</th>
                 </tr>
               </thead>
@@ -242,7 +243,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, padding: 'var(--pad-normal)', background: '#f1f5f9', borderRadius: 6, fontSize: 'var(--fs-xs)', fontWeight: 700 }}>
               <span>قیمت نهایی:</span>
-              <span>{getGlobalFormat().money(invoice.total, { withUnit: false })} تومان</span>
+              <span>{getGlobalFormat().money(invoice.total, { withUnit: false })} {t('unit_toman')}</span>
             </div>
 
             <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', marginTop: 10 }}>
@@ -275,7 +276,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
               fontFamily: 'inherit', fontSize: 'var(--fs-base)', fontWeight: 600,
               cursor: 'pointer'
             }}
-          >لغو</button>
+          >{t('action_cancel')}</button>
         </div>
       </div>
     </div>

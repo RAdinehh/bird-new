@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * DeferModal — تعویق سرسید (فاکتور/معامله)
  * استاندارد: Zod + useFormErrors (الگوی Reward Early, Punish Late)
@@ -38,7 +39,7 @@ export default function DeferModal({ deferModal, onClose, deferDate, setDeferDat
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleConfirm}>تأیید</Btn>
-          <Btn onClick={() => onClose()}>لغو</Btn>
+          <Btn onClick={() => onClose()}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >

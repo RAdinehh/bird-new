@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
@@ -71,7 +72,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
   const handleRestore = (id: string) => {
     const ok = restoreDealFromBin(id);
     if (ok) {
-      toastMsg.restored('معامله');
+      toastMsg.restored(t('trade'));
       try { logAction('restore', 'tra', 'بازیابی معامله از سبد: ' + id); } catch { /* silent */ }
       setEntries(prev => prev.filter(e => e.item.deal.id !== id));
       onClose();
@@ -142,7 +143,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ color: 'var(--text)', fontWeight: 700, fontSize: 'var(--fs-sm)' }}>
-                      {fmt.money(deal.value || 0, { withUnit: false })} تومان
+                      {fmt.money(deal.value || 0, { withUnit: false })} {t('unit_toman')}
                     </span>
                     <Tag style={{ background: badgeBg, color: badgeColor }}>{fmt.day(days)} روز مونده</Tag>
                   </div>

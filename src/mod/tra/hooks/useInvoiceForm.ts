@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useInvoiceForm — state و منطق فرم فاکتور
  */
@@ -526,7 +527,7 @@ export function useInvoiceForm(params: {
 
         const ok = await showConfirmAsync('⚠️ گله تکراری', msg, {
           confirmText: 'ادامه بده',
-          cancelText: 'لغو',
+          cancelText: t('action_cancel'),
         });
         if (!ok) {
           return;
@@ -713,7 +714,7 @@ export function useInvoiceForm(params: {
           const _ok = await showConfirmAsync(
             'عبور از سقف اعتبار',
             `بدهی این طرف پس از این فاکتور ${getGlobalFormat().money(_newDebt, { withUnit: false })} تومان می‌شود که ${getGlobalFormat().money(_over, { withUnit: false })} تومان از سقف اعتبار (${getGlobalFormat().money(_limit, { withUnit: false })} تومان) بیشتر است. ادامه می‌دهید؟`,
-            { confirmText: 'ادامه', cancelText: 'لغو' }
+            { confirmText: 'ادامه', cancelText: t('action_cancel') }
           );
           if (!_ok) return;
         }

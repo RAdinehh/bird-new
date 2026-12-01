@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * UpcomingDealsSection.tsx — معاملات با سرسید نزدیک
  * الگوی آینه‌ای از UpcomingDueSection (بدون onDefer چون deals Defer ندارند)
@@ -74,7 +75,7 @@ export default function UpcomingDealsSection({ deals, contacts, showUpcoming, on
                     </div>
                   </div>
                   <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: `var(--${tone})`, flexShrink: 0 }}>
-                    {fmt.money(Math.abs(bal), { withUnit: false })} تومان
+                    {fmt.money(Math.abs(bal), { withUnit: false })} {t('unit_toman')}
                   </div>
                   {onDefer && (
                     <button

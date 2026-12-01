@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * ApplyAdvanceModal.tsx — تخصیص پیش‌پرداخت به فاکتور موجود
  * الگو: FIFO (قدیمی‌ترین اول) | استاندارد: SAP FI-AR credit memo
@@ -97,14 +98,14 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
           <Btn variant="primary" onClick={() => void handleSave()} disabled={totalAllocated <= 0}>
             تخصیص {fmt.money(totalAllocated)}
           </Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
       <div style={{ padding: 12, background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', marginBottom: 12 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>{party?.name || '—'}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 4 }}>
-          فاکتور {invoice.number} — باقی‌مانده: {fmt.money(rem)}
+          {t('invoice')} {invoice.number} — باقی‌مانده: {fmt.money(rem)}
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginTop: 4, fontWeight: 600 }}>
           🪙 پیش‌پرداخت موجود: {fmt.money(unapplied)}
@@ -118,7 +119,7 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
         value={fmt.code(amountStr)}
         onChange={e => setAmountStr(toEn(e.target.value.replace(/[^0-9۰-۹]/g, '')))}
         inputMode="tel"
-        unit="تومان"
+        unit={t('unit_toman')}
       />
 
       {advanceAllocs.length > 0 && (

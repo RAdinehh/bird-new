@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * SettlementDetailModal.tsx — نمایش جزئیات تسویه دوره‌ای
  * الگو: FlockHistoryModal (modal با KPI + جزئیات + BtnRow اکشن‌ها)
@@ -174,7 +175,7 @@ export default function SettlementDetailModal({
       )}
 
       <BtnRow>
-        <Btn variant="primary" onClick={onClose}>بستن</Btn>
+        <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>
       </BtnRow>
     </Modal>
   );

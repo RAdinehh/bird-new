@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { toFa } from '../../../shr/utils/fa';
 
@@ -25,10 +26,10 @@ export default function SummaryBox({ kind, totalInvoiced, totalOpen, settledAmou
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
           <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: accent }}>{accentLabel}</span>
-          <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 400 }}>({fmt.count(openCount)} {isDeal ? 'قرارداد' : 'فاکتور'})</span>
+          <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 400 }}>({fmt.count(openCount)} {isDeal ? 'قرارداد' : t('invoice')})</span>
         </div>
         <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, color: accent, fontVariantNumeric: 'tabular-nums', display: 'flex', alignItems: 'baseline', gap: 4 }}>
-          {fmt.money(totalInvoiced, { withUnit: false })} <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>تومان</span>
+          {fmt.money(totalInvoiced, { withUnit: false })} <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>{t('unit_toman')}</span>
         </span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, alignItems: 'center', borderTop: '1px solid rgba(148, 163, 184, 0.4)', paddingTop: 8 }}>

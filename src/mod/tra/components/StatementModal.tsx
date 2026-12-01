@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 /**
  * StatementModal.tsx — صورت‌حساب طرف حساب
@@ -52,9 +53,9 @@ const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }
 
 const CHECK_INFO: Record<CheckStatus, { label: string; bg: string; color: string }> = {
   pending: { label: 'در انتظار', bg: 'var(--warn-soft)', color: 'var(--warn)' },
-  in_transit: { label: 'در جریان', bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)' },
+  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)' },
   cleared: { label: 'پاس شده', bg: 'var(--accent-soft)', color: 'var(--accent)' },
-  bounced: { label: 'برگشتی', bg: 'var(--danger-soft)', color: 'var(--danger)' },
+  bounced: { label: t('check_bounced'), bg: 'var(--danger-soft)', color: 'var(--danger)' },
 };
 
 export default function StatementModal({ open, onClose, kind }: Props) {
@@ -260,7 +261,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
     const rows = lines.map((l, index) => {
       const isDebit = l.debit > 0;
       const isOutP = isDebit && (l.kind === 'payment_cash' || l.kind === 'payment_card' || l.kind === 'payment_check');
-      const info = isOutP ? { label: 'پرداخت' } : KIND_INFO[l.kind];
+      const info = isOutP ? { label: t('payment') } : KIND_INFO[l.kind];
       
       const metaParts = [info.label];
       if (l.docNumber && !isOutP) metaParts.push(l.docNumber);
@@ -430,7 +431,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
       footer={
         <ModalFooter actions={[
           { label: 'چاپ / PDF', role: 'primary', onClick: handlePrint, disabled: !partyId || lines.length === 0 },
-          { label: 'بستن', role: 'secondary', onClick: onClose },
+          { label: t('action_close'), role: 'secondary', onClick: onClose },
         ]} />
       }
     >
@@ -438,7 +439,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
         <Field label="طرف حساب" required>
           <SmartSelect
             value={partyId}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب طرف حساب"
             options={parties.map(c => {
               const rolesStr = (c.roles || []).map((r: any) => ROLE_LABEL[r as keyof typeof ROLE_LABEL] || r).join('، ');
@@ -508,7 +509,7 @@ export default function StatementModal({ open, onClose, kind }: Props) {
                 <div style={{ padding: '0 16px 8px' }}>
                   {day.lines.map((l, i) => {
                     const isPaymentOut = l.debit > 0 && (l.kind === 'payment_cash' || l.kind === 'payment_card' || l.kind === 'payment_check');
-                    const info = isPaymentOut ? { icon: 'cash', label: 'پرداخت', color: 'var(--danger)' } : KIND_INFO[l.kind];
+                    const info = isPaymentOut ? { icon: 'cash', label: t('payment'), color: 'var(--danger)' } : KIND_INFO[l.kind];
                     const checkInfo = l.checkStatus ? CHECK_INFO[l.checkStatus] : null;
                     const isDebit = l.debit > 0;
                     const amount = isDebit ? l.debit : l.credit;

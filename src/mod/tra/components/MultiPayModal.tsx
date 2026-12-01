@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MultiPayModal.tsx — پرداخت گروهی به چند فاکتور
@@ -209,7 +210,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleConfirm}>ثبت پرداخت</Btn>
-          <Btn onClick={() => { reset(); onClose(); }}>لغو</Btn>
+          <Btn onClick={() => { reset(); onClose(); }}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -230,11 +231,11 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
             options={contacts
               .filter(c => kind === 'sale' ? c.roles?.includes('customer') : c.roles?.includes('supplier'))
               .map(c => ({ value: c.id, label: c.name, subtitle: c.phone || undefined, icon: 'contact_user' }))}
-            placeholder="— انتخاب —"
+            placeholder={t('label_select_placeholder')}
             modalTitle="انتخاب طرف حساب"
           />
         </Field>
-        <Field label="تاریخ" required>
+        <Field label={t('label_date')} required>
           <DatePicker value={date} onChange={setDate} autoToday />
         </Field>
       </Grid2>
@@ -259,7 +260,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
       {method === 'check' && (
         <>
           <Grid2>
-            <Field label="شماره چک" required>
+            <Field label={t('check_number')} required>
               <input
                 value={checkNo}
                 onChange={e => setCheckNo(e.target.value)}
@@ -273,11 +274,11 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                 dir="ltr"
               />
             </Field>
-            <Field label="بانک">
+            <Field label={t('bank')}>
               <input
                 value={bank}
                 onChange={e => setBank(e.target.value)}
-                placeholder="بانک"
+                placeholder={t('bank')}
                 style={{
                   width: '100%', padding: '10px 12px',
                   background: 'var(--input-bg)', border: '1px solid var(--border)',
@@ -293,11 +294,11 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </>
       )}
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <input
           value={notes}
           onChange={e => setNotes(e.target.value)}
-          placeholder="توضیحات"
+          placeholder={t('label_description')}
           style={{
             width: '100%', padding: '10px 12px',
             background: 'var(--input-bg)', border: '1px solid var(--border)',
@@ -325,7 +326,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                     type="button"
                     onClick={() => setSelectedIds(new Set(unpaid.map(i => i.id)))}
                     style={{ padding: '4px 8px', fontSize: 'var(--fs-xs)', background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', cursor: 'pointer', color: 'var(--text)', fontFamily: 'inherit' }}
-                  >همه</button>
+                  >{t('label_all')}</button>
                   <button
                     type="button"
                     onClick={() => setSelectedIds(new Set())}
@@ -360,10 +361,10 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                   >
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                        فاکتور {inv.number || inv.id.slice(0, 8)}
+                        {t('invoice')} {inv.number || inv.id.slice(0, 8)}
                       </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                        <OptionIcon icon="calendar" size={13} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} تومان
+                        <OptionIcon icon="calendar" size={13} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} {t('unit_toman')}
                       </div>
                     </div>
                     {isSelected && manualMode && (
@@ -383,7 +384,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                     )}
                     {isSelected && !manualMode && alloc > 0 && (
                       <div style={{ fontWeight: 700, color: 'var(--accent)', fontSize: 'var(--fs-sm)' }}>
-                        {fmt.money(alloc, { withUnit: false })} تومان
+                        {fmt.money(alloc, { withUnit: false })} {t('unit_toman')}
                       </div>
                     )}
                   </div>
@@ -401,9 +402,9 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
               fontSize: 'var(--fs-sm)',
               display: 'flex', justifyContent: 'space-between',
             }}>
-              <span>توزیع‌شده: <b>{fmt.money(totalAllocated, { withUnit: false })} تومان</b></span>
+              <span>توزیع‌شده: <b>{fmt.money(totalAllocated, { withUnit: false })} {t('unit_toman')}</b></span>
               {leftover > 0.5 && (
-                <span style={{ color: 'var(--warn)' }}>پیش‌پرداخت: <b>{fmt.money(leftover, { withUnit: false })} تومان</b></span>
+                <span style={{ color: 'var(--warn)' }}>پیش‌پرداخت: <b>{fmt.money(leftover, { withUnit: false })} {t('unit_toman')}</b></span>
               )}
               {leftover <= 0.5 && leftover > -0.5 && (
                 <span style={{ color: 'var(--accent)' }}>✅ کامل توزیع شد</span>

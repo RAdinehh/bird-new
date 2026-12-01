@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * DealPayModal.tsx v2 — ثبت پرداخت/دریافت برای یک معامله
  * استاندارد Odoo/SAP: quick amounts + partial hint + check details
@@ -141,10 +142,10 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
       </div>
 
       <Grid2>
-        <Field label="تاریخ" required error={showError('date')} onTouch={() => markTouched('date')}>
+        <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={date} onChange={setDate} />
         </Field>
-        <Field label="مبلغ" required error={showError('amount')} onTouch={() => markTouched('amount')}>
+        <Field label={t('amount_money')} required error={showError('amount')} onTouch={() => markTouched('amount')}>
           <MoneyField value={amount} onChange={(e) => setAmount(e.target.value)} />
         </Field>
       </Grid2>
@@ -210,7 +211,7 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
       {method === 'check' && (
         <>
           <Grid2>
-            <Field label="شماره چک" required error={showError('checkNo')} onTouch={() => markTouched('checkNo')}>
+            <Field label={t('check_number')} required error={showError('checkNo')} onTouch={() => markTouched('checkNo')}>
               <input
                 value={checkNo}
                 onChange={e => setCheckNo(e.target.value)}
@@ -227,11 +228,11 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
                 }}
               />
             </Field>
-            <Field label="بانک">
+            <Field label={t('bank')}>
               <input
                 value={bank}
                 onChange={e => setBank(e.target.value)}
-                placeholder="بانک"
+                placeholder={t('bank')}
                 style={{
                   width: '100%',
                   padding: 'var(--pad-normal)',
@@ -251,8 +252,8 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
         </>
       )}
 
-      <Field label="توضیحات">
-        <Textarea placeholder="توضیحات" value={notes} onChange={e => setNotes(e.target.value)} />
+      <Field label={t('label_description')}>
+        <Textarea placeholder={t('label_description')} value={notes} onChange={e => setNotes(e.target.value)} />
       </Field>
 
       <BtnRow>

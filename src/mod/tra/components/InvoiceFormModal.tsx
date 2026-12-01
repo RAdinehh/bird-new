@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { FIELD_META } from '../../../shr/constants/fieldMeta';
 import { scrollToFocusId } from '../../../shr/utils/scrollToFocusId';
@@ -70,7 +71,7 @@ const getDescriptionPlaceholder = (cat: string): string => {
   }
 };
 
-const getPricePlaceholder = (_cat: string): string => 'مبلغ';
+const getPricePlaceholder = (_cat: string): string => t('amount_money');
 
 const getUnitForCategory = (cat: string): string => {
   switch (cat) {
@@ -194,7 +195,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
           )}
           <BtnRow>
             <Btn variant="primary" onClick={save}>ذخیره فاکتور</Btn>
-            <Btn onClick={() => setOpen(false)}>لغو</Btn>
+            <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
           </BtnRow>
         </div>
       }
@@ -208,7 +209,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
         <Field label={form.relatedSettlementId ? '🔒 تاریخ فاکتور' : 'تاریخ فاکتور'} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={form.date} onChange={v => setForm(f => ({ ...f, date: v}))} disabled={!!form.relatedSettlementId} autoToday />
         </Field>
-        <Field label={form.relatedSettlementId ? '🔒 دسته' : 'دسته'} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} required error={showError('category')} onTouch={() => markTouched('category')}>
+        <Field label={form.relatedSettlementId ? '🔒 دسته' : t('label_category')} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} required error={showError('category')} onTouch={() => markTouched('category')}>
           <SmartSelect
             value={form.category}
             disabled={!!form.relatedSettlementId}
@@ -244,7 +245,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             modalTitle="انتخاب نوع سفارش"
             options={[
               { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'purchase' : 'invoice' },
-              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : 'پیش‌فروش', icon: 'calendar' }] : []),
+              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : t('presale'), icon: 'calendar' }] : []),
             ]}
             onChange={v => setForm(f => ({ ...f, isPreorder: v === 'preorder' }))}
           />
@@ -254,7 +255,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
           return (
             <Field 
               label={isPurchase 
-                ? (isPartyLocked ? '🔒 فروشنده' : 'فروشنده') 
+                ? (isPartyLocked ? '🔒 فروشنده' : t('seller')) 
                 : (isPartyLocked ? '🔒 مشتری' : 'مشتری')} 
               hint={isPartyLocked ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} 
               required error={showError('partyId')} onTouch={() => markTouched('partyId')}
@@ -357,11 +358,11 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}>
-                    {it.description || (cat === 'chick' ? 'جوجه یک‌روزه' : cat === 'egg' || cat === 'fertile_egg' ? 'تخم نطفه‌دار' : 'قلم جدید')}
+                    {it.description || (cat === 'chick' ? t('chick') : cat === 'egg' || cat === 'fertile_egg' ? t('fertile_egg') : 'قلم جدید')}
                   </span>
                   <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>
                     {it.quantity > 0 || it.unitPrice > 0
-                      ? `${fmt.num(it.quantity)} ${(UNIT_LABEL as any)[it.unit || 'pcs'] || 'عدد'} × ${fmt.money(it.unitPrice || 0, { withUnit: false })} تومان`
+                      ? `${fmt.num(it.quantity)} ${(UNIT_LABEL as any)[it.unit || 'pcs'] || t('unit_pcs')} × ${fmt.money(it.unitPrice || 0, { withUnit: false })} تومان`
                       : ''}
                   </span>
                 </div>
@@ -413,8 +414,8 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           itemIndex={idx}
                           quantityField={
                             cat === 'chick' && (UOM_CATEGORIES[cat] || UOM_CATEGORIES.other).units.length === 1 ? (
-                              <Field label="تعداد" required error={showError(`items.${idx}.quantity`)} onTouch={() => markTouched(`items.${idx}.quantity`)}>
-                                <NumField placeholder="تعداد" unit="پرنده" value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
+                              <Field label={t('unit_count')} required error={showError(`items.${idx}.quantity`)} onTouch={() => markTouched(`items.${idx}.quantity`)}>
+                                <NumField placeholder={t('unit_count')} unit={t('bird')} value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
                                   let val = parseFloat(toEn(e.target.value).replace('٫','.')) || 0;
                                   const max = getQuantityMax(cat);
                                   if (max && val > max) val = max;
@@ -440,13 +441,13 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           const unitDef = uom.units.find((u: UOMUnit) => u.value === currentUnit);
                           const needsWeight = !!(unitDef && unitDef.factor === null);
                           const weightLabel = currentUnit === 'pack'
-                            ? `وزن/حجم هر بسته (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : 'گرم'})`
+                            ? `وزن/حجم هر بسته (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : t('unit_gram')})`
                             : currentUnit === 'vial'
                             ? `تعداد دوز هر ویال`
-                            : `مقدار هر واحد (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : uom.baseUnit === 'g' ? 'گرم' : uom.baseUnit === 'kg' ? 'کیلوگرم' : 'واحد'})`;
+                            : `مقدار هر واحد (${uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'kg' ? t('unit_kg') : t('label_unit')})`;
 
                           const currentUnitDef = uom.units.find((u: UOMUnit) => u.value === currentUnit);
-                          const currentUnitLabel = currentUnitDef?.label || 'واحد';
+                          const currentUnitLabel = currentUnitDef?.label || t('label_unit');
                           const factor = (currentUnitDef && currentUnitDef.factor !== null) ? currentUnitDef.factor : (it.unitWeight || 1);
                           const rawPriceUnit = String(it.priceUnit || currentUnit || '');
                           const effectivePriceUnit = uom.units.some((u: UOMUnit) => u.value === rawPriceUnit) ? rawPriceUnit : currentUnit;
@@ -458,19 +459,19 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           const priceUnitOptions = compatiblePriceUnits.length > 0 ? compatiblePriceUnits : uom.units;
                           const activePriceUnitDef = priceUnitOptions.find((u: UOMUnit) => u.value === effectivePriceUnit) || currentUnitDef;
                           const activePriceUnitLabel = cat === 'adult'
-                            ? (it.priceUnit === 'perKg' ? 'کیلوگرم' : 'پرنده')
-                            : (cat === 'chick' ? 'پرنده' : (activePriceUnitDef?.label || currentUnitLabel));
+                            ? (it.priceUnit === 'perKg' ? t('unit_kg') : t('bird'))
+                            : (cat === 'chick' ? t('bird') : (activePriceUnitDef?.label || currentUnitLabel));
                           const priceRatio = resolveItemPriceFactor(cat, currentUnit, it.unitWeight, effectivePriceUnit, it.liveWeight, it.quantity);
                           const baseQty = (it.quantity || 0) * factor;
                           const liveTotal = Math.round((it.quantity || 0) * priceRatio * (it.unitPrice || 0));
-                          const baseUnitLabel = uom.baseUnit === 'kg' ? 'کیلوگرم' : uom.baseUnit === 'g' ? 'گرم' : uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : 'واحد';
+                          const baseUnitLabel = uom.baseUnit === 'kg' ? t('unit_kg') : uom.baseUnit === 'g' ? t('unit_gram') : uom.baseUnit === 'ml' ? 'میلی‌لیتر' : uom.baseUnit === 'dose' ? 'دوز' : t('label_unit');
 
                           const showPriceUnit = !hidePriceUnit && priceUnitOptions.length > 1;
                           const showShipping = !otherCfg || otherCfg.showShipping;
                           const hasUnitSelect = !isFlatOther && uom.units.length > 1;
 
                           const unitField = hasUnitSelect ? (
-                            <Field label="واحد" error={showError(`items.${idx}.unit`)} onTouch={() => markTouched(`items.${idx}.unit`)}>
+                            <Field label={t('label_unit')} error={showError(`items.${idx}.unit`)} onTouch={() => markTouched(`items.${idx}.unit`)}>
                               <SmartSelect
                                 value={currentUnit}
                                 modalTitle="انتخاب واحد"
@@ -483,13 +484,13 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
 
                           const healthyField = (cat === 'chick' || cat === 'adult') && isPurchase ? (
                             <Field label="تعداد سالم" error={showError(`items.${idx}.healthyCount`)} onTouch={() => markTouched(`items.${idx}.healthyCount`)}>
-                              <NumField placeholder="سالم" unit="پرنده" value={it.healthyCount != null && it.healthyCount > 0 ? fmt.code(String(it.healthyCount)) : ''} onChange={e => { const v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || 0; const clamped = v > 0 ? Math.min(v, it.quantity || 0) : null; updateItem(it.id, { healthyCount: clamped }); }} min={0} />
+                              <NumField placeholder="سالم" unit={t('bird')} value={it.healthyCount != null && it.healthyCount > 0 ? fmt.code(String(it.healthyCount)) : ''} onChange={e => { const v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || 0; const clamped = v > 0 ? Math.min(v, it.quantity || 0) : null; updateItem(it.id, { healthyCount: clamped }); }} min={0} />
                             </Field>
                           ) : null;
 
                           const flatPriceField = (
-                            <Field label={otherCfg?.priceLabel || "مبلغ"} required error={showError(`items.${idx}.unitPrice`)} onTouch={() => markTouched(`items.${idx}.unitPrice`)}>
-                              <MoneyField placeholder="مبلغ" value={it.unitPrice > 0 ? fmt.code(String(it.unitPrice)) : ''} onChange={e => {
+                            <Field label={otherCfg?.priceLabel || t('amount_money')} required error={showError(`items.${idx}.unitPrice`)} onTouch={() => markTouched(`items.${idx}.unitPrice`)}>
+                              <MoneyField placeholder={t('amount_money')} value={it.unitPrice > 0 ? fmt.code(String(it.unitPrice)) : ''} onChange={e => {
                                 let val = parseFloat(toEn(e.target.value).replace('٫', '.')) || 0;
                                 if (maxPrice && val > maxPrice) val = maxPrice;
                                 if (val < 0) val = 0;
@@ -499,8 +500,8 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                           );
 
                           const qtyField = (
-                            <Field label={otherCfg?.qtyLabel || "تعداد"} required error={showError(`items.${idx}.quantity`)} onTouch={() => markTouched(`items.${idx}.quantity`)}>
-                              <NumField placeholder={otherCfg?.qtyLabel === 'مدت' ? 'مدت' : otherCfg?.qtyLabel === 'مقدار' ? 'مقدار' : 'تعداد'} value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
+                            <Field label={otherCfg?.qtyLabel || t('unit_count')} required error={showError(`items.${idx}.quantity`)} onTouch={() => markTouched(`items.${idx}.quantity`)}>
+                              <NumField placeholder={otherCfg?.qtyLabel === 'مدت' ? 'مدت' : otherCfg?.qtyLabel === t('label_amount') ? t('label_amount') : t('unit_count')} value={it.quantity > 0 ? fmt.code(String(it.quantity)) : ''} onChange={e => {
                                 let val = parseFloat(toEn(e.target.value).replace('٫', '.')) || 0;
                                 const max = getQuantityMax(cat);
                                 if (max && val > max) val = max;
@@ -590,7 +591,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                                       updateItem(it.id, patch);
                                     }} min={0} max={it.quantity || undefined} />
                                   </Field>
-                                  <Field label="نامشخص" hint={sf ? `موجود: ${fmt.int(maxU)}` : "جنسیت مخلوط"} error={showError(`items.${idx}.unknownCount`)} onTouch={() => markTouched(`items.${idx}.unknownCount`)}>
+                                  <Field label={t('status_unknown')} hint={sf ? `موجود: ${fmt.int(maxU)}` : "جنسیت مخلوط"} error={showError(`items.${idx}.unknownCount`)} onTouch={() => markTouched(`items.${idx}.unknownCount`)}>
                                     <NumField placeholder="۰" value={it.unknownCount != null && it.unknownCount > 0 ? fmt.code(String(it.unknownCount)) : ''} onChange={e => {
                                       let v = Math.round(parseFloat(toEn(e.target.value).replace('٫','.'))) || null;
                                       if (v !== null && v < 0) v = 0;
@@ -641,7 +642,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                                   {fmt.num(it.quantity)} {currentUnitLabel}
                                   {factor !== 1 && !currentUnitLabel.includes(baseUnitLabel) ? ` (${fmt.num(baseQty)} ${baseUnitLabel})` : ''}
                                 </span>
-                                <span>× {fmt.money(it.unitPrice, { withUnit: false })} تومان</span>
+                                <span>× {fmt.money(it.unitPrice, { withUnit: false })} {t('unit_toman')}</span>
                               </div>
                               <div style={{
                                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
@@ -649,7 +650,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                               }}>
                                 <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)' }}>جمع محاسبه‌شده:</span>
                                 <span style={{ fontSize: 'var(--fs-md)', fontWeight: 800, color: 'var(--accent)' }}>
-                                  {fmt.money(liveTotal, { withUnit: false })} تومان
+                                  {fmt.money(liveTotal, { withUnit: false })} {t('unit_toman')}
                                 </span>
                               </div>
                             </div>
@@ -839,9 +840,9 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       
 
       {/* ====== یادداشت ====== */}
-      <SectionTitle><span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📝</span> یادداشت</SectionTitle>
+      <SectionTitle><span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📝</span> {t('label_notes')}</SectionTitle>
       
-      <Textarea placeholder="توضیحات" rows={3} minRows={3} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value}))} />
+      <Textarea placeholder={t('label_description')} rows={3} minRows={3} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value}))} />
     </Modal>
   );
 }

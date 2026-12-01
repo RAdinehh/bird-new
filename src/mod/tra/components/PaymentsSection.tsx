@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 import { scrollToFocusId } from '../../../shr/utils/scrollToFocusId';
@@ -40,9 +41,9 @@ const PAYMENT_KIND_META: Record<string, { emoji: string; label: string }> = {
 };
 
 const PAYMENT_METHOD_META: Record<string, { emoji: string; label: string }> = {
-  cash: { emoji: '💵', label: 'نقدی' },
+  cash: { emoji: '💵', label: t('pay_cash') },
   card: { emoji: '💳', label: 'کارت' },
-  check: { emoji: '📝', label: 'چک' },
+  check: { emoji: '📝', label: t('pay_check') },
 };
 
 function formatPaymentMethod(method?: string): string {
@@ -76,16 +77,16 @@ export default function PaymentsSection({
               <div style={{ padding: 'var(--sp-2) 0', borderBottom: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
                   <span style={{ color: 'var(--muted)' }}>جمع کل فاکتور:</span>
-                  <span style={{ fontWeight: 700 }}>{fmt.money(total, { withUnit: false })} تومان</span>
+                  <span style={{ fontWeight: 700 }}>{fmt.money(total, { withUnit: false })} {t('unit_toman')}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
                   <span style={{ color: 'var(--muted)' }}>پرداخت‌شده:</span>
-                  <span style={{ fontWeight: 700, color: 'var(--accent)' }}>{fmt.money(paid, { withUnit: false })} تومان</span>
+                  <span style={{ fontWeight: 700, color: 'var(--accent)' }}>{fmt.money(paid, { withUnit: false })} {t('unit_toman')}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
                   <span style={{ color: 'var(--muted)' }}>مانده نهایی:</span>
                   {rem > 0.5 ? (
-                    <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(rem, { withUnit: false })} تومان</span>
+                    <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(rem, { withUnit: false })} {t('unit_toman')}</span>
                   ) : (
                     <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> تسویه شده</span>
                   )}
@@ -106,7 +107,7 @@ export default function PaymentsSection({
                     </Select>
                   </Field>
                   <Field label="پیش‌پرداخت" help="مبلغی که در همان لحظه خرید پرداخت می‌شود. این مبلغ از کل فاکتور کسر شده و باقی‌مانده بین اقساط تقسیم می‌شود">
-                    <NumField placeholder="۰" value={form.advanceValue} onChange={e => setForm(f => ({ ...f, advanceValue: e.target.value}))} unit={form.advanceType === 'percent' ? '٪' : 'تومان'} min={0} />
+                    <NumField placeholder="۰" value={form.advanceValue} onChange={e => setForm(f => ({ ...f, advanceValue: e.target.value}))} unit={form.advanceType === 'percent' ? '٪' : t('unit_toman')} min={0} />
                   </Field>
                 </Grid2>
               )}
@@ -143,7 +144,7 @@ export default function PaymentsSection({
                       <NumField placeholder="۰" value={form.cashDiscountPct || ''} onChange={e => setForm(f => ({ ...f, cashDiscountPct: e.target.value}))} unit="٪" min={0} max={100} />
                     </Field>
                     <Field label="مهلت (روز)" hint="از تاریخ فاکتور" help="مدت زمانی که مشتری فرصت دارد با استفاده از تخفیف نقدی پرداخت کند. اگر پرداخت بعد از این مهلت انجام شود، تخفیف اعمال نمی‌شود">
-                      <NumField placeholder="۰" value={form.cashDiscountDays || ''} onChange={e => setForm(f => ({ ...f, cashDiscountDays: e.target.value}))} unit="روز" min={0} />
+                      <NumField placeholder="۰" value={form.cashDiscountDays || ''} onChange={e => setForm(f => ({ ...f, cashDiscountDays: e.target.value}))} unit={t('unit_day')} min={0} />
                     </Field>
                   </Grid2>
                   {form.cashDiscountPct && form.cashDiscountDays && total > 0 && (
@@ -184,7 +185,7 @@ export default function PaymentsSection({
   const advanceAmt = Math.min(total, Math.max(0, rawAdv));
                     const newInst = cnt > 0 ? generateInstallments(total, cnt, gap, form.date, advanceAmt) : [];
                     setForm(f => ({ ...f, installmentGapDays: newVal, installments: newInst}));
-                  }} unit="روز" min={0} />
+                  }} unit={t('unit_day')} min={0} />
                   </Field>
                 </Grid2>
               )}
@@ -230,7 +231,7 @@ export default function PaymentsSection({
                           setForm(f => ({ ...f, installments: updated }));
                         }} compact />
                       </div>
-                        <span style={{ fontWeight: 700 }}>{fmt.money(inst.amount, { withUnit: false })} تومان</span>
+                        <span style={{ fontWeight: 700 }}>{fmt.money(inst.amount, { withUnit: false })} {t('unit_toman')}</span>
                       </div>
                     ))}
                   </div>
@@ -253,14 +254,14 @@ export default function PaymentsSection({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', cursor: isExpanded ? 'default' : 'pointer' }} onClick={() => setExpandedPaymentId(isExpanded ? null : p.id)}>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            پرداخت {fmt.count(idx + 1)} — {methodLabel}
+                            {t('payment')} {fmt.count(idx + 1)} — {methodLabel}
                           </span>
                           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
                             {fmt.date(p.date)}{p.checkNo ? ' • چک ' + fmt.code(p.checkNo) : ''}{p.bank ? ' • ' + p.bank : ''}
                           </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-2)' }}>
-                          <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: p.amount > 0 ? 'var(--accent)' : 'var(--muted)' }}>{p.amount > 0 ? fmt.money(p.amount, { withUnit: false }) + ' تومان' : '—'}</span>
+                          <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: p.amount > 0 ? 'var(--accent)' : 'var(--muted)' }}>{p.amount > 0 ? fmt.money(p.amount, { withUnit: false }) + t('unit_toman') : '—'}</span>
                           <button type="button" onClick={(e) => { e.stopPropagation(); removePayment(p.id); }} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, padding: 0, flexShrink: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
                         </div>
                       </div>
@@ -287,7 +288,7 @@ export default function PaymentsSection({
                             <Field label="تاریخ پرداخت" error={showError?.('payments.' + idx + '.date')} onTouch={() => markTouched?.('payments.' + idx + '.date')}>
                               <DatePicker value={p.date} onChange={v => updatePayment(p.id, { date: v })} min={toEn(form.date)} autoToday />
                             </Field>
-                            <Field label="مبلغ" error={showError?.('payments.' + idx + '.amount')} onTouch={() => markTouched?.('payments.' + idx + '.amount')}>
+                            <Field label={t('amount_money')} error={showError?.('payments.' + idx + '.amount')} onTouch={() => markTouched?.('payments.' + idx + '.amount')}>
                               <MoneyField showWords={false} placeholder="۰" value={p.amount > 0 ? fmt.code(String(p.amount)) : ''} onChange={e => { const raw = parseFloat(toEn(e.target.value).replace('٫','.')) || 0; const val = (p.type !== 'refund' && rem > 0) ? Math.min(raw, rem) : raw; updatePayment(p.id, { amount: val }); }} />
                               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginTop: 4, padding: '0 4px', gap: 4 }}>
                                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{rem > 0 && p.type !== 'refund' ? `باقی‌مانده: ${fmt.money(rem, { withUnit: false })} تومان` : ''}</span>
@@ -298,8 +299,8 @@ export default function PaymentsSection({
                           {p.method === 'check' && (
                             <>
                               <Grid2>
-                                <Field label="شماره چک" error={showError?.('payments.' + idx + '.checkNo')} onTouch={() => markTouched?.('payments.' + idx + '.checkNo')}><Input placeholder="شماره" value={p.checkNo} onChange={e => updatePayment(p.id, { checkNo: e.target.value })} dir="ltr" /></Field>
-                                <Field label="بانک" error={showError?.('payments.' + idx + '.bank')} onTouch={() => markTouched?.('payments.' + idx + '.bank')}><Input placeholder="بانک" value={p.bank} onChange={e => updatePayment(p.id, { bank: e.target.value })} /></Field>
+                                <Field label={t('check_number')} error={showError?.('payments.' + idx + '.checkNo')} onTouch={() => markTouched?.('payments.' + idx + '.checkNo')}><Input placeholder="شماره" value={p.checkNo} onChange={e => updatePayment(p.id, { checkNo: e.target.value })} dir="ltr" /></Field>
+                                <Field label={t('bank')} error={showError?.('payments.' + idx + '.bank')} onTouch={() => markTouched?.('payments.' + idx + '.bank')}><Input placeholder={t('bank')} value={p.bank} onChange={e => updatePayment(p.id, { bank: e.target.value })} /></Field>
                               </Grid2>
                               <Grid2>
                                 <Field label="سرسید" error={showError?.('payments.' + idx + '.dueDate')} onTouch={() => markTouched?.('payments.' + idx + '.dueDate')}><DatePicker value={p.dueDate} onChange={v => updatePayment(p.id, { dueDate: v })}  autoToday /></Field>

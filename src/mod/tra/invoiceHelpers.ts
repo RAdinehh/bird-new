@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useInc } from '../../mod/inc/store';
 /**
  * tra/invoiceHelpers.ts — اعمال اثر فاکتور روی انبار و گله
@@ -386,7 +387,7 @@ const eqId = it.equipmentId;
         zoneId: it.zoneId || '',
         category: (it.equipmentCategory || 'other') as any,
         type: it.equipmentType || 'other',
-        name: it.description || it.model || 'تجهیز',
+        name: it.description || it.model || t('equipment_item'),
         count: it.quantity || 1,
         unit: (it.unit || 'pcs') as any,
         unitPrice: it.unitPrice || null,

@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * SettlementPrint.tsx — سند چاپ تسویه دوره‌ای
  * استاندارد SAP MRKO
@@ -184,7 +185,7 @@ export default function SettlementPrint({ settlement, deal, onClose }: Props) {
           >🖨 چاپ / ذخیره PDF</button>
           <button onClick={onClose}
             style={{ flex: 1, height: 40, background: 'var(--btn-bg)', color: 'var(--muted)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-base)', fontWeight: 600, cursor: 'pointer' }}
-          >لغو</button>
+          >{t('action_cancel')}</button>
         </div>
       </div>
     </div>

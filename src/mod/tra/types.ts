@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * tra/types.ts — انواع و labelهای معاملات
  */
@@ -516,34 +517,34 @@ export interface State {
 
 export const CATEGORIES: Record<InvoiceType, [string, string][]> = {
   purchase: [
-    ['egg', 'تخم نطفه‌دار'],
-    ['chick', 'جوجه یک‌روزه'],
-    ['adult', 'پرنده بالغ'],
+    ['egg', t('fertile_egg')],
+    ['chick', t('chick')],
+    ['adult', t('adult_bird')],
     ['feed', 'دان و مواد اولیه'],
     ['medicine', 'دارو و واکسن'],
-    ['herbal', 'داروی گیاهی'],
-    ['equipment', 'تجهیزات'],
-    ['other', 'سایر']
+    ['herbal', t('herbal')],
+    ['equipment', t('equipment')],
+    ['other', t('label_other')]
   ],
   sale: [
-    ['egg', 'تخم خوراکی'],
-    ['fertile_egg', 'تخم نطفه‌دار'],
-    ['broken', 'تخم شکسته'],
-    ['chick', 'جوجه یک‌روزه'],
-    ['adult', 'پرنده بالغ'],
+    ['egg', t('table_egg')],
+    ['fertile_egg', t('fertile_egg')],
+    ['broken', t('broken_egg')],
+    ['chick', t('chick')],
+    ['adult', t('adult_bird')],
     ['feed', 'دان و مواد اولیه'],
-    ['equipment', 'تجهیزات'],
-    ['manure', 'کود'],
-    ['other', 'سایر']
+    ['equipment', t('equipment')],
+    ['manure', t('manure')],
+    ['other', t('label_other')]
   ]
 };
 
 export const PAYMENT_LABEL: Record<string, string> = {
-  cash: 'نقدی', card: 'کارت', check: 'چک', installment: 'اقساط', mixed: 'ترکیبی'
+  cash: t('pay_cash'), card: 'کارت', check: t('pay_check'), installment: 'اقساط', mixed: t('farm_mixed')
 };
 
 export const DEAL_LABEL: Record<DealType, string> = {
-  consignment: 'امانی', partnership: 'شراکتی', barter: 'تهاتر', conditional: 'توافقی'
+  consignment: t('deal_consignment'), partnership: 'شراکتی', barter: 'تهاتر', conditional: 'توافقی'
 };
 
 export const STATUS_LABEL: Record<InvoiceStatus, string> = {

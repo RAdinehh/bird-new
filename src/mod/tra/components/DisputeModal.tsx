@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * DisputeModal.tsx — ثبت اختلاف روی فاکتور
  */
@@ -11,9 +12,9 @@ type DisputeReason = 'price' | 'quantity' | 'quality' | 'other';
 
 const REASON_LABEL: Record<DisputeReason, string> = {
   price: 'قیمت',
-  quantity: 'تعداد',
+  quantity: t('unit_count'),
   quality: 'کیفیت',
-  other: 'سایر',
+  other: t('label_other'),
 };
 
 function getReasonPlaceholder(reason: DisputeReason, isPurchase: boolean): string {
@@ -82,7 +83,7 @@ export default function DisputeModal({ open, onClose, invoice }: Props) {
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleSave}>ثبت اختلاف</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -96,7 +97,7 @@ export default function DisputeModal({ open, onClose, invoice }: Props) {
         </div>
       </Field>
 
-      <Field label="یادداشت">
+      <Field label={t('label_notes')}>
         <Textarea
           value={note}
           onChange={e => setNote(e.target.value)}

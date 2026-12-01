@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * DeferHistoryModal — تاریخچه تعویق‌ها (UI Final)
@@ -41,7 +42,7 @@ function toJalaliDate(iso: string | undefined): string {
 export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNumber, kind = 'invoice', onVoidLatest }: Props) {
   if (!open) return null;
   const list = deferrals || [];
-  const label = kind === 'deal' ? 'معامله' : 'فاکتور';
+  const label = kind === 'deal' ? t('trade') : t('invoice');
 
   return (
     <HistoryModalShell
@@ -79,7 +80,7 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
                   </div>
                   {delta !== null && (
                     <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: delta < 0 ? 'var(--danger)' : 'var(--accent)' }}>
-                      {delta < 0 ? '⚠️ ' : ''}{getGlobalFormat().day(Math.abs(delta))} روز
+                      {delta < 0 ? '⚠️ ' : ''}{getGlobalFormat().day(Math.abs(delta))} {t('unit_day')}
                     </div>
                   )}
                   {hasReason && (

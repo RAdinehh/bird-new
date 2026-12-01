@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * SettlementModal.tsx — Phase E.2b
@@ -62,7 +63,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
 
   if (!deal) return null;
 
-  const titleText = deal.dealNumber || deal.description || 'معامله';
+  const titleText = deal.dealNumber || deal.description || t('trade');
 
   return (
     <Modal
@@ -72,7 +73,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleSave}>ایجاد تسویه</Btn>
-          <Btn onClick={onClose}>لغو</Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
         </BtnRow>
       }
     >
@@ -105,11 +106,11 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
               <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>{fmt.count(computed.deliveriesSnapshot.length)}</div>
             </div>
             <div style={{ textAlign: 'center', borderRight: '1px dashed var(--accent-border)', borderLeft: '1px dashed var(--accent-border)' }}>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>فروش</div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{t('sale')}</div>
               <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>{fmt.count(computed.salesSnapshot.length)}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>پرداخت</div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 2 }}>{t('payment')}</div>
               <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>{fmt.count(computed.paymentsSnapshot.length)}</div>
             </div>
           </div>

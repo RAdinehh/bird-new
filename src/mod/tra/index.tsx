@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useAutoCenterTab } from '../../shr/hooks/useAutoCenterTab';
 /**
  * index.tsx — بخش tra
@@ -11,8 +12,8 @@ import DealsPage from './DealsPage';
 import ReceivablesPage from './ReceivablesPage';
 
 const tabs = [
-  { id: 'purchases', label: 'خرید' },
-  { id: 'sales', label: 'فروش' },
+  { id: 'purchases', label: t('purchase') },
+  { id: 'sales', label: t('sale') },
   { id: 'deals', label: 'معاملات خاص' },
   { id: 'receivables', label: 'مطالبات' }
 ] as const;

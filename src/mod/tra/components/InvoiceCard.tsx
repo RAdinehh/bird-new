@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import { useInc } from '../../inc/store';
 import { useWhs } from '../../whs/store';
 import { useHal } from '../../hal/store';
@@ -184,7 +185,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
       }
       stats={
         <>
-          <span>کل: <b>{fmt.money(inv.total, { withUnit: false })} تومان</b></span>
+          <span>کل: <b>{fmt.money(inv.total, { withUnit: false })} {t('unit_toman')}</b></span>
           {rem2 > 0 && <span style={{ color: 'var(--warn)' }}>مانده: <b>{fmt.money(rem2, { withUnit: false })}</b></span>}
           {inv.items.length > 0 && (
             <span>
@@ -192,10 +193,10 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
               {(() => {
                 const catSet = new Set((inv.items || []).map((it: any) => it.category || inv.category));
                 const labels: Record<string, string> = {
-                  egg: 'تخم نطفه‌دار', fertile_egg: 'تخم نطفه‌دار',
-                  chick: 'جوجه', adult: 'پرنده بالغ', feed: 'دان',
-                  medicine: 'دارو', herbal: 'داروی گیاهی', vaccine: 'واکسن',
-                  equipment: 'تجهیزات', manure: 'کود', broken: 'شکسته', other: 'سایر',
+                  egg: t('fertile_egg'), fertile_egg: t('fertile_egg'),
+                  chick: 'جوجه', adult: t('adult_bird'), feed: 'دان',
+                  medicine: 'دارو', herbal: t('herbal'), vaccine: t('vaccine'),
+                  equipment: t('equipment'), manure: t('manure'), broken: 'شکسته', other: t('label_other'),
                 };
                 const catNames = Array.from(catSet).map((c: any) => labels[c] || c);
                 
@@ -221,8 +222,8 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
     >
  <SectionTitle>اطلاعات</SectionTitle>
  <RowGrid>
- <Row l={inv.type === 'sale'? 'خریدار': 'فروشنده'} v={inv.partyId && partyName ? createElement(EntityLink, { type: 'party', id: inv.partyId, label: partyName }) : (partyName || '—')} />
- <Row l="تاریخ"v={fmt.date(inv.date)} />
+ <Row l={inv.type === 'sale'? t('buyer'): t('seller')} v={inv.partyId && partyName ? createElement(EntityLink, { type: 'party', id: inv.partyId, label: partyName }) : (partyName || '—')} />
+ <Row l={t('label_date')}v={fmt.date(inv.date)} />
  {inv.number ? <Row l="شماره"v={formatInvoiceNumber(inv.number)} />: null}
  {inv.dueDate ? <Row l="سرسید"v={fmt.date(inv.dueDate)} />: null}
  {linkedFlock ? (
@@ -263,13 +264,13 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  <RowGrid>
  {linkedWhs ? <Row l="کالا"v={createElement(EntityLink, { type: 'item', id: linkedWhs.id, label: linkedWhs.name })} />: null}
  {showDesc ? <Row l="شرح"v={it.description || '—'} />: null}
- {linkedItemFlock && linkedItemFlock.id !== linkedFlock?.id ? <Row l="گله"v={createElement(EntityLink, { type: 'flock', id: linkedItemFlock.id, label: linkedItemFlock.name })} />: null}
- {linkedHall ? <Row l="سالن"v={createElement(EntityLink, { type: 'hall', id: linkedHall.id, label: linkedHall.name })} />: null}
+ {linkedItemFlock && linkedItemFlock.id !== linkedFlock?.id ? <Row l={t('flock')}v={createElement(EntityLink, { type: 'flock', id: linkedItemFlock.id, label: linkedItemFlock.name })} />: null}
+ {linkedHall ? <Row l={t('hall')}v={createElement(EntityLink, { type: 'hall', id: linkedHall.id, label: linkedHall.name })} />: null}
  {linkedZone ? <Row l="بخش"v={createElement(EntityLink, { type: 'zone', id: linkedZone.id, label: linkedZone.name })} />: null}
- {linkedHatch ? <Row l="هچ"v={createElement(EntityLink, { type: 'device', tab: 'hatches', id: linkedHatch.id, label: `هچ ${fmt.date(linkedHatch.date)}`})} />: null}
- {linkedEquip ? <Row l="تجهیز"v={createElement(EntityLink, { type: 'hall', tab: 'equip', id: linkedEquip.id, label: linkedEquip.name })} />: null}
- <Row l="مقدار"v={`${formatQty(it.quantity, it.unit || 'pcs')} × ${fmt.money(it.unitPrice || 0, { withUnit: false })}`} />
- <Row l="مبلغ"v={`${fmt.money(it.total, { withUnit: false })} تومان`} />
+ {linkedHatch ? <Row l={t('hatch')}v={createElement(EntityLink, { type: 'device', tab: 'hatches', id: linkedHatch.id, label: `هچ ${fmt.date(linkedHatch.date)}`})} />: null}
+ {linkedEquip ? <Row l={t('equipment_item')}v={createElement(EntityLink, { type: 'hall', tab: 'equip', id: linkedEquip.id, label: linkedEquip.name })} />: null}
+ <Row l={t('label_amount')}v={`${formatQty(it.quantity, it.unit || 'pcs')} × ${fmt.money(it.unitPrice || 0, { withUnit: false })}`} />
+ <Row l={t('amount_money')}v={`${fmt.money(it.total, { withUnit: false })} تومان`} />
  </RowGrid>
  </div>
  );
@@ -277,7 +278,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  </div>
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
  <span>جمع کل:</span>
- <span>{fmt.money(inv.total, { withUnit: false })} تومان</span>
+ <span>{fmt.money(inv.total, { withUnit: false })} {t('unit_toman')}</span>
  </div>
 
  {inv.installments && inv.installments.length >0 && (() =>{
@@ -323,11 +324,11 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  </div>
  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
  <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)'}}>
- {fmt.money(inst.amount || 0, { withUnit: false })} تومان
+ {fmt.money(inst.amount || 0, { withUnit: false })} {t('unit_toman')}
  </span>
  {isPartial && (
  <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--accent)'}}>
- پرداخت: {fmt.money(inst.paidAmount || 0, { withUnit: false })} تومان
+ پرداخت: {fmt.money(inst.paidAmount || 0, { withUnit: false })} {t('unit_toman')}
  </span>
  )}
  <Tag tone={tone}>{label}</Tag>
@@ -347,11 +348,11 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  {inv.payments.map(p =>(
  <div key={p.id}>
  <RowGrid>
- <Row l="روش"v={p.method === 'cash'? 'نقدی': p.method === 'card'? 'کارت': 'چک'} />
- <Row l="تاریخ"v={fmt.date(p.date)} />
- <Row l="مبلغ"v={fmt.money(p.amount, { withUnit: false }) + 'تومان'} />
- {p.method === 'check'&& p.checkNo ? <Row l="شماره چک"v={p.checkNo} />: null}
- {p.method === 'check'&& p.bank ? <Row l="بانک"v={p.bank} />: null}
+ <Row l="روش"v={p.method === 'cash'? t('pay_cash'): p.method === 'card'? 'کارت': t('pay_check')} />
+ <Row l={t('label_date')}v={fmt.date(p.date)} />
+ <Row l={t('amount_money')}v={fmt.money(p.amount, { withUnit: false }) + t('unit_toman')} />
+ {p.method === 'check'&& p.checkNo ? <Row l={t('check_number')}v={p.checkNo} />: null}
+ {p.method === 'check'&& p.bank ? <Row l={t('bank')}v={p.bank} />: null}
  {p.method === 'check'? <Row l="وضعیت چک"v={CHECK_STATUS_LABEL[p.status || 'pending']} />: null}
  </RowGrid>
  </div>
@@ -383,11 +384,11 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  <RowGrid>
  <Row
  l="علت اختلاف"
- v={inv.disputeReason === 'price'? 'قیمت': inv.disputeReason === 'quantity'? 'تعداد': inv.disputeReason === 'quality'? 'کیفیت': 'سایر'}
+ v={inv.disputeReason === 'price'? 'قیمت': inv.disputeReason === 'quantity'? t('unit_count'): inv.disputeReason === 'quality'? 'کیفیت': t('label_other')}
  />
  {inv.disputeOpenedAt ? <Row l="تاریخ ثبت"v={fmt.date(inv.disputeOpenedAt)} />: null}
  </RowGrid>
- {inv.disputeNote ? <Row l="توضیحات"v={inv.disputeNote} />: null}
+ {inv.disputeNote ? <Row l={t('label_description')}v={inv.disputeNote} />: null}
  </>
  )}
 

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { Tag } from '../../shr/components/ui';
@@ -207,7 +208,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
     const ok = await showConfirmAsync(
       'حذف آخرین تعویق',
       'آخرین تعویق حذف شود؟ تاریخ سرسید به تعویق قبلی بازخواهد گشت.',
-      { danger: true, confirmText: 'حذف' }
+      { danger: true, confirmText: t('action_delete') }
     );
     if (!ok) return;
 
@@ -241,7 +242,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> بدهی</span>
         </button>
         <button onClick={() => setKind('deal')} style={tab(kind === 'deal')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={UI_TOKENS.icon.inlineHint} /> معاملات</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={UI_TOKENS.icon.inlineHint} /> {t('trades')}</span>
         </button>
       </div>
 
@@ -426,7 +427,7 @@ renderSummary={(inv) => {
             const party = contacts.find(c => c.id === inv.partyId);
             const dUntil = daysUntilDue(inv);
             const subject = inv.items?.[0]?.description || CAT_LABEL[inv.category] || inv.category || '—';
-            const verb = inv.type === 'sale' ? 'فروش' : 'خرید';
+            const verb = inv.type === 'sale' ? t('sale') : t('purchase');
             const rem = remaining(inv, allocations);
             const balColor = rem > 0 ? 'var(--danger)' : rem < 0 ? 'var(--accent)' : 'var(--muted)';
             const tone = dueTone(dUntil);
@@ -493,12 +494,12 @@ renderDetails={(inv) => {
                   </div>
                 )}
                 <div>
-                  <Line l="جمع فاکتور" v={fmt.money(inv.total, { withUnit: false }) + ' تومان'} />
-                  {op > 0.5 && <Line l="پیش‌پرداخت" v={fmt.money(op, { withUnit: false }) + ' تومان'} />}
+                  <Line l="جمع فاکتور" v={fmt.money(inv.total, { withUnit: false }) + t('unit_toman')} />
+                  {op > 0.5 && <Line l="پیش‌پرداخت" v={fmt.money(op, { withUnit: false }) + t('unit_toman')} />}
                 </div>
                 <div>
-                  <Line l="پرداخت‌شده" v={fmt.money(paidSumAllocated(inv, allocations), { withUnit: false }) + ' تومان'} />
-                  <Line l="باقی‌مانده" v={<span style={{ fontWeight: 800, color: balColor }}>{fmt.money(rem, { withUnit: false })} تومان</span>} />
+                  <Line l="پرداخت‌شده" v={fmt.money(paidSumAllocated(inv, allocations), { withUnit: false }) + t('unit_toman')} />
+                  <Line l="باقی‌مانده" v={<span style={{ fontWeight: 800, color: balColor }}>{fmt.money(rem, { withUnit: false })} {t('unit_toman')}</span>} />
                 </div>
                 {(inv.dueDate || (inv.deferrals && inv.deferrals.length > 0) || inv.nextReminderAt || (inv.reminderLog && inv.reminderLog.length > 0)) && (
                   <div>
@@ -512,9 +513,9 @@ renderDetails={(inv) => {
                 )}
                 {(inv.workflowStatus || relatedDeal || inv.relatedFlockId || checkPending.length > 0) && (
                   <div>
-                    {inv.workflowStatus && <Line l="وضعیت" v={WORKFLOW_LABEL[inv.workflowStatus].replace(/^[^؀-ۿA-Za-z0-9]+/u, '')} />}
-                    {relatedDeal && <Line l="معامله" v={relatedDeal.dealNumber || relatedDeal.id.slice(0, 6)} />}
-                    {inv.relatedFlockId && <Line l="گله" v={inv.items?.[0]?.flockName || 'مشاهده'} />}
+                    {inv.workflowStatus && <Line l={t('label_status')} v={WORKFLOW_LABEL[inv.workflowStatus].replace(/^[^؀-ۿA-Za-z0-9]+/u, '')} />}
+                    {relatedDeal && <Line l={t('trade')} v={relatedDeal.dealNumber || relatedDeal.id.slice(0, 6)} />}
+                    {inv.relatedFlockId && <Line l={t('flock')} v={inv.items?.[0]?.flockName || 'مشاهده'} />}
                     {checkPending.length > 0 && <Line l="چک‌ها" v={`${fmt.count(checkPending.length)} در جریان (${fmt.money(checkPending.reduce((acc, p) => acc + (p.amount || 0), 0))})`} />}
                   </div>
                 )}

@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * helpers.ts — helperهای مشترک ماژول tra
  */
@@ -104,18 +105,18 @@ export function dueLabel(days: number | null): string {
 
 
 export const CAT_LABEL: Record<string, string> = {
-  chick: 'جوجه یک‌روزه',
-  adult: 'پرنده بالغ',
-  egg: 'تخم',
-  fertile_egg: 'تخم نطفه‌دار',
-  broken: 'تخم شکسته',
+  chick: t('chick'),
+  adult: t('adult_bird'),
+  egg: t('egg'),
+  fertile_egg: t('fertile_egg'),
+  broken: t('broken_egg'),
   feed: 'دان',
   medicine: 'دارو',
-  vaccine: 'واکسن',
-  herbal: 'داروی گیاهی',
-  equipment: 'تجهیزات',
-  manure: 'کود',
-  other: 'سایر',
+  vaccine: t('vaccine'),
+  herbal: t('herbal'),
+  equipment: t('equipment'),
+  manure: t('manure'),
+  other: t('label_other'),
 };
 
 /**

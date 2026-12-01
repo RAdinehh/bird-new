@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useHal } from '../hal/store';
 import { kindForType } from '../hal/api/equipmentCalc';
@@ -167,7 +168,7 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
     if (!equipmentId) return;
 
     const eq = useHal.getState().equipment.find(x => x.id === equipmentId);
-    const name = eq?.name || searchParams.get('name') || 'تجهیز';
+    const name = eq?.name || searchParams.get('name') || t('equipment_item');
     const qty = eq?.count || parseInt(searchParams.get('qty') || '1') || 1;
     const price = eq?.unitPrice || parseInt(searchParams.get('price') || '0') || 0;
     const invoiceDate = eq?.purchasedAt || getTodayJalali();
@@ -509,7 +510,7 @@ return (
           <button type="button"
             onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
             style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-2xs)', fontWeight: 600, cursor: 'pointer' }}>
-            {ms.selectedIds.size === list.length ? 'لغو انتخاب همه' : 'انتخاب همه'}
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
           </button>
         </div>
       )}
@@ -636,7 +637,7 @@ return (
       )}
 
       {/* ============ Modal اصلی فرم ============ */}
-      <MultiSelectBar ms={ms} deleteLabel="حذف" />
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 

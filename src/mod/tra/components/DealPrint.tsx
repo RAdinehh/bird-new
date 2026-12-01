@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 /**
  * DealPrint.tsx — سند چاپ قرارداد معامله
  */
@@ -44,8 +45,8 @@ export default function DealPrint({ deal, onClose }: Props) {
     }).join('');
 
     const paymentsRows = (deal.payments || []).map(p => {
-      const dirLabel = p.direction === 'in' ? 'دریافت' : 'پرداخت';
-      const methodLabel = p.method === 'cash' ? 'نقدی' : p.method === 'card' ? 'کارت' : 'چک';
+      const dirLabel = p.direction === 'in' ? 'دریافت' : t('payment');
+      const methodLabel = p.method === 'cash' ? t('pay_cash') : p.method === 'card' ? 'کارت' : t('pay_check');
       const statusLabel = p.method === 'check' ? (
         p.status === 'cleared' ? ' (پاس‌شده)' :
         p.status === 'bounced' ? ' (برگشتی)' :
@@ -111,7 +112,7 @@ export default function DealPrint({ deal, onClose }: Props) {
       '<div class="summary-row"><span>سهم طرف:</span><span>' + getGlobalFormat().money(bal.myShare, { withUnit: false }) + ' تومان</span></div>' +
       '<div class="summary-row"><span>دریافت‌شده:</span><span>' + getGlobalFormat().money(bal.paidIn, { withUnit: false }) + ' تومان</span></div>' +
       (bal.paidOut > 0 ? '<div class="summary-row"><span>پرداخت‌شده:</span><span>' + getGlobalFormat().money(bal.paidOut, { withUnit: false }) + ' تومان</span></div>' : '') +
-      '<div class="summary-row total"><span>مانده:</span><span>' + getGlobalFormat().money(Math.abs(bal.balance), { withUnit: false }) + ' تومان' + (bal.balance < 0 ? ' (بستانکار)' : '') + '</span></div>' +
+      '<div class="summary-row total"><span>مانده:</span><span>' + getGlobalFormat().money(Math.abs(bal.balance), { withUnit: false }) + t('unit_toman') + (bal.balance < 0 ? ' (بستانکار)' : '') + '</span></div>' +
       '</div>' +
 
       ((deal.payments || []).length > 0 ?
@@ -240,7 +241,7 @@ export default function DealPrint({ deal, onClose }: Props) {
               fontSize: 'var(--fs-sm)',
               fontWeight: 600,
               cursor: 'pointer',
-            }}>بستن</button>
+            }}>{t('action_close')}</button>
         </div>
       </div>
     </div>

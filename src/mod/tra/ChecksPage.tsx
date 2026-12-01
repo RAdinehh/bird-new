@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { Tag } from '../../shr/components/ui';
 /**
@@ -18,17 +19,17 @@ import { Btn, Empty, PageContainer } from '../../shr/components/ui';
 import HelpBanner from '../../shr/components/HelpBanner';
 
 const CAT_LABEL: Record<string, string> = {
-  chick: 'جوجه', egg: 'تخم', fertile_egg: 'تخم نطفه‌دار',
-  adult: 'پرنده بالغ', feed: 'دان', medicine: 'دارو',
-  vaccine: 'واکسن', herbal: 'داروی گیاهی', equipment: 'تجهیزات',
-  manure: 'کود', broken: 'تخم شکسته', other: 'سایر',
+  chick: 'جوجه', egg: t('egg'), fertile_egg: t('fertile_egg'),
+  adult: t('adult_bird'), feed: 'دان', medicine: 'دارو',
+  vaccine: t('vaccine'), herbal: t('herbal'), equipment: t('equipment'),
+  manure: t('manure'), broken: t('broken_egg'), other: t('label_other'),
 };
 
 const STATUS_INFO: Record<CheckStatus, { label: string; bg: string; color: string; icon: string }> = {
-  pending:    { label: 'در دست',   bg: 'var(--warn-soft)',   color: 'var(--warn)',   icon: 'clock' },
-  in_transit: { label: 'در جریان', bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)', icon: 'other' },
-  cleared:    { label: 'وصول شده', bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'other' },
-  bounced:    { label: 'برگشتی',   bg: 'var(--danger-soft)', color: 'var(--danger)', icon: 'x' },
+  pending:    { label: t('check_in_hand'),   bg: 'var(--warn-soft)',   color: 'var(--warn)',   icon: 'clock' },
+  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)', icon: 'other' },
+  cleared:    { label: t('check_cleared'), bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'other' },
+  bounced:    { label: t('check_bounced'),   bg: 'var(--danger-soft)', color: 'var(--danger)', icon: 'x' },
 };
 
 type FilterKey = 'all' | 'pending' | 'in_transit' | 'cleared' | 'bounced' | 'soon';
@@ -77,11 +78,11 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
         let subjectLabel = pp.notes || '—';
         let docNumber = '';
         if (inv) {
-          roleLabel = inv.type === 'sale' ? 'خریدار' : 'فروشنده';
+          roleLabel = inv.type === 'sale' ? t('buyer') : t('seller');
           subjectLabel = inv.items?.[0]?.description || CAT_LABEL[inv.category] || inv.category || '—';
           docNumber = inv.number || '';
         } else if (deal) {
-          roleLabel = 'معامله';
+          roleLabel = t('trade');
           subjectLabel = deal.description || DEAL_LABEL[deal.type];
           docNumber = deal.dealNumber || '';
         }
@@ -135,7 +136,7 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
   const handleAction = async (row: CheckRow, action: 'deposit' | 'clear' | 'bounce') => {
     const { pp } = row;
     const amountFa = fmt.money(pp.amount, { withUnit: false });
-    const checkLabel = pp.checkNo ? `چک #${pp.checkNo}` : 'چک';
+    const checkLabel = pp.checkNo ? `چک #${pp.checkNo}` : t('pay_check');
     let title = '', msg = '', confirmText = '', danger = false;
     if (action === 'deposit') {
       title = 'واریز به بانک';
@@ -164,12 +165,12 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
   };
 
   const filters: { key: FilterKey; label: string; count: number }[] = [
-    { key: 'all', label: 'همه', count: counts.all },
-    { key: 'pending', label: 'در دست', count: counts.pending },
-    { key: 'in_transit', label: 'در جریان', count: counts.in_transit },
+    { key: 'all', label: t('label_all'), count: counts.all },
+    { key: 'pending', label: t('check_in_hand'), count: counts.pending },
+    { key: 'in_transit', label: t('check_in_progress'), count: counts.in_transit },
     { key: 'soon', label: 'نزدیک سرسید', count: counts.soon },
-    { key: 'cleared', label: 'وصول شده', count: counts.cleared },
-    { key: 'bounced', label: 'برگشتی', count: counts.bounced },
+    { key: 'cleared', label: t('check_cleared'), count: counts.cleared },
+    { key: 'bounced', label: t('check_bounced'), count: counts.bounced },
   ];
 
   const renderCard = (row: CheckRow) => {
@@ -203,7 +204,7 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, whiteSpace: 'nowrap' }}>
             <span style={{ fontSize: 'var(--fs-md)', fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{fmt.money(row.pp.amount, { withUnit: false })}</span>
-            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>تومان</span>
+            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{t('unit_toman')}</span>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
@@ -212,7 +213,7 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
           <span style={{ fontSize: 10, color: 'var(--dim)', fontWeight: 400 }}>
-            چک {row.pp.checkNo || '—'}{row.pp.bank ? ` • ${row.pp.bank}` : ''}
+            {t('pay_check')} {row.pp.checkNo || '—'}{row.pp.bank ? ` • ${row.pp.bank}` : ''}
           </span>
           {row.docNumber && <span style={{ fontSize: 10, color: 'var(--dim)', fontWeight: 400 }}>{row.docNumber}</span>}
         </div>
@@ -240,7 +241,7 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
         <div>
           <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 800 }}>مدیریت چک‌ها</div>
-          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{fmt.count(rows.length)} چک</div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{fmt.count(rows.length)} {t('pay_check')}</div>
         </div>
         <Btn size="sm" variant="primary" onClick={() => navigate('/tra?tab=receivables')}>+ ثبت چک</Btn>
       </div>
@@ -251,24 +252,24 @@ export default function ChecksPage({ active = true }: { active?: boolean } = {})
             <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, color: 'var(--muted)' }}>کل چک‌های باز</span>
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
               {fmt.money(summary.total, { withUnit: false })}
-              <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 500, color: 'var(--muted)', marginRight: 4 }}>تومان</span>
+              <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 500, color: 'var(--muted)', marginRight: 4 }}>{t('unit_toman')}</span>
             </span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 8, borderLeft: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>در دست</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{t('check_in_hand')}</span>
               <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--warn)', whiteSpace: 'nowrap' }}>{fmt.money(summary.hand, { withUnit: false })}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 8 }}>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>در جریان</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{t('check_in_progress')}</span>
               <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--info, #0284c7)', whiteSpace: 'nowrap' }}>{fmt.money(summary.transit, { withUnit: false })}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 8, borderLeft: '1px solid var(--border)', borderTop: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>وصول شده</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{t('check_cleared')}</span>
               <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--accent)', whiteSpace: 'nowrap' }}>{fmt.money(summary.cleared, { withUnit: false })}</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 8, borderTop: '1px solid var(--border)' }}>
-              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>برگشتی</span>
+              <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{t('check_bounced')}</span>
               <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--danger)', whiteSpace: 'nowrap' }}>{fmt.money(summary.bounced, { withUnit: false })}</span>
             </div>
           </div>

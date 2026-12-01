@@ -1,3 +1,4 @@
+import { t } from '../../shr/domain/dictionary';
 /**
  * store.ts — Zustand store معاملات
  */
@@ -693,7 +694,7 @@ export const useTra = create<State>()(
                 zoneId: it.zoneId || '',
                 category: (it.equipmentCategory || 'other') as EquipmentCategory,
                 type: it.equipmentType || 'other',
-                name: it.description || 'تجهیز',
+                name: it.description || t('equipment_item'),
                 count: qty,
                 unit: (it.unit || 'pcs') as EquipmentUnit,
                 unitPrice: it.unitPrice || null,
