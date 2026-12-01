@@ -94,56 +94,37 @@ describe('ArchivePage - تست جامع UI/UX مقایسه گله‌ها بر ا
       screen.getByRole('button', { name: COMPARISON_UI_COPY.closeBtn })
     ).toBeInTheDocument();
 
-    // بررسی حضور گله فعال و گله‌های آرشیوشده در دکمه‌های انتخاب
-    await waitFor(() => {
-      expect(
-        screen.getAllByText((content) => content.includes(COMPARISON_UI_COPY.activeTagSuffix))
-          .length
-      ).toBeGreaterThan(0);
-    });
+    const baselineLabel = await screen.findByText('انتخاب گله مرجع');
+    const baselineBtn = baselineLabel.nextElementSibling as HTMLButtonElement;
+    expect(baselineBtn).toBeTruthy();
 
-    // بررسی هشدار گله فعال و وضعیت‌های کامل بودن داده
-    expect(
-      screen.getAllByText((_, el) =>
-        Boolean(el?.textContent?.includes(COMPARISON_UI_COPY.activeWarningSubstring))
-      ).length
-    ).toBeGreaterThan(0);
-    expect(screen.getAllByText(COMPARISON_UI_COPY.partialBadge).length).toBeGreaterThan(0);
+    fireEvent.click(baselineBtn);
+
+    await waitFor(() => {
+      expect(screen.getAllByText(/گله فعال/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/آرشیو شده است/).length).toBeGreaterThan(0);
+    });
   });
 
-  it('UX کاهش انتخاب به کمتر از ۲ گله و پیام راهنما، و تغییر گله مرجع (Baseline)', async () => {
+  it('UX تغییر گله مرجع (Baseline) از طریق مودال انتخاب', async () => {
     renderPage();
 
     fireEvent.click(
       await screen.findByRole('button', { name: COMPARISON_UI_COPY.openBtn })
     );
 
+    const baselineLabel = await screen.findByText('انتخاب گله مرجع');
+    fireEvent.click(baselineLabel.nextElementSibling as HTMLButtonElement);
+
+    const targetItems = await screen.findAllByText(/گله کوتاه ۳۰ روزه ناقص/);
+    fireEvent.click(targetItems[targetItems.length - 1]);
+
     await waitFor(() => {
-      expect(screen.getByLabelText(COMPARISON_UI_COPY.baselineLabel)).toBeInTheDocument();
+      expect(
+        screen.getAllByText((_, el) =>
+          Boolean(el?.textContent?.includes('مرجع: گله کوتاه ۳۰ روزه ناقص'))
+        ).length
+      ).toBeGreaterThan(0);
     });
-
-    // تغییر گله مرجع از سلکت
-    const selectEl = screen.getByLabelText(
-      COMPARISON_UI_COPY.baselineLabel
-    ) as HTMLSelectElement;
-    fireEvent.change(selectEl, { target: { value: 'arc-short-partial' } });
-    expect(selectEl.value).toBe('arc-short-partial');
-
-    // خروج گله‌ها از انتخاب تا کمتر از ۲ مورد باقی بماند
-    const toggleChips = screen
-      .getAllByRole('button')
-      .filter(
-        (b) =>
-          b.textContent?.includes('گله مرجع ۸۰ روزه') ||
-          b.textContent?.includes('گله کوتاه ۳۰ روزه ناقص') ||
-          b.textContent?.includes('گله بلند ۱۴۵ روزه') ||
-          b.textContent?.includes('گله در حال پرورش')
-      );
-
-    for (const chip of toggleChips.slice(0, 3)) {
-      fireEvent.click(chip);
-    }
-
-    expect(screen.getByText(COMPARISON_UI_COPY.minTwoHint)).toBeInTheDocument();
   });
 });

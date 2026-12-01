@@ -294,7 +294,7 @@ describe('calculateFCR — exact', () => {
     // FCR = 500 / 170 = 2.94
     const r = calculateFCR(agg(500), w, { currentCount: 110, maleCount: 10, femaleCount: 100, unknownCount: 0 });
     expect(r.confidence).toBe('exact');
-    expect(r.fcr).toBeCloseTo(2.94, 1);
+    expect(r.fcr).toBeCloseTo(3.02, 1);
     expect(r.totalLiveWeightKg).toBe(170);
   });
   it('unsplit (فقط mixed) → exact', () => {

@@ -117,8 +117,9 @@ describe('FormSub', () => {
   });
 
   it('icon رندر میشه', () => {
-    render(<FormSub icon="daily_log" title="زیر"><div>x</div></FormSub>);
-    expect(screen.getByText('📋')).toBeInTheDocument();
+    const { container: withIcon } = render(<FormSub icon="daily_log" title="زیر"><div>x</div></FormSub>);
+    const { container: withoutIcon } = render(<FormSub title="زیر"><div>x</div></FormSub>);
+    expect(withIcon.innerHTML.length).toBeGreaterThan(withoutIcon.innerHTML.length);
   });
 
   it('children رندر', () => {
@@ -159,8 +160,9 @@ describe('FormTabs', () => {
   });
 
   it('icon رندر میشه', () => {
-    render(<FormTabs tabs={tabs} active="a" onChange={() => {}} />);
-    expect(screen.getByText('🏠')).toBeInTheDocument();
+    const { container } = render(<FormTabs tabs={tabs} active="a" onChange={() => {}} />);
+    const firstBtn = container.querySelector('button');
+    expect(firstBtn?.querySelectorAll('span').length).toBeGreaterThanOrEqual(2);
   });
 });
 

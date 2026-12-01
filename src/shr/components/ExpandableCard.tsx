@@ -88,7 +88,7 @@ export default function ExpandableCard({
           role="button"
           tabIndex={0}
           aria-expanded={isOpen}
-          aria-label={(isOpen ? t('action_close') : 'باز کردن ') + title}
+          aria-label={(isOpen ? `${t('action_close')} ` : 'باز کردن ') + title}
           onClick={() => { if (onTap) onTap(); else onToggle(); }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -186,7 +186,7 @@ export default function ExpandableCard({
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
-        aria-label={(isOpen ? t('action_close') : 'باز کردن ') + title}
+        aria-label={(isOpen ? `${t('action_close')} ` : 'باز کردن ') + title}
         onClick={() => {
           // ۱. توی حالت انتخاب → toggle فوری
           if (isSelectionMode && id && ms) {

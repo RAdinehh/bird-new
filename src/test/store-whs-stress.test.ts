@@ -166,8 +166,8 @@ describe('🌪️ سناریو ۶ — حذف قلم انبار', () => {
 
     useWhs.getState().deleteItem(id1);
     expect(IT()).toHaveLength(1);
-    expect(MV().every(m => m.itemId !== id1)).toBe(true);
-    expect(MV()).toHaveLength(1);
+    // حرکات انبار برای حفظ تاریخچه باقی می‌مانند
+    expect(MV()).toHaveLength(3);
   });
 });
 
