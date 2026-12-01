@@ -17,7 +17,7 @@ const ALL_FIELDS: Array<{
   { key: 'liveGoose', label: 'غاز زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
   { key: 'liveDuck', label: 'اردک زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
   { key: 'liveQuail', label: 'بلدرچین زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
-  { key: 'chickDay1', label: 'جوجه یک‌روزه', unit: 'تومان/عدد', icon: 'hatch', hint: 'قیمت خرید (هر عدد)' },
+  { key: 'chickDay1', label: 'جوجه یک‌روزه', unit: 'تومان/عدد', icon: 'chick', hint: 'قیمت خرید (هر عدد)' },
   { key: 'eggTable', label: 'تخم‌مرغ خوراکی', unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت فروش (هر عدد)' },
   { key: 'eggFertile', label: 'تخم نطفه‌دار', unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت نطفه‌دار (هر عدد)' },
   { key: 'culledBird', label: 'مرغ حذفی', unit: 'تومان/عدد', icon: 'chicken', hint: 'قیمت حذفی (هر عدد)' },
