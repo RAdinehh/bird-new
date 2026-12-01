@@ -325,7 +325,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
   // ========== جوجه یک‌روزه ==========
   if (category === 'chick') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="hatch" title="اطلاعات جوجه یک‌روزه" />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>        <SecTitle icon="chick" title="اطلاعات جوجه یک‌روزه" />
         {!isPurchase && (
           <Grid2>
             <Field label="منبع جوجه" hint="جوجه از گله موجود می‌آید یا از هچری">
@@ -351,7 +351,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 const age = computeAgeFromHatch(h.date);
                 updateItem({ hatchId: v, source: 'hatch', flockId: h.generatedFlockId || '', birdId: f?.birdId || item.birdId, breedId: f?.breedId || item.breedId, ageDays: age, hatchDate: h.date, maleCount: h.maleCount, femaleCount: h.femaleCount, unknownCount: h.unknownCount, description: item.description || `جوجه از هچ ${h.date}` });
                 setHatchOverride(false);
-              }} options={availableHatches.map(h => ({ value: h.id, label: getGlobalFormat().date(h.date), subtitle: `${getGlobalFormat().count(h.hatched)} جوجه`, icon: 'hatch' }))} placeholder={FIELD_META.hatch.origin.placeholder} modalTitle={FIELD_META.hatch.origin.modalTitle} />
+              }} options={availableHatches.map(h => ({ value: h.id, label: getGlobalFormat().date(h.date), subtitle: `${getGlobalFormat().count(h.hatched)} جوجه`, icon: 'chick' }))} placeholder={FIELD_META.hatch.origin.placeholder} modalTitle={FIELD_META.hatch.origin.modalTitle} />
             </Field>
           ) : (
             <Field label="گله مبدأ" required error={err('flockId')} onTouch={touch('flockId')}>
