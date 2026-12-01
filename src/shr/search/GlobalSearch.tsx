@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGlobalSearch } from './useGlobalSearch';
 import { SOURCES } from './config';
+import { AppIcon } from '../icons/AppIcons';
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -385,7 +386,7 @@ function EmptyState() {
         background: 'var(--accent-soft)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         margin: '0 auto 8px', fontSize: 22,
-      }}>🔍</div>
+      }}><AppIcon name="ui_search" size="1.5em" aria-hidden="true" /></div>
       <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontSize: 15 }}>
         چی رو جستجو کنم؟
       </div>
@@ -408,7 +409,7 @@ function NoResults({ query }: { query: string }) {
         background: 'var(--btn-bg)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         margin: '0 auto 8px', fontSize: 22,
-      }}>🤔</div>
+      }}><AppIcon name="unknown" size="1.5em" aria-hidden="true" /></div>
       <div style={{ fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontSize: 15 }}>
         چیزی برای «{query}» پیدا نشد
       </div>

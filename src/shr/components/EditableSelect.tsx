@@ -23,6 +23,7 @@ import UndoBar from '../../cor/ui/UndoBar';
 import SelectSheetShell, { SheetGroup, SheetItem } from './SelectSheetShell';
 import { Package, Sparkles, Trash2, Pencil } from 'lucide-react';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import { AppIcon } from '../icons/AppIcons';
 export interface EditableOption {
   value: string;
   label: string;
@@ -61,7 +62,7 @@ export default function EditableSelect({
   const [view, setView] = useState<'list' | 'form'>('list');
   const [editId, setEditId] = useState<string | null>(null);
   const [formName, setFormName] = useState('');
-  const [formIcon, setFormIcon] = useState('🔧');
+  const [formIcon, setFormIcon] = useState('gear_config');
   const [emojiOpen, setEmojiOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [undoData, setUndoData] = useState<{ id: string; name: string } | null>(null);
@@ -95,7 +96,7 @@ export default function EditableSelect({
   const resetForm = () => {
     setEditId(null);
     setFormName('');
-    setFormIcon('🔧');
+    setFormIcon('gear_config');
     setEmojiOpen(false);
   };
 
@@ -166,7 +167,7 @@ export default function EditableSelect({
       <span style={{ flex: 1, textAlign: 'right', fontWeight: isOrphan ? 700 : 400, display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
         {isOrphan ? (
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {'⚠ ' + value + ' (حذف‌شده)'}
+            <><AppIcon name="alert_important" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{value + ' (حذف‌شده)'}</>
           </span>
         ) : current ? (
           <>
@@ -298,7 +299,7 @@ export default function EditableSelect({
           padding: '32px 12px', textAlign: 'center',
           color: 'var(--muted)', fontSize: 'var(--fs-base)',
         }}>
-          <div style={{ fontSize: 28, marginBottom: 6, opacity: 0.5 }}>🔍</div>
+          <div style={{ marginBottom: 6, opacity: 0.5 }}><AppIcon name="ui_search" size={28} aria-hidden="true" /></div>
           <div>چیزی پیدا نشد</div>
         </div>
       ) : (

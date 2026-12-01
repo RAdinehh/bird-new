@@ -5,6 +5,7 @@ import { Modal, Field, Input, Btn, BtnRow } from './ui';
 import { useSet, DEFAULT_MARKET_PRICES, type MarketPrices } from '../../mod/set/store';
 import { toFa, toEn } from '../utils/fa';
 import { toastMsg } from '../../cor/store/toast';
+import { AppIcon } from '../icons/AppIcons';
 
 const ALL_FIELDS: Array<{
   key: keyof Omit<MarketPrices, 'updatedAt'>;
@@ -70,7 +71,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
       onClose={onClose}
       title="💰 قیمت‌های بازار"
       size="md"
-      footer={<BtnRow><Btn variant="primary" onClick={handleSave}>💾 ذخیره</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="ui_clipboard" size="1em" aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
     >
       <div style={{
         padding: 10, background: 'var(--accent-soft)',

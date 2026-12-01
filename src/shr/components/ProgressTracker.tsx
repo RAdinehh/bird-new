@@ -3,6 +3,7 @@ import { getGlobalFormat } from '../units/useFormat';
 import React, { useState, useEffect } from 'react';
 import { toFa } from '../utils/fa';
 import { useSet } from '../../mod/set/store';
+import { AppIcon } from '../icons/AppIcons';
 
 type Tone = 'accent' | 'warn' | 'danger' | 'info' | 'purple';
 
@@ -85,7 +86,7 @@ export default function ProgressTracker({
             fontWeight: 700,
           }}
         >
-          {done ? '✅ ' + label + ' — رسید' : '⏳ ' + label}
+          <><AppIcon name={done ? 'status_active' : 'reminder'} size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{done ? label + ' — رسید' : label}</>
         </span>
         <span
           style={{
@@ -191,7 +192,7 @@ export function MiniProgress({
         }}
       >
         <span style={{ color: c, fontWeight: 700 }}>
-          {done ? '✅ آماده' : '⏳ ' + getGlobalFormat().num(remain) + ' روز مانده'}
+          <><AppIcon name={done ? 'status_active' : 'reminder'} size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{done ? 'آماده' : getGlobalFormat().num(remain) + ' روز مانده'}</>
         </span>
         <span style={{ color: 'var(--muted)' }}>
           {getGlobalFormat().num(current)} / {getGlobalFormat().num(target)}

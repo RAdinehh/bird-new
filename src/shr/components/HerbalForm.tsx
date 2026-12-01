@@ -9,6 +9,7 @@ import {
   type MedicineTime, type SaleReason, type HerbalDetails,
 } from '../utils/itemDetails';
 import { ToggleChip } from './itemFormHelpers';
+import { AppIcon } from '../icons/AppIcons';
 
 export default function HerbalForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const h: HerbalDetails = item.herbalDetails || {
@@ -37,7 +38,7 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
       display: 'flex', flexDirection: 'column', gap: 8,
     }}>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>
-        🌿 داروی سنتی (گیاهی)
+        <AppIcon name="herbal" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />داروی سنتی (گیاهی)
       </div>
 
       <Field label="نام دوا" required>

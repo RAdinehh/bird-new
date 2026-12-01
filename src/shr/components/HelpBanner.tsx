@@ -14,7 +14,7 @@ interface Props {
 }
 
 const TONE_COLORS: Record<string, { bg: string; border: string; fg: string; icon: string }> = {
-  info: { bg: 'var(--info-soft)', border: 'var(--info)', fg: 'var(--info)', icon: 'ℹ️' },
+  info: { bg: 'var(--info-soft)', border: 'var(--info)', fg: 'var(--info)', icon: 'alert_info' },
   warn: { bg: 'var(--warn-soft)', border: 'var(--warn)', fg: 'var(--warn)', icon: 'alert_warning' },
   success: { bg: 'var(--accent-soft)', border: 'var(--accent-border)', fg: 'var(--accent)', icon: 'other' },
   danger: { bg: 'var(--danger-soft)', border: 'var(--danger)', fg: 'var(--danger)', icon: 'x' },

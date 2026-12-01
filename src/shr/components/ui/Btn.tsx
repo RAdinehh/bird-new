@@ -1,6 +1,7 @@
 import { t } from '../../domain/dictionary';
 /** components/ui/Btn.tsx */
 import React, { forwardRef } from 'react';
+import { AppIcon } from '../../icons/AppIcons';
 
 type BtnVariant = 'primary' | 'ghost' | 'danger' | 'outline' | 'subtle' | 'danger-outline';
 interface BtnProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,7 +34,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(({  variant = 'ghost'
       width: full ? '100%' : undefined,
       ...variants[variant], ...style
     }}>
-      {loading ? <span style={{ display: 'inline-flex' }}>⏳</span> : icon ? <span style={{ display: 'inline-flex' }}>{icon}</span> : null}
+      {loading ? <span style={{ display: 'inline-flex' }}><AppIcon name="ui_update_sync" size="1em" aria-hidden="true" /></span> : icon ? <span style={{ display: 'inline-flex' }}>{icon}</span> : null}
       {children}
     </button>
   );

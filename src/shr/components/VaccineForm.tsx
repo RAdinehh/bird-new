@@ -2,6 +2,7 @@ import { t } from '../domain/dictionary';
 import { Field, Grid2, Grid3, Input, Select } from './ui';
 import { parseFaNum } from '../utils/fa';
 import { type VaccineDetails } from '../utils/itemDetails';
+import { AppIcon } from '../icons/AppIcons';
 
 export default function VaccineForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const v: VaccineDetails = item.vaccineDetails || {
@@ -20,7 +21,7 @@ export default function VaccineForm({ item, updateItem }: { item: any; updateIte
       display: 'flex', flexDirection: 'column', gap: 8,
     }}>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--purple)', fontWeight: 700 }}>
-        💉 واکسن
+        <AppIcon name="vet_injection" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{t('vaccine')}
       </div>
 
       <Grid2>

@@ -11,6 +11,7 @@ import { renderMaybeIcon } from '../components/OptionIcon';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import type { MultiSelectState } from './useMultiSelect';
+import { AppIcon } from '../icons/AppIcons';
 
 interface Props<T> {
   ms: MultiSelectState<T>;
@@ -228,13 +229,13 @@ export default function MultiSelectBar<T>({
               fontWeight: 700,
             }}
           >
-            🗑 {deleteLabel}
+            <AppIcon name="broken" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{deleteLabel}
           </button>
         )}
 
         {ms.hasArchive && (
           <button type="button" onClick={ms.doArchive} style={btnBase}>
-            📦 {archiveLabel}
+            <AppIcon name="archive_box" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{archiveLabel}
           </button>
         )}
 

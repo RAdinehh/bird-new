@@ -1,3 +1,4 @@
+import { AppIcon } from '../icons/AppIcons';
 /**
  * SourceBadge.tsx — نشانگر منبع داده (آیکون کوچیک)
  *
@@ -22,13 +23,13 @@ const CONFIG: Record<SourceType, { icon: string; bg: string; color: string; titl
     title: 'از استاندارد',
   },
   preset: {
-    icon: '⚡',
+    icon: 'power',
     bg: 'var(--info, #0ea5e9)',
     color: '#fff',
     title: 'از preset',
   },
   parent: {
-    icon: '⬆',
+    icon: 'profit_trend',
     bg: 'var(--warn)',
     color: '#fff',
     title: 'از والد',

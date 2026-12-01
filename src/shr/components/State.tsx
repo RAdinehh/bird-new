@@ -4,6 +4,7 @@ import { renderMaybeIcon } from './OptionIcon';
  * همه ماژول‌ها می‌توانند از این‌ها استفاده کنند
  */
 import type { ReactNode } from 'react';
+import { AppIcon } from '../icons/AppIcons';
 
 interface StateProps {
   icon?: string;
@@ -54,7 +55,7 @@ export function ErrorState({ title = 'خطا در بارگذاری', hint, onRet
       borderRadius: 'var(--r-lg)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8
     }}>
-      <div style={{ fontSize: 48, lineHeight: 1 }}>⚠️</div>
+      <div style={{ lineHeight: 1 }}><AppIcon name="alert_important" size={48} aria-hidden="true" /></div>
       <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--danger)' }}>{title}</div>
       {hint ? (
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.8 }}>{hint}</div>

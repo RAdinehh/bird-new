@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { OptionIcon } from '../OptionIcon';
 import type { AppIconKey } from '../../icons/AppIcons';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { AppIcon } from '../../icons/AppIcons';
 
 function extractText(node: ReactNode): string {
   if (node == null || typeof node === 'boolean') return '';
@@ -51,7 +52,7 @@ export function Row({ l, v, accent, warn, autoFrom, icon }: { l: ReactNode; v: R
       </div>
       {autoFrom && (
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--accent)', fontWeight: 600, opacity: 1, textAlign: 'left' }}>
-          {'✨ از ' + autoFrom}
+          <><AppIcon name="ui_sparkles" size="1em" aria-hidden="true" style={{ marginLeft: 3 }} />{'از ' + autoFrom}</>
         </div>
       )}
     </div>

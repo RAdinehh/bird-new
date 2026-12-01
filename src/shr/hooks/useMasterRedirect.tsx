@@ -9,6 +9,7 @@ import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Btn, BtnRow, Modal } from '../../shr/components/ui';
 import { getMasterPath, getMasterMessage, type DataEntity } from '../../mod/brd/data-ownership';
+import { AppIcon } from '../icons/AppIcons';
 
 interface RedirectState {
   entity: DataEntity;
@@ -49,7 +50,7 @@ export function useMasterRedirect() {
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ fontSize: '2em', marginBottom: 8 }}>⚠️</div>
+          <div style={{ marginBottom: 8 }}><AppIcon name="alert_important" size="2em" aria-hidden="true" /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{state.name}» توی لیست نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             {getMasterMessage(state.entity)}

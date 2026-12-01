@@ -4,12 +4,13 @@
 import { useToast } from '../../cor/store/toast';
 import type { Toast, ToastType } from '../../cor/store/toast';
 import { useSet } from '../../mod/set/store';
+import { AppIcon, type AppIconKey } from '../icons/AppIcons';
 
-const TYPE_ICON: Record<ToastType, string> = {
-  success: '✅',
-  error: '❌',
-  warn: '⚠️',
-  info: 'ℹ️',
+const TYPE_ICON: Record<ToastType, AppIconKey> = {
+  success: 'status_active',
+  error: 'broken',
+  warn: 'alert_important',
+  info: 'alert_info',
 };
 
 const TYPE_COLOR: Record<ToastType, string> = {
@@ -90,7 +91,7 @@ export default function ToastHost() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 12, flexShrink: 0,
               }}
-            >{TYPE_ICON[t.type]}</span>
+            ><AppIcon name={TYPE_ICON[t.type]} size="1.1em" aria-hidden="true" /></span>
             <span style={{ flex: 1, lineHeight: 1.5, wordBreak: 'break-word' }}>{t.message}</span>
           </div>
         );

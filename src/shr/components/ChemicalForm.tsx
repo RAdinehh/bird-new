@@ -7,6 +7,7 @@ import {
   type MedicineTime, type ChemicalDetails,
 } from '../utils/itemDetails';
 import { ToggleChip } from './itemFormHelpers';
+import { AppIcon } from '../icons/AppIcons';
 
 export default function ChemicalForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
   const c: ChemicalDetails = item.chemicalDetails || {
@@ -25,7 +26,7 @@ export default function ChemicalForm({ item, updateItem }: { item: any; updateIt
       display: 'flex', flexDirection: 'column', gap: 8,
     }}>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--info)', fontWeight: 700 }}>
-        💊 داروی شیمیایی
+        <AppIcon name="meds" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />داروی شیمیایی
       </div>
 
       <Grid2>

@@ -15,6 +15,7 @@ import type { FilterDef, SortDef, FilterState, SortState } from './types';
 import { summarizeChip, isEmptyVal } from './filterHelpers';
 import { FilterGroupBody } from './FilterGroupBody';
 import { toFa } from '../utils/fa';
+import { AppIcon } from '../icons/AppIcons';
 
 interface Props<T> {
   filterDefs: FilterDef<T>[];
@@ -179,7 +180,7 @@ export function FilterBar<T>({
         {setGroupBy && (
           <button type="button" onClick={() => setOpenGroup(true)}
             aria-label="گروه‌بندی" style={topBtn(groupBy !== 'none')}>
-            <span>📁</span>
+            <AppIcon name="folder" size="1em" aria-hidden="true" />
             <span>{getGroupLabel(groupBy)}</span>
           </button>
         )}
@@ -200,7 +201,7 @@ export function FilterBar<T>({
             }}
             title={`${getGlobalFormat().count(recycleCount)} ${recycleLabel} در سبد بازیابی`}
           >
-            <span>🗑️</span>
+            <AppIcon name="broken" size="1em" aria-hidden="true" />
             <span>بازیابی ({getGlobalFormat().count(recycleCount)})</span>
             {!isAcknowledged && (
               <span
