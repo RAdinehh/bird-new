@@ -86,9 +86,9 @@ export default function AboutTab() {
       <Section title="راهنما و آموزش">
         <LinkRow icon="alert_info" label={`سؤالات متداول (${fmt.count(FAQS.length)})`} onClick={() => setOpenFaq(true)} />
         <LinkRow icon="ui_guide_book" label="راهنمای کاربری" onClick={() => setOpenGuide(true)} />
-        <LinkRow icon="reminder" label="نمایش مجدد راهنماهای صفحه‌ها" onClick={resetHelpBanners} />
+        <LinkRow icon="book_guide" label="نمایش مجدد راهنماهای صفحه‌ها" onClick={resetHelpBanners} />
         <LinkRow
-          icon="other"
+          icon="undo_reset"
           label="بازنشانی آموزش اولیه"
           onClick={() => {
             safeStorage.remove('pm-onboarding-done');

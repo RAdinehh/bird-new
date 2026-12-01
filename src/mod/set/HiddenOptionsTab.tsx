@@ -38,7 +38,7 @@ export default function HiddenOptionsTab() {
     return (
       <PageContainer>
         <Empty
-          icon={<OptionIcon icon="archive_box" size={UI_TOKENS.icon.kpiCard} />}
+          icon={<OptionIcon icon="ui_restore_folder" size={UI_TOKENS.icon.kpiCard} />}
           title="چیزی مخفی نشده"
           desc="وقتی آیتم سفارشی رو حذف کنی، اینجا نگه‌داری می‌شه تا بتونی برگردونی."
         />
