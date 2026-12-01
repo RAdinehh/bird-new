@@ -6,4 +6,4 @@ export const CAL_LOCALE = {
   vaccine_injection: { label: 'تزریق', icon: 'tag' },
   unit_dose: { label: 'دوز', icon: 'tag' },
   days_remaining: { label: 'روز مانده', icon: 'date' },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

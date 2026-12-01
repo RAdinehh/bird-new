@@ -54,5 +54,5 @@ export const SHR_LOCALE = {
   label_remaining: { label: 'مانده', icon: 'tag' },
   status_healthy: { label: 'سالم', icon: 'tag' },
   unit_liter: { label: 'لیتر', icon: 'tag' },
-  unit_ml: { label: 'میلی‌لیتر', icon: 'tag', aliases: ['میلی لیتر'] },
-} as const satisfies Record<string, DictionaryEntry>;
+  unit_ml: { label: 'میلی‌لیتر', icon: 'tag' },
+  } as const satisfies Record<string, DictionaryEntry>;

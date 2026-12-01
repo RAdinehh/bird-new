@@ -7,5 +7,5 @@ export const HAL_LOCALE = {
   litter: { label: 'بستر', icon: 'litter' },
   hall_capacity: { label: 'ظرفیت', icon: 'tag' },
   hall_section: { label: 'بخش', icon: 'tag' },
-  unit_head: { label: 'راس', icon: 'tag', aliases: ['رأس'] },
-} as const satisfies Record<string, DictionaryEntry>;
+  unit_head: { label: 'راس', icon: 'tag' },
+  } as const satisfies Record<string, DictionaryEntry>;

@@ -19,5 +19,5 @@ export const FLK_LOCALE = {
   flock_hatch_date: { label: 'تاریخ هچ', icon: 'tag' },
   flock_purchase_date: { label: 'تاریخ خرید', icon: 'date' },
   flock_shipping_cost: { label: 'هزینه حمل', icon: 'tag' },
-  flock_source: { label: 'گله مبدأ', icon: 'tag', aliases: ['گله مبدا'] },
-} as const satisfies Record<string, DictionaryEntry>;
+  flock_source: { label: 'گله مبدأ', icon: 'tag' },
+  } as const satisfies Record<string, DictionaryEntry>;

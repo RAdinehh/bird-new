@@ -6,4 +6,4 @@ export const ARC_LOCALE = {
   not_recorded: { label: 'ثبت نشده', icon: 'tag' },
   lower_is_better: { label: 'کمتر بهتر', icon: 'tag' },
   higher_is_better: { label: 'بیشتر بهتر', icon: 'tag' },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

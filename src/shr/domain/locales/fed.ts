@@ -14,4 +14,4 @@ export const FED_LOCALE = {
   nutrient_methionine: { label: 'متیونین', icon: 'tag' },
   nutrient_lysine: { label: 'لیزین', icon: 'tag' },
   growth_stage: { label: 'مرحله', icon: 'tag' },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

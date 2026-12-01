@@ -6,4 +6,4 @@ export const WHS_LOCALE = {
   equipment_item: { label: 'تجهیز', icon: 'equipment', aliases: ['دستگاه'] },
   feeder: { label: 'دانخوری', icon: 'feeder' },
   drinker: { label: 'آبخوری', icon: 'drinker' },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

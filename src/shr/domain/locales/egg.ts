@@ -8,4 +8,4 @@ export const EGG_LOCALE = {
   soft_egg: { label: 'تخم پوسته‌نرم', icon: 'soft_egg', aliases: ['تخم بدون پوسته'] },
   dirty_egg: { label: 'تخم کثیف', icon: 'dirty_egg', aliases: ['تخم آلوده'] },
   rotten_egg: { label: 'تخم فاسد', icon: 'rotten_egg', aliases: ['تخم گندیده'] },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

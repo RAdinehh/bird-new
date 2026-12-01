@@ -29,4 +29,4 @@ export const TRA_LOCALE = {
   check_bounced: { label: 'برگشتی', icon: 'alert_critical' },
   manure: { label: 'کود', icon: 'manure', aliases: ['کود مرغی'] },
   herbal: { label: 'داروی گیاهی', icon: 'herbal', aliases: ['گیاهی'] },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;

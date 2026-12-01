@@ -9,4 +9,4 @@ export const BRD_LOCALE = {
   pigeon: { label: 'کبوتر', icon: 'tag' },
   breed_native: { label: 'بومی', icon: 'tag' },
   breed_ornamental: { label: 'تزئینی', icon: 'tag' },
-} as const satisfies Record<string, DictionaryEntry>;
+  } as const satisfies Record<string, DictionaryEntry>;
