@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import { DICTIONARY, t, tIcon, lookupByTerm, type DictionaryKey } from '../shr/domain/dictionary';
 import { normalizePersianText } from '../shr/domain/normalizeFa';
@@ -44,5 +47,93 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
     expect(resolveTermIcon('تخم نطفه‌دار')).toBe('fertile_egg');
     expect(resolveTermIcon('تخم نطفه دار')).toBe('fertile_egg');
     expect(resolveTermIcon('داروی گیاهی')).toBe('herbal');
+  });
+
+  it('prevents hardcoding any Persian label that already exists in DICTIONARY', () => {
+    const labelToKey = new Map<string, DictionaryKey>();
+    for (const [key, entry] of entries) {
+      labelToKey.set(normalizePersianText(entry.label), key);
+    }
+
+    const ignoredDirs = new Set(['node_modules', 'test', 'domain', 'icons', 'guide', 'standards']);
+    const violations: string[] = [];
+
+    const scanFile = (fp: string) => {
+      const code = fs.readFileSync(fp, 'utf8');
+      const sf = ts.createSourceFile(
+        fp,
+        code,
+        ts.ScriptTarget.Latest,
+        true,
+        fp.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+      );
+
+      const report = (node: ts.Node, text: string, key: DictionaryKey) => {
+        const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+        const rel = path.relative(process.cwd(), fp).replace(/\\/g, '/');
+        violations.push(`${rel}:${line + 1} -> "${text}" (use t('${key}'))`);
+      };
+
+      const visit = (node: ts.Node) => {
+        // نادیده گرفتن مقایسه‌های منطقی (===, !==, ==, !=)
+        if (
+          ts.isBinaryExpression(node) &&
+          [
+            ts.SyntaxKind.EqualsEqualsEqualsToken,
+            ts.SyntaxKind.ExclamationEqualsEqualsToken,
+            ts.SyntaxKind.EqualsEqualsToken,
+            ts.SyntaxKind.ExclamationEqualsToken,
+          ].includes(node.operatorToken.kind)
+        ) {
+          return;
+        }
+
+        if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+          if (ts.isImportDeclaration(node.parent) || ts.isExportDeclaration(node.parent)) return;
+          if (ts.isPropertyAssignment(node.parent) && node.parent.name === node) return;
+          if (
+            ts.isCallExpression(node.parent) &&
+            ts.isIdentifier(node.parent.expression) &&
+            ['t', 'dt'].includes(node.parent.expression.text)
+          ) {
+            return;
+          }
+
+          if (node.text === node.text.trim()) {
+            const key = labelToKey.get(normalizePersianText(node.text));
+            if (key) report(node, node.text, key);
+          }
+        } else if (ts.isJsxText(node)) {
+          const trimmed = node.getText(sf).trim();
+          if (trimmed) {
+            const key = labelToKey.get(normalizePersianText(trimmed));
+            if (key) report(node, trimmed, key);
+          }
+        }
+
+        ts.forEachChild(node, visit);
+      };
+
+      visit(sf);
+    };
+
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (ignoredDirs.has(e.name)) continue;
+          walk(full);
+        } else if (/\.(ts|tsx)$/.test(e.name) && !e.name.endsWith('.d.ts') && !e.name.includes('.test.')) {
+          scanFile(full);
+        }
+      }
+    };
+
+    walk(path.resolve(process.cwd(), 'src'));
+
+    expect(
+      violations,
+      `Found ${violations.length} hardcoded dictionary terms:\n${violations.slice(0, 20).join('\n')}`,
+    ).toEqual([]);
   });
 });
