@@ -21,7 +21,7 @@ export const KIND_MAP: Record<string, KindInfo> = {
   turkey:     { emoji: 'turkey', label: t('turkey') },
   quail:      { emoji: 'quail', label: t('quail') },
   goose:      { emoji: 'goose', label: t('goose') },
-  swan_goose: { emoji: 'swan_goose', label: 'قوغاز' },
+  swan_goose: { emoji: 'swan_goose', label: t('swan_goose') },
   pigeon:     { emoji: 'pigeon', label: t('pigeon') },
 };
 

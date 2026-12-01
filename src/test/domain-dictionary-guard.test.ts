@@ -1,3 +1,4 @@
+import { DEFAULT_SPECIES } from '../mod/brd/species';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -227,5 +228,18 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
       orphanFiles,
       `Orphan/unregistered SVG files found on disk: ${orphanFiles.join(', ')}`,
     ).toEqual([]);
+  });
+  it('has every built-in species from species.ts registered in DICTIONARY and ICON_KEYS', () => {
+    const iconKeySet = new Set<string>(ICON_KEYS as readonly string[]);
+    const missingInDict: string[] = [];
+    const missingIcons: string[] = [];
+
+    for (const sp of DEFAULT_SPECIES) {
+      if (!(sp.kind in DICTIONARY)) missingInDict.push(sp.kind);
+      if (!iconKeySet.has(sp.icon)) missingIcons.push(`${sp.kind}->${sp.icon}`);
+    }
+
+    expect(missingInDict, `Species missing in DICTIONARY: ${missingInDict.join(', ')}`).toEqual([]);
+    expect(missingIcons, `Species icons missing in ICON_KEYS: ${missingIcons.join(', ')}`).toEqual([]);
   });
 });

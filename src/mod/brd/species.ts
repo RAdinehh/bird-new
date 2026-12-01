@@ -28,7 +28,7 @@ export const DEFAULT_SPECIES: Species[] = [
   { kind: 'turkey',     nameFa: t('turkey'),  nameEn: 'Turkey',     icon: 'turkey',     builtIn: true },
   { kind: 'duck',       nameFa: t('duck'),     nameEn: 'Duck',       icon: 'duck',       builtIn: true },
   { kind: 'goose',      nameFa: t('goose'),      nameEn: 'Goose',      icon: 'goose',      builtIn: true },
-  { kind: 'swan_goose', nameFa: 'قوغاز',    nameEn: 'Swan Goose', icon: 'swan_goose', builtIn: true },
+  { kind: 'swan_goose', nameFa: t('swan_goose'),    nameEn: 'Swan Goose', icon: 'swan_goose', builtIn: true },
   { kind: 'quail',      nameFa: t('quail'),  nameEn: 'Quail',      icon: 'quail',      builtIn: true },
   { kind: 'pigeon',     nameFa: t('pigeon'),    nameEn: 'Pigeon',     icon: 'pigeon',     builtIn: true },
 ];

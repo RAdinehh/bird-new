@@ -208,7 +208,7 @@ export default function BreedForm({
                   const k = c.birdKind || c.kind || c.type || '';
                         const n = c.name || '';
                         const detectedKind = detectConceptId(n);
-                        const icon = (k === 'swan_goose' || c.name?.includes('قوغاز')) ? 'swan_goose' : (k === 'pigeon' || c.name?.includes(t('pigeon'))) ? 'pigeon' : (k === 'goose') ? 'goose' : (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'farm_broiler' : 'chicken';
+                        const icon = (k === 'swan_goose' || c.name?.includes(t('swan_goose'))) ? 'swan_goose' : (k === 'pigeon' || c.name?.includes(t('pigeon'))) ? 'pigeon' : (k === 'goose') ? 'goose' : (k === 'duck' || detectedKind === 'water') ? 'duck' : (k === 'turkey') ? 'turkey' : (k === 'quail') ? 'quail' : (k === 'broiler' || detectedKind === 'broiler') ? 'farm_broiler' : 'chicken';
                         return { value: c.id, label: c.name, icon };
                 })}
                 placeholder={t('label_select_placeholder')}

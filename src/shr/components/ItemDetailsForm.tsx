@@ -190,7 +190,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     const rawIcon = String(b?.icon || '').trim();
     if (rawIcon && rawIcon !== 'bird' && rawIcon !== '🐔' && rawIcon !== '🐓') return rawIcon;
     const nm = String(b?.name || '');
-    if (nm.includes('قوغاز')) return 'swan_goose';
+    if (nm.includes(t('swan_goose'))) return 'swan_goose';
     if (nm.includes(t('goose'))) return 'goose';
     if (nm.includes(t('duck'))) return 'duck';
     if (nm.includes(t('turkey'))) return 'turkey';
