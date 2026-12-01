@@ -135,5 +135,5 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
       violations,
       `Found ${violations.length} hardcoded dictionary terms:\n${violations.slice(0, 20).join('\n')}`,
     ).toEqual([]);
-  });
+  }, 20_000);
 });

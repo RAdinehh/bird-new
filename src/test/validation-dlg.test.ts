@@ -5,6 +5,8 @@ const mkBase = (overrides: any = {}) => ({
   flockId: 'flock-1',
   date: '1400/01/01',
   entryTime: '07:30',
+  temperatureMin: 20,
+  temperatureMax: 25,
   eatingEggs: 0,
   fertileEggs: 0,
   brokenEggs: 0,

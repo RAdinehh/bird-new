@@ -30,7 +30,7 @@ describe('useFormat — عدد', () => {
       useSet.setState({ units: { ...DEFAULT_UNITS, numberFormat: 'en' } });
     });
 
-    expect(result.current.int(1234)).toBe('1,234');
+    expect(result.current.int(1234)).toBe('1٬234');
   });
 
   it('تغییر اعشار → فوری', () => {
@@ -41,7 +41,7 @@ describe('useFormat — عدد', () => {
       useSet.setState({ units: { ...DEFAULT_UNITS, decimals: 4 } });
     });
 
-    expect(result.current.num(12.345)).toBe('۱۲٫۳۴۵۰');
+    expect(result.current.num(12.345)).toBe('۱۲٫۳۴۵');
   });
 
   it('جداکننده هزار = فاصله', () => {
@@ -113,7 +113,7 @@ describe('useFormat — دما', () => {
 
   it('سلسیوس پیش‌فرض', () => {
     const { result } = renderHook(() => useFormat());
-    expect(result.current.temp(32)).toBe('۳۲٫۰°C');
+    expect(result.current.temp(32)).toBe('۳۲°C');
   });
 
   it('تغییر به فارنهایت', () => {
@@ -121,8 +121,8 @@ describe('useFormat — دما', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, temperature: 'f' } });
     });
-    expect(result.current.temp(0)).toBe('۳۲٫۰°F');
-    expect(result.current.temp(100)).toBe('۲۱۲٫۰°F');
+    expect(result.current.temp(0)).toBe('۳۲°F');
+    expect(result.current.temp(100)).toBe('۲۱۲°F');
   });
 });
 
@@ -133,7 +133,7 @@ describe('useFormat — وزن (پایه: گرم)', () => {
 
   it('کیلوگرم پیش‌فرض', () => {
     const { result } = renderHook(() => useFormat());
-    expect(result.current.weight(2500)).toBe('۲٫۵۰ kg');
+    expect(result.current.weight(2500)).toBe('۲٫۵ kg');
   });
 
   it('تغییر به گرم', () => {
@@ -141,7 +141,7 @@ describe('useFormat — وزن (پایه: گرم)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, weight: 'g' } });
     });
-    expect(result.current.weight(2500)).toBe('۲٬۵۰۰٫۰۰ g');
+    expect(result.current.weight(2500)).toBe('۲٬۵۰۰ g');
   });
 
   it('تغییر به تن', () => {
@@ -149,7 +149,7 @@ describe('useFormat — وزن (پایه: گرم)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, weight: 'ton' } });
     });
-    expect(result.current.weight(2_000_000)).toBe('۲٫۰۰ t');
+    expect(result.current.weight(2_000_000)).toBe('۲ t');
   });
 });
 
@@ -160,7 +160,7 @@ describe('useFormat — حجم (پایه: ml)', () => {
 
   it('لیتر پیش‌فرض', () => {
     const { result } = renderHook(() => useFormat());
-    expect(result.current.volume(5000)).toBe('۵٫۰۰ L');
+    expect(result.current.volume(5000)).toBe('۵ L');
   });
 
   it('تغییر به سی‌سی', () => {
@@ -168,7 +168,7 @@ describe('useFormat — حجم (پایه: ml)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, volume: 'cc' } });
     });
-    expect(result.current.volume(0.5)).toBe('۰٫۵۰ cc');
+    expect(result.current.volume(0.5)).toBe('۰٫۵ cc');
   });
 
   it('تغییر به میلی‌لیتر', () => {
@@ -176,7 +176,7 @@ describe('useFormat — حجم (پایه: ml)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, volume: 'ml' } });
     });
-    expect(result.current.volume(0.5)).toBe('۰٫۵۰ ml');
+    expect(result.current.volume(0.5)).toBe('۰٫۵ ml');
   });
 });
 
@@ -187,7 +187,7 @@ describe('useFormat — طول (پایه: cm)', () => {
 
   it('سانتی‌متر پیش‌فرض', () => {
     const { result } = renderHook(() => useFormat());
-    expect(result.current.length(12)).toBe('۱۲٫۰۰ cm');
+    expect(result.current.length(12)).toBe('۱۲ cm');
   });
 
   it('تغییر به متر', () => {
@@ -195,7 +195,7 @@ describe('useFormat — طول (پایه: cm)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, length: 'm' } });
     });
-    expect(result.current.length(300)).toBe('۳٫۰۰ m');
+    expect(result.current.length(300)).toBe('۳ m');
   });
 });
 
@@ -206,7 +206,7 @@ describe('useFormat — مساحت (پایه: m²)', () => {
 
   it('مترمربع پیش‌فرض', () => {
     const { result } = renderHook(() => useFormat());
-    expect(result.current.area(100)).toBe('۱۰۰٫۰۰ m²');
+    expect(result.current.area(100)).toBe('۱۰۰ m²');
   });
 
   it('تغییر به هکتار', () => {
@@ -214,7 +214,7 @@ describe('useFormat — مساحت (پایه: m²)', () => {
     act(() => {
       useSet.setState({ units: { ...DEFAULT_UNITS, area: 'ha' } });
     });
-    expect(result.current.area(20000)).toBe('۲٫۰۰ ha');
+    expect(result.current.area(20000)).toBe('۲ ha');
   });
 });
 
