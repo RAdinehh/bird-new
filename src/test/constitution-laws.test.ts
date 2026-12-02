@@ -285,4 +285,23 @@ describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-R
       `[LAW-SELECTOR-UI] Raw emojis found in selector/modal/option labels. Replace with OptionIcon or standard UI icons:\n  ${violations.join('\n  ')}`
     ).toEqual([]);
   });
+
+  it('[LAW-EXTRACTION-PROTOCOL] Two-Stage AST Extraction Standard: enforces AST-based structural extraction without brittle multi-line regex in guard tests', () => {
+    const testDir = path.resolve(process.cwd(), 'src/test');
+    const guardFiles = walkTs(testDir).filter((f) => /-(guard|laws|integrity)\.test\.ts$/.test(f));
+    const violations: string[] = [];
+
+    for (const gf of guardFiles) {
+      const rel = path.relative(process.cwd(), gf).replace(/\\/g, '/');
+      const txt = fs.readFileSync(gf, 'utf8');
+      if (/[\s\S]\{\d+,\d+\}/.test(txt)) {
+        violations.push(`${rel}: uses bounded multi-line quantifier ([\\s\\S]{m,n}) instead of AST traversal`);
+      }
+    }
+
+    expect(
+      violations,
+      `[LAW-EXTRACTION-PROTOCOL] Stage 1 (Exhaustive AST Extraction) requires real TypeScript AST traversal rather than bounded multi-line regex:\n  ${violations.join('\n  ')}`
+    ).toEqual([]);
+  });
 });

@@ -42,3 +42,8 @@
 1. **Deduplication First ([LAW-DEDUP]):** Before adding any new rule, helper, or guard, audit existing laws in `src/test/` so rules remain single-source and non-redundant.
 2. **Global Standard Comparison (Strengths vs. Weaknesses):** Before designing or refactoring any module/feature, benchmark the proposed approach against global industry standards and explicitly compare it with the current codebase to identify **Strengths** (preserve) and **Weaknesses** (remediate).
 3. **Zero-Guesswork & Root-Cause Resolution:** Never patch symptoms blindly or guess file structures/APIs. Inspect the real source files first, trace the exact root cause, use TypeScript AST (`ts.createSourceFile`) for structural codemods, and ship a complete, comprehensive fix via `bash scripts/ship.sh "<commit message>"`.
+
+## Two-Stage Exhaustive AST Extraction Protocol ([LAW-EXTRACTION-PROTOCOL])
+
+- **Stage 1 — Exhaustive AST Extraction & Audit (No Early Filtering, No Sampling):** Before analyzing or modifying UI flows, modals, selectors, or option lists, extract all matching AST nodes and collections across real source files without dropping items early or guessing.
+- **Stage 2 — Logic Audit & Root-Cause Fix:** Inspect how extracted components and options actually work, identify strengths to preserve and weaknesses/bugs to fix, and apply a complete root-cause fix verified via `bash scripts/ship.sh "<commit message>"`.
