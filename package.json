@@ -15,7 +15,12 @@
     "ci": "npm run typecheck && npm run test:ci",
     "check:catch": "grep -rn 'catch (e) {}' src/mod --include='*.ts*' || true",
     "lint": "eslint src",
-    "icons:sync": "node scripts/sync-icons.mjs && npx tsc --noEmit"
+    "icons:sync": "node scripts/sync-icons.mjs && npx tsc --noEmit",
+    "verify:guards": "vitest run --pool=vmThreads --no-color src/test/engineering-ratchet-guard.test.ts src/test/icon-integrity.test.ts src/test/domain-dictionary-guard.test.ts src/test/architecture-rca-guard.test.ts",
+    "verify": "npm run typecheck && npm run verify:guards && npm run build",
+    "inspect": "node scripts/inspect.ts",
+    "impact": "node scripts/impact.ts",
+    "xray": "node scripts/xray-module.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",
