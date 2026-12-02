@@ -261,4 +261,28 @@ describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-R
       `[LAW-DEDUP] Duplicate governance rule codes detected — consolidate instead of duplicating:\n  ${duplicates.join('\n  ')}`
     ).toEqual([]);
   });
+
+  it('[LAW-SELECTOR-UI] Selectors, Modals & Option Lists Governance: enforces OptionIcon usage and forbids raw emojis in option/item/choice definitions', () => {
+    const violations: string[] = [];
+    const rawEmojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+    for (const abs of APP_FILES) {
+      const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      if (rel === 'src/shr/components/EmojiPicker.tsx') continue;
+
+      const txt = fs.readFileSync(abs, 'utf8');
+      const lines = txt.split(/\r?\n/);
+
+      lines.forEach((ln, idx) => {
+        if (rawEmojiRe.test(ln) && /(?:label|title|text|option|item|choice|placeholder)/i.test(ln)) {
+          violations.push(`${rel}:${idx + 1} (raw emoji in UI label/option — use OptionIcon)`);
+        }
+      });
+    }
+
+    expect(
+      violations,
+      `[LAW-SELECTOR-UI] Raw emojis found in selector/modal/option labels. Replace with OptionIcon or standard UI icons:\n  ${violations.join('\n  ')}`
+    ).toEqual([]);
+  });
 });
