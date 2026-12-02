@@ -512,7 +512,7 @@ useEffect(() => {
                       )}
                     </div>
                   );
-                })}
+                }, { source: 'dlg' })}
               </div>
             )
           )}

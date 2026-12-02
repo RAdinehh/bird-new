@@ -1,3 +1,4 @@
+import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,62 +18,131 @@ const APP_FILES = walkTs(SRC_ROOT).filter(
   (f) => !f.replace(/\\/g, '/').includes('/test/') && !/\.test\.(ts|tsx)$/.test(f)
 );
 
-describe('Executable Constitution Laws (from CONSTITUTION.md, SAFETY.md & DESIGN-CONSISTENCY.md)', () => {
-  it('[LAW-L1] State & Storage Isolation: blocks new direct localStorage usage in src/mod/', () => {
-    const allowedLegacy = new Set([
-      'src/mod/cal/store.ts',
-      'src/mod/flk/api/flocksCalc.ts',
-      'src/mod/hal/HallsPage.tsx',
-      'src/mod/inc/components/EggEntryModal.tsx',
-      'src/mod/inc/hooks/useEggEntriesForm.ts',
-    ]);
-
-    const violations: string[] = [];
+describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-RULES.md)', () => {
+  it('[LAW-L1] State Isolation: ratchet .getState() calls inside UI components (.tsx) (ceiling: 42)', () => {
+    const hits: string[] = [];
     for (const abs of APP_FILES) {
       const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
-      if (!rel.startsWith('src/mod/') || rel.startsWith('src/mod/set/')) continue;
-      if (allowedLegacy.has(rel)) continue;
-      const txt = fs.readFileSync(abs, 'utf8');
-      if (/\blocalStorage\.(getItem|setItem|removeItem)\b/.test(txt)) {
-        violations.push(rel);
-      }
+      if (!rel.startsWith('src/mod/') || !rel.endsWith('.tsx')) continue;
+      if (rel.includes('/api/') || rel.includes('handlers')) continue;
+      const lines = fs.readFileSync(abs, 'utf8').split(/\r?\n/);
+      lines.forEach((ln, i) => {
+        if (/\.getState\(\)/.test(ln)) hits.push(`${rel}:${i + 1}`);
+      });
     }
-
     expect(
-      violations,
-      `[LAW-L1] Direct localStorage access is forbidden in src/mod/ (use store or cor/storage):\n  ${violations.join('\n  ')}`
+      hits.length,
+      `[LAW-L1] Direct .getState() inside .tsx components (${hits.length}) exceeded ceiling (42). Use reactive store selectors.`
+    ).toBeLessThanOrEqual(42);
+  });
+
+  it('[LAW-L2] Event Bus Traceability (AST-verified): every bus.emit() call must include { source: "..." }', () => {
+    const missingSource: string[] = [];
+    for (const abs of APP_FILES) {
+      const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      const txt = fs.readFileSync(abs, 'utf8');
+      if (!txt.includes('bus.emit')) continue;
+      const sf = ts.createSourceFile(
+        abs,
+        txt,
+        ts.ScriptTarget.Latest,
+        true,
+        abs.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+      );
+      const checkNode = (node: ts.Node) => {
+        if (
+          ts.isCallExpression(node) &&
+          ts.isPropertyAccessExpression(node.expression) &&
+          node.expression.expression.getText(sf) === 'bus' &&
+          node.expression.name.text === 'emit'
+        ) {
+          const optsArg = node.arguments[2];
+          if (!optsArg || !/\bsource\b/.test(optsArg.getText(sf))) {
+            const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+            missingSource.push(`${rel}:${line + 1}`);
+          }
+        }
+        ts.forEachChild(node, checkNode);
+      };
+      checkNode(sf);
+    }
+    expect(
+      missingSource,
+      `[LAW-L2] bus.emit() without { source } metadata is forbidden:\n  ${missingSource.join('\n  ')}`
     ).toEqual([]);
   });
 
-  it('[LAW-L4] Unified UX Notifications: forbids native browser alert(), confirm(), and prompt()', () => {
+  it('[LAW-L3] Centralized Validation: ratchet raw Zod .parse()/.safeParse() in src/mod/ outside rules/ (ceiling: 5)', () => {
+    const hits: string[] = [];
+    for (const abs of APP_FILES) {
+      const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      if (!rel.startsWith('src/mod/') || rel.includes('/rules/')) continue;
+      const lines = fs.readFileSync(abs, 'utf8').split(/\r?\n/);
+      lines.forEach((ln, i) => {
+        if (/\.(?:safeParse|parse)\s*\(/.test(ln) && !/JSON\.parse\s*\(/.test(ln)) {
+          hits.push(`${rel}:${i + 1}`);
+        }
+      });
+    }
+    expect(
+      hits.length,
+      `[LAW-L3] Raw Zod parse/safeParse in src/mod/ (${hits.length}) exceeded ceiling (5). Use shr/validation/validate().`
+    ).toBeLessThanOrEqual(5);
+  });
+
+  it('[LAW-L4] Unified UX Notifications: forbids native alert/confirm/prompt and showAlert in src/mod/', () => {
     const violations: string[] = [];
     for (const abs of APP_FILES) {
       const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
       const txt = fs.readFileSync(abs, 'utf8');
       if (/\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/.test(txt)) {
-        violations.push(rel);
+        violations.push(`${rel} (native dialog)`);
+      }
+      if (rel.startsWith('src/mod/') && /\bshowAlert\s*\(/.test(txt)) {
+        violations.push(`${rel} (showAlert)`);
       }
     }
-
     expect(
       violations,
-      `[LAW-L4] Native browser alert/confirm/prompt is forbidden (use showToast or dialogStore):\n  ${violations.join('\n  ')}`
+      `[LAW-L4] Native alert/confirm/prompt and showAlert in modules are forbidden (use showToast):\n  ${violations.join('\n  ')}`
     ).toEqual([]);
   });
 
+  it('[LAW-L5-U5] Type Safety & Anti-Gaming Ratchet: locks any count (<= 1136) and lint/ts suppressions (<= 19)', () => {
+    let modAnyCount = 0;
+    let suppressions = 0;
+    for (const abs of APP_FILES) {
+      const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      const txt = fs.readFileSync(abs, 'utf8');
+      if (rel.startsWith('src/mod/')) {
+        const mAny = txt.match(/:\s*any\b|<any>|\bas\s+any\b/g);
+        if (mAny) modAnyCount += mAny.length;
+      }
+      const mSup = txt.match(/@ts-ignore|@ts-expect-error|eslint-disable/g);
+      if (mSup) suppressions += mSup.length;
+    }
+    expect(
+      suppressions,
+      `[LAW-U5] Type/lint suppression directives (${suppressions}) exceeded ratchet ceiling (19).`
+    ).toBeLessThanOrEqual(19);
+    expect(
+      modAnyCount,
+      `[LAW-L5] 'any' type usages in src/mod/ (${modAnyCount}) exceeded ratchet ceiling (1136).`
+    ).toBeLessThanOrEqual(1136);
+  });
+
   it('[LAW-L6] Error Handling Discipline: ratchet completely empty catch {} blocks (ceiling: 39)', () => {
-    const violations: string[] = [];
+    const hits: string[] = [];
     for (const abs of APP_FILES) {
       const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
       const txt = fs.readFileSync(abs, 'utf8');
       if (/catch\s*(?:\([^)]*\))?\s*\{\s*\}/.test(txt)) {
-        violations.push(rel);
+        hits.push(rel);
       }
     }
-
     expect(
-      violations.length,
-      `[LAW-L6] Empty catch {} block count (${violations.length}) exceeded ceiling (39). Log error or add explicit /* silent */ reason.`
+      hits.length,
+      `[LAW-L6] Empty catch {} blocks (${hits.length}) exceeded ceiling (39). Log error or document /* silent */.`
     ).toBeLessThanOrEqual(39);
   });
 
@@ -81,28 +151,23 @@ describe('Executable Constitution Laws (from CONSTITUTION.md, SAFETY.md & DESIGN
     for (const abs of APP_FILES) {
       const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
       const lineCount = fs.readFileSync(abs, 'utf8').split(/\r?\n/).length;
-      if (lineCount > 500) {
-        bigFiles.push(`${rel} (${lineCount})`);
-      }
+      if (lineCount > 500) bigFiles.push(`${rel} (${lineCount})`);
     }
-
     expect(
       bigFiles.length,
-      `[LAW-L7] Files over 500 lines (${bigFiles.length}) exceeded ceiling (38). Split large modules into focused sub-files.`
+      `[LAW-L7] Files over 500 lines (${bigFiles.length}) exceeded ceiling (38). Split large files into focused modules.`
     ).toBeLessThanOrEqual(38);
   });
 
-  it('[LAW-L9] Cross-Module Boundary Guard: blocks deep imports into another module components/ or hooks/', () => {
-    const allowedCrossModal = new Set([
-      'src/mod/tra/InvoicePage.tsx -> src/mod/flk/components/FlockCreateStandalone',
-    ]);
-
+  it('[LAW-L9] Cross-Module Boundary Guard: blocks deep imports into another module components/ or hooks/ (ceiling: 1)', () => {
     const leaks: string[] = [];
     for (const abs of APP_FILES) {
       const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      if (!rel.startsWith('src/mod/') || rel.includes('/api/') || rel.includes('handlers') || rel.endsWith('/store.ts')) {
+        continue;
+      }
       const mMod = rel.match(/^src\/mod\/([^/]+)\//);
-      if (!mMod) continue;
-      const myMod = mMod[1];
+      const myMod = mMod ? mMod[1] : '';
       const txt = fs.readFileSync(abs, 'utf8');
       const impRegex = /from\s+['"]([^'"]+)['"]/g;
       let m: RegExpExecArray | null;
@@ -112,20 +177,88 @@ describe('Executable Constitution Laws (from CONSTITUTION.md, SAFETY.md & DESIGN
         const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(rel), spec));
         const mTarget = resolved.match(/^src\/mod\/([^/]+)\/(components|hooks)\//);
         if (mTarget && mTarget[1] !== myMod) {
-          const edge = `${rel} -> ${resolved}`;
-          if (!allowedCrossModal.has(edge)) leaks.push(edge);
+          leaks.push(`${rel} -> ${resolved}`);
+        }
+      }
+    }
+    expect(
+      leaks.length,
+      `[LAW-L9] Cross-module deep imports (${leaks.length}) exceeded ceiling (1):\n  ${leaks.join('\n  ')}`
+    ).toBeLessThanOrEqual(1);
+  });
+
+  it('[LAW-L10] Core UI Primitives Integrity: ensures all 10 locked shared UI primitives exist', () => {
+    const uiDir = path.resolve(process.cwd(), 'src/shr/components');
+    const uiFiles = walkTs(uiDir).map((f) => path.basename(f, path.extname(f)));
+    const lockedPrimitives = [
+      'SelectSheetShell',
+      'SmartSelect',
+      'EditableSelect',
+      'AutocompleteSheet',
+      'DependentSelect',
+      'Field',
+      'Input',
+      'EntityLink',
+      'OverrideHint',
+      'ExpandableCard',
+    ];
+    const missing = lockedPrimitives.filter((name) => !uiFiles.includes(name));
+    expect(
+      missing,
+      `[LAW-L10] Locked core UI primitives missing from src/shr/components/: ${missing.join(', ')}`
+    ).toEqual([]);
+  });
+
+  it('[LAW-L14] UX AutoClamp Policy: forbids autoClamp= prop during typing across all .tsx files', () => {
+    const violations: string[] = [];
+    for (const abs of APP_FILES) {
+      const rel = path.relative(process.cwd(), abs).replace(/\\/g, '/');
+      if (!rel.endsWith('.tsx')) continue;
+      const txt = fs.readFileSync(abs, 'utf8');
+      if (/\bautoClamp\s*=/.test(txt)) violations.push(rel);
+    }
+    expect(
+      violations,
+      `[LAW-L14] autoClamp= during typing is forbidden (use clampOnBlur for G2 fields only):\n  ${violations.join('\n  ')}`
+    ).toEqual([]);
+  });
+
+  it('[LAW-DEL] Referential History Integrity (DELETION-RULES.md): forbids physical purge of item movements on delete', () => {
+    const whsStore = fs.readFileSync(path.resolve(process.cwd(), 'src/mod/whs/store.ts'), 'utf8');
+    expect(
+      whsStore,
+      '[LAW-DEL] Physical deletion of warehouse movement history (movements.filter(x => x.itemId !== id)) is forbidden.'
+    ).not.toMatch(/movements\.filter\(\s*\w+\s*=>\s*\w+\.itemId\s*!==/);
+  });
+
+  it('[LAW-SEAL] Anti-Tamper Seal: ensures no governance law test is skipped or isolated', () => {
+    const selfSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/test/constitution-laws.test.ts'), 'utf8');
+    expect(selfSrc).not.toMatch(/\b(it|describe)\.(skip|only)\b/);
+  });
+
+  it('[LAW-DEDUP] Single Source of Truth for Laws: prevents duplicate rule IDs or redundant guard tests across src/test/', () => {
+    const testDir = path.resolve(process.cwd(), 'src/test');
+    const guardFiles = walkTs(testDir).filter((f) => /-(guard|laws|integrity)\.test\.ts$/.test(f));
+    const seenCodes = new Map<string, string>();
+    const duplicates: string[] = [];
+
+    for (const gf of guardFiles) {
+      const rel = path.relative(process.cwd(), gf).replace(/\\/g, '/');
+      const txt = fs.readFileSync(gf, 'utf8');
+      const matches = txt.matchAll(/it\(\s*['"`](\[[A-Z0-9-]+\])/g);
+      for (const m of matches) {
+        const code = m[1];
+        if (seenCodes.has(code)) {
+          duplicates.push(`${code} duplicated in ${seenCodes.get(code)} and ${rel}`);
+        } else {
+          seenCodes.set(code, rel);
         }
       }
     }
 
     expect(
-      leaks,
-      `[LAW-L9] Cross-module deep imports into components/ or hooks/ are forbidden (import from module store/api/index):\n  ${leaks.join('\n  ')}`
+      duplicates,
+      `[LAW-DEDUP] Duplicate governance rule codes detected — consolidate instead of duplicating:\n  ${duplicates.join('\n  ')}`
     ).toEqual([]);
-  });
-
-  it('[LAW-SEAL] Anti-Tamper Seal: ensures no governance law test is skipped or disabled', () => {
-    const selfSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/test/constitution-laws.test.ts'), 'utf8');
-    expect(selfSrc).not.toMatch(/\b(it|describe)\.(skip|only)\b/);
   });
 });

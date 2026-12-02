@@ -36,3 +36,9 @@
    - First scan the whole repo to measure all occurrences;
    - Second clean up existing violations across modules;
    - Third lock the rule as an automated Fitness Function in `src/test/` so future agents enforce it automatically without user reminders.
+
+## Global Benchmark & Zero-Guesswork Root-Cause Protocol
+
+1. **Deduplication First ([LAW-DEDUP]):** Before adding any new rule, helper, or guard, audit existing laws in `src/test/` so rules remain single-source and non-redundant.
+2. **Global Standard Comparison (Strengths vs. Weaknesses):** Before designing or refactoring any module/feature, benchmark the proposed approach against global industry standards and explicitly compare it with the current codebase to identify **Strengths** (preserve) and **Weaknesses** (remediate).
+3. **Zero-Guesswork & Root-Cause Resolution:** Never patch symptoms blindly or guess file structures/APIs. Inspect the real source files first, trace the exact root cause, use TypeScript AST (`ts.createSourceFile`) for structural codemods, and ship a complete, comprehensive fix via `bash scripts/ship.sh "<commit message>"`.

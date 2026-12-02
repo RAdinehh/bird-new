@@ -21,7 +21,9 @@
     "inspect": "node scripts/inspect.ts",
     "impact": "node scripts/impact.ts",
     "xray": "node scripts/xray-module.ts",
-    "audit:mod": "node scripts/audit-module.ts"
+    "audit:mod": "node scripts/audit-module.ts",
+    "prebuild": "npm run verify:guards",
+    "predev": "npm run verify:guards"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",

@@ -8,7 +8,7 @@
  *   preflight: () => checkStock(form),
  *   stores: [dlgStore, whsStore, eggStore, flkStore],
  *   execute: () => { executeCascade(); return logId; },
- *   onSuccess: (logId) => bus.emit('dlg:log:saved', { logId }),
+ *   onSuccess: (logId) => bus.emit('dlg:log:saved', { logId }, { source: 'transaction' }),
  *   onError: (err) => toast.error(err.message),
  * });
  */

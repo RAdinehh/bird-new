@@ -1,3 +1,18 @@
+/**
+ * ============================================================================
+ * [MANDATORY GOVERNANCE GATE — READ BEFORE EDITING ANY FILE]
+ * 1. Executable Laws (Zero Duplicate Rules [LAW-DEDUP]):
+ *    - src/test/constitution-laws.test.ts ([LAW-L1..L14], [LAW-DEL], [LAW-SEAL])
+ *    - src/test/icon-integrity.test.ts ([U1..U5], [A4..A6])
+ *    - src/test/domain-dictionary-guard.test.ts
+ * 2. Engineering & Research Protocol (Zero-Guesswork + Global Benchmark):
+ *    - Before building or fixing any feature: inspect actual codebase files first
+ *      (NEVER guess), compare against global industry standards (list Strengths
+ *      to preserve & Weaknesses to fix), and deliver a complete root-cause fix.
+ *    - Use TypeScript AST (ts.createSourceFile) for structural edits — NO multi-line regex.
+ * 3. Mandatory Ship Gate: bash scripts/ship.sh "<commit message>"
+ * ============================================================================
+ */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
