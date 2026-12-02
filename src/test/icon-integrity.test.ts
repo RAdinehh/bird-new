@@ -451,4 +451,31 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
       `[U4] Dead/unreferenced source files detected (delete or wire them up):\n  ${deadCandidates.join('\n  ')}`
     ).toEqual([]);
   }, 15000);
+
+  it('[U5] Anti-Gaming Fitness Function: ratchet type-suppressions and as-any bypasses', () => {
+    const srcRoot = path.resolve(process.cwd(), 'src');
+    const allFiles = walkTs(srcRoot).filter(
+      (f) => !f.replace(/\\/g, '/').startsWith('src/test/') && !/\.test\.(ts|tsx)$/.test(f)
+    );
+
+    let currentAsAny = 0;
+    let currentSuppressions = 0;
+    for (const abs of allFiles) {
+      const txt = fs.readFileSync(abs, 'utf8');
+      const mAny = txt.match(/\bas\s+any\b/g);
+      if (mAny) currentAsAny += mAny.length;
+      const mSup = txt.match(/@ts-ignore|@ts-expect-error|eslint-disable/g);
+      if (mSup) currentSuppressions += mSup.length;
+    }
+
+    expect(
+      currentSuppressions,
+      `[U5] Type/lint suppression directives exceeded ratchet ceiling (${currentSuppressions} > 19)`
+    ).toBeLessThanOrEqual(19);
+
+    expect(
+      currentAsAny,
+      `[U5] 'as any' bypasses exceeded ratchet ceiling (${currentAsAny} > 531)`
+    ).toBeLessThanOrEqual(531);
+  }, 15000);
 });

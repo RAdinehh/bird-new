@@ -27,3 +27,12 @@
    - Before any multi-file edit, run `bash scripts/ship.sh checkpoint` to snapshot the last known good tree.
    - After editing, run `bash scripts/ship.sh "<commit message>"` (which gates on `verify:guards` + `tsc --noEmit` + `npm run build`, then runs `git commit` & `git push`).
    - If verification fails and cannot be cleanly fixed in one pass, rollback to the checkpoint (`ROLLBACK_ON_FAIL=1`) so broken state is never left behind or pushed.
+
+## Living Rule Evolution & Anti-Gaming Policy (Continuous Governance)
+
+1. **One-Way Ratchet (No Weakening Rules):** AI agents may tighten thresholds (lower ceilings) or add new Fitness Functions, but must **never** weaken, delete, or loosen existing guard tests, `AGENTS.md` rules, or add `@ts-ignore` / `@ts-expect-error` / `eslint-disable` / new `as any` bypasses (`[U5]`) to force a green build.
+2. **Post-Feature Health Audit (Keeping Rules Fresh as the App Grows):** After completing any major feature, refactor, or schema change, run a repo-wide health check (`npm run verify:guards`) and evaluate whether the new feature introduced a recurring anti-pattern, missing migration, or bundle/UI blind spot.
+3. **3-Stage Rule Lifecycle (Audit -> Remediate -> Lock):** When a new architectural nuance is discovered:
+   - First scan the whole repo to measure all occurrences;
+   - Second clean up existing violations across modules;
+   - Third lock the rule as an automated Fitness Function in `src/test/` so future agents enforce it automatically without user reminders.
