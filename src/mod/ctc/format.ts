@@ -23,16 +23,16 @@ export function formatShaba(s: string): string {
 
 export function formatContactSection(p: Person): string {
   const lines: string[] = [];
-  if (p.phone) lines.push(`📞 تلفن: ${formatPhone(p.phone)}`);
-  if (p.phone2) lines.push(`📞 تلفن دوم: ${formatPhone(p.phone2)}`);
-  if (p.email) lines.push(`📧 ایمیل: ${p.email}`);
+  if (p.phone) lines.push(`تلفن: ${formatPhone(p.phone)}`);
+  if (p.phone2) lines.push(`تلفن دوم: ${formatPhone(p.phone2)}`);
+  if (p.email) lines.push(`ایمیل: ${p.email}`);
   return lines.join('\n');
 }
 
 export function formatAddressSection(p: Person): string {
   const lines: string[] = [];
-  if (p.city) lines.push(`📍 شهر: ${p.city}`);
-  if (p.address) lines.push(`📍 آدرس: ${p.address}`);
+  if (p.city) lines.push(`شهر: ${p.city}`);
+  if (p.address) lines.push(`آدرس: ${p.address}`);
   return lines.join('\n');
 }
 
@@ -42,12 +42,12 @@ export function formatBankSection(p: Person): string {
   const lines: string[] = [];
   if (bk.bank) {
     const bank = BANKS.find(b => b.key === bk.bank);
-    lines.push(`🏦 بانک: ${bank?.label || bk.bank}`);
+    lines.push(`بانک: ${bank?.label || bk.bank}`);
   }
-  if (bk.accountHolder) lines.push(`👤 صاحب حساب: ${bk.accountHolder}`);
-  if (bk.cardNumber) lines.push(`💳 کارت: ${formatCard(bk.cardNumber)}`);
-  if (bk.accountNumber) lines.push(`🔢 حساب: ${getGlobalFormat().code(bk.accountNumber)}`);
-  if (bk.shaba) lines.push(`🔗 شبا: ${formatShaba(bk.shaba)}`);
+  if (bk.accountHolder) lines.push(`صاحب حساب: ${bk.accountHolder}`);
+  if (bk.cardNumber) lines.push(`کارت: ${formatCard(bk.cardNumber)}`);
+  if (bk.accountNumber) lines.push(`حساب: ${getGlobalFormat().code(bk.accountNumber)}`);
+  if (bk.shaba) lines.push(`شبا: ${formatShaba(bk.shaba)}`);
   return lines.join('\n');
 }
 
@@ -56,13 +56,13 @@ export function formatNationalId(p: Person): string {
 }
 
 export function formatNotes(p: Person): string {
-  return p.notes ? `📝 ${p.notes}` : '';
+  return p.notes ?`${p.notes}`:'';
 }
 
 export function formatFullContact(p: Person): string {
   const lines: string[] = [];
   const prefix = p.gender === 'male' ? 'جناب آقای' : p.gender === 'female' ? 'سرکار خانم' : '';
-  lines.push(`👤 ${prefix} ${p.name}`.replace(/\s+/g, ' ').trim());
+  lines.push(`${prefix} ${p.name}`.replace(/\s+/g,' ').trim());
   lines.push('────────────────');
 
   const contact = formatContactSection(p);
@@ -82,7 +82,7 @@ export function formatFullContact(p: Person): string {
 
   if (p.roles.length > 0) {
     lines.push('────────────────');
-    lines.push(`🎭 ${p.roles.map(r => ROLE_LABEL[r as Role] || r).join('، ')}`);
+    lines.push(`${p.roles.map(r =>ROLE_LABEL[r as Role] || r).join('،')}`);
   }
 
   const notes = formatNotes(p);

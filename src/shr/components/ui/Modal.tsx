@@ -148,7 +148,7 @@ export function Modal({
             const btn = btns[i] as HTMLElement;
             const text = (btn.textContent || '').trim();
             const aria = btn.getAttribute('aria-label') || '';
-            const isClose = /^[✕×xX]$/.test(text)
+            const isClose = /^[×xX]$/.test(text)
               || aria.includes(t('action_close'))
               || aria.includes('close')
               || aria.includes('Close');

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">💾</text>
-  </g>
+  <path d="M24 26C24 20.5 28.5 16 34 16H84L104 36V102C104 107.5 99.5 112 94 112H34C28.5 112 24 107.5 24 102V26Z" fill="#1e293b" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="38" y="18" width="42" height="26" rx="3" fill="#cbd5e1"/>
+  <rect x="36" y="64" width="56" height="36" rx="5" fill="#f8fafc"/>
+  <path d="M44 76H84M44 88H72" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
 </svg>

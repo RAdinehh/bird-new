@@ -28,9 +28,10 @@ import { UI_TOKENS } from '../../../../shr/ui/uiTokens';
 
 // ═══ کارت نژاد — ۲ ستونه جمع‌وجور ═══
 function BreedCard({
-  name, isNative, isCustom, flockCount, onClick,
+  name, icon, isNative, isCustom, flockCount, onClick,
 }: {
   name: string;
+  icon?: string;
   isNative: boolean;
   isCustom: boolean;
   flockCount: number;
@@ -63,7 +64,7 @@ function BreedCard({
         color: '#fff',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 12, flexShrink: 0,
-      }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon="breed" size={UI_TOKENS.icon.inlineHint} />}</span>
+      }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon={icon || "breed"} size={UI_TOKENS.icon.inlineHint} />}</span>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
@@ -104,6 +105,17 @@ function BreedCard({
 
 const EMPTY_STANDARDS: Record<string, BirdStandard> = {};
 const EMPTY_ALIASES: Record<string, string> = {};
+
+function getBirdGroupIcon(name: string): string {
+  const n = name.trim();
+  if (n.includes('بوقلمون')) return 'turkey';
+  if (n.includes('قوغاز')) return 'swan_goose';
+  if (n.includes('غاز')) return 'goose';
+  if (n.includes('اردک')) return 'duck';
+  if (n.includes('بلدرچین')) return 'quail';
+  if (n.includes('کبوتر')) return 'pigeon';
+  return 'chicken';
+}
 
 export default function EnvStandardsTab() {
   const fmt = useFormat();
@@ -147,7 +159,7 @@ export default function EnvStandardsTab() {
       customBirdNames.add(b.name.trim());
     }
   });
-  // ✅ حذف شد: اضافه کردن از custom (ویرایش‌ها) — چون باعث می‌شد هر ویرایش، گروه رو اضافه کنه
+  // حذف شد: اضافه کردن از custom (ویرایش‌ها) — چون باعث می‌شد هر ویرایش، گروه رو اضافه کنه
 
   // نژادهایی که کاربر در بخش «پرنده‌ها و نژادها» انتخاب کرده (standardKey)
   const selectedBreedKeys = new Set<string>();
@@ -236,7 +248,7 @@ export default function EnvStandardsTab() {
           color: onlyActive ? 'var(--accent)' : 'var(--muted)',
         }}
       >
-        <span>{onlyActive ? '✓ فقط پرنده‌های فعال' : 'همه پرنده‌ها'}</span>
+        <span>{onlyActive ?'فقط پرنده‌های فعال':'همه پرنده‌ها'}</span>
         <span style={{
           width: 36, height: 20, borderRadius: 10,
           background: onlyActive ? 'var(--accent)' : 'var(--border)',
@@ -294,7 +306,7 @@ export default function EnvStandardsTab() {
           return (
           <SettingsGroup
             key={birdName}
-            icon="chicken"
+            icon={getBirdGroupIcon(birdName)}
             title={birdName}
             subtitle={`${fmt.int(breeds.length)} نژاد`}
             tone="accent"
@@ -317,6 +329,7 @@ export default function EnvStandardsTab() {
                   <BreedCard
                     key={std.key}
                     name={std.nameFa}
+                    icon={(std as { icon?: string }).icon || getBirdGroupIcon(birdName)}
                     isNative={isNative}
                     isCustom={isCustom}
                     flockCount={flockCount}
@@ -346,7 +359,7 @@ export default function EnvStandardsTab() {
         <Btn onClick={resetAll} full>بازگشت همه به پیش‌فرض</Btn>
       ) : null}
 
-      {/* 💾 صادرات/واردات */}
+      {/*  صادرات/واردات */}
       <ImportExportPanel />
 
       <AddBirdModal

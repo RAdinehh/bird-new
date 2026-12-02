@@ -6,7 +6,7 @@ import { renderMaybeIcon } from '../components/OptionIcon';
  * الگو: اولویت + منوی سرریز (Material Design 3 + Carbon IBM)
  * - حذف و آرشیو (پرتکرارترین): همیشه در bar
  * - customAction + customActions: در منوی ⋯
- * - لغو: آیکون ✕ در انتها
+ * - لغو: آیکون در انتها
  */
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';

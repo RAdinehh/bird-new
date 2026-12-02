@@ -202,7 +202,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></svg>}
+          icon={<OptionIcon icon="contact_user" size={30} />}
           title={hasActiveFilters ? 'نتیجه‌ای پیدا نشد' : 'هنوز مخاطبی ثبت نشده'}
           desc={hasActiveFilters ? 'فیلترها را تغییر دهید یا پاک کنید.' : 'اولین مخاطب خود را بسازید.'}
           action={!hasActiveFilters ? <Btn variant="primary" onClick={onAdd}>+ افزودن مخاطب</Btn> : undefined}

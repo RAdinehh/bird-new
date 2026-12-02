@@ -315,7 +315,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* خالی */}
       {effectiveTotal === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>}
+          icon={<OptionIcon icon="price_chart_trend" size={30} />}
           title={kind === 'sale' ? 'طلبی وجود ندارد' : kind === 'deal' ? 'معامله باز وجود ندارد' : 'بدهی وجود ندارد'}
           desc={kind === 'deal' ? 'همه‌ی معاملات تسویه شده‌اند.' : 'همه‌ی فاکتورها تسویه شده‌اند.'}
         />
@@ -391,7 +391,7 @@ renderDetails={(d) => {
                         <div>
                           {d.dueDate && <Line l="سرسید" v={fmt.date(d.dueDate)} />}
                           {d.deferrals && d.deferrals.length > 0 && (
-                            <Line l={<><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />تعویق‌ها</>} v={
+                            <Line l={<><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />تعویق‌ها</>} v={
                               <button type="button" onClick={(e) => { e.stopPropagation(); setHistoryTarget({ kind: 'deal', id: d.id, label: d.dealNumber || d.id.slice(0,6), deferrals: d.deferrals }); }} style={{ background: 'transparent', border: 'none', color: 'var(--accent)', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit', padding: 0 }}>
                                 {fmt.count(d.deferrals.length)} بار (مشاهده تاریخچه)
                               </button>
@@ -406,7 +406,7 @@ renderDetails={(d) => {
                       <div style={{ display: 'flex', gap: 6, borderTop: '1px solid var(--border)', paddingTop: 12, marginTop: 8 }}>
                         {bal.balance > 0 ? <Btn size="sm" onClick={(e) => { e.stopPropagation(); setDealPayTarget(d); }}>ثبت دریافت</Btn> : <Btn size="sm" onClick={(e) => { e.stopPropagation(); setDealPayTarget(d); }}>ثبت پرداخت</Btn>}
                         <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); setReminderDealId(d.id); }}><AppIcon name="alert_bell" size="1em" style={{ marginLeft: 4 }} />یادآوری</Btn>
-                        <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); openDealDefer(d); }}><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />تعویق</Btn>
+                        <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); openDealDefer(d); }}><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />تعویق</Btn>
                       </div>
                     </div>
                   );
@@ -504,7 +504,7 @@ renderDetails={(inv) => {
                   <div>
                     {inv.dueDate && <Line l="سرسید" v={fmt.date(inv.dueDate)} />}
                     {inv.deferrals && inv.deferrals.length > 0 && (
-                      <Line l={<><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />تعویق‌ها</>} v={<button type="button" onClick={(e) => { e.stopPropagation(); setHistoryTarget({ kind: 'invoice', id: inv.id, label: inv.number || inv.id.slice(0,6), deferrals: inv.deferrals }); }} style={{ background: 'transparent', border: 'none', color: 'var(--accent)', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit', padding: 0 }}>{fmt.count(inv.deferrals.length)} بار (مشاهده تاریخچه)</button>} />
+                      <Line l={<><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />تعویق‌ها</>} v={<button type="button" onClick={(e) => { e.stopPropagation(); setHistoryTarget({ kind: 'invoice', id: inv.id, label: inv.number || inv.id.slice(0,6), deferrals: inv.deferrals }); }} style={{ background: 'transparent', border: 'none', color: 'var(--accent)', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline', fontFamily: 'inherit', padding: 0 }}>{fmt.count(inv.deferrals.length)} بار (مشاهده تاریخچه)</button>} />
                     )}
                     {inv.reminderLog && inv.reminderLog.length > 0 && <Line l="آخرین یادآوری" v={`${fmt.date(inv.reminderLog[inv.reminderLog.length - 1].date)}${inv.reminderLog[inv.reminderLog.length - 1].methodLabel ? ' — ' + inv.reminderLog[inv.reminderLog.length - 1].methodLabel : ''}`} />}
                     {inv.nextReminderAt && <Line l="یادآوری بعدی" v={fmt.date(inv.nextReminderAt)} />}
@@ -529,7 +529,7 @@ renderDetails={(inv) => {
                     <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); setApplyAdvanceTarget(inv); }}><AppIcon name="wallet_coins" size="1em" style={{ marginLeft: 4 }} />پیش‌پرداخت</Btn>
                   )}
                   <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); setReminderInvoiceId(inv.id); }}><AppIcon name="alert_bell" size="1em" style={{ marginLeft: 4 }} />یادآوری</Btn>
-                  <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); openDefer(inv); }}><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />تعویق</Btn>
+                  <Btn size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); openDefer(inv); }}><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />تعویق</Btn>
                 </div>
               </div>
             );

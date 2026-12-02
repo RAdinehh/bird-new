@@ -42,7 +42,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
   const [manualAllocations, setManualAllocations] = useState<Record<string, number>>({});
   const [err, setErr] = useState('');
 
-  // 🆕 Prefill از props (دکمه 💳 روی ردیف فاکتور)
+  // 🆕 Prefill از props (دکمه روی ردیف فاکتور)
   useEffect(() => {
     if (!open) return;
     if (prefillPartyId) {
@@ -207,7 +207,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
     <Modal
       open={open}
       onClose={() => { reset(); onClose(); }}
-      title={kind === 'sale' ? '💳 دریافت گروهی' : '💳 پرداخت گروهی'}
+      title={kind ==='sale'?'دریافت گروهی':'پرداخت گروهی'}
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleConfirm}>ثبت پرداخت</Btn>
@@ -215,7 +215,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </BtnRow>
       }
     >
-      <SectionTitle><AppIcon name="daily_log" size="1em" style={{ marginLeft: 4 }} /> اطلاعات پرداخت</SectionTitle>
+      <SectionTitle><OptionIcon icon="credit_card_blue" size={16} style={{ marginLeft: 4 }} /> اطلاعات پرداخت</SectionTitle>
 
       <Grid2>
         <Field label="طرف حساب" required>
@@ -251,9 +251,9 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </Field>
         <Field label="روش">
           <Select value={method} onChange={e => setMethod(e.target.value as any)}>
-            <option value="cash">💵 نقدی</option>
-            <option value="card">💳 کارت</option>
-            <option value="check">📝 چک</option>
+            <option value="cash">{t('pay_cash')}</option>
+            <option value="card">کارت</option>
+            <option value="check">{t('pay_check')}</option>
           </Select>
         </Field>
       </Grid2>
@@ -320,7 +320,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                  {manualMode ? 'تخصیص دستی' : <><AppIcon name="stats" size="1em" style={{ marginLeft: 4 }} />تخصیص خودکار (FIFO)</>}
+                  {manualMode ? 'تخصیص دستی' : <><OptionIcon icon="price_chart_trend" size={15} style={{ marginLeft: 4 }} />تخصیص خودکار (FIFO)</>}
                 </span>
                 <div style={{ display: 'flex', gap: 4 }}>
                   <button
@@ -365,7 +365,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                         {t('invoice')} {inv.number || inv.id.slice(0, 8)}
                       </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                        <OptionIcon icon="calendar" size={13} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} {t('unit_toman')}
+                        <OptionIcon icon="date" size={13} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} {t('unit_toman')}
                       </div>
                     </div>
                     {isSelected && manualMode && (
@@ -411,7 +411,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                 <span style={{ color: 'var(--accent)' }}>کامل توزیع شد</span>
               )}
               {leftover < -0.5 && (
-                <span style={{ color: 'var(--danger)' }}><><AppIcon name="alert_warning" size="1em" style={{ marginLeft: 4 }} />بیشتر از مبلغ کل</></span>
+                <span style={{ color: 'var(--danger)' }}><><AppIcon name="alert_important" size="1em" style={{ marginLeft: 4 }} />بیشتر از مبلغ کل</></span>
               )}
             </div>
           )}

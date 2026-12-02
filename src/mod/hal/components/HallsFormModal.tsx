@@ -355,7 +355,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
           )}
         
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.sectionHeader} /><span>شرایط محیطی</span></span></div>
+        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} /><span>شرایط محیطی</span></span></div>
           <Grid2>
           <Field label="دمای هدف" autoFrom={autoFields.has("targetTemp") ? (currentBreedName ? `استاندارد «${currentBreedName}»` : 'استاندارد') : undefined} help={HELP.hal.targetTemp} error={vErrors.targetTemp}>
             <TempFormField noLabel placeholder="۰" value={form.targetTemp} onChange={(v: string) => { setForm({...form, targetTemp: v}); clearAuto("targetTemp"); }} />

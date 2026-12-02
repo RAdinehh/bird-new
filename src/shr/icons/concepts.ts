@@ -1,3 +1,4 @@
+import type { AppIconKey } from './AppIcons';
 export type ConceptId =
   | 'flock'
   | 'egg'
@@ -30,7 +31,7 @@ export interface ConceptDefinition {
   weight: number;
   fa: readonly string[];
   en: readonly string[];
-  icon: string;
+  icon: AppIconKey;
   emoji: string;
 }
 
@@ -72,7 +73,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 75,
     fa: ['نژاد', 'نژاد پرنده', 'سویه', 'گونه'],
     en: ['breed', 'strain', 'species'],
-    icon: 'chicken',
+    icon: 'breed',
     emoji: '🐔',
   },
   broiler: {
@@ -80,7 +81,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 82,
     fa: ['گوشتی', 'مرغ گوشتی', 'پرورش گوشتی', 'جوجه گوشتی'],
     en: ['broiler', 'broilers'],
-    icon: 'chicken',
+    icon: 'farm_broiler',
     emoji: '🥩',
   },
   breeder: {
@@ -88,7 +89,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 82,
     fa: ['مادر', 'گله مادر', 'مرغ مادر'],
     en: ['breeder', 'breeders'],
-    icon: 'flock',
+    icon: 'farm_breeder',
     emoji: '🐓',
   },
   mixed: {
@@ -96,7 +97,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 65,
     fa: ['مخلوط', 'ترکیبی'],
     en: ['mixed'],
-    icon: 'flock',
+    icon: 'farm_mixed',
     emoji: '🔀',
   },
   hall: {
@@ -168,7 +169,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 85,
     fa: ['واکسن', 'واکسیناسیون', 'ایمن سازی'],
     en: ['vaccine', 'vaccination'],
-    icon: 'vaccine',
+    icon: 'syringe_vaccine',
     emoji: '💉',
   },
   invoice: {
@@ -192,8 +193,8 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 68,
     fa: ['مشتری', 'طرف حساب', 'خریدار', 'تامین کننده', 'تأمین کننده', 'فروشنده'],
     en: ['customer', 'client', 'vendor', 'supplier', 'buyer'],
-    icon: 'cash',
-    emoji: 'deal_partnership',
+    icon: 'deal_partnership',
+    emoji: '🤝',
   },
   zone: {
     id: 'zone',
@@ -224,7 +225,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 65,
     fa: ['کارگر'],
     en: ['worker'],
-    icon: 'contact_user',
+    icon: 'labor',
     emoji: '👷',
   },
   security: {
@@ -232,7 +233,7 @@ export const CONCEPT_REGISTRY: Record<ConceptId, ConceptDefinition> = {
     weight: 75,
     fa: ['امنیت', 'قفل', 'رمز', 'پین'],
     en: ['security', 'lock', 'pin'],
-    icon: 'pin',
+    icon: 'safety',
     emoji: '🔐',
   },
 };

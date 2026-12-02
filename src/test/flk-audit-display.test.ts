@@ -15,16 +15,16 @@ describe('SEX_AUDIT_META — همه typeها پوشش داده شده', () => {
 
 describe('formatSexDelta — متن کوتاه', () => {
   it('male only', () => {
-    expect(formatSexDelta({ male: -10, female: 0, unknown: 0 })).toBe('♂ -10');
+    expect(formatSexDelta({ male: -10, female: 0, unknown: 0 })).toBe('نر -10');
   });
   it('mixed', () => {
-    expect(formatSexDelta({ male: 5, female: -3, unknown: 0 })).toBe('♂ +5 · ♀ -3');
+    expect(formatSexDelta({ male: 5, female: -3, unknown: 0 })).toBe('نر +5 · ماده -3');
   });
   it('zero → خالی', () => {
     expect(formatSexDelta({ male: 0, female: 0, unknown: 0 })).toBe('');
   });
   it('all three', () => {
-    expect(formatSexDelta({ male: -1, female: 2, unknown: 3 })).toBe('♂ -1 · ♀ +2 · ? +3');
+    expect(formatSexDelta({ male: -1, female: 2, unknown: 3 })).toBe('نر -1 · ماده +2 · ? +3');
   });
 });
 

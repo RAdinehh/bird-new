@@ -67,7 +67,7 @@ export default function FormModal(props: FormModalProps) {
       </Grid2>
 
       <Field
-          label={form.id ? <span>{t('flock')} <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : t('flock')}
+          label={form.id ? <span>{t('flock')} <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : t('flock')}
           hint={form.id ? 'در حالت ویرایش امکان تغییر گله نیست' : undefined}
           required
           error={showError('flockId')}
@@ -87,7 +87,7 @@ export default function FormModal(props: FormModalProps) {
       </Field>
 
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> محیط و پرنده</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.inlineHint} /> محیط و پرنده</span></SectionTitle>
       <EnvironmentSection form={form} setForm={setForm} vErrors={vErrors} showError={showError} markTouched={markTouched} />
 
       <SectionTitle><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /><span>تغذیه و آب</span></span></SectionTitle>
@@ -104,14 +104,14 @@ export default function FormModal(props: FormModalProps) {
         </>
       )}
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={UI_TOKENS.icon.inlineHint} /> سلامت</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.inlineHint} /> سلامت</span></SectionTitle>
       <HealthSection
         form={form} setForm={setForm} vErrors={vErrors}
         flockAliveCount={flockAliveCount}
         vaccineEnabled={vaccineEnabled}
         medicineEnabled={medicineEnabled} showError={showError} markTouched={markTouched} />
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="notes" size={UI_TOKENS.icon.inlineHint} /> یادداشت روز</span></SectionTitle>
+      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> یادداشت روز</span></SectionTitle>
       <Field label={t('label_notes')}>
         <Textarea
           rows={3}

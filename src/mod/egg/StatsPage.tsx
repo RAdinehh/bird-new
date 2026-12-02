@@ -212,7 +212,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
 
       {stats.total === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>}
+          icon={<OptionIcon icon="stats" size={30} />}
           title="آماری موجود نیست"
           desc="هنوز تخم‌گذاری در این بازه ثبت نشده."
         />
@@ -227,7 +227,7 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           )}
           {coverage.insufficient && range !== 'all' && (
             <div style={{ padding: '10px 14px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <OptionIcon icon="info" size={UI_TOKENS.icon.fieldControl} />
+              <OptionIcon icon="alert_info" size={UI_TOKENS.icon.fieldControl} />
               <span style={{ flex: 1 }}>فقط {fmt.day(coverage.days)} روز از {fmt.day(coverage.rangeDays)} روز داده دارید</span>
             </div>
           )}

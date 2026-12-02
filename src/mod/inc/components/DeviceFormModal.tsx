@@ -82,14 +82,14 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> ظرفیت بر اساس پرنده</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /> ظرفیت بر اساس پرنده</span></SectionTitle>
         <CapacityEditor
           birds={birds}
           capacityByBird={form.capacityByBird}
           onChange={(next: any) => setForm(f => ({ ...f, capacityByBird: next }))}
         />
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="settings" size={UI_TOKENS.icon.inlineHint} /> مشخصات فنی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /> مشخصات فنی</span></SectionTitle>
         <Grid2>
           <Field label="تعداد راگ" hint="قفسه">
             <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit={t('unit_pcs')} min={0} />
@@ -115,7 +115,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="temp" size={UI_TOKENS.icon.inlineHint} /> پایش زنده</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.inlineHint} /> پایش زنده</span></SectionTitle>
         <Grid2>
           <Field label="EST فعلی" hint="دمای پوسته تخم">
             <NumField placeholder="۰" value={form.estCurrent} onChange={e => setForm({...form, estCurrent: e.target.value})} unit="°C" min={30} max={45} />

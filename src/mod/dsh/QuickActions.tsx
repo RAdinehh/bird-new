@@ -37,12 +37,12 @@ export default function QuickActions() {
     <>
       <SectionTitle icon="ui_modules_grid">دسترسی سریع</SectionTitle>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 4 }}>
-        <QuickAction icon="chicken" label="پرنده و نژاد" onClick={() => nav('/brd')} />
+        <QuickAction icon="breed" label="پرنده و نژاد" onClick={() => nav('/brd')} />
         <QuickAction icon="hall" label="سالن‌ها" onClick={() => nav('/hal')} />
         <QuickAction icon="flock" label="گله‌ها" onClick={() => nav('/flk')} />
         <QuickAction icon="inventory" label={t('inventory')} onClick={() => nav('/whs')} />
         <QuickAction icon="daily_log" label={t('action_daily_log')} onClick={() => nav('/dlg')} />
-        <QuickAction icon="cash" label={t('trades')} onClick={() => nav('/tra')} />
+        <QuickAction icon="deal_partnership" label={t('trades')} onClick={() => nav('/tra')} />
       </div>
     </>
   );

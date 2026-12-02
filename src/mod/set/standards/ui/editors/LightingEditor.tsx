@@ -45,10 +45,10 @@ export default function LightingEditor({ std, def, updateBird }: Props) {
           style={inputStyle(lp?.lightType !== dlp?.lightType)}
         >
           <option value="">— انتخاب نشده —</option>
-          <option value="LED">LED</option>
-          <option value="CFL">CFL</option>
-          <option value="incandescent">رشته‌ای</option>
-          <option value="mixed">{t('farm_mixed')}</option>
+          <option value="LED" data-icon="lamp_led">LED</option>
+          <option value="CFL" data-icon="lamp_fluorescent">CFL</option>
+          <option value="incandescent" data-icon="lighting">رشته‌ای</option>
+          <option value="mixed" data-icon="ui_sparkles">{t('farm_mixed')}</option>
         </Select>
       </F>
       <F label={t('label_notes')}>

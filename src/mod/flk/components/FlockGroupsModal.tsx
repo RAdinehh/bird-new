@@ -128,7 +128,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
                     </div>
                   )}
                 </div>
-                {checked && !isSmart && <span style={{ fontSize: 11, color: 'var(--accent)', fontWeight: 700 }}>✓</span>}
+                {checked && !isSmart &&<span style={{ fontSize: 11, color:'var(--accent)', fontWeight: 700 }}></span>}
               </label>
             );
           })}

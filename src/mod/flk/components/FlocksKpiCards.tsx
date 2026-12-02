@@ -103,13 +103,13 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
       }}
     >
       <KpiCard
-        icon="flocks_group"
+        icon="flock"
         label="کل گله‌ها"
         value={`${fmt.count(totalFlocks)} گله`}
         tone="accent"
       />
       <KpiCard
-        icon="flock"
+        icon="bird"
         label="کل پرنده‌ها"
         value={`${fmt.count(totalBirds)} پرنده`}
         tone="purple"

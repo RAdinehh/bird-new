@@ -86,7 +86,7 @@ export default function IdentitySection({ std, def, updateBird, setOverride, cle
 
   return (
     <SettingsGroup
-      icon="daily_log"
+      icon="tag"
       title="شناسه نژاد"
       help={HELP.set.standards.identity}
       subtitle={changed ? 'تغییر یافته' : `${std.nameFa} • ${std.birdName}`}

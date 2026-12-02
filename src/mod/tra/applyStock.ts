@@ -183,7 +183,7 @@ export function applyInvoiceStock(inv: Invoice, prev?: Invoice): InvoiceItem[] {
           const eggItem = whs.items.find((x: any) => x.category === eggCat);
           if (eggItem) {
             itemId = eggItem.id;
-            console.info('[applyInvoiceStock/sale] 🥚 egg fallback used:', eggItem.name);
+            console.info('[applyInvoiceStock/sale]  egg fallback used:', eggItem.name);
           }
         }
       }

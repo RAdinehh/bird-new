@@ -78,7 +78,7 @@ export function ColorBtn({ color, active, onClick }: any) {
           fontWeight: 800,
           lineHeight: 1,
           textShadow: '0 1px 3px rgba(0,0,0,.35)',
-        }}>✓</span>
+        }}></span>
       )}
     </button>
   );

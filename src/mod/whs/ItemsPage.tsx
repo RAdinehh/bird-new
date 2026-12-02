@@ -299,7 +299,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
     attemptSave();
     if (Object.keys(vErrors).length > 0) return;
 
-    // 🔒 جلوگیری قاطع از نام تکراری کالا
+    // جلوگیری قاطع از نام تکراری کالا
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = items.find((x) => x.name.trim() === _trimmed);
@@ -484,14 +484,14 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
     {list.filter(it => showArchived || !it.archived).length === 0 ? (
         items.length === 0 ? (
           <Empty
-            icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>}
+            icon={<OptionIcon icon="inventory" size={30} />}
             title="انبار خالی است"
             desc="اولین قلم انبار خود را اضافه کنید — دان، دارو، واکسن، تجهیزات."
             action={<Btn variant="primary" onClick={openNew}>+ افزودن قلم</Btn>}
           />
         ) : (
           <Empty
-            icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>}
+            icon={<OptionIcon icon="inventory" size={30} />}
             title="نتیجه‌ای پیدا نشد"
             desc="هیچ کالایی با فیلترهای فعلی هم‌خوانی ندارد. فیلترها را تغییر دهید یا پاک کنید."
           />

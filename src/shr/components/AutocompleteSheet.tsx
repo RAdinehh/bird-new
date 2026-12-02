@@ -207,7 +207,7 @@ export default function AutocompleteSheet({
             fontWeight: 900,
             pointerEvents: 'none',
             lineHeight: 1,
-          }}>✓</span>
+          }}></span>
         )}
         <button
           type="button"
@@ -235,7 +235,7 @@ export default function AutocompleteSheet({
       )}
       {!hideInternalError && error && !typedError && (
         <div style={{ marginTop: 4, fontSize: 11, color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: 4 }}>
-          <span>✕</span> {error}
+          <span></span>{error}
         </div>
       )}
 

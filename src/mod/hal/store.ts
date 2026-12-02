@@ -448,7 +448,7 @@ export {
 
 export function sourceIcon(type: string): string {
   const map: Record<string, string> = {
-    nipple: 'nipple', cup: 'drinker_cup', trough: 'drinker_trough', fountain_drinker: 'drinker_fountain',
+    nipple: 'nipple', cup: 'drinker_cup', trough: 'drinker_trough', fountain_drinker: 'drinker',
     feeder_manual: 'feeder_manual', feeder_pan: 'feeder', feeder_chain: 'feeder_chain', feeder_tube: 'feeder_tube', feeder_bucket: 'feeder_bucket',
     fan_tunnel: 'ventilation', fan_ceiling: 'fan_ceiling', air_inlet: 'air_inlet', cooling_pad: 'cooling_pad',
     litter_wood_shavings: 'litter', litter_roll: 'litter_roll', litter_sand: 'litter_sand',

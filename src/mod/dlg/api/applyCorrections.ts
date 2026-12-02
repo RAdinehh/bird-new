@@ -32,7 +32,7 @@ function recomputeHumidity(log: DailyLog): number | null {
 /**
  * مشتق: feedConsumed = delivered - remaining (approximation)
  *
- * ⚠️ source of truth دقیق در buildData (calculateFeedMetrics) است.
+ * source of truth دقیق در buildData (calculateFeedMetrics) است.
  * اینجا فقط برای همگام‌سازی سریع بعد از correction استفاده می‌شود.
  */
 function recomputeFeedConsumed(log: DailyLog): number | null {

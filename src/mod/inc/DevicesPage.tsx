@@ -325,7 +325,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
         </div>
       )}
       {list.length === 0 ? (
-        <Empty icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="4" y="2" width="16" height="20" rx="2"/></svg>}
+        <Empty icon={<OptionIcon icon="hatch" size={30} />}
           title="هنوز دستگاهی نساخته‌اید" desc="اولین دستگاه جوجه‌کشی خود را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن دستگاه</Btn>} />
       ) : (

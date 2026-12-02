@@ -129,15 +129,15 @@ export const useTra = create<State>()(
         const newInv = { ...i, id, number: i.number || num, createdAt: now(), updatedAt: now() } as any;
         let items: InvoiceItem[] = newInv.items || [];
         if (!newInv.isPreorder) {
-          // 🎯 ۱. اعمال روی گله‌ها (خرید/فروش پرنده)
+          // ۱. اعمال روی گله‌ها (خرید/فروش پرنده)
           try { items = applyInvoiceFlocks({ ...newInv, items }); } catch(e) { console.error('[tra add] applyInvoiceFlocks failed:', e); throw e; }
-          // 🎯 ۲. اتصال تجهیزات به فاکتور
-          try { items = applyInvoiceEquipment({ ...newInv, items }); } catch(e) { console.error('❌ [tra] applyInvoiceEquipment error:', e); throw e; }
-          // 🎯 ۳. اتصال فروش تخم به ماژول egg
+          // ۲. اتصال تجهیزات به فاکتور
+          try { items = applyInvoiceEquipment({ ...newInv, items }); } catch(e) { console.error('[tra] applyInvoiceEquipment error:', e); throw e; }
+          // ۳. اتصال فروش تخم به ماژول egg
           try { items = applyInvoiceEgg({ ...newInv, items }); } catch(e) { console.error('[tra add] applyInvoiceEgg failed:', e); throw e; }
           try { items = applyInvoiceStock({ ...newInv, items }); } catch(e) { const _msg = e instanceof Error ? e.message : String(e); console.error('[tra add] applyInvoiceStock failed:', e); throw new Error('حرکت انبار ناموفق — ' + _msg); }
-          // 🎯 ۴. اتصال به انبار از طریق Event Bus (حرکت‌ها + movementId)
-          // ✅ آپدیت انبار فقط از طریق applyInvoiceStock انجام می‌شود
+          // ۴. اتصال به انبار از طریق Event Bus (حرکت‌ها + movementId)
+          // آپدیت انبار فقط از طریق applyInvoiceStock انجام می‌شود
         }
         const syncedPayments = (newInv.payments || []).map((p: any) =>
           createPartyPaymentFor(get, p, newInv.partyId, '[TRA sync add]')
@@ -177,7 +177,7 @@ export const useTra = create<State>()(
 
         if (!merged.isPreorder || isReceiving) {
           try { itemsFinal = applyInvoiceFlocks(mergedWithItems, isReceiving ? undefined : prev); } catch(e) { console.error('[updateInvoice] applyInvoiceFlocks failed:', e); throw e; }
-          try { itemsFinal = applyInvoiceEquipment({ ...mergedWithItems, items: itemsFinal }, isReceiving ? undefined : prev); } catch(e) { console.error('❌ [tra] applyInvoiceEquipment error (update):', e); throw e; }
+          try { itemsFinal = applyInvoiceEquipment({ ...mergedWithItems, items: itemsFinal }, isReceiving ? undefined : prev); } catch(e) { console.error('[tra] applyInvoiceEquipment error (update):', e); throw e; }
           try { itemsFinal = applyInvoiceEgg({ ...mergedWithItems, items: itemsFinal }, isReceiving ? undefined : prev); } catch(e) { console.error('[updateInvoice] applyInvoiceEgg failed:', e); throw e; }
           try { itemsFinal = applyInvoiceStock({ ...mergedWithItems, items: itemsFinal }, isReceiving ? undefined : prev); } catch(e) { console.error('[updateInvoice] applyInvoiceStock failed:', e); throw e; }
 
@@ -438,7 +438,7 @@ export const useTra = create<State>()(
           }
         }
 
-        // ✓ همه چیز معتبر — حالا mutate
+        // همه چیز معتبر — حالا mutate
         const confirmed = removeFromRecycleBin<DeletedInvoiceSnapshot>(
           'tra',
           (existing) => existing.invoice.id === id,
@@ -466,7 +466,7 @@ export const useTra = create<State>()(
             console.error('[restoreInvoice] relink flock:', flock.id, e);
           }
         }
-        console.info('[restoreInvoice] ♻️ restored:', id, '| flocks:', confirmed.linkedFlocks.length);
+        console.info('[restoreInvoice]  restored:', id,'| flocks:', confirmed.linkedFlocks.length);
 
         // اعمال simulated final states
         const flkState = useFlk.getState();
@@ -512,13 +512,13 @@ export const useTra = create<State>()(
                 updatedAt: now(),
               })),
             } as any);
-            console.info('[restoreInvoice] ♻️ sell events un-revoked:', id);
+            console.info('[restoreInvoice]  sell events un-revoked:', id);
           }
         } catch (e) {
           console.error('[restoreInvoice] un-revoke sell events failed:', e);
         }
 
-        console.warn('[restoreInvoice] ⚠️ موجودی گله/انبار را دستی بررسی کنید');
+        console.warn('[restoreInvoice]  موجودی گله/انبار را دستی بررسی کنید');
         return true;
       },
       listDeletedInvoices: () => listRecycleBin<DeletedInvoiceSnapshot>('tra').map((e) => e.item),
@@ -659,9 +659,9 @@ export const useTra = create<State>()(
           });
         }
       } catch (e) { console.error('[deleteInvoice] sell events revoke failed:', e); throw e; }
-          // 🎯 rollback حرکات انبار از طریق Event Bus
-          // ⚠️ Event Bus حذف شد — manual reversal کافی است (پایین‌تر انجام می‌شه)
-      // 🎯 rollback فروش تخم (egg.sales) — جلوگیری از orphan
+          // rollback حرکات انبار از طریق Event Bus
+          // Event Bus حذف شد — manual reversal کافی است (پایین‌تر انجام می‌شه)
+      // rollback فروش تخم (egg.sales) — جلوگیری از orphan
       try {
         const eggState = useEgg.getState();
         const linkedSales = (eggState.sales || []).filter((s: any) => s.sourceInvoiceId === id);
@@ -670,7 +670,7 @@ export const useTra = create<State>()(
         }
       } catch (e) { console.error('[tra delete] egg sales reversal:', e); throw e; }
 
-      // 🎯 rollback تجهیزات فروش — برگرداندن به hal
+      // rollback تجهیزات فروش — برگرداندن به hal
       try {
         const halState = useHal.getState();
         for (const it of inv.items || []) {
@@ -710,7 +710,7 @@ export const useTra = create<State>()(
         }
       } catch (e) { console.error('[tra delete] hal equip reversal:', e); throw e; }
 
-          // 🎯 rollback ورودی‌های تخم در جوجه‌کشی
+          // rollback ورودی‌های تخم در جوجه‌کشی
           try {
             const incState = useInc.getState();
             const linkedEntries = (incState.eggEntries || []).filter((e: any) => e.sourceInvoiceId === id);
@@ -778,7 +778,7 @@ export const useTra = create<State>()(
               { invoice: inv, linkedFlocks: _recycleFlocks, linkedSettlement: _recycleSettlement },
               (existing) => existing.invoice.id === id,
             );
-            console.info('[deleteInvoice] 🗑️ saved to recycle bin:', id);
+            console.info('[deleteInvoice]  saved to recycle bin:', id);
           } catch (e) {
             console.error('[deleteInvoice] recycle bin failed:', e);
           }

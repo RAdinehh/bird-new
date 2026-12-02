@@ -1,15 +1,16 @@
 import { t } from '../domain/dictionary';
+import { AppIcon, type AppIconKey } from '../icons/AppIcons';
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { useDialog, type DialogType } from '../../cor/store/dialog';
 import { Btn } from './ui';
 import { useSet } from '../../mod/set/store';
 import { playBeep, vibrate } from '../../shr/utils/audio';
 
-const TYPE_CONFIG: Record<DialogType, { icon: string; color: string }> = {
+const TYPE_CONFIG: Record<DialogType, { icon: AppIconKey; color: string }> = {
   alert: { icon: 'alert_important', color: 'warn' },
-  confirm: { icon: 'unknown', color: 'accent' },
-  success: { icon: 'other', color: 'accent' },
-  error: { icon: '✕', color: 'danger' },
+  confirm: { icon: 'status_active', color: 'accent' },
+  success: { icon: 'status_active', color: 'accent' },
+  error: { icon: 'alert_critical', color: 'danger' },
   danger: { icon: 'alert_critical', color: 'danger' },
   info: { icon: 'alert_info', color: 'info' },
 };
@@ -257,7 +258,7 @@ export default function DialogHost() {
               flexShrink: 0,
             }}
           >
-            {cfg.icon}
+            <AppIcon name={cfg.icon} size={22} />
           </div>
 
 {config.title && (

@@ -92,7 +92,7 @@ export function useCarousel(
     const target = -i * w;
     clickToRef.current = false;
     if (Math.abs(txRef.current - target) < 1) return;
-    apply(target, true); // ✅ همیشه با انیمیشن
+    apply(target, true); //  همیشه با انیمیشن
   }, [active, apply]);
 
   // ═══ تنظیم ارتفاع container به اندازه تب فعال (نه بلندترین تب) ═══

@@ -28,7 +28,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
 
   return (
     <SettingsGroup
-      icon="hall"
+      icon="ventilation"
       title="تأسیسات"
       help={HELP.set.standards.housing}
       subtitle={subtitle}
@@ -38,7 +38,7 @@ export default function HousingSection({ std, def, updateBird, overrides, setOve
     >
       {/* فضا */}
       <div style={{ marginBottom: 12 }}>
-        <SectionHeader icon="hall" title="فضای پرورش" />
+        <SectionHeader icon="hall_zones" title="فضای پرورش" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <OverridableField

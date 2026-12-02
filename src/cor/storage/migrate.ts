@@ -44,7 +44,7 @@ export async function migrateToIDB(): Promise<void> {
 
     // علامت‌گذاری که مهاجرت انجام شد
     localStorage.setItem(MIGRATION_FLAG, 'done');
-    console.info(`[Migrate] ✅ ${migratedCount} کلید به IndexedDB منتقل شد.`);
+    console.info(`[Migrate]  ${migratedCount} کلید به IndexedDB منتقل شد.`);
 
     // 🆕 پاک‌سازی localStorage (فقط کلیدهای پروژه، نه کل چیزها)
     for (const key of PM_KEYS) {
@@ -52,9 +52,9 @@ export async function migrateToIDB(): Promise<void> {
         localStorage.removeItem(key);
       }
     }
-    console.info('[Migrate] 🧹 localStorage پاک‌سازی شد.');
+    console.info('[Migrate]  localStorage پاک‌سازی شد.');
     
   } catch (err) {
-    console.error('[Migrate] ❌ خطا در مهاجرت:', err);
+    console.error('[Migrate]  خطا در مهاجرت:', err);
   }
 }

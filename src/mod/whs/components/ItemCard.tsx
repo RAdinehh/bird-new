@@ -69,7 +69,7 @@ export default function ItemCard(props: ItemCardProps) {
   const handleArchive = async () => {
     const movementCount = myMovements?.length || 0;
     const ok = await showConfirmAsync(
-      '⚠️ آرشیو کالا',
+      'آرشیو کالا',
       `این کالا ${fmt.count(movementCount)} گردش انبار دارد و قابل حذف کامل نیست.\n\nبا آرشیو، از لیست پنهان می‌شود ولی تمام تاریخچه حفظ می‌شود.`,
       { confirmText: 'آرشیو کن', cancelText: 'انصراف', danger: false }
     );

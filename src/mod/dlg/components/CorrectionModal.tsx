@@ -428,7 +428,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
               justifyContent: 'center',
             }}
           >
-            ✕
+            
           </button>
         </div>
       );
@@ -442,7 +442,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleSave} disabled={saveDisabled}>
-            ✓ ثبت اصلاح{changedCount > 0 ? ` (${fmt.count(changedCount)})` : ''}
+             ثبت اصلاح{changedCount >0 ?`(${fmt.count(changedCount)})`:''}
           </Btn>
           <Btn onClick={onClose}>انصراف</Btn>
         </BtnRow>

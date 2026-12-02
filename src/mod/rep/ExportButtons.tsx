@@ -151,7 +151,7 @@ export default function ExportButtons() {
         </div>
       </div>
 
-      <h2 style={{ display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="report" size={UI_TOKENS.icon.fieldControl} /> خلاصه‌ی مالی</h2>
+      <h2 style={{ display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.fieldControl} /> خلاصه‌ی مالی</h2>
       <table>
         <tr><td>فروش کل</td><td style="text-align: left;">${getGlobalFormat().money(totalSales)}</td></tr>
         <tr><td>خرید کل</td><td style="text-align: left;">${getGlobalFormat().money(totalPurchases)}</td></tr>

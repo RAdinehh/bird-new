@@ -534,7 +534,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg>}
+          icon={<OptionIcon icon="cash" size={30} />}
           title="معامله‌ای ثبت نشده"
           desc="امانی، شراکتی، تهاتر، توافقی — همه از این‌جا."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت معامله</Btn>}
@@ -792,7 +792,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         title={form.id ? 'ویرایش معامله' : 'ثبت معامله خاص'}
         footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
-        {/* ═══ 📋 اطلاعات قرارداد ═══ */}
+        {/* ═══  اطلاعات قرارداد ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="handshake_deal_green" size="1.1em" style={{ marginLeft: 6 }} />اطلاعات قرارداد</div>
 
         <Grid2>
@@ -835,7 +835,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </Field>
 
         {/* ═══ محدوده زمانی ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="calendar" size="1.1em" style={{ marginLeft: 6 }} />محدوده زمانی</div>
+        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="date" size="1.1em" style={{ marginLeft: 6 }} />محدوده زمانی</div>
 
         <Grid2>
           <Field label="تاریخ شروع" error={showError?.('startDate')} onTouch={() => markTouched?.('startDate')}>
@@ -846,7 +846,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           </Field>
         </Grid2>
 
-        {/* ═══ 💰 مالی و تسویه ═══ */}
+        {/* ═══  مالی و تسویه ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="coin_stack_gold" size="1.1em" style={{ marginLeft: 6 }} />مالی و تسویه</div>
 
         <Grid2>
@@ -864,11 +864,11 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <Grid2>
           <Field label="نوع تسویه" help={HELP.tra.deal.settlementType} error={showError?.('settlementType')} onTouch={() => markTouched?.('settlementType')}>
             <Select value={form.settlementType || 'percent'} onChange={e => setForm({...form, settlementType: e.target.value as SettlementType})}>
-              <option value="percent">💰 درصدی</option>
-              <option value="per_unit">💵 هر واحد</option>
-              <option value="fixed">🏷️ مبلغ ثابت</option>
+              <option value="percent">درصدی</option>
+              <option value="per_unit">هر واحد</option>
+              <option value="fixed">مبلغ ثابت</option>
               <option value="rental">ماهانه</option>
-              <option value="barter">🔄 تهاتر</option>
+              <option value="barter">تهاتر</option>
             </Select>
           </Field>
           {form.settlementType && form.settlementType !== 'barter' && (
@@ -913,14 +913,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         
 
-        {/* ═══ 📊 وضعیت ═══ */}
+        {/* ═══  وضعیت ═══ */}
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="stats" size="1.1em" style={{ marginLeft: 6 }} />{t('label_status')}</div>
 
         <Field label={t('label_status')} help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
           <Select value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
-            <option value="open">🟢 باز</option>
-            <option value="settled">✅ تسویه‌شده</option>
-            <option value="cancelled">❌ لغوشده</option>
+            <option value="open">باز</option>
+            <option value="settled">تسویه‌شده</option>
+            <option value="cancelled">لغوشده</option>
           </Select>
         </Field>
 
@@ -939,7 +939,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <div key={g.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700 }}>کالای {fmt.count(gi + 1)}{getSourceInfo(g)?.label ? ' — ' + getSourceInfo(g)?.label : ''}</span>
-            <button type="button" onClick={() => setForm(f => ({ ...f, goods: f.goods.filter(x => x.id !== g.id), deliveries: f.deliveries.filter(x => x.goodId !== g.id), sales: f.sales.filter(x => x.goodId !== g.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
+            <button type="button"onClick={() =>setForm(f =>({ ...f, goods: f.goods.filter(x =>x.id !== g.id), deliveries: f.deliveries.filter(x =>x.goodId !== g.id), sales: f.sales.filter(x =>x.goodId !== g.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
           </div>
           <Field label="دسته کالا" hint="انتخاب دسته، منبع کالا را تعیین می‌کند" error={showError?.(`goods.${gi}.category`)} onTouch={() => markTouched?.(`goods.${gi}.category`)}>
             <Select value={g.category || ''} onChange={e => {
@@ -971,16 +971,16 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 sales: f.sales.filter(sl => sl.goodId !== g.id),
               }));
             }}>
-              <optgroup label="🐔 طیور و تخم">
-                <option value="egg">🥚 تخم خوراکی</option>
-                <option value="fertile_egg">🥚 تخم نطفه‌دار</option>
-                <option value="chick">🐥 جوجه یک‌روزه</option>
-                <option value="adult">🐔 پرنده بالغ</option>
+              <optgroup label="طیور و تخم">
+                <option value="egg">{t('table_egg')}</option>
+                <option value="fertile_egg">{t('fertile_egg')}</option>
+                <option value="chick">{t('chick')}</option>
+                <option value="adult">{t('adult_bird')}</option>
               </optgroup>
-              <optgroup label="📦 انبار و تجهیزات">
-                <option value="feed">🌾 دان و مواد اولیه</option>
-                <option value="medicine">💊 دارو و واکسن</option>
-                <option value="equipment">🔧 تجهیزات</option>
+              <optgroup label="انبار و تجهیزات">
+                <option value="feed">دان و مواد اولیه</option>
+                <option value="medicine">دارو و واکسن</option>
+                <option value="equipment">{t('equipment')}</option>
                 <option value="other">{t('label_other')}</option>
               </optgroup>
             </Select>
@@ -1003,8 +1003,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                       }));
                     }}
                   >
-                    <option value="flock">🐔 گله موجود</option>
-                    <option value="hatch">🐣 هچری</option>
+                    <option value="flock">گله موجود</option>
+                    <option value="hatch">هچری</option>
                   </Select>
                 </Field>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -1254,7 +1254,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <div key={dv.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700 }}>تحویل {fmt.count(di + 1)}</span>
-                <button type="button" onClick={() => setForm(f => ({ ...f, deliveries: f.deliveries.filter(x => x.id !== dv.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
+                <button type="button"onClick={() =>setForm(f =>({ ...f, deliveries: f.deliveries.filter(x =>x.id !== dv.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
               </div>
               <Grid2>
                 <Field label={t('label_date')} required error={showError?.(`deliveries.${di}.date`)} onTouch={() => markTouched?.(`deliveries.${di}.date`)}>
@@ -1267,10 +1267,10 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <Grid2>
                 <Field label={t('label_type')} required error={showError?.(`deliveries.${di}.type`)} onTouch={() => markTouched?.(`deliveries.${di}.type`)}>
                   <Select value={dv.type} onChange={e => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, type: e.target.value as any } : x) }))}>
-                    <option value="out">📤 تحویل</option>
-                    <option value="return">↩️ برگشت</option>
-                    <option value="loss">💀 تلفات</option>
-                    <option value="in">📥 دریافت (تهاتر)</option>
+                    <option value="out">تحویل</option>
+                    <option value="return">↩ برگشت</option>
+                    <option value="loss">{t('mortality')}</option>
+                    <option value="in">دریافت (تهاتر)</option>
                   </Select>
                 </Field>
                 <Field label="کالا" required error={showError?.(`deliveries.${di}.goodId`)} onTouch={() => markTouched?.(`deliveries.${di}.goodId`)}>
@@ -1362,7 +1362,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <div key={s.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>{t('sale')} {fmt.count(si + 1)} — {fmt.money(total)}</span>
-                  <button type="button" onClick={() => setForm(f => ({ ...f, sales: f.sales.filter(x => x.id !== s.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
+                  <button type="button"onClick={() =>setForm(f =>({ ...f, sales: f.sales.filter(x =>x.id !== s.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
                 </div>
                 <Grid2>
                   <Field label={t('label_date')} required error={showError?.(`sales.${si}.date`)} onTouch={() => markTouched?.(`sales.${si}.date`)}>
@@ -1433,7 +1433,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <span style={{ fontSize: 'var(--fs-xs)', color: p.direction === 'in' ? 'var(--accent)' : 'var(--warn)', fontWeight: 700 }}>
               {p.direction === 'in' ? '↑ دریافت' : '↓ پرداخت'} {fmt.count(pi + 1)}
             </span>
-            <button type="button" onClick={() => setForm(f => ({ ...f, payments: f.payments.filter(x => x.id !== p.id) }))} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
+            <button type="button"onClick={() =>setForm(f =>({ ...f, payments: f.payments.filter(x =>x.id !== p.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
           </div>
           <Grid2>
             <Field label={t('label_date')} required error={showError?.(`payments.${pi}.date`)} onTouch={() => markTouched?.(`payments.${pi}.date`)}>
@@ -1477,15 +1477,15 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           <Grid2>
             <Field label="جهت" error={showError?.(`payments.${pi}.direction`)} onTouch={() => markTouched?.(`payments.${pi}.direction`)}>
               <Select value={p.direction} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, direction: e.target.value as any } : x) }))}>
-                <option value="in">📥 دریافت</option>
-                <option value="out">📤 پرداخت</option>
+                <option value="in">دریافت</option>
+                <option value="out">{t('payment')}</option>
               </Select>
             </Field>
             <Field label="روش" error={showError?.(`payments.${pi}.method`)} onTouch={() => markTouched?.(`payments.${pi}.method`)}>
               <Select value={p.method} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, method: e.target.value as any } : x) }))}>
-                <option value="cash">💵 نقدی</option>
-                <option value="card">💳 کارت</option>
-                <option value="check">📝 چک</option>
+                <option value="cash">{t('pay_cash')}</option>
+                <option value="card">کارت</option>
+                <option value="check">{t('pay_check')}</option>
               </Select>
             </Field>
           </Grid2>

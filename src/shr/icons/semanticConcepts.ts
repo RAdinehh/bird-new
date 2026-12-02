@@ -1,3 +1,4 @@
+import { isValidIconKey, normalizeIconKey } from './AppIcons';
 import { lookupByTerm } from '../domain/dictionary';
 /**
  * semanticConcepts.ts — لایه مفهوم مرکزی و یکپارچه‌سازی اصطلاحات دامنه
@@ -296,6 +297,12 @@ export const EXTRA_ICON_MAP: Record<string, string> = {
 };
 
 export function resolveSemanticIconKey(input?: string | null): string {
+  if (input && typeof input === 'string') {
+    const trimmed = input.trim();
+    if (trimmed && isValidIconKey(trimmed)) return normalizeIconKey(trimmed);
+    const taxMatch = resolveTermIcon(trimmed);
+    if (taxMatch) return taxMatch;
+  }
   if (!input) return 'unknown';
   const cleaned = canonicalizeTerm(input);
   if (!cleaned) return 'unknown';

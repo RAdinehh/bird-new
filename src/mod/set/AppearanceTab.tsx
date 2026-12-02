@@ -182,7 +182,7 @@ export default function AppearanceTab() {
                       {Object.entries(MODULE_LABELS).map(([id, m]) => {
                         if (id === 'dsh') return null;
                         if (usedIds.includes(id)) return null;
-                        return <option key={id} value={id}>{m.name}</option>;
+                        return <option key={id} value={id} data-icon={m.icon}>{m.name}</option>;
                       })}
                     </>
                   )}
@@ -197,10 +197,10 @@ export default function AppearanceTab() {
         </Btn>
       </SettingsGroup>
 
-      <SettingsGroup icon="export_doc" title="چاپ" subtitle={`کاغذ ${s.printPaper}`} tone="warn">
+      <SettingsGroup icon="export_report" title="چاپ" subtitle={`کاغذ ${s.printPaper}`} tone="warn">
         <Field label="اندازه‌ی کاغذ پیش‌فرض">
           <Select value={s.printPaper} onChange={e => s.update({ printPaper: e.target.value as any })}>
-            {papers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {papers.map(([v, l]) => <option key={v} value={v} data-icon="export_doc">{l}</option>)}
           </Select>
         </Field>
       </SettingsGroup>

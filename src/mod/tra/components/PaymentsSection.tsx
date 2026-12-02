@@ -35,14 +35,14 @@ interface Props {
 }
 
 const PAYMENT_KIND_META: Record<string, { emoji: string; label: string }> = {
-  regular: { emoji: '💸', label: 'پرداخت عادی' },
-  refund: { emoji: '↩️', label: 'عودت وجه' },
+  regular: { emoji:'', label:'پرداخت عادی'},
+  refund: { emoji:'↩', label:'عودت وجه'},
 };
 
 const PAYMENT_METHOD_META: Record<string, { emoji: string; label: string }> = {
-  cash: { emoji: '💵', label: t('pay_cash') },
-  card: { emoji: '💳', label: 'کارت' },
-  check: { emoji: '📝', label: t('pay_check') },
+  cash: { emoji:'', label: t('pay_cash') },
+  card: { emoji:'', label:'کارت'},
+  check: { emoji:'', label: t('pay_check') },
 };
 
 function formatPaymentMethod(method?: string): string {
@@ -211,7 +211,7 @@ export default function PaymentsSection({
                 if (preview.length === 0) return null;
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="calendar" size={14} /> پیش‌نمایش اقساط</div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="date" size={14} /> پیش‌نمایش اقساط</div>
                     {preview.map((inst, idx) => (
                       <div key={inst.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--pad-tight)', background: 'var(--bg)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>
                         <span>قسط {inst.number}</span>
@@ -261,7 +261,7 @@ export default function PaymentsSection({
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-2)' }}>
                           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: p.amount > 0 ? 'var(--accent)' : 'var(--muted)' }}>{p.amount > 0 ? fmt.money(p.amount, { withUnit: false }) + t('unit_toman') : '—'}</span>
-                          <button type="button" onClick={(e) => { e.stopPropagation(); removePayment(p.id); }} style={{ background: 'var(--danger-soft)', border: '1px solid var(--danger)', color: 'var(--danger)', cursor: 'pointer', borderRadius: 'var(--r-sm)', width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, padding: 0, flexShrink: 0, fontFamily: 'inherit', fontWeight: 700 }}>✕</button>
+                          <button type="button"onClick={(e) =>{ e.stopPropagation(); removePayment(p.id); }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, display:'flex', alignItems:'center', justifyContent:'center', fontSize: 12, padding: 0, flexShrink: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
                         </div>
                       </div>
                       {isExpanded && (

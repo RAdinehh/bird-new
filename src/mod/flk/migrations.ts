@@ -187,7 +187,7 @@ export function flkMigrate(persistedInput: unknown, version: number): State {
         }
       });
 
-      // ⚠️ نکته: بازمحاسبه‌ی کامل ممکنه با currentCount قبلی تطابق نکنه
+      // نکته: بازمحاسبه‌ی کامل ممکنه با currentCount قبلی تطابق نکنه
       // برای safety، اختلاف بین computed و f.currentCount رو چک می‌کنیم
       const oldCurrent = f.currentCount || 0;
       // فقط اگه اختلاف زیاد بود، از computed استفاده کن

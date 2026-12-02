@@ -256,7 +256,7 @@ export default function DatePicker({
               disabled={!pending}
               onClick={() => { if (pending && isInRange(pending)) { onChange(pending); setOpen(false); } }}
               style={{ height: 38 }}
-            >✓ تأیید</Btn>
+            >{t('action_confirm')}</Btn>
             <div style={{ display: 'flex', gap: 6 }}>
               <Btn
                 onClick={() => { if (isInRange(todayStr)) { setPending(todayStr); setCursor(new Date()); setView('days'); } }}

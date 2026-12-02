@@ -42,6 +42,14 @@ interface Props {
   height?: number;
 }
 
+
+function resolveAutoSmartIcon(opt: SmartOption): React.ReactNode {
+  if (opt.icon) return <OptionIcon icon={opt.icon} size={16} strict />;
+  if (!opt.label || /^—.*—$/.test(opt.label.trim())) return undefined;
+  const termKey = resolveTermIcon(opt.label.trim());
+  return <OptionIcon icon={termKey || opt.label.trim()} size={16} strict />;
+}
+
 export default function SmartSelect({
   value, onChange, options,
   placeholder = t('label_select_placeholder'),

@@ -45,7 +45,7 @@ export default function WarningsPage() {
         tone="info"
       />
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M20 6 9 17l-5-5"/></svg>}
+          icon={<OptionIcon icon="alert_important" size={30} />}
           title="همه‌چیز مرتب است"
           desc="هیچ هشداری در انبار وجود ندارد."
         />
@@ -72,7 +72,7 @@ export default function WarningsPage() {
 
       {totalWarnings === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>}
+          icon={<OptionIcon icon="alert_important" size={30} />}
           title="نتیجه‌ای پیدا نشد"
           desc="هیچ هشداری با فیلترهای فعلی هم‌خوانی ندارد."
         />

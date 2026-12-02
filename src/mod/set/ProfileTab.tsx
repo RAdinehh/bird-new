@@ -45,9 +45,9 @@ export default function ProfileTab() {
               value={user.role}
               onChange={e => updateSection('user', { role: e.target.value })}
             >
-              <option value="owner">مالک</option>
-              <option value="manager">مدیر</option>
-              <option value="worker">کارگر</option>
+              <option value="owner"data-icon="">مالک</option>
+              <option value="manager"data-icon="">مدیر</option>
+              <option value="worker"data-icon="">کارگر</option>
             </Select>
           </Field>
         </Grid2>
@@ -85,11 +85,11 @@ export default function ProfileTab() {
               value={farm.type}
               onChange={e => updateSection('farm', { type: e.target.value })}
             >
-              <option value="layer">{t('farm_layer')}</option>
-              <option value="broiler">{t('farm_broiler')}</option>
-              <option value="breeder">{t('farm_breeder')}</option>
-              <option value="hatchery">جوجه‌کشی</option>
-              <option value="mixed">مخلوط</option>
+              <option value="layer" data-icon="farm_layer">{t('farm_layer')}</option>
+              <option value="broiler" data-icon="farm_broiler">{t('farm_broiler')}</option>
+              <option value="breeder" data-icon="farm_breeder">{t('farm_breeder')}</option>
+              <option value="hatchery" data-icon="hatch">جوجه‌کشی</option>
+              <option value="mixed" data-icon="farm_mixed">مخلوط</option>
             </Select>
           </Field>
           <Field label="شماره پروانه">
@@ -195,7 +195,7 @@ export default function ProfileTab() {
       </SettingsGroup>
 
       {/* ═══ امنیت ═══ */}
-      <SettingsGroup icon="ui_privacy_lock" title="امنیت"
+      <SettingsGroup icon="safety" title="امنیت"
         subtitle={security.pinEnabled ? 'قفل با PIN فعال' : 'قفل غیرفعال'}
         tone="danger"
       >

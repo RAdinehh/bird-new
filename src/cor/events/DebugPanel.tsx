@@ -49,7 +49,7 @@ export default function DebugPanel() {
           fontWeight: 700, cursor: 'pointer',
         }}
       >
-        🐛 Bus ({history.length})
+         Bus ({history.length})
       </button>
     );
   }
@@ -67,7 +67,7 @@ export default function DebugPanel() {
         padding: '10px 12px', borderBottom: '1px solid rgba(255,255,255,0.15)',
         display: 'flex', alignItems: 'center', gap: 8,
       }}>
-        <strong style={{ fontSize: 13 }}>🐛 Event Bus Debug</strong>
+        <strong style={{ fontSize: 13 }}>Event Bus Debug</strong>
         <span style={{ opacity: 0.7 }}>({history.length} events)</span>
         <span style={{ opacity: 0.7 }}>·</span>
         <span style={{ opacity: 0.7 }}>{listeners.length} listeners</span>
@@ -99,7 +99,7 @@ export default function DebugPanel() {
             background: 'transparent', color: '#fff',
             border: 'none', fontFamily: 'inherit', fontSize: 14, cursor: 'pointer',
           }}
-        >✕</button>
+        ></button>
       </div>
 
       {/* List */}
@@ -120,7 +120,7 @@ export default function DebugPanel() {
         padding: '6px 12px', borderTop: '1px solid rgba(255,255,255,0.15)',
         opacity: 0.6, fontSize: 10,
       }}>
-        💡 activate: ?debug=bus • click 🐛 button to reopen
+         activate: ?debug=bus • click  button to reopen
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export interface F {
   sourceCategory?: string;
   /** 🆕 شناسه هچ (اگه منبع hatch) */
   hatchId?: string;
-  // 💼 مدل بهره‌برداری
+  // مدل بهره‌برداری
   dealType: string;
   partnerId: string;
   partnerShare: string;

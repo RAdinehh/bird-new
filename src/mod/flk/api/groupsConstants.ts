@@ -21,18 +21,18 @@ export const TYPE_DESC: Record<FlockGroupType, string> = {
   cohort: 'گله‌های هم‌دوره (سن نزدیک)',
   farm: 'گله‌های یه مزرعه',
   owner: 'گله‌های یه مالک/شریک',
-  custom: 'دسته‌بندی دلخواه',
+  custom: 'دسته بندی دلخواه',
   smart: 'قوانین خودکار',
 };
 
 export const TYPE_OPTIONS = [
-  { value: 'season', label: 'فصلی', icon: 'cal_30', subtitle: 'گله‌های یه فصل' },
+  { value: 'season', label: 'فصلی', icon: 'cal_3m', subtitle: 'گله‌های یه فصل' },
   { value: 'breed', label: 'نژادی', icon: 'genetics', subtitle: 'گله‌های هم‌نژاد (سن آزاد)' },
-  { value: 'cohort', label: 'هم‌دوره', icon: 'contact_user', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
+  { value: 'cohort', label: 'هم‌دوره', icon: 'flocks_group', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
   { value: 'farm', label: 'مزرعه', icon: 'hall', subtitle: 'گله‌های یه مزرعه' },
   { value: 'owner', label: 'مالک', icon: 'contact_user', subtitle: 'گله‌های یه مالک' },
-  { value: 'custom', label: 'سفارشی', icon: 'folder', subtitle: 'دسته‌بندی دلخواه' },
-  { value: 'smart', label: 'هوشمند', icon: 'gear_config', subtitle: 'قوانین خودکار' },
+  { value: 'custom', label: 'سفارشی', icon: 'folder', subtitle: 'دسته بندی دلخواه' },
+  { value: 'smart', label: 'هوشمند', icon: 'ui_sparkles', subtitle: 'قوانین خودکار' },
 ];
 
 export const TYPE_ICON_MAP: Record<FlockGroupType, string> = TYPE_OPTIONS.reduce((acc, o) => {

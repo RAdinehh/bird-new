@@ -99,7 +99,7 @@ export default function EquipmentCard({ nav }: Props) {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 8 }}>
         <MiniStat icon="equip_healthy" label={t('status_active')} value={stats.active} suffix="" color="accent" />
-        <MiniStat icon="hand_tools" label="تعمیر" value={stats.repair} suffix="" color="warn" />
+        <MiniStat icon="equip_repair" label="تعمیر" value={stats.repair} suffix="" color="warn" />
         <MiniStat icon="equip_broken" label="اسقاط" value={stats.scrapped} suffix="" color="danger" />
       </div>
 

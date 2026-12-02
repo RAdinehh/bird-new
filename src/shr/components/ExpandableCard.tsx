@@ -138,7 +138,7 @@ export default function ExpandableCard({
                   justifyContent: 'center',
                   flexShrink: 0,
                 }}
-              >✕</button>
+              ></button>
             )}
           </div>
         </div>

@@ -1,3 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="96">💀</text>
+  <path d="M64 16L106 32V62C106 89 88 107 64 114C40 107 22 89 22 62V32L64 16Z" fill="#fee2e2" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48 48L80 80M80 48L48 80" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
 </svg>

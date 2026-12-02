@@ -259,7 +259,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
             <span><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(summary.totalEntries)} ورودی</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalAlive)} {t('status_healthy')}</span>
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
       />
 
       {candlings.length === 0 ? (
-        <Empty icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>}
+        <Empty icon={<OptionIcon icon="fertile_egg" size={30} />}
           title="کندلینگی ثبت نشده"
           desc="کندلینگ در روزهای دلخواه انجام می‌شود."
           action={<Btn variant="primary" onClick={() => handleOpenNew()}>+ ثبت کندلینگ</Btn>} />

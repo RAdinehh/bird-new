@@ -247,7 +247,7 @@ function ensureWhsItem(it: any, inv: Invoice, whs: any): string {
 
 export function applyInvoiceEquipment(inv: Invoice, prev?: Invoice): InvoiceItem[] {
 
-  // ✅ SALE: کاهش از hal + whs (متقارن با purchase)
+  // SALE: کاهش از hal + whs (متقارن با purchase)
   if (inv.type === 'sale') {
     const hal = useHal.getState();
     const whs = useWhs.getState();

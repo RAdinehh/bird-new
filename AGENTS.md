@@ -1,120 +1,29 @@
-# AGENTS.md — قرارداد کار انسان و هوش مصنوعی، نسخهٔ ۳
+# Engineering & Design System Standards (AGENTS.md)
 
-<!-- WORKFLOW-CONTRACT-V3 -->
+## 1. Icon & Emoji Architecture (Single Source of Truth)
+- **Barrel Entry Point:** Always import icon components and helpers from `src/shr/icons` (never deep-import internal files unless extending the icon system itself).
+- **Main Icon Component:** Use `<AppIcon name="..." />` for all domain icons.
+- **Zero Raw Unicode Emojis:** Raw Unicode emojis (e.g. ⚠️, 💰, 📝, 🐔) are strictly forbidden in `src/` UI strings, labels, and logs. Always use `AppIcon` or pure text.
+- **Pure Vector Assets:** Every `.svg` in `public/assets/emojis/` must contain pure vector geometry (`<path>`, `<rect>`, `<circle>`) with a valid `viewBox`. Never embed `<text>` tags with Unicode emojis inside SVG files, and never create duplicate-hash SVG files (use `ICON_KEY_ALIASES` in `src/shr/icons/AppIcons.tsx`).
 
-## ۱. دامنه و تقدم
-- این نسخه جایگزین قواعد نسخهٔ ۲ همین فایل است.
-- اصلاحیهٔ نسخهٔ ۳ در CLAUDE.md و نقشهٔ راه نیز ملاک است.
-- درخواست صریح فعلی کاربر اولویت کار را تعیین می‌کند.
-- تضاد اسناد را گزارش و تعیین تکلیف کن؛ بی‌صدا نادیده نگیر.
-- گزارش فارسی باشد؛ نام واقعی فایل، تابع و فرمان حفظ شود.
+## 2. Controlled Vocabulary & Semantic Inheritance
+- **Central Taxonomy:** Before assigning an icon to a Persian label or adding new UI sections, check `src/shr/icons/taxonomy.ts` (`DOMAIN_TAXONOMY` and `resolveTermIcon()`).
+- **Semantic Inheritance:** Grammatical variants (singular/plural like «جوجه» / «جوجه‌ها», half-spaces, or descriptive adjectives like «جوجه سه‌روزه») inherit the parent concept's icon.
+- **Sibling Uniqueness:** Two distinct options displayed side-by-side in the same array, menu, or page must never share the same icon.
+- **Label Consistency:** Identical Persian labels across modules must map to the same icon unless explicitly registered in `POLYSEMOUS_TERMS`.
 
-## ۲. شروع و شواهد
-- شاخه، HEAD، وضعیت فایل‌ها، NOW.md و قواعد مرتبط را بررسی کن.
-- اسکریپت ناشناخته را پیش از اجرا بخوان؛ اجرای خودکار آن الزامی نیست.
-- کد و سابقهٔ موجود را بازیابی کن؛ اطلاعات تکراری از کاربر نخواه.
-- متن اسناد جای مشاهدهٔ کد و نتیجهٔ واقعی آزمون نیست.
-- کار قبلی را حفظ و متناسب با دامنه و ریسک راستی‌آزمایی کن.
-- باگ اثبات‌شده، احتمال و پیشنهاد بهبود را جدا گزارش کن.
+## 3. Codemod & Verification Rules
+- **Inspect Before Mutate:** Never guess export names or prop signatures via regex; inspect via TypeScript AST or `src/shr/icons/index.tsx`.
+- **Mandatory Verification:** Every change must pass `npm run typecheck` and `npm run verify:guards`.
 
-## ۳. کشف قبل از ساخت
-- قابلیت کامل، ناقص و مشابه را پیش از ساخت در مخزن جست‌وجو کن.
-- ورودی‌ها، فراخوان‌ها، مالک داده، اعتبارسنجی و ذخیره را بررسی کن.
-- رویدادها، مصرف‌کنندگان، گزارش‌ها و داده‌های قدیمی را بررسی کن.
-- آثار ماژول‌های وابسته را در نقشهٔ اثر تغییر مشخص کن.
-- اول استفادهٔ مجدد، سپس تکمیل موجود و فقط در صورت نیاز ساخت جدید.
-- معیار پذیرش و نقشهٔ اثر را پیش از پیاده‌سازی مشخص کن.
+## Executable Architectural Governance (Fitness Functions — Mandatory for All AI Agents)
 
-## ۴. معیارها و طراحی
-- استاندارد رسمی، الگوی مهندسی و قابلیت محصول را تفکیک کن.
-- ادعای بیرونی به منبع، دامنهٔ کاربرد و تاریخ بررسی نیاز دارد.
-- درصد انطباق و ادعای استانداردبودن بدون معیار معتبر ممنوع است.
-- مزیت، هزینه، ریسک و راه کاهش ریسک گزینهٔ پیشنهادی را توضیح بده.
-- هدف صحت و نگهداری‌پذیری است، نه کاهش صرف خط کد.
-- طراحی کل مسیر منسجم و اجرای آن بسته‌ای و محدود باشد.
-- تغییر قرارداد داده نیازمند بررسی migration و مصرف‌کنندگان است.
-- migration نباید اطلاعات مفقود را حدس بزند.
-- rollback کد با بازیابی داده یکسان نیست.
-
-## ۵. اجزای مشترک و تجربهٔ کاربر
-- پیش از تغییر رابط، نمونهٔ موجود را با مسیر فایل مشخص کن.
-- از اجزای مشترک، توکن‌ها و الگوی تعامل موجود استفاده کن.
-- موبایل، راست‌به‌چپ، دسترس‌پذیری و صفحه‌کلید بررسی شوند.
-- حالت خالی، بارگذاری و خطا بررسی شوند.
-- تکرار در دو محل به‌تنهایی دلیل استخراج جزء مشترک نیست.
-- اشتراک بر اساس معنای مشترک و هزینهٔ نگهداری انتخاب شود.
-- تغییر جزء مشترک نیازمند بررسی مصرف‌کنندگان مرتبط است.
-- الگوی موجودِ معیوب را کورکورانه تکرار نکن.
-
-## ۶. کشف‌های حین کار
-- ایراد ضروری برای صحت هدف فعلی در طرح همان کار تعیین تکلیف شود.
-- بهبود مرتبط با هزینه و دامنهٔ اثر پیشنهاد شود.
-- تغییر مستقل خارج از تأیید موجود اجرا نشود.
-- ایراد مستقل با شاهد در BUGS.md ثبت شود؛ احتمال برچسب بخورد.
-- ایدهٔ مستقل پس از بررسی تکراری‌نبودن در IDEAS.md ثبت شود.
-- درس مهم و تکرارپذیر ثبت شود؛ هر اشتباه گذرا تصمیم معماری نیست.
-
-## ۷. اختیار اجرا
-- تأیید طرح اجازهٔ گام‌های روشن همان دامنه است؛ تأیید مکرر نگیر.
-- سکوت کاربر مجوز دامنهٔ جدید یا انتخاب معماری پرریسک نیست.
-- تغییر مهم دامنه، ساختار داده یا اقدام مخرب نیازمند تأیید است.
-- سؤال‌ها ضروری، کوتاه و تا حد ممکن یک‌جا باشند.
-- در نبود ابهام مؤثر، گام روشن بعدی را انجام بده.
-
-## ۸. بستهٔ اجرایی در ترموکس
-- کاربر فقط کپی و اجرا می‌کند؛ جست‌وجو و ویرایش دستی از او نخواه.
-- در صورت خرابی بسته، نسخهٔ کامل اصلاح‌شده را بده، نه وصلهٔ دستی.
-- فرمان قابل‌کپی همین‌جا بده؛ دانلود اجباری نخواه.
-- بلوک بلند Python با پیش‌شرط، پشتیبان و rollback محدود مجاز است.
-- وجود rg، مسیر /tmp یا ابزار اضافی را فرض نکن.
-- پشتیبان بیرون مخزن، ترجیحاً در ~/.bird_bak/ نگهداری شود.
-- حداکثر پنج فایل در بسته؛ نیاز به بیشتر پیشاپیش تأیید شود.
-- فایل بزرگ را بی‌دلیل بزرگ‌تر نکن؛ فایل تولیدی جدید حداکثر ۵۰۰ خط.
-- فایل بزرگ قدیمی به‌تنهایی مجوز بازآرایی گسترده و نامرتبط نیست.
-- کد جدید نوع دقیق داشته باشد؛ as any و as unknown as اضافه نکن.
-- خطا پنهان و موفقیت ظاهری گزارش نشود.
-
-## ۹. آزمون و ایمنی
-- معیار پذیرش و آزمون مرتبط هر بسته مشخص باشد.
-- باگ تا حد امکان تست بازتولید داشته باشد.
-- شکست خط مبنا از شکست ناشی از تغییر تفکیک شود.
-- دروازهٔ شکست‌خورده دور زده نشود.
-- آزمون واحد، یکپارچگی، مسیر کاربر و بصری متناسب با ریسک باشد.
-- شکست میانی، اجرای تکراری و دادهٔ قدیمی آزمون متناسب لازم دارند.
-- محدودیت بررسی صریح باشد؛ آزمون اجرا‌نشده موفق اعلام نشود.
-- شکست پیش از commit فقط تغییرات همان بسته را بازگرداند.
-- reset --hard، clean، restore سراسری و force push ممنوع‌اند.
-- کار قبلی، فایل ناشناس و commit سالم حذف نشوند.
-- شکست push نباید commit سالم را برگرداند.
-
-## ۱۰. ثبت، انتشار و تحویل
-- فقط مسیرهای همان بسته stage شوند؛ git add . ممنوع است.
-- commit پس از بررسی موفق و push پس از کنترل commit انجام شود.
-- موفقیت push با موفقیت CI یا انتشار یکسان نیست.
-- بررسی‌های CI در صورت دسترسی پیگیری شوند.
-- NOW.md وضعیت جاری و قدم بعد را نگه دارد.
-- تصمیم مهم در docs/DECISIONS.md ثبت شود.
-- فقط کار واقعاً تکمیل‌شده در نقشهٔ راه علامت بخورد.
-- نتیجهٔ آزمون، محدودیت‌ها و وضعیت commit/push گزارش شوند.
-- شناسهٔ commit از git خوانده شود؛ شناسهٔ خودارجاع جعلی ننویس.
-- مستندات مرجع واحد داشته باشند؛ تکثیر بی‌دلیل ممنوع است.
-- بستهٔ صرفاً مستنداتی با ساختار و diff سنجیده شود.
-- آزمون برنامه برای بستهٔ مستنداتی فقط در صورت ارتباط لازم است.
-
-## ۱۱. قواعد داده و بخش‌های محافظت‌شده
-- تعداد جاری برابر مجموع نر، ماده و نامشخص است.
-- در حالت تفکیک‌نشده، تعداد در نامشخص قرار می‌گیرد.
-- تفکیک جنسیت مجموع را حفظ و زمان را طبق قرارداد ماژول ثبت کند.
-- جمع اقلام و کل سازگار باشند.
-- عملیات جبرانی آثار مرتبط را دقیق خنثی کند.
-- لغو اصلاح با rollback تراکنش یکی نیست.
-- اصلاح ثبت روزانه باید اصل و سابقه را حفظ کند.
-- بازسازی گردش بدون تغییر نباید شناسه و تاریخچه را بی‌دلیل عوض کند.
-- رویداد به‌تنهایی تضمین تراکنش یا ترتیب نیست.
-- Toast/Undo و کتابخانهٔ دارو خارج از دامنهٔ کار جاری هستند.
-
-## ۱۲. استثنای ابزار ثبت
-- safe-commit.sh بررسی‌شده restore سراسری و clean دارد.
-- کنترل شکست commit/push در نسخهٔ بررسی‌شده کافی نیست.
-- تا اصلاح مستقل و آزموده‌شدن، اجرای این فایل ممنوع است.
-- موقتاً commit مستقیم با پیش‌شرط، آزمون و stage محدود مجاز است.
+1. **No Guessing / Full-Repo Discovery First:** Never audit a module or domain by sampling a few files. Always run `npm run verify:guards` and `npm run audit:mod -- <module>` first so AST & Fitness Functions expose 100% of violations.
+2. **Zero Raw Unicode Emojis (`[U1]`):** Raw Unicode pictographic emojis (e.g., `🐔`, `⚠️`, `✅`, `🔒`, `♻️`) are strictly forbidden anywhere in `src/` (JSX, string literals, help texts, and comments). Always use `<OptionIcon icon="..." />` or plain Persian text.
+3. **Zero Orphan SVG Assets (`[U2]`):** Every `.svg` file in `public/assets/emojis/` must be actively referenced in application code (`src/mod/`, `src/cor/`, `src/shr/` outside `src/shr/icons/`). Creating or leaving unused SVG icons is a CI failure.
+4. **Strict Icon Governance & Anti-Lazy Rule (`[U3]`):** Inline `<svg>` tags in `src/mod/` are forbidden (use `OptionIcon`). Never default to generic keys like `other` when a domain-specific SVG key exists in `iconManifest.ts`.
+5. **Zero Dead / Orphan Files (`[U4]`):** Whenever refactoring or replacing a feature, scan for unreferenced files/exports and delete dead code immediately. Unreachable files outside entry roots are a CI failure.
+6. **Mandatory Transactional Ship Protocol (Checkpoint -> Verify -> Commit & Push / Rollback):**
+   - Before any multi-file edit, run `bash scripts/ship.sh checkpoint` to snapshot the last known good tree.
+   - After editing, run `bash scripts/ship.sh "<commit message>"` (which gates on `verify:guards` + `tsc --noEmit` + `npm run build`, then runs `git commit` & `git push`).
+   - If verification fails and cannot be cleanly fixed in one pass, rollback to the checkpoint (`ROLLBACK_ON_FAIL=1`) so broken state is never left behind or pushed.

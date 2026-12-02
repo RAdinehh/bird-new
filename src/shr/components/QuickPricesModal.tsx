@@ -15,14 +15,14 @@ const ALL_FIELDS: Array<{
   hint: string;
 }> = [
   { key: 'liveChicken', label: 'مرغ زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
-  { key: 'liveTurkey', label: 'بوقلمون زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
-  { key: 'liveGoose', label: 'غاز زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
-  { key: 'liveDuck', label: 'اردک زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
-  { key: 'liveQuail', label: 'بلدرچین زنده', unit: 'تومان/کیلوگرم', icon: 'chicken', hint: 'قیمت روز (هر کیلو)' },
+  { key: 'liveTurkey', label: 'بوقلمون زنده', unit: 'تومان/کیلوگرم', icon: 'turkey', hint: 'قیمت روز (هر کیلو)' },
+  { key: 'liveGoose', label: 'غاز زنده', unit: 'تومان/کیلوگرم', icon: 'goose', hint: 'قیمت روز (هر کیلو)' },
+  { key: 'liveDuck', label: 'اردک زنده', unit: 'تومان/کیلوگرم', icon: 'duck', hint: 'قیمت روز (هر کیلو)' },
+  { key: 'liveQuail', label: 'بلدرچین زنده', unit: 'تومان/کیلوگرم', icon: 'quail', hint: 'قیمت روز (هر کیلو)' },
   { key: 'chickDay1', label: t('chick'), unit: 'تومان/عدد', icon: 'chick', hint: 'قیمت خرید (هر عدد)' },
   { key: 'eggTable', label: 'تخم‌مرغ خوراکی', unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت فروش (هر عدد)' },
   { key: 'eggFertile', label: t('fertile_egg'), unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت نطفه‌دار (هر عدد)' },
-  { key: 'culledBird', label: 'مرغ حذفی', unit: 'تومان/عدد', icon: 'chicken', hint: 'قیمت حذفی (هر عدد)' },
+  { key: 'culledBird', label: 'مرغ حذفی', unit: 'تومان/عدد', icon: 'adult_bird', hint: 'قیمت حذفی (هر عدد)' },
 ];
 
 interface Props {
@@ -69,7 +69,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
     <Modal
       open={open}
       onClose={onClose}
-      title="💰 قیمت‌های بازار"
+      title={t('set_market_prices')}
       size="md"
       footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="ui_clipboard" size="1em" aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
     >

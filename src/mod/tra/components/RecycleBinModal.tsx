@@ -126,7 +126,7 @@ export default function RecycleBinModal({ open, onClose }: Props) {
                 {/* ردیف اول: تیتر (نام و وضعیت) */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontSize: 16 }}>{isSale ? '📤' : '📥'}</span>
+                    <span style={{ fontSize: 16 }}>{isSale ?'':''}</span>
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
                       {partyName} — {catLabel}
                     </div>
@@ -161,10 +161,10 @@ export default function RecycleBinModal({ open, onClose }: Props) {
                   </div>
                   <div style={{ display: 'flex', gap: 4 }}>
                     <Btn size="sm" variant="outline" onClick={() => handleDeleteSingle(inv.id)} style={{ color: 'var(--danger)', borderColor: 'var(--danger)', minHeight: 28, height: 28, padding: '0 8px', fontSize: 11 }}>
-                      🗑️ حذف
+                       {t('action_delete')}
                     </Btn>
                     <Btn size="sm" variant="primary" onClick={() => handleRestore(inv.id)} style={{ minHeight: 28, height: 28, padding: '0 8px', fontSize: 11 }}>
-                      ♻️ بازیابی
+                       {t('set_restore')}
                     </Btn>
                   </div>
                 </div>

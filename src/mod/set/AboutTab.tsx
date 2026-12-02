@@ -76,17 +76,17 @@ export default function AboutTab() {
           gap: 8,
         }}>
           <StatCard icon="chicken" value={counts.birds} label={t('bird')} tone="accent" />
-          <StatCard icon="tag" value={counts.breeds} label={t('breed')} tone="info" />
+          <StatCard icon="breed" value={counts.breeds} label={t('breed')} tone="info" />
           <StatCard icon="contact_user" value={counts.suppliers} label={t('seller')} tone="purple" />
-          <StatCard icon="monthly_purchase" value={counts.purchases} label={t('purchase')} tone="warn" />
+          <StatCard icon="purchase" value={counts.purchases} label={t('purchase')} tone="warn" />
         </div>
       </Section>
 
       {/* ═══ ۳. راهنما و آموزش ═══ */}
       <Section title="راهنما و آموزش">
         <LinkRow icon="alert_info" label={`سؤالات متداول (${fmt.count(FAQS.length)})`} onClick={() => setOpenFaq(true)} />
-        <LinkRow icon="ui_guide_book" label="راهنمای کاربری" onClick={() => setOpenGuide(true)} />
-        <LinkRow icon="book_guide" label="نمایش مجدد راهنماهای صفحه‌ها" onClick={resetHelpBanners} />
+        <LinkRow icon="book_guide" label="راهنمای کاربری" onClick={() => setOpenGuide(true)} />
+        <LinkRow icon="ui_sparkles" label="نمایش مجدد راهنماهای صفحه‌ها" onClick={resetHelpBanners} />
         <LinkRow
           icon="undo_reset"
           label="بازنشانی آموزش اولیه"
@@ -102,7 +102,7 @@ export default function AboutTab() {
       <Section title="ارتباط و اطلاعات">
         <LinkRow icon="ui_feedback_mail" label="ارسال بازخورد" onClick={() => showToast('ارسال بازخورد — در گام بعدی', 'info')} />
         <LinkRow icon="ui_update_sync" label="بررسی بروزرسانی" onClick={() => showToast('بررسی بروزرسانی — در گام بعدی', 'info')} />
-        <LinkRow icon="ui_terms_doc" label="شرایط استفاده" onClick={() => showToast('شرایط استفاده — در گام بعدی', 'info')} />
+        <LinkRow icon="daily_log" label="شرایط استفاده" onClick={() => showToast('شرایط استفاده — در گام بعدی', 'info')} />
         <LinkRow icon="ui_privacy_lock" label="سیاست حریم خصوصی" onClick={() => showToast('حریم خصوصی — در گام بعدی', 'info')} />
       </Section>
 

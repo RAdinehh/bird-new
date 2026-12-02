@@ -101,7 +101,7 @@ export function DeleteBtn({ onClick, title = t('action_delete'), size = 'md' }: 
         fontWeight: 700,
       }}
     >
-      ✕
+      
     </button>
   );
 }

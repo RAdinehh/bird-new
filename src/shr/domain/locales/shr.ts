@@ -16,7 +16,7 @@ export const SHR_LOCALE = {
   label_description: { label: 'توضیحات', icon: 'daily_log' },
   label_name: { label: 'نام', icon: 'tag' },
   label_type: { label: 'نوع', icon: 'tag' },
-  label_category: { label: 'دسته', icon: 'folder', aliases: ['دسته‌بندی'] },
+  label_category: { label: 'دسته', icon: 'folder', aliases: ['دسته بندی'] },
   label_date: { label: 'تاریخ', icon: 'date', aliases: ['زمان'] },
   label_status: { label: 'وضعیت', icon: 'alert_info' },
   label_other: { label: 'سایر', icon: 'other' },
@@ -55,4 +55,5 @@ export const SHR_LOCALE = {
   status_healthy: { label: 'سالم', icon: 'equip_healthy' },
   unit_liter: { label: 'لیتر', icon: 'liquid' },
   unit_ml: { label: 'میلی‌لیتر', icon: 'liquid' },
+  label_group_by: { label: 'گروه بندی', icon: 'ui_wave' },
   } as const satisfies Record<string, DictionaryEntry>;

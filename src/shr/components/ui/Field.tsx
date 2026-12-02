@@ -6,7 +6,7 @@ import { AppIcon } from '../../icons/AppIcons';
 interface FieldProps {
   label: React.ReactNode;
   required?: boolean;
-  /** قفل بودن فیلد — آیکون 🔒 را جلوی متن عنوان قرار می‌دهد */
+  /** قفل بودن فیلد — آیکون را جلوی متن عنوان قرار می‌دهد */
   locked?: boolean;
   /** منبع قفل شدن (مثلاً «گله» یا «تسویه») — متن راهنمای ثابت زیر کادر را یکدست می‌سازد */
   lockedFrom?: string;

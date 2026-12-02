@@ -228,7 +228,7 @@ export default function AnalyticsCards({
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
-                    icon="monthly_purchase"
+                    icon="purchase"
                     label="خرید ماه"
                     value={purchasesThisMonth}
                     unit={`تومان${momComparison.purchaseChange !== 0 ? ` • ${momComparison.purchaseChange > 0 ? '+' : ''}${fmt.num(momComparison.purchaseChange)}٪` : ''}`}

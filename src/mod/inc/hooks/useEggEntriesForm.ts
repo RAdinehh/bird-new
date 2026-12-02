@@ -130,10 +130,10 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
         }
       });
       if (conflicts.length > 0) {
-        const msg = '⚠️ هچ همزمان نیست\n\n' +
+        const msg ='هچ همزمان نیست\n\n'+
           'هچ این ردیف — ' + curHatchDate + '\n' +
           'هچ ردیف‌های دیگر:\n' + conflicts.join('\n') + '\n\n' +
-          '💡 برای هچ همزمان، پرنده دوره‌بلندتر رو زودتر وارد کن.\n\n' +
+          'برای هچ همزمان، پرنده دوره‌بلندتر رو زودتر وارد کن.\n\n'+
           'ادامه بدهم؟';
         if (!await showConfirmAsync(t('action_confirm'), msg)) return;
       }
@@ -170,7 +170,7 @@ export function useEggEntriesForm(params: UseEggEntriesFormParams) {
         const percent = Math.round((used / refCap) * 100);
         if (percent > 100) {
           const extra = Math.round((used - refCap) * 10) / 10;
-          const ok = await showConfirmAsync('⚠️ با این ردیف، ظرفیت به ' + getGlobalFormat().num(percent) + '٪ می‌رسد.\n' + 'واحد اضافی — ' + getGlobalFormat().count(extra) + '\n\nادامه بدهم؟', t('action_confirm'));
+          const ok = await showConfirmAsync('با این ردیف، ظرفیت به'+ getGlobalFormat().num(percent) +'٪ می‌رسد.\n'+'واحد اضافی —'+ getGlobalFormat().count(extra) +'\n\nادامه بدهم؟', t('action_confirm'));
           if (!ok) return;
         }
       }

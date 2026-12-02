@@ -811,18 +811,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
       {buckets.length === 0 && (
         <Empty
           icon={
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-            >
-              <path d="M3 3v18h18" />
-              <path d="m7 12 4-4 4 4 4-4" />
-            </svg>
+            <OptionIcon icon="stats" size={30} />
           }
           title="داده‌ای برای جمع‌بندی نیست"
           desc="پس از ثبت اولین لاگ روزانه، خلاصه هفتگی یا ماهانه اینجا نمایش داده می‌شود."

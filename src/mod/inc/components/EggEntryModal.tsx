@@ -96,8 +96,8 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* بنر راهنما */}
       {!hideHatchTip && (
         <div style={{ position: 'relative', padding: 'var(--pad-normal) 32px var(--pad-normal) var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 600, lineHeight: 1.8 }}>
-          <button type="button" aria-label="بستن راهنما" onClick={() => { setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip', '1'); } catch {} }} style={{ position: 'absolute', top: 4, left: 4, background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily: 'inherit' }}>✕</button>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
+          <button type="button"aria-label="بستن راهنما"onClick={() =>{ setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip','1'); } catch {} }} style={{ position:'absolute', top: 4, left: 4, background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily:'inherit'}}></button>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
           <span style={{ opacity: 0.85 }}>ترتیب: غاز (۳۰) → بوقلمون (۲۸) → مرغ (۲۱)</span>
         </div>
       )}
@@ -119,7 +119,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             fontWeight: 700,
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> استفاده کل</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /> استفاده کل</span>
               <span>{fmt.count(liveUsage.used)} / {fmt.count(liveUsage.total)} ({fmt.num(liveUsage.percent)}٪)</span>
             </div>
             {liveUsage.percent > 100 && <div style={{ marginTop: 4 }}>{fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>}
@@ -131,7 +131,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {draftRows.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}>
-            <OptionIcon icon="notes" size={UI_TOKENS.icon.inlineHint} /><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
+            <OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
           </div>
           {draftRows.map((r, i) => {
             const bird = birds.find(b => b.id === r.birdId);
@@ -166,7 +166,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   <span>{fmt.date(r.entryDate)}{r.entryTime ? ' • ' + fmt.code(r.entryTime) : ''}</span>
                 </div>
                 <div style={{ position: 'absolute', top: 6, right: 6, display: 'flex', gap: 2 }}>
-                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}><OptionIcon icon="edit" size={UI_TOKENS.icon.inlineHint} /></button>
+                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /></button>
                   <button
                     type="button"
                     onClick={() => removeRow(r._id)}
@@ -184,7 +184,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontFamily: 'inherit',
                     }}
-                  >✕</button>
+                  ></button>
                 </div>
               </div>
             );
@@ -195,7 +195,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* فرم ردیف جدید */}
       <div style={{ padding: 'var(--pad-comfy)', background: editingRowId ? 'var(--warn-soft)' : 'var(--input-bg)', border: '1px dashed ' + (editingRowId ? 'var(--warn)' : 'var(--border)'), borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-xs)', color: editingRowId ? 'var(--warn)' : 'var(--muted)', fontWeight: 700 }}>
-          <OptionIcon icon="edit" size={UI_TOKENS.icon.inlineHint} />
+          <OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} />
           <span>{editingRowId ? 'ویرایش ردیف انتخاب‌شده' : 'ردیف جدید'}</span>
         </div>
 
@@ -208,7 +208,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             options={[
               { value: 'own', label: 'گله خودم', subtitle: 'تولید مزرعه خودم', icon: 'hall' },
               { value: 'partnership', label: 'شراکتی', subtitle: 'مشارکت با شریک', icon: 'deal_partnership' },
-              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'monthly_purchase' },
+              { value: 'purchase', label: 'خریداری', subtitle: 'خرید از فروشنده', icon: 'purchase' },
               { value: 'rent', label: t('deal_rental'), subtitle: 'اجاره ظرفیت / دستگاه', icon: 'deal_rental' },
               { value: 'consignment', label: t('deal_consignment'), subtitle: 'دریافت امانی از طرف مقابل', icon: 'deal_consignment' },
             ]}
@@ -380,10 +380,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
   {sourceLinked && (
     <div style={{ padding: '6px 10px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginBottom: 6 }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
     </div>
   )}
-  <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد تخم'} required>
+  <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد تخم'} required>
                 <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit={t('unit_pcs')} min={0} max={999999} disabled={sourceLinked} />
               </Field>
               <FieldHint

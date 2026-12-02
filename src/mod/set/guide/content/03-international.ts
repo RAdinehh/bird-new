@@ -5,7 +5,7 @@ export const CHAPTER_INTERNATIONAL: GuideChapter = {
   id: 'international',
   group: 'standards',
   title: 'استانداردهای بین‌المللی',
-  icon: 'book_guide',
+  icon: 'export_report',
   subtitle: 'Cobb، Aviagen، Hy-Line، Lohmann',
   sections: [
     {

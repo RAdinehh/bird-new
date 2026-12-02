@@ -13,6 +13,55 @@ import { toEn, toFa } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
+function resolveBreedOptionIcon(breed: { id?: string | number; standardKey?: string; name?: string; birdKind?: string }): string {
+  const name = String(breed.name || '').trim();
+  const key = String(breed.standardKey || breed.id || '').toLowerCase();
+  const kind = String(breed.birdKind || '').toLowerCase();
+
+  // Exact breed WebP keys from iconManifest.ts
+  if (name.includes('مرندی') || key.includes('marandi')) return 'breed_marandi';
+  if (name.includes('تکسن') || key.includes('texan')) return 'breed_pigeon_texan';
+  if (name.includes('ماندارین') || key.includes('mandarin')) return 'breed_mandarin_d';
+  if (name.includes('سفید چینی') || key.includes('white-chinese') || key.includes('white_chinese')) return 'breed_swan_goose_white_chinese';
+  if (name.includes('قهوه‌ای چینی') || key.includes('brown-chinese') || key.includes('brown_chinese')) return 'breed_swan_goose_brown_chinese';
+  if (name.includes('برنز') || key.includes('bronze')) return 'breed_turkey_bronze';
+  if (name.includes('ژاپنی تخم') || key.includes('quail-layer') || key.includes('quail_layer')) return 'breed_quail_layer';
+  if (name.includes('ژاپنی') || key.includes('quail') || kind === 'quail') return 'breed_quail';
+
+  // Species fallback keys from iconManifest.ts
+  if (kind === 'duck') return 'duck';
+  if (kind === 'turkey') return 'turkey';
+  if (kind === 'goose') return 'goose';
+  if (kind === 'swan_goose') return 'swan_goose';
+  if (kind === 'pigeon') return 'pigeon';
+  if (kind === 'chicken') return 'chicken';
+
+  return 'breed';
+}
+
+function resolveStatusFieldIcon(status?: string): string {
+  if (status === 'active') return 'status_active';
+  if (status === 'archived') return 'archive_box';
+  if (status === 'sold') return 'coin_stack_gold';
+  return 'tag';
+}
+
+function resolveSourceFieldIcon(source?: string): string {
+  if (source === 'purchase') return 'coin_stack_gold';
+  if (source === 'hatch') return 'day_old_chick';
+  if (source === 'gift') return 'tag';
+  return 'tag';
+}
+
+function resolveStageFieldIcon(stage: string): string {
+  if (stage === 'chick') return 'day_old_chick';
+  if (stage === 'pullet') return 'chick';
+  if (stage === 'adult') return 'adult_bird';
+  if (stage === 'old') return 'old_rooster';
+  if (stage === 'custom') return 'tab_config';
+  return 'clock';
+}
+
 export interface SmartRuleEditorProps {
   rule: FlockGroupRule;
   onChange: (rule: FlockGroupRule) => void;
@@ -98,7 +147,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       gap: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--purple)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="tab_config" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
         <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>
           (فقط گله‌های منطبق عضو می‌شن)
         </span>
@@ -132,6 +181,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
               return {
                 value: String(b.id),
                 label: String(b.name),
+                icon: resolveBreedOptionIcon(b),
                 subtitle: purposeLabels.length > 0 ? purposeLabels.join("، ") : undefined,
               };
             })}
@@ -146,11 +196,16 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             value={rule.hallId || ''}
             placeholder={t('label_all')}
             modalTitle="انتخاب سالن"
-            options={halls.map((h) => ({ value: String(h.id), label: String(h.name) }))}
+            options={halls.map((h) => ({ value: String(h.id), label: String(h.name), icon: 'hall' }))}
             onChange={(val: string) => update({ hallId: val || undefined })}
           />
         </Field>
-        <Field label={t('label_status')} hint={!rule.status ? 'وضعیت گله — خالی = همه' : undefined}>
+        <Field label={
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <OptionIcon icon={resolveStatusFieldIcon(rule.status)} size={UI_TOKENS.icon.inlineHint} />
+            {t('label_status')}
+          </span>
+        } hint={!rule.status ? 'وضعیت گله — خالی = همه' : undefined}>
           <Select value={rule.status || ''} onChange={e => update({ status: e.target.value as FlockGroupRule['status'] || undefined })}>
             <option value="">{t('label_all')}</option>
             <option value="active">{t('status_active')}</option>
@@ -161,7 +216,12 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       </Grid2>
 
       <Grid2>
-        <Field label="منبع" hint={!rule.source ? 'گله‌ها از کجا اومدن — خالی = همه' : undefined}>
+        <Field label={
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <OptionIcon icon={resolveSourceFieldIcon(rule.source)} size={UI_TOKENS.icon.inlineHint} />
+            منبع
+          </span>
+        } hint={!rule.source ? 'گله‌ها از کجا اومدن — خالی = همه' : undefined}>
           <Select value={rule.source || ''} onChange={e => update({ source: e.target.value || undefined })}>
             <option value="">{t('label_all')}</option>
             <option value="purchase">خریداری</option>
@@ -169,7 +229,12 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             <option value="gift">اهدا</option>
           </Select>
         </Field>
-        <Field label="مرحله زندگی" hint={currentStage === 'all' ? 'بدون محدودیت سنی — همه گله‌ها' : undefined}>
+        <Field label={
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <OptionIcon icon={resolveStageFieldIcon(currentStage)} size={UI_TOKENS.icon.inlineHint} />
+            مرحله زندگی
+          </span>
+        } hint={currentStage === 'all' ? 'بدون محدودیت سنی — همه گله‌ها' : undefined}>
           <Select value={currentStage} onChange={e => applyStage(e.target.value as AgeStage)}>
             {STAGES.map(s => (
               <option key={s.key} value={s.key}>{s.label}</option>

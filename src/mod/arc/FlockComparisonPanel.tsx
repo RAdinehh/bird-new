@@ -902,7 +902,7 @@ export default function FlockComparisonPanel({
 
                     {checked && (
                       <span style={{ color: 'var(--accent)', fontSize: 15, fontWeight: 800, flexShrink: 0 }}>
-                        ✓
+                        
                       </span>
                     )}
                   </button>

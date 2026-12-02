@@ -206,8 +206,8 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
             {party} • {fmt.date(row.entryDate)}
           </span>
         </div>
-        <button type="button" onClick={() => editRow(row)} aria-label="ویرایش ردیف" style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon="edit" size={UI_TOKENS.icon.inlineHint} /></button>
-        <button type="button" onClick={() => removeRow(row._id)} aria-label="حذف ردیف" style={{ background: 'none', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', color: 'var(--danger)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
+        <button type="button" onClick={() => editRow(row)} aria-label="ویرایش ردیف" style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', padding: '6px 10px', minWidth: 36, minHeight: 36, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /></button>
+        <button type="button"onClick={() =>removeRow(row._id)} aria-label="حذف ردیف"style={{ background:'none', border:'1px solid var(--danger)', borderRadius:'var(--r-sm)', color:'var(--danger)', cursor:'pointer', fontFamily:'inherit', fontSize:'var(--fs-sm)', padding:'6px 10px', minWidth: 36, minHeight: 36, display:'inline-flex', alignItems:'center', justifyContent:'center'}}></button>
       </div>
     );
   };
@@ -252,7 +252,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
       />
 
       {list.length === 0 ? (
-        <Empty icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><ellipse cx="12" cy="14" rx="7" ry="9"/></svg>}
+        <Empty icon={<OptionIcon icon="egg" size={30} />}
           title={eggEntries.length === 0 ? 'هنوز تخمی وارد دستگاه نشده' : 'ورودی مطابق فیلتر نیست'}
           desc={devices.length === 0 ? 'اول یک دستگاه بسازید.' : 'اولین بچ خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openMulti}>+ ورود تخم</Btn>} />

@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 import { useFlk } from '../flk/store';
 import { useTra } from '../tra/store';
@@ -172,7 +173,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
     const qty = num(form.quantity);
     if (form.type === 'out' && qty > currentStock) {
       const ok = await showConfirmAsync(
-        '⚠️ موجودی کافی نیست',
+        'موجودی کافی نیست',
         `موجودی فعلی: ${selectedItem ? formatQty(currentStock, selectedItem.unit) : ''}\n` +
         `مقدار خروج: ${fmt.num(qty)}\n\n` +
         `با ثبت این گردش، موجودی منفی می‌شود. ادامه می‌دهید؟`,
@@ -239,7 +240,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
       )}
         <HelpBanner
           id="moves-intro"
-          icon="alert_warning"
+          icon="alert_important"
           title="این صفحه فقط برای اصلاح دستی است"
           description="موارد استفاده — ضایعات (دان خراب شد)، شمارش دستی، هدیه، مرجوعی. برای خرید از فروشنده یا فروش به مشتری، از بخش «معاملات» استفاده کنید."
           tone="info"
@@ -276,7 +277,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M7 16V4M7 4l-4 4M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/></svg>}
+          icon={<OptionIcon icon="delivery_truck_green" size={30} />}
           title="گردشی ثبت نشده"
           desc="ورود یا خروج کالا از انبار را ثبت کنید."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت گردش</Btn>}

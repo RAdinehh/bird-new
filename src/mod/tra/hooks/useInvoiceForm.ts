@@ -304,7 +304,7 @@ export function useInvoiceForm(params: {
     setForm(f => ({ ...f, payments: f.payments.filter(x => x.id !== id) }));
 
   // باز کردن فرم جدید — همیشه خالی (فقط تاریخ امروز)
-  // ⚠️ هرگز داده‌ی فاکتور قبلی کپی نمی‌شود (جلوگیری از ساخت تصادفی رکورد تکراری)
+  // هرگز داده‌ی فاکتور قبلی کپی نمی‌شود (جلوگیری از ساخت تصادفی رکورد تکراری)
   const openNew = () => {
     if (parties.length === 0) { toastMsg.error(isPurchase ? 'اول یک فروشنده تعریف کنید' : 'اول یک مشتری تعریف کنید'); return; }
     const today = formatJ(new Date(), 'yyyy/MM/dd');
@@ -320,7 +320,7 @@ export function useInvoiceForm(params: {
     if (inv.paidAt) {
       // 🆕 فیکس: اگر paidAt دارد ولی remaining > 0 → داده ناسازگار
       // Aging این را نشان می‌دهد (چون remaining > 0)، پس ویرایش باید باز شود
-      // ⚠️ مهم: باید با allocations حساب شود (مثل Aging) — نه فقط از inv.payments
+      // مهم: باید با allocations حساب شود (مثل Aging) — نه فقط از inv.payments
       const rem = remaining(inv, allocations);
       if (rem > 0.5) {
         console.warn('[openEdit] paidAt set but remaining > 0, allowing edit:', inv.id, rem);

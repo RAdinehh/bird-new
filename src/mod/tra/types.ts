@@ -42,16 +42,16 @@ export interface Deferral {
 }
 
 export const PAYMENT_TERMS_LABEL: Record<PaymentTerms, string> = {
-  cash: '💵 نقدی',
+  cash: t('pay_cash'),
   installment: 'قسطی',
   custom: 'توافقی',
 };
 
 export const WORKFLOW_LABEL: Record<WorkflowStatus, string> = {
-  draft: '✏️ در حال نوشتن',
+  draft:'در حال نوشتن',
   confirmed: 'خرید قطعی',
-  received: '📦 کالا رسید',
-  paid: '💰 تسویه شد',
+  received:'کالا رسید',
+  paid:'تسویه شد',
 };
 
 export const CHECK_STATUS_LABEL: Record<CheckStatus, string> = {

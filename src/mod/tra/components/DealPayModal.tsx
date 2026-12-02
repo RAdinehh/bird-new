@@ -188,22 +188,22 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
       )}
       {entered === bal && bal > 0 && (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginBottom: 8 }}>
-          ✓ این پرداخت کل بدهی را تسویه می‌کند
+           این پرداخت کل بدهی را تسویه می‌کند
         </div>
       )}
 
       <Grid2>
         <Field label="جهت">
           <Select value={direction} onChange={e => setDirection(e.target.value as 'in' | 'out')}>
-            <option value="in">📥 دریافت از طرف</option>
-            <option value="out">📤 پرداخت به طرف</option>
+            <option value="in">دریافت از طرف</option>
+            <option value="out">پرداخت به طرف</option>
           </Select>
         </Field>
         <Field label="روش">
           <Select value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
-            <option value="cash">💵 نقدی</option>
-            <option value="card">💳 کارت</option>
-            <option value="check">📝 چک</option>
+            <option value="cash">{t('pay_cash')}</option>
+            <option value="card">کارت</option>
+            <option value="check">{t('pay_check')}</option>
           </Select>
         </Field>
       </Grid2>

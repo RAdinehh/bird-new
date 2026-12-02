@@ -119,7 +119,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
       {/* تولید تخم */}
       {std.production && (
         <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-          <SectionHeader icon="egg" title="تولید تخم" />
+          <SectionHeader icon="egg_basket_full" title="تولید تخم" />
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <OverridableField
@@ -198,7 +198,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* انکوباسیون */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <SectionHeader icon="hatch" title="انکوباسیون" />
+        <SectionHeader icon="incubator" title="انکوباسیون" />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <OverridableField
@@ -309,7 +309,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* پروفایل دما/رطوبت روز‌به‌روز */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <SectionHeader icon="climate" title="پروفایل دما/رطوبت روز‌به‌روز" />
+        <SectionHeader icon="thermometer_clinical" title="پروفایل دما/رطوبت روز‌به‌روز" />
         <IncubationProfileEditor
           profile={std.incubation.tempProfile || []}
           onChange={(tempProfile) => updateBird({ incubation: { ...std.incubation, tempProfile } })}
@@ -328,7 +328,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
 
       {/* پارامترهای جوجه‌کشی (اختیاری) */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <SectionHeader icon="incubator" title="پارامترهای جوجه‌کشی" />
+        <SectionHeader icon="mode_setter" title="پارامترهای جوجه‌کشی" />
         <HatchingEditor std={std} def={def} updateBird={updateBird} />
       </div>
     </SettingsGroup>

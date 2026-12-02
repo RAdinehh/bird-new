@@ -280,7 +280,7 @@ export const useWhs = create<State>()(
       },
       deleteItem: (id) => set({
         items: get().items.filter(x => x.id !== id)
-        // ⚠️ حرکات انبار حفظ می‌شوند — تاریخچه نباید پاک شود
+        // حرکات انبار حفظ می‌شوند — تاریخچه نباید پاک شود
       }),
       archiveItem: (id) => set({
         items: get().items.map(x => x.id === id ? { ...x, archived: true } : x) }),
@@ -335,7 +335,7 @@ export const useWhs = create<State>()(
         const item = get().items.find(x => x.id === mv.itemId);
         if (item === undefined) return;
 
-        // 🎯 محاسبه مجدد از تاریخچه بعد از حذف — درست برای همه انواع (in/out/adjust)
+        // محاسبه مجدد از تاریخچه بعد از حذف — درست برای همه انواع (in/out/adjust)
         const remaining = get().movements.filter(x => x.id !== id);
         const recalc = recalcStockByLocation(item, remaining);
         const newStock = recalc.total;  // soft: اجازه منفی
@@ -529,7 +529,7 @@ export const MOVEMENT_REASON: Record<MovementReason, string> = {
   gift: 'هدیه',
   loss: 'ضایعات',
   adjustment: 'اصلاح',
-  return: '↩️ برگشت' };
+  return:'↩ برگشت'};
 
 export const STORAGE_LABEL: Record<string, string> = {
   fridge: 'یخچال (۲-۸°)',

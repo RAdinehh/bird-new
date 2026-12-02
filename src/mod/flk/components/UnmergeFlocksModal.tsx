@@ -4,9 +4,9 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * UnmergeFlocksModal — بازگردانی گله از ادغام
  * سلسله‌مراتب:
- *   ۱. گله اصلی (🏠) — target
- *   ۲. منابع ادغام‌شده (📦) — با مرتب‌سازی در header
- *   ۳. پیش‌بینی (📊) — نتیجه
+ *   ۱. گله اصلی () — target
+ *   ۲. منابع ادغام‌شده () — با مرتب‌سازی در header
+ *   ۳. پیش‌بینی () — نتیجه
  */
 import { useFormat } from '../../../shr/units/useFormat';
 

@@ -42,10 +42,10 @@ export default function BackupTab() {
     try {
       const json = await exportAll();
       downloadBackup(json);
-      showMsg('✓ پشتیبان دانلود شد — ' + formatSize(byteSize(json)), true);
+      showMsg('پشتیبان دانلود شد —'+ formatSize(byteSize(json)), true);
       refresh();
     } catch (e: any) {
-      showMsg('✕ ' + (e.message || 'خطا'), false);
+      showMsg(' '+ (e.message ||'خطا'), false);
     }
   };
 
@@ -56,14 +56,14 @@ export default function BackupTab() {
       const mode = await shareBackup(json);
       showMsg(
         mode === 'shared'
-          ? '✓ آماده ارسال به Google Drive / OneDrive — ' + formatSize(byteSize(json))
-          : '✓ پشتیبان دانلود شد — ' + formatSize(byteSize(json)),
+          ?'آماده ارسال به Google Drive / OneDrive —'+ formatSize(byteSize(json))
+          :'پشتیبان دانلود شد —'+ formatSize(byteSize(json)),
         true
       );
       refresh();
     } catch (e: any) {
       if (e?.name === 'AbortError') return;
-      showMsg('✕ ' + (e.message || 'خطا در اشتراک‌گذاری'), false);
+      showMsg(' '+ (e.message ||'خطا در اشتراک‌گذاری'), false);
     }
   };
 
@@ -78,9 +78,9 @@ export default function BackupTab() {
       const json = await exportAll();
       await uploadBackupToGoogleDrive(json, true);
       setDriveCfg(getGoogleDriveConfig());
-      showMsg('✓ پشتیبان با موفقیت در Google Drive ذخیره شد', true);
+      showMsg('پشتیبان با موفقیت در Google Drive ذخیره شد', true);
     } catch (e: any) {
-      showMsg('✕ ' + (e.message || 'خطا در اتصال به Google Drive'), false);
+      showMsg(' '+ (e.message ||'خطا در اتصال به Google Drive'), false);
     } finally {
       setDriveBusy(false);
     }
@@ -92,13 +92,13 @@ export default function BackupTab() {
       const text = await downloadBackupFromGoogleDrive(true);
       const result = validateBackup(text);
       if (!result.valid) {
-        showMsg('✕ ' + result.error, false);
+        showMsg(' '+ result.error, false);
         return;
       }
       setPreview(result.data);
       setShowRestore(true);
     } catch (e: any) {
-      showMsg('✕ ' + (e.message || 'خطا در بازیابی از Google Drive'), false);
+      showMsg(' '+ (e.message ||'خطا در بازیابی از Google Drive'), false);
     } finally {
       setDriveBusy(false);
     }
@@ -107,7 +107,7 @@ export default function BackupTab() {
   const handleExportSettings = () => {
     try {
       const raw = localStorage.getItem('pm-settings');
-      if (!raw) { showMsg('✕ تنظیمات خالی است', false); return; }
+      if (!raw) { showMsg('تنظیمات خالی است', false); return; }
       const blob = new Blob([raw], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -115,9 +115,9 @@ export default function BackupTab() {
       a.download = 'PM-Settings-' + Date.now() + '.json';
       a.click();
       URL.revokeObjectURL(url);
-      showMsg('✓ تنظیمات صادر شد', true);
+      showMsg('تنظیمات صادر شد', true);
     } catch {
-      showMsg('✕ خطا', false);
+      showMsg('خطا', false);
     }
   };
 
@@ -128,13 +128,13 @@ export default function BackupTab() {
       const text = await readFile(file);
       const result = validateBackup(text);
       if (!result.valid) {
-        showMsg('✕ ' + result.error, false);
+        showMsg(' '+ result.error, false);
         return;
       }
       setPreview(result.data);
       setShowRestore(true);
     } catch (err: any) {
-      showMsg('✕ ' + (err.message || 'خطا'), false);
+      showMsg(' '+ (err.message ||'خطا'), false);
     }
     if (fileRef.current) fileRef.current.value = '';
   };
@@ -147,12 +147,12 @@ export default function BackupTab() {
     }
     const result = await importAll(preview, mergeMode);
     if (result.success) {
-      showMsg('✓ ' + result.message, true);
+      showMsg(' '+ result.message, true);
       setShowRestore(false);
       setPreview(null);
       setTimeout(() => location.reload(), 400);
     } else {
-      showMsg('✕ ' + result.message, false);
+      showMsg(' '+ result.message, false);
     }
   };
 
@@ -274,7 +274,7 @@ export default function BackupTab() {
       
       {/* ═══ ۲.۵ پشتیبان ابری Google Drive ═══ */}
       <SettingsGroup
-        icon="ui_update_sync"
+        icon="cloud_sync_dual"
         title="پشتیبان ابری (Google Drive)"
         subtitle={
           driveCfg.lastSyncedAt
@@ -287,7 +287,7 @@ export default function BackupTab() {
       >
         <Grid2>
           <Btn variant="primary" full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveUpload}>
-            {driveBusy ? <><AppIcon name="clock" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="cloud_upload_blue" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
+            {driveBusy ? <><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="cloud_upload_blue" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
           </Btn>
           <Btn full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveRestore}>
             <AppIcon name="cloud_download_green" size="1em" style={{ marginLeft: 4 }} />بازیابی از Google Drive

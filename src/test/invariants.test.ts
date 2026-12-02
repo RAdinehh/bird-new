@@ -25,7 +25,7 @@ function resetAll() {
 
 beforeEach(resetAll);
 
-describe.skip('invariants: healthy state', () => {
+describe('invariants: healthy state', () => {
   it('empty stores → no issues', () => {
     expect(verifyInvariants()).toEqual([]);
   });

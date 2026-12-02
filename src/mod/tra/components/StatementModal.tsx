@@ -42,12 +42,12 @@ interface StatementLine {
 
 const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }> = {
   invoice_sale: { icon: 'invoice', label: 'فاکتور فروش', color: 'var(--info)' },
-  invoice_purchase: { icon: 'monthly_purchase', label: 'فاکتور خرید', color: 'var(--info)' },
+  invoice_purchase: { icon: 'purchase', label: 'فاکتور خرید', color: 'var(--info)' },
   deal: { icon: 'cash', label: 'معامله خاص', color: 'var(--purple)' },
-  payment_cash: { icon: 'cash', label: 'دریافت نقدی', color: 'var(--accent)' },
-  payment_card: { icon: 'payment_promise', label: 'دریافت کارت', color: 'var(--accent)' },
-  payment_check: { icon: 'daily_log', label: 'دریافت چک', color: 'var(--accent)' },
-  advance: { icon: 'profit_trend', label: 'پیش‌پرداخت', color: 'var(--accent)' },
+  payment_cash: { icon: 'pay_cash', label: 'دریافت نقدی', color: 'var(--accent)' },
+  payment_card: { icon: 'pay_card', label: 'دریافت کارت', color: 'var(--accent)' },
+  payment_check: { icon: 'pay_check', label: 'دریافت چک', color: 'var(--accent)' },
+  advance: { icon: 'cash', label: 'پیش‌پرداخت', color: 'var(--accent)' },
   refund: { icon: 'alert_important', label: 'عودت وجه', color: 'var(--danger)' },
 };
 

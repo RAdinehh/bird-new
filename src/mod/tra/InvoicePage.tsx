@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useHal } from '../hal/store';
@@ -100,7 +101,7 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
   } = useInvoiceForm({ kind, invoices, contacts, flocks, whsItems, allocations, addInvoice, updateInvoice });
 
   // 🆕 باز کردن فرم ویرایش از URL (از Aging در ReceivablesPage)
-  // ⚠️ روش dedupe: nonce `_t` در URL + sessionStorage
+  // روش dedupe: nonce `_t` در URL + sessionStorage
   //   - هر بار EntityLink یک `_t` جدید می‌دهد → click موفق
   //   - refresh همان `_t` را می‌آورد → sessionStorage می‌گوید «قبلاً پردازش شده» → باز نمی‌شود
   const processedEditRef = useRef<string | null>(null);
@@ -478,7 +479,7 @@ return (
           <span>فیلتر: فاکتورهای مربوط به معامله</span>
           <button type="button" onClick={clearRelatedDealId}
             style={{ background: 'transparent', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700, padding: '4px 8px' }}>
-            ✕ پاک کردن
+             پاک کردن
           </button>
         </div>
       )}
@@ -516,7 +517,7 @@ return (
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M12 2v20M5 8h14M5 16h14"/></svg>}
+          icon={<OptionIcon icon="cash" size={30} />}
           title={isPurchase ? 'خریدی ثبت نشده' : 'فروشی ثبت نشده'}
           desc={isPurchase ? 'اولین خرید خود را ثبت کنید.' : 'اولین فروش خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">🗄️</text>
-  </g>
+  <rect x="22" y="42" width="84" height="66" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="4"/>
+  <rect x="16" y="24" width="96" height="20" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>
+  <rect x="48" y="62" width="32" height="12" rx="6" fill="#ffffff" stroke="#92400e" stroke-width="3.5"/>
 </svg>

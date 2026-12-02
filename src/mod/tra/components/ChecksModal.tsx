@@ -12,6 +12,7 @@ import { daysUntilJalali } from '../helpers';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { Modal, Btn, Empty } from '../../../shr/components/ui';
+import { AppIcon } from '../../../shr/icons';
 
 const CAT_LABEL: Record<string, string> = {
   chick: 'جوجه', egg: t('egg'), fertile_egg: t('fertile_egg'),
@@ -219,9 +220,9 @@ export default function ChecksModal({ open, onClose }: Props) {
           <Tag style={{ background: info.bg, color: info.color }}>{info.label}</Tag>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             {row.status === 'pending' && <Btn size="sm" variant="outline" onClick={() => void handleAction(row, 'deposit')}>↑ واریز به بانک</Btn>}
-            {row.status === 'in_transit' && <Btn size="sm" variant="primary" onClick={() => void handleAction(row, 'clear')}>✓ وصول شد</Btn>}
+            {row.status ==='in_transit'&&<Btn size="sm"variant="primary"onClick={() =>void handleAction(row,'clear')}>وصول شد</Btn>}
             {(row.status === 'pending' || row.status === 'in_transit') && (
-              <Btn size="sm" variant="ghost" onClick={() => void handleAction(row, 'bounce')} style={{ color: 'var(--danger)', border: '1px solid var(--danger-border)' }}>✗ برگشت</Btn>
+              <Btn size="sm"variant="ghost"onClick={() =>void handleAction(row,'bounce')} style={{ color:'var(--danger)', border:'1px solid var(--danger-border)'}}>برگشت</Btn>
             )}
           </div>
         </div>
@@ -310,12 +311,12 @@ export default function ChecksModal({ open, onClose }: Props) {
         )}
 
         {rows.length === 0 && (
-          <Empty icon={<span style={{ fontSize: 24 }}>📝</span>} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
+          <Empty icon={<AppIcon name="daily_log" size={24} />} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
         )}
 
         {rows.length > 0 && filtered.length === 0 && (
           <div style={{ padding: 32, textAlign: 'center', background: 'var(--input-bg)', borderRadius: 'var(--r-lg)' }}>
-            <div style={{ fontSize: 24, marginBottom: 8 }}>📋</div>
+            <div style={{ marginBottom: 8 }}><AppIcon name="pay_check" size={24} /></div>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, marginBottom: 4 }}>چکی با این فیلتر پیدا نشد</div>
             <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>فیلتر را تغییر دهید</div>
           </div>

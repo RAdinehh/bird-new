@@ -78,7 +78,7 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
                   </div>
                   {delta !== null && (
                     <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: delta < 0 ? 'var(--danger)' : 'var(--accent)' }}>
-                      {delta < 0 ? '⚠️ ' : ''}{getGlobalFormat().day(Math.abs(delta))} {t('unit_day')}
+                      {delta< 0 ?' ':''}{getGlobalFormat().day(Math.abs(delta))} {t('unit_day')}
                     </div>
                   )}
                   {hasReason && (
@@ -95,7 +95,7 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
                     title="حذف آخرین تعویق"
                     style={{ background: 'transparent', border: 'none', color: 'var(--danger)', fontSize: 'var(--fs-md)', cursor: 'pointer', fontFamily: 'inherit', padding: 2, flexShrink: 0, display: 'flex', alignItems: 'flex-start', marginTop: 2 }}
                   >
-                    🗑️
+                    
                   </button>
                 )}
               </div>

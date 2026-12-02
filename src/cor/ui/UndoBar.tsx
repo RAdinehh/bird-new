@@ -84,7 +84,7 @@ export default function UndoBar({ label, onUndo, onDismiss, duration = 5000 }: U
             flexShrink: 0,
           }}
         >
-          ✕
+          
         </button>
       )}
       <div

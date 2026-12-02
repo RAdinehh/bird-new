@@ -1,5 +1,5 @@
 import { OptionIcon } from '../../shr/components/OptionIcon';
-import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
+import { normalizeIconKey } from '../../shr/icons/AppIcons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { HelpIcon } from '../../shr/components/ui/HelpIcon';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
@@ -96,7 +96,7 @@ export default function SettingsGroup({
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 'var(--fs-md)',
           flexShrink: 0
-        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.fieldControl} /> : icon}</div>
+        }}>{typeof icon === 'string' ? <OptionIcon icon={normalizeIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.fieldControl} /> : icon}</div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{

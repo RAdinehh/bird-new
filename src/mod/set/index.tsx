@@ -17,9 +17,6 @@ import NotificationsTab from './NotificationsTab';
 import BackupTab from './BackupTab';
 import AboutTab from './AboutTab';
 import LogsTab from './LogsTab';
-import StorageDebugTab from './StorageDebugTab';
-import StorageBenchTab from './StorageBenchTab';
-import ArchiveSeedTab from './ArchiveSeedTab';
 import SettingsGroup from './SettingsGroup';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
@@ -50,7 +47,7 @@ const GROUPS: GroupDef[] = [
     tabs: [
       { id: 'account',       label: 'حساب کاربری',   icon: 'tab_account' },
       { id: 'appearance',    label: 'ظاهر و نمایش',  icon: 'tab_appearance' },
-      { id: 'config',        label: 'پیکربندی',      icon: 'tab_config' },
+      { id: 'config',        label: 'پیکربندی',      icon: 'mode_setter' },
       { id: 'notifications', label: 'اعلان‌ها',       icon: 'tab_notifications' },
       { id: 'system',        label: 'سیستم',          icon: 'tab_system' },
     ],
@@ -90,7 +87,7 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
   account:       [ProfileTab],
   appearance:    [AppearanceTab],
   config: [
-    { comp: EnvStandardsTab, icon: 'climate', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
+    { comp: EnvStandardsTab, icon: 'guide_book_teal', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
     { comp: UnitsTab,        icon: 'weighing', title: 'واحدها و اندازه‌گیری', subtitle: 'ارز، دما، وزن، حجم، طول، مساحت', tone: 'info' },
     { comp: ModulesTab,       icon: 'equipment', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
     { comp: HiddenOptionsTab, icon: 'ui_restore_folder', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
@@ -100,9 +97,6 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
   system: [
     { comp: BackupTab, icon: 'storage_disk', title: t('set_backup'),      subtitle: 'آمار، پشتیبان، بازیابی، امنیت', tone: 'accent' },
     { comp: LogsTab,   icon: 'daily_log', title: 'لاگ عملیات',         subtitle: 'تاریخچه فعالیت‌ها و خطاها',      tone: 'info' },
-    { comp: StorageDebugTab, icon: 'stats', title: 'دیباگ ذخیره‌سازی', subtitle: 'اندازه‌گیری حجم و تعداد لاگ‌ها (موقت)', tone: 'warn' },
-    { comp: ArchiveSeedTab, icon: 'archive_box_amber', title: 'داده تستی آرشیو', subtitle: 'پر کردن آرشیو با لاگ مصنوعی (موقت)', tone: 'warn' },
-    { comp: StorageBenchTab, icon: 'database_stack_blue', title: 'بنچمارک ذخیره‌سازی', subtitle: 'زمان serialize و نوشتن با لاگ‌های واقعی (موقت)', tone: 'warn' },
     { comp: AboutTab,  icon: 'alert_info', title: 'درباره',            subtitle: 'اطلاعات برنامه، راهنما، تماس',   tone: 'purple' },
   ],
 };

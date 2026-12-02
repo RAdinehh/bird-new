@@ -17,7 +17,7 @@ interface Props {
 
 const CONFIG: Record<SourceType, { icon: string; bg: string; color: string; title: string }> = {
   standard: {
-    icon: '✓',
+    icon:'',
     bg: 'var(--accent)',
     color: '#fff',
     title: 'از استاندارد',

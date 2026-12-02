@@ -172,7 +172,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     return { value: f.id, label: f.name, icon: 'flock' };
   });
 
-  // 🎯 فیلتر آبشاری گله‌ها: فقط گله‌هایی که با پرنده/نژاد انتخاب‌شده مطابقت دارند
+  // فیلتر آبشاری گله‌ها: فقط گله‌هایی که با پرنده/نژاد انتخاب‌شده مطابقت دارند
   const flocksForItem = (it: ItemDetailFormData) => {
     return activeFlocks.filter(opt => {
       const flock = flocks.find((f: any) => f.id === opt.value);
@@ -188,7 +188,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
     const kind = String(b?.birdKind || '').toLowerCase();
     if (['chicken', 'duck', 'turkey', 'quail', 'goose', 'swan_goose', 'pigeon'].includes(kind)) return kind;
     const rawIcon = String(b?.icon || '').trim();
-    if (rawIcon && rawIcon !== 'bird' && rawIcon !== '🐔' && rawIcon !== '🐓') return rawIcon;
+    if (rawIcon && rawIcon !== 'bird' && rawIcon !== '\uD83D\uDC14' && rawIcon !== '\uD83D\uDC13') return rawIcon;
     const nm = String(b?.name || '');
     if (nm.includes(t('swan_goose'))) return 'swan_goose';
     if (nm.includes(t('goose'))) return 'goose';
@@ -888,8 +888,8 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
       { value: 'drinking', label: t('drinker'), icon: 'drinker' },
       { value: 'lighting', label: 'روشنایی', icon: 'lighting' },
       { value: 'cleaning', label: 'شست‌وشو', icon: 'cleaning' },
-      { value: 'weighing', label: 'ترازو', icon: 'weighing' },
-      { value: 'power', label: 'برق', icon: 'generator' },
+      { value: 'weighing', label: 'ترازو', icon: 'scale' },
+      { value: 'power', label: 'برق', icon: 'power' },
       { value: 'cage', label: 'قفس', icon: 'cage' },
       { value: 'other', label: t('label_other'), icon: 'hand_tools' },
     ];
@@ -995,12 +995,12 @@ if (category === 'vaccine' || category === 'herbal') {
     const COST_TYPES = [
       { value: 'fuel', label: 'سوخت', icon: 'fuel' },
       { value: 'bedding', label: t('litter'), icon: 'litter' },
-      { value: 'biosecurity', label: 'ضدعفونی', icon: 'biosecurity' },
+      { value: 'biosecurity', label: 'ضدعفونی', icon: 'hall_sanitizing' },
       { value: 'vet_lab', label: 'دامپزشکی', icon: 'vet_lab' },
       { value: 'labor', label: 'دستمزد', icon: 'labor' },
       { value: 'utilities', label: 'قبوض', icon: 'utilities' },
       { value: 'transport', label: 'حمل', icon: 'transport' },
-      { value: 'maintenance', label: 'تعمیرات', icon: 'equipment' },
+      { value: 'maintenance', label: 'تعمیرات', icon: 'equip_repair' },
       { value: 'packaging', label: 'بسته‌بندی', icon: 'inventory' },
       { value: 'rent', label: 'اجاره', icon: 'rent' },
       { value: 'other', label: t('label_other'), icon: 'other' },

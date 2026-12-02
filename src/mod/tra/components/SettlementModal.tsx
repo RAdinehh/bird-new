@@ -77,7 +77,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
       }
     >
       <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        <OptionIcon icon="calendar" size={15} /> بازه‌ی تسویه
+        <OptionIcon icon="date" size={15} /> بازه‌ی تسویه
       </div>
 
       <Field label={t('label_date_from')} required>

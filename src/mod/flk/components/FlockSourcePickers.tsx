@@ -86,7 +86,7 @@ export default function FlockSourcePickers({ form, setForm, onOpenInvoicePicker,
                   padding: 0,
                 }}
                 title="پاک کردن"
-              >✕</button>
+              ></button>
             )}
           </div>
         </Field>
@@ -147,7 +147,7 @@ export default function FlockSourcePickers({ form, setForm, onOpenInvoicePicker,
                   padding: 0,
                 }}
                 title="پاک کردن"
-              >✕</button>
+              ></button>
             )}
           </div>
         </Field>

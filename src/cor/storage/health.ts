@@ -19,9 +19,9 @@ export async function ensurePersistentStorage(): Promise<void> {
     }
     const granted = await navigator.storage.persist();
     if (granted) {
-      console.info('[Storage] ✅ Persistent storage granted.');
+      console.info('[Storage]  Persistent storage granted.');
     } else {
-      console.warn('[Storage] ⚠️ Persistent storage denied. Data may be cleared by browser.');
+      console.warn('[Storage]  Persistent storage denied. Data may be cleared by browser.');
     }
   } catch (err) {
     console.error('[Storage] Failed to request persist:', err);

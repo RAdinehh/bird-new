@@ -28,7 +28,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
 
   return (
     <SettingsGroup
-      icon="mortality"
+      icon="vet_stethoscope"
       title="سلامت"
       help={HELP.set.standards.health}
       subtitle={subtitle}
@@ -66,7 +66,7 @@ export default function HealthSection({ std, def, updateBird, overrides, setOver
 
       {/* نقاط کلیدی */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
-        <SectionHeader icon="stats" title="نقاط کلیدی" />
+        <SectionHeader icon="lightbulb_idea_gold" title="نقاط کلیدی" />
         <MilestonesEditor std={std} def={def} updateBird={updateBird} />
       </div>
     </SettingsGroup>

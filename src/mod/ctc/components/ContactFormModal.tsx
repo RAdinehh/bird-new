@@ -118,7 +118,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
                       )}
                       {_credit > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="payment" size={UI_TOKENS.icon.inlineHint} /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
                       )}
                       {_limit > 0 && (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
@@ -174,7 +174,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                   const selected = BANKS.find(b => b.key === current);
                   return `انتخاب شما: ${selected?.label || current}`;
                 }
-                return `✓ تشخیص از کارت: ${bank?.label || det.bank}`;
+                return`تشخیص از کارت: ${bank?.label || det.bank}`;
               }
               if (det.possibleBanks && det.possibleBanks.length > 0) {
                 const names = det.possibleBanks.map(b => BANKS.find(x => x.key === b)?.shortLabel || b).join(' / ');
@@ -252,7 +252,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
               const v = cardValidation(card);
               if (v.state === 'invalid') return v.message;
               if (v.state === 'partial') return v.message;
-              if (v.state === 'valid') return '✓ شماره کارت معتبر است';
+              if (v.state ==='valid') return'شماره کارت معتبر است';
               return '۱۶ رقم';
             })()}>
               <Input
@@ -283,7 +283,7 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
               const v = shabaValidation(form.bankAccount?.shaba || '');
               if (v.state === 'invalid') return v.message;
               if (v.state === 'partial') return v.message;
-              if (v.state === 'valid') return '✓ شماره شبا معتبر است (MOD-97)';
+              if (v.state ==='valid') return'شماره شبا معتبر است (MOD-97)';
               return 'IR + ۲۴ رقم — با ورود، بانک خودکار تشخیص داده می‌شود';
             })()}
           >

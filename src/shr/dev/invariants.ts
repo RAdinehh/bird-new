@@ -63,7 +63,7 @@ export function verifyInvariants(): string[] {
   }
 
   if (issues.length > 0) {
-    console.error('🚨 Invariants failed:', issues);
+    console.error('Invariants failed:', issues);
   }
   return issues;
 }

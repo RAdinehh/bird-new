@@ -183,7 +183,7 @@ export function useFilterSort<T>(opts: UseFilterSortOptions<T>): UseFilterSortRe
     return result;
   }, [items, search, filterState, sortStack, filters, sorts, getSearchText]);
 
-  // ⚠️ sort ≠ filter — sortState به‌عنوان active filter حساب نمی‌شود
+  // sort ≠ filter — sortState به‌عنوان active filter حساب نمی‌شود
   const hasActiveFilters = !!search ||
     Object.values(filterState).some(v => v !== undefined && v !== null && v !== '' &&
       (!Array.isArray(v) || v.length > 0));

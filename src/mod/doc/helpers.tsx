@@ -56,7 +56,7 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
         </div>
         <div style={{ display: 'flex', gap: 4, marginTop: 6 }}>
           <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /></button>
-          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="manure" size={UI_TOKENS.icon.inlineHint} /></button>
         </div>
       </div>
     </div>
@@ -114,7 +114,7 @@ export function ListCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)} • {CATEGORY_LABEL[file.category]}
         </div>
       </div>
-      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /></button>
+      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="manure" size={UI_TOKENS.icon.inlineHint} /></button>
     </div>
   );
 }

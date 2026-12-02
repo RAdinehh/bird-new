@@ -83,7 +83,7 @@ export function BadgeOverflow({ badges, max = 2, modalTitle = 'برچسب‌ها
                   color: 'var(--text)', fontSize: 16,
                 }}
               >
-                ✕
+                
               </button>
             </div>
             <div

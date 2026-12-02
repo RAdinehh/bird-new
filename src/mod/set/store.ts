@@ -261,7 +261,7 @@ export const useSet = create<State>()(
 
 export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: string }> = {
   dsh: { name: t('dashboard_overview'), desc: 'نمای کلی و شاخص‌ها', icon: 'home' },
-  brd: { name: 'پرنده و نژاد', desc: 'مدیریت پرنده‌ها و نژادها', icon: 'chicken' },
+  brd: { name: 'پرنده و نژاد', desc: 'مدیریت پرنده‌ها و نژادها', icon: 'breed' },
   hal: { name: 'سالن‌ها', desc: 'مدیریت سالن و تجهیزات', icon: 'hall' },
   ctc: { name: 'مخاطبین', desc: 'مشتری، فروشنده، کارگر', icon: 'contact_user' },
   flk: { name: 'گله‌ها', desc: 'گله‌های تخم‌گذار، گوشتی، مادر', icon: 'flock' },
@@ -270,7 +270,7 @@ export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: s
   dlg: { name: t('action_daily_log'), desc: 'چک‌لیست روزانه سالن', icon: 'daily_log' },
   whs: { name: t('inventory'), desc: 'مواد، دارو، واکسن، گیاهان', icon: 'inventory' },
   fed: { name: 'جیره‌نویسی', desc: 'فرمول و نیاز غذایی', icon: 'feed' },
-  tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'handshake_deal_green' },
+  tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'invoice' },
   rep: { name: 'گزارش‌ها', desc: 'تحلیل مالی و تولید', icon: 'stats' },
   alt: { name: 'هشدارها', desc: 'هشدارهای بحرانی و مهم', icon: 'alert_bell' },
   cal: { name: t('calendar_view'), desc: 'تقویم تخصصی مرغداری', icon: 'calendar' },

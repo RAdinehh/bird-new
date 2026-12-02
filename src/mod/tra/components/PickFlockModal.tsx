@@ -170,7 +170,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
       ) : (
         <>
           {activeFlocks.length > 0 && (
-            <SheetGroup title="گله‌های فعال" icon="bird" count={activeFlocks.length}>
+            <SheetGroup title="گله‌های فعال" icon="flock" count={activeFlocks.length}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 8 }}>
                 {activeFlocks.map(f => renderItem(f, false))}
               </div>

@@ -379,7 +379,7 @@ export default function FlocksPage() {
           }
 
           if (flock?.sourceCategory) {
-            extraWarning += `\n\nاین گله دارای دسته‌بندی (${flock.sourceCategory}) است.`;
+            extraWarning += `\n\nاین گله دارای دسته بندی (${flock.sourceCategory}) است.`;
           }
 
           const okA = await showConfirmAsync(

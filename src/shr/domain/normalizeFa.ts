@@ -39,5 +39,6 @@ export function normalizePersianText(input?: string | null): string {
     .replace(new RegExp(`(^|\\s)${ZWNJ}+`, 'g'), '$1')
     .replace(new RegExp(`${ZWNJ}+(?=\\s|$)`, 'g'), '');
 
+    text = text.replace(/گروه[\s\u200c]*بندی/g, `گروه${ZWNJ}بندی`);
   return text.replace(/\s+/g, ' ').trim();
 }

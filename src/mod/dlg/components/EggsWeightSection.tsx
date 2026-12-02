@@ -71,7 +71,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
    );
   }
 
-  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</span></div>;
+  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</span></div>;
  };
 
  return (

@@ -156,7 +156,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       {editingId && (
         <>
           <SectionTitle>
-            <OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} />
+            <OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} />
             {' '}نتیجه
           </SectionTitle>
           <EditFields
@@ -167,7 +167,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       )}
 
       <SectionTitle>
-        <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} />
         {' '}{t('flock_hatch_date')}
       </SectionTitle>
       <Field label={t('label_date')} required>
@@ -244,7 +244,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
       ) : (
         <>
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.sectionHeader} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.sectionHeader} /> تفکیک کیفی —</span> از {fmt.count(hatchedNum)} هچ‌شده
           </div>
           <Grid2>
             <Field label="درجه A">

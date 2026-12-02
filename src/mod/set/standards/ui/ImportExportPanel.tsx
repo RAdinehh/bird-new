@@ -98,7 +98,7 @@ export default function ImportExportPanel({ onImported }: Props) {
   return (
     <>
       <SettingsGroup
-        icon="storage_disk"
+        icon="database_stack_blue"
         title="پشتیبان‌گیری استانداردها"
         subtitle="صادرات و واردات فایل JSON"
         exclusiveGroup="std-sections"
@@ -107,7 +107,7 @@ export default function ImportExportPanel({ onImported }: Props) {
       >
         {/* صادرات */}
         <div style={{ marginBottom: 12 }}>
-          <SectionHeader icon="export_doc" title="صادرات" />
+          <SectionHeader icon="export_report" title="صادرات" />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <ActionBtn onClick={() => handleExport('all')} disabled={busy}>
               صادرات همه
@@ -249,17 +249,17 @@ function ImportPreviewModal({
         <div style={{ flex: 1, overflowY: 'auto', padding: 16 }}>
           {p.new.length > 0 && (
             <PreviewSection
-              icon="other" title="نژادهای جدید" color="var(--accent)" items={p.new}
+              icon="ui_sparkles" title="نژادهای جدید" color="var(--accent)" items={p.new}
             />
           )}
           {p.updated.length > 0 && (
             <PreviewSection
-              icon="other" title="نژادهای به‌روزرسانی" color="var(--warn)" items={p.updated}
+              icon="ui_update_sync" title="نژادهای به‌روزرسانی" color="var(--warn)" items={p.updated}
             />
           )}
           {p.unchanged.length > 0 && (
             <PreviewSection
-              icon="other" title="بدون تغییر" color="var(--muted)" items={p.unchanged}
+              icon="ui_clipboard" title="بدون تغییر" color="var(--muted)" items={p.unchanged}
             />
           )}
         </div>

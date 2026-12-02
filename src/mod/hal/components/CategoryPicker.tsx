@@ -65,7 +65,7 @@ export default function CategoryPicker({ open, onClose, onPick, grouped }: Props
             width: 40, height: 40, borderRadius: 'var(--r-md)',
             border: '1px solid var(--border)', background: 'transparent',
             color: 'var(--muted)', fontSize: 'var(--fs-md)', cursor: 'pointer',
-          }}>✕</button>
+          }}></button>
         </div>
         <div
           onPointerDownCapture={e => e.stopPropagation()}

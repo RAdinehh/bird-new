@@ -30,7 +30,7 @@ export function getBirdDeleteWarning(birdIds: string[]): string {
 
   if (parts.length === 0) return "";
   const subj = birdIds.length === 1 ? "این پرنده" : "این پرنده‌ها";
-  return `\n\n⚠️ هشدار: ${subj} به ${parts.join("، ")} متصل است. با حذف، نژادهای زیرمجموعه نیز پاک شده و نام پرنده در گزارش‌ها و بخش‌های مرتبط نامشخص می‌شود.`;
+  return`\n\n هشدار: ${subj} به ${parts.join("،")} متصل است. با حذف، نژادهای زیرمجموعه نیز پاک شده و نام پرنده در گزارش‌ها و بخش‌های مرتبط نامشخص می‌شود.`;
 }
 
 export function getBreedDeleteWarning(breedIds: string[]): string {
@@ -53,5 +53,5 @@ export function getBreedDeleteWarning(breedIds: string[]): string {
 
   if (parts.length === 0) return "";
   const subj = breedIds.length === 1 ? "این نژاد" : "این نژادها";
-  return `\n\n⚠️ هشدار: ${subj} به ${parts.join("، ")} متصل است. با حذف، نام نژاد در گزارش‌ها و بخش‌های مرتبط نامشخص می‌شود.`;
+  return`\n\n هشدار: ${subj} به ${parts.join("،")} متصل است. با حذف، نام نژاد در گزارش‌ها و بخش‌های مرتبط نامشخص می‌شود.`;
 }

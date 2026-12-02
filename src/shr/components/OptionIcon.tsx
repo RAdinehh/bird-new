@@ -11,6 +11,7 @@ interface OptionIconProps {
   size?: number;
   color?: string;
   style?: React.CSSProperties;
+  strict?: boolean;
 }
 
 const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
@@ -36,6 +37,7 @@ export function OptionIcon({
   size = 26,
   color = 'currentColor',
   style,
+  strict = false,
 }: OptionIconProps) {
   const explicitConceptDef = concept ? CONCEPT_REGISTRY[concept] : undefined;
 
@@ -143,6 +145,7 @@ export function OptionIcon({
       }
     }
 
+    if (strict) return null;
     return (
       <span aria-hidden="true" style={emojiSpanStyle}>
         {trimmed}

@@ -1,7 +1,7 @@
 /**
  * alerts-cycle.ts — هشدارهای چرخه تخم‌گذاری (SAP standard)
  * - ⏹ تخم‌گذاری متوقف (age > end)
- * - 🔚 پایان چرخه نزدیک (age ∈ [end-30, end])
+ * - پایان چرخه نزدیک (age ∈ [end-30, end])
  * - ⏰ شروع تخم‌گذاری نزدیک (age ∈ [start-14, start))
  */
 import { getGlobalFormat } from '../../shr/units/useFormat';

@@ -84,6 +84,13 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               { value: 'alfalfa', label: 'یونجه خشک', icon: 'alfalfa', group: t('feed') },
               { value: 'oil', label: 'روغن', icon: 'oil', group: t('feed') },
               { value: 'feed', label: 'خوراک آماده / کنسانتره', icon: 'feed', group: t('feed') },
+    { value: 'corn_cob_gold', label: 'ذرت دانه‌ای / بلال', icon: 'corn_cob_gold', group: t('feed') },
+    { value: 'grain_sheaf_gold', label: 'غلات / خوشه گندم', icon: 'grain_sheaf_gold', group: t('feed') },
+    { value: 'sack_grain_scoop', label: 'کیسه دان باز', icon: 'sack_grain_scoop', group: t('feed') },
+    { value: 'sack_sealed_tag', label: 'کیسه پلمپ‌شده', icon: 'sack_sealed_tag', group: t('feed') },
+    { value: 'pallet_sacks', label: 'پالت کیسه انبار', icon: 'pallet_sacks', group: t('feed') },
+    { value: 'wheelbarrow_farm', label: 'فرغون / حمل مزرعه', icon: 'wheelbarrow_farm', group: t('label_other') },
+    { value: 'delivery_truck_green', label: 'حمل و تحویل بار', icon: 'delivery_truck_green', group: t('label_other') },
               { value: 'premix', label: 'پرمیکس / ویتامین', icon: 'premix', group: 'مکمل و مواد معدنی' },
               { value: 'amino_acid', label: 'اسید آمینه (لیزین / متیونین)', icon: 'amino_acid', group: 'مکمل و مواد معدنی' },
               { value: 'calcium_powder', label: 'کلسیم / دی‌کلسیم فسفات', icon: 'calcium_powder', group: 'مکمل و مواد معدنی' },
@@ -92,7 +99,17 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               { value: 'rock_salt', label: 'سنگ نمک', icon: 'rock_salt', group: 'مکمل و مواد معدنی' },
               { value: 'salt', label: 'نمک طعام', icon: 'salt', group: 'مکمل و مواد معدنی' },
               { value: 'meds', label: 'دارو', icon: 'meds', group: 'بهداشت و درمان' },
-              { value: 'vet_injection', label: 'واکسن / تزریقی', icon: 'vet_injection', group: 'بهداشت و درمان' },
+              { value: 'vet_injection', label: 'واکسن / تزریقی', icon: 'syringe_vaccine', group: 'بهداشت و درمان' },
+    { value: 'syringe_blue', label: 'سرنگ تزریق', icon: 'syringe_blue', group: 'بهداشت و درمان' },
+    { value: 'syringe_dose', label: 'دوز تزریقی', icon: 'syringe_dose', group: 'بهداشت و درمان' },
+    { value: 'syringe_vial_combo', label: 'واکسن و ویال', icon: 'syringe_vial_combo', group: 'بهداشت و درمان' },
+    { value: 'vial_ampoule', label: 'ویال / آمپول', icon: 'vial_ampoule', group: 'بهداشت و درمان' },
+    { value: 'pill_blister', label: 'قرص / بلیستر', icon: 'pill_blister', group: 'بهداشت و درمان' },
+    { value: 'medicine_bottle_green', label: 'شیشه دارو', icon: 'medicine_bottle_green', group: 'بهداشت و درمان' },
+    { value: 'syrup_dropper', label: 'قطره / شربت خوراکی', icon: 'syrup_dropper', group: 'بهداشت و درمان' },
+    { value: 'first_aid_kit', label: 'جعبه کمک‌های اولیه', icon: 'first_aid_kit', group: 'بهداشت و درمان' },
+    { value: 'biohazard_disinfect', label: 'ضدعفونی‌کننده / امنیت زیستی', icon: 'biohazard_disinfect', group: 'بهداشت و درمان' },
+    { value: 'lab_test_tubes', label: 'کیت آزمایشگاهی', icon: 'lab_test_tubes', group: 'بهداشت و درمان' },
               { value: 'herbal', label: 'گیاه دارویی', icon: 'herbal', group: 'بهداشت و درمان' },
               { value: 'equipment', label: t('equipment'), icon: 'equipment', group: t('label_other') },
               { value: 'inventory', label: 'مصرفی / عمومی', icon: 'inventory', group: t('label_other') },
@@ -106,7 +123,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           <Field label={t('label_category')} required error={showError?.('category')} onTouch={() => markTouched?.('category')}>
             <SmartSelect
               value={form.category}
-              modalTitle="دسته‌بندی کالا"
+              modalTitle="دسته بندی کالا"
               options={(Object.keys(CATEGORY_LABEL) as ItemCategory[]).map(c => {
                 const catIcons: Record<string, string> = {
                   egg: 'egg', feed: 'feed', medicine: 'meds', vaccine: 'vet_injection',
@@ -165,11 +182,11 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   <Btn variant="danger-outline" onClick={() => {
                     const newSubs = (form.subUnits || []).filter((_: any, i: number) => i !== idx);
                     setForm({ ...form, subUnits: newSubs });
-                  }}>✕</Btn>
+                  }}></Btn>
                 </div>
                 {/* کادر هوشمند پیش‌نمایش */}
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> ۱ {su.name || 'واحد فرعی'} = {su.factor || '؟'} {(UNIT_LABEL as any)[form.unit] || ''}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> ۱ {su.name || 'واحد فرعی'} = {su.factor || '؟'} {(UNIT_LABEL as any)[form.unit] || ''}</span>
                 </div>
               </div>
             ))}
@@ -242,8 +259,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                       modalTitle="شرایط نگهداری"
                       options={[
                         { value: 'room', label: 'دمای اتاق', icon: 'climate' },
-                        { value: 'fridge', label: 'یخچال (۲-۸°)', icon: 'climate' },
-                        { value: 'freezer', label: 'فریزر', icon: 'water' },
+                        { value: 'fridge', label: 'یخچال (۲-۸°)', icon: 'cooling_snow' },
+                        { value: 'freezer', label: 'فریزر', icon: 'cooling' },
                       ]}
                       onChange={v => setForm({ ...form, storage: v })}
                     />
@@ -253,7 +270,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             )}
             {isMedicine && (
               <>
-                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="medicine" size={UI_TOKENS.icon.inlineHint} /> اطلاعات مصرف</span></SectionTitle>
+                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.inlineHint} /> اطلاعات مصرف</span></SectionTitle>
                 <Field label="نوع مصرف">
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {VET_METHOD_OPTIONS.map(o => (
@@ -322,9 +339,9 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   placeholder={t('label_select_placeholder')}
                   modalTitle="نوع دان"
                   options={[
-                    { value: 'starter', label: 'آغازین (Starter)', icon: 'hatch' },
-                    { value: 'grower', label: 'میانی (Grower)', icon: 'hatch' },
-                    { value: 'finisher', label: 'پایانی (Finisher)', icon: 'chicken' },
+                    { value: 'starter', label: 'آغازین (Starter)', icon: 'chick' },
+                    { value: 'grower', label: 'میانی (Grower)', icon: 'bird' },
+                    { value: 'finisher', label: 'پایانی (Finisher)', icon: 'adult_bird' },
                   ]}
                   onChange={v => setForm({ ...form, feedType: v })}
                 />
@@ -418,8 +435,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   value={form.equipmentStatus}
                   modalTitle="وضعیت تجهیز"
                   options={[
-                    { value: 'active', label: t('status_active'), icon: 'other' },
-                    { value: 'repair', label: 'در تعمیر', icon: 'hand_tools' },
+                    { value: 'active', label: t('status_active'), icon: 'equip_healthy' },
+                    { value: 'repair', label: 'در تعمیر', icon: 'equip_repair' },
                     { value: 'scrapped', label: 'اسقاط', icon: 'x' },
                   ]}
                   onChange={v => setForm({ ...form, equipmentStatus: v })}

@@ -7,10 +7,10 @@ import { OptionIcon } from '../../../../../shr/components/OptionIcon';
  *   - en: اعداد انگلیسی
  *
  * طراحی:
- *   ✅ بدون ✏️ — فیلد مستقیم قابل ویرایش
- *   ✅ نمایش طبق تنظیم کاربر
- *   ✅ ورودی قبول هر دو فارسی/انگلیسی
- *   ✅ یکپارچه با OverrideHint (استاندارد: ... ↺)
+ *   بدون — فیلد مستقیم قابل ویرایش
+ *   نمایش طبق تنظیم کاربر
+ *   ورودی قبول هر دو فارسی/انگلیسی
+ *   یکپارچه با OverrideHint (استاندارد: ... ↺)
  */
 import { useState, useEffect } from 'react';
 import { useFormat } from '../../../../../shr/units/useFormat';

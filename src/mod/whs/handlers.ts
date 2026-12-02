@@ -61,7 +61,7 @@ function deleteInvoiceMovements(items: TraInvoiceItemRef[]): void {
   });
 }
 
-// ⚠️ Note: tra:invoice:* handlers حذف شدن — cascade از طریق applyInvoiceStock مستقیم انجام می‌شه.
+// Note: tra:invoice:* handlers حذف شدن — cascade از طریق applyInvoiceStock مستقیم انجام می‌شه.
 // اگه روزی Event Bus واقعی لازم شد، اول تست کامل بنویس تا double application رخ نده.
 export function registerWhsHandlers(): () => void {
   // No-op — هم‌اکنون هیچ event ای از tra گوش نمی‌دیم.

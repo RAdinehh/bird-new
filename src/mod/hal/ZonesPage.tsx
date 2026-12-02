@@ -244,7 +244,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>}
+          icon={<OptionIcon icon="hall" size={30} />}
           title="اول یک سالن بسازید"
           desc="بخش، داخل سالن تعریف می‌شود. اول از تب «سالن‌ها» استفاده کنید."
         />
@@ -281,7 +281,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
     // 🆕 چک vErrors
     if (Object.keys(vErrors).length > 0) return;   // inline errors shown
 
-    // 🔒 جلوگیری قاطع از نام تکراری بخش
+    // جلوگیری قاطع از نام تکراری بخش
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = zones.find((x: Zone) => x.hallId === form.hallId && x.name.trim() === _trimmed);
@@ -394,7 +394,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>}
+          icon={<OptionIcon icon="hall" size={30} />}
           title="بخشی ثبت نشده"
           desc="بخش، داخل سالن ساخته می‌شود — برای تفکیک انواع پرنده یا نژاد."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن بخش</Btn>}

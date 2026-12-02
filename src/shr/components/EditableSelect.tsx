@@ -4,7 +4,7 @@ import EmojiPicker from './EmojiPicker';
  * EditableSelect.tsx — انتخاب‌گر با قابلیت افزودن/ویرایش/حذف
  *
  * از SelectSheetShell استفاده می‌کند (استاندارد مشترک):
- *   - هدر RTL: [عنوان] [+] [🔍] [✕]
+ *   - هدر RTL: [عنوان] [+] [] []
  *   - سرگروه متمایز (سبز ملایم)
  *   - آیتم‌های مینیمال (بدون border، خط جداکننده)
  *   - اسکرول ایندیکیتور ۳ نقطه پالسی
@@ -96,7 +96,7 @@ export default function EditableSelect({
   const resetForm = () => {
     setEditId(null);
     setFormName('');
-    setFormIcon('gear_config');
+    setFormIcon('tag');
     setEmojiOpen(false);
   };
 

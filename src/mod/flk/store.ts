@@ -89,7 +89,7 @@ export interface Flock {
   chickWeight?: number | null;
   createdAt: string;
   updatedAt: string;
-  // 💼 مدل بهره‌برداری
+  // مدل بهره‌برداری
   dealType?: FlockDealType;
   dealData?: FlockDealData;
   // 🆕 دوره پرهیز دارو (اختیاری — نمایش فقط اگر features.withdrawal = true)

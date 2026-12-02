@@ -119,7 +119,7 @@ export default function UnitsTab() {
           gap: 8,
         }}>
           <UnitCard
-            icon="cash" label="ارز"
+            icon="coin_stack_gold" label="ارز"
             value={units.currency}
             onChange={v => update({ currency: v as CurrencyUnit })}
             options={[
@@ -233,7 +233,7 @@ export default function UnitsTab() {
       </SettingsGroup>
 
       {/* ═══ کارت ۲: نمایش اعداد و تاریخ ═══ */}
-      <SettingsGroup icon="pcs" title="نمایش اعداد و تاریخ" subtitle="فرمت سراسری کل نرم‌افزار" tone="purple">
+      <SettingsGroup icon="ui_numbers" title="نمایش اعداد و تاریخ" subtitle="فرمت سراسری کل نرم‌افزار" tone="purple">
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -250,7 +250,7 @@ export default function UnitsTab() {
             preview={fmt.int(SAMPLE.number)}
           />
           <UnitCard
-            icon="pcs" label="تعداد اعشار"
+            icon="ui_numbers" label="تعداد اعشار"
             value={String(units.decimals)}
             onChange={v => update({ decimals: Number(v) })}
             options={DEC_OPTIONS.map(n => ({ v: String(n), l: `${n} رقم` }))}

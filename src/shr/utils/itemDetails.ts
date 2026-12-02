@@ -10,9 +10,9 @@ export type EggType = 'intact' | 'small' | 'broken' | 'dirty' | 'other';
 export type SaleReason = 'old' | 'broken' | 'unneeded' | 'replacement' | 'other';
 
 export const MEDICINE_TYPE_LABEL: Record<string, string> = {
-  herbal: '🌿 سنتی (گیاهی)',
-  chemical: '💊 شیمیایی',
-  vaccine: '💉 واکسن',
+  herbal:'سنتی (گیاهی)',
+  chemical:'شیمیایی',
+  vaccine: t('vaccine'),
 };
 
 export const PRICE_UNIT_LABEL: Record<string, string> = {
@@ -26,10 +26,10 @@ export const SOURCE_TYPE_LABEL: Record<string, string> = {
 };
 
 export const EGG_TYPE_LABEL: Record<EggType, string> = {
-  intact: '🥚 سالم',
-  small: '🥚 کوچک',
-  broken: '💔 شکسته',
-  dirty: '🟤 کثیف/لکه‌دار',
+  intact: t('status_healthy'),
+  small:'کوچک',
+  broken:'شکسته',
+  dirty:'کثیف/لکه‌دار',
   other: t('label_other'),
 };
 

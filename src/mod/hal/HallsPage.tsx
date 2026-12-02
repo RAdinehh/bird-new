@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 /**
  * HallsPage — سالن‌ها
@@ -127,7 +128,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         : `آیا از حذف ${getGlobalFormat().count(ids.length)} سالن (${targetNames}) مطمئن هستید؟\n\n`;
         
       if (totalZones > 0 || totalEquip > 0 || hasFlocks > 0) {
-        msg += `📋 تأثیرات این حذف:\n`;
+        msg +=`تأثیرات این حذف:\n`;
         if (totalZones > 0) msg += `${getGlobalFormat().count(totalZones)} بخش (Zone) به طور کامل حذف می‌شود.\n`;
         if (totalEquip > 0) msg += `${getGlobalFormat().count(totalEquip)} تجهیز متصل به این سالن حذف می‌شود.\n`;
         if (hasFlocks > 0) msg += `${getGlobalFormat().count(hasFlocks)} گله فعال بدون سالن می‌ماند (گله‌ها حذف نمی‌شوند).\n`;
@@ -231,7 +232,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
     setSaveAttempted(true);
     // 🆕 اگه خطای اعتبارسنجی هست، نشون بده
     if (Object.keys(vErrors).length > 0) return;   // inline errors shown
-    // 🔒 جلوگیری قاطع از نام تکراری سالن
+    // جلوگیری قاطع از نام تکراری سالن
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = halls.find((x) => x.name.trim() === _trimmed);
@@ -337,7 +338,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
       {list.length === 0 ? (
-        <Empty icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>}
+        <Empty icon={<OptionIcon icon="hall" size={30} />}
           title="هنوز سالنی نساخته‌اید" desc="اولین سالن خود را بسازید. ابعاد را وارد کنید تا مساحت و حجم خودکار محاسبه شود."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن سالن</Btn>} />
       ) : (

@@ -97,7 +97,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} />
         {' '}زمان‌بندی
       </SectionTitle>
 

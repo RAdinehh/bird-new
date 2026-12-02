@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo , useEffect } from 'react';
@@ -154,7 +155,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
   );
 
   const save = () => {
-    // 🔒 جلوگیری قاطع از نام تکراری جیره
+    // جلوگیری قاطع از نام تکراری جیره
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = formulas.find((x) => x.name.trim() === _trimmed);
@@ -247,7 +248,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M12 2v20M5 8h14M5 16h14"/></svg>}
+          icon={<OptionIcon icon="feed" size={30} />}
           title="جیره‌ای ساخته نشده"
           desc="اولین جیره‌ی خود را بسازید — ترکیب مواد اولیه با درصد."
           action={<Btn variant="primary" onClick={openNew}>+ ساخت جیره</Btn>}

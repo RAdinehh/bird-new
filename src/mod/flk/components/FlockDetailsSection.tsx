@@ -58,7 +58,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       </Grid2>
 
-      <SectionHeader icon="cash" title="هزینه‌ها" />
+      <SectionHeader icon="cost_ledger" title="هزینه‌ها" />
       <Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
           <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>

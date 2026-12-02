@@ -16,21 +16,21 @@ export const ICON_KEYS = [
   'feeder', 'drinker', 'litter',
   'ventilation', 'water_system', 'power', 'scale',
   'feeder_chain', 'feeder_sensor', 'drinker_manual', 'drinker_tank', 'feeder_tube', 'feeder_bucket', 'feeder_tray', 'sorghum', 'rye', 'oats', 'millet', 'rice_grain', 'ddgs', 'cottonseed_meal', 'legumes', 'flaxseed', 'meat_bone_meal', 'multivitamin', 'enzyme_probiotic', 'phosphorus_calcium', 'trace_minerals', 'concentrate', 'herbal_distillate', 'herbal_oil', 'herbal_powder', 'herbal_extract', 'chick_guard', 'alarm_system', 'egg_nest', 'manure_belt', 'transport_crate',
-  'drinker_cup', 'drinker_hanging', 'drinker_fountain', 'drinker_trough', 'litter_straw',
+  'drinker_cup', 'drinker_hanging', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
   'bird', 'chicken', 'chick', 'adult_bird', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'mode_setter', 'mode_hatcher', 'mode_combo', 'season', 'turn_auto', 'turn_on', 'turn_off', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'equip_healthy', 'equip_broken', 'equip_service', 'equip_repairing', 'equip_retired', 'equip_archived', 'status_active', 'status_inactive', 'hall_active', 'hall_empty', 'hall_sanitizing', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
   'hatch', 'feed', 'invoice', 'deal_own', 'deal_consignment', 'deal_partnership', 'deal_barter', 'deal_rental', 'pay_cash', 'pay_card', 'pay_check', 'meds',
   'mortality', 'water', 'stats', 'flock', 'flocks_group',
-  'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'humidity', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'compare_scale', 'cal_3m', 'excel_export', 'unknown'
+  'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'humidity', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'cal_3m', 'excel_export', 'unknown'
 ,
   'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_wood_shavings', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sex_male', 'sex_female', 'sex_mixed',
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
-  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'display_palette', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
+  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
   'fuel', 'biosecurity', 'vet_lab', 'labor', 'utilities', 'transport', 'rent',
   'calcium_bicarbonate',
   'cal_1', 'cal_3', 'cal_5', 'cal_15', 'cal_60', 'cal_today',
   'date',
-  'monthly_loss', 'monthly_purchase', 'monthly_sales',
+  'monthly_loss', 'monthly_sales',
   'equip_repair',
   'hall_zones',
   'breed_chicken', 'breed_duck', 'breed_goose', 'breed_quail', 'breed_turkey',
@@ -46,7 +46,9 @@ export const ICON_KEYS = [
 ,
   'sack_grain_scoop', 'sack_sealed_tag', 'pallet_sacks', 'egg_basket_full', 'hen_nesting_box', 'rooster_red', 'wheelbarrow_farm', 'credit_card_blue', 'bank_building_gold', 'delivery_truck_green', 'receipt_invoice_doc', 'discount_tag_orange', 'handshake_deal_green', 'wallet_coins', 'recycle_bin_green'
 ,
-  'cloud_upload_blue', 'cloud_download_green', 'cloud_sync_dual', 'database_stack_blue', 'archive_box_amber', 'price_chart_trend', 'coin_stack_gold', 'grain_sheaf_gold', 'corn_cob_gold', 'coop_barn_red', 'guide_book_teal', 'lightbulb_idea_gold'
+  'cloud_upload_blue', 'cloud_download_green', 'cloud_sync_dual', 'database_stack_blue', 'archive_box_amber', 'price_chart_trend', 'coin_stack_gold', 'grain_sheaf_gold', 'corn_cob_gold', 'coop_barn_red', 'guide_book_teal', 'lightbulb_idea_gold',
+  'cost_ledger',
+  'flock_summary_chart',
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
@@ -55,6 +57,10 @@ export const ICON_ASSET_VERSION = 1;
 
 /** نگاشت کلیدهای قدیمی یا مترادف به کلیدهای استاندارد برای حفظ سازگاری با داده‌های ذخیره‌شده */
 export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
+  monthly_purchase: 'purchase',
+  drinker_fountain: 'drinker',
+  display_palette: 'palette',
+  compare_scale: 'compare',
   'cycle': 'ui_update_sync',
   'grain': 'corn',
   bell: 'alert_bell',
@@ -68,7 +74,6 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   pay_promise: 'payment_promise',
   stock: 'inventory',
   temp: 'climate',
-  home: 'hall',
   temperature: 'climate',
   layer: 'farm_layer',
   broiler: 'farm_broiler',
@@ -80,7 +85,6 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   edit: 'gear_config',
   x: 'broken',
   genetics: 'breed',
-  ornamental: 'chicken',
 
   'bank_check': 'pay_check',
   'calendar': 'date',

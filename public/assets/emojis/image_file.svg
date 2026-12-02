@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="48">🖼️</text>
-  </g>
+  <rect x="24" y="16" width="80" height="96" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+  <rect x="34" y="30" width="60" height="48" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <circle cx="48" cy="44" r="6" fill="#f59e0b"/>
+  <path d="M36 76L52 58L66 70L76 60L92 76H36Z" fill="#16a34a"/>
+  <path d="M36 92H92" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
 </svg>

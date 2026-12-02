@@ -120,7 +120,7 @@ export default function TopAlerts({
               </div>
             )}
 
-            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="bank_check" size={UI_TOKENS.icon.inlineHint} /><span>چک‌های در جریان</span></span> */}
+            {/* <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /><span>چک‌های در جریان</span></span> */}
             {pendingChecks.length > 0 && (
               <div>
                 <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', paddingBottom: 4 }}>

@@ -214,3 +214,8 @@ export const IconBell = ({ size = 16, ...p }: IconProps) => (
     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
   </svg>
 );
+
+export { DOMAIN_TAXONOMY, POLYSEMOUS_TERMS, normalizePersianTerm, resolveTermIcon } from './taxonomy';
+export type { DomainConceptToken, DomainTermKey } from './taxonomy';
+
+export { AppIcon } from './AppIcons';

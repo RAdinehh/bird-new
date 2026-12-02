@@ -103,7 +103,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                 <AppIcon name="ui_update_sync" size="1em" style={{ marginLeft: 4 }} /> مرتب‌سازی: نزدیک‌ترین به انقضا
               </span>
               <Btn size="sm" variant="outline" onClick={handleClearAll} style={{ color: 'var(--danger)', borderColor: 'var(--danger)', fontSize: 11, padding: '2px 8px', minHeight: 28 }}>
-                🗑️ خالی کردن سبد
+                 خالی کردن سبد
               </Btn>
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
             const goodsText = (deal.goods || []).map(g => g.name).filter(Boolean).slice(0, 2).join('، ') || '—';
             const typeLabel = DEAL_LABEL[deal.type] || deal.type;
             const typeEmoji = deal.type === 'consignment' ? 'deal_consignment' : deal.type === 'partnership' ? 'deal_partnership' : deal.type === 'barter' ? 'deal_barter' : 'deal_rental';
-            const statusLabel = deal.status === 'settled' ? '✓ تسویه‌شده' : deal.status === 'cancelled' ? '✕ لغو‌شده' : '● باز';
+            const statusLabel = deal.status ==='settled'?'تسویه‌شده': deal.status ==='cancelled'?'لغو‌شده':'● باز';
 
             return (
               <div key={deal.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 12, border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', background: 'var(--card-solid)', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
@@ -157,10 +157,10 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                   </div>
                   <div style={{ display: 'flex', gap: 4 }}>
                     <Btn size="sm" variant="outline" onClick={() => handleDeleteSingle(deal.id)} style={{ color: 'var(--danger)', borderColor: 'var(--danger)', minHeight: 28, height: 28, padding: '0 8px', fontSize: 11 }}>
-                      🗑️ حذف
+                       {t('action_delete')}
                     </Btn>
                     <Btn size="sm" variant="primary" onClick={() => handleRestore(deal.id)} style={{ minHeight: 28, height: 28, padding: '0 8px', fontSize: 11 }}>
-                      ♻️ بازیابی
+                       {t('set_restore')}
                     </Btn>
                   </div>
                 </div>

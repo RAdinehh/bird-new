@@ -6,7 +6,7 @@
  *
  * در آینده: processor می‌تواند به server POST کند (بدون تغییر subscribers).
  *
- * ⚠️ فقط رویدادهایی که در src/cor/events/events.ts (AppEvents) تعریف شده‌اند
+ * فقط رویدادهایی که در src/cor/events/events.ts (AppEvents) تعریف شده‌اند
  * در اینجا ثبت می‌شوند. اضافه کردن رویداد جدید = اضافه کردن به AppEvents اول.
  */
 import { bus } from '../events';

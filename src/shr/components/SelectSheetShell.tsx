@@ -3,7 +3,7 @@ import { t } from '../domain/dictionary';
  * SelectSheetShell.tsx — پوسته مشترک Bottom Sheet (استاندارد Bird-new)
  *
  * طبق Material 3 + Apple HIG + UI-RULES.md:
- *   - هدر RTL: عنوان | [+] [🔍] [✕]
+ *   - هدر RTL: عنوان | [+] [] []
  *   - دکمه افزودن: سبز ظریف (بدون پس‌زمینه)
  *   - اسکرول‌بار باریک ۴px (iOS-like)
  *   - اسکرول ایندیکیتور ۳ نقطه پالسی
@@ -22,7 +22,7 @@ import { t } from '../domain/dictionary';
  *     searchNode={<SearchInput />}
  *   >
  *     <SheetGroup title="پیش‌فرض‌ها" icon="inventory" count={4}>
- *       <SheetItem icon="🌀" title="فن تونلی" onClick={...} />
+ *       <SheetItem icon="" title="فن تونلی" onClick={...} />
  *     </SheetGroup>
  *   </SelectSheetShell>
  */

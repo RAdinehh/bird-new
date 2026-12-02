@@ -114,7 +114,7 @@ export default function ManualEventCard({ event, onChanged }: Props) {
           </div>
 
           <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <span><span style={{ lineHeight: 1, display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="calendar" size={UI_TOKENS.icon.inlineHint} /></span> {fmt.date(event.date)}</span>
+            <span><span style={{ lineHeight: 1, display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /></span> {fmt.date(event.date)}</span>
             {event.time ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><IconClock size={12} /> {fmt.code(event.time)}</span> : null}
             <span style={{ color: colors.text, display: 'inline-flex', alignItems: 'center', gap: 4 }}><IconTag size={12} /> {typeLabel}</span>
           </div>

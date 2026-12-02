@@ -466,7 +466,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
                   <span style={{ color: exceeds ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
                     {fmt.count(totalDeaths)} {t('bird')}
                   </span>
-                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_warning" size="1em" />}
+                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_important" size="1em" />}
                 </>
               }
               first={true}

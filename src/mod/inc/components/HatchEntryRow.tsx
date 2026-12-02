@@ -140,7 +140,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             display: 'flex', justifyContent: 'space-between',
             color: 'var(--accent)', fontWeight: 700,
           }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.sectionHeader} /> مجموع تلفات کندلینگ:</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} /> مجموع تلفات کندلینگ:</span>
             <span>{fmt.count(calc.totalLoss)}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent)', fontWeight: 700 }}>
@@ -171,7 +171,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 borderRadius: 'var(--r-sm)',
                 color: 'var(--warn)', fontWeight: 700, textAlign: 'center', marginTop: 2,
               }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="lock" size={UI_TOKENS.icon.sectionHeader} /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.sectionHeader} /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
               </div>
             )}
           </div>
@@ -236,7 +236,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             color: !ok ? 'var(--danger)' : remaining === 0 ? 'var(--accent)' : 'var(--text)',
             fontWeight: 700, display: 'flex', justifyContent: 'space-between',
           }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="report" size={UI_TOKENS.icon.sectionHeader} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
             <span>
               {ok && remaining > 0 && <><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />{getGlobalFormat().count(remaining)} باقی</>}
               {ok && remaining === 0 && 'کامل'}

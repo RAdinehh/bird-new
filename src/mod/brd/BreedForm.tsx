@@ -42,7 +42,7 @@ const PURPOSE_OPTIONS = [
   { key: 'breeder',     label: t('farm_breeder'),     icon: 'farm_breeder' },
   { key: 'broiler',     label: t('farm_broiler'),    icon: 'farm_broiler' },
   { key: 'ornamental',  label: t('breed_ornamental'),   icon: 'ornamental' },
-  { key: 'racing',      label: 'مسافتی',   icon: 'pigeon' },
+  { key: 'racing',      label: 'مسافتی',   icon: 'breed_pigeon_racing' },
   { key: 'high_flying', label: 'پرشی',     icon: 'pigeon' },
 ];
 

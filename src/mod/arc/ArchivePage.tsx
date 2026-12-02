@@ -577,7 +577,7 @@ export default function ArchivePage() {
         border: '1px solid var(--border)',
       }}>
         <TabButton active={kind === 'flocks'} onClick={() => { setKind('flocks'); setExpandedId(null); }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span>
         </TabButton>
         <TabButton active={kind === 'logs'} onClick={() => { setKind('logs'); setExpandedId(null); }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>دفتر روزانه</span></span>
@@ -717,7 +717,7 @@ export default function ArchivePage() {
                   <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>در حال بارگذاری…</div>
                 ) : storeEntries.length === 0 ? (
 <Empty
-                    icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>}
+                    icon={<OptionIcon icon="archive_box_amber" size={30} />}
                     title="مخزن سرد دیگری خالی است"
                     desc="رکوردهای آرشیو‌شدهٔ معاملات، انبار، جوجه‌کشی و گله‌های بسته این‌جا نمایش داده می‌شوند."
                   />
@@ -880,7 +880,7 @@ export default function ArchivePage() {
           )}
           {archivedFlocks.length === 0 && sampleCompareFlocks.length === 0 && (
 <Empty
-              icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>}
+              icon={<OptionIcon icon="archive_box_amber" size={30} />}
               title="آرشیو خالی است"
               desc="آیتم‌هایی که آرشیو می‌کنید این‌جا نمایش داده می‌شوند یا با دکمهٔ بالا ۴ گلهٔ نمونه بسازید."
             />
@@ -899,7 +899,7 @@ export default function ArchivePage() {
                 key={f.id}
                 accent="dim"
                 index={fmt.count(i + 1)}
-                iconEmoji="archive_box"
+                iconEmoji="archive_box_amber"
                 title={f.name}
                 subtitle={(bird?.name || '—') + (breed ? ' • ' + breed.name : '') + (hall ? ' • ' + hall.name : '')}
                 isOpen={isOpen}
@@ -999,7 +999,7 @@ function LogsArchiveTab({
   if (rows.length === 0) {
     return (
 <Empty
-        icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>}
+        icon={<OptionIcon icon="archive_box_amber" size={30} />}
         title="آرشیو دفتر روزانه خالی است"
         desc="ثبت‌های قدیمی یا دفتر روزانهٔ گله‌های بسته‌شده این‌جا نگهداری می‌شوند."
       />
@@ -1053,7 +1053,7 @@ function LogsArchiveTab({
                   finally { setBusy(null); }
                 }}
               >
-                {isBusy ? '…' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={UI_TOKENS.icon.inlineHint} /> بازگردانی همه</span>}
+                {isBusy ? '…' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.inlineHint} /> بازگردانی همه</span>}
               </Btn>
             </div>
 

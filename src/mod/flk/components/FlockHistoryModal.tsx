@@ -496,7 +496,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
         <div style={{ marginBottom: 12, marginTop: 4, background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px dashed var(--warn)', paddingBottom: 8 }}>
             <span style={{ fontWeight: 700, color: 'var(--warn)', fontSize: 'var(--fs-base)' }}>ثبت اصلاح موجودی</span>
-            <button type="button" onClick={() => { setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: 18, cursor: 'pointer', padding: 0, fontFamily: 'inherit' }}>✕</button>
+            <button type="button"onClick={() =>{ setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ background:'none', border:'none', color:'var(--muted)', fontSize: 18, cursor:'pointer', padding: 0, fontFamily:'inherit'}}></button>
           </div>
 
           {/* ردیف اول: مقدار + موجودی بعد از ثبت (دو ستونه) */}
@@ -566,7 +566,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               fontWeight: 700,
               cursor: (num === 0 || newCount < 0) ? 'not-allowed' : 'pointer',
               transition: 'all 0.2s'
-            }}>{(num === 0) ? 'مقدار را وارد کنید' : (newCount < 0 ? 'موجودی کافی نیست' : '✓ ثبت اصلاح')}</button>
+            }}>{(num === 0) ?'مقدار را وارد کنید': (newCount< 0 ?'موجودی کافی نیست':'ثبت اصلاح')}</button>
             <button type="button" onClick={() => { setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ height: 40, background: 'var(--card)', color: 'var(--muted)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, cursor: 'pointer' }}>{t('action_cancel')}</button>
           </div>
         </div>
@@ -577,7 +577,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {consumptionSummary.hasData && (
             <div>
-              <SectionHeader icon="stats" title="خلاصه ۳۰ روز اخیر" />
+              <SectionHeader icon="flock_summary_chart" title="خلاصه ۳۰ روز اخیر" />
               <div style={{ padding: '8px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={UI_TOKENS.icon.inlineHint} /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>

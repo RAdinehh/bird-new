@@ -74,7 +74,7 @@ export function LitterEditor({
                     cursor: 'pointer',
                   }}
                 >
-                  {selected ? '✓ ' : ''}{MATERIAL_LABELS[m]}
+                  {selected ?' ':''}{MATERIAL_LABELS[m]}
                 </button>
               );
             })}

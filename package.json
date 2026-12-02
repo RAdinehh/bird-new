@@ -20,7 +20,8 @@
     "verify": "npm run typecheck && npm run verify:guards && npm run build",
     "inspect": "node scripts/inspect.ts",
     "impact": "node scripts/impact.ts",
-    "xray": "node scripts/xray-module.ts"
+    "xray": "node scripts/xray-module.ts",
+    "audit:mod": "node scripts/audit-module.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",

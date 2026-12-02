@@ -92,7 +92,7 @@ export default function CandlingCard(props: CandlingCardProps) {
  fontFamily: 'inherit',
  }}
  >
- ✓ روز {fmt.day(c.stage)}
+  {t('unit_day')} {fmt.day(c.stage)}
  </button>
  <button
  type="button"
@@ -119,7 +119,7 @@ export default function CandlingCard(props: CandlingCardProps) {
  minWidth: 16,
  height: 36,
  }}
- >✕</button>
+ ></button>
  </div>
  ))}
  <button

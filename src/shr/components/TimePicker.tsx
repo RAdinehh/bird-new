@@ -225,7 +225,7 @@ export default function TimePicker({
           </div>
 
           <div style={{ display: 'flex', gap: 8, width: '100%', marginTop: 4 }}>
-            <Btn full variant="primary" onClick={confirm}>✓ تأیید</Btn>
+            <Btn full variant="primary" onClick={confirm}>{t('action_confirm')}</Btn>
           </div>
           <div style={{ display: 'flex', gap: 8, width: '100%' }}>
             <Btn onClick={setNow} style={{ flex: 1 }} icon={<AppIcon name="reminder" size="1em" aria-hidden="true" />}>اکنون</Btn>

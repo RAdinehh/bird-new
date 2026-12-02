@@ -185,7 +185,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
   const save = async () => {
 
-    // 🔒 جلوگیری قاطع از نام تکراری ماده اولیه
+    // جلوگیری قاطع از نام تکراری ماده اولیه
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = ingredients.find((x) => x.name.trim() === _trimmed);
@@ -269,7 +269,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
             marginTop: 4
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
         </button>
       )}
 
@@ -291,7 +291,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M12 2v20M5 8h14M5 16h14"/></svg>}
+          icon={<OptionIcon icon="grain_sheaf_gold" size={30} />}
           title="مواد اولیه ثبت نشده"
           desc="ذرت، سویا، کنجاله، مکمل‌ها را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن ماده</Btn>}

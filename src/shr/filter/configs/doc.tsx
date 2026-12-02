@@ -25,7 +25,7 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
           { value: 'flk', label: t('flock'), icon: 'flock' },
           { value: 'hal', label: t('hall'), icon: 'hall' },
           { value: 'ctc', label: 'مخاطب', icon: 'contact_user' },
-          { value: 'inc', label: 'جوجه‌کشی', icon: 'incubator' },
+          { value: 'inc', label: 'جوجه‌کشی', icon: 'hatch' },
           { value: 'whs', label: t('inventory'), icon: 'inventory' },
           { value: 'tra', label: t('trades'), icon: 'invoice' },
           { value: 'none', label: 'بدون اتصال', icon: 'unknown' },

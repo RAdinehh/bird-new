@@ -1,3 +1,4 @@
+import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 /**
  * HatchesPage — هچ، تفکیک، ساخت گله، فروش، validation
@@ -304,7 +305,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
       />
 
       {filtered.length === 0 ? (
-        <Empty icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><ellipse cx="12" cy="14" rx="7" ry="9"/></svg>}
+        <Empty icon={<OptionIcon icon="chick" size={30} />}
           title="هچی ثبت نشده" desc="نتیجه‌ی نهایی را ثبت کنید."
           action={<Btn variant="primary" onClick={() => openNew()}>+ ثبت هچ</Btn>} />
       ) : (

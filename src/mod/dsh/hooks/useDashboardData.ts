@@ -465,7 +465,7 @@ const [, _setTick] = useState(0);
       list.push({ icon: 'egg', label: 'تخم‌گذاری متوقف', count: stopped, tone: 'muted', route: '/flk' });
     }
     if (endingSoon > 0) {
-      list.push({ icon: 'alert_warning', label: 'پایان چرخه نزدیک', count: endingSoon, tone: 'danger', route: '/flk' });
+      list.push({ icon: 'alert_important', label: 'پایان چرخه نزدیک', count: endingSoon, tone: 'danger', route: '/flk' });
     }
     if (startingSoon > 0) {
       list.push({ icon: 'reminder', label: 'شروع تخم‌گذاری نزدیک', count: startingSoon, tone: 'warn', route: '/flk' });

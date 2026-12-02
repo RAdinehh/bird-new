@@ -9,7 +9,7 @@ import { t } from '../../../shr/domain/dictionary';
  * - گوشتی: Ross 308 Broiler Management Guide (Aviagen 2022)
  * - تخم‌گذار: Hy-Line Brown Commercial Management Guide
  *
- * ⚠️ همه اعداد در پنل تنظیمات قابل ویرایش هستند.
+ * همه اعداد در پنل تنظیمات قابل ویرایش هستند.
  */
 
 import { NEW_BREEDS } from './data-breeds';

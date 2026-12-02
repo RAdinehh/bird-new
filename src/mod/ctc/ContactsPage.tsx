@@ -84,19 +84,19 @@ export default function ContactsPage() {
       if (nameDup && phoneDup && nameDup.id === phoneDup.id) {
         const ok = await showConfirmAsync(
           `شخصی با همین نام و شماره تلفن قبلاً ثبت شده («${nameDup.name}»). باز هم اضافه شود؟`,
-          '⚠️ تکرار کامل',
+          'تکرار کامل',
         );
         if (!ok) return;
       } else if (nameDup) {
         const ok = await showConfirmAsync(
           `شخصی با نام «${nameDup.name}» قبلاً ثبت شده. باز هم اضافه شود؟`,
-          '⚠️ نام تکراری',
+          'نام تکراری',
         );
         if (!ok) return;
       } else if (phoneDup) {
         const ok = await showConfirmAsync(
           `شخصی با این شماره تلفن قبلاً ثبت شده («${phoneDup.name}»). باز هم اضافه شود؟`,
-          '⚠️ تلفن تکراری',
+          'تلفن تکراری',
         );
         if (!ok) return;
       }

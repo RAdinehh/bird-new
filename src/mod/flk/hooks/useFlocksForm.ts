@@ -113,7 +113,7 @@ export function useFlocksForm({ birds, halls, flocks, breedStd, add, update }: U
     // 🆕 تعداد اولیه > ۰
 
     // 🆕 breeder: male + female > initial (block) — موجود
-    // ⚠️ warning برای < initial در UI هست، اینجا بلاک نمی‌کنیم
+    // warning برای < initial در UI هست، اینجا بلاک نمی‌کنیم
 
     // 🆕 Backfill birdId/breedId from source invoice if empty
     let resolvedBirdId = form.birdId;

@@ -111,7 +111,7 @@ export function Sheet({
               transition: 'background var(--dur-fast) var(--ease-out)',
             }}
           >
-            ✕
+            
           </button>
         </div>
         <div style={{

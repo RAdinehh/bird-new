@@ -5,7 +5,7 @@ export const CHAPTER_GLOSSARY: GuideChapter = {
   id: 'glossary',
   group: 'standards',
   title: 'واژه‌نامه',
-  icon: 'book_guide',
+  icon: 'tag',
   subtitle: 'اصطلاحات تخصصی مرغداری',
   sections: [
     {

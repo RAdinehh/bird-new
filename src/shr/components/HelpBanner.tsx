@@ -115,7 +115,7 @@ export default function HelpBanner({
           e.currentTarget.style.boxShadow = 'none';
         }}
       >
-        ✕
+        
       </button>
 
       <div

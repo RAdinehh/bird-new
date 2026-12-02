@@ -39,7 +39,7 @@ export function FilterChip({ id: _id, label, value, onClear }: FilterChip) {
           fontSize: 12,
           fontWeight: 700,
         }}
-      >✕</button>
+      ></button>
     </div>
   );
 }
@@ -176,7 +176,7 @@ export function SavedViews({ module, currentParams, onLoad }: SVProps) {
               outline: 'none',
             }}
           />
-          <button type="button" onClick={save} style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--fs-xs)', fontWeight: 700 }}>✓</button>
+          <button type="button"onClick={save} style={{ background:'none', border:'none', color:'var(--accent)', cursor:'pointer', fontFamily:'inherit', fontSize:'var(--fs-xs)', fontWeight: 700 }}></button>
         </>
       ) : (
         currentParams && (

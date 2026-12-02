@@ -89,11 +89,11 @@ if (n.includes('کالیفرنیایی') || k.includes('california')) return 'br
   if (n.includes('بلدرچین مادر') || k.includes('breeder-quail')) return 'breed_quail_english_white';
     if (speciesKey === 'pigeon' || n.includes(t('pigeon'))) return 'pigeon';
   if (speciesKey === 'swan_goose') return 'swan_goose';
-  if (speciesKey === 'duck') return 'duck';
-  if (speciesKey === 'goose') return 'goose';
-  if (speciesKey === 'turkey') return 'turkey';
+  if (speciesKey === 'duck') return 'breed_duck';
+  if (speciesKey === 'goose') return 'breed_goose';
+  if (speciesKey === 'turkey') return 'breed_turkey';
   if (speciesKey === 'quail') return 'quail';
-  if (speciesKey === 'chicken') return 'chicken';
+  if (speciesKey === 'chicken') return 'breed_chicken';
   return 'breed';
 }
 
@@ -134,7 +134,7 @@ function getRelevantFields(stdData: any, purposes: string[]): Array<{ icon: stri
   const hasLayer = purposes.includes('layer') || purposes.includes('breeder');
   const hasBroiler = purposes.includes('broiler');
 
-  // 🥚 layer/breeder
+  // layer/breeder
   if (hasLayer) {
     if (stdData.biology?.cullDay) {
       fields.push({ icon: 'cal_all', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });
@@ -150,7 +150,7 @@ function getRelevantFields(stdData: any, purposes: string[]): Array<{ icon: stri
     }
   }
 
-  // 🍗 broiler
+  // broiler
   if (hasBroiler) {
     if (stdData.biology?.cullDay && !hasLayer) {
       fields.push({ icon: 'cal_all', label: 'چرخه', value: `${getGlobalFormat().count(stdData.biology.cullDay)} روز` });

@@ -157,7 +157,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       footer={
         <BtnRow>
           <Btn variant="primary" onClick={handleSave} disabled={mismatch || isIncomplete}>
-            ✓ ثبت تفکیک
+             ثبت تفکیک
           </Btn>
           <Btn onClick={onClose}>انصراف</Btn>
         </BtnRow>
@@ -173,7 +173,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           <span style={{ fontWeight: 700 }}>{flock.name}</span>
-          <HelpIcon text={HELP.flk.sexing} />
+          <OptionIcon icon="rooster_red" size={16} /><OptionIcon icon="hen_nesting_box" size={16} /><HelpIcon text={HELP.flk.sexing} />
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
           تعداد زنده: <b style={{ color: 'var(--text)' }}>{fmt.count(currentCount)}</b> {t('bird')}
@@ -222,8 +222,8 @@ export default function SexingModal({ open, onClose, flock }: Props) {
             {isIncomplete
               ? `— / ${fmt.count(currentCount)}`
               : mismatch
-                ? `✗ ${fmt.count(totalInput)} / ${fmt.count(currentCount)}`
-                : `✓ ${fmt.count(totalInput)} = ${fmt.count(currentCount)}`}
+                ?`${fmt.count(totalInput)} / ${fmt.count(currentCount)}`
+                :`${fmt.count(totalInput)} = ${fmt.count(currentCount)}`}
           </div>
         </Field>
       </Grid2>

@@ -150,7 +150,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
   const save = async () => {
 
-    // 🔒 جلوگیری قاطع از نام تکراری نیاز
+    // جلوگیری قاطع از نام تکراری نیاز
     if (!form.id) {
       const _trimmed = form.name.trim();
       const _dup = requirements.find((x) => x.name.trim() === _trimmed);
@@ -253,7 +253,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
       {list.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M9 11H3v10h18V11h-6M12 2v10M9 5l3-3 3 3"/></svg>}
+          icon={<OptionIcon icon="stats" size={30} />}
           title="نیازی ثبت نشده"
           desc="نیازهای غذایی هر مرحله از پرورش را تعریف کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن نیاز</Btn>}
@@ -361,7 +361,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
         {presetAvailable ? (
           <Btn size="sm" full onClick={applyPreset}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="info" size={UI_TOKENS.icon.inlineHint} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
           </Btn>
         ) : null}
 

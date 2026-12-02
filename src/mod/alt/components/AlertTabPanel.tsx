@@ -125,28 +125,23 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
       />
 
       <div style={{ display: 'flex', gap: 6 }}>
-        <Btn full onClick={handleRefresh}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cycle" size={UI_TOKENS.icon.inlineHint} /> بررسی مجدد</span></Btn>
+        <Btn full onClick={handleRefresh}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.inlineHint} /> بررسی مجدد</span></Btn>
         {tab === 'history' && alerts.length > 0 && (
           <Btn variant="danger" onClick={async () => {
             const ok = await showConfirmAsync('پاک‌سازی همه‌ی تاریخچه', 'تمام هشدارهای بسته‌شده حذف می‌شوند.\nاین عمل قابل بازگشت نیست.', { danger: true, confirmText: 'همه را پاک کن' });
             if (!ok) return;
             clearAll();
             toastMsg.info('تاریخچه پاک شد');
-          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="waste" size={UI_TOKENS.icon.inlineHint} /> پاک‌سازی</span></Btn>
+          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="manure" size={UI_TOKENS.icon.inlineHint} /> پاک‌سازی</span></Btn>
         )}
       </div>
 
       {list.length === 0 ? (
         <Empty
           icon={tab === 'active' ? (
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+            <OptionIcon icon="bell_notify" size={30} />
           ) : (
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 6v6l4 2" />
-            </svg>
+            <OptionIcon icon="bell_notify" size={30} />
           )}
           title={tab === 'active' ? 'هیچ هشدار فعالی نیست' : 'تاریخچه خالی است'}
           desc={tab === 'active' ? 'همه‌چیز مرتب است. سیستم به‌طور خودکار بررسی می‌کند.' : 'هشدارهای بسته‌شده اینجا نمایش داده می‌شوند.'}

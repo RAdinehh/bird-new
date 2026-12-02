@@ -187,7 +187,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', width: '100%' }}>
           {err && (
             <div style={{ marginBottom: 'var(--sp-1)', padding: '10px 12px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, direction: 'rtl' }}>
-              <span aria-hidden="true">⚠</span> <span>{err}</span>
+              <span aria-hidden="true"></span> <span>{err}</span>
             </div>
           )}
           <BtnRow>
@@ -199,14 +199,14 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
     >
       {/* ====== اطلاعات پایه ====== */}
 
-      <SectionTitle first><span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>🧾</span> اطلاعات پایه</SectionTitle>
+      <SectionTitle first><span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>اطلاعات پایه</SectionTitle>
 
       
       <Grid2>
-        <Field label={form.relatedSettlementId ? '🔒 تاریخ فاکتور' : 'تاریخ فاکتور'} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} error={showError('date')} onTouch={() => markTouched('date')}>
+        <Field label={form.relatedSettlementId ?'تاریخ فاکتور':'تاریخ فاکتور'} hint={form.relatedSettlementId ?'از تسویه — برای تغییر، تسویه را ویرایش کنید': undefined} error={showError('date')} onTouch={() =>markTouched('date')}>
           <DatePicker value={form.date} onChange={v => setForm(f => ({ ...f, date: v}))} disabled={!!form.relatedSettlementId} autoToday />
         </Field>
-        <Field label={form.relatedSettlementId ? '🔒 دسته' : t('label_category')} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} required error={showError('category')} onTouch={() => markTouched('category')}>
+        <Field label={form.relatedSettlementId ?t('label_category'): t('label_category')} hint={form.relatedSettlementId ?'از تسویه — برای تغییر، تسویه را ویرایش کنید': undefined} required error={showError('category')} onTouch={() =>markTouched('category')}>
           <SmartSelect
             value={form.category}
             disabled={!!form.relatedSettlementId}
@@ -215,7 +215,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             options={(isPurchase ? CATEGORIES.purchase : CATEGORIES.sale).map(([v, l]: [string, string]) => ({
               value: v,
               label: l,
-              icon: (isPurchase && v === 'egg') ? resolveCategoryIconKey('invoice', 'fertile_egg') : (CAT_ICON_MAP[v] ? resolveCategoryIconKey('invoice', v) : '📋'),
+              icon: (isPurchase && v ==='egg') ? resolveCategoryIconKey('invoice','fertile_egg') : (CAT_ICON_MAP[v] ? resolveCategoryIconKey('invoice', v) :''),
             }))}
             onChange={newCat => {
               if (newCat === form.category) return;
@@ -252,9 +252,9 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
           return (
             <Field 
               label={isPurchase 
-                ? (isPartyLocked ? '🔒 فروشنده' : t('seller')) 
-                : (isPartyLocked ? '🔒 مشتری' : 'مشتری')} 
-              hint={isPartyLocked ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} 
+                ? (isPartyLocked ?t('seller'): t('seller')) 
+                : (isPartyLocked ?'مشتری':'مشتری')} 
+              hint={isPartyLocked ?'از تسویه — برای تغییر، تسویه را ویرایش کنید': undefined} 
               required error={showError('partyId')} onTouch={() => markTouched('partyId')}
             >
               <SmartSelect
@@ -273,7 +273,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       
       {/* قرارداد مرتبط — فقط وقتی قرارداد باز مرتبط وجود دارد */}
       {(() => {
-        const expectedType = isPurchase ? 'monthly_purchase' : 'sale';
+        const expectedType = isPurchase ? 'purchase' : 'sale';
         const relevantDeals = (props.deals || []).filter((d: any) => {
           if (form.relatedDealId && d.id === form.relatedDealId) return true;
           const dType = d.type || 'sale';
@@ -304,7 +304,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       })()}
 
       {form.isPreorder && (
-        <Field label={form.relatedSettlementId ? '🔒 تاریخ تحویل' : 'تاریخ تحویل'} hint={form.relatedSettlementId ? '🔒 از تسویه — برای تغییر، تسویه را ویرایش کنید' : undefined} required error={showError('deliveryDate')} onTouch={() => markTouched('deliveryDate')}>
+        <Field label={form.relatedSettlementId ?'تاریخ تحویل':'تاریخ تحویل'} hint={form.relatedSettlementId ?'از تسویه — برای تغییر، تسویه را ویرایش کنید': undefined} required error={showError('deliveryDate')} onTouch={() =>markTouched('deliveryDate')}>
           <DatePicker value={form.deliveryDate} onChange={v => setForm(f => ({ ...f, deliveryDate: v}))} disabled={!!form.relatedSettlementId} autoToday />
         </Field>
       )}
@@ -321,7 +321,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       }}>
       {/* ====== اقلام ====== */}
       <SectionTitle>
-        <span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📦</span> اقلام {total > 0 && `— جمع: ${fmt.money(total, { withUnit: false })} تومان`}
+        <span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>اقلام {total >0 &&`— جمع: ${fmt.money(total, { withUnit: false })} تومان`}
       </SectionTitle>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 'var(--sp-1)', marginBottom: 'var(--sp-2)', paddingRight: 4, lineHeight: 1.4 }}>کالا یا خدمت اضافه کنید</div>
       
@@ -390,7 +390,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                     }}
                     title="حذف قلم"
                   >
-                    ✕
+                    
                   </button>
                 </div>
               </div>
@@ -837,7 +837,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       
 
       {/* ====== یادداشت ====== */}
-      <SectionTitle><span style={{ fontSize: 'var(--fs-sm)', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}>📝</span> {t('label_notes')}</SectionTitle>
+      <SectionTitle><span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
       
       <Textarea placeholder={t('label_description')} rows={3} minRows={3} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value}))} />
     </Modal>

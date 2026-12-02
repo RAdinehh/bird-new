@@ -99,7 +99,7 @@ export default function ProductionFormModal(props: Props) {
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0) && (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7, textAlign: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="report" size={UI_TOKENS.icon.inlineHint} /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
           </div>
         )}
 
@@ -156,7 +156,7 @@ export default function ProductionFormModal(props: Props) {
             ) : null}
             {int(form.dirtyCount) > 0 ? (
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)' }}>
-                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="trash" size={UI_TOKENS.icon.inlineHint} /> کثیف:</span>
+                <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="broken" size={UI_TOKENS.icon.inlineHint} /> کثیف:</span>
                 <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.count(int(form.dirtyCount))}</span>
               </div>
             ) : null}
@@ -175,10 +175,10 @@ export default function ProductionFormModal(props: Props) {
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0 || (int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount)) > 0) && (
           <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7 }}>
-            {int(form.eatingCount) > 0 && <div>✓ {fmt.count(int(form.eatingCount))} تخم مرغ خوراکی → انبار</div>}
-            {int(form.fertileCount) > 0 && <div>✓ {fmt.count(int(form.fertileCount))} تخم نطفه‌دار → انبار</div>}
+            {int(form.eatingCount) >0 &&<div>{fmt.count(int(form.eatingCount))} تخم مرغ خوراکی → انبار</div>}
+            {int(form.fertileCount) >0 &&<div>{fmt.count(int(form.fertileCount))} تخم نطفه‌دار → انبار</div>}
             {(int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount)) > 0 && (
-              <div>✓ {fmt.count(int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount))} تخم مصرفی → انبار مصرفی</div>
+              <div>{fmt.count(int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount))} تخم مصرفی → انبار مصرفی</div>
             )}
           </div>
         )}

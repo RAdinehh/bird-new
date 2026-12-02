@@ -1,7 +1,7 @@
 import { t } from '../domain/dictionary';
 /** constants/herbal.ts — استاندارد طب سنتی دامپزشکی پرندگان */
 
-// 📦 نوع دوا — لیبل: اصطلاح اصیل | HelpIcon: ترجمه + توضیح
+// نوع دوا — لیبل: اصطلاح اصیل | HelpIcon: ترجمه + توضیح
 export const FORM_LABEL: Record<string, string> = {
   giyah_salem: 'گیاه سالم (خام)',
   aragh: 'عرق',
@@ -24,7 +24,7 @@ export const FORM_DESC: Record<string, string> = {
   other: '**سایر:** اگر شکل دارو در لیست نیست، نام آن را در فیلد زیر بنویسید.',
 };
 
-// 🎬 نحوه مصرف — لیبل: اصطلاح اصیل | HelpIcon: ترجمه + توضیح
+// نحوه مصرف — لیبل: اصطلاح اصیل | HelpIcon: ترجمه + توضیح
 export const USE_METHOD_LABEL: Record<string, string> = {
   tanavol: 'تناول',
   bal: 'بلع',

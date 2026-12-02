@@ -233,7 +233,7 @@ export default function GroupsPage({ open, onClose }: Props) {
   const handleArchive = async (g: FlockGroup) => {
     const childCount = groups.filter(c => c.parentGroupId === g.id).length;
     const msg = childCount > 0
-      ? 'گروه «' + g.name + '» ' + getGlobalFormat().count(childCount) + ' زیرگروه دارد. آرشیو شود؟'
+      ? 'گروه «' + g.name + '» ' + getGlobalFormat().count(childCount) + ' زیر گروه دارد. آرشیو شود؟'
       : 'گروه «' + g.name + '» آرشیو شود؟';
     const okA = await showConfirmAsync('آرشیو گروه', msg, {});
     if (!okA) return;
@@ -245,7 +245,7 @@ export default function GroupsPage({ open, onClose }: Props) {
   const handleDelete = async (g: FlockGroup) => {
     const childCount = groups.filter(c => c.parentGroupId === g.id).length;
     const msg = childCount > 0
-      ? 'گروه «' + g.name + '» ' + getGlobalFormat().count(childCount) + ' زیرگروه دارد. با حذف، زیرگروه‌ها یتیم می‌شن. ادامه؟'
+      ? 'گروه «' + g.name + '» ' + getGlobalFormat().count(childCount) + ' زیر گروه دارد. با حذف، زیر گروه‌ها یتیم می‌شن. ادامه؟'
       : 'گروه «' + g.name + '» حذف شود؟';
     const ok = await showConfirmAsync('حذف گروه', msg, { danger: true });
     if (!ok) return;

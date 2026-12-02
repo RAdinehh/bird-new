@@ -1,4 +1,4 @@
-/** StatBox — نمایش آمار کوچک و inline (مثلاً: 🧬 تعداد نژاد: ۵) */
+/** StatBox — نمایش آمار کوچک و inline (مثلاً: تعداد نژاد: ۵) */
 import { OptionIcon } from '../OptionIcon';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 export function StatBox({ icon, value, label, tone = 'default' }: { icon?: string; value: string; label: string; tone?: 'default' | 'accent' | 'warn' | 'danger' | 'info' | 'purple' }) {

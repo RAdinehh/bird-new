@@ -89,16 +89,16 @@ export default function SettlementDetailModal({
         </div>
       </div>
 
-      {/* 📋 اطلاعات */}
-      <SectionTitle>📋 اطلاعات</SectionTitle>
+      {/*  اطلاعات */}
+      <SectionTitle>اطلاعات</SectionTitle>
       <Row l="شماره قرارداد" v={deal.dealNumber || '—'} />
       <Row l="نوع معامله" v={DEAL_LABEL[deal.type] || deal.type} />
       <Row l="طرف حساب" v={party?.name || '—'} />
       <Row l={t('label_date_from')} v={fmt.date(settlement.periodStart)} />
       <Row l={t('label_date_to')} v={fmt.date(settlement.periodEnd)} />
 
-      {/* 📦 فروش‌های دوره */}
-      <SectionTitle>📦 فروش‌های دوره ({fmt.count(salesSnapshot.length)})</SectionTitle>
+      {/*  فروش‌های دوره */}
+      <SectionTitle>فروش‌های دوره ({fmt.count(salesSnapshot.length)})</SectionTitle>
       {salesSnapshot.length === 0 ? (
         <div style={{ padding: 'var(--sp-4)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
           فروشی در این دوره ثبت نشده است
@@ -119,8 +119,8 @@ export default function SettlementDetailModal({
         })
       )}
 
-      {/* 💰 خلاصه مالی */}
-      <SectionTitle>💰 خلاصه مالی</SectionTitle>
+      {/*  خلاصه مالی */}
+      <SectionTitle>خلاصه مالی</SectionTitle>
       <Row l="فروش کل" v={`${fmt.money(settlement.grossSales || 0)}`} />
       <Row l="کمیسیون" v={`${fmt.money(settlement.commission || 0)}`} />
       <Row l="خالص قابل پرداخت" v={`${fmt.money(settlement.netPayable || 0)}`} />

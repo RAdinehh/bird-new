@@ -57,7 +57,7 @@ const STORE_OPTIONS = [
   { value: 'flk', label: 'گله‌ها', icon: 'flock' },
   { value: 'tra', label: t('trades'), icon: 'invoice' },
   { value: 'whs', label: t('inventory'), icon: 'inventory' },
-  { value: 'inc', label: 'جوجه‌کشی', icon: 'incubator' },
+  { value: 'inc', label: 'جوجه‌کشی', icon: 'hatch' },
 ];
 
 export function getArcArchiveConfig(ctx: {

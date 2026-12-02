@@ -31,7 +31,7 @@ const ALL_STORES = Object.values(ARCHIVE_STORES);
 export const ARCHIVE_AFTER_MONTHS = 6;
 
 /**
- * آستانهٔ دوگانه — مبنا: اندازه‌گیری لایه ۰ (StorageBenchTab)
+ * آستانهٔ دوگانه — مبنا: اندازه‌گیری لایه ۰
  *   0.125 ms/لاگ → ۱۰۰ms ≈ ۸۰۰ لاگ؛ ۶ ماه ≈ ۱۸۳ لاگ ≈ ۲۳ms
  * الگو: Elastic ILM / S3 Lifecycle / Azure Blob → هرکدام اول رسید (OR)
  * trimTo: هیسترزیس — بعد از آرشیو تا ۶۰۰ پایین بیا تا هر روز آرشیو نشود

@@ -55,7 +55,7 @@ export default function NotificationsTab() {
 
       {/* ═══ ۲. ساعات سکوت ═══ */}
       <SettingsGroup
-        icon="clock"
+        icon="moon_night"
         title="ساعات سکوت"
         subtitle={qh.enabled ? `${qh.from} تا ${qh.to}` : t('status_inactive')}
         tone="purple"

@@ -141,15 +141,15 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
       )}
       {entered === rem && rem > 0 && (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginBottom: 8 }}>
-          ✓ این پرداخت کل مانده را تسویه می‌کند
+           این پرداخت کل مانده را تسویه می‌کند
         </div>
       )}
 
       <Field label="روش">
         <Select value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
-          <option value="cash">💵 نقدی</option>
-          <option value="card">💳 کارت</option>
-          <option value="check">📝 چک</option>
+          <option value="cash">{t('pay_cash')}</option>
+          <option value="card">کارت</option>
+          <option value="check">{t('pay_check')}</option>
         </Select>
       </Field>
 

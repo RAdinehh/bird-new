@@ -1,6 +1,6 @@
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
- * SexingWidget.tsx — کارت «🕐 زمان تفکیک» در Dashboard
+ * SexingWidget.tsx — کارت «زمان تفکیک» در Dashboard
  * فاز ۷.۱ — نمای گله‌های breeder unsplit که به sexingAge رسیده‌اند
  */
 import { useFormat } from '../../shr/units/useFormat';

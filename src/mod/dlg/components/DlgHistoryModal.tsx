@@ -322,7 +322,7 @@ export default function DlgHistoryModal({ open, onClose, log }: Props) {
           {visibleData.items.map(group => (
             <div key={group.label + group.time} style={{ marginBottom: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="calendar" size={UI_TOKENS.icon.sectionHeader} /> {fmt.code(group.label)}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} /> {fmt.code(group.label)}</span>
                 {group.time && <span style={{ fontFamily: 'monospace' }}>{fmt.code(group.time)}</span>}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

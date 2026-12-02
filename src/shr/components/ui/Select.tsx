@@ -8,6 +8,8 @@ import { t } from '../../domain/dictionary';
  */
 import React, { useMemo, useState } from "react";
 import SelectSheetShell, { SheetGroup, SheetItem } from "../SelectSheetShell";
+import { OptionIcon } from "../OptionIcon";
+import { resolveTermIcon } from "../../icons/semanticConcepts";
 import { Input } from "./Input";
 import { getGlobalFormat } from "../../units/useFormat";
 
@@ -29,6 +31,21 @@ function extractText(node: React.ReactNode): string {
   return "";
 }
 
+function isEmojiText(str: string): boolean {
+  return /[\p{Emoji_Presentation}\p{Extended_Pictographic}]/u.test(str);
+}
+
+function renderParsedIcon(rawIcon: unknown): React.ReactNode {
+  if (!rawIcon) return undefined;
+  if (typeof rawIcon === "string") {
+    const trimmed = rawIcon.trim();
+    if (!trimmed) return undefined;
+    if (isEmojiText(trimmed)) return trimmed;
+    return <OptionIcon icon={trimmed} size={16} />;
+  }
+  return rawIcon as React.ReactNode;
+}
+
 function parseOptions(children: React.ReactNode, group?: string, out: ParsedOption[] = []): ParsedOption[] {
   React.Children.forEach(children, (child) => {
     if (!React.isValidElement(child)) return;
@@ -40,7 +57,11 @@ function parseOptions(children: React.ReactNode, group?: string, out: ParsedOpti
     } else if (child.type === "option") {
       const label = extractText(props?.children).trim();
       const val = props?.value !== undefined ? String(props.value) : label;
-      const icon = (props as any)["data-icon"] ?? (props as any)?.icon;
+      const explicitIcon = (props as any)["data-icon"] ?? (props as any)?.icon;
+      const isNeutralEmpty = val === "" || /^—.*—$/.test(label) || GENERIC_EMPTY_LABELS.has(label);
+      const icon = explicitIcon !== undefined
+        ? renderParsedIcon(explicitIcon)
+        : (!isNeutralEmpty && label ? <OptionIcon icon={resolveTermIcon(label) || label} size={16} strict /> : undefined);
       out.push({ value: val, label: label || val, icon, disabled: !!props?.disabled, group });
     }
   });
@@ -214,6 +235,7 @@ export function Select({
               {grouped[gKey].map((o, idx) => (
                 <SheetItem
                   key={`${o.value}-${idx}`}
+                  icon={o.icon}
                   title={o.label}
                   selected={currentVal === o.value}
                   disabled={o.disabled}

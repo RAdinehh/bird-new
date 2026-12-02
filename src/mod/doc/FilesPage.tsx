@@ -77,7 +77,7 @@ export default function FilesPage() {
         id="doc-files-guide"
         icon="folder"
         title="راهنمای اسناد و فایل‌ها"
-        description="رسیدها، برگه‌های آزمایش، مجوزها و فایل‌های مرتبط با گله‌ها، معاملات و انبار را دسته‌بندی، پیش‌نمایش و مدیریت کنید."
+        description="رسیدها، برگه‌های آزمایش، مجوزها و فایل‌های مرتبط با گله‌ها، معاملات و انبار را دسته بندی، پیش‌نمایش و مدیریت کنید."
         tone="info"
       />
       {/* آمار */}
@@ -157,20 +157,14 @@ export default function FilesPage() {
         </div>
       ) : files.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6" />
-          </svg>}
+          icon={<OptionIcon icon="export_report" size={30} />}
           title="هنوز فایلی اضافه نکرده‌اید"
           desc="می‌توانید تصویر، PDF، فاکتور، رسید، صدا یا هر سند دیگری را اضافه کنید."
           action={<Btn variant="primary" onClick={() => setUploadOpen(true)}>+ افزودن فایل</Btn>}
         />
       ) : filtered.length === 0 ? (
         <Empty
-          icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>}
+          icon={<OptionIcon icon="export_report" size={30} />}
           title="نتیجه‌ای یافت نشد"
           desc="عبارت دیگری امتحان کنید یا فیلتر را بردارید."
         />

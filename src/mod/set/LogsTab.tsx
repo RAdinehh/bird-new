@@ -166,9 +166,7 @@ export default function LogsTab() {
         <>
           {auditLogs.length === 0 ? (
             <Empty
-              icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                <path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>}
+              icon={<OptionIcon icon="daily_log" size={30} />}
               title="هیچ فعالیتی ثبت نشده"
               desc="هر افزودن، ویرایش یا حذف در اینجا نمایش داده می‌شود."
             />
@@ -235,9 +233,7 @@ export default function LogsTab() {
         <>
           {logs.length === 0 ? (
             <Empty
-              icon={<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>}
+              icon={<OptionIcon icon="daily_log" size={30} />}
               title="هیچ خطایی ثبت نشده"
               desc="تا این لحظه، نرم‌افزار بدون خطا کار کرده است."
             />

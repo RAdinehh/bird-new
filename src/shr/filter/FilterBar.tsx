@@ -8,14 +8,12 @@ import { getGlobalFormat } from '../units/useFormat';
 
 import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { Sheet, Input, Btn } from '../components/ui';
-import {
-  IconFilter, IconSort, IconX, IconArrowUp, IconArrowDown, IconCheck,
-} from '../icons';
+import { AppIcon, IconFilter, IconSort, IconX, IconArrowUp, IconArrowDown, IconCheck, IconCalendar, IconUser, IconTag, IconDollar, IconActivity } from '../icons';
 import type { FilterDef, SortDef, FilterState, SortState } from './types';
 import { summarizeChip, isEmptyVal } from './filterHelpers';
 import { FilterGroupBody } from './FilterGroupBody';
 import { toFa } from '../utils/fa';
-import { AppIcon } from '../icons/AppIcons';
+import { resolveTermIcon } from '../icons/semanticConcepts';
 
 interface Props<T> {
   filterDefs: FilterDef<T>[];
@@ -59,8 +57,8 @@ export function FilterBar<T>({
   const [openGroup, setOpenGroup] = useState(false);
 
   const getGroupLabel = (val: string): string => {
-    if (val === 'none') return 'گروه';
-    if (groupDefs) return groupDefs.find(g => g.key === val)?.label || 'گروه';
+    if (val === 'none') return t('label_group_by');
+    if (groupDefs) return groupDefs.find(g => g.key === val)?.label || t('label_group_by');
     const fallback: Record<string, string> = {
       partyId: 'طرف حساب',
       date: t('label_date'),
@@ -179,8 +177,7 @@ export function FilterBar<T>({
         
         {setGroupBy && (
           <button type="button" onClick={() => setOpenGroup(true)}
-            aria-label="گروه‌بندی" style={topBtn(groupBy !== 'none')}>
-            <AppIcon name="folder" size="1em" aria-hidden="true" />
+            aria-label={t('label_group_by')} style={topBtn(groupBy !== 'none')}>
             <span>{getGroupLabel(groupBy)}</span>
           </button>
         )}
@@ -323,7 +320,7 @@ export function FilterBar<T>({
                   width: 14, height: 14,
                   background: 'var(--accent)', color: 'var(--avatar-text)',
                   borderRadius: '50%', fontSize: 9, fontWeight: 800,
-                }}>✕</span>
+                }}></span>
               </button>
             ))}
           </div>
@@ -402,11 +399,11 @@ export function FilterBar<T>({
 
       {/* ═══ Sheet گروه‌بندی ═══ */}
       {setGroupBy && (
-        <Sheet open={openGroup} onClose={() => setOpenGroup(false)} title="گروه‌بندی">
+        <Sheet open={openGroup} onClose={() => setOpenGroup(false)} title={t('label_group_by')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {[
-              { val: 'none', label: 'بدون گروه‌بندی' },
-              ...(groupDefs 
+              { val: 'none', label: 'بدون گروه بندی' },
+              ...(groupDefs
                 ? groupDefs.map(g => ({ val: g.key, label: g.label }))
                 : [
                     { val: 'partyId', label: 'طرف حساب' },
@@ -414,23 +411,49 @@ export function FilterBar<T>({
                     { val: 'category', label: 'دسته کالا' },
                     { val: 'workflow', label: 'وضعیت پرداخت' }
                   ])
-            ].map(opt => (
-              <button key={opt.val} type="button" 
-                onClick={() => { setGroupBy(opt.val); setOpenGroup(false); }}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 'var(--sp-2)',
-                  width: '100%', padding: '6px 8px', minHeight: 36,
-                  background: groupBy === opt.val ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
-                  border: '1px solid ' + (groupBy === opt.val ? 'var(--accent-border)' : 'var(--border)'),
-                  borderRadius: 'var(--r-lg)', color: 'var(--text)', fontFamily: 'inherit', cursor: 'pointer',
-                  textAlign: 'right', transition: 'all var(--dur-fast) var(--ease-out)',
-                }}>
-                <div style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700, color: groupBy === opt.val ? 'var(--accent)' : 'var(--text)' }}>
-                  {opt.label}
-                </div>
-                {groupBy === opt.val && <IconCheck size={16} color="var(--accent)" />}
-              </button>
-            ))}
+            ].map(opt => {
+              const isSel = groupBy === opt.val;
+              const lbl = String(opt.label || '');
+              const lineIcon =
+                opt.val === 'none' || /بدون گروه‌بندی/i.test(lbl)
+                  ? <IconSort size={18} />
+                  : /تاریخ|سرسید|روز|ماه|زمان|بازه/i.test(lbl)
+                    ? <IconCalendar size={18} />
+                    : /طرف|مشتری|فروشنده|کاربر|مالک|مخاطب/i.test(lbl)
+                      ? <IconUser size={18} />
+                      : /دسته|نوع|گروه|برچسب|گونه/i.test(lbl)
+                        ? <IconTag size={18} />
+                        : /مبلغ|قیمت|پرداخت|مالی|حساب|وضعیت/i.test(lbl)
+                          ? <IconDollar size={18} />
+                          : <IconActivity size={18} />;
+
+              return (
+                <button key={opt.val} type="button"
+                  onClick={() => { setGroupBy(opt.val); setOpenGroup(false); }}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 10,
+                    width: '100%', padding: '6px 10px', minHeight: 48,
+                    background: isSel ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+                    border: '1px solid ' + (isSel ? 'var(--accent-border)' : 'var(--border)'),
+                    borderRadius: 'var(--r-md)', color: 'var(--text)', fontFamily: 'inherit', cursor: 'pointer',
+                    textAlign: 'right', transition: 'all var(--dur-fast) var(--ease-out)',
+                  }}>
+                  <span style={{
+                    width: 38, height: 38, borderRadius: 'var(--r-sm)',
+                    background: isSel ? 'var(--accent)' : 'var(--input-bg)',
+                    color: isSel ? 'var(--avatar-text)' : 'var(--muted)',
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    flexShrink: 0,
+                  }}>
+                    {lineIcon}
+                  </span>
+                  <div style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700, color: isSel ? 'var(--accent)' : 'var(--text)' }}>
+                    {opt.label}
+                  </div>
+                  {isSel && <IconCheck size={16} color="var(--accent)" />}
+                </button>
+              );
+            })}
           </div>
         </Sheet>
       )}
