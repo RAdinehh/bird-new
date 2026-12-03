@@ -304,4 +304,32 @@ describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-R
       `[LAW-EXTRACTION-PROTOCOL] Stage 1 (Exhaustive AST Extraction) requires real TypeScript AST traversal rather than bounded multi-line regex:\n  ${violations.join('\n  ')}`
     ).toEqual([]);
   });
+
+  it('[LAW-TERMUX-CAP] Termux Output Line Ceiling: enforces a <= 1900 line output cap in helper scripts so terminal copy never breaks', () => {
+    const violations: string[] = [];
+    const repoRoot = process.cwd();
+    const candidateScripts = [
+      'scripts/extract-ui-ast.mjs',
+      'ai_loop.py',
+      'build_ai_context.py',
+      'inspect_rules_1900.py',
+    ];
+
+    for (const rel of candidateScripts) {
+      const full = path.join(repoRoot, rel);
+      if (!fs.existsSync(full)) continue;
+      const txt = fs.readFileSync(full, 'utf8');
+      const match = txt.match(/MAX_(?:OUTPUT_)?LINES\s*=\s*(\d+)/);
+      if (!match) {
+        violations.push(`${rel}: missing MAX_LINES / MAX_OUTPUT_LINES ceiling (must be <= 1900)`);
+      } else if (Number(match[1]) > 1900) {
+        violations.push(`${rel}: line cap is ${match[1]} (> 1900 Termux copy limit)`);
+      }
+    }
+
+    expect(
+      violations,
+      `[LAW-TERMUX-CAP] Scripts must enforce a line cap <= 1900:\n  ${violations.join('\n  ')}`
+    ).toEqual([]);
+  });
 });
