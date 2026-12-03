@@ -159,3 +159,18 @@ describe('createContactSchema (L11)', () => {
     expect(schema.safeParse(minimal).success).toBe(true);
   });
 });
+
+import { SUPPLIER_TYPES, SALARY_TYPES } from '../mod/ctc/store';
+
+describe('SUPPLIER_TYPES and SALARY_TYPES metadata', () => {
+  it('exposes non-empty option pairs for supplier and worker roles', () => {
+    expect(SUPPLIER_TYPES.length).toBeGreaterThan(0);
+    expect(SALARY_TYPES.length).toBeGreaterThan(0);
+    for (const [k, label] of [...SUPPLIER_TYPES, ...SALARY_TYPES]) {
+      expect(typeof k).toBe('string');
+      expect(k.length).toBeGreaterThan(0);
+      expect(typeof label).toBe('string');
+      expect(label.length).toBeGreaterThan(0);
+    }
+  });
+});

@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { Btn, BtnRow, DigitField, Field, Grid2, Input, Modal, PhoneField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
-import { ROLE_LABEL, CUSTOMER_TYPES, BANKS_BY_GROUP, BANKS, isBankCode, findBankByShabaCode, findBankByCardBin, type Role, type Gender, type BankAccount , useCtc} from '../store';
+import { ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, BANKS_BY_GROUP, BANKS, isBankCode, findBankByShabaCode, findBankByCardBin, type Role, type Gender, type BankAccount , useCtc} from '../store';
 import { toEn , toFa} from '../../../shr/utils/fa';
 import { cardValidation, shabaValidation, accountValidation } from '../validators';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
@@ -88,9 +88,82 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
               </div>
             </Field>
           )}
+          {form.roles.includes('supplier') && (
+            <Field label="نوع تأمین‌کننده" hint="می‌تواند چند مورد باشد">
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {SUPPLIER_TYPES.map(([v, l]) => {
+                  const active = (form.supplierTypes || []).includes(v);
+                  return (
+                    <button key={v} type="button"
+                      onClick={() => {
+                        setForm(f => ({
+                          ...f,
+                          supplierTypes: active
+                            ? (f.supplierTypes || []).filter(x => x !== v)
+                            : [...(f.supplierTypes || []), v]
+                        }));
+                      }}
+                      style={{
+                        padding: '6px 12px', fontSize: 'var(--fs-sm)',
+                        background: active ? 'var(--accent-soft)' : 'var(--btn-bg)',
+                        border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
+                        borderRadius: 'var(--r-sm)',
+                        color: active ? 'var(--accent)' : 'var(--muted)',
+                        fontWeight: active ? 600 : 500,
+                        cursor: 'pointer', fontFamily: 'inherit'
+                      }}>
+                      {l}</button>
+                  );
+                })}
+              </div>
+            </Field>
+          )}
+          {form.roles.includes('worker') && (
+            <>
+              <Grid2>
+                <Field label="سمت / عنوان شغلی">
+                  <Input placeholder="سمت" value={form.position || ''} onChange={e => setForm({ ...form, position: e.target.value })} />
+                </Field>
+                <Field label="تاریخ شروع همکاری">
+                  <Input placeholder="مثلاً ۱۴۰۴/۰۱/۰۱" value={form.startDate || ''} onChange={e => setForm({ ...form, startDate: e.target.value })} />
+                </Field>
+              </Grid2>
+              <Grid2>
+                <Field label="نوع حقوق">
+                  <SmartSelect
+                    value={form.salaryType || 'monthly'}
+                    onChange={v => setForm({ ...form, salaryType: v })}
+                    options={SALARY_TYPES.map(([value, label]) => ({ value, label }))}
+                  />
+                </Field>
+                <Field label="مبلغ حقوق / دستمزد">
+                  <Input
+                    mode="number"
+                    placeholder="۰"
+                    value={form.salaryAmount || ''}
+                    onChange={e => {
+                      const cleaned = toEn(String(e.target.value)).replace(/[^0-9.]/g, '');
+                      setForm({ ...form, salaryAmount: cleaned });
+                    }}
+                    unit={t('unit_toman')}
+                  />
+                </Field>
+              </Grid2>
+              <Field label="بیمه">
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(form.insurance)}
+                    onChange={e => setForm({ ...form, insurance: e.target.checked })}
+                  />
+                  <span>تحت پوشش بیمه است</span>
+                </label>
+              </Field>
+            </>
+          )}
           <Grid2>
             <Field label={t('label_name')} required><Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></Field>
-            <Field label="تلفن"><PhoneField placeholder="۰۹..." value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} /></Field>
+            <Field label="تلفن"><PhoneField placeholder="۰۹..." value={form.phone} onChange={e => setForm({...form, phone: e.target.value.replace(/[^0-9+۰-۹]/g, '')})} /></Field>
             {(form.roles || []).includes('customer') && (
               <Field label="سقف اعتبار" hint="خالی = بدون سقف">
                 <Input
@@ -129,7 +202,14 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
             )}
           </Grid2>
           <Grid2>
-            <Field label="کد ملی"><DigitField maxLength={10} placeholder="کد ملی" value={form.nationalId} onChange={e => setForm({...form, nationalId: e.target.value})} /></Field>
+            <Field label="کد ملی">
+              <DigitField
+                maxLength={10}
+                placeholder="کد ملی"
+                value={(form.nationalId || '').replace(/[^0-9۰-۹]/g, '').slice(0, 10)}
+                onChange={(e) => setForm({ ...form, nationalId: e.target.value.replace(/[^0-9۰-۹]/g, '').slice(0, 10) })}
+              />
+            </Field>
             <Field label="آدرس"><Input placeholder="آدرس" value={form.address} onChange={e => setForm({...form, address: e.target.value})} /></Field>
           </Grid2>
 

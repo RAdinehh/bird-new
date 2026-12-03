@@ -7,7 +7,7 @@ import { formatNumWhileTyping, numberToWords, parseFaNum, toFa } from '../../uti
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   unit?: string; error?: string; warn?: string;
-  mode?: 'text' | 'number';
+  mode?: 'text' | 'number' | 'code';
   showWords?: boolean;
   min?: number;
   max?: number;
@@ -19,7 +19,8 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, '
 }
 export function Input({ unit, error, warn, mode = 'text', showWords, min, max, autoClamp, height: customHeight, style, value, onChange, onBlur, disabled, onClamp, ...rest }: InputProps) {
   // اگر inputMode عددی بود، خودکار حالت number فعال شود
-  const effectiveMode = mode === 'text' && rest.inputMode === 'numeric' ? 'number' : mode;
+  const isCodeLike = mode === 'code';
+  const effectiveMode = !isCodeLike && mode === 'text' && rest.inputMode === 'numeric' ? 'number' : mode;
 
   // Local editing state — preserves what user types (esp. decimal separator)
   const [isEditing, setIsEditing] = React.useState(false);
@@ -27,7 +28,7 @@ export function Input({ unit, error, warn, mode = 'text', showWords, min, max, a
   const parentValueStr = (value === undefined || value === null) ? '' : String(value);
   const rawVal = isEditing ? localValue : parentValueStr;
   const fmt = useFormat();
-  const displayValue = rawVal === '' ? '' : fmt.code(rawVal);
+  const displayValue = rawVal === '' ? '' : (isCodeLike ? toFa(rawVal) : fmt.code(rawVal));
   const resolvedPlaceholder = rest.placeholder ?? (effectiveMode === 'number' ? '۰' : undefined);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,7 +87,7 @@ export function Input({ unit, error, warn, mode = 'text', showWords, min, max, a
     if (onBlur) onBlur(e);
   };
 
-  const show = showWords ?? (effectiveMode === 'number');
+  const show = isCodeLike ? false : (showWords ?? (effectiveMode === 'number'));
   let wordsText = '';
   if (show && value && value !== '') {
     const n = parseFaNum(value);
@@ -143,10 +144,10 @@ export function MoneyField({ value, showWords = true, ...props }: Omit<InputProp
   return <Input mode="number" inputMode="numeric" unit={t('unit_toman')} min={0} showWords={showWords} value={displayValue} {...props} />;
 }
 export function PhoneField({ maxLength = 11, placeholder = '۰۹...', ...props }: Omit<InputProps, 'unit' | 'inputMode'> & { maxLength?: number }) {
-  return <Input dir="ltr" inputMode="numeric" maxLength={maxLength} placeholder={placeholder} {...props} />;
+  return <Input mode="code" dir="ltr" inputMode="numeric" showWords={false} maxLength={maxLength} placeholder={placeholder} {...props} />;
 }
 export function DigitField({ maxLength, ...props }: Omit<InputProps, 'unit' | 'inputMode' | 'mode' | 'min' | 'max'> & { maxLength: number }) {
-  return <Input dir="ltr" inputMode="numeric" maxLength={maxLength} {...props} />;
+  return <Input mode="code" dir="ltr" inputMode="numeric" showWords={false} maxLength={maxLength} {...props} />;
 }
 export function NumField(props: Omit<InputProps, 'mode' | 'dir' | 'inputMode'>) {
   const inputMode = (props as any).integer ? 'numeric' : 'decimal';

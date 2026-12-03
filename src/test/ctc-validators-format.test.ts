@@ -128,3 +128,24 @@ describe('format (ctc)', () => {
     expect(formatShaba('')).toBe('');
   });
 });
+
+// ─── save-guard consistency (empty allowed, invalid/partial blocked, valid passed) ───
+describe('bank field save-guard rules', () => {
+  const shouldBlock = (state: 'empty' | 'partial' | 'invalid' | 'valid') =>
+    state !== 'empty' && state !== 'valid';
+
+  it('allows empty fields and blocks partial or invalid values', () => {
+    expect(shouldBlock(cardValidation('').state)).toBe(false);
+    expect(shouldBlock(cardValidation('411111').state)).toBe(true);
+    expect(shouldBlock(cardValidation('4111 1111 1111 1112').state)).toBe(true);
+    expect(shouldBlock(cardValidation('4111 1111 1111 1111').state)).toBe(false);
+
+    expect(shouldBlock(shabaValidation('').state)).toBe(false);
+    expect(shouldBlock(shabaValidation('IR123').state)).toBe(true);
+    expect(shouldBlock(shabaValidation('IR062960000000100324200001').state)).toBe(false);
+
+    expect(shouldBlock(accountValidation('').state)).toBe(false);
+    expect(shouldBlock(accountValidation('12345').state)).toBe(true);
+    expect(shouldBlock(accountValidation('1234567890').state)).toBe(false);
+  });
+});

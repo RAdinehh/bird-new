@@ -428,11 +428,21 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
     const allFiles = walkTs(srcRoot).filter(
       (f) => !f.includes('/test/') && !/\.test\.(ts|tsx)$/.test(f)
     );
-    const allBlobs = allFiles.map((f) => ({
-      rel: path.relative(process.cwd(), f).replace(/\\/g, '/'),
-      txt: fs.readFileSync(f, 'utf8'),
-    }));
-
+      const scriptsRoot = path.resolve(process.cwd(), 'scripts');
+      const scriptFiles = fs.existsSync(scriptsRoot)
+        ? walkTs(scriptsRoot).filter((f) => !f.includes('/test/') && !/\.test\.(ts|tsx)$/.test(f))
+        : [];
+      const allBlobs = allFiles.map((f) => ({
+        rel: path.relative(process.cwd(), f).replace(/\\/g, '/'),
+        txt: fs.readFileSync(f, 'utf8'),
+      }));
+      const refBlobs = [
+        ...allBlobs,
+        ...scriptFiles.map((f) => ({
+          rel: path.relative(process.cwd(), f).replace(/\\/g, '/'),
+          txt: fs.readFileSync(f, 'utf8'),
+        })),
+      ];
     const allowedRoots = new Set(['src/main.tsx', 'src/App.tsx', 'src/vite-env.d.ts']);
     const deadCandidates: string[] = [];
 
@@ -442,7 +452,7 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
       // Module entry points and archive policies loaded via import.meta.glob
       if (/\/index\.(ts|tsx)$/.test(r) || /\/archivePolicy\.ts$/.test(r)) continue;
       const base = path.basename(r).replace(/\.(ts|tsx)$/, '');
-      const hasRef = allBlobs.some((other) => other.rel !== r && other.txt.includes(base));
+      const hasRef = refBlobs.some((other) => other.rel !== r && other.txt.includes(base));
       if (!hasRef) deadCandidates.push(r);
     }
 

@@ -1,0 +1,245 @@
+{
+  "updated_at": "2026-12-03T20:13:50.649258+00:00",
+  "steps": [
+    {
+      "id": "step-state-guard",
+      "role": "builder",
+      "summary": "افزودن زیرفرمان handoff به state_guard.py",
+      "status": "done",
+      "evidence_files": [
+        "scripts/state_guard.py"
+      ],
+      "file_hashes": {
+        "scripts/state_guard.py": "93f6a579aa01ded90598cb1df0c7a5e34084f51c3c8685c6351e0b96f136e185"
+      },
+      "proof_cmd": "python3 scripts/state_guard.py verify",
+      "notes": "",
+      "recorded_at": "2026-12-03T18:43:47.399609+00:00"
+    },
+    {
+      "id": "phase1-tsconfig-u4",
+      "role": "builder",
+      "summary": "افزودن تایپ node به tsconfig.json برای شناسایی ماژول‌ها و تایپ‌های Node",
+      "status": "done",
+      "evidence_files": [
+        "tsconfig.json"
+      ],
+      "file_hashes": {
+        "tsconfig.json": "404463ef70b32636d13699ce9b91cd88d681809c94c1a7620ea3f077446e0d19"
+      },
+      "proof_cmd": "git --no-pager diff tsconfig.json",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:10:19.521624+00:00"
+    },
+    {
+      "id": "phase1-u4-test",
+      "role": "builder",
+      "summary": "بررسی ارجاع فایل‌ها در scripts داخل تست U4",
+      "status": "done",
+      "evidence_files": [
+        "src/test/icon-integrity.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/icon-integrity.test.ts": "d5c53472457720ee436a82e58266b4a7c919a832d4852e0504bd0e3dcec5fc44"
+      },
+      "proof_cmd": "git --no-pager diff src/test/icon-integrity.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:10:19.683916+00:00"
+    },
+    {
+      "id": "phase2-save-validators",
+      "role": "builder",
+      "summary": "اعمال اعتبارسنجی کارت، شبا و حساب در save صفحه مخاطبین و افزودن تست متعادل",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/ContactsPage.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/ContactsPage.tsx": "d52a927ecc4fd58f510bfbd90728bf17a983ecf6dd6c7e0c86620d76c0d42bf6"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/ContactsPage.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:16:55.130025+00:00"
+    },
+    {
+      "id": "phase2-validators-test",
+      "role": "builder",
+      "summary": "افزودن تست قانون ذخیره برای کارت، شبا و حساب",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-validators-format.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-validators-format.test.ts": "c8dbce4feaa5275ca0b877b75fadb280ce10eea1720206011b3b98b97b38202b"
+      },
+      "proof_cmd": "git --no-pager diff src/test/ctc-validators-format.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:16:55.288700+00:00"
+    },
+    {
+      "id": "phase3-role-meta-test",
+      "role": "builder",
+      "summary": "افزودن تست بررسی گزینه‌های SUPPLIER_TYPES و SALARY_TYPES",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-contact-schema.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-contact-schema.test.ts": "1db1b487cf0d9c6a4a2b7c862eebd908d2d6950031e3e2382605a310404e8cb9"
+      },
+      "proof_cmd": "git --no-pager diff src/test/ctc-contact-schema.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:22:38.878918+00:00"
+    },
+    {
+      "id": "phase3-form-fields",
+      "role": "builder",
+      "summary": "استفاده از SmartSelect به جای Select خام و تکمیل فیلدهای phone2، email، city و نقش‌های supplier و worker",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "dba677e2f5534ea5399877dbbca8a543480b87fd43aeb7e81f7d1296a80809bc"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:25:00.404193+00:00"
+    },
+    {
+      "id": "phase4-format-test",
+      "role": "builder",
+      "summary": "افزودن تست قالب‌بندی بخش‌های تماس و حساب بانکی",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-validators-format.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-validators-format.test.ts": "c8dbce4feaa5275ca0b877b75fadb280ce10eea1720206011b3b98b97b38202b"
+      },
+      "proof_cmd": "git --no-pager diff src/test/ctc-validators-format.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:28:52.874537+00:00"
+    },
+    {
+      "id": "phase4-quick-filter-copy",
+      "role": "builder",
+      "summary": "حذف عملگر غیرقطعی در کپی سریع کارت/شبا/حساب و تکمیل فاز ۴ در ContactTabPanel",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "f87557e7fb7479d0ed0de7cdb1412fc31a0098e80fa844aa62a3f735a71cbdc5"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:43:31.065962+00:00"
+    },
+    {
+      "id": "ctc-undo-timer-cleanup",
+      "role": "builder",
+      "summary": "هم‌گام‌سازی شواهد ContactTabPanel.tsx",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "f87557e7fb7479d0ed0de7cdb1412fc31a0098e80fa844aa62a3f735a71cbdc5"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:51:18.611860+00:00"
+    },
+    {
+      "id": "phase1-migrate-scope-guard",
+      "role": "builder",
+      "summary": "هم‌گام‌سازی شواهد store.ts",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/store.ts"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/store.ts": "13cf0efb8b871e2c8ddd0427b58c25357c358b67f2e197a0b427d173e72d6e86"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/store.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:51:18.818144+00:00"
+    },
+    {
+      "id": "ctc-remove-undo-sync",
+      "role": "builder",
+      "summary": "هم‌گام‌سازی شواهد حذف و بازگردانی در store.ts",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/store.ts"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/store.ts": "13cf0efb8b871e2c8ddd0427b58c25357c358b67f2e197a0b427d173e72d6e86"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/store.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T19:51:18.985242+00:00"
+    },
+    {
+      "id": "ctc-phases-workflow-test",
+      "role": "builder",
+      "summary": "اصلاح شرط منطقی بررسی formatPhone در تست هوشمند برای جلوگیری از خطای مثبت کاذب",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-phases-workflow.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-phases-workflow.test.ts": "c17f70f55d3be49e4bac907aed33e62d39ff45518fbe87976eaae11b4bd30426"
+      },
+      "proof_cmd": "git --no-pager diff src/test/ctc-phases-workflow.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:04:00.921422+00:00"
+    },
+    {
+      "id": "agent-bug-discovery-playbook",
+      "role": "builder",
+      "summary": "هم‌گام‌سازی شواهد AGENTS.md",
+      "status": "done",
+      "evidence_files": [
+        "AGENTS.md"
+      ],
+      "file_hashes": {
+        "AGENTS.md": "f1842093754b54046c3930120bf0e5dec89aecf812124f7852aaad6c84e3dc25"
+      },
+      "proof_cmd": "git --no-pager diff AGENTS.md",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:04:01.074531+00:00"
+    },
+    {
+      "id": "phase4-phone-and-bank-labels",
+      "role": "builder",
+      "summary": "هم‌گام‌سازی شواهد فرم و فرمت و استور",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/store.ts"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/store.ts": "13cf0efb8b871e2c8ddd0427b58c25357c358b67f2e197a0b427d173e72d6e86"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/format.ts src/mod/ctc/store.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:04:01.242286+00:00"
+    },
+    {
+      "id": "shared-code-input-alignment",
+      "role": "builder",
+      "summary": "یک‌دست‌سازی کامپوننت مشترک شناسه/شماره بدون جداکننده و متن حروفی و اصلاح فیلدهای تماس و کد پستی",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/set/ProfileTab.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/set/ProfileTab.tsx": "c03ce5af8df072490dc310a1fdee1fd109db1905e1342a0cf6a1cb564fda348f"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/ui/Input.tsx src/mod/ctc/components/ContactFormModal.tsx src/mod/set/ProfileTab.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:13:50.649153+00:00"
+    }
+  ]
+}

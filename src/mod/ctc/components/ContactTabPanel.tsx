@@ -5,7 +5,7 @@ import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useRef, useMemo, useEffect } from 'react';
 import { useFab } from '../../../shr/hooks/useFab';
 import { useCtc, type Person, type Role, ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, avatarLetter } from '../store';
 import { Btn, Empty, PageContainer, Tag } from '../../../shr/components/ui';
@@ -34,15 +34,20 @@ interface Props {
   onAdd: () => void;
 }
 
-function CopyBtn({ text }: { text: string }) {
+async function copyWithToast(text: string, successLabel = 'کپی شد') {
+  if (!text) return;
+  const ok = await copyText(text);
+  if (ok) toastMsg.success(successLabel);
+  else toastMsg.error('کپی نشد');
+}
+
+function CopyBtn({ text, label = 'کپی شد' }: { text: string; label?: string }) {
   if (!text) return null;
   return (
     <button type="button"
       onClick={async (e) => {
         e.stopPropagation();
-        const ok = await copyText(text);
-        if (ok) toastMsg.success('کپی شد');
-        else toastMsg.error('کپی نشد');
+        await copyWithToast(text, label);
       }}
       title="کپی"
       aria-label="کپی"
@@ -82,14 +87,38 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
   const fmt = useFormat();
   const { contacts, add, remove } = useCtc();
   const [undoData, setUndoData] = useState<{ item: Person | Person[] } | null>(null);
+  const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearUndoTimer = () => {
+    if (undoTimerRef.current !== null) {
+      clearTimeout(undoTimerRef.current);
+      undoTimerRef.current = null;
+    }
+  };
+
+  const scheduleUndoClear = (delayMs: number, predicate: (cur: { item: Person | Person[] } | null) => boolean) => {
+    clearUndoTimer();
+    undoTimerRef.current = setTimeout(() => {
+      undoTimerRef.current = null;
+      setUndoData((cur) => (predicate(cur) ? null : cur));
+    }, delayMs);
+  };
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [quickRole, setQuickRole] = useState<'all' | Role>('all');
+
+  useEffect(() => {
+    setQuickRole('all');
+  }, [tab]);
 
 
   // مرحله ۱: tab
   const tabFiltered = useMemo(() => {
-    if (tab === 'all') return contacts;
-    return contacts.filter(c => c.roles.includes(tab as Role));
-  }, [contacts, tab]);
+    const base = tab === 'all' ? contacts : contacts.filter(c => c.roles.includes(tab as Role));
+    if (tab === 'all' && quickRole !== 'all') {
+      return base.filter(c => c.roles.includes(quickRole));
+    }
+    return base;
+  }, [contacts, tab, quickRole]);
 
   useFab(active && tabFiltered.length > 0 ? { label: 'افزودن مخاطب', onClick: onAdd } : null);
 
@@ -111,23 +140,30 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
       const ok = await showConfirmAsync(t('action_bulk_delete'), fmt.count(ids.length) + ' مخاطب حذف شوند؟', { danger: true });
       if (!ok) return;
       const backups: Person[] = [];
-      for (const id of ids) {
-        const item = contacts.find(c => c.id === id);
-        if (!item) continue;
-        backups.push(item);
-        try { remove(id); } catch { /* silent */ }
-      }
-      if (backups.length > 0) {
-        setUndoData({ item: backups });
-        setTimeout(() => setUndoData((cur) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
-      }
-      toastMsg.deletedBulk(backups.length, 'مخاطب');
+        for (const id of ids) {
+          const item = contacts.find(c => c.id === id);
+          if (!item) continue;
+          try {
+            if (remove(id)) {
+              backups.push(item);
+            }
+          } catch { /* silent */ }
+        }
+        if (backups.length > 0) {
+          setUndoData({ item: backups });
+          scheduleUndoClear(8000, (cur) => Boolean(cur && Array.isArray(cur.item) && cur.item.length === backups.length));
+          toastMsg.deletedBulk(backups.length, 'مخاطب');
+        }
     },
   });
 
   useEffect(() => {
     if (ms.selectionMode) setExpandedId(null);
   }, [ms.selectionMode]);
+
+  useEffect(() => {
+    return () => clearUndoTimer();
+  }, []);
 
   const undoDelete = () => {
     const item = undoData;
@@ -139,6 +175,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
     } catch {
       toastMsg.error('بازگردانی ناموفق');
     }
+    clearUndoTimer();
     setUndoData(null);
   };
 
@@ -157,7 +194,35 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
         <UndoBar label="مخاطب حذف شد" onUndo={undoDelete} onDismiss={() => setUndoData(null)} />
       )}
 
-      <FilterBar
+{tab === 'all' && (
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {(['all', 'customer', 'supplier', 'worker'] as const).map((rk) => {
+              const activeChip = quickRole === rk;
+              const chipLabel = rk === 'all' ? 'همه نقش‌ها' : ROLE_LABEL[rk];
+              return (
+                <button
+                  key={rk}
+                  type="button"
+                  onClick={() => setQuickRole(rk)}
+                  style={{
+                    padding: '5px 11px',
+                    fontSize: 'var(--fs-xs)',
+                    background: activeChip ? 'var(--accent-soft)' : 'var(--btn-bg)',
+                    border: `1px solid ${activeChip ? 'var(--accent-border)' : 'var(--border)'}`,
+                    borderRadius: 'var(--r-sm)',
+                    color: activeChip ? 'var(--accent)' : 'var(--muted)',
+                    fontWeight: activeChip ? 700 : 500,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {chipLabel}
+                </button>
+              );
+            })}
+          </div>
+        )}
+              <FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}
         filterState={filters}
@@ -283,6 +348,34 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', lineHeight: 1.7, whiteSpace: 'pre-wrap'}}>
  {formatBankSection(p)}
  </div>
+  {(() => {
+    const cardNum = p.bankAccount?.cardNumber;
+    const shabaNum = p.bankAccount?.shaba;
+    const accNum = p.bankAccount?.accountNumber;
+    if (!cardNum && !shabaNum && !accNum) return null;
+    return (
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {cardNum && (
+          <button type="button" onClick={(e) => { e.stopPropagation(); void copyWithToast(cardNum, 'شماره کارت کپی شد'); }}
+            style={{ padding: '4px 9px', fontSize: 'var(--fs-xs)', background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit' }}>
+            کپی کارت
+          </button>
+        )}
+        {shabaNum && (
+          <button type="button" onClick={(e) => { e.stopPropagation(); void copyWithToast(shabaNum, 'شماره شبا کپی شد'); }}
+            style={{ padding: '4px 9px', fontSize: 'var(--fs-xs)', background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit' }}>
+            کپی شبا
+          </button>
+        )}
+        {accNum && (
+          <button type="button" onClick={(e) => { e.stopPropagation(); void copyWithToast(accNum, 'شماره حساب کپی شد'); }}
+            style={{ padding: '4px 9px', fontSize: 'var(--fs-xs)', background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit' }}>
+            کپی حساب
+          </button>
+        )}
+      </div>
+    );
+  })()}
  </>
  )}
 
@@ -336,7 +429,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  )}
 
  <div style={{ display: 'flex', gap: 'var(--sp-2)', paddingTop: 'var(--sp-1)'}}>
- <Btn size="sm"onClick={async (e) =>{ e.stopPropagation(); const ok = await copyText(formatFullContact(p)); if (ok) toastMsg.success('همه کپی شد'); else toastMsg.error('کپی نشد'); }} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+ <Btn size="sm"onClick={async (e) =>{ e.stopPropagation(); await copyWithToast(formatFullContact(p), 'همه کپی شد'); }} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
  <svg width="14"height="14"viewBox="0 0 24 24"fill="none"stroke="currentColor"strokeWidth="2"strokeLinecap="round"strokeLinejoin="round"aria-hidden="true">
  <rect x="9"y="9"width="13"height="13"rx="2"ry="2"/>
  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -355,11 +448,12 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <Btn size="sm"onClick={async () =>{
  const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مخاطب حذف شود؟', { danger: true });
  if (!ok) return;
- setUndoData({ item: p });
- setTimeout(() =>setUndoData((cur) =>cur && !Array.isArray(cur.item) && cur.item.id === p.id ? null : cur), 6000);
- remove(p.id);
- logAction('delete', 'ctc', 'حذف از مخاطبین');
- toastMsg.deleted('مخاطب');
+ const removed = remove(p.id);
+  if (!removed) return;
+  setUndoData({ item: p });
+  scheduleUndoClear(6000, (cur) => Boolean(cur && !Array.isArray(cur.item) && cur.item.id === p.id));
+  logAction('delete', 'ctc', 'حذف از مخاطبین');
+  toastMsg.deleted('مخاطب');
  }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
  </div>
  </ExpandableCard>

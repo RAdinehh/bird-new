@@ -14,6 +14,7 @@ import { showConfirmAsync } from '../../cor/store/dialog';
 import ContactFormModal from './components/ContactFormModal';
 import ContactTabPanel from './components/ContactTabPanel';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { cardValidation, shabaValidation, accountValidation } from './validators';
 
 interface F {
   id?: string; name: string; phone: string; phone2: string; email: string;
@@ -74,6 +75,25 @@ export default function ContactsPage() {
   const save = async () => {
     if (!form.name.trim()) { setErr('نام را وارد کنید'); return; }
     if (form.roles.length === 0) { setErr('حداقل یک نقش انتخاب کنید'); return; }
+
+    const bkInput = form.bankAccount;
+    if (bkInput) {
+      const cardCheck = cardValidation(bkInput.cardNumber || '');
+      if (cardCheck.state !== 'empty' && cardCheck.state !== 'valid') {
+        setErr(cardCheck.message || 'شماره کارت معتبر نیست');
+        return;
+      }
+      const shabaCheck = shabaValidation(bkInput.shaba || '');
+      if (shabaCheck.state !== 'empty' && shabaCheck.state !== 'valid') {
+        setErr(shabaCheck.message || 'شماره شبا معتبر نیست');
+        return;
+      }
+      const accCheck = accountValidation(bkInput.accountNumber || '');
+      if (accCheck.state !== 'empty' && accCheck.state !== 'valid') {
+        setErr(accCheck.message || 'شماره حساب معتبر نیست');
+        return;
+      }
+    }
 
     if (!form.id) {
       const trimmedName = form.name.trim();

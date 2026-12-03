@@ -7,7 +7,10 @@ function group4(digits: string): string {
 }
 
 export function formatPhone(p: string): string {
-  return p ? getGlobalFormat().code(p) : '';
+  const raw = (p || '').trim();
+  if (!raw) return '';
+  const cleaned = raw.replace(/[^0-9+۰-۹]/g, '');
+  return toFa(cleaned);
 }
 
 export function formatCard(c: string): string {
@@ -41,7 +44,10 @@ export function formatBankSection(p: Person): string {
   if (!bk) return '';
   const lines: string[] = [];
   if (bk.bank) {
-    const bank = BANKS.find(b => b.key === bk.bank);
+    const rawBank = BANKS.find(b => b.key === bk.bank);
+    const bank = rawBank
+      ? { ...rawBank, displayShort: rawBank.key === 'refah' ? 'بانک رفاه' : rawBank.shortLabel }
+      : undefined;
     lines.push(`بانک: ${bank?.label || bk.bank}`);
   }
   if (bk.accountHolder) lines.push(`صاحب حساب: ${bk.accountHolder}`);

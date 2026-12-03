@@ -70,7 +70,7 @@ export const BANKS: BankInfo[] = [
   { key: 'sepah', label: 'بانک سپه', shortLabel: 'سپه', code: '015', group: 'gov', icon: 'bank_sepah' },
   { key: 'keshavarzi', label: 'بانک کشاورزی', shortLabel: 'کشاورزی', code: '016', group: 'gov', icon: 'bank_keshavarzi' },
   { key: 'maskan', label: 'بانک مسکن', shortLabel: 'مسکن', code: '014', group: 'gov', icon: 'bank_maskan' },
-  { key: 'refah', label: 'بانک رفاه کارگران', shortLabel: 'رفاه', code: '013', group: 'gov', icon: 'bank_refah' },
+  { key: 'refah', label: 'بانک رفاه کارگران', shortLabel: 'بانک رفاه', code: '013', group: 'gov', icon: 'bank_refah' },
   { key: 'postbank', label: 'پست بانک ایران', shortLabel: 'پست بانک', code: '021', group: 'gov', icon: 'bank_postbank' },
   { key: 'tosee', label: 'بانک توسعه صادرات', shortLabel: 'توسعه صادرات', code: '020', group: 'gov', icon: 'bank_tosee' },
   { key: 'sanatmadan', label: 'بانک صنعت و معدن', shortLabel: 'صنعت و معدن', code: '011', group: 'gov', icon: 'bank_sanatmadan' },
@@ -259,7 +259,7 @@ interface State {
   contacts: Person[];
   add: (c: Omit<Person, 'id'|'createdAt'|'updatedAt'>) => void;
   update: (id: string, patch: Partial<Person>) => void;
-  remove: (id: string) => void;
+  remove: (id: string) => boolean;
 
   /** 🆕 وضعیت لود داده‌ها از IndexedDB */
   isLoading: boolean;
@@ -274,7 +274,7 @@ export const useCtc = create<State>()(
       contacts: [],
       add: (c) => set({ contacts: [...get().contacts, {...c, id: uuid(), createdAt: now(), updatedAt: now()}] }),
       update: (id, patch) => set({ contacts: get().contacts.map(x => x.id === id ? {...x, ...patch, updatedAt: now()} : x) }),
-      remove: (id) => {
+      remove: (id): boolean => {
         // 🆕 guard: چک استفاده در گله‌ها (شریک، امانت‌دهنده، موجر)
         const flkState = useFlk.getState();
         const linked = flkState.flocks.filter((f: any) =>
@@ -284,10 +284,13 @@ export const useCtc = create<State>()(
         );
         if (linked.length > 0) {
           showToast('این مخاطب ' + linked.length + ' گله دارد — ابتدا گله را ویرایش کنید', 'error');
-          return;
+          return false;
         }
+                const exists = get().contacts.some(x => x.id === id);
+        if (!exists) return false;
         set({ contacts: get().contacts.filter(x => x.id !== id) });
-      }
+        return true;
+}
     }),
     {
       name: 'pm-ctc',
@@ -304,12 +307,35 @@ export const useCtc = create<State>()(
           useCtc.setState({ isLoading: false });
         };
       },      version: 2,
-      migrate: (persisted: any, version: number) => {
-        if (version < 2 && persisted?.people) {
-          persisted.people = persisted.people.map((p: any) => ({
-            ...p,
-            customerTypes: p.customerTypes || (p.customerType ? [p.customerType] : []),
-          }));
+      migrate: (persisted: unknown, version: number) => {
+        if (!persisted || typeof persisted !== 'object') return persisted;
+        const record = persisted as Record<string, unknown>;
+        const mapCustomerTypes = (item: unknown): string[] => {
+          if (!item || typeof item !== 'object') return [];
+          const person = item as Record<string, unknown>;
+          if (Array.isArray(person.customerTypes)) {
+            return person.customerTypes.filter((x): x is string => typeof x === 'string');
+          }
+          if (typeof person.customerType === 'string' && person.customerType.trim()) {
+            return [person.customerType.trim()];
+          }
+          return [];
+        };
+        if (version < 2) {
+          const rawList = Array.isArray(record.contacts)
+            ? record.contacts
+            : Array.isArray(record.people)
+              ? record.people
+              : null;
+          if (rawList) {
+            record.contacts = rawList.map((item) => {
+              const base = item && typeof item === 'object' ? (item as Record<string, unknown>) : {};
+              return {
+                ...base,
+                customerTypes: mapCustomerTypes(item),
+              };
+            });
+          }
         }
         return persisted;
       }
