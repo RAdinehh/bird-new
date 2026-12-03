@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:13:50.649258+00:00",
+  "updated_at": "2026-12-03T20:27:03.000670+00:00",
   "steps": [
     {
       "id": "step-state-guard",
@@ -240,6 +240,21 @@
       "proof_cmd": "git --no-pager diff src/shr/components/ui/Input.tsx src/mod/ctc/components/ContactFormModal.tsx src/mod/set/ProfileTab.tsx",
       "notes": "",
       "recorded_at": "2026-12-03T20:13:50.649153+00:00"
+    },
+    {
+      "id": "ctc-complex-scenarios-tests",
+      "role": "builder",
+      "summary": "افزودن تست سناریوهای پیچیده و نادر مخاطبین شامل چندنقشی، تغییر طرف حساب، گارد حذف گله و مهاجرت نسخه",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-complex-scenarios.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-complex-scenarios.test.ts": "da95ec97ba181684e6602f5e9ec18b9b65d9d1b2463ffa9b30d14d5019a57e70"
+      },
+      "proof_cmd": "npx vitest run src/test/ctc-complex-scenarios.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:27:03.000526+00:00"
     }
   ]
 }
