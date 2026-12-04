@@ -153,7 +153,7 @@ export default function DeviceCard({
  justifyContent: 'center',
  fontFamily: 'inherit',
  }}
- ></button>
+ >×</button>
  <span style={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>{m.type}</span>
  <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)'}}>{fmt.date(m.date)}</span>
  {m.cost ? <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600 }}>{fmt.money(m.cost)}</span>: null}

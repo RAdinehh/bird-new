@@ -427,9 +427,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
               alignItems: 'center',
               justifyContent: 'center',
             }}
-          >
-            
-          </button>
+          >×</button>
         </div>
       );
     };

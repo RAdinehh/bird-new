@@ -529,7 +529,7 @@ export default function FlockCard(props: FlockCardProps) {
  fontSize: 14, color: 'var(--text)',
  fontFamily: 'inherit', padding: 0,
  }}
- ></button>
+ >×</button>
  </div>
  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--sp-1)'}}>
  {_all.map((s: any) =>(

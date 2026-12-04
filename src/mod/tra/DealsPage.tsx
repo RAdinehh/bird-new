@@ -939,7 +939,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <div key={g.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700 }}>کالای {fmt.count(gi + 1)}{getSourceInfo(g)?.label ? ' — ' + getSourceInfo(g)?.label : ''}</span>
-            <button type="button"onClick={() =>setForm(f =>({ ...f, goods: f.goods.filter(x =>x.id !== g.id), deliveries: f.deliveries.filter(x =>x.goodId !== g.id), sales: f.sales.filter(x =>x.goodId !== g.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
+            <button type="button"onClick={() =>setForm(f =>({ ...f, goods: f.goods.filter(x =>x.id !== g.id), deliveries: f.deliveries.filter(x =>x.goodId !== g.id), sales: f.sales.filter(x =>x.goodId !== g.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}>×</button>
           </div>
           <Field label="دسته کالا" hint="انتخاب دسته، منبع کالا را تعیین می‌کند" error={showError?.(`goods.${gi}.category`)} onTouch={() => markTouched?.(`goods.${gi}.category`)}>
             <Select value={g.category || ''} onChange={e => {
@@ -1254,7 +1254,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <div key={dv.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 700 }}>تحویل {fmt.count(di + 1)}</span>
-                <button type="button"onClick={() =>setForm(f =>({ ...f, deliveries: f.deliveries.filter(x =>x.id !== dv.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
+                <button type="button"onClick={() =>setForm(f =>({ ...f, deliveries: f.deliveries.filter(x =>x.id !== dv.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}>×</button>
               </div>
               <Grid2>
                 <Field label={t('label_date')} required error={showError?.(`deliveries.${di}.date`)} onTouch={() => markTouched?.(`deliveries.${di}.date`)}>
@@ -1362,7 +1362,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <div key={s.id} style={{ padding: 'var(--pad-normal)', background: 'var(--card-solid)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>{t('sale')} {fmt.count(si + 1)} — {fmt.money(total)}</span>
-                  <button type="button"onClick={() =>setForm(f =>({ ...f, sales: f.sales.filter(x =>x.id !== s.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
+                  <button type="button"onClick={() =>setForm(f =>({ ...f, sales: f.sales.filter(x =>x.id !== s.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}>×</button>
                 </div>
                 <Grid2>
                   <Field label={t('label_date')} required error={showError?.(`sales.${si}.date`)} onTouch={() => markTouched?.(`sales.${si}.date`)}>
@@ -1433,7 +1433,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <span style={{ fontSize: 'var(--fs-xs)', color: p.direction === 'in' ? 'var(--accent)' : 'var(--warn)', fontWeight: 700 }}>
               {p.direction === 'in' ? '↑ دریافت' : '↓ پرداخت'} {fmt.count(pi + 1)}
             </span>
-            <button type="button"onClick={() =>setForm(f =>({ ...f, payments: f.payments.filter(x =>x.id !== p.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}></button>
+            <button type="button"onClick={() =>setForm(f =>({ ...f, payments: f.payments.filter(x =>x.id !== p.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}>×</button>
           </div>
           <Grid2>
             <Field label={t('label_date')} required error={showError?.(`payments.${pi}.date`)} onTouch={() => markTouched?.(`payments.${pi}.date`)}>

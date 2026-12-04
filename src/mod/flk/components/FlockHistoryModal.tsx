@@ -496,7 +496,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
         <div style={{ marginBottom: 12, marginTop: 4, background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px dashed var(--warn)', paddingBottom: 8 }}>
             <span style={{ fontWeight: 700, color: 'var(--warn)', fontSize: 'var(--fs-base)' }}>ثبت اصلاح موجودی</span>
-            <button type="button"onClick={() =>{ setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ background:'none', border:'none', color:'var(--muted)', fontSize: 18, cursor:'pointer', padding: 0, fontFamily:'inherit'}}></button>
+            <button type="button"onClick={() =>{ setCorrectionOpen(false); setDelta(''); setNotes(''); setValidationError(''); }} style={{ background:'none', border:'none', color:'var(--muted)', fontSize: 18, cursor:'pointer', padding: 0, fontFamily:'inherit'}}>×</button>
           </div>
 
           {/* ردیف اول: مقدار + موجودی بعد از ثبت (دو ستونه) */}

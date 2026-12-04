@@ -58,7 +58,7 @@ function resolveStageFieldIcon(stage: string): string {
   if (stage === 'pullet') return 'chick';
   if (stage === 'adult') return 'adult_bird';
   if (stage === 'old') return 'old_rooster';
-  if (stage === 'custom') return 'ui_modules_grid';
+  if (stage === 'custom') return 'config_sliders';
   return 'clock';
 }
 
@@ -224,9 +224,9 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
         } hint={!rule.source ? 'گله‌ها از کجا اومدن — خالی = همه' : undefined}>
           <Select value={rule.source || ''} onChange={e => update({ source: e.target.value || undefined })}>
             <option value="">{t('label_all')}</option>
-            <option value="purchase">خریداری</option>
-            <option value="hatch">جوجه‌کشی خودم</option>
-            <option value="gift">اهدا</option>
+            <option value="purchase" data-icon="purchase">خریداری</option>
+            <option value="hatch" data-icon="hatch">جوجه‌کشی خودم</option>
+            <option value="gift" data-icon="gift">اهدا</option>
           </Select>
         </Field>
         <Field label={

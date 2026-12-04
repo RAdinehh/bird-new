@@ -195,7 +195,7 @@ export default function InvoicePrint({ invoice, onClose }: Props) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontFamily: 'inherit', fontSize: 'var(--fs-base)'
             }}
-          ></button>
+          >×</button>
         </div>
 
         <div style={{

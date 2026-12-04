@@ -206,8 +206,8 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                 { value: 'active', label: dt('status_active'), icon: 'hall_active' },
                 { value: 'empty', label: 'خالی', icon: 'hall_empty' },
                 { value: 'sanitizing', label: 'در حال ضدعفونی', icon: 'hall_sanitizing' },
-                { value: 'maintenance', label: 'تعمیر', icon: 'equip_repair' },
-                { value: 'inactive', label: dt('status_inactive'), icon: 'status_inactive' },
+                { value: 'maintenance', label: 'تعمیر', icon: 'hall_maintenance' },
+                { value: 'inactive', label: dt('status_inactive'), icon: 'hall_inactive' },
               ]}
               onChange={v => setForm({...form, status: v})}
             />

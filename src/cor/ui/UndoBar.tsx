@@ -83,9 +83,7 @@ export default function UndoBar({ label, onUndo, onDismiss, duration = 5000 }: U
             opacity: 0.75,
             flexShrink: 0,
           }}
-        >
-          
-        </button>
+        >×</button>
       )}
       <div
         aria-hidden="true"

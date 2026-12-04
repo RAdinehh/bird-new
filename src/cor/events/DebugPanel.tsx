@@ -99,7 +99,7 @@ export default function DebugPanel() {
             background: 'transparent', color: '#fff',
             border: 'none', fontFamily: 'inherit', fontSize: 14, cursor: 'pointer',
           }}
-        ></button>
+        >×</button>
       </div>
 
       {/* List */}

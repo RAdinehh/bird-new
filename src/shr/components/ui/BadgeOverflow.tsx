@@ -82,9 +82,7 @@ export function BadgeOverflow({ badges, max = 2, modalTitle = 'برچسب‌ها
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: 'var(--text)', fontSize: 16,
                 }}
-              >
-                
-              </button>
+              >×</button>
             </div>
             <div
               style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}

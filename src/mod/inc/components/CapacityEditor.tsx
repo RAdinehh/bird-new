@@ -183,7 +183,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                       cursor: 'pointer', borderRadius: 'var(--r-sm)',
                       width: 26, height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: 12, padding: 0, fontFamily: 'inherit', fontWeight: 700, flexShrink: 0,
-                    }}></button>
+                    }}>×</button>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)' as any, flexWrap: 'wrap', marginTop: 6, fontSize: 'var(--fs-sm)' }}>

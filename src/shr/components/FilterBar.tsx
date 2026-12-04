@@ -39,7 +39,7 @@ export function FilterChip({ id: _id, label, value, onClear }: FilterChip) {
           fontSize: 12,
           fontWeight: 700,
         }}
-      ></button>
+      >×</button>
     </div>
   );
 }

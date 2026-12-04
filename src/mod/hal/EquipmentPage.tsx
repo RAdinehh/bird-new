@@ -247,7 +247,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
     <PageContainer>
       <HelpBanner
         id="hal-equip-intro"
-        icon="gear_config"
+        icon="equipment"
         title="مدیریت تجهیزات"
         description="تجهیزات هر سالن (فن، لامپ، آبخوری، دانخوری، بستر و...) را اینجا ثبت کنید. با انتخاب نوع دارایی و دسته، زیرنوع‌های مربوطه نمایش داده می‌شوند."
         tone="info"

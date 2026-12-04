@@ -110,9 +110,7 @@ export function Sheet({
               outline: 'none',
               transition: 'background var(--dur-fast) var(--ease-out)',
             }}
-          >
-            
-          </button>
+          >×</button>
         </div>
         <div style={{
           overflowY: 'auto',

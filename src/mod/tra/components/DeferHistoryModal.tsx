@@ -94,9 +94,7 @@ export default function DeferHistoryModal({ open, onClose, deferrals, invoiceNum
                     onClick={onVoidLatest}
                     title="حذف آخرین تعویق"
                     style={{ background: 'transparent', border: 'none', color: 'var(--danger)', fontSize: 'var(--fs-md)', cursor: 'pointer', fontFamily: 'inherit', padding: 2, flexShrink: 0, display: 'flex', alignItems: 'flex-start', marginTop: 2 }}
-                  >
-                    
-                  </button>
+                  >×</button>
                 )}
               </div>
             );

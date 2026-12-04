@@ -116,8 +116,8 @@ export default function HallCard(props: HallCardProps) {
             active:     { icon: 'status_active',      label: t('status_active'),      tone: 'green' },
             empty:      { icon: 'hall_empty', label: 'خالی',      tone: 'gray' },
             sanitizing: { icon: 'hall_sanitizing', label: 'ضدعفونی',   tone: 'blue' },
-            maintenance:{ icon: 'equip_repair', label: 'تعمیر',     tone: 'warn' },
-            inactive:   { icon: 'archive_box',label: t('status_inactive'),   tone: 'red' },
+            maintenance:{ icon: 'hall_maintenance', label: 'تعمیر',     tone: 'warn' },
+            inactive:   { icon: 'hall_inactive',label: t('status_inactive'),   tone: 'red' },
           };
           const it = map[st];
           if (!it) return null;

@@ -100,8 +100,6 @@ export function DeleteBtn({ onClick, title = t('action_delete'), size = 'md' }: 
         fontFamily: 'inherit',
         fontWeight: 700,
       }}
-    >
-      
-    </button>
+    >×</button>
   );
 }

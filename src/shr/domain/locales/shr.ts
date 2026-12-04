@@ -20,7 +20,7 @@ export const SHR_LOCALE = {
   label_date: { label: 'تاریخ', icon: 'date', aliases: ['زمان'] },
   label_status: { label: 'وضعیت', icon: 'alert_info' },
   label_other: { label: 'سایر', icon: 'other' },
-  label_all: { label: 'همه', icon: 'ui_modules_grid' },
+  label_all: { label: 'همه', icon: 'filter_all' },
   label_unit: { label: 'واحد', icon: 'scale' },
   label_amount: { label: 'مقدار', icon: 'scale' },
   unit_count: { label: 'تعداد', icon: 'pcs', aliases: ['شمار'] },

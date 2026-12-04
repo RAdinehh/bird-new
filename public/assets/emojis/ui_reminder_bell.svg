@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="16.25 16.70 95.51 95.51">
-  <g data-normalized="1" transform="translate(5, 5) scale(1.84375)">
-    <path d="M32 10a13 13 0 0 0-13 13v9l-4 6v2.5h34V38l-4-6v-9A13 13 0 0 0 32 10Z" fill="#f59e0b"/><circle cx="32" cy="50" r="4.5" fill="#d97706"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <mask id="bellCut">
+      <rect width="128" height="128" fill="#ffffff"/>
+      <circle cx="96" cy="36" r="28" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- بدنه زنگوله آبی با برش تمیز دور ساعت -->
+  <g mask="url(#bellCut)">
+    <path d="M64 14 C57 14 52 19 52 26 H76 C76 19 71 14 64 14 Z" fill="none" stroke="#2d6cdf" stroke-width="6"/>
+    <path d="M64 24 C42 24 30 40 30 66 C30 82 22 92 16 98 C13 101 15 106 20 106 H108 C113 106 115 101 112 98 C106 92 98 82 98 66 C98 40 86 24 64 24 Z" fill="#2d6cdf"/>
+    <path d="M51 106 A13 13 0 0 0 77 106 Z" fill="#2d6cdf"/>
   </g>
+  <!-- دایره ساعت تیره با عقربه‌های سفید -->
+  <circle cx="96" cy="36" r="22" fill="#3f3f46"/>
+  <path d="M96 24 V36 L104 43" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

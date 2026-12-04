@@ -17,7 +17,7 @@ interface Props {
 }
 
 const EVENT_TYPE_ICONS: Record<string, React.ReactNode> = {
-  daily: <OptionIcon icon="ui_reminder_bell" size={UI_TOKENS.icon.fieldControl} />,
+  daily: <OptionIcon icon="daily_log" size={UI_TOKENS.icon.fieldControl} />,
   vaccine: <OptionIcon icon={resolveCategoryIconKey('event', 'vaccine')} size={UI_TOKENS.icon.fieldControl} />,
   herbal: <OptionIcon icon={resolveCategoryIconKey('event', 'herbal')} size={UI_TOKENS.icon.fieldControl} />,
   hatch: <OptionIcon icon={resolveCategoryIconKey('event', 'hatch')} size={UI_TOKENS.icon.fieldControl} />,

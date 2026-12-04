@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-    <circle cx="64" cy="64" r="54" fill="#fef2f2" stroke="#dc2626" stroke-width="7"/>
-    <circle cx="64" cy="64" r="42" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
-    <rect x="10" y="44" width="108" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="6"/>
-    <text x="64" y="72" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="22" fill="#dc2626">فروخته شد</text>
-  </svg>
+  <defs>
+    <linearGradient id="soldTag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 62 L62 20 H102 Q108 20 108 26 V66 L66 108 Q60 114 54 108 L20 74 Q14 68 20 62 Z"
+        fill="url(#soldTag)" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="88" cy="40" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <path d="M44 68 L56 80 L78 56" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

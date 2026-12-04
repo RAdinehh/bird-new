@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5.25 5.25 117.49 117.49">
-  <polygon points="16,54 64,20 112,54" fill="#0284c7" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="26" y="54" width="76" height="54" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="5"/>
-  <!-- قطرات و ذرات ضدعفونی -->
-  <path d="M64 64 C56 76 52 82 52 88 A12 12 0 0 0 76 88 C76 82 72 76 64 64 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="4"/>
-  <circle cx="42" cy="70" r="3.5" fill="#0284c7"/>
-  <circle cx="86" cy="70" r="3.5" fill="#0284c7"/>
+  <polygon points="16,54 64,20 112,54" fill="#2563eb" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="26" y="54" width="76" height="54" rx="4" fill="#dbeafe" stroke="#1e293b" stroke-width="5"/>
+  <path d="M64 63 C55 75 51 81 51 87 A13 13 0 0 0 77 87 C77 81 73 75 64 63 Z" fill="#3b82f6" stroke="#1e40af" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M59 86 A5 5 0 0 0 64 91" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
 </svg>

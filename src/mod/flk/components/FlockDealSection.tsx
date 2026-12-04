@@ -295,7 +295,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 <button type="button" onClick={() => {
                   const updated = (form.rentPayments || []).filter((_, i) => i !== idx);
                   setForm({ ...form, rentPayments: updated });
-                }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 32, height: 38, padding: 0, fontFamily:'inherit', fontWeight: 700, flexShrink: 0 }}></button>
+                }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 32, height: 38, padding: 0, fontFamily:'inherit', fontWeight: 700, flexShrink: 0 }}>×</button>
               </div>
             ))
           )}

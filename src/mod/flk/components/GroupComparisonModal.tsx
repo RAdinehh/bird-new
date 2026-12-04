@@ -113,7 +113,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
                 type="button"
                 onClick={() => removeGroup(id)}
                 style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', padding: 0, fontSize: 14, lineHeight: 1 }}
-              ></button>
+              >×</button>
             </span>
           );
         })}

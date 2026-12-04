@@ -1,11 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.79 5.67 118.65 118.65">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 12 C39 12 23 46 23 76 C23 102 41 118 64 118 C87 118 105 102 105 76 C105 46 89 12 64 12 Z" fill="#FDE68A" stroke="#B45309" stroke-width="4.5"/>
-    <path d="M84 26 C95 42 99 64 96 86 C93 102 80 112 64 114 C78 112 90 100 92 80 C94 58 88 38 84 26 Z" fill="#FCD34D"/>
-    <circle cx="48" cy="64" r="3" fill="#B45309" fill-opacity="0.55"/>
-    <circle cx="76" cy="56" r="2.4" fill="#B45309" fill-opacity="0.45"/>
-    <circle cx="78" cy="84" r="3.2" fill="#B45309" fill-opacity="0.5"/>
-    <circle cx="46" cy="88" r="2.5" fill="#B45309" fill-opacity="0.45"/>
-    <ellipse cx="44" cy="40" rx="6.5" ry="14" transform="rotate(-18 44 40)" fill="#FFFFFF" fill-opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="eggWhite" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#f1ede6"/>
+      <stop offset="100%" stop-color="#b8afa3"/>
+    </radialGradient>
+    <radialGradient id="eggBrown" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e3a878"/>
+      <stop offset="52%" stop-color="#b56b3d"/>
+      <stop offset="100%" stop-color="#6b381a"/>
+    </radialGradient>
+    <radialGradient id="eggSpeckled" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fbf3e4"/>
+      <stop offset="58%" stop-color="#dfc298"/>
+      <stop offset="100%" stop-color="#9c784c"/>
+    </radialGradient>
+    <linearGradient id="trayDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8c8275"/>
+      <stop offset="45%" stop-color="#635a4f"/>
+      <stop offset="100%" stop-color="#3f3830"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1c1917" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- تخم پشتی (سفید طبیعی) -->
+  <g filter="url(#sh)">
+    <path d="M64 14 C48 14 38 38 38 60 C38 78 49 88 64 88 C79 88 90 78 90 60 C90 38 80 14 64 14 Z" fill="url(#eggWhite)" stroke="#44403c" stroke-width="3.2"/>
+    <ellipse cx="55" cy="34" rx="5" ry="11" transform="rotate(-14 55 34)" fill="#ffffff" opacity="0.75"/>
   </g>
+
+  <!-- تخم چپ (قهوه‌ای مزرعه‌ای با کنتراست بالا) -->
+  <g filter="url(#sh)">
+    <path d="M36 28 C21 28 12 50 12 70 C12 86 22 96 36 96 C50 96 60 86 60 70 C60 50 51 28 36 28 Z" fill="url(#eggBrown)" stroke="#3b1d0c" stroke-width="3.2"/>
+    <ellipse cx="28" cy="46" rx="4.5" ry="10" transform="rotate(-14 28 46)" fill="#fde6d2" opacity="0.55"/>
+  </g>
+
+  <!-- تخم راست (کرم خال‌دار طبیعی) -->
+  <g filter="url(#sh)">
+    <path d="M92 28 C77 28 68 50 68 70 C68 86 78 96 92 96 C106 96 116 86 116 70 C116 50 107 28 92 28 Z" fill="url(#eggSpeckled)" stroke="#4a351c" stroke-width="3.2"/>
+    <ellipse cx="84" cy="46" rx="4.5" ry="10" transform="rotate(-14 84 46)" fill="#ffffff" opacity="0.55"/>
+    <circle cx="96" cy="52" r="1.8" fill="#6b4423" opacity="0.65"/>
+    <circle cx="102" cy="64" r="2.2" fill="#6b4423" opacity="0.6"/>
+    <circle cx="88" cy="70" r="1.6" fill="#6b4423" opacity="0.65"/>
+    <circle cx="98" cy="76" r="1.5" fill="#6b4423" opacity="0.55"/>
+  </g>
+
+  <!-- شانه مقوایی تیره با لبه‌های واضح برای کنتراست -->
+  <path d="M8 76 Q22 69 36 80 Q50 69 64 80 Q78 69 92 80 Q106 69 120 76 L114 108 Q112 115 104 115 H24 Q16 115 14 108 Z" fill="url(#trayDark)" stroke="#1c1917" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M16 94 H112" stroke="#d6d3d1" stroke-width="2" opacity="0.35"/>
+  <path d="M36 80 V113 M64 80 V113 M92 80 V113" stroke="#1c1917" stroke-width="2.2" opacity="0.45"/>
 </svg>

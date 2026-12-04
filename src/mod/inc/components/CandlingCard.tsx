@@ -119,7 +119,7 @@ export default function CandlingCard(props: CandlingCardProps) {
  minWidth: 16,
  height: 36,
  }}
- ></button>
+ >×</button>
  </div>
  ))}
  <button

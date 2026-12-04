@@ -118,10 +118,15 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Grid2>
           <Field label="نوع خروج" required>
-            <Select value={reason} onChange={e => setReason(e.target.value as 'sale' | 'scrap')}>
-              <option value="sale">فروش (با مبلغ)</option>
-              <option value="scrap">اسقاط (بدون مبلغ)</option>
-            </Select>
+            <SmartSelect
+              value={reason}
+              modalTitle="نوع خروج"
+              options={[
+                { value: 'sale', label: 'فروش (با مبلغ)', icon: 'cash' },
+                { value: 'scrap', label: 'اسقاط (بدون مبلغ)', icon: 'equip_retired' },
+              ]}
+              onChange={(val: string) => setReason(val as 'sale' | 'scrap')}
+            />
           </Field>
 
           {maxQty > 1 && (
@@ -153,7 +158,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
                     value={partyId}
                     placeholder={t('label_select_placeholder')}
                     modalTitle="انتخاب خریدار"
-                    options={contacts.map(c => ({ value: String(c.id), label: String(c.name) }))}
+                    options={contacts.map(c => ({ value: String(c.id), label: String(c.name), icon: 'contact_user' }))}
                     onChange={(val: string) => setPartyId(val)}
                   />
                 </Field>

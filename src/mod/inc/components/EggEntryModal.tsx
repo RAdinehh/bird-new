@@ -96,7 +96,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* بنر راهنما */}
       {!hideHatchTip && (
         <div style={{ position: 'relative', padding: 'var(--pad-normal) 32px var(--pad-normal) var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 600, lineHeight: 1.8 }}>
-          <button type="button"aria-label="بستن راهنما"onClick={() =>{ setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip','1'); } catch {} }} style={{ position:'absolute', top: 4, left: 4, background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily:'inherit'}}></button>
+          <button type="button"aria-label="بستن راهنما"onClick={() =>{ setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip','1'); } catch {} }} style={{ position:'absolute', top: 4, left: 4, background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily:'inherit'}}>×</button>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
           <span style={{ opacity: 0.85 }}>ترتیب: غاز (۳۰) → بوقلمون (۲۸) → مرغ (۲۱)</span>
         </div>
@@ -184,7 +184,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontFamily: 'inherit',
                     }}
-                  ></button>
+                  >×</button>
                 </div>
               </div>
             );
