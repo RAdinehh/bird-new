@@ -1,16 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.85 -0.15 112.29 112.29">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- حلقه آویز بالا -->
-    <circle cx="64" cy="18" r="8" fill="none" stroke="#334155" stroke-width="4.5"/>
-    <!-- بدنه ترازوی آویز -->
-    <rect x="38" y="28" width="52" height="52" rx="12" fill="#38BDF8" stroke="#0C4A6E" stroke-width="4"/>
-    <!-- صفحه نمایش دیجیتال -->
-    <rect x="46" y="38" width="36" height="18" rx="4" fill="#0F172A"/>
-    <path d="M54 47 H74" stroke="#4ADE80" stroke-width="4"/>
-    <!-- دکمه‌ها -->
-    <circle cx="56" cy="68" r="3.5" fill="#E0F2FE"/>
-    <circle cx="72" cy="68" r="3.5" fill="#E0F2FE"/>
-    <!-- قلاب پایین -->
-    <path d="M64 80 V94 C64 104 78 104 78 96" fill="none" stroke="#334155" stroke-width="5"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <rect x="20" y="76" width="88" height="36" rx="10" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+    <rect x="34" y="86" width="60" height="16" rx="4" fill="#38bdf8"/>
+    <path d="M26 70 H102 L94 56 H34 Z" fill="#cbd5e1" stroke="#475569" stroke-width="3.5"/>
+    <circle cx="64" cy="38" r="16" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+  </svg>

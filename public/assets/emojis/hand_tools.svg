@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18.01 6.87 104.78 104.78">
-  <!-- چکش -->
-  <path d="M36 96 L84 48" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
-  <path d="M36 96 L84 48" stroke="#1e293b" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.25"/>
-  <path d="M70 28 L94 52 L104 42 C106 40 106 36 104 34 L88 18 C86 16 82 16 80 18 Z" fill="#64748b" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
-  <!-- پیچ‌گوشتی -->
-  <path d="M94 96 L58 60" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
-  <polygon points="56,58 46,52 52,46 58,56" fill="#475569" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
-  <rect x="78" y="80" width="32" height="16" rx="7" transform="rotate(45 94 88)" fill="#2563eb" stroke="#1e293b" stroke-width="4.5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <g stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="28" y1="34" x2="28" y2="108" stroke="#64748b" stroke-width="8"/>
+      <circle cx="28" cy="28" r="10" fill="#cbd5e1"/>
+      <line x1="54" y1="18" x2="54" y2="108" stroke="#475569" stroke-width="6"/>
+      <rect x="47" y="64" width="14" height="44" rx="5" fill="#f59e0b"/>
+      <line x1="80" y1="36" x2="80" y2="108" stroke="#64748b" stroke-width="8"/>
+      <circle cx="80" cy="30" r="9" fill="#cbd5e1"/>
+      <line x1="104" y1="30" x2="104" y2="108" stroke="#475569" stroke-width="8"/>
+      <path d="M90 22 H116 L112 34 H90 Z" fill="#334155"/>
+    </g>
+    <rect x="16" y="66" width="96" height="18" rx="4" fill="#1e293b"/>
+  </svg>

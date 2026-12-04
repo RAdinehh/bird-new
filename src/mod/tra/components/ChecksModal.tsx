@@ -311,7 +311,7 @@ export default function ChecksModal({ open, onClose }: Props) {
         )}
 
         {rows.length === 0 && (
-          <Empty icon={<AppIcon name="daily_log" size={24} />} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
+          <Empty icon={<AppIcon name="pay_check" size={28} />} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
         )}
 
         {rows.length > 0 && filtered.length === 0 && (

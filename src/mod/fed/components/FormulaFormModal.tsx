@@ -108,7 +108,7 @@ export default function FormulaFormModal(props: Props) {
           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}>{ing.name || 'ماده ' + fmt.count(idx + 1)}</span>
           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{line.percent ? `${fmt.num(line.percent)}٪` : 'بدون درصد'}</span>
          </div>
-         <button type="button"onClick={(e) =>{ e.stopPropagation(); removeLine(line.id); }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700, display:'flex', alignItems:'center', justifyContent:'center'}}></button>
+         <button type="button"onClick={(e) =>{ e.stopPropagation(); removeLine(line.id); }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700, display:'flex', alignItems:'center', justifyContent:'center'}}><OptionIcon icon="close_x" size={14} /></button>
         </div>
         {expandedId === line.id && (
          <>

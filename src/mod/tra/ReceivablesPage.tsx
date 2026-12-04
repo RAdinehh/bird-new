@@ -253,7 +253,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
                       onClick={() => { setMultiPayPrefill(null); setMultiPayOpen(true); }}
                       style={tab(multiPayOpen)}
                     >
-                      {kind === 'sale' ? 'دریافت گروهی' : 'پرداخت گروهی'}
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={UI_TOKENS.icon.inlineHint} /> {kind === 'sale' ? 'دریافت گروهی' : 'پرداخت گروهی'}</span>
                     </button>
                   )}
                   <button
@@ -261,14 +261,14 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
                     onClick={() => setStatementOpen(true)}
                     style={tab(statementOpen)}
                   >
-                    صورت‌حساب
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="invoice" size={UI_TOKENS.icon.inlineHint} /> صورت‌حساب</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setChecksOpen(true)}
                     style={tab(checksOpen)}
                   >
-                    چک‌ها
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> چک‌ها</span>
                   </button>
                 </div>
 

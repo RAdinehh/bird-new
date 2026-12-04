@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="16" y="12" width="32" height="40" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="3"/>
-  <text x="32" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="16" fill="#1E293B">A5</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M26 12 H78 L104 38 V116 H26 Z" fill="#ffffff" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M78 12 V38 H104" fill="#e2e8f0" stroke="#1e293b" stroke-width="7" stroke-linejoin="round"/>
+  <text x="64" y="88" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="38" fill="#0f172a">A5</text>
 </svg>

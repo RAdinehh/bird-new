@@ -1,16 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.96 17.57 105.86 105.86">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- توده دان و ذرت بیرون‌زده از سر کیسه -->
-    <path d="M36 42 C42 22 86 22 92 42 Z" fill="#FBBF24" stroke="#92400E" stroke-width="4"/>
-    <circle cx="52" cy="34" r="3" fill="#B45309"/>
-    <circle cx="64" cy="30" r="3.2" fill="#D97706"/>
-    <circle cx="76" cy="35" r="3" fill="#B45309"/>
-    <!-- لبه تاشده کیسه -->
-    <path d="M30 42 H98 L92 54 H36 Z" fill="#D99B52" stroke="#78350F" stroke-width="4"/>
-    <!-- بدنه کیسه دان -->
-    <path d="M34 54 H94 L102 104 C103 110 98 114 92 114 H36 C30 114 25 110 26 104 Z" fill="#C68B59" stroke="#5C3A1E" stroke-width="4"/>
-    <!-- نماد دانه/گندم روی کیسه -->
-    <ellipse cx="64" cy="84" rx="14" ry="18" fill="#FEF3C7" stroke="#92400E" stroke-width="3"/>
-    <path d="M64 72 V96 M57 80 L64 85 L71 80 M57 88 L64 93 L71 88" fill="none" stroke="#D97706" stroke-width="3"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="burlap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfba85"/>
+      <stop offset="55%" stop-color="#c49456"/>
+      <stop offset="100%" stop-color="#9a6b35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c897"/>
+      <stop offset="100%" stop-color="#b58345"/>
+    </linearGradient>
+  </defs>
+  <!-- تپه دانه و ذرت بالای گونی -->
+  <path d="M28 42 Q64 6 100 42 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+  <circle cx="52" cy="28" r="4" fill="#fde047"/><circle cx="66" cy="22" r="4.5" fill="#fef08a"/>
+  <circle cx="78" cy="30" r="4" fill="#fde047"/><circle cx="44" cy="36" r="3.5" fill="#fbbf24"/>
+  <circle cx="62" cy="34" r="4" fill="#d97706"/><circle cx="84" cy="37" r="3.5" fill="#fef08a"/>
+  <!-- بدنه گونی کنفی -->
+  <path d="M26 44 C20 68 20 96 16 110 C22 118 42 120 64 120 C86 120 106 118 112 110 C108 96 108 68 102 44 Z" fill="url(#burlap)" stroke="#784f22" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- لبه تاخورده دهانه گونی -->
+  <rect x="22" y="36" width="84" height="16" rx="8" fill="url(#rim)" stroke="#784f22" stroke-width="3.5"/>
+  <!-- برچسب «خوراک» روی گونی -->
+  <rect x="30" y="68" width="68" height="32" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>
+  <text x="64" y="91" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="800" font-size="22" fill="#78350f">خوراک</text>
 </svg>

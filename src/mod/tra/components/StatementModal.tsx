@@ -48,7 +48,7 @@ const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }
   payment_card: { icon: 'pay_card', label: 'دریافت کارت', color: 'var(--accent)' },
   payment_check: { icon: 'pay_check', label: 'دریافت چک', color: 'var(--accent)' },
   advance: { icon: 'cash', label: 'پیش‌پرداخت', color: 'var(--accent)' },
-  refund: { icon: 'alert_important', label: 'عودت وجه', color: 'var(--danger)' },
+  refund: { icon: 'refund_cash', label: 'عودت وجه', color: 'var(--danger)' },
 };
 
 const CHECK_INFO: Record<CheckStatus, { label: string; bg: string; color: string }> = {

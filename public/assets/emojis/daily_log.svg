@@ -1,24 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.76 -0.11 126.49 126.49">
-  <defs>
-    <linearGradient id="logCover" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#047857"/>
-    </linearGradient>
-    <linearGradient id="logPage" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F1F5F9"/>
-    </linearGradient>
-  </defs>
-  <!-- جلد و برگ دفترچه ثبت روزانه با ابعاد استاندارد 104x104 -->
-  <rect x="20" y="14" width="88" height="102" rx="16" fill="url(#logCover)" stroke="#065F46" stroke-width="3"/>
-  <rect x="28" y="22" width="72" height="86" rx="10" fill="url(#logPage)"/>
-  <!-- گیره بالای تخته ثبت -->
-  <rect x="44" y="10" width="40" height="16" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
-  <!-- خطوط چک‌لیست روزانه -->
-  <circle cx="42" cy="46" r="5" fill="#10B981"/>
-  <rect x="54" y="42" width="34" height="8" rx="4" fill="#64748B"/>
-  <circle cx="42" cy="66" r="5" fill="#10B981"/>
-  <rect x="54" y="62" width="34" height="8" rx="4" fill="#64748B"/>
-  <circle cx="42" cy="86" r="5" fill="#F59E0B"/>
-  <rect x="54" y="82" width="24" height="8" rx="4" fill="#94A3B8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <rect x="22" y="20" width="76" height="96" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="4"/>
+    <rect x="42" y="12" width="36" height="14" rx="6" fill="#2563eb"/>
+    <rect x="34" y="42" width="12" height="12" rx="3" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <path d="M36 48 L40 52 L48 42" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="54" y1="48" x2="86" y2="48" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+    <rect x="34" y="64" width="12" height="12" rx="3" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <path d="M36 70 L40 74 L48 64" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="54" y1="70" x2="86" y2="70" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+    <rect x="34" y="86" width="12" height="12" rx="3" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <path d="M36 92 L40 96 L48 86" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="54" y1="92" x2="78" y2="92" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(-40 98 96)">
+      <rect x="92" y="72" width="12" height="38" rx="4" fill="#1d4ed8"/>
+      <polygon points="92,72 104,72 98,60" fill="#f59e0b"/>
+    </g>
+  </svg>

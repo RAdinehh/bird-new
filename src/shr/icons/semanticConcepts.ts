@@ -58,7 +58,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
       'تخم‌گذار', 'گوشتی', 'مادر', 'بومی', 'صنعتی', 'تزئینی', 'بلدرچین', 'بوقلمون',
       'اردک', 'غاز', 'قوغاز', 'کبوتر', 'مرندی', 'جنسیت', 'نر', 'ماده',
     ],
-    aliases: ['chicken', 'quail', 'duck', 'turkey', 'goose', 'swan_goose', 'pigeon', 'flocks_group', 'sex_male', 'sex_female', 'sex_mixed'],
+    aliases: ['chicken', 'quail', 'duck', 'turkey', 'goose', 'swan_goose', 'pigeon', 'flock', 'sex_male', 'sex_female', 'sex_mixed'],
   },
   {
     id: 'growth_stages',
@@ -449,7 +449,7 @@ export const EXACT_TERM_ICON_MAP: Record<string, string> = {
   'تزئینی': 'ornamental',
   'نژادی': 'breed',
   'نژاد': 'breed',
-  'هم‌دوره': 'flocks_group',
+  'هم‌دوره': 'flock',
   'مزرعه': 'hall',
   'سالن': 'hall',
   'بخش': 'hall_zones',

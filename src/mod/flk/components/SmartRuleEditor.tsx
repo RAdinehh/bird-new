@@ -26,7 +26,7 @@ function resolveBreedOptionIcon(breed: { id?: string | number; standardKey?: str
   if (name.includes('قهوه‌ای چینی') || key.includes('brown-chinese') || key.includes('brown_chinese')) return 'breed_swan_goose_brown_chinese';
   if (name.includes('برنز') || key.includes('bronze')) return 'breed_turkey_bronze';
   if (name.includes('ژاپنی تخم') || key.includes('quail-layer') || key.includes('quail_layer')) return 'breed_quail_layer';
-  if (name.includes('ژاپنی') || key.includes('quail') || kind === 'quail') return 'breed_quail';
+  if (name.includes('ژاپنی') || key.includes('quail') || kind === 'quail') return 'quail';
 
   // Species fallback keys from iconManifest.ts
   if (kind === 'duck') return 'duck';
@@ -210,7 +210,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             <option value="">{t('label_all')}</option>
             <option value="active">{t('status_active')}</option>
             <option value="archived">{t('action_archive')}</option>
-            <option value="sold" data-icon="tag">فروخته‌شده</option>
+            <option value="sold" data-icon="status_sold">فروخته‌شده</option>
           </Select>
         </Field>
       </Grid2>

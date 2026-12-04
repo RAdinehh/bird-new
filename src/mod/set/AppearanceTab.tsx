@@ -12,7 +12,7 @@ export default function AppearanceTab() {
   const fmt = useFormat();
   const s = useSet();
   const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'moon_night', 'تیره']];
-  const densities: [string, string][] = [['compact', 'فشرده'], ['comfortable', 'راحت']];
+  const densities: [string, string, string][] = [['compact', 'فشرده', 'ui_modules_grid'], ['comfortable', 'راحت', 'config_sliders']];
   const papers: [string, string, string][] = [['A4', 'A4', 'paper_a4'], ['A5', 'A5', 'paper_a5']];
 
   const activeNavCount = s.bottomNav.filter(x => x).length;
@@ -110,7 +110,7 @@ export default function AppearanceTab() {
         {/* حالت نمایش */}
         <Field label="حالت نمایش">
           <Select value={s.density} onChange={e => s.update({ density: e.target.value as any })}>
-            {densities.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {densities.map(([v, l, ic]) => <option key={v} value={v} data-icon={ic}>{l}</option>)}
           </Select>
         </Field>
         <ToggleRow

@@ -19,7 +19,7 @@ const GROUPS: { id: string; name: string; icon: AppIconKey; keys: AppIconKey[] }
     name: 'گله و پرندگان',
     icon: 'flock',
     keys: [
-      'flock', 'flocks_group', 'chicken', 'chick', 'adult_bird', 'old_rooster',
+      'flock', 'flock', 'chicken', 'chick', 'adult_bird', 'old_rooster',
       'duck', 'turkey', 'goose', 'swan_goose', 'pigeon', 'quail', 'bird', 'breed',
       'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed',
       'egg', 'fertile_egg', 'broken_egg', 'soft_egg', 'dirty_egg', 'rotten_egg',

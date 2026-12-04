@@ -16,8 +16,8 @@ import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 const CUSTOMER_TYPE_ICON: Record<string, string> = {
   wholesale: 'bag',
   retail: 'tag',
-  restaurant: 'home',
-  shop: 'cash',
+  restaurant: 'shop_restaurant',
+  shop: 'shop_store',
   other: 'other',
 };
 

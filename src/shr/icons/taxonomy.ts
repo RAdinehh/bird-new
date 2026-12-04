@@ -62,7 +62,7 @@ export const DOMAIN_TAXONOMY = {
     stemKeywords: ['گله'],
   },
   flock_group: {
-    icon: 'flocks_group',
+    icon: 'flock',
     canonicalLabel: 'گروه گله',
     aliases: ['گروه‌های گله', 'گله‌های گروه', 'هم‌دوره'],
     stemKeywords: ['گروه گله', 'هم دوره'],
@@ -414,8 +414,8 @@ export const DOMAIN_TAXONOMY = {
   contact_user: {
     icon: 'contact_user',
     canonicalLabel: 'مخاطب',
-    aliases: ['مخاطب', 'مخاطبین', 'طرف حساب', 'شخص / طرف حساب', 'فروشنده', 'خریدار'],
-    stemKeywords: ['مخاطب', 'طرف حساب', 'مالک', 'فروشنده', 'خریدار'],
+    aliases: ['مخاطب', 'مخاطبین', 'طرف حساب', 'شخص / طرف حساب', 'فروشنده'],
+    stemKeywords: ['مخاطب', 'طرف حساب', 'مالک', 'فروشنده'],
   },
   archive_box: {
     icon: 'archive_box',

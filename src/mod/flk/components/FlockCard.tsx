@@ -51,7 +51,7 @@ import { useBreedStandard } from '../../../shr/hooks/useBreedStandard';
 type Fmt = ReturnType<typeof useFormat>;
 
 const GROUP_ICON: Record<FlockGroupType, string> = {
-  season: 'season', breed: 'breed', cohort: 'flocks_group', farm: 'hall', owner: 'contact_user', custom: 'folder', smart: 'gear_config',
+  season: 'season', breed: 'breed', cohort: 'flock', farm: 'hall', owner: 'contact_user', custom: 'folder', smart: 'gear_config',
 };
 
 const GROUP_COLORS: Record<FlockGroupType, { bg: string; fg: string; border: string }> = {

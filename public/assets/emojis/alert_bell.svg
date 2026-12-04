@@ -1,17 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.22 -1.03 121.56 121.56">
-  <defs>
-    <linearGradient id="goldBell" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FEF08A"/>
-      <stop offset="45%" stop-color="#FACC15"/>
-      <stop offset="100%" stop-color="#CA8A04"/>
-    </linearGradient>
-    <linearGradient id="goldClapper" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#EAB308"/>
-      <stop offset="100%" stop-color="#A16207"/>
-    </linearGradient>
-  </defs>
-  <circle cx="64" cy="17" r="7" fill="none" stroke="#CA8A04" stroke-width="5"/>
-  <path d="M51 98 C51 106 56.8 112 64 112 C71.2 112 77 106 77 98 Z" fill="url(#goldClapper)"/>
-  <path d="M64 23 C43 23 30 38 30 58 L30 78 L19.5 89.5 C17.5 91.7 19 95.5 22 95.5 L106 95.5 C109 95.5 110.5 91.7 108.5 89.5 L98 78 L98 58 C98 38 85 23 64 23 Z" fill="url(#goldBell)" stroke="#A16207" stroke-width="2.5"/>
-  <path d="M41 43 C44.5 34 52 29.5 60 28.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <path d="M24 44 C26 28 38 18 52 16" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M104 44 C102 28 90 18 76 16" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M34 48 C36 36 44 28 54 26" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M94 48 C92 36 84 28 74 26" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="64" cy="24" r="7" fill="#eab308" stroke="#0f172a" stroke-width="5"/>
+    <path d="M64 26 C42 26 32 46 32 72 L22 94 H106 L96 72 C96 46 86 26 64 26 Z" fill="#facc15" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M52 94 A12 12 0 0 0 76 94 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="6"/>
+  </svg>

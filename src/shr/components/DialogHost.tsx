@@ -284,7 +284,7 @@ export default function DialogHost() {
               color: 'var(--muted)',
               textAlign: 'center',
               lineHeight: 1.5,
-              whiteSpace: 'pre-wrap',
+              whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', wordBreak: 'break-word', maxWidth: '100%',
             }}
           >
             {formatDialogText(config.message)}

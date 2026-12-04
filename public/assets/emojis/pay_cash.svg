@@ -1,27 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.77 9.80 113.45 113.45">
-  <defs>
-    <linearGradient id="pc_bill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-    <linearGradient id="pc_bag" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
-  </defs>
-
-  <!-- اسکناس‌های سبز در پس‌زمینه (نماد پرداخت و خرید نقدی) -->
-  <rect x="44" y="18" width="66" height="40" rx="6" transform="rotate(10 44 18)" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
-  <rect x="36" y="24" width="68" height="42" rx="6" fill="url(#pc_bill)" stroke="#064E3B" stroke-width="2.4"/>
-  <circle cx="70" cy="45" r="10" fill="#A7F3D0" stroke="#065F46" stroke-width="1.8"/>
-  <path d="M70 39 L70 51 M66 42 H73 M67 48 H74" stroke="#065F46" stroke-width="2.1" stroke-linecap="round"/>
-
-  <!-- دسته کیسه خرید -->
-  <path d="M32 52 C32 38 56 38 56 52" fill="none" stroke="#78350F" stroke-width="3.4" stroke-linecap="round"/>
-
-  <!-- بدنه کیسه خرید گرم و واضح در جلو -->
-  <path d="M18 52 L70 52 L75 108 C75 111 72 114 69 114 L19 114 C16 114 13 111 13 108 Z" fill="url(#pc_bag)" stroke="#451A03" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M18 63 L70 63" stroke="#FEF3C7" stroke-width="1.8" opacity="0.7"/>
-  <!-- تیک تأیید خرید روی کیسه -->
-  <path d="M34 86 L42 94 L56 77" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <g transform="rotate(-12 64 64)">
+      <rect x="14" y="42" width="100" height="54" rx="6" fill="#2e7d32"/>
+      <rect x="10" y="34" width="100" height="54" rx="6" fill="#43a047" stroke="#1b5e20" stroke-width="3"/>
+      <rect x="18" y="42" width="84" height="38" rx="4" fill="#a5d6a7"/>
+      <circle cx="60" cy="61" r="15" fill="#2e7d32"/>
+      <text x="60" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">$</text>
+      <circle cx="30" cy="61" r="5" fill="#43a047"/><circle cx="90" cy="61" r="5" fill="#43a047"/>
+    </g>
+  </svg>

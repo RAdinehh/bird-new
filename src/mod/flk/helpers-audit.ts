@@ -13,7 +13,7 @@ export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string;
   sale:                   { icon: 'cash', label: t('sale'),                tone: 'var(--purple)' },
   return:                 { icon: 'undo_reset', label: 'برگشت',              tone: 'var(--info)' },
   correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
-  merge:                  { icon: 'flocks_group', label: 'ادغام',               tone: 'var(--info)' },
+  merge:                  { icon: 'flock', label: 'ادغام',               tone: 'var(--info)' },
   unmerge:                { icon: 'flock', label: t('action_restore'),          tone: 'var(--info)' },
   pre_sexing_observation: { icon: 'clock',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
 };

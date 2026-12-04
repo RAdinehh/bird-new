@@ -22,7 +22,7 @@ export const TRA_LOCALE = {
   amount_money: { label: 'مبلغ', icon: 'cash' },
   bank: { label: 'بانک', icon: 'bank_markazi' },
   seller: { label: 'فروشنده', icon: 'contact_user' },
-  buyer: { label: 'خریدار', icon: 'contact_user' },
+  buyer: { label: 'خریدار', icon: 'buyers_group' },
   check_number: { label: 'شماره چک', icon: 'pay_check' },
   check_in_hand: { label: 'در دست', icon: 'pay_check' },
   check_in_progress: { label: 'در جریان', icon: 'ui_update_sync' },

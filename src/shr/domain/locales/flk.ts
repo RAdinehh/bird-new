@@ -2,7 +2,7 @@ import type { DictionaryEntry } from '../dictionary';
 
 export const FLK_LOCALE = {
   flock: { label: 'گله', icon: 'flock', aliases: ['گله‌ها'] },
-  flocks_group: { label: 'گروه‌های گله', icon: 'flocks_group' },
+  flocks_group: { label: 'گروه‌های گله', icon: 'flock' },
   bird: { label: 'پرنده', icon: 'bird', aliases: ['پرندگان', 'طیور'] },
   chicken: { label: 'مرغ', icon: 'chicken' },
   chick: { label: 'جوجه یک‌روزه', icon: 'chick', aliases: ['جوجه', 'جوجه‌ها', 'جوجه گوشتی'] },

@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <path d="M14 102 L48 42 Q64 26 80 42 L114 102 Q118 110 106 110 H22 Q10 110 14 102 Z" fill="#f8fafc" stroke="#475569" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M36 96 L56 54 Q64 46 72 54 L92 96 Z" fill="#e2e8f0"/>
-  <circle cx="64" cy="78" r="22" fill="#0284c7" stroke="#0c4a6e" stroke-width="3.5"/>
-  <text x="64" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff">Ca</text></svg>
+    <path d="M40 16 H112 L106 106 H46 Z" fill="#f8fafc" stroke="#64748b" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="76,30 64,52 88,52" fill="#1e3a8a"/>
+    <line x1="56" y1="64" x2="98" y2="64" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="76" x2="94" y2="76" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 92 Q42 64 68 92 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <path d="M14 92 H70 C66 112 54 118 42 118 C30 118 18 112 14 92 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3.5"/>
+  </svg>

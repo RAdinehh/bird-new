@@ -28,7 +28,7 @@ export const TYPE_DESC: Record<FlockGroupType, string> = {
 export const TYPE_OPTIONS = [
   { value: 'season', label: 'فصلی', icon: 'cal_3m', subtitle: 'گله‌های یه فصل' },
   { value: 'breed', label: 'نژادی', icon: 'breed', subtitle: 'گله‌های هم‌نژاد (سن آزاد)' },
-  { value: 'cohort', label: 'هم‌دوره', icon: 'flocks_group', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
+  { value: 'cohort', label: 'هم‌دوره', icon: 'flock', subtitle: 'گله‌های هم‌دوره (سن نزدیک)' },
   { value: 'farm', label: 'مزرعه', icon: 'hall', subtitle: 'گله‌های یه مزرعه' },
   { value: 'owner', label: t('role_owner'), icon: 'user_account', subtitle: 'گله‌های یه مالک' },
   { value: 'custom', label: 'سفارشی', icon: 'folder', subtitle: 'دسته بندی دلخواه' },

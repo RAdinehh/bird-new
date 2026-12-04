@@ -23,7 +23,7 @@ const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", s
 const BIRD_KEYS = new Set([
   'bird', 'chicken', 'adult_bird', 'chick', 'old_rooster',
   'duck', 'turkey', 'goose', 'swan_goose', 'quail', 'pigeon',
-  'bird_industrial', 'bird_native', 'flock', 'flocks_group',
+  'bird_industrial', 'bird_native', 'flock', 'flock',
 ]);
 
 function isBirdOrBreedKey(key: string): boolean {
