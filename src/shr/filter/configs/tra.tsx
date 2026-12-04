@@ -31,7 +31,7 @@ export function getTraDealsConfig(ctx: {
         key: 'status', label: t('label_status'), kind: 'enum',
         icon: <IconActivity size={18} />,
         options: [
-          { value: 'open', label: 'باز' },
+          { value: 'open', label: t('deal_open') },
           { value: 'settled', label: 'تسویه شده' },
           { value: 'cancelled', label: 'لغو شده' },
         ],

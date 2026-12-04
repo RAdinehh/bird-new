@@ -8,24 +8,25 @@ import { resolveTermIcon } from '../icons/semanticConcepts';
  *   - ۵ گزینه و بالاتر → placement="bottom" (شیت از پایین با اسکرول روان)
  */
 import { useState, useMemo } from 'react';
-import { Input } from './ui';
+import { Input, ModalFooter } from './ui';
 import { getGlobalFormat } from '../units/useFormat';
 import SelectSheetShell, { SheetGroup, SheetItem } from './SelectSheetShell';
 import { OptionIcon } from './OptionIcon';
+import type { SelectOption } from './selectOption';
+import type { AppIconKey } from '../icons/AppIcons';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
-export interface SmartOption {
-  value: string;
-  label: string;
-  subtitle?: string;
-  group?: string;
-  disabled?: boolean;
-  icon?: string;
+export interface SmartOption extends Omit<SelectOption<string>, 'icon'> {
+  icon?: AppIconKey | (string & {});
 }
 
 interface Props {
-  value: string;
-  onChange: (value: string) => void;
+  value?: string;
+  onChange?: (value: string) => void;
+  multiple?: boolean;
+  confirmFooter?: boolean;
+  values?: string[];
+  onMultiChange?: (values: string[]) => void;
   options: SmartOption[];
   placeholder?: string;
   groupLabels?: Record<string, string>;
@@ -51,7 +52,7 @@ function resolveAutoSmartIcon(opt: SmartOption): React.ReactNode {
 }
 
 export default function SmartSelect({
-  value, onChange, options,
+  value = '', onChange, multiple = false, confirmFooter = true, values = [], onMultiChange, options,
   placeholder = t('label_select_placeholder'),
   groupLabels = {}, groupIcons = {},
   autoThreshold = 4,
@@ -64,14 +65,18 @@ export default function SmartSelect({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [draftValues, setDraftValues] = useState<string[]>([]);
 
   const borderColor = error ? 'var(--danger)' : warn ? 'var(--warn)' : 'var(--border)';
   const height = customHeight ?? (compact ? 32 : 38);
   const fontSize = compact ? 'var(--fs-sm)' : 'var(--fs-base)';
 
   const isShortList = options.length <= autoThreshold;
-  const current = options.find(o => o.value === value);
-  const canClear = !required && !!value;
+  const committedList = multiple ? (values || []) : (value ? [value] : []);
+  const selectedList = multiple ? (confirmFooter ? draftValues : committedList) : committedList;
+  const selectedOptions = options.filter(o => committedList.includes(o.value));
+  const current = !multiple ? options.find(o => o.value === value) : undefined;
+  const canClear = !required && selectedList.length > 0;
 
   const filtered = useMemo(() => {
     if (!query.trim()) return options;
@@ -101,8 +106,42 @@ export default function SmartSelect({
     setQuery('');
   };
 
+  const handleOpen = () => {
+    if (disabled) return;
+    if (multiple && confirmFooter) {
+      setDraftValues(values || []);
+    }
+    setOpen(true);
+    setQuery('');
+  };
+
+  const handleConfirm = () => {
+    if (multiple) {
+      onMultiChange?.(draftValues);
+    }
+    handleClose();
+  };
+
+  const handleCancel = () => {
+    if (multiple) {
+      setDraftValues(values || []);
+    }
+    handleClose();
+  };
+
   const handlePick = (val: string) => {
-    onChange(val);
+    if (multiple) {
+      const base = confirmFooter ? draftValues : (values || []);
+      const exists = base.includes(val);
+      const next = exists ? base.filter(x => x !== val) : [...base, val];
+      if (confirmFooter) {
+        setDraftValues(next);
+      } else {
+        onMultiChange?.(next);
+      }
+      return;
+    }
+    onChange?.(val);
     handleClose();
   };
 
@@ -111,7 +150,7 @@ export default function SmartSelect({
       <button
         type="button"
         disabled={disabled}
-        onClick={() => { if (disabled) return; setOpen(true); setQuery(''); }}
+        onClick={handleOpen}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={required ? `${placeholder} (اجباری)` : placeholder}
@@ -138,12 +177,50 @@ export default function SmartSelect({
           display: 'inline-flex', alignItems: 'center', minWidth: 0, flex: 1,
           overflow: 'visible',
         }}>
-          {current ? (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: current.icon ? 6 : 0, minWidth: 0 }}>
-                    {current.icon && <OptionIcon icon={current.icon} size={UI_TOKENS.icon.fieldControl} />}
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.2 }}>{current.label}</span>
-                </span>
-              ) : placeholder}
+          {multiple ? (
+            selectedOptions.length > 0 ? (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  minWidth: 0,
+                  width: '100%',
+                  flexWrap: 'nowrap',
+                  overflowX: 'auto',
+                  scrollbarWidth: 'none',
+                  paddingBottom: 1,
+                }}
+              >
+                {selectedOptions.map(opt => (
+                  <span
+                    key={opt.value}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      padding: '2px 7px',
+                      borderRadius: 'var(--r-sm)',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                      fontSize: 'var(--fs-xs)',
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {opt.icon && <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.inlineHint} />}
+                    <span>{opt.label}</span>
+                  </span>
+                ))}
+              </span>
+            ) : placeholder
+          ) : current ? (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: current.icon ? 6 : 0, minWidth: 0 }}>
+              {current.icon && <OptionIcon icon={current.icon} size={UI_TOKENS.icon.fieldControl} />}
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.2 }}>{current.label}</span>
+            </span>
+          ) : placeholder}
           {required && !current ? (
             <span style={{ color: 'var(--danger)', marginRight: 4 }}> *</span>
           ) : null}
@@ -157,8 +234,18 @@ export default function SmartSelect({
 
       <SelectSheetShell
         open={open}
-        onClose={handleClose}
+        onClose={handleCancel}
         placement={isShortList ? 'center' : 'bottom'}
+        footer={
+          multiple && confirmFooter ? (
+            <ModalFooter
+              actions={[
+                { label: t('action_confirm'), role: 'primary', onClick: handleConfirm },
+                { label: t('action_cancel'), role: 'secondary', onClick: handleCancel },
+              ]}
+            />
+          ) : undefined
+        }
         flush={!hasGroups}
         title={modalTitle}
         subtitle={isShortList ? undefined : `${getGlobalFormat().count(options.length)} مورد`}
@@ -193,7 +280,7 @@ export default function SmartSelect({
                       icon={o.icon || (o.group ? groupIcons[o.group] : undefined)}
                       title={o.label}
                       subtitle={o.subtitle}
-                  selected={value === o.value}
+                  selected={multiple ? selectedList.includes(o.value) : value === o.value}
                   disabled={o.disabled}
                   onClick={() => !o.disabled && handlePick(o.value)}
                 />
@@ -207,7 +294,7 @@ export default function SmartSelect({
                       icon={o.icon || (o.group ? groupIcons[o.group] : undefined)}
                       title={o.label}
                       subtitle={o.subtitle}
-              selected={value === o.value}
+              selected={multiple ? selectedList.includes(o.value) : value === o.value}
               disabled={o.disabled}
               onClick={() => !o.disabled && handlePick(o.value)}
             />

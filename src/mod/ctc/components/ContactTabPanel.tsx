@@ -25,6 +25,14 @@ import { logAction } from '../../../cor/logger/auditLog';
 import { Row } from '../helpers';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
+const CUSTOMER_TYPE_ICON: Record<string, string> = {
+  wholesale: 'bag',
+  retail: 'tag',
+  restaurant: 'home',
+  shop: 'cash',
+  other: 'other',
+};
+
 type TabId = 'all' | 'customer' | 'supplier' | 'worker';
 
 interface Props {
@@ -379,16 +387,37 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  </>
  )}
 
- {p.roles.includes('customer') && (
+ {p.roles.includes('customer') && (() => {
+ const typesList = Array.isArray(p.customerTypes) && p.customerTypes.length > 0
+ ? p.customerTypes
+ : (p.customerType ? [p.customerType] : []);
+ const typesLabel = typesList.length > 0 ? (
+ <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-end' }}>
+ {typesList.map(code => (
+ <span key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+ <OptionIcon icon={CUSTOMER_TYPE_ICON[code] || 'contact_user'} size={UI_TOKENS.icon.inlineHint} />
+ <span>{CUSTOMER_TYPES.find(x => x[0] === code)?.[1] || code}</span>
+ </span>
+ ))}
+ </span>
+ ) : '—';
+ return (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'customer')} size={UI_TOKENS.icon.inlineHint} />اطلاعات مشتری</div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
- <Row l={t('label_type')}v={CUSTOMER_TYPES.find(x =>x[0] === p.customerType)?.[1] || '—'} />
+ <Row l={t('label_type')} v={typesLabel} />
+ {typeof p.creditBalance === 'number' && p.creditBalance !== 0 && (
+ <Row l="مانده اعتبار" v={`${p.creditBalance > 0 ? 'طلبکار ' : 'بدهکار '}${fmt.money(Math.abs(p.creditBalance))}`} />
+ )}
+ {typeof p.creditLimit === 'number' && p.creditLimit > 0 && (
+ <Row l="سقف اعتبار" v={fmt.money(p.creditLimit)} />
+ )}
  {p.trustScore && <Row l="اعتبار"v={`${fmt.num(p.trustScore)} از ۱۰`} />}
  {p.defaultDiscount && <Row l="تخفیف پیش‌فرض"v={`${fmt.num(p.defaultDiscount)}٪`} />}
  </div>
  </>
- )}
+ );
+ })()}
 
  {p.roles.includes('supplier') && p.supplierTypes.length >0 && (
  <>
@@ -400,7 +429,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  color: 'var(--accent)', borderRadius: 6, fontSize: 'var(--fs-xs)',
  fontWeight: 600,
  }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={t === 'egg' ? 'fertile_egg' : t === 'chick' ? 'hatch' : t === 'adult' ? 'chicken' : t === 'feed' ? 'feed' : t === 'medicine' ? 'meds' : 'equipment'} size={UI_TOKENS.icon.inlineHint} />{SUPPLIER_TYPES.find(x => x[0] === t)?.[1] || t}</span>
+ <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={t === 'egg' ? 'fertile_egg' : t === 'chick' ? 'chick' : t === 'adult' ? 'chicken' : t === 'feed' ? 'feed' : t === 'medicine' ? 'meds' : 'equipment'} size={UI_TOKENS.icon.inlineHint} />{SUPPLIER_TYPES.find(x => x[0] === t)?.[1] || t}</span>
  </span>
  ))}
  </div>

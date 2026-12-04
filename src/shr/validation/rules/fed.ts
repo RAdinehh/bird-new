@@ -69,7 +69,7 @@ export function createFormulaSchema(ctx: ValidationContext = {}) {
     lines: z.array(z.object({
       id: z.string(),
       ingredientId: requiredId(t('sex_female')),
-      percent: floatRange('درصد', 0, 100),
+      percent: floatRange(t('unit_percent'), 0, 100),
     })).min(2, 'حداقل ۲ ماده اولیه لازم است'),
     notes: optionalStr(1000),
   }).superRefine((data, ctx) => {

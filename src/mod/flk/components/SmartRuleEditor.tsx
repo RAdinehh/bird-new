@@ -58,7 +58,7 @@ function resolveStageFieldIcon(stage: string): string {
   if (stage === 'pullet') return 'chick';
   if (stage === 'adult') return 'adult_bird';
   if (stage === 'old') return 'old_rooster';
-  if (stage === 'custom') return 'tab_config';
+  if (stage === 'custom') return 'ui_modules_grid';
   return 'clock';
 }
 
@@ -96,12 +96,12 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
     rule.minAge >= rule.maxAge;
 
   type AgeStage = 'all' | 'chick' | 'pullet' | 'adult' | 'old' | 'custom';
-  const STAGES: Array<{ key: AgeStage; label: string; min?: number; max?: number }> = [
+  const STAGES: Array<{ key: AgeStage; label: string; min?: number; max?: number; icon?: string }> = [
     { key: 'all', label: t('label_all') },
-    { key: 'chick', label: 'جوجه (۰-۶۰ روز)', min: 0, max: 60 },
-    { key: 'pullet', label: 'نیمچه (۶۰-۱۴۰ روز)', min: 60, max: 140 },
-    { key: 'adult', label: 'بالغ (۱۴۰-۵۰۰ روز)', min: 140, max: 500 },
-    { key: 'old', label: 'پیر (۵۰۰+ روز)', min: 500 },
+    { key: 'chick', label: 'جوجه (۰-۶۰ روز)', min: 0, max: 60, icon: 'age_chick' },
+    { key: 'pullet', label: 'نیمچه (۶۰-۱۴۰ روز)', min: 60, max: 140, icon: 'age_pullet' },
+    { key: 'adult', label: 'بالغ (۱۴۰-۵۰۰ روز)', min: 140, max: 500, icon: 'age_adult' },
+    { key: 'old', label: 'پیر (۵۰۰+ روز)', min: 500, icon: 'age_old' },
     { key: 'custom', label: 'سفارشی' },
   ];
 
@@ -147,7 +147,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       gap: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--purple)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="tab_config" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
         <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>
           (فقط گله‌های منطبق عضو می‌شن)
         </span>
@@ -210,7 +210,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
             <option value="">{t('label_all')}</option>
             <option value="active">{t('status_active')}</option>
             <option value="archived">{t('action_archive')}</option>
-            <option value="sold">فروخته‌شده</option>
+            <option value="sold" data-icon="tag">فروخته‌شده</option>
           </Select>
         </Field>
       </Grid2>
@@ -237,7 +237,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
         } hint={currentStage === 'all' ? 'بدون محدودیت سنی — همه گله‌ها' : undefined}>
           <Select value={currentStage} onChange={e => applyStage(e.target.value as AgeStage)}>
             {STAGES.map(s => (
-              <option key={s.key} value={s.key}>{s.label}</option>
+              <option key={s.key} value={s.key} data-icon={s.icon}>{s.label}</option>
             ))}
           </Select>
         </Field>

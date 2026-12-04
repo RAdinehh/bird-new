@@ -312,7 +312,7 @@ export default function AutocompleteSheet({
 
             {showCustom && !hideCustom && (
               <button type="button" onClick={handleCustom} style={BTN_CUSTOM}>
-                <OptionIcon icon="plus" size={16} />
+                <OptionIcon icon="ui_sparkles" size={16} />
                 <span style={{ flex: 1 }}>{customLabel} «{draft.trim()}»</span>
               </button>
             )}

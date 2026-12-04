@@ -154,7 +154,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
           }}>
             <StatBox icon="breed" label="تعداد نژاد" value={toFa(`${stats.total} نژاد`)} />
             <StatBox
-              icon="calendar"
+              icon="date"
               label="بازه سن"
               value={
                 stats.minAge != null

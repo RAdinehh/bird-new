@@ -27,7 +27,7 @@ const TYPE_ICON: Record<FlockGroupType, string> = {
 };
 
 const TYPE_LABEL: Record<FlockGroupType, string> = {
-  season: 'فصلی', breed: 'نژادی', cohort: 'هم‌دوره', farm: 'مزرعه', owner: 'مالک', custom: 'سفارشی', smart: 'هوشمند',
+  season: 'فصلی', breed: 'نژادی', cohort: 'هم‌دوره', farm: 'مزرعه', owner: t('role_owner'), custom: 'سفارشی', smart: 'هوشمند',
 };
 
 const STATUS_LABEL: Record<string, string> = {

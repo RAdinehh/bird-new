@@ -299,7 +299,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </Field>
         )}
 
-        <SectionHeader icon="calendar" title="زمان" />
+        <SectionHeader icon="date" title="زمان" />
         <Grid2>
           <Field label="تاریخ ورود" required>
             <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder={t('label_select_date')} autoToday />

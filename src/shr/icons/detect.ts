@@ -1,4 +1,5 @@
 import { normalizePersianText } from '../domain/normalizeFa';
+import { lookupByTerm } from '../domain/dictionary';
 import {
   CONCEPT_LIST,
   CONCEPT_REGISTRY,
@@ -134,6 +135,10 @@ export function resolveConceptVisual(
   input: string | null | undefined,
   prefer: 'emoji' | 'svg' = 'svg'
 ): string | null {
+  if (prefer === 'svg') {
+    const dictMatch = lookupByTerm(input);
+    if (dictMatch && dictMatch.icon !== 'unknown') return dictMatch.icon;
+  }
   const match = detectConcept(input);
   if (!match) return null;
   return prefer === 'svg' ? match.definition.icon : match.definition.emoji;

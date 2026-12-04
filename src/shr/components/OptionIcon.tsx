@@ -3,6 +3,7 @@ import { AppIcon, isValidIconKey } from '../icons/AppIcons';
 import { CONCEPT_REGISTRY, type ConceptId } from '../icons/concepts';
 import { detectConcept } from '../icons/detect';
 import { EXTRA_ICON_MAP, resolveTermIcon, SEMANTIC_CONCEPTS } from '../icons/semanticConcepts';
+import { resolveIconHierarchy } from '../icons/iconHierarchy';
 
 interface OptionIconProps {
   icon?: string | React.ReactNode;
@@ -12,6 +13,8 @@ interface OptionIconProps {
   color?: string;
   style?: React.CSSProperties;
   strict?: boolean;
+  subgroup?: string;
+  moduleId?: string;
 }
 
 const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
@@ -38,10 +41,23 @@ export function OptionIcon({
   color = 'currentColor',
   style,
   strict = false,
+  subgroup,
+  moduleId,
 }: OptionIconProps) {
   const explicitConceptDef = concept ? CONCEPT_REGISTRY[concept] : undefined;
 
-  if (!icon && !explicitConceptDef) return null;
+  if (!icon && !explicitConceptDef && !subgroup && !moduleId) return null;
+  if (!icon && !explicitConceptDef && (subgroup || moduleId)) {
+    const inherited = resolveIconHierarchy({ subgroup, moduleId });
+    if (inherited && inherited !== 'unknown' && isValidIconKey(inherited)) {
+      return (
+        <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: size, height: size, overflow: 'visible', verticalAlign: 'middle', flexShrink: 0, userSelect: 'none', ...style }}>
+          <AppIcon name={inherited} size={size} />
+        </span>
+      );
+    }
+    return null;
+  }
 
   const baseSpanStyle: React.CSSProperties = {
     display: 'inline-flex',
@@ -145,7 +161,32 @@ export function OptionIcon({
       }
     }
 
-    if (strict) return null;
+    if (strict || /^[a-zA-Z0-9_-]+$/.test(trimmed)) {
+      if (import.meta.env?.DEV && import.meta.env?.MODE !== "test") {
+        return (
+          <span
+            title={`[OptionIcon] Unresolved icon key: "${trimmed}"`}
+            data-unresolved-icon={trimmed}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: size,
+              height: size,
+              borderRadius: 4,
+              border: "1px dashed var(--danger, #e53935)",
+              color: "var(--danger, #e53935)",
+              fontSize: Math.max(10, Math.round(size * 0.6)),
+              fontWeight: 800,
+              flexShrink: 0,
+            }}
+          >
+            ?
+          </span>
+        );
+      }
+      return null;
+    }
     return (
       <span aria-hidden="true" style={emojiSpanStyle}>
         {trimmed}

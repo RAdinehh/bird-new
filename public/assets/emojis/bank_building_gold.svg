@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <polygon points="64,14 114,42 14,42" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="64" cy="31" r="5" fill="#fef3c7"/>
-  <rect x="22" y="42" width="84" height="8" fill="#d97706"/>
-  <rect x="28" y="50" width="12" height="46" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
-  <rect x="50" y="50" width="12" height="46" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
-  <rect x="72" y="50" width="12" height="46" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
-  <rect x="94" y="50" width="12" height="46" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
-  <rect x="16" y="96" width="96" height="10" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
-  <rect x="12" y="106" width="104" height="8" rx="3" fill="#92400e"/>
+  <defs>
+    <linearGradient id="b_gold_card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="url(#b_gold_card)" stroke="#451A03" stroke-width="4"/>
+  <rect x="13" y="13" width="102" height="102" rx="18" fill="none" stroke="#FDE68A" stroke-opacity="0.4" stroke-width="2.5"/>
+  <polygon points="64,30 26,50 102,50" fill="#FEF3C7"/>
+  <rect x="32" y="54" width="12" height="32" rx="3" fill="#FFFFFF"/>
+  <rect x="58" y="54" width="12" height="32" rx="3" fill="#FFFFFF"/>
+  <rect x="84" y="54" width="12" height="32" rx="3" fill="#FFFFFF"/>
+  <rect x="24" y="90" width="80" height="9" rx="4" fill="#FDE68A"/>
 </svg>

@@ -47,7 +47,7 @@ const GROUPS: GroupDef[] = [
     tabs: [
       { id: 'account',       label: 'حساب کاربری',   icon: 'tab_account' },
       { id: 'appearance',    label: 'ظاهر و نمایش',  icon: 'tab_appearance' },
-      { id: 'config',        label: 'پیکربندی',      icon: 'mode_setter' },
+      { id: 'config',        label: 'پیکربندی',      icon: 'config_sliders' },
       { id: 'notifications', label: 'اعلان‌ها',       icon: 'tab_notifications' },
       { id: 'system',        label: 'سیستم',          icon: 'tab_system' },
     ],
@@ -89,7 +89,7 @@ const TAB_COMPONENTS: Record<TabId, TabComponent[]> = {
   config: [
     { comp: EnvStandardsTab, icon: 'guide_book_teal', title: 'استانداردها', subtitle: 'دما، رطوبت، دان، وزن، تلفات', tone: 'accent' },
     { comp: UnitsTab,        icon: 'weighing', title: 'واحدها و اندازه‌گیری', subtitle: 'ارز، دما، وزن، حجم، طول، مساحت', tone: 'info' },
-    { comp: ModulesTab,       icon: 'equipment', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
+    { comp: ModulesTab,       icon: 'ui_modules_grid', title: 'ماژول‌ها',           subtitle: 'فعال / غیرفعال کردن بخش‌های نرم‌افزار', tone: 'purple' },
     { comp: HiddenOptionsTab, icon: 'ui_restore_folder', title: 'گزینه‌های مخفی',   subtitle: 'آیتم‌های حذف‌شده — بازگردانی یا حذف کامل', tone: 'info' },
   ],
   notifications: [NotificationsTab],

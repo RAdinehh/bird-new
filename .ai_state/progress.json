@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:27:03.000670+00:00",
+  "updated_at": "2026-12-03T21:33:14.222107+00:00",
   "steps": [
     {
       "id": "step-state-guard",
@@ -255,6 +255,246 @@
       "proof_cmd": "npx vitest run src/test/ctc-complex-scenarios.test.ts",
       "notes": "",
       "recorded_at": "2026-12-03T20:27:03.000526+00:00"
+    },
+    {
+      "id": "contact-tabpanel-customer-types-credit",
+      "role": "builder",
+      "summary": "نمایش چند نوع مشتری (customerTypes) و مانده/سقف اعتبار در ContactTabPanel.tsx همراه با تست",
+      "status": "done",
+      "evidence_files": [
+        "src/test/ctc-complex-scenarios.test.ts"
+      ],
+      "file_hashes": {
+        "src/test/ctc-complex-scenarios.test.ts": "4ff4d9aeedc2f5ba01f02d89b9f573070bf59a96a0935c4f2e9f1af81d975ad4"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactTabPanel.tsx src/test/ctc-complex-scenarios.test.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:33:45.875534+00:00"
+    },
+    {
+      "id": "smart-select-multiple-ctc",
+      "role": "builder",
+      "summary": "افزودن حالت چندانتخابی به SmartSelect و استفاده از آن برای انواع مشتری و تأمین‌کننده",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "cf06ba7373614e9192ad40707eb83baa31907ce9d138f249dd6120ecfe1177c9"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/SmartSelect.tsx src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:43:33.338046+00:00"
+    },
+    {
+      "id": "smart-select-multi-footer-confirm-cancel",
+      "role": "builder",
+      "summary": "افزودن فوتر ثابت تأیید و لغو با ModalFooter مشترک برای انتخاب چندتایی در SmartSelect",
+      "status": "done",
+      "evidence_files": [
+        "src/shr/components/SmartSelect.tsx"
+      ],
+      "file_hashes": {
+        "src/shr/components/SmartSelect.tsx": "e8bf341a05b620f302b2693b3dff5a1d4ec26f45cb99fb1bb8114b43ba64a265"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/SmartSelect.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:47:27.152794+00:00"
+    },
+    {
+      "id": "roles-smartselect-customer-grid2",
+      "role": "builder",
+      "summary": "استفاده از SmartSelect چندانتخابی برای نقش‌ها و چینش دوستونه فیلدهای مشتری در ContactFormModal",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "4d7cf08e1b292ba5dca59c5ee4c853c34a5a9cf0c586475e9b55d836eae4bc61"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:49:59.406856+00:00"
+    },
+    {
+      "id": "smart-select-i18n-confirm-cancel",
+      "role": "builder",
+      "summary": "استفاده از کلیدهای دیکشنری action_confirm و action_cancel در فوتر چندانتخابی SmartSelect",
+      "status": "done",
+      "evidence_files": [
+        "src/shr/components/SmartSelect.tsx"
+      ],
+      "file_hashes": {
+        "src/shr/components/SmartSelect.tsx": "e0cf2baae19de05fed653f597825a09e4a593e8814dfdbde866f5ec4f9c9edf2"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/SmartSelect.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:51:25.172009+00:00"
+    },
+    {
+      "id": "roles-no-footer-customer-grid2-no-dup-credit",
+      "role": "builder",
+      "summary": "غیرفعال کردن فوتر تأیید/لغو برای نقش‌ها، حذف تکرار سقف اعتبار و دوستونه کردن نقش‌ها با نوع مشتری",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "bf057d539b355dfe2f4df81fa309913621e0747e1c6c6a5188cc8556e3c09246"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/SmartSelect.tsx src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:57:03.317065+00:00"
+    },
+    {
+      "id": "roles-customer-supplier-conditional-grid",
+      "role": "builder",
+      "summary": "شرطی کردن چیدمان دوستونه و تک‌ستونه نقش‌ها با نوع مشتری و نوع تأمین‌کننده در ContactFormModal",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "73a8579c91c2e796c1fadd6a8a49a9b9968250ff0065d29d5763bda3a69ab6df"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T20:58:52.665445+00:00"
+    },
+    {
+      "id": "smart-select-single-row-horizontal-scroll",
+      "role": "builder",
+      "summary": "یک‌ردیفه کردن افقی چیپ‌های انتخاب‌شده در SmartSelect با ارتفاع ثابت برای جلوگیری از به هم ریختن چیدمان فرم",
+      "status": "done",
+      "evidence_files": [
+        "src/shr/components/SmartSelect.tsx"
+      ],
+      "file_hashes": {
+        "src/shr/components/SmartSelect.tsx": "75fa809f265284c917a42c4fce95237b66f0fb4d1a4884b145d6ccd6ff0690ff"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/components/SmartSelect.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:00:57.521966+00:00"
+    },
+    {
+      "id": "customer-types-shared-icons",
+      "role": "builder",
+      "summary": "یکپارچه‌سازی آیکون‌های مرتبط برای انواع مشتری در فرم و جزئیات مخاطب",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "d5e0d26750164e86b6d369a214ab440becc41f59f73419ec8cc0ccfa699472a6"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:07:17.198486+00:00"
+    },
+    {
+      "id": "contact-tab-panel-under-500-lines",
+      "role": "builder",
+      "summary": "فشرده‌سازی نمایش انواع مشتری در ContactTabPanel برای رعایت سقف ۵۰۰ خط LAW-L7",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "bcdbdcb96f00103a7da6959477ecb5d3696b9dbd93563fac08d366c35475e4b1"
+      },
+      "proof_cmd": "wc -l src/mod/ctc/components/ContactTabPanel.tsx && git --no-pager diff src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:09:24.506808+00:00"
+    },
+    {
+      "id": "contact-form-role-headers",
+      "role": "builder",
+      "summary": "افزودن سربرگ تفکیک‌شده برای بخش کارگر و سقف اعتبار مشتری در ContactFormModal",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactFormModal.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactFormModal.tsx": "ba81822546dcfd9f2d6eac2d6c1d2c30c14b98a5c7cb67fe1833a19c353d412c"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:13:18.506953+00:00"
+    },
+    {
+      "id": "fix-store-icon-key-customer-types",
+      "role": "builder",
+      "summary": "جایگزینی کلید آیکون store با کلیدهای معتبر ثبت‌شده در رجیستری برای جلوگیری از نمایش متن خام store",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "c2788fef9933f2ad662ece18c853b97fa80627135ccd23e1a9b56061de31d14b"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:17:08.660843+00:00"
+    },
+    {
+      "id": "customer-icons-only-refined",
+      "role": "builder",
+      "summary": "به‌روزرسانی آیکون‌های انواع مشتری با حفظ کامل آیکون‌های بخش تأمین‌کننده",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "4c47c4f0690a16dce4a1db2ab1232e31c3e977070da010769cc9e844e025f3ed"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:19:58.674770+00:00"
+    },
+    {
+      "id": "customer-svg-icons-from-manifest",
+      "role": "builder",
+      "summary": "استفاده از کلیدهای SVG معتبر و غیرتکراری ثبت‌شده در iconManifest برای انواع مشتری و سایر",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "1a26fedf55189e44dc89605656e108b73d7af181993b87eabd7631be003858ad"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:25:26.760483+00:00"
+    },
+    {
+      "id": "day-old-chick-uses-chick-icon",
+      "role": "builder",
+      "summary": "استفاده از کلید chick به جای hatch برای گزینه جوجه یک‌روزه در فرم و جزئیات مخاطب",
+      "status": "done",
+      "evidence_files": [
+        "src/mod/ctc/components/ContactTabPanel.tsx"
+      ],
+      "file_hashes": {
+        "src/mod/ctc/components/ContactTabPanel.tsx": "c2de63bc15c8c30a01831886d8cfd6f5fff8436564dcec0cccc208f1dd021747"
+      },
+      "proof_cmd": "git --no-pager diff src/mod/ctc/components/ContactFormModal.tsx src/mod/ctc/components/ContactTabPanel.tsx",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:29:00.841384+00:00"
+    },
+    {
+      "id": "exact-term-icon-other",
+      "role": "builder",
+      "summary": "ثبت نگاشت قطعی واژه سایر به کلید other در EXACT_TERM_ICON_MAP",
+      "status": "done",
+      "evidence_files": [
+        "src/shr/icons/semanticConcepts.ts"
+      ],
+      "file_hashes": {
+        "src/shr/icons/semanticConcepts.ts": "8843027dd6874f86f0cb461686097089dfbcab864003c777f87b680c088d3010"
+      },
+      "proof_cmd": "git --no-pager diff src/shr/icons/semanticConcepts.ts",
+      "notes": "",
+      "recorded_at": "2026-12-03T21:33:14.222011+00:00"
     }
   ]
 }

@@ -13,7 +13,7 @@ export default function AppearanceTab() {
   const s = useSet();
   const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'moon_night', 'تیره']];
   const densities: [string, string][] = [['compact', 'فشرده'], ['comfortable', 'راحت']];
-  const papers: [string, string][] = [['A4', 'A4'], ['A5', 'A5']];
+  const papers: [string, string, string][] = [['A4', 'A4', 'paper_a4'], ['A5', 'A5', 'paper_a5']];
 
   const activeNavCount = s.bottomNav.filter(x => x).length;
 
@@ -133,7 +133,7 @@ export default function AppearanceTab() {
         />
       </SettingsGroup>
 
-      <SettingsGroup icon="ui_modules_grid" title="منوی پایین" subtitle={`${fmt.count(activeNavCount)} از ۵ جای خالی`} tone="purple">
+      <SettingsGroup icon="tab_system" title="منوی پایین" subtitle={`${fmt.count(activeNavCount)} از ۵ جای خالی`} tone="purple">
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           نوار پایین را دلخواه تنظیم کنید
         </div>
@@ -200,7 +200,7 @@ export default function AppearanceTab() {
       <SettingsGroup icon="export_report" title="چاپ" subtitle={`کاغذ ${s.printPaper}`} tone="warn">
         <Field label="اندازه‌ی کاغذ پیش‌فرض">
           <Select value={s.printPaper} onChange={e => s.update({ printPaper: e.target.value as any })}>
-            {papers.map(([v, l]) => <option key={v} value={v} data-icon="export_doc">{l}</option>)}
+            {papers.map(([v, l, ic]) => <option key={v} value={v} data-icon={ic}>{l}</option>)}
           </Select>
         </Field>
       </SettingsGroup>

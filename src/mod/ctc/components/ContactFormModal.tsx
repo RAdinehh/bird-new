@@ -13,6 +13,14 @@ import { toEn , toFa} from '../../../shr/utils/fa';
 import { cardValidation, shabaValidation, accountValidation } from '../validators';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
+const CUSTOMER_TYPE_ICON: Record<string, string> = {
+  wholesale: 'bag',
+  retail: 'tag',
+  restaurant: 'home',
+  shop: 'cash',
+  other: 'other',
+};
+
 const GENDER_OPTIONS: { value: Gender; label: string }[] = [
   { value: 'unspecified', label: 'بی‌طرف' },
   { value: 'male', label: 'مرد' },
@@ -47,79 +55,83 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش مخاطب' : 'افزودن مخاطب'}
           footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
-          <Field label="نقش‌ها" required hint="یک شخص می‌تواند چند نقش داشته باشد">
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {(['customer', 'supplier', 'worker'] as Role[]).map(r => (
-                <button key={r} onClick={() => toggleRole(r)} style={{
-                  padding: '6px 12px', fontSize: 'var(--fs-sm)',
-                  background: form.roles.includes(r) ? 'var(--accent-soft)' : 'var(--btn-bg)',
-                  border: `1px solid ${form.roles.includes(r) ? 'var(--accent-border)' : 'var(--border)'}`,
-                  borderRadius: 'var(--r-sm)', color: form.roles.includes(r) ? 'var(--accent)' : 'var(--muted)',
-                  fontWeight: form.roles.includes(r) ? 600 : 500, cursor: 'pointer', fontFamily: 'inherit'
-                }}>{ROLE_LABEL[r]}</button>
-              ))}
-            </div>
-          </Field>
+          {(() => {
+            const hasCustomer = (form.roles || []).includes('customer');
+            const hasSupplier = (form.roles || []).includes('supplier');
+            const bothSelected = hasCustomer && hasSupplier;
 
-          {form.roles.includes('customer') && (
-            <Field label="نوع مشتری" hint="می‌تواند چند مورد باشد">
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {CUSTOMER_TYPES.map(([v, l]) => (
-                  <button key={v} type="button"
-                    onClick={() => {
-                      setForm(f => ({
-                        ...f,
-                        customerTypes: f.customerTypes.includes(v)
-                          ? f.customerTypes.filter(x => x !== v)
-                          : [...f.customerTypes, v]
-                      }));
-                    }}
-                    style={{
-                      padding: '6px 12px', fontSize: 'var(--fs-sm)',
-                      background: form.customerTypes.includes(v) ? 'var(--accent-soft)' : 'var(--btn-bg)',
-                      border: `1px solid ${form.customerTypes.includes(v) ? 'var(--accent-border)' : 'var(--border)'}`,
-                      borderRadius: 'var(--r-sm)',
-                      color: form.customerTypes.includes(v) ? 'var(--accent)' : 'var(--muted)',
-                      fontWeight: form.customerTypes.includes(v) ? 600 : 500,
-                      cursor: 'pointer', fontFamily: 'inherit'
-                    }}>
-                    {l}</button>
-                ))}
-              </div>
-            </Field>
-          )}
-          {form.roles.includes('supplier') && (
-            <Field label="نوع تأمین‌کننده" hint="می‌تواند چند مورد باشد">
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {SUPPLIER_TYPES.map(([v, l]) => {
-                  const active = (form.supplierTypes || []).includes(v);
-                  return (
-                    <button key={v} type="button"
-                      onClick={() => {
-                        setForm(f => ({
-                          ...f,
-                          supplierTypes: active
-                            ? (f.supplierTypes || []).filter(x => x !== v)
-                            : [...(f.supplierTypes || []), v]
-                        }));
-                      }}
-                      style={{
-                        padding: '6px 12px', fontSize: 'var(--fs-sm)',
-                        background: active ? 'var(--accent-soft)' : 'var(--btn-bg)',
-                        border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
-                        borderRadius: 'var(--r-sm)',
-                        color: active ? 'var(--accent)' : 'var(--muted)',
-                        fontWeight: active ? 600 : 500,
-                        cursor: 'pointer', fontFamily: 'inherit'
-                      }}>
-                      {l}</button>
-                  );
-                })}
-              </div>
-            </Field>
-          )}
+            const rolesField = (
+              <Field label="نقش‌ها" required hint="یک شخص می‌تواند چند نقش داشته باشد">
+                <SmartSelect
+                  multiple
+                  confirmFooter={false}
+                  modalTitle="انتخاب نقش‌ها"
+                  options={(['customer', 'supplier', 'worker'] as Role[]).map(r => ({
+                    value: r,
+                    label: ROLE_LABEL[r],
+                    icon: resolveCategoryIconKey('contact', r === 'supplier' ? 'vendor' : r),
+                  }))}
+                  values={form.roles || []}
+                  onMultiChange={next => setForm(f => ({ ...f, roles: next as Role[] }))}
+                />
+              </Field>
+            );
+
+            const customerField = hasCustomer ? (
+              <Field label="نوع مشتری" hint="می‌تواند چند مورد باشد">
+                <SmartSelect
+                  multiple
+                  modalTitle="انتخاب نوع مشتری"
+                  options={CUSTOMER_TYPES.map(([value, label]) => ({ value, label, icon: CUSTOMER_TYPE_ICON[value] || 'contact_user' }))}
+                  values={form.customerTypes || []}
+                  onMultiChange={next => setForm(f => ({ ...f, customerTypes: next }))}
+                />
+              </Field>
+            ) : null;
+
+            const supplierField = hasSupplier ? (
+              <Field label="نوع تأمین‌کننده" hint="می‌تواند چند مورد باشد">
+                <SmartSelect
+                  multiple
+                  modalTitle="انتخاب نوع تأمین‌کننده"
+                  options={SUPPLIER_TYPES.map(([value, label]) => ({
+                    value,
+                    label,
+                    icon: value === 'egg' ? 'fertile_egg' : value === 'chick' ? 'chick' : value === 'adult' ? 'chicken' : value === 'feed' ? 'feed' : value === 'medicine' ? 'meds' : 'equipment',
+                  }))}
+                  values={form.supplierTypes || []}
+                  onMultiChange={next => setForm(f => ({ ...f, supplierTypes: next }))}
+                />
+              </Field>
+            ) : null;
+
+            if (bothSelected) {
+              return (
+                <>
+                  {rolesField}
+                  {customerField}
+                  {supplierField}
+                </>
+              );
+            }
+
+            if (hasCustomer || hasSupplier) {
+              return (
+                <Grid2>
+                  {rolesField}
+                  {hasCustomer ? customerField : supplierField}
+                </Grid2>
+              );
+            }
+
+            return rolesField;
+          })()}
           {form.roles.includes('worker') && (
             <>
+              <div style={{ paddingTop: 6, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <OptionIcon icon={resolveCategoryIconKey('contact', 'worker')} size={UI_TOKENS.icon.fieldControl} />
+                <span>مشخصات کارگر</span>
+              </div>
               <Grid2>
                 <Field label="سمت / عنوان شغلی">
                   <Input placeholder="سمت" value={form.position || ''} onChange={e => setForm({ ...form, position: e.target.value })} />

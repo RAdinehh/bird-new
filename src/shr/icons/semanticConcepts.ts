@@ -1,3 +1,5 @@
+import { DISAMBIGUATION_GROUPS } from './canonicalDisambiguation';
+export { DISAMBIGUATION_GROUPS };
 import { isValidIconKey, normalizeIconKey } from './AppIcons';
 import { lookupByTerm } from '../domain/dictionary';
 /**
@@ -158,7 +160,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
     ],
     aliases: [
       'stock', 'stock_low', 'stock_empty', 'expired', 'expiring_soon',
-      'water', 'weighing', 'scale', 'pcs', 'bag', 'profit_trend',
+      'weighing', 'scale', 'pcs', 'bag', 'profit_trend',
     ],
   },
   {
@@ -167,7 +169,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
     canonicalTerm: CANONICAL_TERMS.trades,
     keywords: [
       'معاملات', 'معامله', 'مالی', 'فاکتور', 'خرید', 'فروش', 'مبلغ', 'قیمت',
-      'چک', 'شماره چک', 'سرسید', 'سرسید چک', 'طرف حساب', 'مشتری', 'فروشنده',
+      'چک', 'شماره چک', 'سرسید', 'سرسید چک',
       'تسویه', 'بدهی', 'طلب', 'بانک', 'پرداخت', 'تومان',
     ],
     aliases: [
@@ -183,26 +185,96 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
     ],
   },
   {
-    id: 'system_meta',
+    id: 'settings_core',
     iconKey: 'gear_config',
     canonicalTerm: CANONICAL_TERMS.settings,
-    keywords: [
-      'تنظیمات', 'پیکربندی', 'استاندارد', 'راهنما', 'واژه‌نامه', 'ماژول',
-      'آرشیو', 'پشتیبان', 'بازیابی', 'خروجی', 'ورودی', 'چاپ', 'تم', 'فونت',
-      'منو', 'لاگ', 'خطا', 'هشدار', 'اعلان', 'یادآور', 'سکوت', 'تقویم',
-      'امروز', 'تاریخ', 'زمان', 'ساعت', 'دوره', 'روزانه',
-    ],
+    keywords: ['تنظیمات', 'استاندارد', 'پشتیبان', 'بازیابی', 'خروجی', 'ورودی', 'چاپ', 'سکوت', 'لاگ'],
     aliases: [
-      'ui_guide_book', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid',
       'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock',
-      'ui_numbers', 'ui_separator', 'display_palette', 'bell_notify',
-      'sys_storage', 'book_guide', 'alert_bell', 'alert_info', 'alert_important',
-      'alert_critical', 'alert_warning', 'reminder', 'cal_today', 'cal_7',
-      'cal_30', 'cal_90', 'cal_all', 'clock', 'daily', 'daily_log',
-      'archive_box', 'storage_disk', 'home', 'palette', 'tag', 'folder',
-      'folder_open', 'note', 'pin', 'lock', 'stats', 'export_report',
-      'contact_user', 'manager', 'safety', 'cleaning', 'sensor', 'target',
-      'attachment', 'unknown', 'other', 'x',
+      'ui_numbers', 'ui_separator', 'sys_storage', 'storage_disk',
+    ],
+  },
+  {
+    id: 'config_tab',
+    iconKey: 'config_sliders',
+    canonicalTerm: 'پیکربندی',
+    keywords: ['پیکربندی', 'تنظیم دقیق'],
+    aliases: ['tab_config'],
+  },
+  {
+    id: 'guide_book',
+    iconKey: 'tab_guide',
+    canonicalTerm: 'راهنما',
+    keywords: ['راهنما', 'واژه‌نامه'],
+    aliases: ['ui_guide_book', 'book_guide'],
+  },
+  {
+    id: 'notifications_center',
+    iconKey: 'alert_bell',
+    canonicalTerm: 'اعلان و هشدار',
+    keywords: ['اعلان', 'هشدار', 'یادآور'],
+    aliases: [
+      'bell_notify', 'alert_info', 'alert_important', 'alert_critical',
+      'alert_warning', 'ui_reminder_bell', 'reminder',
+    ],
+  },
+  {
+    id: 'appearance_panel',
+    iconKey: 'tab_appearance',
+    canonicalTerm: 'ظاهر',
+    keywords: ['تم', 'فونت', 'ظاهر'],
+    aliases: ['display_palette', 'ui_typography', 'palette'],
+  },
+  {
+    id: 'modules_nav',
+    iconKey: 'ui_modules_grid',
+    canonicalTerm: 'ماژول‌ها',
+    keywords: ['ماژول', 'منو'],
+    aliases: ['ui_modules_grid'],
+  },
+  {
+    id: 'contacts_people',
+    iconKey: 'contact_user',
+    canonicalTerm: 'مخاطبین',
+    keywords: ['مخاطب', 'مخاطبین', 'طرف حساب', 'مشتری', 'فروشنده', 'کارگر', 'مالک', 'مدیر'],
+    aliases: ['contact_user', 'manager', 'labor', 'user_account'],
+  },
+  {
+    id: 'documents_archive',
+    iconKey: 'archive_box_amber',
+    canonicalTerm: 'اسناد و آرشیو',
+    keywords: ['سند', 'اسناد', 'آرشیو', 'فایل', 'پیوست', 'پوشه'],
+    aliases: ['archive_box', 'archive_box_amber', 'folder', 'folder_open', 'attachment'],
+  },
+  {
+    id: 'reports_analytics',
+    iconKey: 'price_chart_trend',
+    canonicalTerm: 'گزارش و تحلیل',
+    keywords: ['گزارش', 'تحلیل', 'آمار', 'نمودار', 'شاخص', 'هدف'],
+    aliases: ['stats', 'export_report', 'flock_summary_chart', 'price_chart_trend', 'target'],
+  },
+  {
+    id: 'biosecurity_safety',
+    iconKey: 'biohazard_disinfect',
+    canonicalTerm: 'امنیت زیستی و ایمنی',
+    keywords: ['امنیت زیستی', 'ایمنی', 'ضدعفونی', 'پاکسازی', 'قرنطینه'],
+    aliases: ['biosecurity', 'biohazard_disinfect', 'cleaning', 'safety'],
+  },
+  {
+    id: 'water_utilities',
+    iconKey: 'water',
+    canonicalTerm: 'آب و انرژی',
+    keywords: ['آب', 'مصرف آب', 'برق', 'سوخت', 'انرژی'],
+    aliases: ['water', 'utilities', 'fuel'],
+  },
+  {
+    id: 'time_calendar',
+    iconKey: 'cal_today',
+    canonicalTerm: 'زمان',
+    keywords: ['تقویم', 'امروز', 'تاریخ', 'زمان', 'ساعت', 'دوره', 'روزانه'],
+    aliases: [
+      'cal_today', 'cal_7', 'cal_30', 'cal_90', 'cal_all',
+      'clock', 'daily', 'daily_log',
     ],
   },
 ] as const;
@@ -282,15 +354,15 @@ export const EXTRA_ICON_MAP: Record<string, string> = {
   '🌟': 'target',
   '🔀': 'other',
   '🏠': 'hall',
-  'deal_partnership': 'cash',
+  'deal_partnership': 'handshake_deal_green',
   '📦': 'inventory',
-  '🔄': 'other',
+  '🔄': 'ui_update_sync',
   '💉': 'vet_injection',
   '➕': 'other',
   '💰': 'cash',
   '⏳': 'clock',
-  '✅': 'other',
-  '❌': 'x',
+  '✅': 'status_active',
+  '❌': 'action_close',
   '⚠️': 'alert_warning',
   '🚨': 'alert_critical',
   '🤖': 'gear_config',
@@ -316,8 +388,15 @@ export function resolveSemanticIconKey(input?: string | null): string {
   }
 
   for (const concept of SEMANTIC_CONCEPTS) {
+    if (concept.keywords.includes(cleaned)) {
+      return concept.iconKey;
+    }
+  }
+
+  const words = cleaned.split(/\s+/);
+  for (const concept of SEMANTIC_CONCEPTS) {
     for (const kw of concept.keywords) {
-      if (cleaned.includes(kw)) {
+      if (kw.length <= 2 ? words.includes(kw) : cleaned.includes(kw)) {
         return concept.iconKey;
       }
     }
@@ -333,7 +412,7 @@ export function resolveSemanticIconKey(input?: string | null): string {
  */
 export const EXACT_TERM_ICON_MAP: Record<string, string> = {
   'امروز': 'cal_today',
-  'روزانه': 'cal_today',
+  'روزانه': 'cal_1',
   'هفتگی': 'cal_7',
   '۱ روز': 'cal_1',
   '۱ روزه': 'cal_1',
@@ -376,7 +455,7 @@ export const EXACT_TERM_ICON_MAP: Record<string, string> = {
   'بخش': 'hall_zones',
   'بخش‌ها': 'hall_zones',
   'بخش سالن': 'hall_zones',
-  'مالک': 'contact_user',
+  'مالک': 'user_account',
   'مالکیت': 'deal_own',
   'شراکتی': 'deal_partnership',
   'امانی': 'deal_consignment',
@@ -384,6 +463,7 @@ export const EXACT_TERM_ICON_MAP: Record<string, string> = {
   'اجاره‌ای': 'deal_rental',
   'هوشمند': 'gear_config',
   'سفارشی': 'folder',
+  'سایر': 'other',
 };
 
 export function resolveTermIcon(label?: string, explicitIcon?: string): string | undefined {
@@ -395,3 +475,4 @@ export function resolveTermIcon(label?: string, explicitIcon?: string): string |
   }
   return explicitIcon;
 }
+

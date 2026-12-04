@@ -273,7 +273,7 @@ export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: s
   tra: { name: t('trades'), desc: 'خرید، فروش، معاملات خاص', icon: 'invoice' },
   rep: { name: 'گزارش‌ها', desc: 'تحلیل مالی و تولید', icon: 'stats' },
   alt: { name: 'هشدارها', desc: 'هشدارهای بحرانی و مهم', icon: 'alert_bell' },
-  cal: { name: t('calendar_view'), desc: 'تقویم تخصصی مرغداری', icon: 'calendar' },
+  cal: { name: t('calendar_view'), desc: 'تقویم تخصصی مرغداری', icon: 'date' },
   doc: { name: 'اسناد', desc: 'فایل‌ها و تصاویر', icon: 'attachment' },
-  set: { name: t('settings'), desc: 'همیشه فعال', icon: 'tab_config' }
+  set: { name: t('settings'), desc: 'همیشه فعال', icon: 'gear_config' }
 };

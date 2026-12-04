@@ -45,9 +45,9 @@ export default function ProfileTab() {
               value={user.role}
               onChange={e => updateSection('user', { role: e.target.value })}
             >
-              <option value="owner"data-icon="">مالک</option>
-              <option value="manager"data-icon="">مدیر</option>
-              <option value="worker"data-icon="">کارگر</option>
+              <option value="owner">{t('role_owner')}</option>
+              <option value="manager">{t('role_manager')}</option>
+              <option value="worker">{t('role_worker')}</option>
             </Select>
           </Field>
         </Grid2>

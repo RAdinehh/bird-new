@@ -1,3 +1,5 @@
+import type { AppIconKey } from '../../../shr/icons/AppIcons';
+import type { SelectOption } from '../../../shr/components/selectOption';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * UnitsTab.tsx — واحدها و قالب‌بندی (۲ ستونه)
@@ -16,6 +18,8 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const SEP_OPTIONS: ThousandSep[] = ['fa', 'en', 'space', 'dot', 'slash', 'none'];
+const DEC_ICON_MAP: Record<number, AppIconKey> = { 0: 'dec_0', 1: 'dec_1', 2: 'dec_2', 3: 'dec_3', 4: 'dec_4' };
+const SEP_ICON_MAP: Record<ThousandSep, AppIconKey> = { fa: 'sep_fa_comma', en: 'sep_comma', space: 'sep_space', dot: 'sep_dot', slash: 'sep_slash', none: 'sep_none' };
 const DEC_OPTIONS = [0, 1, 2, 3, 4];
 
 const SAMPLE = {
@@ -32,11 +36,11 @@ const SAMPLE = {
 function UnitCard({
   icon, label, value, onChange, options, preview,
 }: {
-  icon: string;
+  icon: AppIconKey;
   label: string;
   value: string;
   onChange: (v: string) => void;
-  options: readonly { v: string; l: string }[];
+  options: readonly { v: string; l: string; icon?: AppIconKey }[];
   preview: string;
 }) {
   return (
@@ -92,11 +96,8 @@ function UnitCard({
           textAlign: 'right',
           boxSizing: 'border-box',
         }}
-      >
-        {options.map(o => (
-          <option key={o.v} value={o.v}>{o.l}</option>
-        ))}
-      </Select>
+        options={options.map((o): SelectOption => ({ value: o.v, label: o.l, icon: o.icon }))}
+      />
     </div>
   );
 }
@@ -125,7 +126,7 @@ export default function UnitsTab() {
             options={[
               { v: 'toman', l: t('unit_toman') },
               { v: 'rial', l: 'ریال' },
-              { v: 'usd', l: 'دلار' },
+              { v: 'usd', l: t('unit_usd') },
             ]}
             preview={fmt.money(SAMPLE.money)}
           />
@@ -134,8 +135,8 @@ export default function UnitsTab() {
             value={units.temperature}
             onChange={v => update({ temperature: v as TempUnit })}
             options={[
-              { v: 'c', l: 'سلسیوس' },
-              { v: 'f', l: 'فارنهایت' },
+              { v: 'c', l: t('unit_celsius') },
+              { v: 'f', l: t('unit_fahrenheit') },
             ]}
             preview={fmt.temp(SAMPLE.temp)}
           />
@@ -144,10 +145,10 @@ export default function UnitsTab() {
             value={units.weight}
             onChange={v => update({ weight: v as WeightUnit })}
             options={[
-              { v: 'mg', l: 'میلی‌گرم' },
+              { v: 'mg', l: t('unit_mg') },
               { v: 'g', l: t('unit_gram') },
               { v: 'kg', l: t('unit_kg') },
-              { v: 'ton', l: 'تن' },
+              { v: 'ton', l: t('unit_ton') },
             ]}
             preview={fmt.weight(SAMPLE.weight)}
           />
@@ -167,10 +168,10 @@ export default function UnitsTab() {
             value={units.length}
             onChange={v => update({ length: v as LengthUnit })}
             options={[
-              { v: 'mm', l: 'میلی‌متر' },
-              { v: 'cm', l: 'سانتی‌متر' },
-              { v: 'm', l: 'متر' },
-              { v: 'km', l: 'کیلومتر' },
+              { v: 'mm', l: t('unit_mm') },
+              { v: 'cm', l: t('unit_cm') },
+              { v: 'm', l: t('unit_m') },
+              { v: 'km', l: t('unit_km') },
             ]}
             preview={fmt.length(SAMPLE.length)}
           />
@@ -179,8 +180,8 @@ export default function UnitsTab() {
             value={units.area}
             onChange={v => update({ area: v as AreaUnit })}
             options={[
-              { v: 'm2', l: 'مترمربع' },
-              { v: 'ha', l: 'هکتار' },
+              { v: 'm2', l: t('unit_m2') },
+              { v: 'ha', l: t('unit_ha') },
             ]}
             preview={fmt.area(SAMPLE.area)}
           />
@@ -244,8 +245,8 @@ export default function UnitsTab() {
             value={units.numberFormat}
             onChange={v => update({ numberFormat: v as NumberFormat })}
             options={[
-              { v: 'fa', l: 'فارسی' },
-              { v: 'en', l: 'انگلیسی' },
+              { v: 'fa', l: 'فارسی', icon: 'num_fa' },
+              { v: 'en', l: 'انگلیسی', icon: 'num_en' },
             ]}
             preview={fmt.int(SAMPLE.number)}
           />
@@ -253,23 +254,23 @@ export default function UnitsTab() {
             icon="ui_numbers" label="تعداد اعشار"
             value={String(units.decimals)}
             onChange={v => update({ decimals: Number(v) })}
-            options={DEC_OPTIONS.map(n => ({ v: String(n), l: `${n} رقم` }))}
+            options={DEC_OPTIONS.map(n => ({ v: String(n), l: `${n} رقم`, icon: DEC_ICON_MAP[n] }))}
             preview={fmt.num(1234.5678)}
           />
           <UnitCard
             icon="ui_separator" label="جداکننده هزار"
             value={units.thousandSep}
             onChange={v => update({ thousandSep: v as ThousandSep })}
-            options={SEP_OPTIONS.map(k => ({ v: k, l: UNIT_LABELS.thousandSep[k] }))}
+            options={SEP_OPTIONS.map(k => ({ v: k, l: UNIT_LABELS.thousandSep[k], icon: SEP_ICON_MAP[k] }))}
             preview={fmt.int(SAMPLE.number)}
           />
           <UnitCard
-            icon="calendar" label={t('calendar_view')}
+            icon="date" label={t('calendar_view')}
             value={units.dateFormat}
             onChange={v => update({ dateFormat: v as DateFormat })}
             options={[
-              { v: 'jalali', l: 'شمسی' },
-              { v: 'gregorian', l: 'میلادی' },
+              { v: 'jalali', l: 'شمسی', icon: 'cal_jalali' },
+              { v: 'gregorian', l: 'میلادی', icon: 'cal_gregorian' },
             ]}
             preview={units.dateFormat === 'jalali' ? '۱۴۰۴/۰۷/۱۲' : '2025/10/04'}
           />

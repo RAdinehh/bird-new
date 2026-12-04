@@ -7,11 +7,11 @@ export const FED_LOCALE = {
   meds: { label: 'دارو و درمان', icon: 'meds', aliases: ['دارو'] },
   vaccine: { label: 'واکسن', icon: 'vet_injection', aliases: ['واکسیناسیون'] },
   biosecurity: { label: 'امنیت زیستی', icon: 'biosecurity', aliases: ['ضدعفونی'] },
-  feed_grain: { label: 'دان', icon: 'corn' },
+  feed_grain: { label: 'دان', icon: 'feed' },
   nutrient_protein: { label: 'پروتئین', icon: 'soybean_meal' },
   nutrient_energy: { label: 'انرژی', icon: 'power' },
   nutrient_phosphorus: { label: 'فسفر', icon: 'phosphorus_calcium' },
-  nutrient_methionine: { label: 'متیونین', icon: 'amino_acid' },
+  nutrient_methionine: { label: 'متیونین', icon: 'methionine' },
   nutrient_lysine: { label: 'لیزین', icon: 'amino_acid' },
   growth_stage: { label: 'مرحله', icon: 'stats' },
   } as const satisfies Record<string, DictionaryEntry>;

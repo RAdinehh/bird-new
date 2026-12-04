@@ -8,6 +8,6 @@ export const BRD_LOCALE = {
   quail: { label: 'بلدرچین', icon: 'quail' },
   pigeon: { label: 'کبوتر', icon: 'pigeon' },
   breed_native: { label: 'بومی', icon: 'bird_native' },
-  breed_ornamental: { label: 'تزئینی', icon: 'ui_sparkles' },
+  breed_ornamental: { label: 'تزئینی', icon: 'ornamental' },
   swan_goose: { label: 'قوغاز', icon: 'swan_goose' },
 } as const satisfies Record<string, DictionaryEntry>;

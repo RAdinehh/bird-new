@@ -17,7 +17,7 @@ export const SOURCES: SourceDef[] = [
   { id: 'egg', label: 'تخم‌مرغ',    icon: 'egg', route: '/egg' },
   { id: 'inc', label: 'جوجه‌کشی',   icon: 'hatch', route: '/inc' },
   { id: 'dlg', label: t('action_daily_log'), icon: 'daily_log', route: '/dlg' },
-  { id: 'fed', label: 'جیره',       icon: 'grain', route: '/fed' },
+  { id: 'fed', label: 'جیره',       icon: 'grain_sheaf_gold', route: '/fed' },
   { id: 'alt', label: 'هشدارها',    icon: 'alert_bell', route: '/alt' },
   { id: 'brd', label: 'پرندگان',    icon: 'bird', route: '/brd' },
   { id: 'arc', label: t('action_archive'),      icon: 'storage_disk', route: '/arc' },

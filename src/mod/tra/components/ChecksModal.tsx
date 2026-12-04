@@ -22,10 +22,10 @@ const CAT_LABEL: Record<string, string> = {
 };
 
 const STATUS_INFO: Record<CheckStatus, { label: string; bg: string; color: string; icon: string }> = {
-  pending:    { label: t('check_in_hand'),   bg: 'var(--warn-soft)',   color: 'var(--warn)',   icon: 'clock' },
-  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)', icon: 'other' },
-  cleared:    { label: t('check_cleared'), bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'other' },
-  bounced:    { label: t('check_bounced'),   bg: 'var(--danger-soft)', color: 'var(--danger)', icon: 'x' },
+  pending:    { label: t('check_in_hand'),   bg: 'var(--warn-soft)',   color: 'var(--warn)',   icon: 'cal_today' },
+  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)', icon: 'ui_update_sync' },
+  cleared:    { label: t('check_cleared'), bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'check_cleared' },
+  bounced:    { label: t('check_bounced'),   bg: 'var(--danger-soft)', color: 'var(--danger)', icon: 'action_delete' },
 };
 
 type FilterKey = 'all' | 'pending' | 'in_transit' | 'cleared' | 'bounced' | 'soon';

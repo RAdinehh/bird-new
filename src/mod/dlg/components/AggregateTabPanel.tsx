@@ -460,7 +460,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
               onClick={() => setPeriod('month')}
               style={{ ...periodBtn(period === 'month'), padding: '0 10px' }}
             >
-              ماهانه
+              {t('pay_monthly')}
             </button>
           </div>
 

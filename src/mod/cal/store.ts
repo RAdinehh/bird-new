@@ -128,7 +128,7 @@ export function collectEvents(): CalEvent[] {
           title: 'Lock-down',
           subtitle: (entry.count || 0) + ' تخم — چرخش قطع',
           status: 'today',
-          icon: 'lock',
+          icon: 'ui_privacy_lock',
           refId: entry.id
         });
       }
@@ -150,7 +150,7 @@ export function collectEvents(): CalEvent[] {
             title: v.name,
             subtitle: (v.dose || '') + ' — ' + (v.method || ''),
             status: statusOf(log.date),
-            icon: 'syringe',
+            icon: 'syringe_vaccine',
             refId: log.id
           });
         }
@@ -170,7 +170,7 @@ export function collectEvents(): CalEvent[] {
             title: 'انقضای ' + item.name,
             subtitle: days + ' روز مانده',
             status: days <= 30 ? 'today' : 'future',
-            icon: 'clock',
+            icon: 'cal_today',
             refId: item.id
           });
         }
@@ -202,7 +202,7 @@ export function collectEvents(): CalEvent[] {
           title: item.name,
           subtitle: f.name + ' — ' + item.method + (daysLeft >= 0 ? ' • ' + daysLeft + ' روز مانده' : ' • گذشته'),
           status: daysLeft === 0 ? 'today' : (daysLeft < 0 ? 'past' : 'future'),
-          icon: 'syringe',
+          icon: 'syringe_dose',
           refId: f.id,
         });
       });
@@ -224,7 +224,7 @@ export function collectEvents(): CalEvent[] {
             title: inv.type === 'sale' ? 'دریافت از مشتری' : 'پرداخت به فروشنده',
             subtitle: getGlobalFormat().money(rem) + ' — فاکتور ' + (inv.number || '—'),
             status: daysFromToday(inv.dueDate) < 0 ? 'overdue' : statusOf(inv.dueDate),
-            icon: 'dollar',
+            icon: 'cash',
             refId: inv.id
           });
         }
@@ -240,7 +240,7 @@ export function collectEvents(): CalEvent[] {
               title: 'سرسید چک',
               subtitle: getGlobalFormat().money(p.amount) + (p.bank ? ' — ' + p.bank : ''),
               status: daysFromToday(p.dueDate) < 0 ? 'overdue' : statusOf(p.dueDate),
-              icon: 'bank',
+              icon: 'bank_building_gold',
               refId: inv.id
             });
           }
@@ -262,7 +262,7 @@ export function collectEvents(): CalEvent[] {
         title: 'ثبت روزانه امروز',
         subtitle: 'ثبت نشده — یادآور',
         status: 'today',
-        icon: 'note',
+        icon: 'daily_log',
         refId: today
       });
     }
@@ -284,7 +284,7 @@ export function collectEvents(): CalEvent[] {
           title: m.title,
           subtitle: (m.time ? m.time + ' — ' : '') + (m.notes || 'رویداد دستی'),
           status: statusOf(m.date),
-          icon: 'pin',
+          icon: 'ui_reminder_bell',
           refId: m.id
         });
       });
@@ -322,7 +322,7 @@ export function collectEvents(): CalEvent[] {
           title: item.name,
           subtitle: flock.name + ' — روز ' + item.day + ' • ' + item.method,
           status: diff < 0 ? 'past' : diff === 0 ? 'today' : 'future',
-          icon: 'syringe',
+          icon: 'vet_injection',
           refId: flock.id,
         });
       });
@@ -352,7 +352,7 @@ export function collectEvents(): CalEvent[] {
             title: m.name,
             subtitle: (m.dose || '') + (m.method ? ' — ' + m.method : ''),
             status: statusOf(log.date),
-            icon: 'leaf',
+            icon: 'herbal',
             refId: log.id,
           });
         });

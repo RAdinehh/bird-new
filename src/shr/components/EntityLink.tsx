@@ -16,7 +16,7 @@ export type EntityType =
 const MAP: Record<EntityType, { path: string; icon: string; tab?: string }> = {
   flock:   { path: '/flk', icon: 'chicken' },
   bird:    { path: '/brd', icon: 'hatch', tab: 'birds' },
-  breed:   { path: '/brd', icon: 'genetics', tab: 'breeds' },
+  breed:   { path: '/brd', icon: 'breed', tab: 'breeds' },
   hall:    { path: '/hal', icon: 'hall' },
   zone:    { path: '/hal', icon: 'inventory', tab: 'zones' },
   party:   { path: '/ctc', icon: 'contact_user' },

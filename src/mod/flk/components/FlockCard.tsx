@@ -147,7 +147,7 @@ export default function FlockCard(props: FlockCardProps) {
   const dealData = (f as any).dealData || {};
   const dealType = (f as any).dealType || 'own';
   const rentAmount = Number(dealData.rentAmount) || 0;
-  const rentPeriodLabel: Record<string, string> = { monthly: 'ماهانه', season: 'فصلی', total: 'کل دوره' };
+  const rentPeriodLabel: Record<string, string> = { monthly: t('pay_monthly'), season: 'فصلی', total: 'کل دوره' };
   const partnerShare = Number(dealData.partnerShare) || 0;
   const myShare = Math.max(0, 100 - partnerShare);
   const accentColor: 'accent' | 'dim' = isArchived ? 'dim' : 'accent';
@@ -422,7 +422,7 @@ export default function FlockCard(props: FlockCardProps) {
  {costs.other >0 && <Row l={t('label_other')}v={fmt.money(costs.other)} />}
  {dealType === 'rent'&& costs.rentOwed >0 && (
  <>
- <Row l={`اجاره انباشته (${rentPeriodLabel[dealData.rentPeriod || 'monthly'] || 'ماهانه'})`} v={fmt.money(costs.rentOwed)} />
+ <Row l={`اجاره انباشته (${rentPeriodLabel[dealData.rentPeriod || 'monthly'] || t('pay_monthly')})`} v={fmt.money(costs.rentOwed)} />
  {costs.rentInfo.paid >0 && (
  <Row l="پرداخت‌شده"v={fmt.money(costs.rentInfo.paid)} />
  )}

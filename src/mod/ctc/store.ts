@@ -346,7 +346,7 @@ export const useCtc = create<State>()(
 export const ROLE_LABEL: Record<Role, string> = {
   customer: 'مشتری',
   supplier: t('seller'),
-  worker: 'کارگر'
+  worker: t('role_worker')
 };
 
 export const ROLE_COLOR: Record<Role, string> = {
@@ -373,8 +373,8 @@ export const SUPPLIER_TYPES: [string, string][] = [
 ];
 
 export const SALARY_TYPES: [string, string][] = [
-  ['monthly', 'ماهانه'],
-  ['daily', 'روزانه'],
+  ['monthly', t('pay_monthly')],
+  ['daily', t('pay_daily')],
   ['hourly', 'ساعتی']
 ];
 

@@ -1,3 +1,4 @@
+import { AppIcon } from '../../../shr/icons/AppIcons';
 import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
 import { FIELD_META } from '../../../shr/constants/fieldMeta';
@@ -187,7 +188,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', width: '100%' }}>
           {err && (
             <div style={{ marginBottom: 'var(--sp-1)', padding: '10px 12px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, direction: 'rtl' }}>
-              <span aria-hidden="true"></span> <span>{err}</span>
+              <AppIcon name="alert_critical" size={16} /> <span>{err}</span>
             </div>
           )}
           <BtnRow>
@@ -242,7 +243,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             modalTitle="انتخاب نوع سفارش"
             options={[
               { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'purchase' : 'invoice' },
-              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : t('presale'), icon: 'calendar' }] : []),
+              ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : t('presale'), icon: 'date' }] : []),
             ]}
             onChange={v => setForm(f => ({ ...f, isPreorder: v === 'preorder' }))}
           />
@@ -391,6 +392,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                     title="حذف قلم"
                   >
                     
+                  <AppIcon name="action_delete" size={14} />
                   </button>
                 </div>
               </div>

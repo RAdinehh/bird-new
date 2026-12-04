@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="21.88 35.13 87.24 87.24"><g stroke-linecap="round" stroke-linejoin="round"><path d="M30 80 Q35 55 55 55 Q70 45 85 55 Q100 60 100 80 Q105 100 85 105 Q65 110 50 105 Q30 100 30 80 Z" fill="#E5E7EB" stroke="#4B5563" stroke-width="4"/><path d="M50 70 L60 62 L70 68" fill="none" stroke="#9CA3AF" stroke-width="2.5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <polygon points="44,24 72,40 72,72 44,88 16,72 16,40" fill="#22c55e" stroke="#14532d" stroke-width="4"/>
+  <polygon points="84,44 112,60 112,92 84,108 56,92 56,60" fill="#eab308" stroke="#854d0e" stroke-width="4"/>
+  <text x="44" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff">Ca</text>
+  <text x="84" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="900" fill="#1e293b">P</text></svg>

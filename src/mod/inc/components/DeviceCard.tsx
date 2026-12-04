@@ -50,7 +50,7 @@ export default function DeviceCard({
                 stats={<>
                   <StatBox icon="stats" label="استفاده" value={fmt.count(totalEggs) + '/' + fmt.count(totalCap)} tone={usagePercent > 90 ? 'warn' : 'accent'} />
                   <Dot />
-                  <StatBox icon="other" label="ورودی" value={fmt.count(activeEntries)} />
+                  <StatBox icon="hatch" label="ورودی" value={fmt.count(activeEntries)} />
                   <Dot />
                   <StatBox icon="equip_repair" label="تعمیر" value={fmt.count(logs.length)} />
                 </>}

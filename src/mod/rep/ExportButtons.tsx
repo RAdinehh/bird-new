@@ -116,7 +116,7 @@ export default function ExportButtons() {
       c.name,
       c.phone,
       c.city,
-      c.roles.map(r => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : 'کارگر').join('، ')
+      c.roles.map(r => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : t('role_worker')).join('، ')
     ]);
     exportTableToCSV('گزارش-مخاطبین', headers, rows);
   };

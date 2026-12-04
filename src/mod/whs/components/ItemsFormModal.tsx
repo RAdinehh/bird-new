@@ -437,7 +437,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   options={[
                     { value: 'active', label: t('status_active'), icon: 'equip_healthy' },
                     { value: 'repair', label: 'در تعمیر', icon: 'equip_repair' },
-                    { value: 'scrapped', label: 'اسقاط', icon: 'x' },
+                    { value: 'scrapped', label: 'اسقاط', icon: 'equip_broken' },
                   ]}
                   onChange={v => setForm({ ...form, equipmentStatus: v })}
                 />

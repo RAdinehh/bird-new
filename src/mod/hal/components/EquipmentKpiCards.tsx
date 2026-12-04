@@ -92,7 +92,7 @@ export default function EquipmentKpiCards({ total, categories, totalValue, needR
         tone="accent"
       />
       <KpiCard
-        icon="cash"
+        icon="coin_stack_gold"
         label="ارزش کل"
         value={valueText}
         tone="accent"

@@ -68,7 +68,7 @@ const REASON_OPTIONS = [
   { value: 'اشتباه شمارش', label: 'اشتباه شمارش', icon: 'pcs' },
   { value: 'اشتباه خواندن سنسور', label: 'اشتباه خواندن سنسور', icon: 'sensor' },
   { value: 'تایپ اشتباه', label: 'تایپ اشتباه', icon: 'invoice' },
-  { value: 'فراموشی ثبت', label: 'فراموشی ثبت', icon: 'other' },
+  { value: 'فراموشی ثبت', label: 'فراموشی ثبت', icon: 'clock' },
   { value: t('label_other'), label: t('label_other'), icon: 'other' },
 ];
 const REASONS = REASON_OPTIONS.map(r => r.value);

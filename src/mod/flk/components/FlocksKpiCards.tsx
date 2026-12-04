@@ -115,7 +115,7 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
         tone="purple"
       />
       <KpiCard
-        icon="cash"
+        icon="coin_stack_gold"
         label="ارزش کل"
         value={fmt.money(totalValue)}
         tone="info"

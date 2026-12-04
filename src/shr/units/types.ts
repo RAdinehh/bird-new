@@ -74,12 +74,12 @@ export const DEFAULT_UNITS: Units = {
 
 // ═══ برچسب‌های فارسی ═══
 export const UNIT_LABELS: Record<string, Record<string, string>> = {
-  currency: { rial: 'ریال', toman: t('unit_toman'), usd: 'دلار' },
+  currency: { rial: 'ریال', toman: t('unit_toman'), usd: t('unit_usd') },
   temperature: { c: 'سلسیوس °C', f: 'فارنهایت °F' },
-  weight: { mg: 'میلی‌گرم', g: t('unit_gram'), kg: t('unit_kg'), ton: 'تن' },
+  weight: { mg: t('unit_mg'), g: t('unit_gram'), kg: t('unit_kg'), ton: t('unit_ton') },
   volume: { cc: 'سی‌سی', ml: t('unit_ml'), L: t('unit_liter'), gal: 'گالن' },
-  length: { mm: 'میلی‌متر', cm: 'سانتی‌متر', m: 'متر', km: 'کیلومتر' },
-  area: { m2: 'مترمربع', ha: 'هکتار', ft2: 'فوتمربع' },
+  length: { mm: t('unit_mm'), cm: t('unit_cm'), m: t('unit_m'), km: t('unit_km') },
+  area: { m2: t('unit_m2'), ha: t('unit_ha'), ft2: 'فوتمربع' },
   time: { s: 'ثانیه', min: 'دقیقه', h: 'ساعت', day: t('unit_day') },
   numberFormat: { fa: 'فارسی', en: 'انگلیسی' },
   thousandSep: { fa: '٬ فارسی', en: ', انگلیسی', space: 'فاصله', dot: '. نقطه', slash: '/ اسلش', none: 'هیچ' },

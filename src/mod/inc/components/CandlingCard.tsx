@@ -62,7 +62,7 @@ export default function CandlingCard(props: CandlingCardProps) {
       onToggle={onToggle}
       badge={<Tag tone={lossTone}>{t('mortality')} {fmt.code(lossPercent.toFixed(0))}٪</Tag>}
       stats={<>
-        <StatBox icon="genetics" label="نطفه" value={fmt.int(Math.round(fertilePercent)) + '٪'} tone="accent" />
+        <StatBox icon="fertile_egg" label="نطفه" value={fmt.int(Math.round(fertilePercent)) + '٪'} tone="accent" />
         <Dot />
         <StatBox icon="stats" label="کندلینگ" value={fmt.count(list.length)} />
       </>}

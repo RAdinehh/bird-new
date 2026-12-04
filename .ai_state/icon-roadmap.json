@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "activePhase": "1.3",
+  "rules": [
+    "Read-Before-Reason: never guess without reading exact file:line",
+    "Never manually edit auto-generated src/shr/icons/iconManifest.ts",
+    "Red-before-Green: every new CI guard must fail on a real violation first",
+    "Definition of Done: git diff --stat + check:icons pass + direct proof"
+  ],
+  "phases": {
+    "1.1": {
+      "name": "Coverage Scanner (missing/unknown icons)",
+      "status": "completed"
+    },
+    "1.2": {
+      "name": "Semantic Collision Matrix",
+      "status": "completed"
+    },
+    "1.3": {
+      "name": "Canonical Disambiguation Table",
+      "status": "in_progress"
+    },
+    "2.1": {
+      "name": "Three-Layer Architecture (Primitive / Semantic / Component)",
+      "status": "pending"
+    },
+    "2.2": {
+      "name": "5-Level Hierarchical Resolver (Item->Text->Subgroup->Module->Default)",
+      "status": "pending"
+    },
+    "2.3": {
+      "name": "Add Missing Dedicated SVGs + sync-icons",
+      "status": "pending"
+    },
+    "3.1": {
+      "name": "One-Line Dictionary Registration",
+      "status": "pending"
+    },
+    "3.2": {
+      "name": "Auto-Inheritance for New Files",
+      "status": "pending"
+    },
+    "4.1": {
+      "name": "Temporary Alias Bridge",
+      "status": "pending"
+    },
+    "4.2": {
+      "name": "Migrate Navigation, Dashboard & Settings",
+      "status": "pending"
+    },
+    "4.3": {
+      "name": "Migrate Operational Modules",
+      "status": "pending"
+    },
+    "4.4": {
+      "name": "Remove Deprecated Aliases",
+      "status": "pending"
+    },
+    "5.1": {
+      "name": "Polysemy Context Handling",
+      "status": "pending"
+    },
+    "5.2": {
+      "name": "User-Generated Content Fallback",
+      "status": "pending"
+    },
+    "5.3": {
+      "name": "Persian Normalization Edge Cases",
+      "status": "pending"
+    },
+    "5.4": {
+      "name": "Runtime Asset Load Fallback",
+      "status": "pending"
+    },
+    "5.5": {
+      "name": "Dark Mode, Print & Small Size Audit",
+      "status": "pending"
+    },
+    "6.1": {
+      "name": "CI Gate: No-Primitive-In-Mod",
+      "status": "pending"
+    },
+    "6.2": {
+      "name": "CI Gate: Visual Uniqueness",
+      "status": "pending"
+    },
+    "6.3": {
+      "name": "CI Gate: Zero-Missing-Icon",
+      "status": "pending"
+    }
+  }
+}

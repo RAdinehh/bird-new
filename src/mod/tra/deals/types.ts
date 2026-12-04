@@ -1,3 +1,4 @@
+import { t } from '../../../shr/domain/dictionary';
 import type { DealType, SettlementType, DealGood, DealDelivery, DealSale, DealPayment } from '../store';
 export interface F {
   id?: string; type: DealType; date: string; partyId: string;
@@ -15,7 +16,7 @@ export const empty = (): F => ({
   settlementType: 'percent', settlementValue: '', cancelReason: '',
   goods: [], deliveries: [], sales: [], payments: [],
 });
-export const STATUS_LABEL: Record<string, string> = { open: 'باز', settled: 'تسویه‌شده', cancelled: 'لغوشده' };
+export const STATUS_LABEL: Record<string, string> = { open: t('deal_open'), settled: 'تسویه‌شده', cancelled: 'لغوشده' };
 export function isSameIdentity(a: DealGood, b: DealGood): boolean {
   return (
     (a.category || '') === (b.category || '') &&

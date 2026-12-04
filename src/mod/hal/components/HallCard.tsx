@@ -113,7 +113,7 @@ export default function HallCard(props: HallCardProps) {
           const st = h.status || (hallFlocks.length > 0 ? 'active' : 'empty');
           type Tone = 'green' | 'gray' | 'blue' | 'warn' | 'red' | 'purple' | 'accent' | 'dim' | 'amber' | 'info' | 'danger';
           const map: Record<string, { icon: string; label: string; tone: Tone }> = {
-            active:     { icon: 'stock',      label: t('status_active'),      tone: 'green' },
+            active:     { icon: 'status_active',      label: t('status_active'),      tone: 'green' },
             empty:      { icon: 'hall_empty', label: 'خالی',      tone: 'gray' },
             sanitizing: { icon: 'hall_sanitizing', label: 'ضدعفونی',   tone: 'blue' },
             maintenance:{ icon: 'equip_repair', label: 'تعمیر',     tone: 'warn' },

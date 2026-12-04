@@ -867,7 +867,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <option value="percent">درصدی</option>
               <option value="per_unit">هر واحد</option>
               <option value="fixed">مبلغ ثابت</option>
-              <option value="rental">ماهانه</option>
+              <option value="rental">{t('pay_monthly')}</option>
               <option value="barter">تهاتر</option>
             </Select>
           </Field>
@@ -905,7 +905,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         )}
 
           {form.type === 'partnership' && (
-            <Field label="درصد" hint="۰ تا ۱۰۰" error={showError?.('percent')} onTouch={() => markTouched?.('percent')}>
+            <Field label={t('unit_percent')} hint="۰ تا ۱۰۰" error={showError?.('percent')} onTouch={() => markTouched?.('percent')}>
               <PercentField placeholder="۰" value={form.percent} onChange={e => setForm({...form, percent: e.target.value})} />
             </Field>
           )}
@@ -918,7 +918,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         <Field label={t('label_status')} help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
           <Select value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
-            <option value="open">باز</option>
+            <option value="open">{t('deal_open')}</option>
             <option value="settled">تسویه‌شده</option>
             <option value="cancelled">لغوشده</option>
           </Select>

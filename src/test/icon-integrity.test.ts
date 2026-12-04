@@ -1,3 +1,7 @@
+import * as fsAst from "node:fs";
+import * as pathAst from "node:path";
+import tsAst from "typescript";
+import { MODULE_DEFAULT_ICONS, resolveIconHierarchy } from '../shr/icons/iconHierarchy';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -12,6 +16,7 @@ import {
 } from '../shr/icons/AppIcons';
 import { ICON_ASSET_FILES } from '../shr/icons/iconManifest';
 import { CONCEPT_REGISTRY } from '../shr/icons/concepts';
+import { SEMANTIC_CONCEPTS, resolveSemanticIconKey, } from '../shr/icons/semanticConcepts';
 import {
   DOMAIN_TAXONOMY,
   POLYSEMOUS_TERMS,
@@ -419,8 +424,8 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
 
     expect(
       lazyOtherCount,
-      `[U3] Lazy icon="other" usage exceeded ratchet ceiling (${lazyOtherCount} > 14)`
-    ).toBeLessThanOrEqual(14);
+      `[U3] Lazy icon="other" usage exceeded ratchet ceiling (${lazyOtherCount} > 5)`
+    ).toBeLessThanOrEqual(5);
   }, 15000);
 
   it('[U4] Executable Fitness Function: zero dead/unreferenced source files in src/', () => {
@@ -488,4 +493,148 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
       `[U5] 'as any' bypasses exceeded ratchet ceiling (${currentAsAny} > 531)`
     ).toBeLessThanOrEqual(531);
   }, 15000);
+
+  it('[SEMANTIC-BUDGET] no concept may exceed 15 aliases (except frozen legacy ceilings)', () => {
+    const LEGACY_CEILINGS: Record<string, number> = { equipment_core: 61, finance_trade: 42, feed_nutrition: 19 };
+    const over = SEMANTIC_CONCEPTS
+      .filter(c => c.aliases.length > (LEGACY_CEILINGS[c.id] ?? 15))
+      .map(c => `${c.id}: ${c.aliases.length} (max ${LEGACY_CEILINGS[c.id] ?? 15})`);
+    expect(over, `concepts exceeding alias budget:\n${over.join("\n")}`).toEqual([]);
+  });
+
+  it('[SEMANTIC-NO-CROSS-CLAIM] no alias claimed by two concepts', () => {
+    const claims = new Map<string, string[]>();
+    for (const c of SEMANTIC_CONCEPTS) {
+      for (const a of c.aliases) {
+        if (!claims.has(a)) claims.set(a, []);
+        claims.get(a)!.push(c.id);
+      }
+    }
+    const dup = [...claims.entries()].filter(([, ids]) => ids.length > 1);
+    expect(dup, `duplicated aliases:\n${dup.map(([a, ids]) => `${a} <- ${ids.join(", ")}`).join("\n")}`).toEqual([]);
+  });
+
+
+
+  it('[HIERARCHY-5-LEVEL] enforces Item -> Text -> Subgroup -> Module -> Default precedence', () => {
+    // Level 1: Item overrides everything
+    expect(resolveIconHierarchy({
+      itemIcon: 'rooster_red',
+      text: 'تلفات روزانه',
+      subgroup: 'feed',
+      moduleId: 'whs',
+    })).toBe('rooster_red');
+
+    // Level 2: Text overrides Subgroup & Module
+    expect(resolveIconHierarchy({
+      text: 'تلفات روزانه',
+      subgroup: 'feed',
+      moduleId: 'whs',
+    })).toBe('mortality');
+
+    // Level 3: Subgroup overrides Module when Text is unresolved
+    expect(resolveIconHierarchy({
+      text: 'مورد خاص نامشخص',
+      subgroup: 'واکسن',
+      moduleId: 'whs',
+    })).toBe('vet_injection');
+
+    // Level 4: Module overrides Default when Item/Text/Subgroup are absent
+    expect(resolveIconHierarchy({
+      text: 'مورد خاص نامشخص',
+      moduleId: 'tra',
+    })).toBe('invoice');
+
+    // Level 5: Default fallback when nothing matches
+    expect(resolveIconHierarchy({
+      text: 'مورد خاص نامشخص',
+    })).toBe('unknown');
+
+    // Category A semantic concepts resolution
+    expect(resolveSemanticIconKey('طرف حساب')).toBe('contact_user');
+    expect(resolveSemanticIconKey('اسناد')).toBe('archive_box_amber');
+    expect(resolveSemanticIconKey('امنیت زیستی')).toBe('biosecurity');
+  });
+
+  it("[NO-EMPTY-ICON-SHELL] No new empty <button> or <span aria-hidden> shells (Ratchet)", () => {
+    const MAX_EMPTY_BUTTONS = 32;
+    const MAX_EMPTY_SPANS = 0;
+    const walk = (dir: string, out: string[] = []): string[] => {
+      for (const e of fsAst.readdirSync(dir, { withFileTypes: true })) {
+        const p = pathAst.join(dir, e.name);
+        if (e.isDirectory()) {
+          if (p === "src/test") continue;
+          walk(p, out);
+        } else if (/\.(ts|tsx)$/.test(e.name)) out.push(p);
+      }
+      return out;
+    };
+    const emptyButtons: string[] = [];
+    const emptySpans: string[] = [];
+    for (const f of walk("src")) {
+      const code = fsAst.readFileSync(f, "utf8");
+      const sf = tsAst.createSourceFile(f, code, tsAst.ScriptTarget.Latest, true, f.endsWith(".tsx") ? tsAst.ScriptKind.TSX : tsAst.ScriptKind.TS);
+      const visit = (node: tsAst.Node) => {
+        if (tsAst.isJsxElement(node)) {
+          const tag = node.openingElement.tagName.getText(sf);
+          const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+          const hasContent = node.children.some((c) => {
+            if (tsAst.isJsxText(c)) return c.text.trim().length > 0;
+            if (tsAst.isJsxExpression(c)) return c.expression != null;
+            return true;
+          });
+          if (!hasContent && tag === "button") emptyButtons.push(`${f}:${line}`);
+          if (!hasContent && tag === "span") {
+            const hasAriaHidden = node.openingElement.attributes.properties.some(
+              (a) => tsAst.isJsxAttribute(a) && a.name.getText(sf) === "aria-hidden"
+            );
+            if (hasAriaHidden) emptySpans.push(`${f}:${line}`);
+          }
+        }
+        tsAst.forEachChild(node, visit);
+      };
+      visit(sf);
+    }
+    expect(emptyButtons.length, `Empty <button> regressed (${emptyButtons.length} > ${MAX_EMPTY_BUTTONS}): ${emptyButtons.slice(0, 8).join(", ")}`).toBeLessThanOrEqual(MAX_EMPTY_BUTTONS);
+    expect(emptySpans.length, `Empty <span aria-hidden> regressed (${emptySpans.length} > ${MAX_EMPTY_SPANS}): ${emptySpans.join(", ")}`).toBeLessThanOrEqual(MAX_EMPTY_SPANS);
+  });
+
+  it("[SELECT-OPTION-COVERAGE] No new raw <option> or iconless option objects in src/mod/ (Ratchet)", () => {
+    const MAX_RAW_OPTIONS = 126;
+    const MAX_NO_ICON_OBJECTS = 101;
+    const walk = (dir: string, out: string[] = []): string[] => {
+      for (const e of fsAst.readdirSync(dir, { withFileTypes: true })) {
+        const p = pathAst.join(dir, e.name);
+        if (e.isDirectory()) walk(p, out);
+        else if (/\.(ts|tsx)$/.test(e.name)) out.push(p);
+      }
+      return out;
+    };
+    let rawOptions = 0;
+    let noIconObjs = 0;
+    for (const f of walk("src/mod")) {
+      const code = fsAst.readFileSync(f, "utf8");
+      const sf = tsAst.createSourceFile(f, code, tsAst.ScriptTarget.Latest, true, f.endsWith(".tsx") ? tsAst.ScriptKind.TSX : tsAst.ScriptKind.TS);
+      const visit = (node: tsAst.Node) => {
+        if (tsAst.isJsxElement(node) && node.openingElement.tagName.getText(sf) === "option") {
+          rawOptions++;
+        }
+        if (tsAst.isObjectLiteralExpression(node)) {
+          const keys = new Set<string>();
+          for (const prop of node.properties) {
+            if (tsAst.isPropertyAssignment(prop) || tsAst.isShorthandPropertyAssignment(prop)) {
+              keys.add(prop.name.getText(sf).replace(/^["']|["']$/g, ""));
+            }
+          }
+          if (((keys.has("value") && keys.has("label")) || (keys.has("v") && keys.has("l"))) && !keys.has("icon")) {
+            noIconObjs++;
+          }
+        }
+        tsAst.forEachChild(node, visit);
+      };
+      visit(sf);
+    }
+    expect(rawOptions, `Raw <option> regressed (${rawOptions} > ${MAX_RAW_OPTIONS})`).toBeLessThanOrEqual(MAX_RAW_OPTIONS);
+    expect(noIconObjs, `Iconless option objects regressed (${noIconObjs} > ${MAX_NO_ICON_OBJECTS})`).toBeLessThanOrEqual(MAX_NO_ICON_OBJECTS);
+  });
 });

@@ -50,8 +50,8 @@ export const useManual = create<State>()(
 );
 
 export const TYPE_OPTIONS: { id: EventType; label: string; icon: string }[] = [
-  { id: 'daily', label: t('action_daily_log'), icon: 'daily' },
-  { id: 'vaccine', label: 'واکسن / دارو', icon: 'vaccine' },
+  { id: 'daily', label: t('action_daily_log'), icon: 'daily_log' },
+  { id: 'vaccine', label: 'واکسن / دارو', icon: 'syringe_vaccine' },
   { id: 'herbal', label: t('herbal'), icon: 'herbal' },
   { id: 'hatch', label: 'جوجه‌کشی', icon: 'hatch' },
   { id: 'payment', label: 'مالی', icon: 'cash' },

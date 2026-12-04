@@ -138,4 +138,19 @@ describe('سناریوهای پیچیده و نادر مخاطبین (ctc + تع
     expect(migrated.contacts[0].id).toBe('legacy-1');
     expect(migrated.contacts[0].customerTypes).toEqual(['retail']);
   });
+
+  it('پشتیبانی از چند نوع مشتری (customerTypes) در کنار فیلد قدیمی customerType', () => {
+    useCtc.getState().add(
+      makePerson({
+        name: 'مشتری ترکیبی',
+        roles: ['customer'],
+        customerType: 'retail',
+        customerTypes: ['wholesale', 'retail'],
+        creditLimit: 2500000,
+      }),
+    );
+    const created = useCtc.getState().contacts[0];
+    expect(created.customerTypes).toEqual(['wholesale', 'retail']);
+    expect(created.creditLimit).toBe(2500000);
+  });
 });

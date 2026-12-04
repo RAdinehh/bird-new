@@ -519,7 +519,7 @@ export const CATEGORY_DEFAULTS: Record<ItemCategory, {
 
 export const UNIT_LABEL: Record<ItemUnit, string> = {
   kg: t('unit_kg'), g: t('unit_gram'), l: t('unit_liter'), L: t('unit_liter'),  ml: t('unit_ml'),
-  pcs: t('unit_pcs'), vial: 'ویال', pack: 'بسته', ton: 'تن', bag: 'کیسه', dose: t('unit_dose')
+  pcs: t('unit_pcs'), vial: 'ویال', pack: 'بسته', ton: t('unit_ton'), bag: 'کیسه', dose: t('unit_dose')
 };
 
 export const MOVEMENT_REASON: Record<MovementReason, string> = {

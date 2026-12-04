@@ -1,3 +1,4 @@
+import { AppIcon } from '../../shr/icons/AppIcons';
 import { t } from '../../shr/domain/dictionary';
 import { IconCalendar } from '../../shr/icons';
 import { useFormat } from '../../shr/units/useFormat';
@@ -63,9 +64,7 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
         padding: 'var(--pad-normal)'
       }}>
         <button type="button" onClick={goPrev} style={navBtn}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          <AppIcon name="cal_arrow_right" size={14} />
         </button>
 
         <div style={{ flex: 1, textAlign: 'center' }}>
@@ -78,9 +77,7 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
         </div>
 
         <button type="button" onClick={goNext} style={navBtn}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+          <AppIcon name="cal_arrow_left" size={14} />
         </button>
       </div>
 
@@ -217,7 +214,7 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
               {type === 'hatch' ? 'جوجه‌کشی' :
                type === 'vaccine' ? t('vaccine') :
                type === 'payment' ? 'مالی' :
-               type === 'herbal' ? 'گیاهی' : type === 'daily' ? 'روزانه' : t('label_other')}
+               type === 'herbal' ? 'گیاهی' : type === 'daily' ? t('pay_daily') : t('label_other')}
             </span>
           </div>
         ))}

@@ -40,7 +40,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
     units: [
       { value: 'kg',  label: t('unit_kg'), factor: 1,     dimension: 'mass' },
       { value: 'g',   label: t('unit_gram'),     factor: 0.001, dimension: 'mass' },
-      { value: 'ton', label: 'تن',      factor: 1000,  dimension: 'mass' },
+      { value: 'ton', label: t('unit_ton'),      factor: 1000,  dimension: 'mass' },
       { value: 'bag', label: 'کیسه (۲۵ کیلو)', factor: 25, dimension: 'mass' },
     ],
     default: 'kg',
@@ -107,7 +107,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
     baseUnit: 'kg',
     units: [
       { value: 'kg',  label: t('unit_kg'), factor: 1,    dimension: 'mass' },
-      { value: 'ton', label: 'تن',      factor: 1000, dimension: 'mass' },
+      { value: 'ton', label: t('unit_ton'),      factor: 1000, dimension: 'mass' },
       { value: 'bag', label: 'کیسه',    factor: 25,   dimension: 'mass' },
     ],
     default: 'kg',
@@ -119,7 +119,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
     units: [
       { value: 'pcs',    label: t('unit_pcs'),     factor: 1,    dimension: 'count' },
       { value: 'kg',     label: t('unit_kg'), factor: 1,    dimension: 'mass' },
-      { value: 'ton',    label: 'تن',      factor: 1000, dimension: 'mass' },
+      { value: 'ton',    label: t('unit_ton'),      factor: 1000, dimension: 'mass' },
       { value: 'l',      label: t('unit_liter'),    factor: 1,    dimension: 'volume' },
       { value: 'bag',    label: 'کیسه',    factor: null, dimension: 'mass' },
       { value: 'roll',   label: 'رول',     factor: 1,    dimension: 'count' },
@@ -128,7 +128,7 @@ export const UOM_RULES: Record<string, UOMRule> = {
       { value: 'month',  label: t('label_month'),     factor: 1,    dimension: 'count' },
       { value: 'bill',   label: 'قبض',     factor: 1,    dimension: 'count' },
       { value: 'trip',   label: 'دربستی',  factor: 1,    dimension: 'count' },
-      { value: 'km',     label: 'کیلومتر', factor: 1,    dimension: 'count' },
+      { value: 'km',     label: t('unit_km'), factor: 1,    dimension: 'count' },
       { value: 'visit',  label: 'نوبت',    factor: 1,    dimension: 'count' },
       { value: 'sample', label: 'نمونه',   factor: 1,    dimension: 'count' },
       { value: 'flat',   label: 'مقطوع',   factor: 1,    dimension: 'count' },

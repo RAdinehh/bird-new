@@ -80,7 +80,7 @@ export default function EquipmentCard({ nav }: Props) {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
         <KpiCard
-          icon="cash"
+          icon="coin_stack_gold"
           label="ارزش تجهیزات"
           value={stats.totalValue}
           unit={t('unit_toman')}

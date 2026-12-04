@@ -9,6 +9,7 @@ import { t } from '../../domain/dictionary';
 import React, { useMemo, useState } from "react";
 import SelectSheetShell, { SheetGroup, SheetItem } from "../SelectSheetShell";
 import { OptionIcon } from "../OptionIcon";
+import type { SelectOption } from "../selectOption";
 import { resolveTermIcon } from "../../icons/semanticConcepts";
 import { Input } from "./Input";
 import { getGlobalFormat } from "../../units/useFormat";
@@ -22,6 +23,10 @@ interface ParsedOption {
 }
 
 const GENERIC_EMPTY_LABELS = new Set([t('label_select_placeholder'), "— انتخاب کنید —", "انتخاب", "انتخاب کنید"]);
+
+function stripParensForIconLookup(label: string): string {
+  return label.replace(/\s*[（(][^）)]*[）)]\s*/g, " ").trim();
+}
 
 function extractText(node: React.ReactNode): string {
   if (node == null || typeof node === "boolean") return "";
@@ -58,10 +63,11 @@ function parseOptions(children: React.ReactNode, group?: string, out: ParsedOpti
       const label = extractText(props?.children).trim();
       const val = props?.value !== undefined ? String(props.value) : label;
       const explicitIcon = (props as any)["data-icon"] ?? (props as any)?.icon;
-      const isNeutralEmpty = val === "" || /^—.*—$/.test(label) || GENERIC_EMPTY_LABELS.has(label);
+      const isNeutralEmpty = /^—.*—$/.test(label) || GENERIC_EMPTY_LABELS.has(label);
+      const lookupLabel = stripParensForIconLookup(label);
       const icon = explicitIcon !== undefined
         ? renderParsedIcon(explicitIcon)
-        : (!isNeutralEmpty && label ? <OptionIcon icon={resolveTermIcon(label) || label} size={16} strict /> : undefined);
+        : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={16} strict /> : undefined);
       out.push({ value: val, label: label || val, icon, disabled: !!props?.disabled, group });
     }
   });
@@ -69,7 +75,8 @@ function parseOptions(children: React.ReactNode, group?: string, out: ParsedOpti
 }
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  options?: readonly SelectOption[];
   error?: string;
   warn?: string;
   modalTitle?: string;
@@ -77,6 +84,7 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
 
 export function Select({
   children,
+  options: propOptions,
   style,
   error,
   warn,
@@ -98,7 +106,20 @@ export function Select({
   const isControlled = value !== undefined;
   const currentVal = String(isControlled ? (value ?? "") : internalVal);
 
-  const rawOptions = useMemo(() => parseOptions(children), [children]);
+  const rawOptions = useMemo(() => {
+    if (propOptions) {
+      return propOptions.map((o) => {
+        const label = o.label.trim();
+        const isNeutralEmpty = /^—.*—$/.test(label) || GENERIC_EMPTY_LABELS.has(label);
+        const lookupLabel = stripParensForIconLookup(label);
+        const icon = o.icon !== undefined
+          ? renderParsedIcon(o.icon)
+          : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={16} strict /> : undefined);
+        return { value: String(o.value), label: label || String(o.value), icon, disabled: !!o.disabled, group: o.group };
+      });
+    }
+    return parseOptions(children);
+  }, [propOptions, children]);
   const genericEmpty = useMemo(
     () => rawOptions.find((o) => o.value === "" && GENERIC_EMPTY_LABELS.has(o.label)),
     [rawOptions],

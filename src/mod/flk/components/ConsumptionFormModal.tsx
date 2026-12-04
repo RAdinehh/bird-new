@@ -111,7 +111,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
                 { value: '', label: 'کل گله', icon: 'hatch' },
                 { value: 'male', label: t('sex_male'), icon: 'chicken' },
                 { value: 'female', label: t('sex_female'), icon: 'chicken' },
-                { value: 'mixed', label: 'مخلوط', icon: 'other' },
+                { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
               ]}
               onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
             />

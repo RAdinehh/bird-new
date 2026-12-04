@@ -44,12 +44,12 @@ const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string
 ];
 
 const TYPE_INFO: Record<FlockEventType, { icon: string; label: string; tone: string }> = {
-  add:        { icon: 'other', label: 'افزودن',  tone: 'var(--accent)' },
+  add:        { icon: 'status_active', label: 'افزودن',  tone: 'var(--accent)' },
   sell:       { icon: 'cash', label: t('sale'),    tone: 'var(--purple)' },
   death:      { icon: 'mortality', label: t('mortality'),   tone: 'var(--danger)' },
-  transfer:   { icon: 'other', label: 'انتقال',  tone: 'var(--info)' },
+  transfer:   { icon: 'ui_update_sync', label: 'انتقال',  tone: 'var(--info)' },
   correction: { icon: 'daily_log', label: 'اصلاح',   tone: 'var(--warn)' },
-  cull:       { icon: 'x',  label: t('action_delete'),    tone: 'var(--warn)' },
+  cull:       { icon: 'action_delete',  label: t('action_delete'),    tone: 'var(--warn)' },
 };
 
 const FILTER_TYPES: FlockEventType[] = ['death', 'sell', 'correction'];
@@ -679,7 +679,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
                         <span style={{ color: 'var(--muted)', fontSize: 10 }}>{fmt.date(ev.date)}</span>
                       </div>
                       <div style={{ color: 'var(--muted)', fontSize: 10, marginTop: 2 }}>
-                        {ev.source === 'bulk_manual' ? 'پر کردن سطل' : ev.source === 'daily_manual' ? 'روزانه' : ev.source === 'sensor_scale' ? 'سنسور وزن' : ev.source === 'sensor_level' ? 'سنسور سطح' : ev.source === 'auto_feeder' ? 'اتومات' : 'استاندارد'}
+                        {ev.source === 'bulk_manual' ? 'پر کردن سطل' : ev.source === 'daily_manual' ? t('pay_daily') : ev.source === 'sensor_scale' ? 'سنسور وزن' : ev.source === 'sensor_level' ? 'سنسور سطح' : ev.source === 'auto_feeder' ? 'اتومات' : 'استاندارد'}
                         {ev.notes && ` — ${ev.notes}`}
                       </div>
                     </div>

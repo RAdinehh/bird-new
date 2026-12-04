@@ -587,7 +587,7 @@ export const DealSchema = z.object({
   partyId: requiredId('طرف معامله'),
   description: requiredStr(t('label_description'), 2, 300),
   value: floatNonNeg('ارزش', 1_000_000_000_000).optional(),
-  percent: floatRange('درصد', 0, 100).nullable().optional(),
+  percent: floatRange(t('unit_percent'), 0, 100).nullable().optional(),
   dueDate: persianDateOpt('سرسید'),
   status: z.enum(['open', 'settled', 'cancelled'] as const),
   notes: optionalStr(1000),

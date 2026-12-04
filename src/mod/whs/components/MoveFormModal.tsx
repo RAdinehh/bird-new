@@ -158,7 +158,7 @@ export default function MoveFormModal(props: Props) {
                     value: c.id,
                     label: c.name,
                     subtitle: c.roles.length > 0
-                      ? c.roles.map((r) => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : 'کارگر').join('، ')
+                      ? c.roles.map((r) => r === 'customer' ? 'مشتری' : r === 'supplier' ? t('seller') : t('role_worker')).join('، ')
                       : undefined,
                     icon: 'contact_user',
                 }))}

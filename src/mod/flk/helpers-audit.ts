@@ -8,14 +8,14 @@ import type { FlockSexBalanceEvent } from './store';
 export type SexAuditType = FlockSexBalanceEvent['type'];
 
 export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string; tone: string }> = {
-  sexing:                 { icon: 'genetics', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
+  sexing:                 { icon: 'breed', label: 'تفکیک جنسیت',        tone: 'var(--accent)' },
   death:                  { icon: 'mortality', label: t('mortality'),               tone: 'var(--danger)' },
   sale:                   { icon: 'cash', label: t('sale'),                tone: 'var(--purple)' },
   return:                 { icon: 'undo_reset', label: 'برگشت',              tone: 'var(--info)' },
   correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
   merge:                  { icon: 'flocks_group', label: 'ادغام',               tone: 'var(--info)' },
   unmerge:                { icon: 'flock', label: t('action_restore'),          tone: 'var(--info)' },
-  pre_sexing_observation: { icon: 'other',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
+  pre_sexing_observation: { icon: 'clock',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
 };
 
 /** formatSexDelta — متن کوتاه از delta */

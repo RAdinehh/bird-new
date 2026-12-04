@@ -1,3 +1,5 @@
+import { EXACT_TERM_ICON_MAP } from '../shr/icons/semanticConcepts';
+import { DOMAIN_TAXONOMY } from '../shr/icons/taxonomy';
 import { DEFAULT_SPECIES } from '../mod/brd/species';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -241,5 +243,60 @@ describe('Domain Dictionary & Single Source of Truth Guard (CI Gate)', () => {
 
     expect(missingInDict, `Species missing in DICTIONARY: ${missingInDict.join(', ')}`).toEqual([]);
     expect(missingIcons, `Species icons missing in ICON_KEYS: ${missingIcons.join(', ')}`).toEqual([]);
+  });
+
+  it('enforces 1-to-1 Icon Lock for locked keys and ratchets total shared icons in DICTIONARY', () => {
+    const byIcon = new Map<string, string[]>();
+    for (const [key, entry] of Object.entries(DICTIONARY)) {
+      const list = byIcon.get(entry.icon) ?? [];
+      list.push(key);
+      byIcon.set(entry.icon, list);
+    }
+
+    const LOCKED_UNIQUE_ICONS = [
+      'gear_config', 'ornamental', 'hall_zones', 'cloud_sync_dual', 'cloud_upload_blue',
+      'archive_box_amber', 'price_chart_trend', 'storage_disk',
+      'action_edit', 'action_delete', 'action_bulk_delete', 'action_cancel',
+      'action_close', 'action_deselect_all', 'label_no', 'unit_gram', 'unit_ml',
+      'palette', 'ui_guide_book', 'guide_book_teal', 'ui_numbers', 'home',
+      'handshake_deal_green', 'coin_stack_gold', 'wallet_coins', 'syrup_dropper',
+      'breed', 'water', 'ui_sparkles',
+    ];
+
+    const lockViolations: string[] = [];
+    for (const icon of LOCKED_UNIQUE_ICONS) {
+      const users = byIcon.get(icon) ?? [];
+      if (users.length > 1) lockViolations.push(`${icon} -> [${users.join(', ')}]`);
+    }
+    expect(lockViolations, `1-to-1 Icon Lock violated: ${lockViolations.join(' | ')}`).toEqual([]);
+
+    const sharedGroups = Array.from(byIcon.entries()).filter(([, list]) => list.length > 1);
+    const excessAssignments = sharedGroups.reduce((acc, [, list]) => acc + (list.length - 1), 0);
+    // Ratchet ceiling: can only decrease toward 0 as remaining shared groups are split
+    expect(sharedGroups.length, `Shared icon groups exceeded ratchet (30)`).toBeLessThanOrEqual(30);
+    expect(excessAssignments, `Excess shared icon assignments exceeded ratchet (48)`).toBeLessThanOrEqual(48);
+  });
+
+  it('enforces zero icon conflicts between DICTIONARY, EXACT_TERM_ICON_MAP, and DOMAIN_TAXONOMY', () => {
+    const labelToDict = new Map<string, { key: string; icon: string }>();
+    for (const [key, entry] of Object.entries(DICTIONARY)) {
+      labelToDict.set(entry.label.trim(), { key, icon: entry.icon });
+      for (const al of (entry as { aliases?: readonly string[] }).aliases ?? []) {
+        labelToDict.set(al.trim(), { key, icon: entry.icon });
+      }
+    }
+
+    const conflicts: string[] = [];
+    for (const [term, semIcon] of Object.entries(EXACT_TERM_ICON_MAP)) {
+      const d = labelToDict.get(term.trim());
+      if (d && d.icon !== semIcon) conflicts.push(`SEMANTIC "${term}": DICT=${d.icon} != ${semIcon}`);
+    }
+    for (const [tKey, tVal] of Object.entries(DOMAIN_TAXONOMY)) {
+      for (const term of tVal.aliases ?? []) {
+        const d = labelToDict.get(term.trim());
+        if (d && d.icon !== tVal.icon) conflicts.push(`TAXONOMY "${term}" (${tKey}): DICT=${d.icon} != ${tVal.icon}`);
+      }
+    }
+    expect(conflicts, `Icon conflicts detected: ${conflicts.join(' | ')}`).toEqual([]);
   });
 });

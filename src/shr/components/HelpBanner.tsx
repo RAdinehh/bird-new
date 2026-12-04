@@ -15,9 +15,9 @@ interface Props {
 
 const TONE_COLORS: Record<string, { bg: string; border: string; fg: string; icon: string }> = {
   info: { bg: 'var(--info-soft)', border: 'var(--info)', fg: 'var(--info)', icon: 'alert_info' },
-  warn: { bg: 'var(--warn-soft)', border: 'var(--warn)', fg: 'var(--warn)', icon: 'alert_warning' },
+  warn: { bg: 'var(--warn-soft)', border: 'var(--warn)', fg: 'var(--warn)', icon: 'alert_important' },
   success: { bg: 'var(--accent-soft)', border: 'var(--accent-border)', fg: 'var(--accent)', icon: 'other' },
-  danger: { bg: 'var(--danger-soft)', border: 'var(--danger)', fg: 'var(--danger)', icon: 'x' },
+  danger: { bg: 'var(--danger-soft)', border: 'var(--danger)', fg: 'var(--danger)', icon: 'action_close' },
 };
 
 function useNoAnim() {
@@ -116,6 +116,7 @@ export default function HelpBanner({
         }}
       >
         
+                      <OptionIcon icon="action_close" size={14} />
       </button>
 
       <div

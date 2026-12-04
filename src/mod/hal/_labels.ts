@@ -45,7 +45,7 @@ export const UNIT_LABELS_EQ: Record<EquipmentUnit, string> = {
   pcs: t('unit_pcs'),
   kg: t('unit_kg'),
   m2: 'متر مربع',
-  m: 'متر',
+  m: t('unit_m'),
   L: t('unit_liter'),
 };
 

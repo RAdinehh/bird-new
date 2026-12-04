@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="6.69 7.69 114.61 114.61">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 18 C64 18 32 56 32 82 C32 100 46 112 64 112 C82 112 96 100 96 82 C96 56 64 18 64 18 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="4.2"/>
-    <circle cx="54" cy="76" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
-    <circle cx="72" cy="86" r="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.2"/>
-    <circle cx="62" cy="62" r="3.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M48 18h32v24l28 52a14 14 0 0 1-12 20H32a14 14 0 0 1-12-20l28-52V18z" fill="#ecfeff" stroke="#0f766e" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M32 76h64l10 18a10 10 0 0 1-9 14H31a10 10 0 0 1-9-14l10-18z" fill="#14b8a6"/>
+  <circle cx="52" cy="64" r="6" fill="#5eead4"/><circle cx="72" cy="56" r="4.5" fill="#5eead4"/>
+  <rect x="42" y="12" width="44" height="10" rx="5" fill="#0f766e"/>
+  <text x="64" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#ffffff">HCO3</text></svg>

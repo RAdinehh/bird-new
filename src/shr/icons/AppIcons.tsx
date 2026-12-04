@@ -4,6 +4,9 @@ import { normalizePersianText } from '../domain/normalizeFa';
 
 export const ICON_KEYS = [
   'ornamental',
+  'unit_celsius', 'unit_fahrenheit', 'unit_mg', 'unit_ton', 'unit_mm', 'unit_cm', 'unit_m', 'unit_km', 'unit_m2', 'unit_ha',
+  'unit_usd', 'unit_percent',
+  'action_edit', 'action_delete', 'action_bulk_delete', 'action_cancel', 'action_close', 'action_deselect_all', 'label_no', 'unit_gram', 'unit_ml',
   'home',
   'undo_reset',
   'moon_night',
@@ -25,7 +28,6 @@ export const ICON_KEYS = [
 ,
   'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_wood_shavings', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sex_male', 'sex_female', 'sex_mixed',
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
-  'folder', 'folder_open', 'storage_disk', 'image_file', 'audio_file', 'video_file', 'attachment', 'archive_box', 'daily_log', 'contact_user', 'manager', 'palette', 'tag', 'ui_typography', 'ui_reminder_bell', 'ui_modules_grid', 'farm_layer', 'farm_broiler', 'farm_breeder', 'farm_mixed', 'ui_numbers', 'ui_separator', 'ui_guide_book', 'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock', 'ui_restore_folder', 'user_account', 'gear_config', 'bell_notify', 'sys_storage', 'book_guide', 'tab_account', 'tab_appearance', 'tab_config', 'tab_notifications', 'tab_system', 'tab_guide',
   'fuel', 'biosecurity', 'vet_lab', 'labor', 'utilities', 'transport', 'rent',
   'calcium_bicarbonate',
   'cal_1', 'cal_3', 'cal_5', 'cal_15', 'cal_60', 'cal_today',
@@ -49,6 +51,8 @@ export const ICON_KEYS = [
   'cloud_upload_blue', 'cloud_download_green', 'cloud_sync_dual', 'database_stack_blue', 'archive_box_amber', 'price_chart_trend', 'coin_stack_gold', 'grain_sheaf_gold', 'corn_cob_gold', 'coop_barn_red', 'guide_book_teal', 'lightbulb_idea_gold',
   'cost_ledger',
   'flock_summary_chart',
+  'archive_box', 'attachment', 'audio_file', 'bell_notify', 'book_guide', 'breed_chicken_native', 'breed_lsl', 'contact_user', 'daily_log', 'farm_breeder', 'farm_broiler', 'farm_layer', 'farm_mixed', 'folder', 'folder_open', 'gear_config', 'config_sliders', 'check_cleared', 'close_x', 'cal_arrow_right', 'cal_arrow_left', 'methionine', 'image_file', 'manager', 'palette', 'storage_disk', 'sys_storage', 'tab_account', 'tab_appearance', 'tab_guide', 'tab_notifications', 'tab_system', 'tag', 'ui_feedback_mail', 'ui_guide_book', 'ui_modules_grid', 'ui_numbers', 'ui_privacy_lock', 'ui_reminder_bell', 'ui_restore_folder', 'ui_separator', 'ui_terms_doc', 'ui_typography', 'ui_update_sync', 'user_account', 'video_file',
+  'age_chick', 'age_pullet', 'age_adult', 'age_old', 'paper_a4', 'paper_a5', 'num_fa', 'num_en', 'dec_0', 'dec_1', 'dec_2', 'dec_3', 'dec_4', 'sep_fa_comma', 'sep_comma', 'sep_space', 'sep_dot', 'sep_slash', 'sep_none', 'cal_jalali', 'cal_gregorian',
 ] as const;
 
 export type AppIconKey = typeof ICON_KEYS[number];
@@ -60,6 +64,7 @@ export const ICON_KEY_ALIASES: Record<string, AppIconKey> = {
   monthly_purchase: 'purchase',
   drinker_fountain: 'drinker',
   display_palette: 'palette',
+  tab_config: 'config_sliders',
   compare_scale: 'compare',
   'cycle': 'ui_update_sync',
   'grain': 'corn',
@@ -266,7 +271,8 @@ export function getSmartFeedIcon(name?: string, fallback: AppIconKey = 'feed'): 
   if (n.includes('صدف')) return 'oyster_shell';
   if (n.includes('کلسیم') || n.includes('آهک') || n.includes('فسفات')) return 'calcium_powder';
   if (n.includes('نمک')) return 'salt';
-  if (n.includes('متیونین') || n.includes('لیزین')) return 'amino_acid';
+  if (n.includes('متیونین')) return 'methionine';
+  if (n.includes('لیزین')) return 'amino_acid';
   if (n.includes('پرمیکس') || n.includes('ویتامین') || n.includes('مکمل')) return 'premix';
   return fallback;
 }

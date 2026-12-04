@@ -126,7 +126,7 @@ export const DOMAIN_TAXONOMY = {
   setter_params: {
     icon: 'mode_setter',
     canonicalLabel: 'پارامترهای جوجه‌کشی',
-    aliases: ['پارامترهای جوجه‌کشی', 'ستر'],
+    aliases: ['پارامترهای جوجه‌کشی'],
     stemKeywords: ['پارامتر جوجه کش', 'ستر'],
   },
   candling: {
@@ -146,7 +146,7 @@ export const DOMAIN_TAXONOMY = {
   zone: {
     icon: 'zone',
     canonicalLabel: 'بخش / زون',
-    aliases: ['بخش', 'بخش / زون', 'زون', 'محل نصب'],
+    aliases: ['بخش / زون', 'زون', 'محل نصب'],
     stemKeywords: ['زون'],
   },
   hall_empty: {
@@ -158,7 +158,7 @@ export const DOMAIN_TAXONOMY = {
   hall_sanitizing: {
     icon: 'hall_sanitizing',
     canonicalLabel: 'ضدعفونی',
-    aliases: ['ضدعفونی', 'در حال ضدعفونی'],
+    aliases: ['در حال ضدعفونی'],
     stemKeywords: ['ضدعفون'],
   },
   equipment: {
@@ -188,7 +188,7 @@ export const DOMAIN_TAXONOMY = {
   ventilation: {
     icon: 'ventilation',
     canonicalLabel: 'تهویه',
-    aliases: ['تهویه', 'نوع تهویه', 'فن', 'تأسیسات'],
+    aliases: ['نوع تهویه', 'فن', 'تأسیسات'],
     stemKeywords: ['تهویه', 'فن'],
   },
   heating: {
@@ -232,7 +232,7 @@ export const DOMAIN_TAXONOMY = {
   water: {
     icon: 'water',
     canonicalLabel: 'آب',
-    aliases: ['آب', 'آب مصرفی', 'آب/پرنده', 'آشامیدنی'],
+    aliases: ['آب', 'آب مصرفی', 'آب/پرنده'],
     stemKeywords: ['اب', 'اشامیدن'],
   },
   inventory: {
@@ -296,7 +296,7 @@ export const DOMAIN_TAXONOMY = {
   finance_general: {
     icon: 'cash',
     canonicalLabel: 'مالی',
-    aliases: ['مالی', 'مالی این ماه', 'مالی و وضعیت', 'مبلغ', 'مبلغ / وجه', 'قیمت', 'قیمت واحد', 'ارزش کل'],
+    aliases: ['مالی', 'مالی این ماه', 'مالی و وضعیت', 'مبلغ', 'مبلغ / وجه', 'قیمت واحد', 'ارزش کل'],
     stemKeywords: ['مال', 'مبلغ', 'قیمت', 'ارزش'],
   },
   cost_ledger: {
@@ -408,13 +408,13 @@ export const DOMAIN_TAXONOMY = {
   stats_report: {
     icon: 'stats',
     canonicalLabel: 'گزارش و آمار',
-    aliases: ['گزارش‌ها', 'گزارش و تحلیل', 'تحلیل', 'عملکرد تولیدی', 'داشبورد'],
+    aliases: ['گزارش‌ها', 'گزارش و تحلیل', 'تحلیل', 'عملکرد تولیدی'],
     stemKeywords: ['گزارش', 'تحلیل', 'امار', 'داشبورد'],
   },
   contact_user: {
     icon: 'contact_user',
     canonicalLabel: 'مخاطب',
-    aliases: ['مخاطب', 'مخاطبین', 'شخص / طرف حساب', 'مالک', 'فروشنده', 'خریدار'],
+    aliases: ['مخاطب', 'مخاطبین', 'طرف حساب', 'شخص / طرف حساب', 'فروشنده', 'خریدار'],
     stemKeywords: ['مخاطب', 'طرف حساب', 'مالک', 'فروشنده', 'خریدار'],
   },
   archive_box: {
@@ -438,7 +438,7 @@ export const DOMAIN_TAXONOMY = {
   tag_identity: {
     icon: 'tag',
     canonicalLabel: 'شناسه و هویت',
-    aliases: ['شناسه نژاد', 'هویت', 'شماره'],
+    aliases: ['شناسه نژاد', 'هویت'],
     stemKeywords: ['شناسه', 'هویت'],
   },
 } as const satisfies Record<string, DomainConceptToken>;

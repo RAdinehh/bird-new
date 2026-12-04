@@ -246,7 +246,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 value={form.rentPeriod || 'monthly'}
                 modalTitle="انتخاب دوره اجاره"
                 options={[
-                  { value: 'monthly', label: 'ماهانه', icon: 'cal_30' },
+                  { value: 'monthly', label: t('pay_monthly'), icon: 'cal_30' },
                   { value: 'season', label: 'فصلی', icon: 'cal_3m' },
                   { value: 'total', label: 'کل دوره', icon: 'cal_all' },
                 ]}
