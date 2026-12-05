@@ -192,7 +192,7 @@ export const SEMANTIC_CONCEPTS: readonly SemanticConcept[] = [
     keywords: ['تنظیمات', 'استاندارد', 'پشتیبان', 'بازیابی', 'خروجی', 'ورودی', 'چاپ', 'سکوت', 'لاگ'],
     aliases: [
       'ui_feedback_mail', 'ui_update_sync', 'ui_terms_doc', 'ui_privacy_lock',
-      'ui_numbers', 'ui_separator', 'sys_storage', 'storage_disk',
+      'ui_numbers', 'ui_density_compact', 'ui_density_comfortable', 'interval_6h', 'interval_12h', 'interval_24h', 'interval_2d', 'ui_separator', 'sys_storage', 'storage_disk',
     ],
   },
   {

@@ -79,7 +79,7 @@ export default function ComparePage() {
       {/* انتخاب حالت */}
       <div style={{ display: 'flex', gap: 6 }}>
         <button onClick={() => setMode('month')} style={chip(mode === 'month')}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '30d')} size={UI_TOKENS.icon.inlineHint} /><span>{t('pay_monthly')}</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '30d')} size={UI_TOKENS.icon.fieldControl} /><span>{t('pay_monthly')}</span></span>
         </button>
         <button onClick={() => setMode('quarter')} style={chip(mode === 'quarter')}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '3m')} size={UI_TOKENS.icon.fieldControl} /><span>سه‌ماهه</span></span>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.25 1.24 117.49 117.49">
-  <!-- تپه پودر نرم خاک‌اره -->
-  <path d="M16 102 C28 66 48 56 64 56 C80 56 100 66 112 102 Z" fill="#eab308" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-  <circle cx="50" cy="80" r="3" fill="#854d0e"/>
-  <circle cx="66" cy="72" r="3" fill="#854d0e"/>
-  <circle cx="78" cy="84" r="3" fill="#854d0e"/>
-  <circle cx="60" cy="90" r="3" fill="#854d0e"/>
-  <!-- اره کوچک بالا برای تشخیص فوری خاک‌اره -->
-  <path d="M36 36 L86 22 L90 36 L40 46 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
-  <rect x="84" y="18" width="16" height="22" rx="5" transform="rotate(-14 92 29)" fill="#dc2626" stroke="#1e293b" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M14 98 Q64 26 114 98 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M26 98 Q64 46 102 98 Z" fill="#fdba74"/>
+  <path d="M10 98 H118" stroke="#9a3412" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="46" cy="48" r="4" fill="#ea580c"/>
+  <circle cx="84" cy="44" r="3.5" fill="#ea580c"/>
+  <circle cx="64" cy="34" r="3" fill="#c2410c"/>
+  <circle cx="54" cy="78" r="3.5" fill="#9a3412"/>
+  <circle cx="72" cy="72" r="3.5" fill="#9a3412"/>
+  <circle cx="64" cy="86" r="3.5" fill="#9a3412"/>
 </svg>

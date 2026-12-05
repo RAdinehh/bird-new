@@ -2,9 +2,9 @@
     <path d="M28 18 Q42 8 56 18 L50 38 H34 Z" fill="#d9a87e"/>
     <path d="M32 38 C12 56 8 92 16 112 C24 118 58 118 68 112 C76 92 72 56 52 38 Z" fill="#e2b48b" stroke="#925e33" stroke-width="3"/>
     <rect x="28" y="34" width="28" height="9" rx="4.5" fill="#925e33"/>
-    <text x="42" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34" fill="#925e33">$</text>
+    <text x="42" y="92" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="34" fill="#925e33">$</text>
     <circle cx="96" cy="34" r="24" fill="#facc15" stroke="#d97706" stroke-width="4"/>
-    <text x="96" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="26" fill="#b45309">$</text>
+    <text x="96" y="43" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="26" fill="#b45309">$</text>
     <rect x="74" y="64" width="44" height="12" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
     <rect x="74" y="77" width="44" height="12" rx="5" fill="#facc15" stroke="#b45309" stroke-width="2"/>
     <rect x="74" y="90" width="44" height="12" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>

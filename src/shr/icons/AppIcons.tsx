@@ -5,8 +5,8 @@ import { normalizePersianText } from '../domain/normalizeFa';
 export const ICON_KEYS = [
   'ornamental',
   'unit_celsius', 'unit_fahrenheit', 'unit_mg', 'unit_ton', 'unit_mm', 'unit_cm', 'unit_m', 'unit_km', 'unit_m2', 'unit_ha',
-  'unit_usd', 'unit_percent',
-  'action_edit', 'action_delete', 'action_bulk_delete', 'action_cancel', 'action_close', 'action_deselect_all', 'label_no', 'unit_gram', 'unit_ml',
+  'unit_usd', 'unit_toman', 'unit_rial', 'unit_percent',
+  'action_edit', 'action_delete', 'action_preview', 'action_bulk_delete', 'action_cancel', 'action_close', 'action_deselect_all', 'label_no', 'unit_gram', 'unit_ml',
   'home',
   'undo_reset',
   'moon_night',
@@ -50,7 +50,7 @@ export const ICON_KEYS = [
   'cloud_upload_blue', 'cloud_download_green', 'cloud_sync_dual', 'database_stack_blue', 'archive_box_amber', 'price_chart_trend', 'coin_stack_gold', 'grain_sheaf_gold', 'corn_cob_gold', 'coop_barn_red', 'guide_book_teal', 'lightbulb_idea_gold',
   'cost_ledger',
   'flock_summary_chart',
-  'archive_box', 'attachment', 'audio_file', 'bell_notify', 'book_guide', 'breed_chicken_native', 'breed_lsl', 'contact_user', 'daily_log', 'farm_breeder', 'farm_broiler', 'farm_layer', 'farm_mixed', 'folder', 'folder_open', 'gear_config', 'config_sliders', 'check_cleared', 'close_x', 'cal_arrow_right', 'cal_arrow_left', 'methionine', 'image_file', 'manager', 'palette', 'storage_disk', 'sys_storage', 'tab_account', 'tab_appearance', 'tab_guide', 'tab_notifications', 'tab_system', 'tag', 'ui_feedback_mail', 'ui_guide_book', 'ui_modules_grid', 'filter_all', 'ui_numbers', 'ui_privacy_lock', 'ui_reminder_bell', 'ui_restore_folder', 'ui_separator', 'ui_terms_doc', 'ui_typography', 'ui_update_sync', 'user_account', 'video_file', 'refund_cash', 'shop_store', 'shop_restaurant', 'buyers_group', 'worker_helmet', 'status_sold',
+  'archive_box', 'attachment', 'audio_file', 'bell_notify', 'book_guide', 'breed_chicken_native', 'breed_lsl', 'contact_user', 'daily_log', 'farm_breeder', 'farm_broiler', 'farm_layer', 'farm_mixed', 'folder', 'folder_open', 'gear_config', 'config_sliders', 'check_cleared', 'close_x', 'cal_arrow_right', 'cal_arrow_left', 'methionine', 'image_file', 'manager', 'palette', 'storage_disk', 'sys_storage', 'tab_account', 'tab_appearance', 'tab_guide', 'tab_notifications', 'tab_system', 'tag', 'ui_feedback_mail', 'ui_guide_book', 'ui_modules_grid', 'filter_all', 'ui_numbers', 'ui_density_compact', 'ui_density_comfortable', 'interval_6h', 'interval_12h', 'interval_24h', 'interval_2d', 'ui_privacy_lock', 'ui_reminder_bell', 'ui_restore_folder', 'ui_separator', 'ui_terms_doc', 'ui_typography', 'ui_update_sync', 'user_account', 'video_file', 'refund_cash', 'shop_store', 'shop_restaurant', 'buyers_group', 'worker_helmet', 'status_sold',
   'age_chick', 'age_pullet', 'age_adult', 'age_old', 'paper_a4', 'paper_a5', 'num_fa', 'num_en', 'dec_0', 'dec_1', 'dec_2', 'dec_3', 'dec_4', 'sep_fa_comma', 'sep_comma', 'sep_space', 'sep_dot', 'sep_slash', 'sep_none', 'cal_jalali', 'cal_gregorian',
 ] as const;
 

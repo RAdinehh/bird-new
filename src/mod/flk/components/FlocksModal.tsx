@@ -83,6 +83,7 @@ function resolveBirdIcon(rawText: string): string {
   if (t.includes('turkey') || t.includes(dt('turkey'))) return 'turkey';
   if (t.includes('quail') || t.includes(dt('quail'))) return 'quail';
   if (t.includes('goose') || t.includes(dt('goose'))) return 'goose';
+  if (/pigeon|کبوتر/i.test(rawText)) return 'pigeon';
   return 'chicken';
 }
 

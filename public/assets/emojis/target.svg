@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="13.64 13.64 100.72 100.72">
-  <g transform="translate(12, 12) scale(4.3333)">
-    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="54" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>
+  <circle cx="64" cy="64" r="38" fill="#ffffff"/>
+  <circle cx="64" cy="64" r="24" fill="#ef4444"/>
+  <circle cx="64" cy="64" r="10" fill="#fef08a"/>
 </svg>

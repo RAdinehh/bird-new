@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="13.40 13.40 101.20 101.20">
-  <g transform="translate(12, 12) scale(4.3333)">
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M26 12 H78 L102 36 V112 A8 8 0 0 1 94 120 H26 A8 8 0 0 1 18 112 V20 A8 8 0 0 1 26 12 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 12 V36 H102" fill="#bfdbfe" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="34" y1="54" x2="86" y2="54" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+  <line x1="34" y1="70" x2="66" y2="70" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="88" cy="92" r="24" fill="#16a34a" stroke="#ffffff" stroke-width="4"/>
+  <path d="M88 80 V102 M79 94 L88 103 L97 94" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

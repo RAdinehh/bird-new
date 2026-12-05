@@ -55,7 +55,7 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)}
         </div>
         <div style={{ display: 'flex', gap: 4, marginTop: 6 }}>
-          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="ui_search" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="action_preview" size={UI_TOKENS.icon.inlineHint} /></button>
           <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} /></button>
         </div>
       </div>

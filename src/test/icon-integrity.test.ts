@@ -688,4 +688,34 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
     const reasonVals = Object.values(reasonIcons);
     expect(new Set(reasonVals).size, `Duplicate icons in reasonIcons: ${reasonVals.join(", ")}`).toBe(reasonVals.length);
   });
+
+  it('[ASSET-3] enforces square viewBox, unified font-family, and centered text-anchor in all SVGs', async () => {
+    const fsMod = await import('node:fs');
+    const pathMod = await import('node:path');
+    const emojiDir = pathMod.resolve(process.cwd(), 'public/assets/emojis');
+    const svgs = fsMod.readdirSync(emojiDir).filter(f => f.endsWith('.svg'));
+    const violations: string[] = [];
+
+    for (const f of svgs) {
+      const txt = fsMod.readFileSync(pathMod.join(emojiDir, f), 'utf8');
+      const vbMatch = txt.match(/viewBox=["']([^"']+)["']/i);
+      if (vbMatch) {
+        const parts = vbMatch[1].trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && Math.abs(parts[2] - parts[3]) > 0.05) {
+          violations.push(`${f}: non-square viewBox "${vbMatch[1].trim()}"`);
+        }
+      }
+      const textTags = [...txt.matchAll(/<text\b([^>]*)>/gi)];
+      for (const [, attrs] of textTags) {
+        if (!/text-anchor=["']middle["']/i.test(attrs)) {
+          violations.push(`${f}: <text> missing text-anchor="middle"`);
+        }
+        if (!/font-family=["']Vazirmatn, Tahoma, Arial, sans-serif["']/i.test(attrs)) {
+          violations.push(`${f}: <text> non-standard font-family`);
+        }
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
 });

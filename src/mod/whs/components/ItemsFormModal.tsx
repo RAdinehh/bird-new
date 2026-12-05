@@ -341,7 +341,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   modalTitle="نوع دان"
                   options={[
                     { value: 'starter', label: 'آغازین (Starter)', icon: 'chick' },
-                    { value: 'grower', label: 'میانی (Grower)', icon: 'bird' },
+                    { value: 'grower', label: 'میانی (Grower)', icon: 'fed_stage_grower' },
                     { value: 'finisher', label: 'پایانی (Finisher)', icon: 'adult_bird' },
                   ]}
                   onChange={v => setForm({ ...form, feedType: v })}

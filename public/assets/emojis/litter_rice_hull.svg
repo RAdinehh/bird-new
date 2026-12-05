@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.58 5.83 112.83 112.83">
-  <!-- تپه پوسته شلتوک برنج -->
-  <path d="M18 98 C28 60 50 48 64 48 C78 48 100 60 110 98 Z" fill="#fef08a" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-  <!-- دانه‌های درشت شلتوک برنج -->
-  <ellipse cx="48" cy="34" rx="11" ry="5" transform="rotate(-25 48 34)" fill="#fde047" stroke="#1e293b" stroke-width="4"/>
-  <ellipse cx="78" cy="32" rx="11" ry="5" transform="rotate(20 78 32)" fill="#fde047" stroke="#1e293b" stroke-width="4"/>
-  <ellipse cx="52" cy="76" rx="10" ry="4.5" transform="rotate(15 52 76)" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
-  <ellipse cx="76" cy="78" rx="10" ry="4.5" transform="rotate(-18 76 78)" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
-  <ellipse cx="64" cy="62" rx="10" ry="4.5" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="#fefce8" stroke="#ca8a04" stroke-width="5"/>
+  <ellipse cx="44" cy="48" rx="20" ry="9" transform="rotate(-32 44 48)" fill="#eab308" stroke="#854d0e" stroke-width="4"/>
+  <ellipse cx="82" cy="48" rx="20" ry="9" transform="rotate(28 82 48)" fill="#facc15" stroke="#854d0e" stroke-width="4"/>
+  <ellipse cx="64" cy="72" rx="22" ry="10" transform="rotate(-8 64 72)" fill="#eab308" stroke="#854d0e" stroke-width="4"/>
+  <ellipse cx="42" cy="86" rx="18" ry="8" transform="rotate(20 42 86)" fill="#fde047" stroke="#854d0e" stroke-width="4"/>
+  <ellipse cx="86" cy="86" rx="18" ry="8" transform="rotate(-22 86 86)" fill="#facc15" stroke="#854d0e" stroke-width="4"/>
 </svg>

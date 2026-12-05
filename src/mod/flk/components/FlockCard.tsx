@@ -132,6 +132,7 @@ export default function FlockCard(props: FlockCardProps) {
                        bird?.birdKind === 'turkey' ? 'turkey' :
                        bird?.birdKind === 'quail' ? 'quail' :
                        bird?.birdKind === 'goose' ? 'goose' :
+    bird?.birdKind === 'pigeon' ? 'pigeon' :
                        'chicken';
   const breedStd = useBreedStandard();
     const ageDays = getAgeDays(f);

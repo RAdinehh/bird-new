@@ -8,6 +8,6 @@
   </defs>
   <path d="M10 10c11 2 33 2 44 0l4 5c-3 6-4 14-3 24l3 15c-13 2-39 2-52 0l3-15c1-10 0-18-3-24l4-5z" fill="url(#uwb_dcp)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M11 14c11 2 31 2 42 0" stroke="#D97706" stroke-width="6.5" stroke-linecap="round"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" fill="#92400E">DCP</text>
+  <text x="32" y="42" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="18" font-weight="900" fill="#92400E">DCP</text>
   <path d="M20 51h24" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
 </svg>

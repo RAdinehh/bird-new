@@ -12,7 +12,7 @@ export default function AppearanceTab() {
   const fmt = useFormat();
   const s = useSet();
   const themes: [string, string, string][] = [['light', 'lighting', 'روشن'], ['dark', 'moon_night', 'تیره']];
-  const densities: [string, string, string][] = [['compact', 'فشرده', 'ui_modules_grid'], ['comfortable', 'راحت', 'config_sliders']];
+  const densities: [string, string, string][] = [['compact', 'فشرده', 'ui_density_compact'], ['comfortable', 'راحت', 'ui_density_comfortable']];
   const papers: [string, string, string][] = [['A4', 'A4', 'paper_a4'], ['A5', 'A5', 'paper_a5']];
 
   const activeNavCount = s.bottomNav.filter(x => x).length;

@@ -251,10 +251,10 @@ export default function BackupTab() {
                 value={String(s.autoBackup.intervalHours)}
                 onChange={e => s.updateSection('autoBackup', { intervalHours: Math.round(parseFaNum(e.target.value)) })}
               >
-                <option value="6" data-icon="reminder">هر ۶ ساعت</option>
-                <option value="12" data-icon="ui_update_sync">هر ۱۲ ساعت</option>
-                <option value="24" data-icon="cal_today">هر ۲۴ ساعت</option>
-                <option value="48" data-icon="date">هر ۲ روز</option>
+                <option value="6" data-icon="interval_6h">هر ۶ ساعت</option>
+                <option value="12" data-icon="interval_12h">هر ۱۲ ساعت</option>
+                <option value="24" data-icon="interval_24h">هر ۲۴ ساعت</option>
+                <option value="48" data-icon="interval_2d">هر ۲ روز</option>
               </Select>
             </Field>
             <Field label="حداکثر نسخه">

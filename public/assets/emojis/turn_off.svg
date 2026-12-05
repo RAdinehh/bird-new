@@ -5,5 +5,5 @@
   <line x1="37" y1="57" x2="51" y2="71" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
   <line x1="51" y1="57" x2="37" y2="71" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
   <!-- برچسب OFF -->
-  <text x="86" y="71" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="19" fill="#ffffff">OFF</text>
+  <text x="85" y="72" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="23" fill="#ffffff">OFF</text>
 </svg>
