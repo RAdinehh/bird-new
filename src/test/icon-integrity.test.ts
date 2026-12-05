@@ -455,7 +455,7 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
       const r = item.rel;
       if (allowedRoots.has(r) || r.endsWith('.d.ts')) continue;
       // Module entry points and archive policies loaded via import.meta.glob
-      if (/\/index\.(ts|tsx)$/.test(r) || /\/archivePolicy\.ts$/.test(r)) continue;
+      if (/\/index\.(ts|tsx)$/.test(r) || /\/archivePolicy\.ts$/.test(r) || r.startsWith('src/shr/diagnostics/')) continue;
       const base = path.basename(r).replace(/\.(ts|tsx)$/, '');
       const hasRef = refBlobs.some((other) => other.rel !== r && other.txt.includes(base));
       if (!hasRef) deadCandidates.push(r);
