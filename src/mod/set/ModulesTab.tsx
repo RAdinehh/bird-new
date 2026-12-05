@@ -112,7 +112,7 @@ export default function ModulesTab() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <FeatureToggle
-          icon="meds"
+          icon="syringe_vaccine"
           title={t('vaccine')}
           desc="واکسن‌ها: فرم ثبت روزانه، برنامه واکسن گله، هشدار انقضا، تقویم"
           featureKey="vaccine"

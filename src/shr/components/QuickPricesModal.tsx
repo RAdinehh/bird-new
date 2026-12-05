@@ -6,6 +6,7 @@ import { useSet, DEFAULT_MARKET_PRICES, type MarketPrices } from '../../mod/set/
 import { toFa, toEn } from '../utils/fa';
 import { toastMsg } from '../../cor/store/toast';
 import { AppIcon } from '../icons/AppIcons';
+import { OptionIcon } from './OptionIcon';
 
 const ALL_FIELDS: Array<{
   key: keyof Omit<MarketPrices, 'updatedAt'>;
@@ -21,7 +22,7 @@ const ALL_FIELDS: Array<{
   { key: 'liveQuail', label: 'بلدرچین زنده', unit: 'تومان/کیلوگرم', icon: 'quail', hint: 'قیمت روز (هر کیلو)' },
   { key: 'chickDay1', label: t('chick'), unit: 'تومان/عدد', icon: 'chick', hint: 'قیمت خرید (هر عدد)' },
   { key: 'eggTable', label: 'تخم‌مرغ خوراکی', unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت فروش (هر عدد)' },
-  { key: 'eggFertile', label: t('fertile_egg'), unit: 'تومان/عدد', icon: 'egg', hint: 'قیمت نطفه‌دار (هر عدد)' },
+  { key: 'eggFertile', label: t('fertile_egg'), unit: 'تومان/عدد', icon: 'fertile_egg', hint: 'قیمت نطفه‌دار (هر عدد)' },
   { key: 'culledBird', label: 'مرغ حذفی', unit: 'تومان/عدد', icon: 'adult_bird', hint: 'قیمت حذفی (هر عدد)' },
 ];
 
@@ -88,7 +89,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         {ALL_FIELDS.map(field => (
-          <Field key={field.key} label={`${field.icon} ${field.label}`}>
+          <Field key={field.key} label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={field.icon} size={18} /><span>{field.label}</span></span>}>
             <Input
               mode="number"
               inputMode="numeric"

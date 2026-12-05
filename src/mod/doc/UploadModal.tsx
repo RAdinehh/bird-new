@@ -21,7 +21,7 @@ const LINKED_TYPE_ICON: Record<string, string> = {
   inc: 'incubator',
   whs: 'inventory',
   tra: 'invoice',
-  none: 'unknown',
+  none: 'action_deselect_all',
 };
 
 const ACCEPT = 'image/*,application/pdf,audio/*,video/*,.xlsx,.xls,.csv';
@@ -164,7 +164,7 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       <Field label="اتصال به" hint="اختیاری — فایل را به یک رکورد وصل کن">
         <Select value={linkedType} onChange={e => setLinkedType(e.target.value)}>
           {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
-            <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'unknown'} size={UI_TOKENS.icon.fieldControl} />}>{v}</option>
+            <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} />}>{v}</option>
           ))}
         </Select>
       </Field>

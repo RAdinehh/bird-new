@@ -69,6 +69,19 @@ function getSharedBreedIcon(kind?: string): string {
   return SHARED_BREED_ICON_BY_KIND[kind] || 'breed';
 }
 
+export function resolveBirdIcon(nameFa: string, birdKind?: string): string {
+  const k = (birdKind || '').toLowerCase();
+  if (k && SHARED_BREED_ICON_BY_KIND[k]) return SHARED_BREED_ICON_BY_KIND[k];
+  const n = (nameFa || '').toLowerCase();
+  if (n.includes(t('pigeon')) || n.includes('pigeon')) return 'pigeon';
+  if (n.includes(t('swan_goose')) || n.includes('قوقاز') || n.includes('swan')) return 'swan_goose';
+  if (n.includes(t('duck')) || n.includes('duck')) return 'duck';
+  if (n.includes(t('turkey')) || n.includes('turkey')) return 'turkey';
+  if (n.includes(t('quail')) || n.includes('quail')) return 'quail';
+  if (n.includes(t('goose')) || n.includes('goose')) return 'goose';
+  return 'chicken';
+}
+
 export function resolveSpecificBreedIcon(key: string, nameFa: string, kind?: string): string {
   const k = (key || '').toLowerCase();
   const n = (nameFa || '').trim();

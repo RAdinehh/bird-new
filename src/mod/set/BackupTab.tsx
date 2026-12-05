@@ -251,10 +251,10 @@ export default function BackupTab() {
                 value={String(s.autoBackup.intervalHours)}
                 onChange={e => s.updateSection('autoBackup', { intervalHours: Math.round(parseFaNum(e.target.value)) })}
               >
-                <option value="6">هر ۶ ساعت</option>
-                <option value="12">هر ۱۲ ساعت</option>
-                <option value="24">هر ۲۴ ساعت</option>
-                <option value="48">هر ۲ روز</option>
+                <option value="6" data-icon="reminder">هر ۶ ساعت</option>
+                <option value="12" data-icon="ui_update_sync">هر ۱۲ ساعت</option>
+                <option value="24" data-icon="cal_today">هر ۲۴ ساعت</option>
+                <option value="48" data-icon="date">هر ۲ روز</option>
               </Select>
             </Field>
             <Field label="حداکثر نسخه">
@@ -262,9 +262,9 @@ export default function BackupTab() {
                 value={String(s.autoBackup.maxVersions)}
                 onChange={e => s.updateSection('autoBackup', { maxVersions: Math.round(parseFaNum(e.target.value)) })}
               >
-                <option value="3">۳ نسخه</option>
-                <option value="5">۵ نسخه</option>
-                <option value="10">۱۰ نسخه</option>
+                <option value="3" data-icon="export_doc">۳ نسخه</option>
+                <option value="5" data-icon="folder">۵ نسخه</option>
+                <option value="10" data-icon="folder_open">۱۰ نسخه</option>
               </Select>
             </Field>
           </Grid2>

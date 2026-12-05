@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="20" y="56" width="88" height="58" rx="4" fill="#f1e4e4" stroke="#64748b" stroke-width="3.5"/>
-  <rect x="30" y="64" width="38" height="50" fill="#bae6fd" stroke="#475569" stroke-width="3"/>
-  <rect x="74" y="64" width="24" height="50" fill="#93c5fd" stroke="#475569" stroke-width="3"/>
-  <line x1="78" y1="88" x2="84" y2="88" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-  <path d="M14 54 L22 22 H106 L114 54 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M14 54 A10 10 0 0 0 34 54 A10 10 0 0 0 54 54 A10 10 0 0 0 74 54 A10 10 0 0 0 94 54 A10 10 0 0 0 114 54 Z" fill="#dc2626"/>
-  <path d="M34 54 A10 10 0 0 0 54 54 V22 H34 Z M74 54 A10 10 0 0 0 94 54 V22 H74 Z" fill="#ffffff" opacity="0.9"/>
-  <rect x="28" y="25" width="72" height="22" rx="6" fill="#ffffff" stroke="#334155" stroke-width="3"/>
-  <text x="64" y="42" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="800" font-size="16" fill="#0f172a">رستوران</text>
+  <rect x="18" y="58" width="92" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <rect x="28" y="68" width="40" height="48" fill="#fde68a" stroke="#92400e" stroke-width="3.5"/>
+  <rect x="74" y="68" width="26" height="48" fill="#f59e0b" stroke="#92400e" stroke-width="3.5"/>
+  <line x1="79" y1="92" x2="86" y2="92" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M12 58 L20 46 H108 L116 58 Z" fill="#d97706" stroke="#92400e" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="8" y="10" width="112" height="40" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="4.5"/>
+  <text x="64" y="38" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-weight="900" font-size="27" fill="#78350f">رستوران</text>
 </svg>

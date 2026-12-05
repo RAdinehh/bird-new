@@ -577,7 +577,7 @@ export default function ArchivePage() {
         border: '1px solid var(--border)',
       }}>
         <TabButton active={kind === 'flocks'} onClick={() => { setKind('flocks'); setExpandedId(null); }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span>
         </TabButton>
         <TabButton active={kind === 'logs'} onClick={() => { setKind('logs'); setExpandedId(null); }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>دفتر روزانه</span></span>

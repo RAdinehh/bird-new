@@ -82,7 +82,7 @@ export default function PickInvoiceModal({ open, onClose, onSelect, currentBirdI
     <Modal open={open} onClose={onClose} title="انتخاب فاکتور خرید پرنده">
       {birdInvoices.length === 0 ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-base)' }}>
-          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="deal_consignment" size={UI_TOKENS.icon.heroEmpty} /></div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="receipt_invoice_doc" size={UI_TOKENS.icon.heroEmpty} /></div>
           <div>هیچ فاکتور خرید پرنده‌ای پیدا نشد</div>
           <div style={{ fontSize: 'var(--fs-sm)', marginTop: 4, opacity: 0.7 }}>ابتدا از بخش معاملات، فاکتور خرید پرنده ثبت کنید</div>
         </div>

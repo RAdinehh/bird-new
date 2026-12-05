@@ -167,7 +167,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               options={[
                 { value: 'male', label: t('sex_male'), icon: 'sex_male' },
                 { value: 'female', label: t('sex_female'), icon: 'sex_female' },
-                { value: 'unknown', label: t('status_unknown'), icon: 'unknown' },
+                { value: 'unknown', label: t('status_unknown'), icon: 'alert_info' },
               ]}
               modalTitle="جنسیت تلفات"
             />

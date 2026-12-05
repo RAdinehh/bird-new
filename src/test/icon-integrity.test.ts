@@ -292,6 +292,18 @@ describe('Icon & Domain Taxonomy Integrity (Global Standard)', () => {
   it('[RUNTIME-UI] forbids rendering "unknown" in DialogHost and enforces unique SettingsGroup icons per tab', () => {
     const dialogSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/shr/components/DialogHost.tsx'), 'utf8');
     expect(dialogSrc.includes("'unknown'")).toBe(false);
+    // [LOCK-1] Global ban on assigning "unknown" as an icon key in UI modules & components
+    const uiRoots = [path.resolve(process.cwd(), 'src/mod'), path.resolve(process.cwd(), 'src/shr/components')];
+    const unknownLeaks: string[] = [];
+    for (const root of uiRoots) {
+      for (const f of walkTs(root)) {
+        const src = fs.readFileSync(f, 'utf8');
+        if (/\b(?:icon|data-icon)\s*[:=]\s*\{?\s*['"]unknown['"]\s*\}?/.test(src)) {
+          unknownLeaks.push(path.relative(process.cwd(), f).replace(/\\/g, '/'));
+        }
+      }
+    }
+    expect(unknownLeaks, `Forbidden "unknown" icon assignment found in: [${unknownLeaks.join(', ')}]`).toEqual([]);
     expect(/>\s*\{cfg\.icon\}\s*</.test(dialogSrc)).toBe(false);
 
     const guideDir = path.resolve(process.cwd(), 'src/mod/set/guide/content');

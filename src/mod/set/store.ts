@@ -265,7 +265,7 @@ export const MODULE_LABELS: Record<string, { name: string; desc: string; icon: s
   hal: { name: 'سالن‌ها', desc: 'مدیریت سالن و تجهیزات', icon: 'hall' },
   ctc: { name: 'مخاطبین', desc: 'مشتری، فروشنده، کارگر', icon: 'contact_user' },
   flk: { name: 'گله‌ها', desc: 'گله‌های تخم‌گذار، گوشتی، مادر', icon: 'flock' },
-  inc: { name: 'جوجه‌کشی', desc: 'دستگاه، ورودی تخم، کندلینگ، هچ', icon: 'hatch' },
+  inc: { name: 'جوجه‌کشی', desc: 'دستگاه، ورودی تخم، کندلینگ، هچ', icon: 'incubator' },
   egg: { name: 'تخم‌ها', desc: 'تخم‌گذاری و انبار تخم', icon: 'egg' },
   dlg: { name: t('action_daily_log'), desc: 'چک‌لیست روزانه سالن', icon: 'daily_log' },
   whs: { name: t('inventory'), desc: 'مواد، دارو، واکسن، گیاهان', icon: 'inventory' },

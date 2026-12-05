@@ -231,9 +231,9 @@ const SUBTYPE_ICON_MAP: Record<UiIconCategory, Record<string, AppIconKey>> = {
   contact: {
     info: UI_ICON_MAP.flock,
     address: UI_ICON_MAP.hall,
-    customer: UI_ICON_MAP.cash,
-    vendor: UI_ICON_MAP.inventory,
-    worker: UI_ICON_MAP.handTools,
+    customer: 'contact_user',
+    vendor: 'shop_store',
+    worker: 'worker_helmet',
     note: UI_ICON_MAP.note,
   },
 };

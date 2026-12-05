@@ -144,7 +144,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
             value={form.weightGender}
             onChange={v => setForm({ ...form, weightGender: v as any })}
             options={[
-              { value: '', label: t('status_unknown'), icon: 'unknown' },
+              { value: '', label: t('status_unknown'), icon: 'alert_info' },
               { value: 'male', label: t('sex_male'), icon: 'sex_male' },
               { value: 'female', label: t('sex_female'), icon: 'sex_female' },
               { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },

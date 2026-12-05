@@ -1,5 +1,6 @@
 import { t as dt } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
+import { resolveBirdIcon, resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 /**
  * HallsFormModal — فرم افزودن/ویرایش سالن
  */
@@ -229,15 +230,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
               <SmartSelect
                 value={form.birdId || ''}
                 onChange={v => setForm({...form, birdId: v, breedId: ''})}
-                options={birds.map((b: Bird) => {
-                  const t = `${b.name || ''} ${(b as any).birdKind || ''}`.toLowerCase();
-                  let emoji = 'chicken';
-                  if (t.includes(dt('duck')) || t.includes('duck')) emoji = 'duck';
-                  else if (t.includes(dt('turkey')) || t.includes('turkey')) emoji = 'turkey';
-                  else if (t.includes(dt('quail')) || t.includes('quail')) emoji = 'quail';
-                  else if (t.includes(dt('goose')) || t.includes('goose')) emoji = 'goose';
-                  return { value: b.id, label: b.name, icon: emoji };
-                })}
+                options={birds.map((b: Bird) => ({ value: b.id, label: b.name, icon: resolveBirdIcon(b.name || '', (b as { birdKind?: string }).birdKind) }))}
                 placeholder={dt('label_select_placeholder')}
                 modalTitle="انتخاب پرنده"
               />
@@ -262,13 +255,9 @@ export default function HallsFormModal(props: HallsFormModalProps) {
                     subtitle: purposeLabels.length > 0 ? purposeLabels.join('، ') : undefined,
                     icon: (() => {
                     const parentBird = birds.find((pb: Bird) => pb.id === form.birdId);
-                    const t = `${parentBird?.name || ''} ${(parentBird as any)?.birdKind || ''}`.toLowerCase();
-                    if (t.includes(dt('duck')) || t.includes('duck')) return 'duck';
-                    if (t.includes(dt('turkey')) || t.includes('turkey')) return 'turkey';
-                    if (t.includes(dt('quail')) || t.includes('quail')) return 'quail';
-                    if (t.includes(dt('goose')) || t.includes('goose')) return 'goose';
-                    if (parentBird) return 'chicken';
-                    return 'breed';
+                    const birdKind = (parentBird as { birdKind?: string } | undefined)?.birdKind || (parentBird ? resolveBirdIcon(parentBird.name || '') : '');
+                    const spec = resolveSpecificBreedIcon(b.id || '', b.name || '', birdKind);
+                    return spec !== 'breed' ? spec : (birdKind || 'breed');
                   })(),
                   };
                 })}

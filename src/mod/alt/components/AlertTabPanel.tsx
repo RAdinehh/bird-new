@@ -132,7 +132,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
             if (!ok) return;
             clearAll();
             toastMsg.info('تاریخچه پاک شد');
-          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="manure" size={UI_TOKENS.icon.inlineHint} /> پاک‌سازی</span></Btn>
+          }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="action_bulk_delete" size={UI_TOKENS.icon.inlineHint} /> پاک‌سازی</span></Btn>
         )}
       </div>
 

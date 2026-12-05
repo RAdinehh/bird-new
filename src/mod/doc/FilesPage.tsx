@@ -126,7 +126,7 @@ export default function FilesPage() {
           </button>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: 4 }}>
-          <StatBox icon="folder" label="فایل‌ها" value={fmt.count(files.length)} tone="accent" />
+          <StatBox icon="export_doc" label="فایل‌ها" value={fmt.count(files.length)} tone="accent" />
           <Dot />
           <StatBox icon="storage_disk" label="حجم" value={formatSize(totalBytes)} />
           <Dot />

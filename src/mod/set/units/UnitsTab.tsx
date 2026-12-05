@@ -124,9 +124,9 @@ export default function UnitsTab() {
             value={units.currency}
             onChange={v => update({ currency: v as CurrencyUnit })}
             options={[
-              { v: 'toman', l: t('unit_toman') },
-              { v: 'rial', l: 'ریال' },
-              { v: 'usd', l: t('unit_usd') },
+              { v: 'toman', l: t('unit_toman'), icon: 'wallet_coins' },
+              { v: 'rial', l: 'ریال', icon: 'coin_stack_gold' },
+              { v: 'usd', l: t('unit_usd'), icon: 'pay_cash' },
             ]}
             preview={fmt.money(SAMPLE.money)}
           />

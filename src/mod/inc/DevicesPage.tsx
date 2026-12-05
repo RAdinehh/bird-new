@@ -325,7 +325,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
         </div>
       )}
       {list.length === 0 ? (
-        <Empty icon={<OptionIcon icon="hatch" size={30} />}
+        <Empty icon={<OptionIcon icon="incubator" size={30} />}
           title="هنوز دستگاهی نساخته‌اید" desc="اولین دستگاه جوجه‌کشی خود را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن دستگاه</Btn>} />
       ) : (
