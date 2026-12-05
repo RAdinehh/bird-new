@@ -40,7 +40,7 @@ import { AppIcon } from '../../../shr/icons/AppIcons';
 const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string }[] = [
   { value: 'data_entry_error', label: 'خطای ثبت', icon: 'invoice' },
   { value: 'found_stock', label: 'موجودی پیدا شده', icon: 'inventory' },
-  { value: 'unknown', label: t('status_unknown'), icon: 'unknown' },
+  { value: 'unknown', label: t('status_unknown'), icon: 'alert_info' },
 ];
 
 const TYPE_INFO: Record<FlockEventType, { icon: string; label: string; tone: string }> = {
@@ -164,7 +164,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
   };
 
   const handleRevoke = async (e: FlockEvent) => {
-    const info = TYPE_INFO[e.type] || { label: e.type, icon: '•' };
+    const info = TYPE_INFO[e.type] || { label: e.type, icon: 'daily_log' };
     const ok = await showConfirmAsync('لغو رویداد', '«' + info.label + ' ' + getGlobalFormat().count(e.count) + ' پرنده» لغو شود؟ یک رویداد اصلاح معکوس ثبت می‌شود.');
     if (!ok) return;
     revokeEvent(flock.id, e.id);
@@ -869,7 +869,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
 }
 
 function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
-  const meta = SEX_AUDIT_META[ev.type] || { icon: '•', label: ev.type, tone: 'var(--muted)' };
+  const meta = SEX_AUDIT_META[ev.type] || { icon: 'flock', label: ev.type, tone: 'var(--muted)' };
 
   const renderRow = (label: string, icon: React.ReactNode, before: number, after: number, delta: number, tone: string, isLast = false) => {
     const deltaColor = delta > 0 ? 'var(--accent)' : delta < 0 ? 'var(--danger)' : 'var(--muted)';
@@ -950,7 +950,7 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
 }
 
 function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
-  const info = TYPE_INFO[e.type] || { icon: '•', label: e.type, tone: 'var(--muted)' };
+  const info = TYPE_INFO[e.type] || { icon: 'daily_log', label: e.type, tone: 'var(--muted)' };
   const isRevoked = e.revoked === true;
   const isRevokeAction = !!e.linkedEventId;
   const canRevoke = !isRevoked && !isRevokeAction && e.type !== 'add' && e.type !== 'correction';

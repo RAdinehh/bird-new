@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect x="2" y="6" width="60" height="52" rx="12" fill="#2563EB" stroke="#1E40AF" stroke-width="3.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="24" fill="#FFFFFF">بالغ</text>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="23" fill="#FFFFFF">بالغ</text>
 </svg>

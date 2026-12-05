@@ -458,7 +458,7 @@ return (
       )}
       <HelpBanner
         id={isPurchase ? 'purchases-intro' : 'sales-intro'}
-        icon={isPurchase ? 'purchase' : 'invoice'}
+        icon={isPurchase ? 'purchase' : 'sale'}
         title={isPurchase ? 'راهنمای خرید' : 'راهنمای فروش'}
         description={isPurchase
           ? 'فاکتورهای خرید خوراک، دارو، تجهیزات و سایر اقلام را ثبت و وضعیت پرداخت و مانده بدهی به فروشنده را پیگیری کنید؛ در صورت نیاز، خرید را به انبار یا هزینهٔ گله متصل کنید.'
@@ -517,7 +517,7 @@ return (
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="cash" size={30} />}
+          icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={30} />}
           title={isPurchase ? 'خریدی ثبت نشده' : 'فروشی ثبت نشده'}
           desc={isPurchase ? 'اولین خرید خود را ثبت کنید.' : 'اولین فروش خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}

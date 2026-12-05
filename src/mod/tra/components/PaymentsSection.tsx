@@ -36,7 +36,7 @@ interface Props {
 
 const PAYMENT_KIND_META: Record<string, { emoji: string; label: string }> = {
   regular: { emoji:'', label:'پرداخت عادی'},
-  refund: { emoji:'↩', label:'عودت وجه'},
+  refund: { emoji:'', label:'عودت وجه'},
 };
 
 const PAYMENT_METHOD_META: Record<string, { emoji: string; label: string }> = {
@@ -100,7 +100,7 @@ export default function PaymentsSection({
               {form.isPreorder && (
                 <Grid2>
                   <Field label="نوع پیش‌پرداخت" help={HELP.tra.payment.advanceType}>
-                    <Select value={form.advanceType} onChange={e => setForm(f => ({ ...f, advanceType: e.target.value as 'percent' | 'amount'}))}>
+                    <Select modalTitle="نوع پیش‌پرداخت" value={form.advanceType} onChange={e => setForm(f => ({ ...f, advanceType: e.target.value as 'percent' | 'amount'}))}>
                       <option value="percent">درصد (٪)</option>
                       <option value="amount">مبلغ (ت)</option>
                     </Select>
@@ -113,9 +113,9 @@ export default function PaymentsSection({
 
               <Grid2>
                 <Field label="نوع تسویه" help={HELP.tra.payment.paymentTerms}>
-                  <Select value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
+                  <Select modalTitle="نوع تسویه" value={form.paymentTerms} onChange={e => setForm(f => ({ ...f, paymentTerms: e.target.value as any}))}>
                     <option value="cash">{formatPaymentMethod('cash')}</option>
-                    <option value="installment">قسطی</option>
+                    <option value="installment">{t('payment_promise')}</option>
                     <option value="custom">توافقی</option>
                   </Select>
                 </Field>
@@ -268,15 +268,15 @@ export default function PaymentsSection({
                         <div style={{ marginTop: 'var(--sp-2)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
                           <Grid2>
                             <Field label="نوع پرداخت" help={HELP.tra.payment.type}>
-                              <Select value={p.type || 'regular'} onChange={e => updatePayment(p.id, { type: e.target.value as 'regular' | 'refund' })}>
-                                <option value="regular">{`${PAYMENT_KIND_META.regular.emoji} ${PAYMENT_KIND_META.regular.label}`}</option>
+                              <Select modalTitle="نوع پرداخت" value={p.type || 'regular'} onChange={e => updatePayment(p.id, { type: e.target.value as 'regular' | 'refund' })}>
+                                <option value="regular">{PAYMENT_KIND_META.regular.label}</option>
                                 
                                 
-                                <option value="refund">{`${PAYMENT_KIND_META.refund.emoji} ${PAYMENT_KIND_META.refund.label}`}</option>
+                                <option value="refund">{PAYMENT_KIND_META.refund.label}</option>
                               </Select>
                             </Field>
                             <Field label="روش پرداخت" help={HELP.tra.payment.method}>
-                              <Select value={p.method} onChange={e => updatePayment(p.id, { method: e.target.value as 'cash' | 'card' | 'check' })}>
+                              <Select modalTitle="روش پرداخت" value={p.method} onChange={e => updatePayment(p.id, { method: e.target.value as 'cash' | 'card' | 'check' })}>
                                 <option value="cash">{formatPaymentMethod('cash')}</option>
                                 <option value="card">{formatPaymentMethod('card')}</option>
                                 <option value="check">{formatPaymentMethod('check')}</option>
@@ -304,9 +304,9 @@ export default function PaymentsSection({
                               <Grid2>
                                 <Field label="سرسید" error={showError?.('payments.' + idx + '.dueDate')} onTouch={() => markTouched?.('payments.' + idx + '.dueDate')}><DatePicker value={p.dueDate} onChange={v => updatePayment(p.id, { dueDate: v })}  autoToday /></Field>
                                 <Field label="وضعیت چک" help={HELP.tra.payment.checkStatus}>
-                                  <Select value={p.status || 'pending'} onChange={e => { const newStatus = e.target.value as CheckStatus; const patch: Partial<Payment> = { status: newStatus }; if (newStatus === 'bounced') { patch.bouncedDate = getTodayJalali(); patch.clearedDate = ''; } else if (newStatus === 'cleared') { patch.clearedDate = getTodayJalali(); patch.bouncedDate = ''; } else { patch.bouncedDate = ''; patch.clearedDate = ''; } updatePayment(p.id, patch); }}>
+                                  <Select modalTitle="وضعیت چک" value={p.status || 'pending'} onChange={e => { const newStatus = e.target.value as CheckStatus; const patch: Partial<Payment> = { status: newStatus }; if (newStatus === 'bounced') { patch.bouncedDate = getTodayJalali(); patch.clearedDate = ''; } else if (newStatus === 'cleared') { patch.clearedDate = getTodayJalali(); patch.bouncedDate = ''; } else { patch.bouncedDate = ''; patch.clearedDate = ''; } updatePayment(p.id, patch); }}>
                                     <option value="pending">{t('check_in_progress')}</option>
-                                    <option value="cleared">نقد شد</option>
+                                    <option value="cleared">{t('check_cleared')}</option>
                                     <option value="bounced">{t('check_bounced')}</option>
                                   </Select>
                                 </Field>

@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.53 5.65 118.95 118.95">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- شیشه روغن زرد -->
-    <rect x="34" y="16" width="22" height="14" rx="4" fill="#E2E8F0" stroke="#334155" stroke-width="4"/>
-    <path d="M36 30 H54 L64 46 V104 C64 110 59 114 53 114 H37 C31 114 26 110 26 104 V46 Z" fill="#FEF9C3" stroke="#475569" stroke-width="4.2"/>
-    <path d="M29 56 H61 V103 C61 108 57 111 52 111 H38 C33 111 29 108 29 103 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
-    <!-- قطره روغن زرد -->
-    <path d="M90 44 C90 44 68 70 68 87 C68 100 78 110 90 110 C102 110 112 100 112 87 C112 70 90 44 90 44 Z" fill="#FBBF24" stroke="#92400E" stroke-width="4.2"/>
-    <path d="M80 78 C78 85 79 93 84 99" fill="none" stroke="#FEF9C3" stroke-width="3.6"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="oil_glass" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="oil_gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- درپوش چوب‌پنبه‌ای/صنعتی بطری -->
+  <rect x="19" y="6" width="14" height="6.5" rx="2.2" fill="#92400E" stroke="#451A03" stroke-width="2.2"/>
+  <!-- بدنه شیشه‌ای بطری روغن -->
+  <path d="M21 12.5h10v7l9 9.5v23a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V29l9-9.5v-7z" fill="url(#oil_glass)" stroke="#0369A1" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- مایع روغن طلایی داخل بطری -->
+  <path d="M14 33.5h24V52a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V33.5z" fill="url(#oil_gold)"/>
+  <path d="M14 33.5c6 2.2 18 2.2 24 0" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
+  <!-- انعکاس نور روی شیشه -->
+  <path d="M18.5 38v12" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- قطره روغن درشت و شفاف کنار بطری -->
+  <path d="M51 30c-6 8.5-8.5 13-8.5 17.5a8.5 8.5 0 0 0 17 0C59.5 43 57 38.5 51 30z" fill="url(#oil_gold)" stroke="#92400E" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M47.5 46.5c0 2.5 1.8 4.2 3.8 4.5" stroke="#FEF9C3" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

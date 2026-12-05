@@ -29,7 +29,7 @@ export const CATEGORY_LABELS: Record<EquipmentCategory, { name: string; icon: st
 
 export const KIND_LABELS: Record<EquipmentKind, { name: string; icon: string }> = {
   asset: { name: 'دارایی ثابت', icon: 'hall' },
-  consumable: { name: 'مصرفی', icon: 'inventory' },
+  consumable: { name: 'مصرفی', icon: 'consumable' },
 };
 
 export const STATUS_LABELS: Record<EquipmentStatus, { name: string; icon: string; tone: string }> = {
@@ -125,7 +125,7 @@ export const EQUIP_LABELS: Record<string, { name: string; icon: string }> = {
   manure_belt: { name: 'نوار کودکش', icon: 'manure_belt' },
   transport_crate: { name: 'سبد حمل طیور', icon: 'transport_crate' },
   sensor: { name: 'سنسور', icon: 'sensor' },
-  scale:  { name: 'ترازو', icon: 'scale' },
+  scale:  { name: 'ترازو', icon: 'platform_scale' },
   // سازگاری با داده‌های قدیمی
   lamp:    { name: 'لامپ', icon: 'lighting' },
   fan:     { name: 'فن', icon: 'ventilation' },

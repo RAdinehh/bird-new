@@ -251,8 +251,8 @@ ${farmName}`;
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTop: '1px dashed var(--border)', marginBottom: 6 }}>
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>پیام</span>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button type="button"onClick={handleShare} title="ارسال"style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}></button>
-          <button type="button"onClick={handleCopy} title="کپی"style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}></button>
+          <button type="button"onClick={handleShare} title="ارسال" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="export_doc" size={16} /></button>
+          <button type="button"onClick={handleCopy} title="کپی" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="ui_clipboard" size={16} /></button>
         </div>
       </div>
         <Textarea placeholder="متن" value={message} onChange={e => setMessage(e.target.value)} rows={isMessageExpanded ? 8 : 4} maxHeight={isMessageExpanded ? 240 : 120} />

@@ -124,7 +124,7 @@ export default function GroupComparisonModal({ open, onClose }: Props) {
             modalTitle="انتخاب گروه برای مقایسه"
             options={availableGroups
               .filter((g) => !ids.includes(g.id))
-              .map((g) => ({ value: String(g.id), label: String(g.name) }))}
+              .map((g) => ({ value: String(g.id), label: String(g.name), icon: 'flock' }))}
             onChange={(val: string) => {
               if (val) addGroup(val);
             }}

@@ -71,7 +71,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
       onClose={onClose}
       title={t('set_market_prices')}
       size="md"
-      footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="ui_clipboard" size="1em" aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="status_active" size="1em" aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
     >
       <div style={{
         padding: 10, background: 'var(--accent-soft)',

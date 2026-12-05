@@ -116,3 +116,5 @@ export default function Whs() {
     </div>
   );
 }
+
+export { WHS_DOMAIN_ICONS } from './iconCatalog';

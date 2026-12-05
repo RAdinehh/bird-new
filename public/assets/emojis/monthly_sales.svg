@@ -1,13 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.64 2.39 122.72 122.72">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.00 7.63 113.99 113.99">
   <defs>
-    <linearGradient id="sellBagAmber" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FBBF24"/>
-      <stop offset="55%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+    <linearGradient id="monthlySellCartRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCA5A5"/>
+      <stop offset="50%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#991B1B"/>
     </linearGradient>
   </defs>
-  <path d="M46 42 L46 30 C46 20 54 14 64 14 C74 14 82 20 82 30 L82 42" fill="none" stroke="#9A3412" stroke-width="6" stroke-linecap="round"/>
-  <path d="M26 40 L102 40 L108 106 C108.5 111 104.5 115 99.5 115 L28.5 115 C23.5 115 19.5 111 20 106 Z" fill="url(#sellBagAmber)" stroke="#9A3412" stroke-width="3"/>
-  <circle cx="64" cy="78" r="19" fill="#FFF7ED" opacity="0.95"/>
-  <path d="M55 86 L73 68 M57 70 A2.5 2.5 0 1 0 57 75 A2.5 2.5 0 1 0 57 70 M71 81 A2.5 2.5 0 1 0 71 86 A2.5 2.5 0 1 0 71 81" stroke="#C2410C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M16 26 L31 26 L42 78 L96 78 L108 38 L35 38" fill="none" stroke="#7F1D1D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="35,38 108,38 96,78 42,78" fill="url(#monthlySellCartRed)" stroke="#7F1D1D" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="54" y1="38" x2="58" y2="78" stroke="#FFF1F2" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="72" y1="38" x2="72" y2="78" stroke="#FFF1F2" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="90" y1="38" x2="86" y2="78" stroke="#FFF1F2" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="39" y1="58" x2="102" y2="58" stroke="#FFF1F2" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="48" cy="96" r="9" fill="#450A0A" stroke="#FFF1F2" stroke-width="2.5"/>
+  <circle cx="90" cy="96" r="9" fill="#450A0A" stroke="#FFF1F2" stroke-width="2.5"/>
 </svg>

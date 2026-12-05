@@ -146,7 +146,7 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
       )}
 
       <Field label="روش">
-        <Select value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
+        <Select modalTitle="روش" value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
           <option value="cash">{t('pay_cash')}</option>
           <option value="card">کارت</option>
           <option value="check">{t('pay_check')}</option>

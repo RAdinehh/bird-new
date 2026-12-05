@@ -242,7 +242,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
             value={(form.isPreorder && form.category !== 'other') ? 'preorder' : 'stock'}
             modalTitle="انتخاب نوع سفارش"
             options={[
-              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'purchase' : 'invoice' },
+              { value: 'stock', label: isPurchase ? 'خرید فوری' : 'فروش فوری', icon: isPurchase ? 'purchase' : 'sale' },
               ...(form.category !== 'other' ? [{ value: 'preorder', label: isPurchase ? 'پیش‌خرید' : t('presale'), icon: 'date' }] : []),
             ]}
             onChange={v => setForm(f => ({ ...f, isPreorder: v === 'preorder' }))}

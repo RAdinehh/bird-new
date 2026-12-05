@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <path d="M48 18h32v24l28 52a14 14 0 0 1-12 20H32a14 14 0 0 1-12-20l28-52V18z" fill="#ecfeff" stroke="#0f766e" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M32 76h64l10 18a10 10 0 0 1-9 14H31a10 10 0 0 1-9-14l10-18z" fill="#14b8a6"/>
-  <circle cx="52" cy="64" r="6" fill="#5eead4"/><circle cx="72" cy="56" r="4.5" fill="#5eead4"/>
-  <rect x="42" y="12" width="44" height="10" rx="5" fill="#0f766e"/>
-  <text x="64" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#ffffff">HCO3</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="uwb_bc" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 10c11 2 33 2 44 0l4 5c-3 6-4 14-3 24l3 15c-13 2-39 2-52 0l3-15c1-10 0-18-3-24l4-5z" fill="url(#uwb_bc)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- نوار رنگی ضخیم‌تر در بالا برای تفکیک فوری در سایز کوچک -->
+  <path d="M11 14c11 2 31 2 42 0" stroke="#059669" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- نوشته مرکزی یکدست و پرکنتراست -->
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#065F46">BC</text>
+  <path d="M20 51h24" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

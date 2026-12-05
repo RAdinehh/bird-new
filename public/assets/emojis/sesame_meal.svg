@@ -1,12 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.40 22.04 107.40 107.40">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 72 C32 34 96 34 104 72 Z" fill="#FEF3C7" stroke="#92400E" stroke-width="4.2"/>
-    <ellipse cx="40" cy="62" rx="5.5" ry="9.5" transform="rotate(-22 40 62)" fill="#FFFFFF" stroke="#92400E" stroke-width="2.4"/>
-    <ellipse cx="54" cy="53" rx="6" ry="10" transform="rotate(-5 54 53)" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>
-    <ellipse cx="69" cy="53" rx="6" ry="10" transform="rotate(8 69 53)" fill="#FFFFFF" stroke="#92400E" stroke-width="2.4"/>
-    <ellipse cx="84" cy="61" rx="5.5" ry="9.5" transform="rotate(24 84 61)" fill="#FDE68A" stroke="#92400E" stroke-width="2.4"/>
-    <ellipse cx="52" cy="66" rx="5.5" ry="9" transform="rotate(-12 52 66)" fill="#FDE68A" stroke="#92400E" stroke-width="2.2"/>
-    <ellipse cx="68" cy="66" rx="5.5" ry="9" transform="rotate(12 68 66)" fill="#FFFFFF" stroke="#92400E" stroke-width="2.2"/>
-    <path d="M20 72 H108 L98 100 C96 105 92 108 86 108 H42 C36 108 32 105 30 100 Z" fill="#B45309" stroke="#78350F" stroke-width="4.2"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bos_ses" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bmd_ses" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D0A9"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- تپه بزرگ و برجسته دانه/پودر در دهانه گونی (واضح در سایز ۲۴ پیکسل) -->
+  <path d="M12 22C16 6 48 6 52 22H12z" fill="url(#bmd_ses)" stroke="#78350F" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="24" cy="15.5" r="2" fill="#FFFBEB"/><circle cx="32" cy="13" r="2" fill="#FFFBEB"/><circle cx="40" cy="15.5" r="2" fill="#FFFBEB"/>
+  <!-- بدنه گونی سفید با دورخط واضح -->
+  <path d="M12 26h40l3.5 30c.3 2.8-1.6 5-4.8 5H13.3c-3.2 0-5.1-2.2-4.8-5L12 26z" fill="url(#bos_ses)" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- لبه تاخورده سفید بالای گونی با سایه زیرین -->
+  <rect x="9.5" y="19" width="45" height="8.5" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <path d="M13 28.5h38" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <!-- نشان درشت و پرکنتراست محصول روی بدنه سفید گونی -->
+  <ellipse cx="25" cy="40" rx="3.8" ry="6.5" transform="rotate(-25 25 40)" fill="#FDE68A" stroke="#92400E" stroke-width="2.2"/><ellipse cx="39" cy="40" rx="3.8" ry="6.5" transform="rotate(25 39 40)" fill="#FEF3C7" stroke="#92400E" stroke-width="2.2"/><ellipse cx="32" cy="49.5" rx="3.8" ry="6.5" fill="#FDE68A" stroke="#92400E" stroke-width="2.2"/>
 </svg>

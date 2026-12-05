@@ -1,17 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.00 3.76 128.24 128.24">
-  <!-- دم پرپشت و قوسی پرنده بالغ در سمت راست -->
-  <path d="M84 54 C98 34 116 36 116 54 C116 64 106 72 94 70" fill="#0284c7" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M88 62 C104 48 118 54 114 70 C110 80 98 82 88 78" fill="#0ea5e9" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
-  <!-- بدنه درشت و بالغ -->
-  <path d="M96 66 C96 88 78 100 56 100 C36 100 22 86 24 64 C26 48 34 34 46 34 C56 34 60 44 68 48 C78 52 96 52 96 66 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-  <!-- تاج کامل پرنده بالغ -->
-  <path d="M32 34 C30 22 38 18 42 26 C46 18 54 20 52 32 Z" fill="#dc2626" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
-  <!-- بال پرپشت -->
-  <path d="M52 64 C66 58 80 64 78 78 C70 86 52 82 52 64 Z" fill="#fde68a" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
-  <!-- منقار و ریش -->
-  <polygon points="24,46 10,50 24,56" fill="#f59e0b" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="28" cy="60" r="5" fill="#dc2626" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="36" cy="46" r="3" fill="#1e293b"/>
-  <!-- پاهای قوی -->
-  <path d="M52 100 L52 114 M44 114 L60 114 M68 98 L68 114 M60 114 L76 114" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 116 116">
+  <defs>
+    <linearGradient id="abBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="abWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="abTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- دم پرپشت و کشیده مخصوص پرنده بالغ -->
+    <path d="M84 48 C100 24 120 28 117 52 C115 66 102 72 88 67 Z" fill="url(#abTail)" stroke="#0F172A" stroke-width="2.4"/>
+    <path d="M88 60 C106 44 120 54 113 72 C107 84 94 84 85 76 Z" fill="#475569" stroke="#0F172A" stroke-width="2.2"/>
+
+    <!-- بدنه درشت و بالغ پرنده -->
+    <path d="M42 22 C30 22 23 31 24 43 C25 51 20 58 20 69 C20 91 38 103 64 103 C85 103 97 88 95 68 C93 52 79 46 66 42 C56 38 56 30 53 25 C51 22 47 22 42 22 Z" fill="url(#abBody)" stroke="#0F172A" stroke-width="2.6"/>
+
+    <!-- بال درشت و لایه‌دار -->
+    <path d="M48 55 C66 50 84 59 86 75 C77 86 55 86 46 73 C43 66 44 58 48 55 Z" fill="url(#abWing)" stroke="#0F172A" stroke-width="2.2"/>
+    <path d="M54 64 C66 62 76 67 80 74" fill="none" stroke="#FEF3C7" stroke-width="2" opacity="0.75"/>
+
+    <!-- تاج و ریش بالغ -->
+    <path d="M31 23 C29 12 38 10 42 18 C46 10 54 13 51 23 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M25 45 C20 51 22 59 28 59 C33 59 34 51 30 45 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.8"/>
+
+    <!-- منقار و چشم -->
+    <polygon points="24,33 9,37 24,42" fill="#FBBF24" stroke="#78350F" stroke-width="2"/>
+    <circle cx="34" cy="32" r="3.6" fill="#FFFFFF"/>
+    <circle cx="33.2" cy="32" r="2.1" fill="#0F172A"/>
+
+    <!-- پاهای قوی -->
+    <path d="M52 102 L49 116 M42 116 L56 116 M68 102 L66 116 M59 116 L73 116" fill="none" stroke="#B45309" stroke-width="3.8"/>
+  </g>
 </svg>

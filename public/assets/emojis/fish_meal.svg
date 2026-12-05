@@ -1,7 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-    <path d="M14 68 Q64 12 114 68 Z" fill="#5c4028" stroke="#3b2615" stroke-width="3.5"/>
-    <circle cx="52" cy="46" r="3" fill="#8c6239"/><circle cx="72" cy="42" r="3.5" fill="#8c6239"/><circle cx="64" cy="56" r="3" fill="#3b2615"/>
-    <path d="M24 96 C44 76 76 76 96 96 C76 116 44 116 24 96 Z" fill="#64748b" stroke="#1e293b" stroke-width="3.5"/>
-    <polygon points="94,96 114,82 114,110" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="42" cy="92" r="4" fill="#ffffff"/><circle cx="42" cy="92" r="2" fill="#0f172a"/>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bos_fish" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bmd_fish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+  <!-- تپه بزرگ و برجسته دانه/پودر در دهانه گونی (واضح در سایز ۲۴ پیکسل) -->
+  <path d="M12 22C16 6 48 6 52 22H12z" fill="url(#bmd_fish)" stroke="#451A03" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M23 15h5M31 12.5h4M38 15.5h4" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- بدنه گونی سفید با دورخط واضح -->
+  <path d="M12 26h40l3.5 30c.3 2.8-1.6 5-4.8 5H13.3c-3.2 0-5.1-2.2-4.8-5L12 26z" fill="url(#bos_fish)" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- لبه تاخورده سفید بالای گونی با سایه زیرین -->
+  <rect x="9.5" y="19" width="45" height="8.5" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <path d="M13 28.5h38" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <!-- نشان درشت و پرکنتراست محصول روی بدنه سفید گونی -->
+  <path d="M17 44c6-7.5 16-7.5 22 0-6 7.5-16 7.5-22 0z" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.3"/><path d="M39 44l7-6v12l-7-6z" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.1"/><circle cx="23.5" cy="42.5" r="1.8" fill="#FFFFFF"/>
+</svg>

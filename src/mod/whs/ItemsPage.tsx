@@ -484,7 +484,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
     {list.filter(it => showArchived || !it.archived).length === 0 ? (
         items.length === 0 ? (
           <Empty
-            icon={<OptionIcon icon="inventory" size={30} />}
+            icon={<OptionIcon icon="search_empty" size={30} />}
             title="انبار خالی است"
             desc="اولین قلم انبار خود را اضافه کنید — دان، دارو، واکسن، تجهیزات."
             action={<Btn variant="primary" onClick={openNew}>+ افزودن قلم</Btn>}

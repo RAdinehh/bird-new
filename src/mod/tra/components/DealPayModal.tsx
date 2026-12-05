@@ -194,13 +194,13 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
 
       <Grid2>
         <Field label="جهت">
-          <Select value={direction} onChange={e => setDirection(e.target.value as 'in' | 'out')}>
+          <Select modalTitle="جهت" value={direction} onChange={e => setDirection(e.target.value as 'in' | 'out')}>
             <option value="in">دریافت از طرف</option>
             <option value="out">پرداخت به طرف</option>
           </Select>
         </Field>
         <Field label="روش">
-          <Select value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
+          <Select modalTitle="روش" value={method} onChange={e => setMethod(e.target.value as 'cash' | 'card' | 'check')}>
             <option value="cash">{t('pay_cash')}</option>
             <option value="card">کارت</option>
             <option value="check">{t('pay_check')}</option>

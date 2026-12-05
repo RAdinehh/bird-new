@@ -58,6 +58,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 value: c.id,
                 label: c.name,
                 subtitle: (s => s.phone || undefined)(c),
+              icon: 'contact_user',
               }))}
               placeholder={t('label_select_placeholder')}
               modalTitle="انتخاب فروشنده"
@@ -112,7 +113,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
     { value: 'lab_test_tubes', label: 'کیت آزمایشگاهی', icon: 'lab_test_tubes', group: 'بهداشت و درمان' },
               { value: 'herbal', label: 'گیاه دارویی', icon: 'herbal', group: 'بهداشت و درمان' },
               { value: 'equipment', label: t('equipment'), icon: 'equipment', group: t('label_other') },
-              { value: 'inventory', label: 'مصرفی / عمومی', icon: 'inventory', group: t('label_other') },
+              { value: 'consumable', label: 'مصرفی / عمومی', icon: 'consumable', group: t('label_other') },
               { value: 'egg', label: 'تخم مرغ / نطفه‌دار', icon: 'egg', group: t('label_other') },
               { value: 'manure', label: t('manure'), icon: 'manure', group: t('label_other') },
             ]}
@@ -127,7 +128,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               options={(Object.keys(CATEGORY_LABEL) as ItemCategory[]).map(c => {
                 const catIcons: Record<string, string> = {
                   egg: 'egg', feed: 'feed', medicine: 'meds', vaccine: 'vet_injection',
-                  herbal: 'herbal', equipment: 'equipment', consumable: 'inventory',
+                  herbal: 'herbal', equipment: 'equipment', consumable: 'consumable',
                   manure: 'manure', broken: 'broken_egg'
                 };
                 return { value: c, label: CATEGORY_LABEL[c], icon: catIcons[c] || (CATEGORY_ICON as any)[c] || 'inventory' };
@@ -152,8 +153,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               modalTitle="واحد اندازه‌گیری"
               options={(Object.keys(UNIT_LABEL) as ItemUnit[]).filter(u => u !== 'L').map(u => {
                 const unitIcons: Record<string, string> = {
-                  kg: 'kg', g: 'scale', ton: 'platform_scale', l: 'liquid', ml: 'liquid',
-                  pcs: 'pcs', pack: 'pack', bag: 'bag', vial: 'vial', dose: 'dose'
+                  kg: 'kg', g: 'unit_g', ton: 'unit_ton', l: 'liquid', ml: 'unit_ml',
+                  pcs: 'pcs', pack: 'pack', bag: 'sack_sealed_tag', vial: 'vial', dose: 'dose'
                 };
                 return { value: u, label: UNIT_LABEL[u], icon: unitIcons[u] || 'scale' };
               })}
@@ -182,7 +183,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   <Btn variant="danger-outline" onClick={() => {
                     const newSubs = (form.subUnits || []).filter((_: any, i: number) => i !== idx);
                     setForm({ ...form, subUnits: newSubs });
-                  }}></Btn>
+                  }}>×</Btn>
                 </div>
                 {/* کادر هوشمند پیش‌نمایش */}
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600 }}>
@@ -436,7 +437,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                   modalTitle="وضعیت تجهیز"
                   options={[
                     { value: 'active', label: t('status_active'), icon: 'equip_healthy' },
-                    { value: 'repair', label: 'در تعمیر', icon: 'equip_repair' },
+                    { value: 'repair', label: 'در تعمیر', icon: 'equip_repairing' },
                     { value: 'scrapped', label: 'اسقاط', icon: 'equip_broken' },
                   ]}
                   onChange={v => setForm({ ...form, equipmentStatus: v })}

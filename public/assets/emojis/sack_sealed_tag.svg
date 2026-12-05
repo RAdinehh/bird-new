@@ -1,7 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <path d="M44 16h40l-8 16H52l-8-16z" fill="#b45309" stroke="#78350f" stroke-width="3"/>
-  <rect x="46" y="30" width="36" height="7" rx="3.5" fill="#16a34a"/>
-  <path d="M36 37h56l12 65c2 8-5 14-13 14H37c-8 0-15-6-13-14l12-65z" fill="#eab308" stroke="#854d0e" stroke-width="3.5"/>
-  <rect x="42" y="58" width="44" height="30" rx="5" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
-  <path d="M50 69h28M50 78h20" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wb_seal" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <!-- بدنه کیسه سفید صنعتی پلمپ‌شده -->
+  <path d="M12 11c10 2 30 2 40 0l4 5c-3 6-4 14-3 24l3 14c-12 2-36 2-48 0l3-14c1-10 0-18-3-24l4-5z" fill="url(#wb_seal)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- خط دوخت بالای کیسه -->
+  <path d="M14 14.5c10 1.6 26 1.6 36 0" stroke="#64748B" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+  <!-- چین‌خوردگی‌های واقعی کیسه -->
+  <path d="M14 25c3 2 5 3 8 2M49 27c-3 2-5 3-7 2M13 45c4-1 6-2 9-1M51 45c-4-1-6-2-8-1" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.7"/>
+  <!-- نشان پلمپ / مهر امنیتی روی کیسه -->
+  <circle cx="32" cy="36" r="9.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2"/>
+  <path d="M28 36l2.8 2.8 5.4-5.6" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- تگ پلمپ قرمز متصل به گوشه بالا -->
+  <path d="M48 12l7 4-3 8-8-4 4-8z" fill="#EF4444" stroke="#991B1B" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="50.5" cy="15.5" r="1.2" fill="#FFFFFF"/>
 </svg>

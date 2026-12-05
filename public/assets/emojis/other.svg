@@ -1,9 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.04 8.29 109.92 109.92">
-  <g data-normalized="1" transform="translate(5, 5) scale(0.921875)" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="26" y="22" width="76" height="90" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="4.5"/>
-    <rect x="46" y="14" width="36" height="16" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="4"/>
-    <line x1="42" y1="50" x2="86" y2="50" stroke="#64748B" stroke-width="4.5"/>
-    <line x1="42" y1="68" x2="86" y2="68" stroke="#64748B" stroke-width="4.5"/>
-    <line x1="42" y1="86" x2="70" y2="86" stroke="#64748B" stroke-width="4.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 112 112">
+  <defs>
+    <linearGradient id="otherHexFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- قاب شش‌ضلعی استاندارد با الهام از الگوی لیست سایر -->
+    <polygon points="64,12 110,38 110,90 64,116 18,90 18,38" fill="url(#otherHexFill)" stroke="#334155" stroke-width="5"/>
+
+    <!-- ردیف اول: نقطه + خط -->
+    <circle cx="40" cy="44" r="4.5" fill="#334155"/>
+    <line x1="54" y1="44" x2="88" y2="44" stroke="#334155" stroke-width="6"/>
+
+    <!-- ردیف دوم: نقطه + خط -->
+    <circle cx="40" cy="64" r="4.5" fill="#334155"/>
+    <line x1="54" y1="64" x2="88" y2="64" stroke="#334155" stroke-width="6"/>
+
+    <!-- ردیف سوم: نقطه + خط -->
+    <circle cx="40" cy="84" r="4.5" fill="#334155"/>
+    <line x1="54" y1="84" x2="88" y2="84" stroke="#334155" stroke-width="6"/>
   </g>
 </svg>

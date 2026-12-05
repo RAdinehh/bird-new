@@ -108,9 +108,9 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
               value={sex}
               modalTitle="انتخاب جنسیت"
               options={[
-                { value: '', label: 'کل گله', icon: 'hatch' },
-                { value: 'male', label: t('sex_male'), icon: 'chicken' },
-                { value: 'female', label: t('sex_female'), icon: 'chicken' },
+                { value: '', label: 'کل گله', icon: 'flock' },
+                { value: 'male', label: t('sex_male'), icon: 'rooster_red' },
+                { value: 'female', label: t('sex_female'), icon: 'hen_nesting_box' },
                 { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
               ]}
               onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
@@ -138,11 +138,11 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
 
       <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
         <Select value={source} onChange={e => setSource(e.target.value as any)}>
-          <option value="bulk_manual">پر کردن سطل</option>
-          <option value="daily_manual">روزانه دستی</option>
-          <option value="sensor_scale">سنسور وزن</option>
-          <option value="sensor_level">سنسور سطح</option>
-          <option value="auto_feeder">اتومات هوشمند</option>
+          <option value="bulk_manual" data-icon="bucket">پر کردن سطل</option>
+          <option value="daily_manual" data-icon="feeder_manual">روزانه دستی</option>
+          <option value="sensor_scale" data-icon="feed_scale">سنسور وزن</option>
+          <option value="sensor_level" data-icon="sensor">سنسور سطح</option>
+          <option value="auto_feeder" data-icon="turn_auto">اتومات هوشمند</option>
         </Select>
       </Field>
 

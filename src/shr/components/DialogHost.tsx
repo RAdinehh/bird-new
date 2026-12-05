@@ -6,6 +6,14 @@ import { Btn } from './ui';
 import { useSet } from '../../mod/set/store';
 import { playBeep, vibrate } from '../../shr/utils/audio';
 
+function resolveDialogIcon(config?: { type?: DialogType; title?: string } | null): AppIconKey {
+  const tType = config?.type || 'info';
+  const title = config?.title || '';
+  if (title.includes(t('action_archive'))) return 'archive_box';
+  if (title.includes(t('action_delete')) || title.includes(t('action_delete'))) return 'alert_critical';
+  return TYPE_CONFIG[tType]?.icon || 'alert_info';
+}
+
 const TYPE_CONFIG: Record<DialogType, { icon: AppIconKey; color: string }> = {
   alert: { icon: 'alert_important', color: 'warn' },
   confirm: { icon: 'status_active', color: 'accent' },

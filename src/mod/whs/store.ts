@@ -489,7 +489,7 @@ export const CATEGORY_ICON: Record<ItemCategory, string> = {
   vaccine: 'vet_injection',
   herbal: 'herbal',
   equipment: 'equipment',
-  consumable: 'inventory',
+  consumable: 'consumable',
   manure: 'manure',
   broken: 'broken_egg',
 };

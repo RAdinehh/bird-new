@@ -352,7 +352,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
               options={(Object.keys(STAGE_LABEL)).map(st => ({
                 value: st,
                 label: STAGE_LABEL_LONG[st],
-                icon: ({ starter: 'chick', grower: 'chick', developer: 'chicken', prelayer: 'egg', layer: 'egg', finisher: 'chicken', breeder: 'hatch' } as Record<string, string>)[st] || 'chicken',
+                icon: ({ starter: 'fed_stage_starter', grower: 'fed_stage_grower', developer: 'fed_stage_developer', prelayer: 'fed_stage_prelayer', layer: 'fed_stage_layer', finisher: 'fed_stage_finisher', breeder: 'fed_stage_breeder' } as Record<string, string>)[st] || 'fed_stage_starter',
               }))}
               modalTitle="انتخاب مرحله"
             />

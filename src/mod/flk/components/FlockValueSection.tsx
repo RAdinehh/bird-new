@@ -55,7 +55,7 @@ export default function FlockValueSection({ flock }: Props) {
           fontFamily: 'inherit',
           padding: 0,
         }}
-      ><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /></button>
+      ><OptionIcon icon="tag" size={UI_TOKENS.icon.inlineHint} /></button>
     </div>
   );
 

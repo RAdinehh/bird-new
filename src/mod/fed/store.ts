@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import { zustandHybridStorage } from '../../cor/storage/hybridStorage';
 import { v4 as uuid } from 'uuid';
 import { useWhs } from '../whs/store';
+import { t } from '../../shr/domain/dictionary';
 
 export type IngredientCategory = 'energy' | 'protein' | 'mineral' | 'vitamin' | 'amino' | 'additive';
 
@@ -282,23 +283,23 @@ export const CATEGORY_ICON: Record<IngredientCategory, string> = {
 };
 
 export const STAGE_LABEL: Record<string, string> = {
-  starter: 'استارتر',
-  grower: 'گروور',
-  developer: 'دولوپر',
-  prelayer: 'پریلیر',
-  layer: 'لیر',
-  finisher: 'فینیشر',
-  breeder: 'بریدر'
+  starter: 'آغازین',
+  grower: 'رشد',
+  developer: 'پرورش',
+  prelayer: 'پیش‌تخم‌گذار',
+  layer: t('farm_layer'),
+  finisher: 'پایانی / پروار',
+  breeder: t('farm_breeder')
 };
 
 export const STAGE_LABEL_LONG: Record<string, string> = {
-  starter: 'استارتر (آغازین، ۰-۳ هفته)',
-  grower: 'گروور (رشد، ۳-۶ هفته)',
-  developer: 'دولوپر (پرورش، ۶-۱۸ هفته)',
-  prelayer: 'پریلیر (پیش‌تخم‌گذار، ۱۶-۲۰ هفته)',
-  layer: 'لیر (تخم‌گذار، ۱۸+ هفته)',
-  finisher: 'فینیشر (پایانی/پروار)',
-  breeder: 'بریدر (مادر، تولید تخم نطفه‌دار)'
+  starter: 'آغازین (۰–۳ هفته)',
+  grower: 'رشد (۳–۶ هفته)',
+  developer: 'پرورش (۶–۱۸ هفته)',
+  prelayer: 'پیش‌تخم‌گذار (۱۶–۲۰ هفته)',
+  layer: `${t('farm_layer')} (+۱۸ هفته)`,
+  finisher: 'پایانی / پروار',
+  breeder: `${t('farm_breeder')} (تولید تخم نطفه‌دار)`
 };
 
 /** محاسبه‌ی مجموع درصدهای یک جیره */

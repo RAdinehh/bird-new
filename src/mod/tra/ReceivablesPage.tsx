@@ -241,7 +241,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> بدهی</span>
         </button>
         <button onClick={() => setKind('deal')} style={tab(kind === 'deal')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="deal_partnership" size={UI_TOKENS.icon.inlineHint} /> {t('trades')}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="handshake_deal_green" size={UI_TOKENS.icon.inlineHint} /> {t('trades')}</span>
         </button>
       </div>
 
@@ -253,7 +253,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
                       onClick={() => { setMultiPayPrefill(null); setMultiPayOpen(true); }}
                       style={tab(multiPayOpen)}
                     >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={UI_TOKENS.icon.inlineHint} /> {kind === 'sale' ? 'دریافت گروهی' : 'پرداخت گروهی'}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>{kind === 'sale' ? 'دریافت گروهی' : 'پرداخت گروهی'}</span>
                     </button>
                   )}
                   <button
@@ -261,14 +261,14 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
                     onClick={() => setStatementOpen(true)}
                     style={tab(statementOpen)}
                   >
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="invoice" size={UI_TOKENS.icon.inlineHint} /> صورت‌حساب</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>صورت‌حساب</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setChecksOpen(true)}
                     style={tab(checksOpen)}
                   >
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> چک‌ها</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>چک‌ها</span>
                   </button>
                 </div>
 
@@ -315,7 +315,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* خالی */}
       {effectiveTotal === 0 ? (
         <Empty
-          icon={<OptionIcon icon="price_chart_trend" size={30} />}
+          icon={<OptionIcon icon={kind === 'sale' ? 'stock_in' : kind === 'deal' ? 'handshake_deal_green' : 'stock_out'} size={30} />}
           title={kind === 'sale' ? 'طلبی وجود ندارد' : kind === 'deal' ? 'معامله باز وجود ندارد' : 'بدهی وجود ندارد'}
           desc={kind === 'deal' ? 'همه‌ی معاملات تسویه شده‌اند.' : 'همه‌ی فاکتورها تسویه شده‌اند.'}
         />

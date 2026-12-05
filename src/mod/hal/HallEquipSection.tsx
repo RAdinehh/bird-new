@@ -253,7 +253,7 @@ export function HallEquipSection({ hallId, needInput, legacy }: Props) {
             fontFamily: 'inherit', cursor: 'pointer', textAlign: 'right',
           }}
         >
-          <OptionIcon icon="gear_config" size={18} />
+          <OptionIcon icon="equipment" size={18} />
           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
             تجهیزات سالن
           </span>

@@ -216,7 +216,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
     <PageContainer>
       <HelpBanner
         id="inc-candlings-guide"
-        icon="candling"
+        icon="fertile_egg"
         title="راهنمای کندلینگ"
         description="تعداد تخم‌های بارور، بی‌نطفه و حذف‌شده یا تلفات جنینی را در هر مرحلهٔ کندلینگ ثبت کنید تا درصد باروری و هچ به‌روز بماند."
         tone="info"
@@ -259,7 +259,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
             <span><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(summary.totalEntries)} ورودی</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalAlive)} {t('status_healthy')}</span>
           </div>
         </div>

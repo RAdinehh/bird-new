@@ -8,6 +8,7 @@ import type { ReactNode, CSSProperties } from 'react';
 import { Tag } from '../../shr/components/ui';
 import { toFa } from '../../shr/utils/fa';
 import { CATEGORY_ICON, type Item } from './store';
+import { WHS_DOMAIN_ICONS } from './iconCatalog';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 export { Row } from '../../shr/components/ui';
 
@@ -82,6 +83,7 @@ export function getWhsItemIcon(name: string, category: string, fallback?: string
   // 2) داروهای گیاهی بر اساس فرم فرآوری و ترکیبات گیاهی
   if (/عرق\s*[\u0600-\u06ff]|عرقیات|distillate|hydrosol/.test(n)) return 'herbal_distillate';
   if (/اسانس|روغن\s*(آویشن|نعناع|پونه|اکالیپتوس|سیاه‌?دانه|سیر|رزماری|بابونه|گیاهی)|essential\s*oil/.test(n)) return 'herbal_oil';
+  if (/روغن|oil/.test(n)) return 'oil';
   if (/عصاره|extract/.test(n)) return 'herbal_extract';
   if (/پودر\s*(سیر|زردچوبه|زنجبیل|دارچین|آویشن|پونه|نعناع|مورینگا|فلفل|بابونه|رزماری|کاسنی|شاتره)/.test(n)) return 'herbal_powder';
   if (/آویشن|پونه|نعناع|بابونه|بومادران|سرخارگل|اکیناسه|خارمریم|آرتیشو|کاسنی|شاتره|رزماری|مریم\s*گلی|مرزه|درمنه|اکالیپتوس|مورینگا|سیاه‌?دانه|رازیانه|زیره|گیاه\s*دارویی|herbal/.test(n)) return 'herbal';
@@ -120,7 +122,6 @@ export function getWhsItemIcon(name: string, category: string, fallback?: string
   if (/یونجه|alfalfa/.test(n)) return 'alfalfa';
   if (/پودر\s*ماهی|fish\s*meal/.test(n)) return 'fish_meal';
   if (/پودر\s*گوشت|پودر\s*استخوان|پودر\s*خون|پودر\s*پر|meat\s*bone|blood\s*meal|feather\s*meal/.test(n)) return 'meat_bone_meal';
-  if (/روغن|oil/.test(n)) return 'oil';
 
   // 5) تجهیزات و بستر سالن
   if (/لامپ|مهتابی|کم\s*مصرف|led|پروژکتور/.test(n)) return /led/.test(n) ? 'lamp_led' : 'lamp_fluorescent';
@@ -153,7 +154,7 @@ export function getWhsItemIcon(name: string, category: string, fallback?: string
   // پیش‌فرض دسته
   const catMap: Record<string, string> = {
     egg: 'egg', feed: 'feed', medicine: 'meds', vaccine: 'vet_injection',
-    herbal: 'herbal', equipment: 'equipment', consumable: 'inventory',
+    herbal: 'herbal', equipment: 'equipment', consumable: WHS_DOMAIN_ICONS.categories.consumable,
     manure: 'manure', broken: 'broken_egg',
   };
   return catMap[category] || fallback || 'inventory';

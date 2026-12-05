@@ -1,3 +1,4 @@
+import { getWhsItemIcon } from './helpers';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 import { useFlk } from '../flk/store';
@@ -277,7 +278,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="delivery_truck_green" size={30} />}
+          icon={<OptionIcon icon="moves_empty" size={30} />}
           title="گردشی ثبت نشده"
           desc="ورود یا خروج کالا از انبار را ثبت کنید."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت گردش</Btn>}
@@ -300,7 +301,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
                 ms={ms}
                 accent={accent}
                 index={fmt.count(i + 1)}
-                iconEmoji={m.type === 'in' ? 'export_doc' : 'inventory'}
+                iconEmoji={item ? (item.icon || getWhsItemIcon(item.name, item.category, CATEGORY_ICON[item.category])) : (m.type === 'in' ? 'stock_in' : 'stock_out')}
                 title={item?.name || '—'}
                 subtitle={`${fmt.date(m.date)} • ${MOVEMENT_REASON[m.reason]}`}
                 isOpen={isOpen}

@@ -5,7 +5,24 @@
       <stop offset="55%" stop-color="#22C55E"/>
       <stop offset="100%" stop-color="#15803D"/>
     </linearGradient>
+    <linearGradient id="itemAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="itemSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="itemRose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
   </defs>
+  <!-- Items inside the cart -->
+  <rect x="40" y="21" width="20" height="17" rx="3" fill="url(#itemAmber)" stroke="#78350F" stroke-width="2"/>
+  <rect x="63" y="17" width="18" height="21" rx="3" fill="url(#itemSky)" stroke="#0C4A6E" stroke-width="2"/>
+  <circle cx="92" cy="28" r="9.5" fill="url(#itemRose)" stroke="#881337" stroke-width="2"/>
+  <!-- Cart body & handle -->
   <path d="M16 26 L31 26 L42 78 L96 78 L108 38 L35 38" fill="none" stroke="#166534" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <polygon points="35,38 108,38 96,78 42,78" fill="url(#buyCartGreen)" stroke="#166534" stroke-width="2.5" stroke-linejoin="round"/>
   <line x1="54" y1="38" x2="58" y2="78" stroke="#F0FDF4" stroke-width="3.5" stroke-linecap="round"/>

@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-    <path d="M40 16 H112 L106 106 H46 Z" fill="#f8fafc" stroke="#64748b" stroke-width="3.5" stroke-linejoin="round"/>
-    <polygon points="76,30 64,52 88,52" fill="#1e3a8a"/>
-    <line x1="56" y1="64" x2="98" y2="64" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="60" y1="76" x2="94" y2="76" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-    <path d="M16 92 Q42 64 68 92 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
-    <path d="M14 92 H70 C66 112 54 118 42 118 C30 118 18 112 14 92 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3.5"/>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="uwb_ca" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 10c11 2 33 2 44 0l4 5c-3 6-4 14-3 24l3 15c-13 2-39 2-52 0l3-15c1-10 0-18-3-24l4-5z" fill="url(#uwb_ca)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- نوار رنگی ضخیم‌تر در بالا برای تفکیک فوری در سایز کوچک -->
+  <path d="M11 14c11 2 31 2 42 0" stroke="#0284C7" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- نوشته مرکزی یکدست و پرکنتراست -->
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#0C4A6E">Ca</text>
+  <path d="M20 51h24" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

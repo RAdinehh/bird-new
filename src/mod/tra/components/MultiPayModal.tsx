@@ -250,7 +250,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
           />
         </Field>
         <Field label="روش">
-          <Select value={method} onChange={e => setMethod(e.target.value as any)}>
+          <Select modalTitle="روش" value={method} onChange={e => setMethod(e.target.value as any)}>
             <option value="cash">{t('pay_cash')}</option>
             <option value="card">کارت</option>
             <option value="check">{t('pay_check')}</option>

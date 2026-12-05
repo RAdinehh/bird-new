@@ -15,7 +15,7 @@ export const SEX_AUDIT_META: Record<SexAuditType, { icon: string; label: string;
   correction:             { icon: 'daily_log', label: 'اصلاح',              tone: 'var(--warn)' },
   merge:                  { icon: 'flock', label: 'ادغام',               tone: 'var(--info)' },
   unmerge:                { icon: 'flock', label: t('action_restore'),          tone: 'var(--info)' },
-  pre_sexing_observation: { icon: 'clock',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
+  pre_sexing_observation: { icon: 'ui_update_sync',  label: 'مشاهده قبل تفکیک', tone: 'var(--muted)' },
 };
 
 /** formatSexDelta — متن کوتاه از delta */

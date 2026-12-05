@@ -8,7 +8,7 @@ const WHS_CATEGORY_ICON: Record<ItemCategory, string> = {
   vaccine: "meds",
   herbal: "herbal",
   equipment: "equipment",
-  consumable: "pack",
+  consumable: "consumable",
   egg: "egg",
   manure: "manure",
   broken: "broken",

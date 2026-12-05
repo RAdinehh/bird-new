@@ -531,7 +531,7 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               }}
               options={flocks.filter(f => f.status === 'active' && (f.currentCount ?? 0) > 0).map(f => {
                 const b = birds.find(x => x.id === f.birdId);
-                return { value: f.id, label: f.name, subtitle: `${b ? `${b.name} · ` : ''}${getGlobalFormat().count(f.currentCount ?? 0)} پرنده · ${getGlobalFormat().int(getAgeDays(f))} روز` };
+                return { value: f.id, label: f.name, icon: 'flock', subtitle: `${b ? `${b.name} · ` : ''}${getGlobalFormat().count(f.currentCount ?? 0)} پرنده · ${getGlobalFormat().int(getAgeDays(f))} روز` };
               })}
               placeholder={FIELD_META.flock.origin.placeholder}
               modalTitle="انتخاب گله مبدأ"
@@ -646,8 +646,8 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
               value={String(item.priceUnit || 'perBird')}
               modalTitle="انتخاب مبنای قیمت"
               options={[
-                { value: 'perBird', label: t('bird'), icon: 'chicken' },
-                { value: 'perKg', label: t('unit_kg'), icon: 'scale' },
+                { value: 'perBird', label: t('bird'), icon: 'pcs' },
+                { value: 'perKg', label: t('unit_kg'), icon: 'kg' },
               ]}
               onChange={v => updateItem({ priceUnit: v })}
             />
@@ -663,12 +663,12 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
                 modalTitle="انتخاب دلیل فروش"
                 placeholder={t('label_select_placeholder')}
                 options={[
-                  { value: 'culling', label: 'کالینگ', icon: 'flock' },
-                  { value: 'sick', label: 'بیماری', icon: 'meds' },
-                  { value: 'old_age', label: 'پایان‌دوره', icon: 'chicken' },
-                  { value: 'surplus', label: 'مازاد گله', icon: 'stats' },
-                  { value: 'breeding_stock', label: 'فروش مولد' },
-                  { value: 'other', label: t('label_other') },
+                  { value: 'culling', label: 'حذف انتخابی', icon: 'sale_reason_culling' },
+                  { value: 'sick', label: 'بیماری', icon: 'sale_reason_sick' },
+                  { value: 'old_age', label: 'پایان‌دوره', icon: 'sale_reason_old_age' },
+                  { value: 'surplus', label: 'مازاد گله', icon: 'sale_reason_surplus' },
+                  { value: 'breeding_stock', label: 'فروش مولد', icon: 'sale_reason_breeding' },
+                  { value: 'other', label: t('label_other'), icon: 'sale_reason_other' },
                 ]}
                 onChange={v => updateItem({ saleReason: v })}
               />
@@ -887,15 +887,15 @@ export default function ItemDetailsForm({ category, item, updateItem, isPurchase
       { value: 'feeding', label: t('feeder'), icon: 'feeder' },
       { value: 'drinking', label: t('drinker'), icon: 'drinker' },
       { value: 'lighting', label: 'روشنایی', icon: 'lighting' },
-      { value: 'cleaning', label: 'شست‌وشو', icon: 'cleaning' },
+      { value: 'cleaning', label: 'شست‌وشو', icon: 'pressure_washer' },
       { value: 'weighing', label: 'ترازو', icon: 'scale' },
       { value: 'power', label: 'برق', icon: 'power' },
       { value: 'cage', label: 'قفس', icon: 'cage' },
-      { value: 'other', label: t('label_other'), icon: 'hand_tools' },
+      { value: 'other', label: t('label_other'), icon: 'other' },
     ];
     const EQUIP_KINDS = [
       { value: 'asset', label: 'تجهیز دائمی' , icon: 'equipment' },
-      { value: 'consumable', label: 'تجهیز مصرفی' , icon: 'inventory' },
+      { value: 'consumable', label: 'تجهیز مصرفی' , icon: 'consumable' },
     ];
 
     return (
@@ -1135,7 +1135,7 @@ if (category === 'vaccine' || category === 'herbal') {
             }}
             options={(productions || []).filter(prod => (prod.brokenCount || 0) > 0).map(prod => ({
               value: prod.id,
-              label: prod.date, subtitle: `${prod.brokenCount} عدد`
+              label: getGlobalFormat().date(prod.date), subtitle: `${getGlobalFormat().count(prod.brokenCount || 0)} عدد`, icon: 'broken_egg'
             }))}
             placeholder="— انتخاب از تولیدات —"
             modalTitle="انتخاب از تولیدات تخم شکسته"

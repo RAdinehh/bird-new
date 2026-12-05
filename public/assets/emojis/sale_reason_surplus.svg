@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g_sale_reason_surplus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="14" width="116" height="100" rx="24" fill="url(#g_sale_reason_surplus)" stroke="#1E40AF" stroke-width="5"/>
+  <rect x="13" y="21" width="102" height="86" rx="18" fill="none" stroke="#DBEAFE" stroke-opacity="0.45" stroke-width="2.5"/>
+  <text x="64" y="48" text-anchor="middle" dominant-baseline="central" direction="rtl" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF">مازاد</text>
+  <text x="64" y="82" text-anchor="middle" dominant-baseline="central" direction="rtl" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF">گله</text>
+</svg>

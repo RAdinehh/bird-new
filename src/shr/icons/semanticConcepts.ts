@@ -1,3 +1,4 @@
+import { resolveDomainTermIcon } from './domainTermIcons';
 import { DISAMBIGUATION_GROUPS } from './canonicalDisambiguation';
 export { DISAMBIGUATION_GROUPS };
 import { isValidIconKey, normalizeIconKey } from './AppIcons';
@@ -470,6 +471,8 @@ export function resolveTermIcon(label?: string, explicitIcon?: string): string |
   if (label) {
     const dictMatch = lookupByTerm(label);
     if (dictMatch && dictMatch.icon !== 'unknown') return dictMatch.icon;
+    const domainMatch = resolveDomainTermIcon(label);
+    if (domainMatch) return domainMatch;
     const clean = label.trim().replace(/[‌\u200c]/g, '‌');
     if (EXACT_TERM_ICON_MAP[clean]) return EXACT_TERM_ICON_MAP[clean];
   }

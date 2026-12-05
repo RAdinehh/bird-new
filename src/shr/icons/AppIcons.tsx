@@ -22,11 +22,11 @@ export const ICON_KEYS = [
   'drinker_cup', 'drinker_hanging', 'drinker_trough', 'litter_straw',
   'kg', 'pcs',
   'bird', 'chicken', 'chick', 'adult_bird', 'duck', 'turkey', 'goose', 'quail', 'breed', 'iran', 'egg', 'fertile_egg', 'incubator', 'mode_setter', 'mode_hatcher', 'mode_combo', 'season', 'turn_auto', 'turn_on', 'turn_off', 'candling', 'egg_tray', 'old_rooster', 'soft_egg', 'dirty_egg', 'rotten_egg', 'cal_7', 'cal_30', 'cal_6m', 'cal_90', 'cal_all', 'broken_egg', 'manure', 'herbal', 'other', 'equipment', 'equip_healthy', 'equip_broken', 'equip_service', 'equip_repairing', 'equip_retired', 'equip_archived', 'status_active', 'status_inactive', 'hall_active', 'hall_empty', 'hall_sanitizing', 'hall_inactive', 'hall_maintenance', 'bag', 'vial', 'liquid', 'dose', 'pack', 'cage', 'corn', 'wheat', 'barley', 'bran', 'soybean_meal', 'sesame_meal', 'sunflower_meal', 'canola_meal', 'fish_meal', 'alfalfa', 'calcium_powder', 'oyster_shell', 'rock_salt', 'salt', 'oil', 'amino_acid', 'premix',
-  'hatch', 'feed', 'invoice', 'deal_own', 'deal_consignment', 'deal_partnership', 'deal_barter', 'deal_rental', 'pay_cash', 'pay_card', 'pay_check', 'meds',
+  'hatch', 'moves_empty', 'consumable', 'unit_g', 'stock_in', 'stock_out', 'search_empty', 'feed', 'invoice', 'deal_own', 'deal_consignment', 'deal_partnership', 'deal_barter', 'deal_rental', 'pay_cash', 'pay_card', 'pay_check', 'meds',
   'mortality', 'water', 'stats', 'flock',
   'inventory', 'behavior', 'alert_info', 'alert_important', 'alert_critical', 'alert_bell', 'payment_promise', 'reminder', 'expired', 'stock_empty', 'expiring_soon', 'stock_low', 'cash', 'climate', 'humidity', 'compare', 'trophy', 'broken', 'target', 'export_doc', 'profit_trend', 'export_report', 'cal_3m', 'excel_export', 'unknown'
 ,
-  'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_wood_shavings', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sex_male', 'sex_female', 'sex_mixed',
+  'fan_tunnel', 'fan_ceiling', 'air_inlet', 'cooling_pad', 'feeder_manual', 'nipple', 'drinker_capsule', 'heating', 'jet_heater', 'duct_heater', 'radiant_brooder', 'lighting', 'lamp_led', 'lamp_fluorescent', 'dimmer', 'litter_wood_shavings', 'litter_sawdust', 'litter_roll', 'litter_rice_hull', 'litter_sand', 'litter_peat', 'cooling', 'fogger', 'misting_system', 'swamp_cooler', 'water_filter', 'water_pipe', 'generator', 'electrical_panel', 'cable', 'weighing', 'platform_scale', 'bird_scale', 'feed_scale', 'cleaning', 'pressure_washer', 'sprayer', 'flame_gun', 'safety', 'fire_extinguisher', 'smoke_detector', 'emergency_light', 'first_aid', 'hand_tools', 'wheelbarrow', 'shovel', 'rake', 'feed_scoop', 'broom', 'bucket', 'auxiliary', 'camera', 'sensor', 'vet_eye_drop', 'vet_wing_web', 'vet_injection', 'vet_topical', 'cause_disease', 'cause_heat_stress', 'cause_suffocation', 'cause_cannibalism', 'cause_injury', 'cause_weakness', 'cause_culling', 'sale_reason_culling', 'sale_reason_sick', 'sale_reason_old_age', 'sale_reason_surplus', 'sale_reason_breeding', 'sale_reason_other', 'fed_stage_starter', 'fed_stage_grower', 'fed_stage_developer', 'fed_stage_prelayer', 'fed_stage_layer', 'fed_stage_finisher', 'fed_stage_breeder', 'sex_male', 'sex_female', 'sex_mixed',
   'bank_melli', 'bank_mellat', 'bank_saderat', 'bank_tejarat', 'bank_sepah', 'bank_keshavarzi', 'bank_maskan', 'bank_refah', 'bank_postbank', 'bank_tosee', 'bank_sanatmadan', 'bank_tosee_coop', 'bank_markazi', 'bank_pasargad', 'bank_saman', 'bank_parsian', 'bank_en', 'bank_ayande', 'bank_sina', 'bank_day', 'bank_shahr', 'bank_sarmaye', 'bank_gardeshgari', 'bank_iranzamin', 'bank_karafarin', 'bank_khavarmiane', 'bank_mehreiran', 'bank_resalat', 'bank_mellal', 'bank_noor', 'bank_caspian', 'bank_ansar', 'bank_hekmat', 'bank_ghavamin', 'bank_kosar', 'bank_mehreghtesad', 'bank_other',
   'fuel', 'biosecurity', 'vet_lab', 'labor', 'utilities', 'transport', 'rent',
   'calcium_bicarbonate',
@@ -39,7 +39,7 @@ export const ICON_KEYS = [
   'breed_brahma', 'breed_iran_layer',
   'breed_iran_broiler',
   'bird_industrial', 'bird_native',
-  'purchase', 'gift'
+  'purchase', 'sale', 'gift'
 ,
   'pigeon', 'swan_goose', 'breed_pigeon_texan', 'breed_pigeon_king', 'breed_pigeon_homer', 'breed_duck_native', 'breed_duck_pekin', 'breed_golin', 'breed_golpaygani', 'breed_goose_emden', 'breed_goose_linda', 'breed_goose_native', 'breed_goose_toulouse', 'breed_goose_ukrainian', 'breed_pigeon_native', 'breed_quail_broiler', 'breed_quail_english_white', 'breed_quail_layer', 'breed_quail_native', 'breed_ross_308', 'breed_swan_goose_african', 'breed_arian', 'breed_plymouth_rock', 'breed_wyandotte', 'breed_swan_goose_white_chinese', 'breed_swan_goose_brown_chinese', 'breed_swan_goose_native', 'breed_turkey_bourbon', 'breed_turkey_bronze', 'breed_turkey_white', 'breed_pigeon_racing', 'breed_pigeon_strasser', 'breed_pigeon_mondain', 'breed_pigeon_toughi', 'breed_swan_goose', 'breed_linda_g', 'breed_canada_g', 'breed_indian_river', 'breed_arbor_acres', 'breed_isa_brown', 'breed_orpington', 'breed_silkie', 'breed_polish', 'breed_ayam_cemani', 'breed_phoenix', 'breed_indian_runner', 'breed_mandarin_d', 'breed_california_q', 'gas_ammonia', 'gas_co2', 'gas_co', 'gas_oxygen', 'gas_h2s', 'static_pressure', 'air_speed', 'dust_level'
 ,
@@ -268,9 +268,11 @@ export function getSmartFeedIcon(name?: string, fallback: AppIconKey = 'feed'): 
   if (n.includes('ماهی')) return 'fish_meal';
   if (n.includes('یونجه')) return 'alfalfa';
   if (n.includes('صدف')) return 'oyster_shell';
-  if (n.includes('کلسیم') || n.includes('آهک') || n.includes('فسفات')) return 'calcium_powder';
+  if (n.includes('دی‌کلسیم') || n.includes('دی کلسیم') || n.includes('فسفات') || n.includes('dcp')) return 'phosphorus_calcium';
+  if (n.includes('کلسیم') || n.includes('آهک')) return 'calcium_powder';
+  if (n.includes('سنگ نمک') || n.includes('سنگ‌نمک')) return 'rock_salt';
   if (n.includes('نمک')) return 'salt';
-  if (n.includes('متیونین')) return 'methionine';
+  if (n.includes('متیونین')) return 'amino_acid';
   if (n.includes('لیزین')) return 'amino_acid';
   if (n.includes('پرمیکس') || n.includes('ویتامین') || n.includes('مکمل')) return 'premix';
   return fallback;

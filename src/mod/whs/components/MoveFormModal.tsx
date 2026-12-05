@@ -60,8 +60,8 @@ export default function MoveFormModal(props: Props) {
               value={form.type}
               modalTitle="نوع عملیات"
               options={[
-                { value: 'in', label: 'ورود به انبار', icon: 'export_doc' },
-                { value: 'out', label: 'خروج از انبار', icon: 'inventory' },
+                { value: 'in', label: 'ورود به انبار', icon: 'stock_in' },
+                { value: 'out', label: 'خروج از انبار', icon: 'stock_out' },
               ]}
               onChange={v => {
                 const newType = v as MovementType;
@@ -77,11 +77,11 @@ export default function MoveFormModal(props: Props) {
               modalTitle="دلیل"
               options={REASONS_BY_TYPE[form.type].map((r) => {
                 const reasonIcons: Record<string, string> = {
-                  purchase: 'purchase', consumption: 'feed', sale: 'cash',
-                  gift: 'other', loss: 'alert_important', adjustment: 'settings', return: 'archive_box'
+                  purchase: 'purchase', consumption: 'consumable', sale: 'cash',
+                  gift: 'gift', loss: 'alert_important', adjustment: 'action_edit', return: 'undo_reset'
                 };
                 const cleanLabel = String(MOVEMENT_REASON[r]).replace(/^[^؀-ۿa-zA-Z0-9]+s*/, '');
-                return { value: r, label: cleanLabel, icon: reasonIcons[r] || 'inventory' };
+                return { value: r, label: cleanLabel, icon: reasonIcons[r] || (form.type === 'out' ? 'stock_out' : 'stock_in') };
               })}
               onChange={v => setForm({ ...form, reason: v as MovementReason })}
             />
@@ -97,7 +97,7 @@ export default function MoveFormModal(props: Props) {
               label: it.name,
               subtitle: `${fmt.num(it.currentStock)} ${UNIT_LABEL[it.unit]}`,
               group: it.category,
-            icon: getWhsItemIcon(it.name, it.category, (CATEGORY_ICON as any)[it.category]),
+            icon: it.icon || getWhsItemIcon(it.name, it.category, (CATEGORY_ICON as any)[it.category]),
             }))}
             groupLabels={Object.fromEntries(
               Object.entries(CATEGORY_LABEL).map(([k, v]) => [k, v])

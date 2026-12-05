@@ -5,7 +5,8 @@ export function getFeedSourceIcon(name: string, kind: "formula" | "item" = "item
   if (/سنگs*نمک/i.test(n)) return "rock_salt";
   if (/نمک/i.test(n)) return "salt";
   if (/بیs*کربناتs*کلسیم|بیکربناتs*کلسیم/i.test(n)) return "calcium_bicarbonate";
-  if (/کربناتs*کلسیم|دیs*کلسیم|کلسیم/i.test(n)) return "calcium_powder";
+  if (/دی\s*کلسیم\s*فسفات|مونوکلسیم\s*فسفات|دی‌?کلسیم|فسفات|dcp|mcp/i.test(n)) return "phosphorus_calcium";
+  if (/کربنات\s*کلسیم|کلسیم|آهک/i.test(n)) return "calcium_powder";
   if (/ذرت/i.test(n)) return "corn";
   if (/سویا|کنجاله سویا/i.test(n)) return "soybean_meal";
   if (/گندم/i.test(n)) return "wheat";

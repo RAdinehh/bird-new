@@ -579,7 +579,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     {d.percent !== null && d.percent !== undefined && <span>درصد: <b style={{ color: 'var(--text)' }}>{fmt.num(d.percent)}٪</b></span>}
                     {(() => {
                       const salesTotal = (d.sales || []).reduce((s, x) => s + ((Number(x.quantity) || 0) * (Number(x.unitPrice) || 0)), 0);
-                      return salesTotal > 0 ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={14} /> فروش: <b style={{ color: 'var(--text)' }}>{fmt.money(salesTotal)}</b></span> : null;
+                      return salesTotal > 0 ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={14} /> فروش: <b style={{ color: 'var(--text)' }}>{fmt.money(salesTotal)}</b></span> : null;
                     })()}
                     {d.dueDate ? <span>سرسید: <b style={{ color: 'var(--text)' }}>{fmt.date(d.dueDate)}</b></span> : null}
                   </>
@@ -800,7 +800,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <Input placeholder={t('label_number')} value={form.dealNumber} onChange={e => setForm({...form, dealNumber: e.target.value})} />
           </Field>
           <Field label="نوع معامله" required help={HELP.tra.deal.type} error={showError?.('type')} onTouch={() => markTouched?.('type')}>
-            <Select value={form.type} onChange={e => {
+            <Select modalTitle="نوع معامله" value={form.type} onChange={e => {
                 const newType = e.target.value as DealType;
                 const updates: Partial<F> = { type: newType };
                 if (!form.settlementType) {
@@ -863,7 +863,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
         <Grid2>
           <Field label="نوع تسویه" help={HELP.tra.deal.settlementType} error={showError?.('settlementType')} onTouch={() => markTouched?.('settlementType')}>
-            <Select value={form.settlementType || 'percent'} onChange={e => setForm({...form, settlementType: e.target.value as SettlementType})}>
+            <Select modalTitle="نوع تسویه" value={form.settlementType || 'percent'} onChange={e => setForm({...form, settlementType: e.target.value as SettlementType})}>
               <option value="percent">درصدی</option>
               <option value="per_unit">هر واحد</option>
               <option value="fixed">مبلغ ثابت</option>
@@ -917,7 +917,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="stats" size="1.1em" style={{ marginLeft: 6 }} />{t('label_status')}</div>
 
         <Field label={t('label_status')} help={HELP.tra.deal.status} error={showError?.('status')} onTouch={() => markTouched?.('status')}>
-          <Select value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
+          <Select modalTitle={t('label_status')} value={form.status} onChange={e => setForm({...form, status: e.target.value as 'open' | 'settled' | 'cancelled'})}>
             <option value="open">{t('deal_open')}</option>
             <option value="settled">تسویه‌شده</option>
             <option value="cancelled">لغوشده</option>
@@ -942,7 +942,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
             <button type="button"onClick={() =>setForm(f =>({ ...f, goods: f.goods.filter(x =>x.id !== g.id), deliveries: f.deliveries.filter(x =>x.goodId !== g.id), sales: f.sales.filter(x =>x.goodId !== g.id) }))} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700 }}>×</button>
           </div>
           <Field label="دسته کالا" hint="انتخاب دسته، منبع کالا را تعیین می‌کند" error={showError?.(`goods.${gi}.category`)} onTouch={() => markTouched?.(`goods.${gi}.category`)}>
-            <Select value={g.category || ''} onChange={e => {
+            <Select modalTitle="دسته کالا" value={g.category || ''} onChange={e => {
               const newCat = (e.target.value || undefined) as any;
               const DEFAULT_NAMES: Record<string, string> = {
                 chick: t('chick'), adult: t('adult_bird'), egg: t('table_egg'), fertile_egg: t('fertile_egg')
@@ -989,6 +989,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               <Grid2>
                 <Field label="منبع جوجه" required>
                   <Select
+                    modalTitle="منبع جوجه"
                     value={g.source || 'flock'}
                     onChange={e => {
                       const v = (e.target.value || 'flock') as 'flock' | 'hatch';
@@ -1266,9 +1267,9 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               </Grid2>
               <Grid2>
                 <Field label={t('label_type')} required error={showError?.(`deliveries.${di}.type`)} onTouch={() => markTouched?.(`deliveries.${di}.type`)}>
-                  <Select value={dv.type} onChange={e => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, type: e.target.value as any } : x) }))}>
+                  <Select modalTitle={t('label_type')} value={dv.type} onChange={e => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, type: e.target.value as any } : x) }))}>
                     <option value="out">تحویل</option>
-                    <option value="return">↩ برگشت</option>
+                    <option value="return">برگشت</option>
                     <option value="loss">{t('mortality')}</option>
                     <option value="in">دریافت (تهاتر)</option>
                   </Select>
@@ -1278,7 +1279,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     value={dv.goodId}
                     placeholder={t('label_select_placeholder')}
                     modalTitle="انتخاب کالا"
-                    options={form.goods.map(g => ({ value: g.id, label: g.name || '—' }))}
+                    options={form.goods.map(g => ({ value: g.id, label: g.name || '—', icon: g.category === 'chick' ? 'chick' : g.category === 'adult' ? 'chicken' : g.category === 'egg' ? 'egg' : g.category === 'fertile_egg' ? 'fertile_egg' : g.category === 'feed' ? 'feed' : g.category === 'medicine' ? 'meds' : g.category === 'equipment' ? 'equip' : g.category === 'other' ? 'other' : 'inventory' }))}
                     onChange={val => setForm(f => ({ ...f, deliveries: f.deliveries.map(x => x.id === dv.id ? { ...x, goodId: val } : x) }))}
                   />
                 </Field>
@@ -1348,7 +1349,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <>
           <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={16} /> فروش‌ها</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={16} /> فروش‌ها</span>
           </div>
             {(() => {
               const tot = form.sales.reduce((s, x) => s + ((Number(x.quantity) || 0) * (Number(x.unitPrice) || 0)), 0);
@@ -1373,7 +1374,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                       value={s.goodId}
                       placeholder={t('label_select_placeholder')}
                       modalTitle="انتخاب کالا"
-                      options={form.goods.map(g => ({ value: g.id, label: g.name || '—' }))}
+                      options={form.goods.map(g => ({ value: g.id, label: g.name || '—', icon: g.category === 'chick' ? 'chick' : g.category === 'adult' ? 'chicken' : g.category === 'egg' ? 'egg' : g.category === 'fertile_egg' ? 'fertile_egg' : g.category === 'feed' ? 'feed' : g.category === 'medicine' ? 'meds' : g.category === 'equipment' ? 'equip' : g.category === 'other' ? 'other' : 'inventory' }))}
                       onChange={val => setForm(f => ({ ...f, sales: f.sales.map(x => x.id === s.id ? { ...x, goodId: val } : x) }))}
                     />
                   </Field>
@@ -1476,13 +1477,13 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           </Grid2>
           <Grid2>
             <Field label="جهت" error={showError?.(`payments.${pi}.direction`)} onTouch={() => markTouched?.(`payments.${pi}.direction`)}>
-              <Select value={p.direction} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, direction: e.target.value as any } : x) }))}>
+              <Select modalTitle="جهت" value={p.direction} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, direction: e.target.value as any } : x) }))}>
                 <option value="in">دریافت</option>
                 <option value="out">{t('payment')}</option>
               </Select>
             </Field>
             <Field label="روش" error={showError?.(`payments.${pi}.method`)} onTouch={() => markTouched?.(`payments.${pi}.method`)}>
-              <Select value={p.method} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, method: e.target.value as any } : x) }))}>
+              <Select modalTitle="روش" value={p.method} onChange={e => setForm(f => ({ ...f, payments: f.payments.map(x => x.id === p.id ? { ...x, method: e.target.value as any } : x) }))}>
                 <option value="cash">{t('pay_cash')}</option>
                 <option value="card">کارت</option>
                 <option value="check">{t('pay_check')}</option>

@@ -637,4 +637,43 @@ it('[FLK-SMART-GOVERNANCE] enforces breed WebP keys, non-duplicate smart/header 
     expect(rawOptions, `Raw <option> regressed (${rawOptions} > ${MAX_RAW_OPTIONS})`).toBeLessThanOrEqual(MAX_RAW_OPTIONS);
     expect(noIconObjs, `Iconless option objects regressed (${noIconObjs} > ${MAX_NO_ICON_OBJECTS})`).toBeLessThanOrEqual(MAX_NO_ICON_OBJECTS);
   });
+
+  it('[WHS-LOCK] enforces unique unit/reason icons, English text unit badges, and supplier icons', async () => {
+    const nfs = await import('node:fs');
+    const itemsFormSrc = nfs.readFileSync('src/mod/whs/components/ItemsFormModal.tsx', 'utf8');
+    const moveFormSrc = nfs.readFileSync('src/mod/whs/components/MoveFormModal.tsx', 'utf8');
+
+    const parseMap = (src: string, name: string) => {
+      const m = src.match(new RegExp(`const ${name}:[^=]+=\\s*\\{([\\s\\S]*?)\\}`));
+      expect(m, `Map ${name} not found`).toBeTruthy();
+      const entries = [...m![1].matchAll(/([a-zA-Z0-9_]+):\s*'([^']+)'/g)].map(x => [x[1], x[2]] as const);
+      return Object.fromEntries(entries);
+    };
+
+    const unitIcons = parseMap(itemsFormSrc, 'unitIcons');
+    const unitVals = Object.values(unitIcons);
+    expect(new Set(unitVals).size, `Duplicate icons in unitIcons: ${unitVals.join(", ")}`).toBe(unitVals.length);
+
+    for (const u of ['kg', 'g', 'ton', 'l', 'ml', 'pcs', 'vial', 'dose']) {
+      const key = unitIcons[u];
+      const svg = nfs.readFileSync(`public/assets/emojis/${key}.svg`, 'utf8');
+      expect(svg, `Unit "${u}" (${key}.svg) must be an English text badge`).toMatch(/<text[^>]*>[A-Za-z]+<\/text>/);
+    }
+
+    expect(itemsFormSrc, 'Supplier selector must include contact_user icon').toMatch(/modalTitle="انتخاب فروشنده"/);
+    expect(itemsFormSrc, 'Supplier options must assign icon').toMatch(/subtitle: \(s => s\.phone \|\| undefined\)\(c\),\s*icon: 'contact_user'/);
+
+    expect(nfs.existsSync('public/assets/emojis/consumable.svg'), 'consumable.svg must exist').toBe(true);
+    expect(itemsFormSrc, 'Consumable must not use inventory icon').not.toMatch(/label:\s*'مصرفی \/ عمومی',\s*icon:\s*'inventory'/);
+
+    expect(nfs.existsSync('public/assets/emojis/consumable.svg'), 'consumable.svg must exist').toBe(true);
+    expect(nfs.existsSync('src/mod/whs/iconCatalog.ts'), 'whs domain iconCatalog.ts must exist').toBe(true);
+    const helpersSrc = nfs.readFileSync('src/mod/whs/helpers.tsx', 'utf8');
+    expect(helpersSrc, 'consumable in helpers.tsx must map to consumable').not.toMatch(/consumable:\s*'inventory'/);
+    expect(itemsFormSrc, 'Consumable must not use inventory icon').not.toMatch(/label:\s*'مصرفی \/ عمومی',\s*icon:\s*'inventory'/);
+
+    const reasonIcons = parseMap(moveFormSrc, 'reasonIcons');
+    const reasonVals = Object.values(reasonIcons);
+    expect(new Set(reasonVals).size, `Duplicate icons in reasonIcons: ${reasonVals.join(", ")}`).toBe(reasonVals.length);
+  });
 });
