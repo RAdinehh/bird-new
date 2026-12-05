@@ -67,19 +67,19 @@ export default function MenuDrawer() {
     },
     {
       title: 'منابع',
-      icon: 'inventory',
+      icon: 'pallet_sacks',
       tone: 'info',
       items: [
         { to: '/whs', label: t('inventory'), icon: 'M3 7l9-4 9 4v11l-9 4-9-4V7z M3 7l9 4 9-4 M12 11v11', badge: stockCount > 0 ? 'stock' : null },
-        { to: '/fed', label: 'جیره‌نویسی', icon: 'M6 4h12v16H6z M6 8h12 M9 12h6 M9 16h6' },
+        { to: '/fed', label: 'جیره‌نویسی', icon: 'M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M7 21h10 M12 3v18 M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2' },
       ]
     },
     {
       title: 'کسب‌وکار',
-      icon: 'ui_briefcase',
+      icon: 'wallet_coins',
       tone: 'warn',
       items: [
-        { to: '/tra', label: t('trades'), icon: 'M7 8h11 M15 5l3 3-3 3 M17 16H6 M9 13l-3 3 3 3' },
+        { to: '/tra', label: t('trades'), icon: 'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z M8 7h8 M8 11h8 M8 15h5' },
         { to: '/ctc', label: 'مخاطبین', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75' },
       ]
     },

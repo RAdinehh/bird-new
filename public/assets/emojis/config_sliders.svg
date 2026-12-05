@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="4" y1="6" x2="20" y2="6"/>
-  <circle cx="9" cy="6" r="2.5" fill="currentColor"/>
-  <line x1="4" y1="12" x2="20" y2="12"/>
-  <circle cx="15" cy="12" r="2.5" fill="currentColor"/>
-  <line x1="4" y1="18" x2="20" y2="18"/>
-  <circle cx="7" cy="18" r="2.5" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#eff6ff" stroke="#3b82f6" stroke-width="5"/>
+  <!-- Track 1 (Blue) -->
+  <line x1="26" y1="36" x2="102" y2="36" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <line x1="26" y1="36" x2="78" y2="36" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="80" cy="36" r="13" fill="#2563eb" stroke="#ffffff" stroke-width="4"/>
+  <!-- Track 2 (Emerald) -->
+  <line x1="26" y1="64" x2="102" y2="64" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <line x1="26" y1="64" x2="46" y2="64" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="48" cy="64" r="13" fill="#10b981" stroke="#ffffff" stroke-width="4"/>
+  <!-- Track 3 (Amber) -->
+  <line x1="26" y1="92" x2="102" y2="92" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <line x1="26" y1="92" x2="72" y2="92" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="74" cy="92" r="13" fill="#f59e0b" stroke="#ffffff" stroke-width="4"/>
 </svg>

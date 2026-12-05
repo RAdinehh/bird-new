@@ -204,7 +204,7 @@ export const ICON_ASSET_HASHES: Record<string, string> = {
   "coin_stack_gold": "7760a249",
   "compare": "7a9c1a4a",
   "concentrate": "dc9ddd3e",
-  "config_sliders": "e19f7f6e",
+  "config_sliders": "8a330d64",
   "consumable": "33ce74a2",
   "contact_user": "b1b501f0",
   "cooling": "8d9f91d4",
