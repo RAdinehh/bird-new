@@ -37,13 +37,13 @@ export default function Whs() {
     const base: Tab<TabId>[] = [
       { id: 'items', label: 'اقلام' },
       { id: 'moves', label: 'ورود/خروج' },
-      { id: 'warnings', label: 'هشدارها', count: warnCount > 0 ? warnCount : undefined, badgeTone: 'danger' },
+      { id: 'warnings', label: 'هشدارها' },
     ];
     if (archivedCount > 0) {
-      base.push({ id: 'archived', label: t('action_archive'), count: archivedCount });
+      base.push({ id: 'archived', label: t('action_archive') });
     }
     return base;
-  }, [warnCount, archivedCount]);
+  }, [archivedCount]);
 
   const tabIds = useMemo(() => tabList.map((t) => t.id), [tabList]);
 

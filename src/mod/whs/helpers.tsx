@@ -67,6 +67,7 @@ export function WarningGroup({ title, icon, color, items, renderLine, renderActi
               {renderLine(it)}
             </div>
           </div>
+          {renderAction ? <div style={{ flexShrink: 0 }}>{renderAction(it)}</div> : null}
         </div>
       ))}
     </div>

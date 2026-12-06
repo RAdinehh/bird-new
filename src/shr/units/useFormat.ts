@@ -80,14 +80,36 @@ export function createFormatter(units: Units) {
   };
 
   // پول — تبدیل ارز + اعشار هوشمند (۲ رقم برای دلار، ۰ برای تومان/ریال)
-  const money = (toman: number | null | undefined, opts?: { decimals?: number; withUnit?: boolean }): string => {
+  const money = (toman: number | null | undefined, opts?: { decimals?: number; withUnit?: boolean; compact?: boolean }): string => {
     if (toman == null || isNaN(toman as any)) return '—';
     const v = tomanToCurrency(toman as number, units.currency, units.usdRate);
+    const unit = UNIT_SHORT.currency[units.currency] || '';
+    if (opts?.compact) {
+      const abs = Math.abs(v);
+      const isUsd = units.currency === 'usd';
+      let scaled = v;
+      let suffix = '';
+      if (abs >= 1e12) {
+        scaled = v / 1e12;
+        suffix = isUsd ? 'T' : 'هزار میلیارد';
+      } else if (abs >= 1e9) {
+        scaled = v / 1e9;
+        suffix = isUsd ? 'B' : 'میلیارد';
+      } else if (abs >= 1e6) {
+        scaled = v / 1e6;
+        suffix = isUsd ? 'M' : 'میلیون';
+      }
+      if (suffix) {
+        const d = opts?.decimals ?? 1;
+        const formatted = formatNumberRaw(scaled, nf, sep, d);
+        const core = isUsd ? `${formatted}${suffix}` : `${formatted} ${suffix}`;
+        return opts?.withUnit === false ? core : `${core} ${unit}`.trim();
+      }
+    }
     const defaultDec = units.currency === 'usd' ? 2 : 0;
     const d = opts?.decimals ?? defaultDec;
     const formatted = formatNumberRaw(v, nf, sep, d);
     if (opts?.withUnit === false) return formatted;
-    const unit = UNIT_SHORT.currency[units.currency] || '';
     return `${formatted} ${unit}`;
   };
 

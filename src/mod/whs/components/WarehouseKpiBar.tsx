@@ -38,7 +38,8 @@ export default function WarehouseKpiBar({ items, movements }: Props) {
       <KpiCard
         icon="coin_stack_gold"
         label="ارزش کل انبار"
-        value={fmt.money(kpi.totalValue)}
+        value={fmt.money(kpi.totalValue, { compact: true, withUnit: false })}
+        fullValue={fmt.money(kpi.totalValue)}
         tone="info"
       />
       <KpiCard

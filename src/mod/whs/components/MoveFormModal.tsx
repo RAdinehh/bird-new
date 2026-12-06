@@ -10,7 +10,9 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 import { getWhsItemIcon } from '../helpers';
 import { toFa } from '../../../shr/utils/fa';
 import { FieldHint } from '../../../shr/intelligence';
-import { MOVEMENT_REASON, UNIT_LABEL, getStockAt, CATEGORY_ICON, CATEGORY_LABEL, type MovementType, type MovementReason, type Item } from '../store';
+import { useWhs,  MOVEMENT_REASON, UNIT_LABEL, getStockAt, CATEGORY_ICON, CATEGORY_LABEL, type MovementType, type MovementReason, type Item  } from '../store';
+import { getEffectiveExpiry } from '../analytics';
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import type { Person } from '../../ctc/store';
 import type { F } from '../MovesPage';
 import type React from 'react';
@@ -39,7 +41,9 @@ export default function MoveFormModal(props: Props) {
   const fmt = useFormat();
   const { open, setOpen, form, setForm, err, vErrors, showError, markTouched, items, filteredContacts, onSave } = props;
 
+  const movements = useWhs((s) => s.movements);
   const selectedItem = items.find((i) => i.id === form.itemId);
+  const fefoInfo = form.type === 'out' && selectedItem ? getEffectiveExpiry(selectedItem, movements) : null;
   const currentStock = selectedItem ? getStockAt(selectedItem, (form as { locationId?: string }).locationId || 'stock') : 0;
   const isAdjustment = form.type === 'adjust';
   const isPurchase = form.reason === 'purchase';
@@ -126,7 +130,12 @@ export default function MoveFormModal(props: Props) {
           </Field>
         </Grid2>
 
-        {!isAdjustment ? (
+        {fefoInfo && fefoInfo.source === 'batch' && fefoInfo.nearestDate ? (
+        <AlertBox tone="warn">
+          اولویت مصرف (FEFO): نزدیک‌ترین بچ با تاریخ انقضای {fmt.date(fefoInfo.nearestDate)}
+        </AlertBox>
+      ) : null}
+      {!isAdjustment ? (
           <Grid2>
             <Field label={t('label_date')} required error={showError?.('date')} onTouch={() => markTouched?.('date')}>
               <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })}  autoToday />

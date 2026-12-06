@@ -117,7 +117,7 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
       <KpiCard
         icon="coin_stack_gold"
         label="ارزش کل"
-        value={fmt.money(totalValue)}
+        value={fmt.money(totalValue, { compact: true, withUnit: false })}
         tone="info"
       />
     </div>

@@ -1,5 +1,5 @@
 import { getGlobalFormat } from '../../units/useFormat';
-import React from 'react';
+import React, { useState } from 'react';
 import { OptionIcon } from '../OptionIcon';
 import { toFa } from '../../utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
@@ -17,11 +17,13 @@ interface KpiCardProps {
   onClick?: () => void;
   noFormat?: boolean;
   size?: 'md' | 'lg';
+  fullValue?: string;
 }
 
 export function KpiCard({
-  icon, label, value, unit, sub, color, tone, onClick, noFormat, size = 'md',
+  icon, label, value, unit, sub, color, tone, onClick, noFormat, size = 'md', fullValue,
 }: KpiCardProps) {
+  const [showExact, setShowExact] = useState(false);
   const finalColor: KpiTone = color || tone || 'accent';
   const colors: Record<KpiTone, { bg: string; fg: string; border: string }> = {
     accent: { bg: 'var(--accent-soft)', fg: 'var(--accent)', border: 'var(--accent-border)' },
@@ -47,16 +49,22 @@ export function KpiCard({
         <OptionIcon icon={icon} size={UI_TOKENS.icon.kpiCard} style={{ marginBottom: 2 }} />
         <div style={{ fontSize: 'var(--fs-xs)', color: c.fg, fontWeight: 700 }}>{label}</div>
         <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>{displayValue}</div>
-        {sub && <div style={{ fontSize: '10px', color: 'var(--muted)', lineHeight: 1.3 }}>{sub}</div>}
+        {sub && <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.3 }}>{sub}</div>}
       </div>
     );
   }
 
+  const hasExact = Boolean(fullValue && fullValue !== displayValue);
+  const handleCardClick = () => {
+    if (onClick) onClick();
+    if (hasExact) setShowExact((v) => !v);
+  };
+
   return (
-    <div role="button" tabIndex={0} onClick={onClick} style={{
+    <div role="button" tabIndex={0} title={fullValue} onClick={handleCardClick} style={{ position: 'relative',
       background: 'var(--card)', border: '1px solid var(--border)',
       borderRadius: 'var(--r-md)', padding: '10px 8px 11px',
-      cursor: onClick ? 'pointer' : 'default', minHeight: 92,
+      cursor: onClick || hasExact ? 'pointer' : 'default', minHeight: 92,
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       gap: 5, textAlign: 'center', width: '100%', boxSizing: 'border-box',
@@ -67,17 +75,26 @@ export function KpiCard({
         fontSize: 16, lineHeight: 1, flexShrink: 0,
       }}><OptionIcon icon={icon} size={UI_TOKENS.icon.modalOption} /></div>
       <div style={{
-        fontSize: 11, color: 'var(--muted)', fontWeight: 600,
+        fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600,
         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
       }}>{label}</div>
-      <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
+      <div style={{
+        whiteSpace: showExact && hasExact ? 'normal' : 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        maxWidth: '100%',
+        wordBreak: 'break-word',
+      }}>
         <span style={{
-          fontSize: 'clamp(15px, 3.8vw, 17px)', fontWeight: 800,
-          color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15,
-        }}>{displayValue}</span>
-        {unit ? <span style={{ fontSize: 10, color: 'var(--muted)', marginRight: 3 }}>{unit}</span> : null}
+          fontSize: showExact && hasExact ? 'var(--fs-xs)' : 'var(--fs-sm)',
+          fontWeight: 700,
+          color: showExact && hasExact ? c.fg : 'var(--text)',
+          fontVariantNumeric: 'tabular-nums',
+          lineHeight: showExact && hasExact ? 1.35 : 1.15,
+        }}>{showExact && hasExact ? fullValue : displayValue}</span>
+        {!(showExact && hasExact) && unit ? <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 3 }}>{unit}</span> : null}
       </div>
-      {sub ? <div style={{ fontSize: 10, color: 'var(--muted)' }}>{sub}</div> : null}
+      {sub ? <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{sub}</div> : null}
     </div>
   );
 }

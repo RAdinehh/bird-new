@@ -13,7 +13,6 @@ export interface Tab<T extends string = string> {
   id: T;
   label: string;
   count?: number;
-  badgeTone?: 'default' | 'danger';
 }
 
 interface Props<T extends string> {

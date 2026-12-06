@@ -112,11 +112,6 @@ export default function WarningsPage() {
       {expired.length > 0 ? (
         <WarningGroup
           title="منقضی‌شده"
-          renderAction={(it) => (
-            <Btn size="sm" variant="ghost" onClick={() => handleQuickPurchase(it)}>
-              + {t('purchase')}
-            </Btn>
-          )}
           icon="expired"
           color="red"
           items={expired}
