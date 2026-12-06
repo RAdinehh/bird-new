@@ -169,6 +169,18 @@ export function OptionIcon({
       }
     }
 
+    // اولویت ۵: ارث‌بری سلسله‌مراتبی (زیرمجموعه -> ماژول) پیش از علامت سؤال
+    if (subgroup || moduleId) {
+      const inheritedFallback = resolveIconHierarchy({ subgroup, moduleId });
+      if (inheritedFallback && inheritedFallback !== 'unknown' && isValidIconKey(inheritedFallback)) {
+        return (
+          <span aria-hidden="true" style={baseSpanStyle}>
+            <AppIcon name={inheritedFallback} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          </span>
+        );
+      }
+    }
+
     if (strict || /^[a-zA-Z0-9_-]+$/.test(trimmed)) {
       if (import.meta.env?.DEV && import.meta.env?.MODE !== "test") {
         return (
