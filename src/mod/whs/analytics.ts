@@ -187,3 +187,158 @@ export function getWarehouseKpi(
     integrityDriftCount,
   };
 }
+
+export type StocktakePriorityReason =
+  | 'expired_or_soon'
+  | 'low_supply'
+  | 'high_value'
+  | 'stale_count';
+
+export interface StocktakePriorityResult {
+  score: number;
+  level: 'high' | 'medium' | 'low';
+  reasons: StocktakePriorityReason[];
+  daysSinceLastAudit: number | null;
+}
+
+export type StocktakeVarianceReason =
+  | 'exact'
+  | 'shrinkage'
+  | 'flock_consumption'
+  | 'expiry_loss'
+  | 'unrecorded_out'
+  | 'unrecorded_in';
+
+export interface StocktakeVarianceResult {
+  diffQty: number;
+  diffPercent: number | null;
+  diffValue: number;
+  severity: 'none' | 'minor' | 'major';
+  suggestedReason: StocktakeVarianceReason;
+  isAnomalous: boolean;
+  requiresReview: boolean;
+}
+
+export function calcStocktakePriority(
+  item: Item,
+  movements: Movement[],
+  nowMs = Date.now()
+): StocktakePriorityResult {
+  let score = 0;
+  const reasons: StocktakePriorityReason[] = [];
+
+  const eff = getEffectiveExpiry(item, movements);
+  if (eff.daysLeft !== null && eff.daysLeft <= 30) {
+    score += eff.daysLeft <= 0 ? 50 : 40;
+    reasons.push('expired_or_soon');
+  }
+
+  const dos = calcDaysOfSupply(item, movements, 14);
+  if (dos.status === 'critical') {
+    score += 30;
+    reasons.push('low_supply');
+  } else if (dos.status === 'soon') {
+    score += 20;
+    reasons.push('low_supply');
+  }
+
+  const unitPrice = item.avgPrice || item.lastPrice || 0;
+  const stockValue = (item.currentStock || 0) * unitPrice;
+  if (stockValue >= 10_000_000) {
+    score += 20;
+    reasons.push('high_value');
+  }
+
+  const itemAudits = movements
+    .filter((m) => m.itemId === item.id && m.type === 'adjust')
+    .map((m) => new Date(m.createdAt || '').getTime())
+    .filter((ts) => !Number.isNaN(ts));
+
+  const lastAuditMs = itemAudits.length > 0 ? Math.max(...itemAudits) : null;
+  const daysSinceLastAudit =
+    lastAuditMs !== null ? Math.max(0, Math.floor((nowMs - lastAuditMs) / 86_400_000)) : null;
+
+  if (daysSinceLastAudit === null || daysSinceLastAudit >= 14) {
+    score += 15;
+    reasons.push('stale_count');
+  }
+
+  const finalScore = Math.min(100, score);
+  const level: 'high' | 'medium' | 'low' =
+    finalScore >= 50 ? 'high' : finalScore >= 25 ? 'medium' : 'low';
+
+  return { score: finalScore, level, reasons, daysSinceLastAudit };
+}
+
+export function sortItemsForStocktake(
+  items: Item[],
+  movements: Movement[],
+  nowMs = Date.now()
+): Array<{ item: Item; priority: StocktakePriorityResult }> {
+  return items
+    .filter((i) => !i.archived)
+    .map((item) => ({ item, priority: calcStocktakePriority(item, movements, nowMs) }))
+    .sort((a, b) => b.priority.score - a.priority.score);
+}
+
+export function analyzeStocktakeVariance(
+  item: Item,
+  countedQty: number,
+  movements: Movement[]
+): StocktakeVarianceResult {
+  const current = item.currentStock || 0;
+  const diffQty = Math.round((countedQty - current) * 1000) / 1000;
+  const diffPercent =
+    current > 0
+      ? Math.round((Math.abs(diffQty) / current) * 1000) / 10
+      : diffQty !== 0
+      ? 100
+      : 0;
+
+  const unitPrice = item.avgPrice || item.lastPrice || 0;
+  const diffValue = Math.round(diffQty * unitPrice);
+
+  const severity: 'none' | 'minor' | 'major' =
+    diffQty === 0 ? 'none' : diffPercent !== null && diffPercent <= 2 ? 'minor' : 'major';
+
+  const isAnomalous =
+    current > 0 &&
+    (countedQty > current * 3 || (countedQty > 0 && countedQty < current * 0.1));
+
+  let suggestedReason: StocktakeVarianceReason = 'exact';
+  if (diffQty > 0) {
+    suggestedReason = 'unrecorded_in';
+  } else if (diffQty < 0) {
+    if (severity === 'minor') {
+      suggestedReason = 'shrinkage';
+    } else {
+      const eff = getEffectiveExpiry(item, movements);
+      const hasRecentFlockOut = movements.some(
+        (m) =>
+          m.itemId === item.id &&
+          m.type === 'out' &&
+          (Boolean((m as { flockId?: string }).flockId) || m.sourceModule === 'dlg')
+      );
+      if (eff.daysLeft !== null && eff.daysLeft <= 14) {
+        suggestedReason = 'expiry_loss';
+      } else if (hasRecentFlockOut) {
+        suggestedReason = 'flock_consumption';
+      } else {
+        suggestedReason = 'unrecorded_out';
+      }
+    }
+  }
+
+  const requiresReview =
+    severity === 'major' || isAnomalous || Math.abs(diffValue) >= 5_000_000;
+
+  return {
+    diffQty,
+    diffPercent,
+    diffValue,
+    severity,
+    suggestedReason,
+    isAnomalous,
+    requiresReview,
+  };
+}
