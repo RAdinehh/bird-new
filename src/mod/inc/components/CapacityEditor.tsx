@@ -271,7 +271,7 @@ function SectionHeader({ label, showReset, onReset }: { label: string; showReset
           background: 'none', border: 'none', color: 'var(--warn)',
           cursor: 'pointer', fontSize: 'var(--fs-xs)', fontFamily: 'inherit',
           fontWeight: 600, padding: 0,
-        }}><AppIcon name="undo_reset" size="1em" style={{ marginLeft: 4 }} />پیش‌فرض</button>
+        }}><AppIcon name="undo_reset" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />پیش‌فرض</button>
       ) : null}
     </div>
   );

@@ -15,6 +15,7 @@ import type { Flock } from '../../flk/store';
 import type { MultiSelectState } from '../../../shr/multiSelect/useMultiSelect';
 import { CardActions } from '../../../shr/components/ui';
 import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   zone: Zone;
@@ -45,7 +46,7 @@ export default function ZoneCard({
       onToggle={onToggle}
       badge={z.capacity ? <Tag tone="purple">{fmt.count(z.capacity)} {t('bird')}</Tag> : undefined}
       stats={<>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall" size={15} /> سالن: {hall ? <b><EntityLink type="hall" id={hall.id} label={hall.name} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hall" size={UI_TOKENS.icon.inlineHint} /> سالن: {hall ? <b><EntityLink type="hall" id={hall.id} label={hall.name} /></b> : <b style={{ color: 'var(--text)' }}>—</b>}</span>
         {z.capacity && <span>ظرفیت: <b style={{ color: 'var(--text)' }}>{fmt.count(z.capacity)}</b></span>}
       </>}
     >

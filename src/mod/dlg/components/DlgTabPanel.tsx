@@ -29,6 +29,7 @@ import type { F } from '../types';
 import DlgHistoryModal from './DlgHistoryModal';
 import type { Flock } from '../../flk/store';
 import type { Bird } from '../../brd/store';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type TabId = 'today' | 'history' | 'archive';
 
@@ -401,7 +402,7 @@ useEffect(() => {
 
       {visibleList.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="daily_log" size={30} />}
+          icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
           title={tab === 'today' ? 'امروز ثبتی ندارید' : tab === 'archive' ? 'آرشیو خالی است' : 'تاریخچه خالی است'}
           desc={tab === 'today' ? 'اولین ثبت امروز را انجام دهید.' : 'پس از ثبت اولین روز، اینجا نمایش داده می‌شود.'}
           action={tab !== 'archive' ? <Btn variant="primary" onClick={() => setPickerOpen(true)}>+ ثبت امروز</Btn> : undefined}

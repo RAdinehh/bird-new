@@ -97,7 +97,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} />
         {' '}زمان‌بندی
       </SectionTitle>
 
@@ -134,7 +134,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       </Grid2>
 
       <SectionTitle>
-        <OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 

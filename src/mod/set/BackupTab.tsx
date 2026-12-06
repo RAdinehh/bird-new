@@ -13,6 +13,7 @@ import RestoreModal from './components/RestoreModal';
 import ResetModal from './components/ResetModal';
 import { ToggleRow } from './helpers';
 import { AppIcon } from '../../shr/icons/AppIcons';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function BackupTab() {
   const fmt = useFormat();
@@ -287,10 +288,10 @@ export default function BackupTab() {
       >
         <Grid2>
           <Btn variant="primary" full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveUpload}>
-            {driveBusy ? <><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="cloud_upload_blue" size="1em" style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
+            {driveBusy ? <><AppIcon name="reminder" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />در حال ارتباط...</> : <><AppIcon name="cloud_upload_blue" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />ذخیره در Google Drive</>}
           </Btn>
           <Btn full disabled={driveBusy || !driveCfg.clientId} onClick={handleDriveRestore}>
-            <AppIcon name="cloud_download_green" size="1em" style={{ marginLeft: 4 }} />بازیابی از Google Drive
+            <AppIcon name="cloud_download_green" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />بازیابی از Google Drive
           </Btn>
         </Grid2>
 

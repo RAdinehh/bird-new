@@ -10,6 +10,10 @@ interface OptionIconProps {
   concept?: ConceptId;
   prefer?: 'emoji' | 'svg';
   size?: number;
+  frameSize?: number;
+  safeMargin?: number;
+  hasBadge?: boolean;
+  observeFrame?: boolean;
   color?: string;
   style?: React.CSSProperties;
   strict?: boolean;
@@ -38,6 +42,10 @@ export function OptionIcon({
   concept,
   prefer = 'svg',
   size = 26,
+  frameSize,
+  safeMargin,
+  hasBadge,
+  observeFrame,
   color = 'currentColor',
   style,
   strict = false,
@@ -52,7 +60,7 @@ export function OptionIcon({
     if (inherited && inherited !== 'unknown' && isValidIconKey(inherited)) {
       return (
         <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: size, height: size, overflow: 'visible', verticalAlign: 'middle', flexShrink: 0, userSelect: 'none', ...style }}>
-          <AppIcon name={inherited} size={size} />
+          <AppIcon name={inherited} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
         </span>
       );
     }
@@ -84,7 +92,7 @@ export function OptionIcon({
     if (prefer === 'svg' && isValidIconKey(svgKey)) {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={svgKey} size={size} />
+          <AppIcon name={svgKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
         </span>
       );
     }
@@ -103,7 +111,7 @@ export function OptionIcon({
     if (isValidIconKey(trimmed)) {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={trimmed} size={size} />
+          <AppIcon name={trimmed} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
         </span>
       );
     }
@@ -114,7 +122,7 @@ export function OptionIcon({
     if (mappedEmojiKey && isValidIconKey(mappedEmojiKey) && prefer === 'svg') {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={mappedEmojiKey} size={size} />
+          <AppIcon name={mappedEmojiKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
         </span>
       );
     }
@@ -124,7 +132,7 @@ export function OptionIcon({
     if (exactTermKey && isValidIconKey(exactTermKey) && prefer === 'svg') {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={exactTermKey} size={size} />
+          <AppIcon name={exactTermKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
         </span>
       );
     }
@@ -135,7 +143,7 @@ export function OptionIcon({
       if (prefer === 'svg' && isValidIconKey(matched.definition.icon)) {
         return (
           <span aria-hidden="true" style={baseSpanStyle}>
-            <AppIcon name={matched.definition.icon} size={size} />
+            <AppIcon name={matched.definition.icon} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
           </span>
         );
       }
@@ -155,7 +163,7 @@ export function OptionIcon({
       if (semMatch && isValidIconKey(semMatch.iconKey)) {
         return (
           <span aria-hidden="true" style={baseSpanStyle}>
-            <AppIcon name={semMatch.iconKey} size={size} />
+            <AppIcon name={semMatch.iconKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
           </span>
         );
       }

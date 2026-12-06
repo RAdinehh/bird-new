@@ -18,6 +18,7 @@ import { getTodayJalali } from '../calc';
 import { HELP } from '../../../shr/help/helpTexts';
 import { toastMsg } from '../../../cor/store/toast';
 import { AppIcon } from '../../../shr/icons/AppIcons';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   form: F;
@@ -67,7 +68,7 @@ export default function PaymentsSection({
   }, [form.payments]);
   return (
     <>
-<SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="pay_card" size={15} /></span> پرداخت و تسویه</SectionTitle>
+<SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="pay_card" size={UI_TOKENS.icon.sectionHeader} /></span> پرداخت و تسویه</SectionTitle>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 'var(--sp-1)', marginBottom: 'var(--sp-2)', paddingRight: 4, lineHeight: 1.4 }}>نحوه تسویه و ثبت پرداخت‌ها</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginBottom: 'var(--sp-4)' }}>
 
@@ -87,7 +88,7 @@ export default function PaymentsSection({
                   {rem > 0.5 ? (
                     <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(rem, { withUnit: false })} {t('unit_toman')}</span>
                   ) : (
-                    <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={14} /> تسویه شده</span>
+                    <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> تسویه شده</span>
                   )}
                 </div>
               </div>
@@ -136,7 +137,7 @@ export default function PaymentsSection({
               {form.paymentTerms !== 'cash' && (
                 <>
                   <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--muted)', marginTop: 4 }}>
-                    <><AppIcon name="discount_tag_orange" size="1em" style={{ marginLeft: 4 }} />تخفیف نقدی (اختیاری)</>
+                    <><AppIcon name="discount_tag_orange" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />تخفیف نقدی (اختیاری)</>
                   </div>
                   <Grid2>
                     <Field label="تخفیف نقدی (٪)" hint="پرداخت زودتر" help="اگر مشتری مبلغ فاکتور را زودتر از موعد سررسید پرداخت کند، این درصد از مبلغ کل کسر می‌شود (برای نمونه ۲٪ تخفیف برای پرداخت تا ۱۰ روز).">
@@ -148,7 +149,7 @@ export default function PaymentsSection({
                   </Grid2>
                   {form.cashDiscountPct && form.cashDiscountDays && total > 0 && (
                     <div style={{ padding: 'var(--pad-tight)', background: 'var(--accent-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', textAlign: 'center', fontWeight: 600 }}>
-                      <AppIcon name="coin_stack_gold" size="1em" style={{ marginLeft: 4 }} />تا {fmt.code(form.cashDiscountDays)} روز: تخفیف {fmt.code(form.cashDiscountPct)}٪ (≈ {fmt.money(Math.round(total * parseFloat(toEn(form.cashDiscountPct)) / 100), { withUnit: false })} تومان)
+                      <AppIcon name="coin_stack_gold" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />تا {fmt.code(form.cashDiscountDays)} روز: تخفیف {fmt.code(form.cashDiscountPct)}٪ (≈ {fmt.money(Math.round(total * parseFloat(toEn(form.cashDiscountPct)) / 100), { withUnit: false })} تومان)
                     </div>
                   )}
                 </>
@@ -211,7 +212,7 @@ export default function PaymentsSection({
                 if (preview.length === 0) return null;
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="date" size={14} /> پیش‌نمایش اقساط</div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> پیش‌نمایش اقساط</div>
                     {preview.map((inst, idx) => (
                       <div key={inst.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--pad-tight)', background: 'var(--bg)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>
                         <span>قسط {inst.number}</span>

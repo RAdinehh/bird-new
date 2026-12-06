@@ -167,7 +167,7 @@ export default function EditableSelect({
       <span style={{ flex: 1, textAlign: 'right', fontWeight: isOrphan ? 700 : 400, display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
         {isOrphan ? (
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            <><AppIcon name="alert_important" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{value + ' (حذف‌شده)'}</>
+            <><AppIcon name="alert_important" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{value + ' (حذف‌شده)'}</>
           </span>
         ) : current ? (
           <>
@@ -299,7 +299,7 @@ export default function EditableSelect({
           padding: '32px 12px', textAlign: 'center',
           color: 'var(--muted)', fontSize: 'var(--fs-base)',
         }}>
-          <div style={{ marginBottom: 6, opacity: 0.5 }}><AppIcon name="ui_search" size={28} aria-hidden="true" /></div>
+          <div style={{ marginBottom: 6, opacity: 0.5 }}><AppIcon name="ui_search" size={UI_TOKENS.icon.modalOption} aria-hidden="true" /></div>
           <div>چیزی پیدا نشد</div>
         </div>
       ) : (

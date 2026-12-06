@@ -5,6 +5,7 @@ import { Select } from './Select';
 import { Field } from './Field';
 import { toFa, toEn } from '../../utils/fa';
 import { AppIcon } from '../../icons/AppIcons';
+import { UI_TOKENS } from '../../ui/uiTokens';
 
 export interface UnitOption {
   value: string;
@@ -61,7 +62,7 @@ export function QuantityUnitInput({ value, onChange, unit, onUnitChange, options
         )}
         {showPreview && (
           <div style={{ gridColumn: '1 / -1', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            <AppIcon name="alert_info" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{getGlobalFormat().num(numVal)} {currentUnit?.label} = {getGlobalFormat().num(numVal * (currentUnit?.factor || 1))} {baseUnitOpt?.label}
+            <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{getGlobalFormat().num(numVal)} {currentUnit?.label} = {getGlobalFormat().num(numVal * (currentUnit?.factor || 1))} {baseUnitOpt?.label}
           </div>
         )}
       </>
@@ -95,7 +96,7 @@ export function QuantityUnitInput({ value, onChange, unit, onUnitChange, options
       </div>
       {showPreview && (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          <AppIcon name="alert_info" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{getGlobalFormat().num(numVal)} {currentUnit?.label} = {getGlobalFormat().num(numVal * (currentUnit?.factor || 1))} {baseUnitOpt?.label}
+          <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{getGlobalFormat().num(numVal)} {currentUnit?.label} = {getGlobalFormat().num(numVal * (currentUnit?.factor || 1))} {baseUnitOpt?.label}
         </div>
       )}
     </div>

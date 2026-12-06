@@ -14,6 +14,7 @@ import { summarizeChip, isEmptyVal } from './filterHelpers';
 import { FilterGroupBody } from './FilterGroupBody';
 import { toFa } from '../utils/fa';
 import { resolveTermIcon } from '../icons/semanticConcepts';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 interface Props<T> {
   filterDefs: FilterDef<T>[];
@@ -198,7 +199,7 @@ export function FilterBar<T>({
             }}
             title={`${getGlobalFormat().count(recycleCount)} ${recycleLabel} در سبد بازیابی`}
           >
-            <AppIcon name="broken" size="1em" aria-hidden="true" />
+            <AppIcon name="broken" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
             <span>بازیابی ({getGlobalFormat().count(recycleCount)})</span>
             {!isAcknowledged && (
               <span

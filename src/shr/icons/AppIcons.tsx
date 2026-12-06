@@ -1,6 +1,45 @@
+import { useEffect, useRef, useState } from 'react';
+import { ICON_OPTICAL_WEIGHTS } from './opticalWeights.generated';
 import React from 'react';
 import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
 import { normalizePersianText } from '../domain/normalizeFa';
+
+export interface FrameAwareOptions {
+  readonly frameSize?: number;
+  readonly safeMargin?: number;
+  readonly hasBadge?: boolean;
+}
+
+export interface FrameAwareOptions {
+  readonly frameSize?: number;
+  readonly safeMargin?: number;
+  readonly hasBadge?: boolean;
+}
+
+export function getOpticalSize(
+  key: string,
+  size: number | string,
+  frame?: FrameAwareOptions,
+): number | string {
+  if (typeof size !== 'number') return size;
+  const entry = (ICON_OPTICAL_WEIGHTS as Record<string, (typeof ICON_OPTICAL_WEIGHTS)[string] | undefined>)[key];
+  let scale = entry ? entry.scale : 1.0;
+
+  if (frame?.hasBadge) {
+    scale = Math.min(scale, 1.18);
+  }
+
+  let computed = Math.round(size * scale);
+
+  if (typeof frame?.frameSize === 'number' && frame.frameSize > 0) {
+    const margin = typeof frame.safeMargin === 'number' ? Math.max(0, frame.safeMargin) : 3;
+    const maxAllowed = Math.max(12, frame.frameSize - margin * 2);
+    computed = Math.min(computed, maxAllowed);
+  }
+
+  return Math.max(12, computed);
+}
+
 
 export const ICON_KEYS = [
   'ornamental',
@@ -177,10 +216,49 @@ export function getAppIconPath(key: AppIconKey): string {
 interface AppIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   name?: string;
   size?: number | string;
+  frameSize?: number;
+  safeMargin?: number;
+  hasBadge?: boolean;
+  observeFrame?: boolean;
 }
 
-export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.25em', style, onError, ...props }) => {
+export const AppIcon: React.FC<AppIconProps> = ({
+  name,
+  size = '1.25em',
+  frameSize,
+  safeMargin,
+  hasBadge,
+  observeFrame = false,
+  style,
+  onError,
+  ...props
+}) => {
   const key = normalizeIconKey(name);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [measuredFrame, setMeasuredFrame] = useState<number | undefined>(frameSize);
+
+  useEffect(() => {
+    if (typeof frameSize === 'number' && frameSize > 0) {
+      setMeasuredFrame(frameSize);
+      return;
+    }
+    if (!observeFrame || typeof ResizeObserver === 'undefined') return;
+    const el = imgRef.current?.parentElement;
+    if (!el) return;
+
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = entry.contentRect?.width ?? 0;
+        const h = entry.contentRect?.height ?? 0;
+        const minSide = Math.min(w, h);
+        if (minSide > 0) {
+          setMeasuredFrame(Math.round(minSide));
+        }
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [frameSize, observeFrame]);
 
   const handleError: React.ReactEventHandler<HTMLImageElement> = (e) => {
     const img = e.currentTarget;
@@ -195,20 +273,26 @@ export const AppIcon: React.FC<AppIconProps> = ({ name, size = '1.25em', style, 
     onError?.(e);
   };
 
+  const resolvedSize = getOpticalSize(key, size, {
+    frameSize: measuredFrame,
+    safeMargin,
+    hasBadge,
+  });
+
   return (
     <img
+      ref={imgRef}
       src={getAppIconPath(key)}
       alt={key}
       onError={handleError}
       style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: size,
-        height: size,
+        display: 'block',
+        flexShrink: 0,
+        width: resolvedSize,
+        height: resolvedSize,
         verticalAlign: 'middle',
         objectFit: 'contain',
-        ...style
+        ...style,
       }}
       {...props}
     />

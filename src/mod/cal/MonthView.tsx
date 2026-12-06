@@ -6,6 +6,7 @@ import { useState, useMemo } from 'react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths } from 'date-fns-jalali';
 import { eventsOfDay, TYPE_COLORS, type CalEvent, type EventType } from './store';
 import { toFa } from '../../shr/utils/fa';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 const MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 const WEEKDAYS = ['ش','ی','د','س','چ','پ','ج'];
@@ -64,7 +65,7 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
         padding: 'var(--pad-normal)'
       }}>
         <button type="button" onClick={goPrev} style={navBtn}>
-          <AppIcon name="cal_arrow_right" size={14} />
+          <AppIcon name="cal_arrow_right" size={UI_TOKENS.icon.inlineHint} />
         </button>
 
         <div style={{ flex: 1, textAlign: 'center' }}>
@@ -77,7 +78,7 @@ export default function MonthView({ events, onDayClick, filter }: Props) {
         </div>
 
         <button type="button" onClick={goNext} style={navBtn}>
-          <AppIcon name="cal_arrow_left" size={14} />
+          <AppIcon name="cal_arrow_left" size={UI_TOKENS.icon.inlineHint} />
         </button>
       </div>
 

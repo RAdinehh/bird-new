@@ -184,7 +184,7 @@ export default function Set() {
                     gap: 4,
                   }}
                 >
-                  <span aria-hidden="true">{t.icon ? <OptionIcon icon={t.icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} /> : null}</span>
+                  <span aria-hidden="true">{t.icon ? <OptionIcon icon={t.icon} prefer="svg" size={UI_TOKENS.icon.fieldControl} /> : null}</span>
                   <span>{t.label}</span>
                   {active && (
                     <div style={{

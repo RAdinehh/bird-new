@@ -238,9 +238,9 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
           }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} /> مجموع: {fmt.count(sum)} / {fmt.count(base)}</span>
             <span>
-              {ok && remaining > 0 && <><AppIcon name="reminder" size="1em" style={{ marginLeft: 4 }} />{getGlobalFormat().count(remaining)} باقی</>}
+              {ok && remaining > 0 && <><AppIcon name="reminder" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{getGlobalFormat().count(remaining)} باقی</>}
               {ok && remaining === 0 && 'کامل'}
-              {!ok && <><AppIcon name="alert_critical" size="1em" style={{ marginLeft: 4 }} />{getGlobalFormat().count(Math.abs(remaining))} اضافی</>}
+              {!ok && <><AppIcon name="alert_critical" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{getGlobalFormat().count(Math.abs(remaining))} اضافی</>}
             </span>
           </div>
 
@@ -254,7 +254,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
               fontSize: 'var(--fs-xs)', color: 'var(--warn)',
               fontWeight: 700, textAlign: 'center',
             }}>
-              <AppIcon name="profit_trend" size="1em" style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن — سپس می‌توانی کیفیت، جنسیت و وزن را تکمیل کنی
+              <AppIcon name="profit_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن — سپس می‌توانی کیفیت، جنسیت و وزن را تکمیل کنی
             </div>
           ) : (
             <>
@@ -279,12 +279,12 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
 
               <SectionLabel label="جنسیت (اختیاری)" />
               <Grid2>
-                <Field label={<><AppIcon name="sex_male" size="1em" style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
+                <Field label={<><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
                   <NumField value={d.maleCount}
                     onChange={ev => onUpdate({ maleCount: ev.target.value })}
                     max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
                 </Field>
-                <Field label={<><AppIcon name="sex_female" size="1em" style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
+                <Field label={<><AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
                   <NumField value={d.femaleCount}
                     onChange={ev => onUpdate({ femaleCount: ev.target.value })}
                     max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
@@ -303,7 +303,7 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
                 </Field>
               </Grid2>
               <ProgressBar
-                label={<><AppIcon name="sex_male" size="0.95em" /> + <AppIcon name="sex_female" size="0.95em" /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
+                label={<><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} /> + <AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
                 remaining={genderRem}
                 ok={genderOk}
               />
@@ -372,7 +372,7 @@ function ProgressBar({ label, remaining, ok }: { label: React.ReactNode; remaini
       color,
       fontWeight: 700, textAlign: 'center',
     }}>
-      {label}{!ok ? ' ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? <> <AppIcon name="status_active" size="0.95em" /> کامل</> : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
+      {label}{!ok ? ' ' + getGlobalFormat().count(Math.abs(remaining)) + ' اضافی' : remaining === 0 ? <> <AppIcon name="status_active" size={UI_TOKENS.icon.inlineHint} /> کامل</> : ' • ' + getGlobalFormat().count(remaining) + ' باقی'}
     </div>
   );
 }

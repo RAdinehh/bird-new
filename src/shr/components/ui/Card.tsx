@@ -136,6 +136,7 @@ export function Empty({ icon, title, desc, action, tone = 'accent' }: EmptyProps
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          lineHeight: 0,
         }}
         aria-hidden="true"
       >

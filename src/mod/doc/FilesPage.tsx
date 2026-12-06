@@ -157,14 +157,14 @@ export default function FilesPage() {
         </div>
       ) : files.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="export_report" size={30} />}
+          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} />}
           title="هنوز فایلی اضافه نکرده‌اید"
           desc="می‌توانید تصویر، PDF، فاکتور، رسید، صدا یا هر سند دیگری را اضافه کنید."
           action={<Btn variant="primary" onClick={() => setUploadOpen(true)}>+ افزودن فایل</Btn>}
         />
       ) : filtered.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="export_report" size={30} />}
+          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} />}
           title="نتیجه‌ای یافت نشد"
           desc="عبارت دیگری امتحان کنید یا فیلتر را بردارید."
         />

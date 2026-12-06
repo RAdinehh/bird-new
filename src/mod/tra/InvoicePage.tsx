@@ -46,6 +46,7 @@ import DisputeModal from './components/DisputeModal';
 import RecycleBinModal from './components/RecycleBinModal';
 import { AccordionSection } from '../../shr/components/AccordionSection';
 import FlockCreateStandalone from '../flk/components/FlockCreateStandalone';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function InvoicePage({ kind, active = true }: { kind: 'purchase' | 'sale'; active?: boolean }) {
   const fmt = useFormat();
@@ -517,7 +518,7 @@ return (
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={30} />}
+          icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={UI_TOKENS.icon.heroEmpty} />}
           title={isPurchase ? 'خریدی ثبت نشده' : 'فروشی ثبت نشده'}
           desc={isPurchase ? 'اولین خرید خود را ثبت کنید.' : 'اولین فروش خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}

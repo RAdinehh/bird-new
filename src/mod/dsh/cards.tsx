@@ -17,7 +17,7 @@ export function SectionTitle({ children, icon }: { children: ReactNode; icon?: s
       color: 'var(--text)', letterSpacing: '.3px',
       display: 'flex', alignItems: 'center', gap: 6
     }}>
-      {icon ? <OptionIcon icon={isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.fieldControl} /> : null}
+      {icon ? <OptionIcon icon={isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.sectionHeader} /> : null}
       <span>{children}</span>
     </div>
   );

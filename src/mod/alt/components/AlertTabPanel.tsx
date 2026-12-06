@@ -139,9 +139,9 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
       {list.length === 0 ? (
         <Empty
           icon={tab === 'active' ? (
-            <OptionIcon icon="bell_notify" size={30} />
+            <OptionIcon icon="bell_notify" size={UI_TOKENS.icon.kpiCard} />
           ) : (
-            <OptionIcon icon="bell_notify" size={30} />
+            <OptionIcon icon="bell_notify" size={UI_TOKENS.icon.kpiCard} />
           )}
           title={tab === 'active' ? 'هیچ هشدار فعالی نیست' : 'تاریخچه خالی است'}
           desc={tab === 'active' ? 'همه‌چیز مرتب است. سیستم به‌طور خودکار بررسی می‌کند.' : 'هشدارهای بسته‌شده اینجا نمایش داده می‌شوند.'}

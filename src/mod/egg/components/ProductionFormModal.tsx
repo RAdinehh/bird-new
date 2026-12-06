@@ -80,7 +80,7 @@ export default function ProductionFormModal(props: Props) {
           </div>
         ) : null}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> تخم‌گذاری</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} /> تخم‌گذاری</span></SectionTitle>
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
@@ -183,7 +183,7 @@ export default function ProductionFormModal(props: Props) {
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} /> وزن (اختیاری)</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.sectionHeader} /> وزن (اختیاری)</span></SectionTitle>
         <Field label="وزن میانگین تخم" hint={t('label_optional')} error={vErrors.avgWeight}>
           <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit={t('unit_gram')} min={0} />
         </Field>

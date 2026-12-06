@@ -13,6 +13,7 @@ import type { SelectOption } from "../selectOption";
 import { resolveTermIcon } from "../../icons/semanticConcepts";
 import { Input } from "./Input";
 import { getGlobalFormat } from "../../units/useFormat";
+import { UI_TOKENS } from '../../ui/uiTokens';
 
 interface ParsedOption {
   value: string;
@@ -46,7 +47,7 @@ function renderParsedIcon(rawIcon: unknown): React.ReactNode {
     const trimmed = rawIcon.trim();
     if (!trimmed) return undefined;
     if (isEmojiText(trimmed)) return trimmed;
-    return <OptionIcon icon={trimmed} size={16} />;
+    return <OptionIcon icon={trimmed} size={UI_TOKENS.icon.modalOption} />;
   }
   return rawIcon as React.ReactNode;
 }
@@ -67,7 +68,7 @@ function parseOptions(children: React.ReactNode, group?: string, out: ParsedOpti
       const lookupLabel = stripParensForIconLookup(label);
       const icon = explicitIcon !== undefined
         ? renderParsedIcon(explicitIcon)
-        : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={16} strict /> : undefined);
+        : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={UI_TOKENS.icon.modalOption} strict /> : undefined);
       out.push({ value: val, label: label || val, icon, disabled: !!props?.disabled, group });
     }
   });
@@ -114,7 +115,7 @@ export function Select({
         const lookupLabel = stripParensForIconLookup(label);
         const icon = o.icon !== undefined
           ? renderParsedIcon(o.icon)
-          : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={16} strict /> : undefined);
+          : (!isNeutralEmpty && lookupLabel ? <OptionIcon icon={resolveTermIcon(lookupLabel) || lookupLabel} size={UI_TOKENS.icon.modalOption} strict /> : undefined);
         return { value: String(o.value), label: label || String(o.value), icon, disabled: !!o.disabled, group: o.group };
       });
     }
@@ -218,7 +219,7 @@ export function Select({
         }}
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>
-          {currentOption?.icon ? <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>{currentOption.icon}</span> : null}
+          {currentOption?.icon ? <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>{React.isValidElement(currentOption.icon) ? React.cloneElement(currentOption.icon as React.ReactElement<any>, { size: UI_TOKENS.icon.fieldControl }) : currentOption.icon}</span> : null}
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{currentOption ? currentOption.label : t('label_select_placeholder')}</span>
         </span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"

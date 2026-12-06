@@ -305,7 +305,7 @@ function PreviewSection({
   return (
     <div style={{ marginBottom: 12 }}>
       <div style={{ fontSize: 12, fontWeight: 700, color, marginBottom: 6 }}>
-        <AppIcon name={icon as any} size="1em" style={{ marginLeft: 4 }} /> {title} ({items.length})
+        <AppIcon name={icon as any} size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} /> {title} ({items.length})
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {items.slice(0, 30).map((name, i) => (

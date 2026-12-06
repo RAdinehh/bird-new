@@ -22,6 +22,7 @@ import { calculateHealthDose } from '../../../shr/calc/formulas/health';
 import { VET_METHOD_OPTIONS } from '../../../shr/constants/vetMethods';
 import type { HealthRoute } from '../../../shr/calc/types';
 import { AppIcon } from '../../../shr/icons/AppIcons';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 function getDoseUnit(u: string | undefined): string {
   if (!u) return 'ml';
@@ -449,8 +450,8 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
     const medsChem = medsTotal - medsHerbal;
 
     const medParts = [];
-    if (medsChem > 0) medParts.push(<>{fmt.count(medsChem)} <AppIcon name="pill_capsule_red" size="1em" /></>);
-    if (medsHerbal > 0) medParts.push(<>{fmt.count(medsHerbal)} <AppIcon name="herbal" size="1em" /></>);
+    if (medsChem > 0) medParts.push(<>{fmt.count(medsChem)} <AppIcon name="pill_capsule_red" size={UI_TOKENS.icon.inlineHint} /></>);
+    if (medsHerbal > 0) medParts.push(<>{fmt.count(medsHerbal)} <AppIcon name="herbal" size={UI_TOKENS.icon.inlineHint} /></>);
     const medSummary = medParts.join(' + ');
     
     const deathCauses = form.deaths.map(d => d.cause ? causeLabel(d.cause) : '').filter(Boolean).join('، ');
@@ -466,7 +467,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
                   <span style={{ color: exceeds ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
                     {fmt.count(totalDeaths)} {t('bird')}
                   </span>
-                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_important" size="1em" />}
+                  {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_important" size={UI_TOKENS.icon.inlineHint} />}
                 </>
               }
               first={true}

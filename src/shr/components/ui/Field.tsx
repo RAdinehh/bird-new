@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HelpIcon } from './HelpIcon';
 import { AppIcon } from '../../icons/AppIcons';
+import { UI_TOKENS } from '../../ui/uiTokens';
 
 interface FieldProps {
   label: React.ReactNode;
@@ -78,7 +79,7 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
       }}>
         <span>{label}</span>
         {required && <span style={{ color: 'var(--danger)', fontSize: '1.2em', fontWeight: 700, lineHeight: 1 }} aria-label="اجباری">*</span>}
-        {(locked || lockedFrom) && <span style={{ display: 'inline-flex', lineHeight: 1 }} aria-label="قفل"><AppIcon name="ui_privacy_lock" size={13} /></span>}
+        {(locked || lockedFrom) && <span style={{ display: 'inline-flex', lineHeight: 1 }} aria-label="قفل"><AppIcon name="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span>}
         {autoFrom ? (
           <span style={{
             width: 6, height: 6, borderRadius: '50%',
@@ -117,7 +118,7 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
               lineHeight: 1.6,
               flexShrink: 0,
             }}>
-              <AppIcon name="ui_sparkles" size="1em" aria-hidden="true" />
+              <AppIcon name="ui_sparkles" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
               <span>از {autoFrom}</span>
             </span>
           )}
@@ -158,7 +159,7 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
           textAlign: 'right',
           width: '100%',
         }} dir="rtl">
-          <AppIcon name="alert_info" size="1em" aria-hidden="true" />
+          <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
           <span>{warning}</span>
         </div>
       )}

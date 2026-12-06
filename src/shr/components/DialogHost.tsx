@@ -5,6 +5,7 @@ import { useDialog, type DialogType } from '../../cor/store/dialog';
 import { Btn } from './ui';
 import { useSet } from '../../mod/set/store';
 import { playBeep, vibrate } from '../../shr/utils/audio';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 function resolveDialogIcon(config?: { type?: DialogType; title?: string } | null): AppIconKey {
   const tType = config?.type || 'info';
@@ -266,7 +267,7 @@ export default function DialogHost() {
               flexShrink: 0,
             }}
           >
-            <AppIcon name={cfg.icon} size={22} />
+            <AppIcon name={cfg.icon} size={UI_TOKENS.icon.fieldControl} />
           </div>
 
 {config.title && (

@@ -7,6 +7,7 @@ import { getGlobalFormat } from '../../units/useFormat';
 import type { ReactNode } from 'react';
 import { toFa } from '../../utils/fa';
 import { AppIcon } from '../../icons/AppIcons';
+import { UI_TOKENS } from '../../ui/uiTokens';
 
 export function TabButton({ active, onClick, children }: {
   active: boolean;
@@ -55,7 +56,7 @@ export function ShowMoreButton({ count, onClick }: { count: number; onClick: () 
         fontFamily: 'inherit',
       }}
     >
-      <AppIcon name="daily_log" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />نمایش {getGlobalFormat().count(count)} رویداد بیشتر
+      <AppIcon name="daily_log" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />نمایش {getGlobalFormat().count(count)} رویداد بیشتر
     </button>
   );
 }

@@ -132,7 +132,7 @@ export default function AboutTab() {
       }}>
         ساخته‌شده برای مرغداری ایران 🇮🇷
         <br />
-        با <AppIcon name="ui_sparkles" size="1em" /> برای کسب‌وکار شما
+        با <AppIcon name="ui_sparkles" size={UI_TOKENS.icon.inlineHint} /> برای کسب‌وکار شما
       </div>
 
     </div>

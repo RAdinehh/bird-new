@@ -147,7 +147,7 @@ export default function FlockReportPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 'var(--fs-md)', position: 'relative'
             }}>
-              <OptionIcon icon="chicken" size={UI_TOKENS.icon.fieldControl} />
+              <OptionIcon icon="chicken" size={UI_TOKENS.icon.cardAvatar} />
               <span style={{
                 position: 'absolute', top: -4, left: -4, width: 18, height: 18,
                 borderRadius: '50%', background: 'var(--accent)',

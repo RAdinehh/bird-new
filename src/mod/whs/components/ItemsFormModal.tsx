@@ -271,7 +271,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             )}
             {isMedicine && (
               <>
-                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.inlineHint} /> اطلاعات مصرف</span></SectionTitle>
+                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.sectionHeader} /> اطلاعات مصرف</span></SectionTitle>
                 <Field label="نوع مصرف">
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {VET_METHOD_OPTIONS.map(o => (
@@ -325,14 +325,14 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
 
         {form.category === 'herbal' && (
         <div style={{ marginTop: 12, marginBottom: 12 }}>
-          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="herbal" size={UI_TOKENS.icon.inlineHint} /> اطلاعات گیاهی (طب سنتی)</span></SectionTitle>
+          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="herbal" size={UI_TOKENS.icon.sectionHeader} /> اطلاعات گیاهی (طب سنتی)</span></SectionTitle>
           <HerbalForm item={form} updateItem={(patch: any) => setForm({ ...form, ...patch })} />
         </div>
       )}
 
       {form.category === 'feed' && (
           <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> ترکیبات تغذیه‌ای</span></SectionTitle>
+            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} /> ترکیبات تغذیه‌ای</span></SectionTitle>
             <Grid2>
               <Field label="نوع دان">
                 <SmartSelect
@@ -412,7 +412,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
 
         {form.category === 'equipment' && (
           <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} /> اطلاعات تجهیزات</span></SectionTitle>
+            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.sectionHeader} /> اطلاعات تجهیزات</span></SectionTitle>
             <Grid2>
               <Field label={t('flock_purchase_date')}>
                 <DatePicker value={form.purchaseDate} onChange={v => setForm({ ...form, purchaseDate: v })} />

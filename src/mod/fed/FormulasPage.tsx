@@ -21,6 +21,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import HelpBanner from '../../shr/components/HelpBanner';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function FormulasPage({ active = true }: { active?: boolean }) {
   const fmt = useFormat();
@@ -248,7 +249,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="feed" size={30} />}
+          icon={<OptionIcon icon="feed" size={UI_TOKENS.icon.heroEmpty} />}
           title="جیره‌ای ساخته نشده"
           desc="اولین جیره‌ی خود را بسازید — ترکیب مواد اولیه با درصد."
           action={<Btn variant="primary" onClick={openNew}>+ ساخت جیره</Btn>}

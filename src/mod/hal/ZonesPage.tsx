@@ -244,7 +244,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
         <Empty
-          icon={<OptionIcon icon="hall" size={30} />}
+          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
           title="اول یک سالن بسازید"
           desc="بخش، داخل سالن تعریف می‌شود. اول از تب «سالن‌ها» استفاده کنید."
         />
@@ -394,7 +394,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="hall" size={30} />}
+          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
           title="بخشی ثبت نشده"
           desc="بخش، داخل سالن ساخته می‌شود — برای تفکیک انواع پرنده یا نژاد."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن بخش</Btn>}

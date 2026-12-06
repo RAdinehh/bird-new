@@ -32,6 +32,7 @@ import FlockCard from './FlockCard';
 import FlockGroupsModal from './FlockGroupsModal';
 import MergeFlocksModal from './MergeFlocksModal';
 import GuidedEmptyState from './GuidedEmptyState';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 type BreedStd = ReturnType<typeof useBreedStandard>;
 type Fmt = ReturnType<typeof useFormat>;
@@ -400,7 +401,7 @@ export default function FlockTabPanel({
         <GuidedEmptyState onManualAdd={onAdd} />
       ) : list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="flock" size={30} />}
+          icon={<OptionIcon icon="flock" size={UI_TOKENS.icon.heroEmpty} />}
           title={
             hasActiveFilters ? 'نتیجه‌ای یافت نشد' :
             tab === 'archived' ? 'آرشیو خالی است' :

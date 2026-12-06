@@ -252,7 +252,7 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
       />
 
       {list.length === 0 ? (
-        <Empty icon={<OptionIcon icon="egg" size={30} />}
+        <Empty icon={<OptionIcon icon="egg" size={UI_TOKENS.icon.heroEmpty} />}
           title={eggEntries.length === 0 ? 'هنوز تخمی وارد دستگاه نشده' : 'ورودی مطابق فیلتر نیست'}
           desc={devices.length === 0 ? 'اول یک دستگاه بسازید.' : 'اولین بچ خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openMulti}>+ ورود تخم</Btn>} />

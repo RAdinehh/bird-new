@@ -75,7 +75,7 @@ export default function FormulaFormModal(props: Props) {
     </Grid2>
 
     <SectionTitle>
-     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪</span>
+     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} /> مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪</span>
     </SectionTitle>
 
     {total !== 100 && form.lines.length > 0 ? (
@@ -108,7 +108,7 @@ export default function FormulaFormModal(props: Props) {
           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}>{ing.name || 'ماده ' + fmt.count(idx + 1)}</span>
           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{line.percent ? `${fmt.num(line.percent)}٪` : 'بدون درصد'}</span>
          </div>
-         <button type="button"onClick={(e) =>{ e.stopPropagation(); removeLine(line.id); }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700, display:'flex', alignItems:'center', justifyContent:'center'}}><OptionIcon icon="close_x" size={14} /></button>
+         <button type="button"onClick={(e) =>{ e.stopPropagation(); removeLine(line.id); }} style={{ background:'var(--danger-soft)', border:'1px solid var(--danger)', color:'var(--danger)', cursor:'pointer', borderRadius:'var(--r-sm)', width: 28, height: 28, padding: 0, fontFamily:'inherit', fontWeight: 700, display:'flex', alignItems:'center', justifyContent:'center'}}><OptionIcon icon="close_x" size={UI_TOKENS.icon.inlineHint} /></button>
         </div>
         {expandedId === line.id && (
          <>
@@ -155,7 +155,7 @@ export default function FormulaFormModal(props: Props) {
 
     <Btn full onClick={addLine}>+ افزودن ماده</Btn>
 
-    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /> مواد مغذی محاسبه‌شده</span></SectionTitle>
+    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} /> مواد مغذی محاسبه‌شده</span></SectionTitle>
     <Grid2>
      <NutrientRow l={t('nutrient_protein')} value={nutrients.protein} target={selectedReq ? selectedReq.protein : undefined} unit="٪" />
      <NutrientRow l={t('nutrient_energy')} value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
@@ -178,7 +178,7 @@ export default function FormulaFormModal(props: Props) {
      </div>
     ) : null}
 
-    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /> {t('label_status')}</span></SectionTitle>
+    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} /> {t('label_status')}</span></SectionTitle>
     <Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value as 'draft' | 'active' | 'archived' })}>
      <option value="draft">پیش‌نویس</option>
      <option value="active">{t('status_active')}</option>

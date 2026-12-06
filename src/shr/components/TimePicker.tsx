@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Btn, Sheet } from './ui';
 import { toFa } from '../utils/fa';
 import { AppIcon } from '../icons/AppIcons';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
 const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
@@ -187,7 +188,7 @@ export default function TimePicker({
 
       {(error || warn) && (
         <div style={{ fontSize: 'var(--fs-xs)', color: error ? 'var(--danger)' : 'var(--warn)', marginTop: 4 }}>
-          <><AppIcon name={error ? 'broken' : 'alert_important'} size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{error || warn}</>
+          <><AppIcon name={error ? 'broken' : 'alert_important'} size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{error || warn}</>
         </div>
       )}
 
@@ -228,7 +229,7 @@ export default function TimePicker({
             <Btn full variant="primary" onClick={confirm}>{t('action_confirm')}</Btn>
           </div>
           <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-            <Btn onClick={setNow} style={{ flex: 1 }} icon={<AppIcon name="reminder" size="1em" aria-hidden="true" />}>اکنون</Btn>
+            <Btn onClick={setNow} style={{ flex: 1 }} icon={<AppIcon name="reminder" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />}>اکنون</Btn>
             <Btn onClick={clear} style={{ flex: 1 }}>پاک</Btn>
           </div>
         </div>

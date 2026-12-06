@@ -267,7 +267,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
                 color: 'var(--text)',
                 fontWeight: 600,
               }}>
-                <AppIcon name="alert_info" size="1em" style={{ marginLeft: 4 }} />نتیجه: {fmt.count(total)} پرنده در «{targetFlock?.name}»
+                <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />نتیجه: {fmt.count(total)} پرنده در «{targetFlock?.name}»
               </div>
             )}
             {enabled && !isValid && (
@@ -283,7 +283,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
         <div style={{ padding: 'var(--pad-normal)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', textAlign: 'center', marginTop: 12 }}>
           {showAll
             ? 'هیچ گروهی با ۲ گله یا بیشتر وجود ندارد — ادغام ممکن نیست.'
-            : <><AppIcon name="alert_info" size="1em" style={{ marginLeft: 4 }} />برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.</>}
+            : <><AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.</>}
         </div>
       )}
     </Modal>

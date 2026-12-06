@@ -20,6 +20,7 @@ const removeStorage = (k: string): void => {
   } catch {}
 };
 import { Btn, Modal } from './ui';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 const DONT_SHOW_KEY = 'pm-help-dont-show';
 
@@ -180,7 +181,7 @@ export default function HelpModal() {
           border: '2px solid var(--' + current.accent + ')',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 36
-        }}><AppIcon name={current.icon} size={36} /></div>
+        }}><AppIcon name={current.icon} size={UI_TOKENS.icon.galleryCard} /></div>
 
         <div style={{
           fontSize: 'var(--fs-lg)', fontWeight: 700, marginTop: 14,

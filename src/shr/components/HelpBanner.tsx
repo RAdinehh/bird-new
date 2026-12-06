@@ -116,7 +116,7 @@ export default function HelpBanner({
         }}
       >
         
-                      <OptionIcon icon="action_close" size={14} />
+                      <OptionIcon icon="action_close" size={UI_TOKENS.icon.inlineHint} />
       </button>
 
       <div

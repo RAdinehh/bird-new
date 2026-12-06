@@ -36,6 +36,7 @@ import MultiSelectBar from '../../shr/multiSelect/MultiSelectBar';
 import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 /** دسته‌های مجاز برای هر نوع دارایی */
 export default function EquipmentPage({ active = true }: { active?: boolean } = {}) {
@@ -234,7 +235,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
         />
       )}
         <Empty
-          icon={<OptionIcon icon="equipment" size={30} />}
+          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} />}
           title="اول یک سالن بسازید"
           desc="تجهیزات داخل سالن قرار می‌گیرند. اول از تب «سالن‌ها» استفاده کنید."
         />
@@ -305,7 +306,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="equipment" size={30} />}
+          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} />}
           title="تجهیزی ثبت نشده"
           desc="لامپ، فن، هیتر، آبخوری، دانخوری، دوربین و سنسور را اضافه کنید."
           action={<Btn variant="primary" onClick={handleOpenNew}>+ افزودن تجهیز</Btn>}

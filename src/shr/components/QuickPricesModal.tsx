@@ -7,6 +7,7 @@ import { toFa, toEn } from '../utils/fa';
 import { toastMsg } from '../../cor/store/toast';
 import { AppIcon } from '../icons/AppIcons';
 import { OptionIcon } from './OptionIcon';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 const ALL_FIELDS: Array<{
   key: keyof Omit<MarketPrices, 'updatedAt'>;
@@ -72,7 +73,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
       onClose={onClose}
       title={t('set_market_prices')}
       size="md"
-      footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="status_active" size="1em" aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
+      footer={<BtnRow><Btn variant="primary" onClick={handleSave} icon={<AppIcon name="status_active" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />}>{t('action_save')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>}
     >
       <div style={{
         padding: 10, background: 'var(--accent-soft)',
@@ -89,7 +90,7 @@ export default function QuickPricesModal({ open, onClose }: Props) {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         {ALL_FIELDS.map(field => (
-          <Field key={field.key} label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={field.icon} size={18} /><span>{field.label}</span></span>}>
+          <Field key={field.key} label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={field.icon} size={UI_TOKENS.icon.fieldControl} /><span>{field.label}</span></span>}>
             <Input
               mode="number"
               inputMode="numeric"

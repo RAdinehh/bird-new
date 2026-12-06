@@ -106,7 +106,7 @@ export default function ArchivePage({ active = true }: Props = {}) {
       />
       {total === 0 ? (
         <Empty
-          icon={<OptionIcon icon={resolveCategoryIconKey('inventory')} size={UI_TOKENS.icon.kpiCard} />}
+          icon={<OptionIcon icon={resolveCategoryIconKey('inventory')} size={UI_TOKENS.icon.heroEmpty} />}
           title="آرشیو خالی است"
           desc="سالن، بخش یا تجهیز آرشیو شده‌ای وجود ندارد."
         />

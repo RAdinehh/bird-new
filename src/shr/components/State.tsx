@@ -5,6 +5,7 @@ import { renderMaybeIcon } from './OptionIcon';
  */
 import type { ReactNode } from 'react';
 import { AppIcon } from '../icons/AppIcons';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 interface StateProps {
   icon?: string;
@@ -21,7 +22,7 @@ export function Empty({ icon = 'archive_box', title, hint, action }: StateProps)
       borderRadius: 'var(--r-lg)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8
     }}>
-      <div style={{ fontSize: 48, lineHeight: 1 }}>{renderMaybeIcon(icon, 44)}</div>
+      <div style={{ fontSize: 48, lineHeight: 1 }}>{renderMaybeIcon(icon, UI_TOKENS.icon.heroEmpty)}</div>
       <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{title}</div>
       {hint ? (
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.8, maxWidth: 320 }}>
@@ -55,7 +56,7 @@ export function ErrorState({ title = 'خطا در بارگذاری', hint, onRet
       borderRadius: 'var(--r-lg)',
       display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8
     }}>
-      <div style={{ lineHeight: 1 }}><AppIcon name="alert_important" size={48} aria-hidden="true" /></div>
+      <div style={{ lineHeight: 1 }}><AppIcon name="alert_important" size={UI_TOKENS.icon.heroEmpty} aria-hidden="true" /></div>
       <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--danger)' }}>{title}</div>
       {hint ? (
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', lineHeight: 1.8 }}>{hint}</div>

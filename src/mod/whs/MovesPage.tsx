@@ -29,6 +29,7 @@ import { useValidation } from '../../shr/validation/useValidation';
 import { useFilterSort, FilterBar, getWhsMovesConfig } from '../../shr/filter';
 import { createMovementSchema } from '../../shr/validation/rules/whs';
 import { useFormErrors } from '../../shr/hooks/useFormErrors';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export interface F {
   id?: string;
@@ -278,7 +279,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="moves_empty" size={30} />}
+          icon={<OptionIcon icon="moves_empty" size={UI_TOKENS.icon.heroEmpty} />}
           title="گردشی ثبت نشده"
           desc="ورود یا خروج کالا از انبار را ثبت کنید."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت گردش</Btn>}

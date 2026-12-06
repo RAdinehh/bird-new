@@ -327,7 +327,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="egg" size={30} />}
+          icon={<OptionIcon icon="egg" size={UI_TOKENS.icon.heroEmpty} />}
           title="تخم‌گذاری ثبت نشده"
           desc={activeFlocks.length === 0 ? 'اول یک گله تخم‌گذار بسازید.' : 'اولین تخم‌گذاری امروز را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>+ ثبت تخم‌گذاری</Btn>}

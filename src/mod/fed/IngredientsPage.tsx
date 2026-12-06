@@ -291,7 +291,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="grain_sheaf_gold" size={30} />}
+          icon={<OptionIcon icon="grain_sheaf_gold" size={UI_TOKENS.icon.heroEmpty} />}
           title="مواد اولیه ثبت نشده"
           desc="ذرت، سویا، کنجاله، مکمل‌ها را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن ماده</Btn>}

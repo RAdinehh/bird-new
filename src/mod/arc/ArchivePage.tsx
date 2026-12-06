@@ -717,7 +717,7 @@ export default function ArchivePage() {
                   <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>در حال بارگذاری…</div>
                 ) : storeEntries.length === 0 ? (
 <Empty
-                    icon={<OptionIcon icon="archive_box_amber" size={30} />}
+                    icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
                     title="مخزن سرد دیگری خالی است"
                     desc="رکوردهای آرشیو‌شدهٔ معاملات، انبار، جوجه‌کشی و گله‌های بسته این‌جا نمایش داده می‌شوند."
                   />
@@ -880,7 +880,7 @@ export default function ArchivePage() {
           )}
           {archivedFlocks.length === 0 && sampleCompareFlocks.length === 0 && (
 <Empty
-              icon={<OptionIcon icon="archive_box_amber" size={30} />}
+              icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
               title="آرشیو خالی است"
               desc="آیتم‌هایی که آرشیو می‌کنید این‌جا نمایش داده می‌شوند یا با دکمهٔ بالا ۴ گلهٔ نمونه بسازید."
             />
@@ -999,7 +999,7 @@ function LogsArchiveTab({
   if (rows.length === 0) {
     return (
 <Empty
-        icon={<OptionIcon icon="archive_box_amber" size={30} />}
+        icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
         title="آرشیو دفتر روزانه خالی است"
         desc="ثبت‌های قدیمی یا دفتر روزانهٔ گله‌های بسته‌شده این‌جا نگهداری می‌شوند."
       />

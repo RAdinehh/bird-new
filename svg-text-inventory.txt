@@ -1,0 +1,123 @@
+تعداد SVGهای متنی پیدا‌شده: 120 (از کل 463 فایل SVG)
+کلید | متن داخل SVG | ماژول‌ها
+--- | --- | ---
+age_adult | بالغ | flk, shr
+age_chick | جوجه | flk, shr
+age_old | پیر | flk, shr
+age_pullet | نیمچه | flk, shr
+amino_acid | AA | fed, whs, shr
+bank_ansar | انصار | ctc, shr
+bank_ayande | آینده | ctc, shr
+bank_building_gold | $ | cal, set, shr
+bank_caspian | کاسپین | ctc, shr
+bank_day | دی | ctc, shr
+bank_en | اقتصاد | نوین | ctc, shr
+bank_gardeshgari | گردش | گری | ctc, shr
+bank_ghavamin | قوامین | ctc, shr
+bank_hekmat | حکمت | ctc, shr
+bank_iranzamin | ایران | زمین | ctc, shr
+bank_karafarin | کار | آفرین | ctc, shr
+bank_keshavarzi | کشاورزی | ctc, shr
+bank_khavarmiane | خاور | میانه | ctc, shr
+bank_kosar | کوثر | ctc, shr
+bank_markazi | مرکزی | ctc, shr
+bank_maskan | مسکن | ctc, shr
+bank_mehreghtesad | مهر | اقتصاد | ctc, shr
+bank_mehreiran | مهر | ایران | ctc, shr
+bank_mellal | ملل | ctc, shr
+bank_mellat | ملت | ctc, shr
+bank_melli | ملی | ctc, shr
+bank_noor | نور | ctc, shr
+bank_other | بانک | ctc, shr
+bank_parsian | پارسیان | ctc, shr
+bank_pasargad | پاسار | گاد | ctc, shr
+bank_postbank | پست | بانک | ctc, shr
+bank_refah | رفاه | ctc, shr
+bank_resalat | رسالت | ctc, shr
+bank_saderat | صادرات | ctc, shr
+bank_saman | سامان | ctc, shr
+bank_sanatmadan | صنعت | معدن | ctc, shr
+bank_sarmaye | سرمایه | ctc, shr
+bank_sepah | سپه | ctc, shr
+bank_shahr | شهر | ctc, shr
+bank_sina | سینا | ctc, shr
+bank_tejarat | تجارت | ctc, shr
+bank_tosee_coop | تعاون | ctc, shr
+bank_tosee | توسعه | ctc, shr
+cal_1 | روزه | ۱ | shr
+cal_15 | روزه | ۱۵ | shr
+cal_3 | روزه | ۳ | shr
+cal_30 | روزه | ۳۰ | egg, flk, shr
+cal_3m | ماهه | ۳ | flk, shr, test
+cal_5 | روزه | ۵ | shr
+cal_60 | روزه | ۶۰ | shr
+cal_6m | ماهه | ۶ | shr
+cal_7 | روزه | ۷ | egg, shr
+cal_90 | روزه | ۹۰ | egg, shr
+cal_all | بازه | همه | brd, egg, flk, shr
+cal_gregorian | M | set, shr
+cal_jalali | ش | set, shr
+cal_today | تقویم | امروز | cal, dsh, flk, tra, shr
+calcium_bicarbonate | BC | whs, shr
+calcium_powder | Ca | fed, whs, shr
+dec_0 | ۰ | set, shr
+dec_1 | ۱ | set, shr
+dec_2 | ۲ | set, shr
+dec_3 | ۳ | set, shr
+dec_4 | ۴ | set, shr
+dose | DOSE | tra, whs, shr, test
+gas_ammonia | NH3 | set, shr
+gas_co | CO | shr
+gas_co2 | CO2 | set, shr
+gas_h2s | H2S | shr
+gas_oxygen | O2 | shr
+interval_12h | ۱۲ | set, shr
+interval_24h | ۲۴ | set, shr
+interval_2d | ۲ | set, shr
+interval_6h | ۶ | set, shr
+kg | KG | arc, dlg, dsh, fed, flk, hal, rep, set, tra, whs, shr, test
+liquid | L | whs, shr
+multivitamin | V+ | whs, shr
+num_en | 123 | set, shr
+num_fa | ۱۲۳ | set, shr
+paper_a4 | A4 | set, shr
+paper_a5 | A5 | set, shr
+pay_cash | $ | egg, set, tra, shr
+pcs | PCS | dlg, hal, tra, whs, shr, test
+phosphorus_calcium | DCP | whs, shr
+premix | V+ | fed, whs, shr
+refund_cash | $ | tra, shr
+sale_reason_breeding | فروش | مولد | shr
+sale_reason_culling | حذف | انتخابی | shr
+sale_reason_old_age | پایان | دوره | shr
+sale_reason_other | سایر | shr
+sale_reason_sick | بیماری | shr
+sale_reason_surplus | مازاد | گله | shr
+salt | NaCl | fed, whs, shr
+shop_restaurant | رستوران | ctc, shr
+shop_store | مغازه | ctc, shr
+static_pressure | Pa | shr
+status_active | ON | alt, dlg, dsh, fed, flk, hal, inc, set, tra, whs, shr
+status_inactive | OFF | flk, hal, inc, set, tra, shr
+turn_auto | AUTO | flk, inc, shr
+turn_off | OFF | inc, shr
+turn_on | ON | inc, shr
+unit_celsius | °C | set, shr
+unit_cm | CM | set, shr
+unit_fahrenheit | °F | set, shr
+unit_g | G | whs, shr
+unit_gram | G | dlg, egg, inc, set, tra, whs, shr, test
+unit_ha | HA | set, shr
+unit_km | KM | set, shr
+unit_m | M | hal, set, shr
+unit_m2 | M² | set, shr
+unit_mg | MG | set, shr
+unit_ml | mL | set, tra, whs, shr, test
+unit_mm | MM | set, shr
+unit_percent | % | tra, shr
+unit_rial | ریال | set, shr
+unit_toman | تومان | ctc, dsh, inc, rep, set, tra, shr
+unit_ton | TON | set, whs, shr
+unit_usd | $ | set, shr
+vial | VIAL | dlg, tra, whs, shr, test
+wallet_coins | $ | set, tra, shr, test

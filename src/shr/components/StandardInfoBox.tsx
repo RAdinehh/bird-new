@@ -6,6 +6,7 @@ import { getGlobalFormat } from '../units/useFormat';
 import type { ReactNode } from "react";
 import { toFa } from "../utils/fa";
 import { AppIcon } from '../icons/AppIcons';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 interface Props {
   title?: string;
@@ -41,7 +42,7 @@ export default function StandardInfoBox({
           gap: 4,
         }}
       >
-        <AppIcon name="book_guide" size="1em" aria-hidden="true" />
+        <AppIcon name="book_guide" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
         <span>{sourceLine}</span>
       </div>
     );
@@ -70,7 +71,7 @@ export default function StandardInfoBox({
                 marginBottom: sourceLine || children ? 2 : 0,
               }}
             >
-              <AppIcon name="book_guide" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{title}
+              <AppIcon name="book_guide" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{title}
             </div>
           )}
           {sourceLine && (
@@ -86,7 +87,7 @@ export default function StandardInfoBox({
                 whiteSpace: "nowrap",
               }}
             >
-              {!title ? <AppIcon name="book_guide" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} /> : null}{sourceLine}
+              {!title ? <AppIcon name="book_guide" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} /> : null}{sourceLine}
             </div>
           )}
         </div>

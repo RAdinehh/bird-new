@@ -30,7 +30,7 @@ export default function GuideModal({ open, onClose }: Props) {
               borderBottom: '1px dashed var(--border)',
               marginBottom: 8,
             }}>
-              <AppIcon name={sec.icon as any} size={22} />
+              <AppIcon name={sec.icon as any} size={UI_TOKENS.icon.fieldControl} />
               <span style={{
                 fontSize: 'var(--fs-md)',
                 fontWeight: 700,

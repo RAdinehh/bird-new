@@ -586,7 +586,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
                 </div>
                 {(consumptionSummary.bySex.male > 0 || consumptionSummary.bySex.female > 0) && (
                   <div style={{ marginTop: 4, fontSize: 10, color: 'var(--muted)' }}>
-                    <AppIcon name="sex_male" size="0.95em" style={{ marginLeft: 3 }} />{t('sex_male')}: {fmt.num(consumptionSummary.bySex.male)} kg · <AppIcon name="sex_female" size="0.95em" style={{ marginLeft: 3 }} />{t('sex_female')}: {fmt.num(consumptionSummary.bySex.female)} kg
+                    <AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 3 }} />{t('sex_male')}: {fmt.num(consumptionSummary.bySex.male)} kg · <AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 3 }} />{t('sex_female')}: {fmt.num(consumptionSummary.bySex.female)} kg
                   </div>
                 )}
               </div>
@@ -673,8 +673,8 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                         <b dir="ltr">
                           {fmt.num(ev.amount)} {ev.unit}
-                          {ev.sex === 'male' && <span style={{ color: 'var(--info)', marginRight: 4 }}><AppIcon name="sex_male" size="0.95em" /></span>}
-                          {ev.sex === 'female' && <span style={{ color: 'var(--purple)', marginRight: 4 }}><AppIcon name="sex_female" size="0.95em" /></span>}
+                          {ev.sex === 'male' && <span style={{ color: 'var(--info)', marginRight: 4 }}><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} /></span>}
+                          {ev.sex === 'female' && <span style={{ color: 'var(--purple)', marginRight: 4 }}><AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} /></span>}
                         </b>
                         <span style={{ color: 'var(--muted)', fontSize: 10 }}>{fmt.date(ev.date)}</span>
                       </div>
@@ -934,8 +934,8 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
 
       {/* ردیف‌های داده */}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        {renderRow(t('sex_male'), <AppIcon name="sex_male" size="0.95em" />, ev.before.male, ev.after.male, ev.delta.male, 'var(--info)')}
-        {renderRow(t('sex_female'), <AppIcon name="sex_female" size="0.95em" />, ev.before.female, ev.after.female, ev.delta.female, 'var(--purple)')}
+        {renderRow(t('sex_male'), <AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} />, ev.before.male, ev.after.male, ev.delta.male, 'var(--info)')}
+        {renderRow(t('sex_female'), <AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} />, ev.before.female, ev.after.female, ev.delta.female, 'var(--purple)')}
         {renderRow(t('status_unknown'), '?', ev.before.unknown, ev.after.unknown, ev.delta.unknown, 'var(--muted)', true)}
       </div>
 
@@ -1007,7 +1007,7 @@ function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
             color: 'var(--muted)',
             cursor: 'pointer',
             fontFamily: 'inherit',
-          }}><AppIcon name="undo_reset" size="1em" style={{ marginLeft: 4 }} />{t('action_cancel')}</button>
+          }}><AppIcon name="undo_reset" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{t('action_cancel')}</button>
         )}
       </div>
 

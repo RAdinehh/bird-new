@@ -109,7 +109,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
         display: 'flex',
         justifyContent: 'space-between',
       }}>
-        <span><AppIcon name="target" size="1em" style={{ marginLeft: 4 }} />مبنای این کندلینگ:</span>
+        <span><AppIcon name="target" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />مبنای این کندلینگ:</span>
         <span>{fmt.count(baseInfo.base)} تخم ({baseInfo.source})</span>
       </div>
 

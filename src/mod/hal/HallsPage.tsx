@@ -31,6 +31,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { findInRange } from '../set/standards/resolve';
 import { getAgeDays } from '../flk/helpers-store';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 
 
@@ -338,7 +339,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
       {list.length === 0 ? (
-        <Empty icon={<OptionIcon icon="hall" size={30} />}
+        <Empty icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
           title="هنوز سالنی نساخته‌اید" desc="اولین سالن خود را بسازید. ابعاد را وارد کنید تا مساحت و حجم خودکار محاسبه شود."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن سالن</Btn>} />
       ) : (

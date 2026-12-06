@@ -424,11 +424,11 @@ export function SheetItem({ icon, equipType, category, title, subtitle, selected
     </IconBadge>
   ) : icon ? (
     <span style={{
-      width: 28, height: 28, flexShrink: 0,
+      minWidth: 24, minHeight: 24, flexShrink: 0,
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       fontSize: 18, lineHeight: 1,
     }}>
-      <OptionIcon icon={icon} size={UI_TOKENS.icon.sectionHeader} />
+      <OptionIcon icon={icon} size={UI_TOKENS.icon.modalOption} />
     </span>
   ) : null;
 

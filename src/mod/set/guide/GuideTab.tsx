@@ -221,7 +221,7 @@ export default function GuideTab() {
         background: 'var(--input-bg)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 22, flexShrink: 0,
-      }}><OptionIcon icon={resolveSemanticIconKey(ch.icon || ch.title)} prefer="svg" size={UI_TOKENS.icon.sectionHeader} /></span>
+      }}><OptionIcon icon={resolveSemanticIconKey(ch.icon || ch.title)} prefer="svg" size={UI_TOKENS.icon.cardAvatar} /></span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{ch.title}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{ch.subtitle}</div>

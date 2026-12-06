@@ -6,6 +6,7 @@ import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useEffect, useState, useRef } from 'react';
 import { toEn } from '../../shr/utils/fa';
 import { AppIcon } from '../../shr/icons/AppIcons';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export { Section } from '../../shr/components/ui/Layout';
 
@@ -204,7 +205,7 @@ export function SubSection({ label, icon }: { label: string; icon?: string }) {
       color: 'var(--muted)',
       letterSpacing: '.3px',
     }}>
-      {icon && <AppIcon name={icon as any} size="1em" style={{ marginLeft: 4 }} />}
+      {icon && <AppIcon name={icon as any} size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />}
       <span>{label}</span>
     </div>
   );

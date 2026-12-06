@@ -80,7 +80,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 
@@ -156,7 +156,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       {editingId && (
         <>
           <SectionTitle>
-            <OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} />
+            <OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} />
             {' '}نتیجه
           </SectionTitle>
           <EditFields
@@ -167,7 +167,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       )}
 
       <SectionTitle>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} />
         {' '}{t('flock_hatch_date')}
       </SectionTitle>
       <Field label={t('label_date')} required>
@@ -239,7 +239,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
           fontSize: 'var(--fs-xs)', color: 'var(--warn)',
           fontWeight: 700, textAlign: 'center',
         }}>
-          <AppIcon name="profit_trend" size="1em" style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن
+          <AppIcon name="profit_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن
         </div>
       ) : (
         <>
@@ -262,10 +262,10 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
 
           <SectionHeader icon="scale" title="جنسیت و وزن" />
           <Grid2>
-            <Field label={<><AppIcon name="sex_male" size="1em" style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
+            <Field label={<><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{t('sex_male')}</>}>
               <NumField value={d.maleCount} onChange={ev => update({ maleCount: ev.target.value })} max={hatchedNum - f_ - u} min={0} unit={t('unit_pcs')} />
             </Field>
-            <Field label={<><AppIcon name="sex_female" size="1em" style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
+            <Field label={<><AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />{t('sex_female')}</>}>
               <NumField value={d.femaleCount} onChange={ev => update({ femaleCount: ev.target.value })} max={hatchedNum - m - u} min={0} unit={t('unit_pcs')} />
             </Field>
           </Grid2>
@@ -278,7 +278,7 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
             </Field>
           </Grid2>
           <StatusBar
-            label={<><AppIcon name="sex_male" size="0.95em" /> + <AppIcon name="sex_female" size="0.95em" /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
+            label={<><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} /> + <AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} /> + ?: {fmt.count(genderUsed)} / {fmt.count(hatchedNum)}</>}
             remaining={genderRem}
             ok={genderOk}
           />

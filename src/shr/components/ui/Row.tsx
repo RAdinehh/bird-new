@@ -52,7 +52,7 @@ export function Row({ l, v, accent, warn, autoFrom, icon }: { l: ReactNode; v: R
       </div>
       {autoFrom && (
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--accent)', fontWeight: 600, opacity: 1, textAlign: 'left' }}>
-          <><AppIcon name="ui_sparkles" size="1em" aria-hidden="true" style={{ marginLeft: 3 }} />{'از ' + autoFrom}</>
+          <><AppIcon name="ui_sparkles" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 3 }} />{'از ' + autoFrom}</>
         </div>
       )}
     </div>

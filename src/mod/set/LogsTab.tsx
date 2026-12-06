@@ -166,7 +166,7 @@ export default function LogsTab() {
         <>
           {auditLogs.length === 0 ? (
             <Empty
-              icon={<OptionIcon icon="daily_log" size={30} />}
+              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
               title="هیچ فعالیتی ثبت نشده"
               desc="هر افزودن، ویرایش یا حذف در اینجا نمایش داده می‌شود."
             />
@@ -233,7 +233,7 @@ export default function LogsTab() {
         <>
           {logs.length === 0 ? (
             <Empty
-              icon={<OptionIcon icon="daily_log" size={30} />}
+              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
               title="هیچ خطایی ثبت نشده"
               desc="تا این لحظه، نرم‌افزار بدون خطا کار کرده است."
             />

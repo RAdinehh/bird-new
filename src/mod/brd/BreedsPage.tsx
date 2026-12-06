@@ -20,6 +20,7 @@ import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
 import { getBreedDeleteWarning } from './_deps';
 import { showConfirmAsync } from '../../cor/store/dialog';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function BreedsPage({ active = true }: { active?: boolean } = {}) {
   const fmt = useFormat();
@@ -124,7 +125,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
         <MasterRedirectModal />
         {undoData && <UndoBar label="حذف شد" onUndo={undoDelete} onDismiss={() => setUndoData(null)} />}
         <Empty
-          icon={<OptionIcon icon="breed" size={30} />}
+          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} />}
           title="اول باید پرنده بسازید"
           desc="نژاد به پرنده متصل می‌شود. اول به تب «پرنده‌ها» بروید و یک پرنده بسازید." />
       </PageContainer>
@@ -195,7 +196,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="breed" size={30} />}
+          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} />}
           title="نژادی ثبت نشده"
           desc="برای هر نوع پرنده می‌توانید چند نژاد تعریف کنید؛ مانند مرغ مرندی، بوقلمون برنز، اردک پکنی و بلدرچین ژاپنی."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن نژاد</Btn>} />

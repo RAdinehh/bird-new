@@ -5,6 +5,7 @@ import { useToast } from '../../cor/store/toast';
 import type { Toast, ToastType } from '../../cor/store/toast';
 import { useSet } from '../../mod/set/store';
 import { AppIcon, type AppIconKey } from '../icons/AppIcons';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 const TYPE_ICON: Record<ToastType, AppIconKey> = {
   success: 'status_active',
@@ -91,7 +92,7 @@ export default function ToastHost() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 12, flexShrink: 0,
               }}
-            ><AppIcon name={TYPE_ICON[t.type]} size="1.1em" aria-hidden="true" /></span>
+            ><AppIcon name={TYPE_ICON[t.type]} size={UI_TOKENS.icon.fieldControl} aria-hidden="true" /></span>
             <span style={{ flex: 1, lineHeight: 1.5, wordBreak: 'break-word' }}>{t.message}</span>
           </div>
         );

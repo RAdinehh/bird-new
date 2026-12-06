@@ -26,6 +26,7 @@ import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
 import { getBirdDeleteWarning } from './_deps';
 import { showConfirmAsync } from '../../cor/store/dialog';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 
 export default function BirdsPage({ active = true }: { active?: boolean } = {}) {
@@ -244,7 +245,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="bird" size={30} />}
+          icon={<OptionIcon icon="bird" size={UI_TOKENS.icon.heroEmpty} />}
           title="هنوز پرنده‌ای اضافه نکرده‌اید"
           desc="اولین پرنده‌ی خود را بسازید (مانند مرغ یا بوقلمون). بعد از آن می‌توانید نژادهایش را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن پرنده</Btn>}

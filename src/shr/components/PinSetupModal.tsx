@@ -6,6 +6,7 @@ import { OptionIcon } from './OptionIcon';
 import { useState } from 'react';
 import { useSet } from '../../mod/set/store';
 import { toFa } from '../utils/fa';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 async function sha256(s: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -98,7 +99,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'pin' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_privacy_lock" size={40} /></div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.galleryCard} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>رمز ۴ رقمی انتخاب کن</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>هر بار ورود، این رمز پرسیده می‌شود</div>
             </>
@@ -106,7 +107,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'confirm' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_update_sync" size={40} /></div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.galleryCard} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>تکرار کن</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>برای اطمینان، دوباره وارد کن</div>
             </>
@@ -114,7 +115,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'recovery' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_key" size={40} /></div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="ui_key" size={UI_TOKENS.icon.galleryCard} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>کد بازیابی</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', textAlign: 'center', lineHeight: 1.7 }}>
                 این کد رو <b style={{ color: 'var(--danger)' }}>جای امن</b> ذخیره کن (کاغذ یا عکس).
@@ -137,7 +138,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
 
           {step === 'done' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="pay_check" size={56} /></div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.heroEmpty} /></div>
               <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--accent)' }}>قفل فعال شد</div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>از این به بعد هنگام ورود، رمز پرسیده می‌شود</div>
             </>
@@ -189,7 +190,7 @@ export default function PinSetupModal({ open, onClose, onDone }: {
               try { navigator.clipboard.writeText(recoveryCode); } catch {}
             }}
               style={{ padding: 10, background: 'var(--btn-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: 'var(--fs-sm)' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_clipboard" size={16} /> کپی کد</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_clipboard" size={UI_TOKENS.icon.inlineHint} /> کپی کد</span>
             </button>
             <button type="button" onClick={finishSetup} disabled={saving}
               style={{ padding: 12, background: 'var(--accent)', border: 'none', borderRadius: 'var(--r-md)', color: 'white', cursor: saving ? 'wait' : 'pointer', fontFamily: 'inherit', fontWeight: 700, fontSize: 'var(--fs-base)', opacity: saving ? 0.6 : 1 }}>

@@ -2,6 +2,7 @@ import { t } from '../domain/dictionary';
 import { Select } from './ui';
 import SmartSelect from './SmartSelect';
 import { AppIcon } from '../icons/AppIcons';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 interface Opt {
   value: string;
@@ -78,7 +79,7 @@ export default function DependentSelect({
           </Select>
           {!hideInternalError && error && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600, textAlign: 'right', paddingRight: 2 }} dir="rtl">
-              <AppIcon name="alert_important" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{error}
+              <AppIcon name="alert_important" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{error}
             </div>
           )}
         </div>
@@ -103,7 +104,7 @@ export default function DependentSelect({
         }}
       >
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          <AppIcon name="alert_important" size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{emptyListMessage || `موردی برای «${parentLabel}» انتخاب‌شده وجود ندارد`}
+          <AppIcon name="alert_important" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{emptyListMessage || `موردی برای «${parentLabel}» انتخاب‌شده وجود ندارد`}
         </span>
       </div>
     );
@@ -143,7 +144,7 @@ export default function DependentSelect({
               color: error ? 'var(--danger)' : 'var(--warn)',
             }}
           >
-            <><AppIcon name={error ? 'broken' : 'alert_important'} size="1em" aria-hidden="true" style={{ marginLeft: 4 }} />{error || warn}</>
+            <><AppIcon name={error ? 'broken' : 'alert_important'} size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />{error || warn}</>
           </div>
         )}
       </div>

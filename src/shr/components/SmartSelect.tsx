@@ -45,10 +45,10 @@ interface Props {
 
 
 function resolveAutoSmartIcon(opt: SmartOption): React.ReactNode {
-  if (opt.icon) return <OptionIcon icon={opt.icon} size={16} strict />;
+  if (opt.icon) return <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.inlineHint} strict />;
   if (!opt.label || /^—.*—$/.test(opt.label.trim())) return undefined;
   const termKey = resolveTermIcon(opt.label.trim());
-  return <OptionIcon icon={termKey || opt.label.trim()} size={16} strict />;
+  return <OptionIcon icon={termKey || opt.label.trim()} size={UI_TOKENS.icon.inlineHint} strict />;
 }
 
 export default function SmartSelect({

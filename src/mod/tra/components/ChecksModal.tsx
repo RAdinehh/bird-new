@@ -13,6 +13,7 @@ import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { Modal, Btn, Empty } from '../../../shr/components/ui';
 import { AppIcon } from '../../../shr/icons';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 const CAT_LABEL: Record<string, string> = {
   chick: 'جوجه', egg: t('egg'), fertile_egg: t('fertile_egg'),
@@ -311,12 +312,12 @@ export default function ChecksModal({ open, onClose }: Props) {
         )}
 
         {rows.length === 0 && (
-          <Empty icon={<AppIcon name="pay_check" size={28} />} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
+          <Empty icon={<AppIcon name="pay_check" size={UI_TOKENS.icon.heroEmpty} />} title="هنوز چکی ثبت نشده" desc="برای ثبت چک، از طریق فاکتور یا معامله اقدام کنید" />
         )}
 
         {rows.length > 0 && filtered.length === 0 && (
           <div style={{ padding: 32, textAlign: 'center', background: 'var(--input-bg)', borderRadius: 'var(--r-lg)' }}>
-            <div style={{ marginBottom: 8 }}><AppIcon name="pay_check" size={24} /></div>
+            <div style={{ marginBottom: 8 }}><AppIcon name="pay_check" size={UI_TOKENS.icon.sectionHeader} /></div>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, marginBottom: 4 }}>چکی با این فیلتر پیدا نشد</div>
             <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>فیلتر را تغییر دهید</div>
           </div>

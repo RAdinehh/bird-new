@@ -32,6 +32,7 @@ import HatchFormModal from './components/HatchFormModal';
 import HatchCard from './components/HatchCard';
 import { logAction } from '../../cor/logger/auditLog';
 import { useBreedStandard } from '../../shr/hooks/useBreedStandard';
+import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 const emptyRow = () => ({ hatched:'', unhatched:'', deadInShell:'', pipped:'', other:'', gradeA:'', gradeB:'', maleCount:'', femaleCount:'', unknownCount:'', avgWeight:'', notes:'' });
 
@@ -305,7 +306,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
       />
 
       {filtered.length === 0 ? (
-        <Empty icon={<OptionIcon icon="chick" size={30} />}
+        <Empty icon={<OptionIcon icon="chick" size={UI_TOKENS.icon.heroEmpty} />}
           title="هچی ثبت نشده" desc="نتیجه‌ی نهایی را ثبت کنید."
           action={<Btn variant="primary" onClick={() => openNew()}>+ ثبت هچ</Btn>} />
       ) : (

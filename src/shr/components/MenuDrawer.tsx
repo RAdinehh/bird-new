@@ -6,6 +6,7 @@ import { useUI } from '../../cor/store/ui';
 import { useAlt, activeAlerts } from '../../mod/alt/store';
 import { useWhs, stockWarning, expiryWarning } from '../../mod/whs/store';
 import { toFa } from '../utils/fa';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 interface MenuItem {
   to: string;
@@ -164,7 +165,7 @@ export default function MenuDrawer() {
               background: 'rgba(255,255,255,.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 24
-            }}><OptionIcon icon="chicken" size={26} /></div>
+            }}><OptionIcon icon="chicken" size={UI_TOKENS.icon.cardAvatar} /></div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700 }}>
                 مدیریت مرغداری
@@ -188,7 +189,7 @@ export default function MenuDrawer() {
                   background: 'var(--' + sec.tone + '-soft)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 12
-                }}><OptionIcon icon={sec.icon} size={15} /></div>
+                }}><OptionIcon icon={sec.icon} size={UI_TOKENS.icon.inlineHint} /></div>
                 <span style={{
                   fontSize: 'var(--fs-xs)', fontWeight: 700,
                   color: 'var(--' + sec.tone + ')',

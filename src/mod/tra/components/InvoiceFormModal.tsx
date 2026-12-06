@@ -27,6 +27,7 @@ import { UNIT_LABEL } from '../../whs/store';
 import type { F } from '../types-invoice';
 import { UOM_CATEGORIES, resolveItemPriceFactor, type UOMUnit } from '../hooks/useInvoiceForm';
 import { getOtherCostConfig, UNIT_ICON_MAP } from '../../../shr/units/uom';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface InvoiceFormModalProps {
   open: boolean;
@@ -188,7 +189,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', width: '100%' }}>
           {err && (
             <div style={{ marginBottom: 'var(--sp-1)', padding: '10px 12px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, direction: 'rtl' }}>
-              <AppIcon name="alert_critical" size={16} /> <span>{err}</span>
+              <AppIcon name="alert_critical" size={UI_TOKENS.icon.inlineHint} /> <span>{err}</span>
             </div>
           )}
           <BtnRow>
@@ -392,7 +393,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                     title="حذف قلم"
                   >
                     
-                  <AppIcon name="action_delete" size={14} />
+                  <AppIcon name="action_delete" size={UI_TOKENS.icon.inlineHint} />
                   </button>
                 </div>
               </div>

@@ -22,7 +22,7 @@ function resolveBreedCardIcon(breedName: string, standardKey?: string, speciesKe
   const n = (breedName || '').trim();
   const k = (standardKey || '').toLowerCase();
   if (n.includes('مرندی') || k.includes('marandi')) return 'breed_marandi';
-  if (k.includes('chicken-native')) return 'breed_chicken_native';
+  if (k.includes('chicken-native') || n.includes('مرغ بومی') || ((speciesKey === 'chicken' || n.includes(t('chicken'))) && (n.includes(t('breed_native')) || n.includes('محلی')))) return 'breed_chicken_native';
   if (n.includes('تکسن') || k.includes('texan')) return 'breed_pigeon_texan';
   if (n.includes('کینگ') || k.includes('king')) return 'breed_pigeon_king';
   if (n.includes('مونداین') || k.includes('mondain')) return 'breed_pigeon_mondain';

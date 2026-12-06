@@ -32,7 +32,7 @@ export default function AppearanceTab() {
               color: s.theme === v ? 'var(--accent)' : 'var(--muted)',
               fontWeight: 600, fontSize: 'var(--fs-base)'
             }}>
-              <AppIcon name={ic as any} size={24} />
+              <AppIcon name={ic as any} size={UI_TOKENS.icon.sectionHeader} />
               <span>{l}</span>
             </button>
           ))}

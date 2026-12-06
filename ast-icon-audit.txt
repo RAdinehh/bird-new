@@ -1,0 +1,130 @@
+=== آمار کلی فایل‌های تصویری و کلیدها (AST) ===
+تعداد فایل‌ها بر اساس پسوند در public/assets/emojis: {".svg":463,".webp":91}
+جمع فایل‌های ایموجی روی دیسک: 554
+کلیدهای ثبت‌شده در iconManifest.ts: 554
+مجموع کلیدهای یکتا (دیسک + مانیفست): 554
+SVG دارای متن (<text>/<tspan>): 120
+SVG بدون متن (مسیر/شکل): 343
+
+=== نتایج AST برای ذرت / گندم / سبوس و موارد مرتبط ===
+src/cor/events/events.ts:158 | "dlg:feed:consumed" 
+src/cor/outbox/processors.ts:46 | "dlg:feed:consumed" 
+src/cor/outbox/processors.ts:47 | "dlg:feed:consumed" 
+src/main.tsx:29 | "./mod/flk/migrations-feed-trigger" 
+src/main.tsx:72 | "[feed-migration] migration failed" 
+src/main.tsx:75 | "[feed-migration] outer error:" 
+src/mod/alt/resolveAlertIcon.ts:6 | "feed" 
+src/mod/alt/rules.ts:515 | "cornered" 
+src/mod/alt/rules.ts:522 | ":distribution-cornered" 
+src/mod/alt/rules.ts:560 | "feed" 
+src/mod/alt/rules.ts:564 | ":feed-no-consumed" 
+src/mod/alt/store.ts:8 | "feed" 
+src/mod/alt/store.ts:121 | "feed_grain" 
+src/mod/arc/FlockComparisonPanel.tsx:87 | "totalFeedKg" | key=totalFeedKg
+src/mod/brd/BreedsPage.tsx:121 | "نژادهای هر پرنده را ثبت کنید و در صورت نیاز به استانداردهای علمی وزن، خوراک و تولید متصل کنید تا در پایش گله مبنای مقایسه باشند." 
+src/mod/brd/BreedsPage.tsx:165 | "نژادهای هر پرنده را ثبت کنید و در صورت نیاز به استانداردهای علمی وزن، خوراک و تولید متصل کنید تا در پایش گله مبنای مقایسه باشند." 
+src/mod/brd/_display.ts:61 | "wheat" 
+src/mod/ctc/components/ContactFormModal.tsx:100 | "feed" 
+src/mod/ctc/components/ContactFormModal.tsx:100 | "feed" 
+src/mod/ctc/components/ContactTabPanel.tsx:432 | "feed" 
+src/mod/ctc/components/ContactTabPanel.tsx:432 | "feed" 
+src/mod/ctc/store.ts:370 | "feed" 
+src/mod/dlg/api/buildCorrectionEvents.ts:16 | "feedDelivered" 
+src/mod/dlg/api/buildCorrectionEvents.ts:16 | "feedRemaining" 
+src/mod/dlg/api/buildCorrectionEvents.ts:16 | "feedWaste" 
+src/mod/dlg/api/buildData.ts:8 | "../../../shr/calc/formulas/feed" 
+src/mod/dlg/api/extractEvents.ts:39 | "feed" 
+src/mod/dlg/components/AggregateTabPanel.tsx:874 | "feed_grain" 
+src/mod/dlg/components/CorrectionModal.tsx:30 | "feedDelivered" | key=feedDelivered
+src/mod/dlg/components/CorrectionModal.tsx:31 | "feedRemaining" | key=feedRemaining
+src/mod/dlg/components/CorrectionModal.tsx:34 | "خوراکی" | key=eatingEggs
+src/mod/dlg/components/CorrectionModal.tsx:38 | "feedWaste" | key=feedWaste
+src/mod/dlg/components/CorrectionModal.tsx:46 | "feedDelivered" 
+src/mod/dlg/components/CorrectionModal.tsx:46 | "feedRemaining" 
+src/mod/dlg/components/CorrectionModal.tsx:46 | "feedWaste" 
+src/mod/dlg/components/CorrectionModal.tsx:59 | "feedRemaining" 
+src/mod/dlg/components/CorrectionModal.tsx:59 | "feedWaste" 
+src/mod/dlg/components/DlgHistoryModal.tsx:22 | "feed_grain" 
+src/mod/dlg/components/DlgHistoryModal.tsx:39 | "تخم خوراکی (عدد)" 
+src/mod/dlg/components/DlgHistoryModal.tsx:90 | "feed" 
+src/mod/dlg/components/DlgHistoryModal.tsx:375 | "feed" 
+src/mod/dlg/components/DlgHistoryModal.tsx:402 | "feed" 
+src/mod/dlg/components/DlgHistoryModal.tsx:550 | "feed" 
+src/mod/dlg/components/EnvironmentSection.tsx:122 | "cornered" 
+src/mod/dlg/components/FeedSection.tsx:7 | "../../../shr/utils/feedIcons" 
+src/mod/dlg/components/FeedSection.tsx:61 | "feeder_bucket" | icon=feeder_bucket
+src/mod/dlg/components/FeedSection.tsx:62 | "feeder_manual" | icon=feeder_manual
+src/mod/dlg/components/FeedSection.tsx:63 | "feeder_tube" | icon=feeder_tube
+src/mod/dlg/components/FeedSection.tsx:64 | "feeder_sensor" | icon=feeder_sensor
+src/mod/dlg/components/FeedSection.tsx:65 | "feeder_chain" | icon=feeder_chain
+src/mod/dlg/components/FeedSection.tsx:77 | "feed" 
+src/mod/dlg/components/FeedSection.tsx:189 | "feeder" 
+src/mod/dlg/components/FeedSection.tsx:222 | "feed" 
+src/mod/dlg/components/FeedSection.tsx:247 | "feed-src-" 
+src/mod/dlg/components/FeedSection.tsx:264 | "**منطق انتخاب منبع:** شما می‌توانید در یک وعده، هم از **جیره آماده** و هم از **دان تکی** (مثل ذرت یا کنجاله) استفاده کنید. اگر جیره انتخاب کنید، سیستم به‌طور خودکار مواد اولیه آن جیره را بر اساس درصدهایش از انبار کسر می‌کند. اگر دان تکی انتخاب کنید، فقط همان آیتم از انبار کم می‌شود." 
+src/mod/dlg/components/FeedSection.tsx:273 | "feed" | icon=feed
+src/mod/dlg/components/FormModal.tsx:19 | "./FeedSection" 
+src/mod/dlg/components/FormModal.tsx:93 | "feed" 
+src/mod/dlg/components/HealthSection.tsx:39 | "feed" 
+src/mod/dlg/components/HealthSection.tsx:208 | "feed" 
+src/mod/dlg/components/HealthSection.tsx:209 | "feed" 
+src/mod/dlg/components/HealthSection.tsx:329 | "feed" 
+src/mod/dlg/components/HealthSection.tsx:330 | "feed" 
+src/mod/dlg/components/LogCard.tsx:179 | "feed" 
+src/mod/dlg/components/LogCard.tsx:240 | "خوراکی" 
+src/mod/dlg/components/LogCard.tsx:357 | "feedRemaining" 
+src/mod/dlg/components/LogCard.tsx:357 | "feedWaste" 
+src/mod/dlg/hooks/useDlgSave.ts:394 | "dlg:feed:consumed" 
+src/mod/dlg/hooks/useDlgSave.ts:451 | "dlg.feedDelivered" 
+src/mod/dlg/hooks/useDlgSave.ts:452 | "dlg.feedRemaining" 
+src/mod/dlg/types-events.ts:9 | "feed" 
+src/mod/dsh/BenchmarkCard.tsx:74 | "feed" 
+src/mod/dsh/TodayCard.tsx:218 | "feed" 
+src/mod/dsh/TodayCard.tsx:235 | "feed" 
+src/mod/dsh/hooks/useDashboardData.ts:432 | "feed" | icon=feed
+src/mod/egg/ProductionsPage.tsx:197 | "تخم خوراکی از تعداد گله بیشتره" 
+src/mod/egg/ProductionsPage.tsx:291 | "هر روز تعداد تخم‌ها را بین خوراکی، نطفه‌دار و مصرفی تقسیم کنید." 
+src/mod/egg/StatsPage.tsx:188 | "روند تولید روزانه و تفکیک تخم‌های خوراکی، نطفه‌دار و مصرفی را در بازه‌های زمانی مختلف بررسی و مقایسه کنید." 
+src/mod/egg/StatsPage.tsx:248 | "خوراکی" 
+src/mod/egg/StatsPage.tsx:283 | "خوراکی" 
+src/mod/egg/StatsPage.tsx:364 | "خوراکی" 
+src/mod/egg/components/ProductionFormModal.tsx:48 | "تخم خوراکی از تعداد گله بیشتره" 
+src/mod/egg/store.ts:193 | "خوراکی" 
+src/mod/fed/FormulasPage.tsx:207 | "feed" 
+src/mod/fed/FormulasPage.tsx:209 | "ترکیب اقلام خوراکی و نسبت‌های جیره را بسازید و ارزش غذایی نهایی را با نیازهای دوره مقایسه کنید." 
+src/mod/fed/FormulasPage.tsx:251 | "feed" 
+src/mod/fed/FormulasPage.tsx:272 | "feed" 
+src/mod/fed/IngredientsPage.tsx:239 | "feed" 
+src/mod/fed/IngredientsPage.tsx:241 | "ذرت، کنجاله، سبوس و... را اینجا تعریف کنید. درصد پروتئین و انرژی هر ماده برای ساخت جیره لازم است." 
+src/mod/fed/IngredientsPage.tsx:296 | "ذرت، سویا، کنجاله، مکمل‌ها را اضافه کنید." 
+src/mod/fed/IngredientsPage.tsx:314 | "feed" 
+src/mod/fed/RequirementsPage.tsx:273 | "feed" 
+src/mod/fed/RequirementsPage.tsx:368 | "feed" 
+src/mod/fed/components/FormulaFormModal.tsx:78 | "feed" 
+src/mod/fed/components/FormulaFormModal.tsx:119 | "feed" 
+src/mod/fed/components/IngredientFormModal.tsx:46 | "feed" 
+src/mod/fed/components/IngredientFormModal.tsx:76 | "feed" 
+src/mod/fed/standards.ts:35 | "corn" | key=corn
+src/mod/fed/standards.ts:36 | "ذرت" | key=corn
+src/mod/fed/standards.ts:43 | "wheat" | key=wheat
+src/mod/fed/standards.ts:44 | "گندم" | key=wheat
+src/mod/fed/standards.ts:51 | "barley" | key=barley
+src/mod/fed/standards.ts:59 | "wheat_bran" | key=wheat_bran
+src/mod/fed/standards.ts:60 | "سبوس گندم" | key=wheat_bran
+src/mod/fed/standards.ts:69 | "soybean_meal" | key=soybean_meal
+src/mod/fed/standards.ts:167 | "soybean_oil" | key=soybean_oil
+src/mod/fed/store.ts:70 | "feed" 
+src/mod/fed/store.ts:78 | "feed" 
+src/mod/fed/store.ts:182 | "feed" 
+src/mod/fed/store.ts:277 | "corn" 
+src/mod/fed/store.ts:278 | "soybean_meal" 
+src/mod/flk/components/ConsumptionFormModal.tsx:35 | "feed" 
+src/mod/flk/components/ConsumptionFormModal.tsx:35 | "feed" 
+src/mod/flk/components/ConsumptionFormModal.tsx:39 | "auto_feeder" 
+src/mod/flk/components/ConsumptionFormModal.tsx:44 | "feed" 
+src/mod/flk/components/ConsumptionFormModal.tsx:64 | "feed" 
+src/mod/flk/components/ConsumptionFormModal.tsx:69 | "feed" 
+src/mod/flk/components/ConsumptionFormModal.tsx:90 | "feed" | icon=feed
+src/mod/flk/components/ConsumptionFormModal.tsx:90 | "feed_grain" | icon=feed
+src/mod/flk/components/ConsumptionFormModal.tsx:90 | "feed" | icon=feed
+تعداد کل یافته‌های متنی مرتبط با خوراک/غلات: 808

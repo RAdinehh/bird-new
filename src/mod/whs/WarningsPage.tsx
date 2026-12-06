@@ -45,7 +45,7 @@ export default function WarningsPage() {
         tone="info"
       />
         <Empty
-          icon={<OptionIcon icon="equip_healthy" size={30} />}
+          icon={<OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.heroEmpty} />}
           title="همه‌چیز مرتب است"
           desc="هیچ هشداری در انبار وجود ندارد."
         />
@@ -72,7 +72,7 @@ export default function WarningsPage() {
 
       {totalWarnings === 0 ? (
         <Empty
-          icon={<OptionIcon icon="search_empty" size={30} />}
+          icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} />}
           title="نتیجه‌ای پیدا نشد"
           desc="هیچ هشداری با فیلترهای فعلی هم‌خوانی ندارد."
         />

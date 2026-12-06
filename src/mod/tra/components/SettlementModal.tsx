@@ -12,6 +12,7 @@ import { Btn, BtnRow, Modal, Field, ErrorBox } from '../../../shr/components/ui'
 import DatePicker from '../../../shr/components/DatePicker';
 import { computeSettlement } from '../settlement';
 import type { Deal, Settlement } from '../types';
+import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
   open: boolean;
@@ -77,7 +78,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
       }
     >
       <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        <OptionIcon icon="date" size={15} /> بازه‌ی تسویه
+        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> بازه‌ی تسویه
       </div>
 
       <Field label={t('label_date_from')} required>

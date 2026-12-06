@@ -3,6 +3,7 @@ import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
 import React, { useEffect, useState } from 'react';
 import { useSet } from '../../mod/set/store';
+import { UI_TOKENS } from '../ui/uiTokens';
 
 type AccentKey = 'accent' | 'warn' | 'dim' | 'purple' | 'info' | 'green' | 'amber' | 'blue' | 'gray';
 
@@ -226,7 +227,13 @@ export default function ExpandableCard({
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 18, flexShrink: 0, position: 'relative',
           }}>
-            <OptionIcon icon={iconEmoji} size={compact ? 22 : 26} />
+            <OptionIcon
+    icon={iconEmoji}
+    size={compact ? UI_TOKENS.icon.sectionHeader : UI_TOKENS.icon.cardAvatar}
+    frameSize={compact ? 34 : 42}
+    safeMargin={2}
+    hasBadge={index !== undefined && index !== ''}
+  />
             {index !== undefined && index !== '' && (
               <span style={{
                 position: 'absolute', top: -4, left: -4, minWidth: 16, height: 16, padding: '0 4px', borderRadius: 999, whiteSpace: 'nowrap', lineHeight: 1,

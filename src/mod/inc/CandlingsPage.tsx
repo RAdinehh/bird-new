@@ -281,7 +281,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
       />
 
       {candlings.length === 0 ? (
-        <Empty icon={<OptionIcon icon="fertile_egg" size={30} />}
+        <Empty icon={<OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.heroEmpty} />}
           title="کندلینگی ثبت نشده"
           desc="کندلینگ در روزهای دلخواه انجام می‌شود."
           action={<Btn variant="primary" onClick={() => handleOpenNew()}>+ ثبت کندلینگ</Btn>} />
