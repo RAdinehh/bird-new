@@ -343,14 +343,28 @@ export const useWhs = create<State>()(
           newAvg = Math.round(newAvg * 100) / 100;
         }
         const newId = uuid();
+        const newMove: Movement = { ...m, locationId: loc, id: newId, createdAt: now() };
+        const nextMovements = [...get().movements, newMove];
+        const isBackdated = get().movements.some(x => x.itemId === m.itemId && (x.date || '') > (m.date || ''));
+
+        let finalByLoc = newByLoc;
+        let finalStock = newStock;
+        let finalAvg = newAvg;
+        if (isBackdated) {
+          const recalc = recalcStockByLocation(item, nextMovements);
+          finalByLoc = recalc.byLoc;
+          finalStock = recalc.total;
+          finalAvg = recalcAvgPrice({ ...item, currentStock: finalStock }, nextMovements).avg;
+        }
+
         set({
-          movements: [...get().movements, { ...m, locationId: loc, id: newId, createdAt: now() }],
+          movements: nextMovements,
           items: get().items.map(x => x.id === m.itemId ? {
             ...x,
-            stockByLocation: newByLoc,
-            currentStock: newStock,
+            stockByLocation: finalByLoc,
+            currentStock: finalStock,
             lastPrice: m.unitPrice > 0 ? m.unitPrice : x.lastPrice,
-            avgPrice: newAvg,
+            avgPrice: finalAvg,
             updatedAt: now()
           } : x)
         });
@@ -359,14 +373,14 @@ export const useWhs = create<State>()(
             itemId: m.itemId,
             prevPrice: item.lastPrice || 0,
             nextPrice: m.unitPrice,
-            avgPrice: newAvg,
+            avgPrice: finalAvg,
             source: 'whs',
           }, { source: 'whs' });
         }
-        if (stockWarning({ ...item, currentStock: newStock }) === 'critical') {
+        if (stockWarning({ ...item, currentStock: finalStock }) === 'critical') {
           bus.emit('whs:stock:critical', {
             itemId: m.itemId,
-            currentStock: newStock,
+            currentStock: finalStock,
             minStock: item.minStock,
             source: 'whs',
           }, { source: 'whs' });
