@@ -13,9 +13,8 @@ import { toFa } from '../../../shr/utils/fa';
 import { FieldHint } from '../../../shr/intelligence';
 import { getWhsItemIcon } from '../helpers';
 import { CATEGORY_DEFAULTS, UNIT_LABEL, CATEGORY_ICON, CATEGORY_LABEL, type ItemUnit, type ItemCategory } from '../store';
-import { ToggleChip } from '../../../shr/components/itemFormHelpers';
-import { VET_METHOD_OPTIONS } from '../../../shr/constants/vetMethods';
 import HerbalForm from '../../../shr/components/HerbalForm';
+import { MedicineUsageFields, FeedNutritionFields, EquipmentInfoFields } from '../../../shr/components/ItemCategoryFields';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 export interface ItemsFormModalProps {
@@ -270,56 +269,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               </Grid2>
             )}
             {isMedicine && (
-              <>
-                <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> اطلاعات مصرف</span></SectionTitle>
-                <Field label="نوع مصرف">
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {VET_METHOD_OPTIONS.map(o => (
-                      <ToggleChip
-                        key={o.value}
-                        label={o.label}
-                        active={(form.usageTypes || []).includes(o.value)}
-                        onClick={() => {
-                          const arr: string[] = form.usageTypes || [];
-                          const next = arr.includes(o.value) ? arr.filter((v: string) => v !== o.value) : [...arr, o.value];
-                          setForm({ ...form, usageTypes: next });
-                        }}
-                      />
-                    ))}
-                  </div>
-                </Field>
-
-                {(form.usageTypes || []).some((t: string) => t === 'oral' || t === 'injection') && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                    <Field label="دوز هر پرنده" hint="ml" error={showError?.('dosePerBird')} onTouch={() => markTouched?.('dosePerBird')}>
-                      <NumField placeholder="۰.۵" value={form.dosePerBird} onChange={e => setForm({ ...form, dosePerBird: e.target.value })} unit="ml" min={0} />
-                    </Field>
-                    {!showError?.('dosePerBird') && <FieldHint fieldPath="whs.dosePerBird" value={form.dosePerBird} />}
-                  </div>
-                )}
-
-                {(form.usageTypes || []).includes('water') && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                    <Field label="دوز در لیتر آب" hint="ml/L" error={showError?.('dosePerLiter')} onTouch={() => markTouched?.('dosePerLiter')}>
-                      <NumField placeholder="۰.۵" value={form.dosePerLiter || ''} onChange={e => setForm({ ...form, dosePerLiter: e.target.value })} unit="ml/L" min={0} />
-                    </Field>
-                    {!showError?.('dosePerLiter') && <FieldHint fieldPath="whs.dosePerLiter" value={form.dosePerLiter || ''} />}
-                  </div>
-                )}
-
-                {(form.usageTypes || []).includes('feed') && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                    <Field label="دوز در کیلو دان" hint="ml/kg" error={showError?.('dosePerKgFeed')} onTouch={() => markTouched?.('dosePerKgFeed')}>
-                      <NumField placeholder="۰.۵" value={form.dosePerKgFeed} onChange={e => setForm({ ...form, dosePerKgFeed: e.target.value })} unit="ml/kg" min={0} />
-                    </Field>
-                  </div>
-                )}
-
-                <Field label="تاریخ تولید" hint={t('label_optional')}>
-                  <DatePicker value={form.productionDate} onChange={v => setForm({ ...form, productionDate: v })} />
-                </Field>
-              </>
-            )}
+            <MedicineUsageFields form={form} update={(patch) => setForm({ ...form, ...patch })} showError={showError} markTouched={markTouched} />
+          )}
           </>
         )}
 
@@ -331,123 +282,11 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
       )}
 
       {form.category === 'feed' && (
-          <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> ترکیبات تغذیه‌ای</span></SectionTitle>
-            <Grid2>
-              <Field label="نوع دان">
-                <SmartSelect
-                  value={form.feedType || ''}
-                  placeholder={t('label_select_placeholder')}
-                  modalTitle="نوع دان"
-                  options={[
-                    { value: 'starter', label: 'آغازین (Starter)', icon: 'chick' },
-                    { value: 'grower', label: 'میانی (Grower)', icon: 'fed_stage_grower' },
-                    { value: 'finisher', label: 'پایانی (Finisher)', icon: 'adult_bird' },
-                  ]}
-                  onChange={v => setForm({ ...form, feedType: v })}
-                />
-              </Field>
-              <Field label="برند">
-                <Input value={form.brand || ''} onChange={e => setForm({ ...form, brand: e.target.value })} placeholder="برند" />
-              </Field>
-            </Grid2>
-            <Grid2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="درصد پروتئین">
-                <NumField value={form.protein || ''} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} max={100} />
-              </Field>
-                <FieldHint fieldPath="feed.protein" value={form.protein} />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="انرژی (Kcal)">
-                <NumField value={form.energy || ''} onChange={e => setForm({ ...form, energy: e.target.value })} unit="Kcal" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.energy" value={form.energy} />
-              </div>
-            </Grid2>
-            <Grid2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="چربی">
-                <NumField value={form.fat || ''} onChange={e => setForm({ ...form, fat: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.fat" value={form.fat} />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label="فیبر">
-                <NumField value={form.fiber || ''} onChange={e => setForm({ ...form, fiber: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.fiber" value={form.fiber} />
-              </div>
-            </Grid2>
-            <Grid2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label={t('calcium')}>
-                <NumField value={form.calcium || ''} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.calcium" value={form.calcium} />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label={t('nutrient_phosphorus')}>
-                <NumField value={form.phosphorus || ''} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.phosphorus" value={form.phosphorus} />
-              </div>
-            </Grid2>
-            <Grid2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label={t('nutrient_methionine')}>
-                <NumField value={form.methionine || ''} onChange={e => setForm({ ...form, methionine: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.methionine" value={form.methionine} />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-                <Field label={t('nutrient_lysine')}>
-                <NumField value={form.lysine || ''} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} />
-              </Field>
-                <FieldHint fieldPath="feed.lysine" value={form.lysine} />
-              </div>
-            </Grid2>
-          </>
+          <FeedNutritionFields form={form} update={(patch) => setForm({ ...form, ...patch })} />
         )}
 
         {form.category === 'equipment' && (
-          <>
-            <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> اطلاعات تجهیزات</span></SectionTitle>
-            <Grid2>
-              <Field label={t('flock_purchase_date')}>
-                <DatePicker value={form.purchaseDate} onChange={v => setForm({ ...form, purchaseDate: v })} />
-              </Field>
-              <Field label="گارانتی تا" hint={t('label_optional')}>
-                <DatePicker value={form.warrantyUntil} onChange={v => setForm({ ...form, warrantyUntil: v })} />
-              </Field>
-            </Grid2>
-            <Grid2>
-              <Field label="سالن استقرار" hint={t('label_optional')}>
-                <SmartSelect
-                  value={form.hallId}
-                  placeholder="— بدون سالن —"
-                  modalTitle="انتخاب سالن استقرار"
-                  options={halls.map((h) => ({ value: String(h.id), label: String(h.name), icon: 'hall' }))}
-                  onChange={(val: string) => setForm({ ...form, hallId: val })}
-                />
-              </Field>
-              <Field label={t('label_status')}>
-                <SmartSelect
-                  value={form.equipmentStatus}
-                  modalTitle="وضعیت تجهیز"
-                  options={[
-                    { value: 'active', label: t('status_active'), icon: 'equip_healthy' },
-                    { value: 'repair', label: 'در تعمیر', icon: 'equip_repairing' },
-                    { value: 'scrapped', label: 'اسقاط', icon: 'equip_broken' },
-                  ]}
-                  onChange={v => setForm({ ...form, equipmentStatus: v })}
-                />
-              </Field>
-            </Grid2>
-            <Field label="قیمت خرید (کل)">
-              <MoneyField placeholder="۰" value={form.purchasePrice} onChange={e => setForm({ ...form, purchasePrice: e.target.value })} />
-            </Field>
-          </>
+          <EquipmentInfoFields form={form} update={(patch) => setForm({ ...form, ...patch })} halls={halls} />
         )}
 
         <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
