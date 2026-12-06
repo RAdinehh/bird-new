@@ -5,7 +5,7 @@
  */
 import { getGlobalFormat } from '../../units/useFormat';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
 import { toFa } from '../../utils/fa';
 
@@ -13,6 +13,7 @@ export interface Tab<T extends string = string> {
   id: T;
   label: string;
   count?: number;
+  badgeTone?: 'default' | 'danger';
 }
 
 interface Props<T extends string> {
@@ -122,4 +123,22 @@ export function Tabs<T extends string = string>({
       </div>
     </>
   );
+}
+
+/** هوک مشترک برای چشمک‌زدن تب شرطی (مثل آرشیو) به تعداد مشخص هنگام افزایش شمارنده */
+export function useTabCountPulse(count: number, cycles = 5): boolean {
+  const prevRef = useRef(count);
+  const [pulsing, setPulsing] = useState(false);
+
+  useEffect(() => {
+    if (count > prevRef.current) {
+      setPulsing(true);
+      const timer = window.setTimeout(() => setPulsing(false), cycles * 1000);
+      prevRef.current = count;
+      return () => window.clearTimeout(timer);
+    }
+    prevRef.current = count;
+  }, [count, cycles]);
+
+  return pulsing;
 }

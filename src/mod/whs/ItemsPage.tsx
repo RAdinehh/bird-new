@@ -8,6 +8,7 @@ import { VET_METHOD_LABEL } from '../../shr/constants/vetMethods';
 import { recordHistory } from '../../shr/intelligence';
 import ItemCard from './components/ItemCard';
 import WarehouseKpiBar from './components/WarehouseKpiBar';
+import StocktakeModal from './components/StocktakeModal';
 import ItemsFormModal from './components/ItemsFormModal';
 import { useFab } from '../../shr/hooks/useFab';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
@@ -107,7 +108,7 @@ const empty = (): F => ({
 
 const EQUIP_STATUS: Record<string, string> = { active: t('status_active'), repair: 'در تعمیر', scrapped: 'اسقاط' };
 
-export default function ItemsPage({ active = true }: { active?: boolean } = {}) {
+export default function ItemsPage({ active = true, archiveOnly = false }: { active?: boolean; archiveOnly?: boolean } = {}) {
   const fmt = useFormat();
   useFocusParam();
   const navigate = useNavigate();
@@ -117,11 +118,11 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
   const suppliers = contacts.filter(c => c.roles.includes('supplier'));
 
   const [open, setOpen] = useState(false);
+  const [stocktakeOpen, setStocktakeOpen] = useState(false);
   const [form, setForm] = useState<F>(empty());
   const [err, setErr] = useState('');
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [showArchived, setShowArchived] = useState(false);
 
   // ─── تعریف مشترک فیلترها و مرتب‌سازی ───
   // ─── فیلتر / جستجو / مرتب‌سازی (از config مرکزی) ───
@@ -433,7 +434,15 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           description="موجودی و قیمت از اینجا مدیریت می‌شود. برای ثبت خرید از فروشنده به بخش «معاملات → خرید» بروید. برای ضایعات یا اصلاح دستی به «انبار → ورود/خروج» بروید."
           tone="info"
         />
-        <WarehouseKpiBar items={items} movements={movements} />
+        {!archiveOnly ? <WarehouseKpiBar items={items} movements={movements} /> : null}
+        {!archiveOnly && items.length > 0 ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, overflowX: 'auto', scrollbarWidth: 'none' }}>
+            <Btn size="sm" variant="ghost" onClick={() => setStocktakeOpen(true)}>
+              انبارگردانی سریع
+            </Btn>
+          </div>
+        ) : null}
+        <StocktakeModal open={stocktakeOpen} onClose={() => setStocktakeOpen(false)} />
         <FilterBar
           filterDefs={config.filterDefs}
           sortDefs={config.sortDefs}
@@ -464,26 +473,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-      <button
-        type="button"
-        onClick={() => setShowArchived(s => !s)}
-        style={{
-          padding: '6px 12px',
-          background: showArchived ? 'var(--accent-soft)' : 'var(--input-bg)',
-          border: `1px solid ${showArchived ? 'var(--accent)' : 'var(--border)'}`,
-          borderRadius: 'var(--r-sm)',
-          color: showArchived ? 'var(--accent)' : 'var(--muted)',
-          fontFamily: 'inherit',
-          fontSize: 'var(--fs-xs)',
-          fontWeight: 600,
-          cursor: 'pointer',
-        }}
-      >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={UI_TOKENS.icon.inlineHint} moduleId="whs" /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
-      </button>
-    </div>
-    {list.filter(it => showArchived || !it.archived).length === 0 ? (
+    {list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived).length === 0 ? (
         items.length === 0 ? (
           <Empty
             icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
@@ -500,7 +490,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
         )
       ) : (
         <>
-          {list.filter(it => showArchived || !it.archived).map((it, i) => {
+          {list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived).map((it, i) => {
             const sup = contacts.find(c => c.id === it.supplierId);
             const hall = it.hallId ? halls.find(h => h.id === it.hallId) : null;
             const myMovements = movements.filter(m => m.itemId === it.id);
