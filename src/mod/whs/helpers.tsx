@@ -17,12 +17,13 @@ export { SectionTitle } from '../../shr/components/ui';
 
 export { chipStyle as chip } from '../../shr/utils/chipStyle';
 
-export function WarningGroup({ title, icon, color, items, renderLine }: {
+export function WarningGroup({ title, icon, color, items, renderLine, renderAction }: {
   title: string;
   icon: string;
   color: 'red' | 'amber';
   items: Item[];
   renderLine: (it: Item) => string;
+  renderAction?: (it: Item) => ReactNode;
 }) {
   const tone: 'red' | 'amber' = color;
 

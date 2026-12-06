@@ -1,24 +1,35 @@
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { t } from '../../shr/domain/dictionary';
 import { useFilterSort, FilterBar, getWhsWarningsConfig } from '../../shr/filter';
 import { useWhs, UNIT_LABEL, stockWarning, expiryWarning, daysToExpiry, type Item } from './store';
-import { Empty, PageContainer } from '../../shr/components/ui';
+import { Btn, Empty, PageContainer } from '../../shr/components/ui';
 import { StatBox, Dot } from '../../shr/components/ExpandableCard';
 import { toFa } from '../../shr/utils/fa';
 import { WarningGroup } from './helpers';
+import { calcReorderSuggestion, getEffectiveExpiry } from './analytics';
 import HelpBanner from '../../shr/components/HelpBanner';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function WarningsPage() {
   const fmt = useFormat();
-  const { items } = useWhs();
+  const navigate = useNavigate();
+  const { items, movements } = useWhs();
+  const activeItems = useMemo(() => items.filter((i) => !i.archived), [items]);
+
+  const handleQuickPurchase = (it: Item) => {
+    const sug = calcReorderSuggestion(it, movements);
+    const qty = sug.suggestedQty > 0 ? sug.suggestedQty : Math.max(1, Math.ceil((it.minStock || 1) - (it.currentStock || 0)));
+    navigate(`/tra?tab=purchases&quickBuyItemId=${encodeURIComponent(it.id)}&quickBuyQty=${qty}&_t=${Date.now()}`);
+  };
 
   // ─── فیلتر/مرتب (از config مرکزی) ───
   const config = useMemo(() => getWhsWarningsConfig(), []);
   const { filtered, filters, setFilter, clearFilter, sort, setSort, toggleSort,
           resetAll, hasActiveFilters, total, count } = useFilterSort<Item>({
-    items,
+    items: activeItems,
     filters: config.filterDefs,
     sorts: config.sortDefs,
     persistKey: config.persistKey,
@@ -32,7 +43,7 @@ export default function WarningsPage() {
   const expired = useMemo(() => filtered.filter(i => expiryWarning(i) === 'expired'), [filtered]);
 
   const totalWarnings = lowStock.length + criticalStock.length + expiringSoon.length + expired.length;
-  const noRawWarnings = items.filter(i => stockWarning(i) !== 'ok' || expiryWarning(i) !== 'ok').length === 0;
+  const noRawWarnings = activeItems.filter(i => stockWarning(i) !== 'ok' || expiryWarning(i) !== 'ok').length === 0;
 
   if (noRawWarnings) {
     return (
@@ -101,6 +112,11 @@ export default function WarningsPage() {
       {expired.length > 0 ? (
         <WarningGroup
           title="منقضی‌شده"
+          renderAction={(it) => (
+            <Btn size="sm" variant="ghost" onClick={() => handleQuickPurchase(it)}>
+              + {t('purchase')}
+            </Btn>
+          )}
           icon="expired"
           color="red"
           items={expired}
@@ -111,10 +127,19 @@ export default function WarningsPage() {
       {criticalStock.length > 0 ? (
         <WarningGroup
           title="موجودی تمام‌شده"
+          renderAction={(it) => (
+            <Btn size="sm" variant="ghost" onClick={() => handleQuickPurchase(it)}>
+              + {t('purchase')}
+            </Btn>
+          )}
           icon="stock_empty"
           color="red"
           items={criticalStock}
-          renderLine={(it) => `موجودی صفر — حداقل ${fmt.num(it.minStock)} ${UNIT_LABEL[it.unit]}`}
+          renderLine={(it) => {
+            const sug = calcReorderSuggestion(it, movements);
+            const extra = sug.suggestedQty > 0 ? ` • پیشنهاد سفارش: ${fmt.num(sug.suggestedQty)} ${UNIT_LABEL[it.unit]}` : '';
+            return `موجودی صفر — حداقل ${fmt.num(it.minStock)} ${UNIT_LABEL[it.unit]}${extra}`;
+          }}
         />
       ) : null}
 
@@ -124,17 +149,31 @@ export default function WarningsPage() {
           icon="expiring_soon"
           color="amber"
           items={expiringSoon}
-          renderLine={(it) => `${fmt.day(daysToExpiry(it.expireDate) || 0)} روز تا انقضا`}
+          renderLine={(it) => {
+            const eff = getEffectiveExpiry(it, movements);
+            const d = eff.daysLeft ?? daysToExpiry(it.expireDate) ?? 0;
+            const batchHint = eff.source === 'batch' && eff.nearestDate ? ` (بچ ${fmt.date(eff.nearestDate)})` : '';
+            return `${fmt.day(d)} روز تا انقضا${batchHint}`;
+          }}
         />
       ) : null}
 
       {lowStock.length > 0 ? (
         <WarningGroup
           title="موجودی کم"
+          renderAction={(it) => (
+            <Btn size="sm" variant="ghost" onClick={() => handleQuickPurchase(it)}>
+              + {t('purchase')}
+            </Btn>
+          )}
           icon="stock_low"
           color="amber"
           items={lowStock}
-          renderLine={(it) => `${fmt.num(it.currentStock)} ${UNIT_LABEL[it.unit]} — حداقل ${fmt.num(it.minStock)}`}
+          renderLine={(it) => {
+            const sug = calcReorderSuggestion(it, movements);
+            const extra = sug.suggestedQty > 0 ? ` • پیشنهاد سفارش: ${fmt.num(sug.suggestedQty)} ${UNIT_LABEL[it.unit]}` : '';
+            return `${fmt.num(it.currentStock)} ${UNIT_LABEL[it.unit]} — حداقل ${fmt.num(it.minStock)}${extra}`;
+          }}
         />
       ) : null}
       </>

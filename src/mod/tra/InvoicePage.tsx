@@ -105,6 +105,49 @@ export default function InvoicePage({ kind, active = true }: { kind: 'purchase' 
   // روش dedupe: nonce `_t` در URL + sessionStorage
   //   - هر بار EntityLink یک `_t` جدید می‌دهد → click موفق
   //   - refresh همان `_t` را می‌آورد → sessionStorage می‌گوید «قبلاً پردازش شده» → باز نمی‌شود
+
+  // 🆕 باز کردن فرم خرید سریع از هشدارهای انبار (whs -> tra)
+  const processedQuickBuyRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!active || !isPurchase) return;
+    const itemId = searchParams.get('quickBuyItemId');
+    if (!itemId) {
+      processedQuickBuyRef.current = null;
+      return;
+    }
+    const nonce = searchParams.get('_t') || '';
+    const key = `${itemId}:${nonce}`;
+    if (processedQuickBuyRef.current === key) return;
+    const it = whsItems.find((x: any) => x.id === itemId);
+    if (!it) return;
+    processedQuickBuyRef.current = key;
+
+    const rawQty = Number(searchParams.get('quickBuyQty') || 1);
+    const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+    const cat = it.category || 'feed';
+    openNew({
+      partyId: it.supplierId || '',
+      category: cat,
+      items: [
+        {
+          category: cat,
+          description: it.name,
+          quantity: qty,
+          unit: it.unit || 'kg',
+          unitPrice: Number((it as any).unitPrice || (it as any).price || 0),
+          stockItemId: it.id,
+          addToWarehouse: true,
+        } as any,
+      ],
+    });
+
+    const next = new URLSearchParams(searchParams);
+    next.delete('quickBuyItemId');
+    next.delete('quickBuyQty');
+    next.delete('_t');
+    setSearchParams(next, { replace: true });
+  }, [active, isPurchase, searchParams, setSearchParams, whsItems, openNew]);
+
   const processedEditRef = useRef<string | null>(null);
   useEffect(() => {
     if (!active) return;
@@ -521,7 +564,7 @@ return (
           icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={UI_TOKENS.icon.heroEmpty} moduleId="tra" />}
           title={isPurchase ? 'خریدی ثبت نشده' : 'فروشی ثبت نشده'}
           desc={isPurchase ? 'اولین خرید خود را ثبت کنید.' : 'اولین فروش خود را ثبت کنید.'}
-          action={<Btn variant="primary" onClick={openNew}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}
+          action={<Btn variant="primary" onClick={() => openNew()}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}
         />
       ) : groupedList ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
