@@ -51,7 +51,7 @@ describe.skip('addItem — پایه', () => {
 describe('addItem — Zod rejection', () => {
   const cases: Array<[string, any]> = [
     ['دسته نامعتبر', { category: 'unknown' }],
-    ['واحد نامعتبر', { unit: 'ton' }],
+    ['واحد نامعتبر', { unit: 'invalid_unit' }],
     ['نام کوتاه', { name: 'a' }],
     ['نام خیلی بلند', { name: 'x'.repeat(81) }],
     ['minStock منفی', { minStock: -1 }],

@@ -11,7 +11,7 @@ import { getBaseUnit } from '../../shr/units/uom';
 export type ItemCategory = 'feed' | 'medicine' | 'vaccine' | 'herbal' | 'equipment' | 'consumable' | 'egg' | 'manure' | 'broken';
 export type ItemUnit = 'kg' | 'g' | 'L' | 'l' | 'ml' | 'pcs' | 'vial' | 'pack' | 'ton' | 'bag' | 'dose';
 export type MovementType = 'in' | 'out' | 'adjust';
-export type MovementReason = 'purchase' | 'consumption' | 'sale' | 'gift' | 'loss' | 'adjustment' | 'return';
+export type MovementReason = 'purchase' | 'consumption' | 'sale' | 'gift' | 'loss' | 'adjustment' | 'return' | 'production';
 
 export interface Item {
   id: string;
@@ -94,6 +94,10 @@ export interface Movement {
   formulaId?: string;
   /** 🆕 ردیابی جیره: کدوم نسخهٔ جیره */
   formulaVersion?: number;
+  /** شناسه کاربر/عامل ثبت‌کننده (آمادگی چندکاربری) */
+  createdBy?: string;
+  /** شناسه گروه انتقال بین انبارها (آمادگی چندانباری) */
+  transferGroupId?: string;
 }
 
 interface State {
@@ -110,6 +114,8 @@ interface State {
   getItemMovements: (id: string) => Movement[];
   addMovement: (m: Omit<Movement, 'id' | 'createdAt'>) => string;
   deleteMovement: (id: string) => void;
+  /** انبارگردانی: تنظیم موجودی روی مقدار شمارش‌شده */
+  adjustStockTo: (itemId: string, actualQty: number, opts?: { date?: string; locationId?: string; notes?: string; createdBy?: string }) => string;
   archiveMovements: (movementIds: string[]) => Promise<number>;
   restoreMovements: (movementIds: string[]) => Promise<number>;
 
@@ -131,19 +137,29 @@ export function getAvgPrice(item: Item): number {
  * recalcAvgPrice — بازمحاسبه میانگین موزون از تاریخچه
  * startAvg: میانگین شروع (fallback: lastPrice)
  */
+/** مرتب‌سازی زمانی استاندارد حرکات: اول تاریخ سند، سپس زمان ثبت */
+export function sortMovementsChrono(movements: Movement[]): Movement[] {
+  return [...movements].sort((a, b) =>
+    (a.date || '').localeCompare(b.date || '') ||
+    (a.createdAt || '').localeCompare(b.createdAt || '')
+  );
+}
+
 export function recalcAvgPrice(
   item: Item,
   movements: Movement[]
 ): { avg: number; stock: number } {
   let stock = item.initialStock ?? 0;
-  let avg = item.lastPrice || 0;
-  const sorted = movements
-    .filter(m => m.itemId === item.id)
-    .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+  let avg = (item.initialPrice && item.initialPrice > 0) ? item.initialPrice : (item.lastPrice || 0);
+  const sorted = sortMovementsChrono(movements.filter(m => m.itemId === item.id));
   for (const m of sorted) {
     if (m.type === 'in') {
-      if (m.unitPrice > 0 && stock + m.quantity > 0) {
-        avg = (stock * avg + m.quantity * m.unitPrice) / (stock + m.quantity);
+      if (m.unitPrice > 0) {
+        if (stock > 0 && stock + m.quantity > 0) {
+          avg = (stock * avg + m.quantity * m.unitPrice) / (stock + m.quantity);
+        } else {
+          avg = m.unitPrice;
+        }
       }
       stock += m.quantity;
     } else if (m.type === 'out') {
@@ -184,15 +200,28 @@ export function recalcStock(
   const itemMovements = movements.filter(m => m.itemId === item.id);
   let totalIn = 0, totalOut = 0, totalAdjust = 0;
 
-  // برای محاسبه دقیق adjust، ترتیب زمانی مهمه
-  const sorted = [...itemMovements].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
-  let running = item.initialStock ?? 0;
+  // برای محاسبه دقیق adjust و تفکیک موقعیت، ترتیب زمانی مهمه
+  const sorted = sortMovementsChrono(itemMovements);
+  const byLoc: Record<string, number> = {
+    ...(item.initialStockByLocation ?? { stock: item.initialStock ?? 0 })
+  };
+  let running = Object.values(byLoc).reduce((a, b) => a + b, 0);
   for (const m of sorted) {
-    if (m.type === 'in') { running += m.quantity; totalIn += m.quantity; }
-    else if (m.type === 'out') { running -= m.quantity; totalOut += m.quantity; }
-    else { // adjust: تنظیم روی مقدار جدید
-      totalAdjust += (m.quantity - running);
-      running = m.quantity;
+    const loc = m.locationId || 'stock';
+    const curLoc = byLoc[loc] ?? 0;
+    if (m.type === 'in') {
+      byLoc[loc] = curLoc + m.quantity;
+      running += m.quantity;
+      totalIn += m.quantity;
+    } else if (m.type === 'out') {
+      byLoc[loc] = curLoc - m.quantity;
+      running -= m.quantity;
+      totalOut += m.quantity;
+    } else { // adjust: تنظیم موجودی همان موقعیت روی مقدار جدید
+      const delta = m.quantity - curLoc;
+      byLoc[loc] = m.quantity;
+      totalAdjust += delta;
+      running += delta;
     }
   }
   const expected = Math.round(running * 1000) / 1000;
@@ -208,9 +237,7 @@ export function recalcStockByLocation(
   item: Item,
   movements: Movement[]
 ): { byLoc: Record<string, number>; total: number } {
-  const sorted = movements
-    .filter(m => m.itemId === item.id)
-    .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+  const sorted = sortMovementsChrono(movements.filter(m => m.itemId === item.id));
   const byLoc: Record<string, number> = {
     ...(item.initialStockByLocation ?? { stock: item.initialStock ?? 0 })
   };
@@ -264,7 +291,7 @@ export const useWhs = create<State>()(
           ...i,
           id,
           initialStock: i.currentStock ?? 0,
-          initialPrice: i.initialPrice ?? 0,
+          initialPrice: i.initialPrice ?? i.lastPrice ?? 0,
           avgPrice: i.avgPrice ?? i.lastPrice ?? 0,
           stockByLocation: i.stockByLocation ?? { stock: i.currentStock ?? 0 },
           initialStockByLocation: i.initialStockByLocation ?? { stock: i.currentStock ?? 0 },
@@ -307,7 +334,7 @@ export const useWhs = create<State>()(
         if (m.type === 'in' && m.unitPrice > 0) {
           const stockBefore = item.currentStock;
           const stockAfter = stockBefore + m.quantity;
-          if (stockAfter > 0) {
+          if (stockBefore > 0 && stockAfter > 0) {
             newAvg = (stockBefore * newAvg + m.quantity * m.unitPrice) / stockAfter;
           } else {
             newAvg = m.unitPrice;
@@ -327,6 +354,23 @@ export const useWhs = create<State>()(
           } : x)
         });
         return newId;
+      },
+
+      adjustStockTo: (itemId, actualQty, opts) => {
+        const today = opts?.date || new Date().toISOString().slice(0, 10);
+        return get().addMovement({
+          itemId,
+          type: 'adjust',
+          quantity: actualQty,
+          unitPrice: 0,
+          reason: 'adjustment',
+          date: today,
+          partyId: '',
+          notes: opts?.notes || 'انبارگردانی و اصلاح موجودی',
+          locationId: opts?.locationId || 'stock',
+          sourceModule: 'manual',
+          createdBy: opts?.createdBy,
+        });
       },
 
       deleteMovement: (id) => {
@@ -529,6 +573,7 @@ export const MOVEMENT_REASON: Record<MovementReason, string> = {
   gift: 'هدیه',
   loss: 'ضایعات',
   adjustment: 'اصلاح',
+  production: 'تولید',
   return:'↩ برگشت'};
 
 export const STORAGE_LABEL: Record<string, string> = {

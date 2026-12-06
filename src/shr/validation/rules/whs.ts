@@ -51,7 +51,7 @@ export function createMovementSchema(_ctx: ValidationContext = {}) {
     type: oneOf('نوع گردش', ['in', 'out', 'adjust'] as const),
     quantity: floatNonNeg(t('label_amount'), 1_000_000_000),
     unitPrice: floatNonNeg(t('label_unit_price'), 1_000_000_000_000),
-    reason: oneOf('دلیل', ['purchase', 'consumption', 'sale', 'gift', 'loss', 'adjustment', 'return'] as const),
+    reason: oneOf('دلیل', ['purchase', 'consumption', 'sale', 'gift', 'loss', 'adjustment', 'production', 'return'] as const),
     date: persianDate(t('label_date')),
     partyId: optionalId(),
     notes: optionalStr(500),
