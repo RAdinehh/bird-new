@@ -152,6 +152,21 @@ export interface WhsMovementCreated {
   movement: any;
 }
 
+export interface WhsStockCritical {
+  itemId: string;
+  currentStock: number;
+  minStock: number;
+  source: string;
+}
+
+export interface WhsPriceChanged {
+  itemId: string;
+  prevPrice: number;
+  nextPrice: number;
+  avgPrice: number;
+  source: string;
+}
+
 // ─── نقشه‌ی eventها (Type-safe) ───
 export interface AppEvents {
   'dlg:deaths:recorded': DlgDeathsRecorded;
@@ -177,6 +192,8 @@ export interface AppEvents {
   'inc:hatch:deleted': IncHatchDeleted;
 
   'whs:movement:created': WhsMovementCreated;
+  'whs:stock:critical': WhsStockCritical;
+  'whs:price:changed': WhsPriceChanged;
 }
 
 export type AppEventName = keyof AppEvents;

@@ -118,3 +118,5 @@ export default function Whs() {
 }
 
 export { WHS_DOMAIN_ICONS } from './iconCatalog';
+
+export { calcDaysOfSupply, calcReorderSuggestion, getEffectiveExpiry, calcDeadStockRisk, getWarehouseKpi } from './analytics';

@@ -7,6 +7,7 @@ import { v4 as uuid } from 'uuid';
 import { validate } from '../../shr/validation/helpers';
 import { createItemSchema, createMovementSchema } from '../../shr/validation/rules/whs';
 import { getBaseUnit } from '../../shr/units/uom';
+import { bus } from '../../cor/events';
 
 export type ItemCategory = 'feed' | 'medicine' | 'vaccine' | 'herbal' | 'equipment' | 'consumable' | 'egg' | 'manure' | 'broken';
 export type ItemUnit = 'kg' | 'g' | 'L' | 'l' | 'ml' | 'pcs' | 'vial' | 'pack' | 'ton' | 'bag' | 'dose';
@@ -353,6 +354,23 @@ export const useWhs = create<State>()(
             updatedAt: now()
           } : x)
         });
+        if (m.type === 'in' && m.unitPrice > 0 && m.unitPrice !== item.lastPrice) {
+          bus.emit('whs:price:changed', {
+            itemId: m.itemId,
+            prevPrice: item.lastPrice || 0,
+            nextPrice: m.unitPrice,
+            avgPrice: newAvg,
+            source: 'whs',
+          }, { source: 'whs' });
+        }
+        if (stockWarning({ ...item, currentStock: newStock }) === 'critical') {
+          bus.emit('whs:stock:critical', {
+            itemId: m.itemId,
+            currentStock: newStock,
+            minStock: item.minStock,
+            source: 'whs',
+          }, { source: 'whs' });
+        }
         return newId;
       },
 
@@ -615,3 +633,4 @@ export function expiryWarning(item: Item): 'ok' | 'soon' | 'expired' {
 export function totalInventoryValue(items: Item[]): number {
   return items.reduce((a, x) => a + (x.currentStock * getAvgPrice(x)), 0);
 }
+

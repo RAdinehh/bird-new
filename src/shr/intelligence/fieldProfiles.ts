@@ -256,6 +256,7 @@ export const FIELD_PROFILES: Record<string, FieldProfile> = {
   'whs.qty_pcs': P('whs.qty_pcs', 'count', 1, 50_000),
   'whs.qty_g': P('whs.qty_g', 'weight', 1, 100_000),
   'whs.qty_kg': P('whs.qty_kg', 'weight', 0.5, 1_000),
+  'whs.unitPrice': P('whs.unitPrice', 'price', 1_000, 20_000_000_000, { structuralBreakAware: true }),
   'whs.qty_ampoule': P('whs.qty_ampoule', 'count', 1, 2_000),
   'whs.qty_m': P('whs.qty_m', 'count', 0.1, 10_000),
 
