@@ -811,7 +811,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
       {buckets.length === 0 && (
         <Empty
           icon={
-            <OptionIcon icon="stats" size={UI_TOKENS.icon.kpiCard} />
+            <OptionIcon icon="stats" size={UI_TOKENS.icon.kpiCard} moduleId="dlg" />
           }
           title="داده‌ای برای جمع‌بندی نیست"
           desc="پس از ثبت اولین لاگ روزانه، خلاصه هفتگی یا ماهانه اینجا نمایش داده می‌شود."

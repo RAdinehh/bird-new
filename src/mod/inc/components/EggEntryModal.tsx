@@ -97,7 +97,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {!hideHatchTip && (
         <div style={{ position: 'relative', padding: 'var(--pad-normal) 32px var(--pad-normal) var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 600, lineHeight: 1.8 }}>
           <button type="button"aria-label="بستن راهنما"onClick={() =>{ setHideHatchTip(true); try { localStorage.setItem('pm-inc-hide-hatch-tip','1'); } catch {} }} style={{ position:'absolute', top: 4, left: 4, background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize: 14, padding: 4, lineHeight: 1, fontFamily:'inherit'}}>×</button>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> <b>هچ همزمان:</b></span> پرنده‌های دوره‌بلندتر رو اول وارد کن<br />
           <span style={{ opacity: 0.85 }}>ترتیب: غاز (۳۰) → بوقلمون (۲۸) → مرغ (۲۱)</span>
         </div>
       )}
@@ -105,7 +105,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* دستگاه + ظرفیت */}
       <div style={{ padding: 'var(--pad-comfy)', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-          <OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} /><span>انتخاب دستگاه</span>
+          <OptionIcon icon="equipment" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /><span>انتخاب دستگاه</span>
         </div>
         <SmartSelect value={multiDeviceId} onChange={v => setMultiDeviceId(v)} options={devices.map(c => ({ value: c.id, label: c.name, icon: 'incubator' }))} placeholder={t('label_select_placeholder')} modalTitle="انتخاب دستگاه" />
         {liveUsage && liveUsage.total > 0 && (
@@ -119,7 +119,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             fontWeight: 700,
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} /> استفاده کل</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> استفاده کل</span>
               <span>{fmt.count(liveUsage.used)} / {fmt.count(liveUsage.total)} ({fmt.num(liveUsage.percent)}٪)</span>
             </div>
             {liveUsage.percent > 100 && <div style={{ marginTop: 4 }}>{fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>}
@@ -131,7 +131,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {draftRows.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}>
-            <OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
+            <OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /><span>ردیف‌های ثبت‌شده ({fmt.count(draftRows.length)})</span>
           </div>
           {draftRows.map((r, i) => {
             const bird = birds.find(b => b.id === r.birdId);
@@ -166,7 +166,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                   <span>{fmt.date(r.entryDate)}{r.entryTime ? ' • ' + fmt.code(r.entryTime) : ''}</span>
                 </div>
                 <div style={{ position: 'absolute', top: 6, right: 6, display: 'flex', gap: 2 }}>
-                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /></button>
+                  <button type="button" onClick={() => editRow(r)} style={{ background: 'none', border: 'none', color: 'var(--text)', cursor: 'pointer', fontSize: 'var(--fs-xs)', padding: 3 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /></button>
                   <button
                     type="button"
                     onClick={() => removeRow(r._id)}
@@ -195,7 +195,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       {/* فرم ردیف جدید */}
       <div style={{ padding: 'var(--pad-comfy)', background: editingRowId ? 'var(--warn-soft)' : 'var(--input-bg)', border: '1px dashed ' + (editingRowId ? 'var(--warn)' : 'var(--border)'), borderRadius: 'var(--r-lg)', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-xs)', color: editingRowId ? 'var(--warn)' : 'var(--muted)', fontWeight: 700 }}>
-          <OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} />
+          <OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} moduleId="inc" />
           <span>{editingRowId ? 'ویرایش ردیف انتخاب‌شده' : 'ردیف جدید'}</span>
         </div>
 
@@ -226,7 +226,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 return r.ready;
               });
               if (activeFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>گله فعالی نیست</div>;
-              if (readyFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', padding: 10, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={UI_TOKENS.icon.inlineHint} /> هیچ گله آماده‌ای نیست</span></div>;
+              if (readyFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', padding: 10, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هیچ گله آماده‌ای نیست</span></div>;
               return (
                 <SmartSelect
                   value={currentRow.flockId}
@@ -380,10 +380,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
   {sourceLinked && (
     <div style={{ padding: '6px 10px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginBottom: 6 }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
     </div>
   )}
-  <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد تخم'} required>
+  <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /></span> : 'تعداد تخم'} required>
                 <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit={t('unit_pcs')} min={0} max={999999} disabled={sourceLinked} />
               </Field>
               <FieldHint
@@ -412,7 +412,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             const inRange = pct >= 11 && pct <= 13;
             return (
               <div style={{ padding: 'var(--pad-tight)', background: inRange ? 'var(--input-bg)' : 'var(--warn-soft)', border: '1px solid ' + (inRange ? 'var(--border)' : 'var(--warn)'), borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 700, color: inRange ? 'var(--text)' : 'var(--warn)' }}>
-                {inRange ? <OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} />} کاهش وزن: {fmt.num(pct)}٪ (هدف استاندارد: ۱۱-۱۳٪)
+                {inRange ? <OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> : <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="inc" />} کاهش وزن: {fmt.num(pct)}٪ (هدف استاندارد: ۱۱-۱۳٪)
               </div>
             );
           })()}
@@ -424,12 +424,12 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             }
             if (!liveUsage) return null;
             if (liveUsage.percent > 100) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} /> بیشتر از ظرفیت —</span> {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>;
+              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> بیشتر از ظرفیت —</span> {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>;
             }
             if (liveUsage.percent > 90) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} /> نزدیک به ظرفیت —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
+              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> نزدیک به ظرفیت —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
             }
-            return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.sectionHeader} /> قابل قبول —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
+            return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> قابل قبول —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
           })()}
         </div>
 

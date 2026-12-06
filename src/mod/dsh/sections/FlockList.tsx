@@ -35,7 +35,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 4px 8px' }}>
                   <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /><span>گله‌های فعال</span></span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /><span>گله‌های فعال</span></span>
                   </span>
                   <span onClick={() => nav('/flk')} style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', cursor: 'pointer' }}>
                     مشاهده همه ←
@@ -73,7 +73,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                             background: 'var(--accent-soft)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             fontSize: 'var(--fs-md)', flexShrink: 0
-                          }}><OptionIcon icon={f.type === "layer" ? "farm_layer" : f.type === "broiler" ? "farm_broiler" : f.type === "breeder" ? "farm_breeder" : "flock"} size={UI_TOKENS.icon.sectionHeader} /></div>
+                          }}><OptionIcon icon={f.type === "layer" ? "farm_layer" : f.type === "broiler" ? "farm_broiler" : f.type === "breeder" ? "farm_breeder" : "flock"} size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /></div>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{
                               fontSize: 'var(--fs-base)', fontWeight: 700,

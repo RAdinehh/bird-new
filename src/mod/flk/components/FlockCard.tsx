@@ -283,9 +283,9 @@ export default function FlockCard(props: FlockCardProps) {
       onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${f.name}»`} />}
       stats={<>
-        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} {t('unit_day')}</b></span>}
-        {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
-        {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }} title="در دست طرف"><OptionIcon icon="deal_consignment" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(consignmentCount)}</b></span>}
+        {ageDays > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b style={{ color: 'var(--text)' }}>{fmt.int(ageDays)} {t('unit_day')}</b></span>}
+        {f.currentCount != null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b style={{ color: 'var(--text)' }}>{fmt.int(f.currentCount)}</b></span>}
+        {consignmentCount > 0 && <span style={{ color: 'var(--purple)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }} title="در دست طرف"><OptionIcon icon="deal_consignment" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b>{fmt.int(consignmentCount)}</b></span>}
         {f.initialCount != null && f.currentCount != null && (() => {
           const events = ((f as any).events || []).filter((e: any) => !e.revoked);
           const eventSales = events.filter((e: any) => e.type === 'sell').reduce((s: number, e: any) => s + (e.count || 0), 0);
@@ -298,12 +298,12 @@ export default function FlockCard(props: FlockCardProps) {
             <>
               {eventSales > 0 && (
                 <span style={{ color: 'var(--purple)', fontWeight: 500 }} title="تعداد فروخته‌شده">
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(eventSales)}</b></span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="tag" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b>{fmt.int(eventSales)}</b></span>
                 </span>
               )}
               {deaths > 0 && (
                 <span style={{ color: danger ? 'var(--danger)' : 'var(--warn)', fontWeight: danger ? 700 : 500 }} title={t('mortality')}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
                 </span>
               )}
             </>

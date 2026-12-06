@@ -416,7 +416,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} /> <b>{getGlobalFormat().count(current)}</b> زنده</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b>{getGlobalFormat().count(current)}</b> زنده</span>
             <span style={{ color: 'var(--muted)', margin: '0 6px' }}>·</span>
             <span style={{ color: 'var(--muted)' }}>اولیه {getGlobalFormat().count(initial)}</span>
           </span>
@@ -580,8 +580,8 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               <SectionHeader icon="flock_summary_chart" title="خلاصه ۳۰ روز اخیر" />
               <div style={{ padding: '8px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={UI_TOKENS.icon.inlineHint} /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="water" prefer="svg" size={UI_TOKENS.icon.inlineHint} /><span>آب:</span> <b>{fmt.num(consumptionSummary.totalWaterL)} L</b></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="water" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>آب:</span> <b>{fmt.num(consumptionSummary.totalWaterL)} L</b></span>
                   <span style={{ color: 'var(--muted)', fontSize: 10 }}>({fmt.count(consumptionSummary.eventCount)} رویداد)</span>
                 </div>
                 {(consumptionSummary.bySex.male > 0 || consumptionSummary.bySex.female > 0) && (
@@ -629,7 +629,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       )}
       {mortalityResult && mortalityResult.cumulativePct > 0 && (
         <div>
-          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)', display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="mortality" prefer="svg" size={UI_TOKENS.icon.inlineHint} /><span>نرخ تلفات</span></div>
+          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)', display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="mortality" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>نرخ تلفات</span></div>
           <div style={{ padding: '8px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(mortalityResult.cumulativePct)}٪</span>
@@ -651,7 +651,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             </div>
             {stockingResult.warning && (
               <div style={{ fontSize: 10, color: 'var(--warn)', lineHeight: 1.6, fontWeight: 600 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {stockingResult.warning}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {stockingResult.warning}</span>
               </div>
             )}
           </div>
@@ -659,7 +659,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       )}
       {consumptionCount === 0 ? (
             <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-              <div style={{ marginBottom: 8 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.galleryCard} /></div>
+              <div style={{ marginBottom: 8 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
               <div>هنوز مصرف ثبت نشده</div>
             </div>
           ) : (
@@ -668,7 +668,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {visibleData.consumption.items.map(ev => (
                   <div key={ev.id} style={{ display: 'flex', gap: 8, padding: '8px 10px', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', fontSize: 'var(--fs-sm)' }}>
-                    {ev.type === 'feed' ? <OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon="water" size={UI_TOKENS.icon.inlineHint} />}
+                    {ev.type === 'feed' ? <OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> : <OptionIcon icon="water" size={UI_TOKENS.icon.inlineHint} moduleId="flk" />}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                         <b dir="ltr">
@@ -783,7 +783,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       )}
       {auditCount === 0 ? (
             <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-              <div style={{ marginBottom: 8 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.galleryCard} /></div>
+              <div style={{ marginBottom: 8 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
               <div>هنوز تغییر جنسیتی ثبت نشده</div>
             </div>
           ) : (
@@ -791,7 +791,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {visibleData.audit.items.map(g => (
                   <div key={g.label}>
-                    <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.sectionHeader} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
+                    <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {g.events.map(ev => <AuditRow key={ev.id} ev={ev} />)}
                     </div>
@@ -807,7 +807,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       ) : (
         groups.length === 0 ? (
           <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-            <div style={{ marginBottom: 8 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.galleryCard} /></div>
+            <div style={{ marginBottom: 8 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
             <div>هنوز رویدادی ثبت نشده</div>
           </div>
         ) : (
@@ -815,7 +815,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {visibleData.events.items.map(g => (
                 <div key={g.label}>
-                  <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.sectionHeader} /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
+                  <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cal_30" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /> {fmt.raw.digits(String(g.label), fmt.units.numberFormat)}</span></div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {g.events.map(e => <EventRow key={e.id} e={e} onRevoke={() => handleRevoke(e)} />)}
                   </div>
@@ -1039,7 +1039,7 @@ function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
           color: 'var(--warn)',
           lineHeight: 1.5,
         }}>
-          <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} />
+          <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
           <span>این تغییر در «ثبت روزانه» سیستم ثبت نشده است.</span>
         </div>
       )}

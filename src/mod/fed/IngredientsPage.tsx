@@ -269,7 +269,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
             marginTop: 4
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="fed" /> {showHidden ? 'مخفی کردن' : 'نمایش'} پنهان‌شده‌ها ({fmt.count(hiddenCount)})</span>
         </button>
       )}
 
@@ -291,7 +291,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="grain_sheaf_gold" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="grain_sheaf_gold" size={UI_TOKENS.icon.heroEmpty} moduleId="fed" />}
           title="مواد اولیه ثبت نشده"
           desc="ذرت، سویا، کنجاله، مکمل‌ها را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن ماده</Btn>}

@@ -55,7 +55,7 @@ function UnitCard({
       minWidth: 0,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="set" />
         <span style={{
           fontSize: 'var(--fs-xs)',
           fontWeight: 600,

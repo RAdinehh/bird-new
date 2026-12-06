@@ -68,7 +68,7 @@ export default function PaymentsSection({
   }, [form.payments]);
   return (
     <>
-<SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="pay_card" size={UI_TOKENS.icon.sectionHeader} /></span> پرداخت و تسویه</SectionTitle>
+<SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: 4 }}><OptionIcon icon="pay_card" size={UI_TOKENS.icon.sectionHeader} moduleId="tra" /></span> پرداخت و تسویه</SectionTitle>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 'var(--sp-1)', marginBottom: 'var(--sp-2)', paddingRight: 4, lineHeight: 1.4 }}>نحوه تسویه و ثبت پرداخت‌ها</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginBottom: 'var(--sp-4)' }}>
 
@@ -88,7 +88,7 @@ export default function PaymentsSection({
                   {rem > 0.5 ? (
                     <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(rem, { withUnit: false })} {t('unit_toman')}</span>
                   ) : (
-                    <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> تسویه شده</span>
+                    <span style={{ fontWeight: 700, color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> تسویه شده</span>
                   )}
                 </div>
               </div>
@@ -212,7 +212,7 @@ export default function PaymentsSection({
                 if (preview.length === 0) return null;
                 return (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> پیش‌نمایش اقساط</div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginBottom: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> پیش‌نمایش اقساط</div>
                     {preview.map((inst, idx) => (
                       <div key={inst.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--pad-tight)', background: 'var(--bg)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)' }}>
                         <span>قسط {inst.number}</span>

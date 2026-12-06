@@ -161,7 +161,7 @@ export default function PickFlockModal({ open, onClose, onSelect, invoiceBirdIds
     >
       {isEmpty ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-base)' }}>
-          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={UI_TOKENS.icon.heroEmpty} /></div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={UI_TOKENS.icon.heroEmpty} moduleId="tra" /></div>
           <div>هیچ گله‌ای پیدا نشد</div>
           <div style={{ fontSize: 'var(--fs-sm)', marginTop: 4, opacity: 0.7 }}>
             {q.trim() ? 'عبارت جستجو را تغییر دهید' : 'ابتدا از بخش گله‌ها، یک گله ثبت کنید'}

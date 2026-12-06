@@ -262,7 +262,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
               <DatePicker placeholder={t('label_date_to')} value={form.rentEndDate || ''} onChange={v => setForm({ ...form, rentEndDate: v })} min={form.rentStartDate} />
               {rentEndWarn && (
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', paddingRight: 2, marginTop: 4 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> پایان اجاره بعد از پایان چرخه گله</span> ({cycleEnd}) — مطمئن شو قرارداد رو تمدید می‌کنی
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> پایان اجاره بعد از پایان چرخه گله</span> ({cycleEnd}) — مطمئن شو قرارداد رو تمدید می‌کنی
                 </div>
               )}
             </Field>
@@ -308,12 +308,12 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
             </button>
           ) : (
             <div style={{ width: '100%', height: 38, background: 'var(--bg)', border: '1px dashed var(--border)', borderRadius: 'var(--r-md)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> حداکثر {maxPayments} {t('payment')}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> حداکثر {maxPayments} {t('payment')}</span>
             </div>
           ))}
           {nearLimit && canAddPayment && (
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', textAlign: 'center' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {paymentCount} از {maxPayments} {t('payment')}</span> — نزدیک به حداکثر
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {paymentCount} از {maxPayments} {t('payment')}</span> — نزدیک به حداکثر
             </div>
           )}
           {(form.rentPayments || []).length > 0 && (
@@ -328,7 +328,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
                 <SectionHeader icon="alert_important" title="مجموع پرداخت‌ها از مبلغ کل اجاره بیشتر است!" />
               )}
               {showError && showError('rentPayments') && (
-                <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 600 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {showError('rentPayments')}</span></div>
+                <div style={{ marginTop: 6, color: 'var(--danger)', fontWeight: 600 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {showError('rentPayments')}</span></div>
               )}
             </div>
           )}

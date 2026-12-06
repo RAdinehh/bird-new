@@ -147,7 +147,7 @@ export default function FlockReportPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 'var(--fs-md)', position: 'relative'
             }}>
-              <OptionIcon icon="chicken" size={UI_TOKENS.icon.cardAvatar} />
+              <OptionIcon icon="chicken" size={UI_TOKENS.icon.cardAvatar} moduleId="rep" />
               <span style={{
                 position: 'absolute', top: -4, left: -4, width: 18, height: 18,
                 borderRadius: '50%', background: 'var(--accent)',
@@ -180,20 +180,20 @@ export default function FlockReportPage() {
 
       {flockData.length > 1 ? (
         <>
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه تخم‌گذاری گله‌ها</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>مقایسه تخم‌گذاری گله‌ها</span></span>}>
             <BarChart data={eggsChart} color="var(--accent)" />
           </Section>
 
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه مرگ‌ومیر</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>مقایسه مرگ‌ومیر</span></span>}>
             <BarChart data={mortalityChart} color="var(--danger)" />
           </Section>
 
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={UI_TOKENS.icon.inlineHint} /><span>مقایسه نرخ تخم‌گذاری</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'hen_day')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>مقایسه نرخ تخم‌گذاری</span></span>}>
             <BarChart data={henDayChart} color="var(--accent)" />
           </Section>
         </>
       ) : null}
-          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی CSV</span></span>}>
+          <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>خروجی CSV</span></span>}>
         <Btn full variant="primary" onClick={() => {
           const headers = [t('flock'), t('label_type'), t('unit_count'), 'تخم کل', 'تلفات٪', 'تخم‌گذاری٪', 'دان (kg)', 'شکسته٪', 'رکوردها'];
           const rows = flockData.map(d => [

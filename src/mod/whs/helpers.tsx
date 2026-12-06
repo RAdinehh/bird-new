@@ -37,7 +37,7 @@ export function WarningGroup({ title, icon, color, items, renderLine }: {
         borderBottom: '1px solid var(--border)',
         display: 'flex', alignItems: 'center', gap: 10
       }}>
-        <OptionIcon icon={icon} size={UI_TOKENS.icon.fieldControl} />
+        <OptionIcon icon={icon} size={UI_TOKENS.icon.fieldControl} moduleId="whs" />
         <div style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 700 }}>{title}</div>
         <Tag tone={tone}>{getGlobalFormat().count(items.length)}</Tag>
       </div>
@@ -51,7 +51,7 @@ export function WarningGroup({ title, icon, color, items, renderLine }: {
             borderBottom: '1px solid var(--border)'
           }}
         >
-          <OptionIcon icon={it.icon || getWhsItemIcon(it.name, it.category, CATEGORY_ICON[it.category])} size={UI_TOKENS.icon.sectionHeader} />
+          <OptionIcon icon={it.icon || getWhsItemIcon(it.name, it.category, CATEGORY_ICON[it.category])} size={UI_TOKENS.icon.sectionHeader} moduleId="whs" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
               fontSize: 'var(--fs-sm)', fontWeight: 600,

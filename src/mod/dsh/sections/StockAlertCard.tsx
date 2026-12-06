@@ -31,7 +31,7 @@ export default function StockAlertCard({ stockAlerts, nav }: Props) {
                 }}
               >
                 <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 700 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /><span>هشدار انبار</span></span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /><span>هشدار انبار</span></span>
                 </span>
                 <span style={{ fontSize: 'var(--fs-md)', color: 'var(--warn)', fontWeight: 700 }}>
                   {fmt.count(stockAlerts)} قلم

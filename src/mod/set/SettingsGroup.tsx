@@ -96,7 +96,7 @@ export default function SettingsGroup({
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 'var(--fs-md)',
           flexShrink: 0
-        }}>{typeof icon === 'string' ? <OptionIcon icon={normalizeIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.fieldControl} /> : icon}</div>
+        }}>{typeof icon === 'string' ? <OptionIcon icon={normalizeIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.fieldControl} moduleId="set" /> : icon}</div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{

@@ -518,7 +518,7 @@ return (
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon={isPurchase ? 'purchase' : 'sale'} size={UI_TOKENS.icon.heroEmpty} moduleId="tra" />}
           title={isPurchase ? 'خریدی ثبت نشده' : 'فروشی ثبت نشده'}
           desc={isPurchase ? 'اولین خرید خود را ثبت کنید.' : 'اولین فروش خود را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>{isPurchase ? '+ ثبت خرید' : '+ ثبت فروش'}</Btn>}

@@ -108,7 +108,7 @@ export function AddBirdModal({
         color: 'var(--muted)',
         lineHeight: 1.8,
       }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
       </div>
       <ErrorBox>{err}</ErrorBox>
     </Modal>

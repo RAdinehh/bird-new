@@ -79,10 +79,10 @@ export default function ComparePage() {
       {/* انتخاب حالت */}
       <div style={{ display: 'flex', gap: 6 }}>
         <button onClick={() => setMode('month')} style={chip(mode === 'month')}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '30d')} size={UI_TOKENS.icon.fieldControl} /><span>{t('pay_monthly')}</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '30d')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>{t('pay_monthly')}</span></span>
         </button>
         <button onClick={() => setMode('quarter')} style={chip(mode === 'quarter')}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '3m')} size={UI_TOKENS.icon.fieldControl} /><span>سه‌ماهه</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('period', '3m')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>سه‌ماهه</span></span>
         </button>
       </div>
 
@@ -97,7 +97,7 @@ export default function ComparePage() {
             display: 'flex', flexDirection: 'column', gap: 4
           }}>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'best_month')} size={UI_TOKENS.icon.sectionHeader} /><span>بهترین ماه فروش</span></span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'best_month')} size={UI_TOKENS.icon.sectionHeader} moduleId="rep" /><span>بهترین ماه فروش</span></span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700 }}>{best.label}</span>
@@ -139,7 +139,7 @@ export default function ComparePage() {
       ) : null}
 
       {/* نمودار فروش vs خرید */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales_vs_purchase')} size={UI_TOKENS.icon.inlineHint} /><span>فروش در مقابل خرید</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales_vs_purchase')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>فروش در مقابل خرید</span></span>}>
         <DualBarChart
           data={currentData.map(d => ({ label: d.label, a: d.sales, b: d.purchases }))}
           colorA="var(--accent)"
@@ -150,7 +150,7 @@ export default function ComparePage() {
       </Section>
 
       {/* نمودار سود */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('profit', 'timeline')} size={UI_TOKENS.icon.fieldControl} /><span>سود در طول زمان</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('profit', 'timeline')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>سود در طول زمان</span></span>}>
         <BarChart
           data={currentData.map(d => ({ label: d.label, value: d.sales - d.purchases }))}
           color="var(--accent)"
@@ -159,7 +159,7 @@ export default function ComparePage() {
 
       {/* نمودار تخم */}
       {currentData.some(d => d.eggs > 0) ? (
-        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} /><span>تولید تخم در طول زمان</span></span>}>
+        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>تولید تخم در طول زمان</span></span>}>
           <BarChart
             data={currentData.map(d => ({ label: d.label, value: d.eggs }))}
             color="var(--accent)"

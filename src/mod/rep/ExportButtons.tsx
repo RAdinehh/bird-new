@@ -186,15 +186,15 @@ export default function ExportButtons() {
         display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)'
       }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'excel')} size={UI_TOKENS.icon.sectionHeader} /><span>خروجی Excel (CSV)</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'excel')} size={UI_TOKENS.icon.sectionHeader} moduleId="rep" /><span>خروجی Excel (CSV)</span></span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <Btn size="sm" onClick={exportSales}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales')} size={UI_TOKENS.icon.inlineHint} /><span>{t('sale')}</span></span></Btn>
-          <Btn size="sm" onClick={exportPurchases}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'purchases')} size={UI_TOKENS.icon.inlineHint} /><span>{t('purchase')}</span></span></Btn>
-          <Btn size="sm" onClick={exportEggs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} /><span>تخم‌گذاری</span></span></Btn>
-          <Btn size="sm" onClick={exportFlocks}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'flock')} size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span></Btn>
-          <Btn size="sm" onClick={exportContacts}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="contact_user" size={UI_TOKENS.icon.inlineHint} /><span>مخاطبین</span></span></Btn>
-          <Btn size="sm" onClick={exportDailyLogs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>{t('action_daily_log')}</span></span></Btn>
+          <Btn size="sm" onClick={exportSales}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'sales')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>{t('sale')}</span></span></Btn>
+          <Btn size="sm" onClick={exportPurchases}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'purchases')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>{t('purchase')}</span></span></Btn>
+          <Btn size="sm" onClick={exportEggs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'egg')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>تخم‌گذاری</span></span></Btn>
+          <Btn size="sm" onClick={exportFlocks}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('production', 'flock')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>گله‌ها</span></span></Btn>
+          <Btn size="sm" onClick={exportContacts}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="contact_user" size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>مخاطبین</span></span></Btn>
+          <Btn size="sm" onClick={exportDailyLogs}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>{t('action_daily_log')}</span></span></Btn>
         </div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           فایل‌های CSV در Excel و Google Sheets باز می‌شوند
@@ -209,10 +209,10 @@ export default function ExportButtons() {
         display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)'
       }}>
         <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی PDF</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>خروجی PDF</span></span>
         </div>
         <Btn variant="primary" full onClick={exportSummaryPDF}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.fieldControl} /><span>گزارش کلی PDF</span></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>گزارش کلی PDF</span></span>
         </Btn>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
           در پنجره‌ی چاپ، «ذخیره به PDF» را انتخاب کنید

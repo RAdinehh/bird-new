@@ -216,7 +216,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </BtnRow>
       }
     >
-      <SectionTitle><OptionIcon icon="credit_card_blue" size={UI_TOKENS.icon.sectionHeader} style={{ marginLeft: 4 }} /> اطلاعات پرداخت</SectionTitle>
+      <SectionTitle><OptionIcon icon="credit_card_blue" size={UI_TOKENS.icon.sectionHeader} style={{ marginLeft: 4 }} moduleId="tra" /> اطلاعات پرداخت</SectionTitle>
 
       <Grid2>
         <Field label="طرف حساب" required>
@@ -321,7 +321,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                  {manualMode ? 'تخصیص دستی' : <><OptionIcon icon="price_chart_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />تخصیص خودکار (FIFO)</>}
+                  {manualMode ? 'تخصیص دستی' : <><OptionIcon icon="price_chart_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} moduleId="tra" />تخصیص خودکار (FIFO)</>}
                 </span>
                 <div style={{ display: 'flex', gap: 4 }}>
                   <button
@@ -366,7 +366,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
                         {t('invoice')} {inv.number || inv.id.slice(0, 8)}
                       </div>
                       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-                        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} {t('unit_toman')}
+                        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> {fmt.date(inv.date)} • مانده: {fmt.money(rem, { withUnit: false })} {t('unit_toman')}
                       </div>
                     </div>
                     {isSelected && manualMode && (

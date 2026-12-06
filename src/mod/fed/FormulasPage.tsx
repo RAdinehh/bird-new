@@ -249,7 +249,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="feed" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="feed" size={UI_TOKENS.icon.heroEmpty} moduleId="fed" />}
           title="جیره‌ای ساخته نشده"
           desc="اولین جیره‌ی خود را بسازید — ترکیب مواد اولیه با درصد."
           action={<Btn variant="primary" onClick={openNew}>+ ساخت جیره</Btn>}

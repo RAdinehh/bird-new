@@ -41,7 +41,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش دستگاه' : 'افزودن دستگاه'}
         footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} /> مشخصات اصلی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مشخصات اصلی</span></SectionTitle>
         <Field label="نام دستگاه" required hint={
           form.name && devices.some(x => x.id !== form.id && x.name.trim() === form.name.trim())
             ? 'این نام قبلاً استفاده شده'
@@ -82,14 +82,14 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} /> ظرفیت بر اساس پرنده</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> ظرفیت بر اساس پرنده</span></SectionTitle>
         <CapacityEditor
           birds={birds}
           capacityByBird={form.capacityByBird}
           onChange={(next: any) => setForm(f => ({ ...f, capacityByBird: next }))}
         />
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} /> مشخصات فنی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مشخصات فنی</span></SectionTitle>
         <Grid2>
           <Field label="تعداد راگ" hint="قفسه">
             <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit={t('unit_pcs')} min={0} />
@@ -115,7 +115,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} /> پایش زنده</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> پایش زنده</span></SectionTitle>
         <Grid2>
           <Field label="EST فعلی" hint="دمای پوسته تخم">
             <NumField placeholder="۰" value={form.estCurrent} onChange={e => setForm({...form, estCurrent: e.target.value})} unit="°C" min={30} max={45} />
@@ -153,7 +153,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} /> مالی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مالی</span></SectionTitle>
         <Grid2>
           <Field label="قیمت خرید">
             <MoneyField placeholder="۰" value={form.price} onChange={e => setForm({...form, price: e.target.value})} />
@@ -172,11 +172,11 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
         </Grid2>
         {warrantyForm && (
           <div style={{ padding: 'var(--pad-normal)', background: warrantyForm.expired ? 'var(--danger-soft)' : 'var(--accent-soft)', border: '1px solid ' + (warrantyForm.expired ? 'var(--danger)' : 'var(--accent-border)'), borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: warrantyForm.expired ? 'var(--danger)' : 'var(--accent)', fontWeight: 700, textAlign: 'center' }}>
-            {warrantyForm.expired ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> اتمام گارانتی شده — </span> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> گارانتی تا — </span>}{fmt.date(warrantyForm.end)}
+            {warrantyForm.expired ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> اتمام گارانتی شده — </span> : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> گارانتی تا — </span>}{fmt.date(warrantyForm.end)}
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} /> {t('label_notes')}</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> {t('label_notes')}</span></SectionTitle>
         <Input placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
 
         <ErrorBox>{err}</ErrorBox>

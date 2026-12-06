@@ -535,7 +535,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="cash" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="cash" size={UI_TOKENS.icon.heroEmpty} moduleId="tra" />}
           title="معامله‌ای ثبت نشده"
           desc="امانی، شراکتی، تهاتر، توافقی — همه از این‌جا."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت معامله</Btn>}
@@ -580,7 +580,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                     {d.percent !== null && d.percent !== undefined && <span>درصد: <b style={{ color: 'var(--text)' }}>{fmt.num(d.percent)}٪</b></span>}
                     {(() => {
                       const salesTotal = (d.sales || []).reduce((s, x) => s + ((Number(x.quantity) || 0) * (Number(x.unitPrice) || 0)), 0);
-                      return salesTotal > 0 ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={UI_TOKENS.icon.inlineHint} /> فروش: <b style={{ color: 'var(--text)' }}>{fmt.money(salesTotal)}</b></span> : null;
+                      return salesTotal > 0 ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> فروش: <b style={{ color: 'var(--text)' }}>{fmt.money(salesTotal)}</b></span> : null;
                     })()}
                     {d.dueDate ? <span>سرسید: <b style={{ color: 'var(--text)' }}>{fmt.date(d.dueDate)}</b></span> : null}
                   </>
@@ -895,11 +895,11 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         {form.settlementType === 'percent' && Number(form.settlementValue) > 0 && calc.totalSales > 0 && (
           <div style={{ padding: '8px 12px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> کمیسیون طرف:</span>
+              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> کمیسیون طرف:</span>
               <span style={{ fontWeight: 700, color: 'var(--warn)' }}>{fmt.money(Math.round(calc.totalSales * Number(form.settlementValue) / 100))}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> سهم شما:</span>
+              <span style={{ color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> سهم شما:</span>
               <span style={{ fontWeight: 700, color: 'var(--accent)' }}>{fmt.money(Math.round(calc.totalSales * (100 - Number(form.settlementValue)) / 100))}</span>
             </div>
           </div>
@@ -1241,7 +1241,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <>
           <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="transport" size={UI_TOKENS.icon.inlineHint} /> تحویل‌ها</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="transport" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> تحویل‌ها</span>
           </div>
             {(() => {
               const outs = form.deliveries.filter(d => d.type === 'out').reduce((s, d) => s + (Number(d.quantity) || 0), 0);
@@ -1350,7 +1350,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         <>
           <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={UI_TOKENS.icon.inlineHint} /> فروش‌ها</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="sale" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> فروش‌ها</span>
           </div>
             {(() => {
               const tot = form.sales.reduce((s, x) => s + ((Number(x.quantity) || 0) * (Number(x.unitPrice) || 0)), 0);
@@ -1414,7 +1414,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
       {form.settlementType !== 'barter' && (form.sales.length > 0 || form.payments.length > 0 || form.type === 'conditional') && (
         <>
       <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="pay_card" size={UI_TOKENS.icon.inlineHint} /> پرداخت‌ها</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="pay_card" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> پرداخت‌ها</span>
         {(() => {
           const pin = form.payments.filter(p => p.direction === 'in').reduce((s, p) => s + (Number(p.amount) || 0), 0);
           const pout = form.payments.filter(p => p.direction === 'out').reduce((s, p) => s + (Number(p.amount) || 0), 0);
@@ -1519,7 +1519,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
       {(calc.totalDelivered > 0 || calc.totalSold > 0 || calc.totalSales > 0 || calc.paidIn > 0 || calc.paidOut > 0) && (
         <div style={{ padding: '10px 12px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
           
-          <div style={{ fontWeight: 700, color: 'var(--accent)', fontSize: 'var(--fs-sm)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> خلاصه مالی</div>
+          <div style={{ fontWeight: 700, color: 'var(--accent)', fontSize: 'var(--fs-sm)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> خلاصه مالی</div>
           
           {calc.inHand < 0 && (
             <div style={{ padding: '6px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 700, textAlign: 'center' }}>

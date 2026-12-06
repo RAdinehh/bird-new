@@ -577,13 +577,13 @@ export default function ArchivePage() {
         border: '1px solid var(--border)',
       }}>
         <TabButton active={kind === 'flocks'} onClick={() => { setKind('flocks'); setExpandedId(null); }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /><span>گله‌ها</span></span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} moduleId="arc" /><span>گله‌ها</span></span>
         </TabButton>
         <TabButton active={kind === 'logs'} onClick={() => { setKind('logs'); setExpandedId(null); }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /><span>دفتر روزانه</span></span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} moduleId="arc" /><span>دفتر روزانه</span></span>
         </TabButton>
         <TabButton active={kind === 'stores'} onClick={() => { setKind('stores'); setExpandedId(null); }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /><span>سایر مخازن</span></span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} moduleId="arc" /><span>سایر مخازن</span></span>
         </TabButton>
       </div>
 
@@ -626,7 +626,7 @@ export default function ArchivePage() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           <span style={{ fontSize: 18, lineHeight: 1, flexShrink: 0 }}>
-            <OptionIcon icon={kind === 'flocks' ? 'archive_box' : kind === 'logs' ? 'daily_log' : 'inventory'} size={UI_TOKENS.icon.fieldControl} />
+            <OptionIcon icon={kind === 'flocks' ? 'archive_box' : kind === 'logs' ? 'daily_log' : 'inventory'} size={UI_TOKENS.icon.fieldControl} moduleId="arc" />
           </span>
           <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600 }}>
             {statLabel}
@@ -717,7 +717,7 @@ export default function ArchivePage() {
                   <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>در حال بارگذاری…</div>
                 ) : storeEntries.length === 0 ? (
 <Empty
-                    icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
+                    icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} moduleId="arc" />}
                     title="مخزن سرد دیگری خالی است"
                     desc="رکوردهای آرشیو‌شدهٔ معاملات، انبار، جوجه‌کشی و گله‌های بسته این‌جا نمایش داده می‌شوند."
                   />
@@ -880,7 +880,7 @@ export default function ArchivePage() {
           )}
           {archivedFlocks.length === 0 && sampleCompareFlocks.length === 0 && (
 <Empty
-              icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
+              icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} moduleId="arc" />}
               title="آرشیو خالی است"
               desc="آیتم‌هایی که آرشیو می‌کنید این‌جا نمایش داده می‌شوند یا با دکمهٔ بالا ۴ گلهٔ نمونه بسازید."
             />
@@ -999,7 +999,7 @@ function LogsArchiveTab({
   if (rows.length === 0) {
     return (
 <Empty
-        icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} />}
+        icon={<OptionIcon icon="archive_box_amber" size={UI_TOKENS.icon.heroEmpty} moduleId="arc" />}
         title="آرشیو دفتر روزانه خالی است"
         desc="ثبت‌های قدیمی یا دفتر روزانهٔ گله‌های بسته‌شده این‌جا نگهداری می‌شوند."
       />
@@ -1053,7 +1053,7 @@ function LogsArchiveTab({
                   finally { setBusy(null); }
                 }}
               >
-                {isBusy ? '…' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.inlineHint} /> بازگردانی همه</span>}
+                {isBusy ? '…' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.inlineHint} moduleId="arc" /> بازگردانی همه</span>}
               </Btn>
             </div>
 

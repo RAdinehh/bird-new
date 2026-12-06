@@ -244,7 +244,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
         <Empty
-          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} moduleId="hal" />}
           title="اول یک سالن بسازید"
           desc="بخش، داخل سالن تعریف می‌شود. اول از تب «سالن‌ها» استفاده کنید."
         />
@@ -363,7 +363,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
             fontWeight: 600,
             lineHeight: 1.7,
           }}>
-            <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
+            <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
             {offenders.map(o => (
               <div key={o.hall.name}>
                 · سالن <b>{o.hall.name}</b>: ظرفیت {fmt.count(o.hall.capacity || 0)} — بخش‌ها {fmt.count(o.sum)}
@@ -394,7 +394,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} moduleId="hal" />}
           title="بخشی ثبت نشده"
           desc="بخش، داخل سالن ساخته می‌شود — برای تفکیک انواع پرنده یا نژاد."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن بخش</Btn>}

@@ -401,7 +401,7 @@ export default function FlockTabPanel({
         <GuidedEmptyState onManualAdd={onAdd} />
       ) : list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="flock" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="flock" size={UI_TOKENS.icon.heroEmpty} moduleId="flk" />}
           title={
             hasActiveFilters ? 'نتیجه‌ای یافت نشد' :
             tab === 'archived' ? 'آرشیو خالی است' :

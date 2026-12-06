@@ -67,7 +67,7 @@ export default function SexingWidget({ nav, activeFlocks }: Props) {
               minWidth: 90,
             }}>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: `var(--${it.color})` }}>
-                {it.icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} /><span>{fmt.count(it.count)}</span></span> : fmt.count(it.count)}
+                {it.icon ? <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /><span>{fmt.count(it.count)}</span></span> : fmt.count(it.count)}
               </div>
               <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>{it.label}</div>
             </div>

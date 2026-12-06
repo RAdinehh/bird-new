@@ -147,7 +147,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       gap: 10,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--purple)' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.sectionHeader} /> قوانین خودکار</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /> قوانین خودکار</span>
         <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.7 }}>
           (فقط گله‌های منطبق عضو می‌شن)
         </span>
@@ -202,7 +202,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
         </Field>
         <Field label={
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <OptionIcon icon={resolveStatusFieldIcon(rule.status)} size={UI_TOKENS.icon.inlineHint} />
+            <OptionIcon icon={resolveStatusFieldIcon(rule.status)} size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
             {t('label_status')}
           </span>
         } hint={!rule.status ? 'وضعیت گله — خالی = همه' : undefined}>
@@ -218,7 +218,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       <Grid2>
         <Field label={
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <OptionIcon icon={resolveSourceFieldIcon(rule.source)} size={UI_TOKENS.icon.inlineHint} />
+            <OptionIcon icon={resolveSourceFieldIcon(rule.source)} size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
             منبع
           </span>
         } hint={!rule.source ? 'گله‌ها از کجا اومدن — خالی = همه' : undefined}>
@@ -231,7 +231,7 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
         </Field>
         <Field label={
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <OptionIcon icon={resolveStageFieldIcon(currentStage)} size={UI_TOKENS.icon.inlineHint} />
+            <OptionIcon icon={resolveStageFieldIcon(currentStage)} size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
             مرحله زندگی
           </span>
         } hint={currentStage === 'all' ? 'بدون محدودیت سنی — همه گله‌ها' : undefined}>

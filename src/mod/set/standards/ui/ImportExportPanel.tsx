@@ -145,7 +145,7 @@ export default function ImportExportPanel({ onImported }: Props) {
           color: 'var(--muted)',
           lineHeight: 1.7,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> فایل JSON رو می‌تونی</span> به هوش مصنوعی بدی و بگی نژاد جدید اضافه کنه، بعد وارد کنی.
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> فایل JSON رو می‌تونی</span> به هوش مصنوعی بدی و بگی نژاد جدید اضافه کنه، بعد وارد کنی.
         </div>
       </SettingsGroup>
 

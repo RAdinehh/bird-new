@@ -38,7 +38,7 @@ export default function HiddenOptionsTab() {
     return (
       <PageContainer>
         <Empty
-          icon={<OptionIcon icon="ui_restore_folder" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="ui_restore_folder" size={UI_TOKENS.icon.heroEmpty} moduleId="set" />}
           title="چیزی مخفی نشده"
           desc="وقتی آیتم سفارشی رو حذف کنی، اینجا نگه‌داری می‌شه تا بتونی برگردونی."
         />
@@ -93,7 +93,7 @@ export default function HiddenOptionsTab() {
                   background: 'var(--input-bg)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 20, flexShrink: 0, opacity: .6,
-                }}><OptionIcon icon={o.icon || 'inventory'} prefer="svg" size={UI_TOKENS.icon.cardAvatar} /></span>
+                }}><OptionIcon icon={o.icon || 'inventory'} prefer="svg" size={UI_TOKENS.icon.cardAvatar} moduleId="set" /></span>
                 <span style={{ flex: 1, fontWeight: 600 }}>{o.name}</span>
                 {usageCheck(o.name) > 0 && (
                   <span style={{

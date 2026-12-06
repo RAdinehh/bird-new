@@ -93,7 +93,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
     }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
-        <OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.inlineHint} />
+        <OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)', flex: 1 }}>
           نزدیک به شروع تخم‌گذاری
         </span>

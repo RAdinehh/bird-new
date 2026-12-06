@@ -332,4 +332,32 @@ describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-R
       `[LAW-TERMUX-CAP] Scripts must enforce a line cap <= 1900:\n  ${violations.join('\n  ')}`
     ).toEqual([]);
   });
+
+  it('[LAW-OPTICAL-ENGINE] Global Visual Weight Engine & 5-Level Icon Hierarchy Contract (Phases 1-4)', () => {
+    const opticalGuardPath = path.resolve(process.cwd(), 'src/test/optical-icon-guard.test.ts');
+    expect(fs.existsSync(opticalGuardPath), '[LAW-OPTICAL-ENGINE] optical-icon-guard.test.ts must not be removed').toBe(true);
+
+    const opticalGuardSrc = fs.readFileSync(opticalGuardPath, 'utf8');
+    const requiredGates = [
+      '[OPTICAL-1]', '[OPTICAL-2]', '[OPTICAL-3]', '[OPTICAL-4]', '[OPTICAL-5]',
+      '[OPTICAL-6]', '[OPTICAL-7]', '[OPTICAL-8]', '[OPTICAL-9]',
+    ];
+    const missingGates = requiredGates.filter((g) => !opticalGuardSrc.includes(g));
+    expect(
+      missingGates,
+      `[LAW-OPTICAL-ENGINE] Missing optical governance gates in optical-icon-guard.test.ts: ${missingGates.join(', ')}. ` +
+      'Rules: (1) Build-time True Ink + Centroid 4-tuple [scale,fillRatio,offsetX,offsetY] in sync-icons.mjs (no hardcoded lightKeys); ' +
+      '(2) Non-linear size damping + circle frameShape (0.707) + centroid transform in AppIcons.tsx; ' +
+      '(3) Dark Mode halation (0.96), RTL_FLIP_ICON_KEYS allowlist, and Persian inline baseline; ' +
+      '(4) Mandatory moduleId on every <OptionIcon> inside src/mod/ for 5-level hierarchy (item->text->subgroup->module->unknown).'
+    ).toEqual([]);
+
+    const syncSrc = fs.readFileSync(path.resolve(process.cwd(), 'scripts/sync-icons.mjs'), 'utf8');
+    const appIconsSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/shr/icons/AppIcons.tsx'), 'utf8');
+    const hierarchySrc = fs.readFileSync(path.resolve(process.cwd(), 'src/shr/icons/iconHierarchy.ts'), 'utf8');
+
+    expect(syncSrc.includes('computeSvgOpticalProfile'), '[LAW-OPTICAL-ENGINE] Phase 1 geometry extractor missing').toBe(true);
+    expect(appIconsSrc.includes('getOpticalSize') && appIconsSrc.includes('getOpticalTransform') && appIconsSrc.includes('shouldRtlFlipIcon'), '[LAW-OPTICAL-ENGINE] Phases 2-3 runtime optical APIs missing').toBe(true);
+    expect(hierarchySrc.includes('resolveIconHierarchy'), '[LAW-OPTICAL-ENGINE] Phase 4 5-level hierarchy resolver missing').toBe(true);
+  });
 });

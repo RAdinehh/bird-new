@@ -19,6 +19,10 @@ interface OptionIconProps {
   strict?: boolean;
   subgroup?: string;
   moduleId?: string;
+  frameShape?: 'square' | 'rounded' | 'circle';
+  isDark?: boolean;
+  inline?: boolean;
+  rtlFlip?: boolean;
 }
 
 const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
@@ -45,6 +49,10 @@ export function OptionIcon({
   frameSize,
   safeMargin,
   hasBadge,
+  frameShape,
+  isDark,
+  inline,
+  rtlFlip,
   observeFrame,
   color = 'currentColor',
   style,
@@ -60,7 +68,7 @@ export function OptionIcon({
     if (inherited && inherited !== 'unknown' && isValidIconKey(inherited)) {
       return (
         <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: size, height: size, overflow: 'visible', verticalAlign: 'middle', flexShrink: 0, userSelect: 'none', ...style }}>
-          <AppIcon name={inherited} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          <AppIcon name={inherited} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
         </span>
       );
     }
@@ -92,7 +100,7 @@ export function OptionIcon({
     if (prefer === 'svg' && isValidIconKey(svgKey)) {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={svgKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          <AppIcon name={svgKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
         </span>
       );
     }
@@ -111,7 +119,7 @@ export function OptionIcon({
     if (isValidIconKey(trimmed)) {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={trimmed} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          <AppIcon name={trimmed} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
         </span>
       );
     }
@@ -122,7 +130,7 @@ export function OptionIcon({
     if (mappedEmojiKey && isValidIconKey(mappedEmojiKey) && prefer === 'svg') {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={mappedEmojiKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          <AppIcon name={mappedEmojiKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
         </span>
       );
     }
@@ -132,7 +140,7 @@ export function OptionIcon({
     if (exactTermKey && isValidIconKey(exactTermKey) && prefer === 'svg') {
       return (
         <span aria-hidden="true" style={baseSpanStyle}>
-          <AppIcon name={exactTermKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+          <AppIcon name={exactTermKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
         </span>
       );
     }
@@ -143,7 +151,7 @@ export function OptionIcon({
       if (prefer === 'svg' && isValidIconKey(matched.definition.icon)) {
         return (
           <span aria-hidden="true" style={baseSpanStyle}>
-            <AppIcon name={matched.definition.icon} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+            <AppIcon name={matched.definition.icon} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
           </span>
         );
       }
@@ -163,7 +171,7 @@ export function OptionIcon({
       if (semMatch && isValidIconKey(semMatch.iconKey)) {
         return (
           <span aria-hidden="true" style={baseSpanStyle}>
-            <AppIcon name={semMatch.iconKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+            <AppIcon name={semMatch.iconKey} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
           </span>
         );
       }
@@ -175,7 +183,7 @@ export function OptionIcon({
       if (inheritedFallback && inheritedFallback !== 'unknown' && isValidIconKey(inheritedFallback)) {
         return (
           <span aria-hidden="true" style={baseSpanStyle}>
-            <AppIcon name={inheritedFallback} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} />
+            <AppIcon name={inheritedFallback} size={size} frameSize={frameSize} safeMargin={safeMargin} hasBadge={hasBadge} observeFrame={observeFrame} frameShape={frameShape} isDark={isDark} inline={inline} rtlFlip={rtlFlip} />
           </span>
         );
       }

@@ -125,7 +125,7 @@ export default function DiscardFormModal(props: Props) {
           color: 'var(--warn)',
           fontWeight: 600,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> {num(form.count)} {t('egg')} {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> {num(form.count)} {t('egg')} {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
         </div>
       )}
 

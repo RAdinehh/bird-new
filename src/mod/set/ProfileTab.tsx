@@ -13,7 +13,7 @@ import { UI_TOKENS } from '../../shr/ui/uiTokens';
 function Lbl({ icon, text }: { icon: string; text: string }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
+      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="set" />
       <span>{text}</span>
     </span>
   );

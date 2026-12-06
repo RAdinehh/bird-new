@@ -243,7 +243,7 @@ export default function OverridableField({
             alignItems: 'center',
             gap: 3,
           }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} /> {error}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} moduleId="set" /> {error}</span>
         </div>
       )}
 

@@ -121,7 +121,7 @@ export default function LogsTab() {
             cursor: 'pointer',
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> خطاها {logs.length > 0 ? `(${fmt.count(logs.length)})` : ''}</span>
         </button>
       </div>
 
@@ -156,7 +156,7 @@ export default function LogsTab() {
       {/* ═══ دکمه‌ها ═══ */}
       {currentLen > 0 ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <Btn size="sm" onClick={handleExport}><OptionIcon icon="export_doc" size={UI_TOKENS.icon.inlineHint} /> خروجی JSON</Btn>
+          <Btn size="sm" onClick={handleExport}><OptionIcon icon="export_doc" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> خروجی JSON</Btn>
           <Btn size="sm" onClick={handleCopy}>کپی همه</Btn>
         </div>
       ) : null}
@@ -166,7 +166,7 @@ export default function LogsTab() {
         <>
           {auditLogs.length === 0 ? (
             <Empty
-              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
+              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} moduleId="set" />}
               title="هیچ فعالیتی ثبت نشده"
               desc="هر افزودن، ویرایش یا حذف در اینجا نمایش داده می‌شود."
             />
@@ -233,7 +233,7 @@ export default function LogsTab() {
         <>
           {logs.length === 0 ? (
             <Empty
-              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
+              icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} moduleId="set" />}
               title="هیچ خطایی ثبت نشده"
               desc="تا این لحظه، نرم‌افزار بدون خطا کار کرده است."
             />

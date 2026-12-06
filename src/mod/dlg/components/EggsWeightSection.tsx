@@ -71,7 +71,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
    );
   }
 
-  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</span></div>;
+  return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> حداقل ۲ نمونه اضافه کن تا میانگین محاسبه شود</span></div>;
  };
 
  return (
@@ -90,7 +90,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
      </Grid2>
      <Grid2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-       <Field label={<span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="broken_egg" size={UI_TOKENS.icon.inlineHint} /><span>شکسته</span></span>} error={showError('brokenEggs')}>
+       <Field label={<span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="broken_egg" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /><span>شکسته</span></span>} error={showError('brokenEggs')}>
         <NumField placeholder="۰" value={form.brokenEggs} onChange={e => setForm({...form, brokenEggs: e.target.value})} unit={t('unit_pcs')} min={0} />
        </Field>
       </div>
@@ -101,7 +101,7 @@ export default function EggsWeightSection({ form, setForm, vErrors, flockAliveCo
       </div>
      </Grid2>
    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} /> وزن‌کشی تخم <HelpIcon text={`**محاسبه میانگین و یکنواختی:**
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)' }}><OptionIcon icon="scale" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> وزن‌کشی تخم <HelpIcon text={`**محاسبه میانگین و یکنواختی:**
 با ثبت حداقل ۲ نمونه وزن، میانگین محاسبه می‌شود. برای محاسبه دقیق‌تر (CV و یکنواختی) حداقل به ۳ نمونه نیاز است.
 **راهنمای CV (ضریب تغییرات):**
 - **CV ≤ ۸٪:** عالی (گله همگن)

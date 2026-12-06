@@ -278,7 +278,7 @@ export default function BreedForm({
                   borderRadius: 'var(--r-md)', color: active ? 'var(--accent)' : 'var(--muted)',
                   fontFamily: 'inherit', fontSize: 'var(--fs-sm)',
                   fontWeight: active ? 700 : 500, cursor: 'pointer' }}>
-                <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.fieldControl} /> <span>{opt.label}</span>
+                <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.fieldControl} moduleId="brd" /> <span>{opt.label}</span>
               </button>
             );
           })}
@@ -288,11 +288,11 @@ export default function BreedForm({
       {std && (
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
-            {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
-            {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
-            {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.inlineHint} /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
-            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} /> {t('hatch')} {fmt.num(std.production.hatchabilityPct)}٪</div>}
+            {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
+            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
+            {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
+            {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
+            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('hatch')} {fmt.num(std.production.hatchabilityPct)}٪</div>}
           </div>
           </StandardInfoBox>
         )}

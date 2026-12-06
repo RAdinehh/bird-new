@@ -94,7 +94,7 @@ export default function FilesPage() {
           marginBottom: 10
         }}>
           <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} /><span>اسناد</span></span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} moduleId="doc" /><span>اسناد</span></span>
           </div>
           <button
             type="button"
@@ -157,14 +157,14 @@ export default function FilesPage() {
         </div>
       ) : files.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} moduleId="doc" />}
           title="هنوز فایلی اضافه نکرده‌اید"
           desc="می‌توانید تصویر، PDF، فاکتور، رسید، صدا یا هر سند دیگری را اضافه کنید."
           action={<Btn variant="primary" onClick={() => setUploadOpen(true)}>+ افزودن فایل</Btn>}
         />
       ) : filtered.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="export_report" size={UI_TOKENS.icon.heroEmpty} moduleId="doc" />}
           title="نتیجه‌ای یافت نشد"
           desc="عبارت دیگری امتحان کنید یا فیلتر را بردارید."
         />

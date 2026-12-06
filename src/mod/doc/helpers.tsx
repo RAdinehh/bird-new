@@ -40,7 +40,7 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.galleryCard} />
+          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.galleryCard} moduleId="doc" />
         )}
       </button>
       <div style={{ padding: 'var(--pad-normal)', flex: 1 }}>
@@ -55,8 +55,8 @@ export function GridCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)}
         </div>
         <div style={{ display: 'flex', gap: 4, marginTop: 6 }}>
-          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="action_preview" size={UI_TOKENS.icon.inlineHint} /></button>
-          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button" onClick={onPreview} style={iconBtn}><OptionIcon icon="action_preview" size={UI_TOKENS.icon.inlineHint} moduleId="doc" /></button>
+          <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} moduleId="doc" /></button>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ export function ListCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.modalOption} />
+          <OptionIcon icon={CATEGORY_ICON[file.category]} size={UI_TOKENS.icon.modalOption} moduleId="doc" />
         )}
       </button>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -114,7 +114,7 @@ export function ListCard({ file, onPreview, onDelete }: { file: DocFile; onPrevi
           {formatSize(file.size)} • {CATEGORY_LABEL[file.category]}
         </div>
       </div>
-      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} /></button>
+      <button type="button" onClick={onDelete} style={iconBtn}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} moduleId="doc" /></button>
     </div>
   );
 }

@@ -478,20 +478,20 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           cursor: 'pointer',
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={UI_TOKENS.icon.inlineHint} /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_archived" size={UI_TOKENS.icon.inlineHint} moduleId="whs" /> {showArchived ? 'مخفی کردن آرشیو' : 'نمایش آرشیو'}</span>
       </button>
     </div>
     {list.filter(it => showArchived || !it.archived).length === 0 ? (
         items.length === 0 ? (
           <Empty
-            icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} />}
+            icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
             title="انبار خالی است"
             desc="اولین قلم انبار خود را اضافه کنید — دان، دارو، واکسن، تجهیزات."
             action={<Btn variant="primary" onClick={openNew}>+ افزودن قلم</Btn>}
           />
         ) : (
           <Empty
-            icon={<OptionIcon icon="inventory" size={UI_TOKENS.icon.heroEmpty} />}
+            icon={<OptionIcon icon="inventory" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
             title="نتیجه‌ای پیدا نشد"
             desc="هیچ کالایی با فیلترهای فعلی هم‌خوانی ندارد. فیلترها را تغییر دهید یا پاک کنید."
           />

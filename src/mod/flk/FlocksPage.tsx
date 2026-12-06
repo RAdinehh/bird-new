@@ -264,7 +264,7 @@ export default function FlocksPage() {
                   borderRadius: 'var(--r-sm)',
                   fontFamily: 'inherit',
                 }}
-              ><OptionIcon icon="meds" size={UI_TOKENS.icon.fieldControl} /></button>
+              ><OptionIcon icon="meds" size={UI_TOKENS.icon.fieldControl} moduleId="flk" /></button>
             )}
             <button
               type="button"
@@ -281,7 +281,7 @@ export default function FlocksPage() {
                 borderRadius: 'var(--r-sm)',
                 fontFamily: 'inherit',
               }}
-            ><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} /></button>
+            ><OptionIcon icon="folder" size={UI_TOKENS.icon.fieldControl} moduleId="flk" /></button>
           </>
         }
       />

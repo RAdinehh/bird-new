@@ -121,7 +121,7 @@ export default function HallCard(props: HallCardProps) {
           };
           const it = map[st];
           if (!it) return null;
-          return <Tag tone={it.tone}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} /><span>{it.label}</span></span></Tag>;
+          return <Tag tone={it.tone}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon={it.icon} size={UI_TOKENS.icon.inlineHint} moduleId="hal" /><span>{it.label}</span></span></Tag>;
         })()}
         {zoneCount > 0 ? <Tag tone="blue">{fmt.int(zoneCount)} {t('hall_section')}</Tag> : null}
         {hallFlocks.length > 0 ? <Tag tone="green">{fmt.int(hallFlocks.length)} {t('flock')}</Tag> : null}

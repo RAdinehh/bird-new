@@ -279,7 +279,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="moves_empty" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="moves_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
           title="گردشی ثبت نشده"
           desc="ورود یا خروج کالا از انبار را ثبت کنید."
           action={<Btn variant="primary" onClick={openNew}>+ ثبت گردش</Btn>}

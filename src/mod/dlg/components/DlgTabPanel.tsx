@@ -402,7 +402,7 @@ useEffect(() => {
 
       {visibleList.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="daily_log" size={UI_TOKENS.icon.heroEmpty} moduleId="dlg" />}
           title={tab === 'today' ? 'امروز ثبتی ندارید' : tab === 'archive' ? 'آرشیو خالی است' : 'تاریخچه خالی است'}
           desc={tab === 'today' ? 'اولین ثبت امروز را انجام دهید.' : 'پس از ثبت اولین روز، اینجا نمایش داده می‌شود.'}
           action={tab !== 'archive' ? <Btn variant="primary" onClick={() => setPickerOpen(true)}>+ ثبت امروز</Btn> : undefined}

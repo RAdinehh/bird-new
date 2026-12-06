@@ -73,7 +73,7 @@ export default function IngredientFormModal(props: Props) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} /> ترکیبات</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> ترکیبات</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="انرژی (kcal/kg)"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} min={0} unit="kcal" /></Field>
@@ -91,13 +91,13 @@ export default function IngredientFormModal(props: Props) {
           <Field label={t('nutrient_lysine')}><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.sectionHeader} /> محدوده استفاده در جیره</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> محدوده استفاده در جیره</span></SectionTitle>
         <Grid2>
           <Field label="حداقل" hint="۰ = بدون محدودیت"><NumField value={form.minPercent} onChange={e => setForm({ ...form, minPercent: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="حداکثر" hint="۰ = بدون محدودیت"><NumField value={form.maxPercent} onChange={e => setForm({ ...form, maxPercent: e.target.value })} unit="٪" max={100} min={0} /></Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> اتصال به انبار</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> اتصال به انبار</span></SectionTitle>
         <Field label="کالای مرتبط" hint="اگر وصل شود، موجودی خودکار کم و قیمت از انبار خونده می‌شود">
 <SmartSelect
               value={form.stockItemId}

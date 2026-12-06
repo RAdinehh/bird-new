@@ -36,7 +36,7 @@ export default function EnvironmentSection({ std, def, updateBird }: SectionProp
       {/* دما و رطوبت */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} /> دما و رطوبت</span> {envChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} moduleId="set" /> دما و رطوبت</span> {envChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <EnvEditor env={std.env} onChange={(env: any) => updateBird({ env })} />
       </div>
@@ -44,7 +44,7 @@ export default function EnvironmentSection({ std, def, updateBird }: SectionProp
       {/* برنامه نوری */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="lighting" size={UI_TOKENS.icon.sectionHeader} /> برنامه نوری</span> {lightChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="lighting" size={UI_TOKENS.icon.sectionHeader} moduleId="set" /> برنامه نوری</span> {lightChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <LightingEditor std={std} def={def} updateBird={updateBird} />
       </div>
@@ -52,7 +52,7 @@ export default function EnvironmentSection({ std, def, updateBird }: SectionProp
       {/* تهویه */}
       <div style={{ marginBottom: 12, paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ventilation" size={UI_TOKENS.icon.sectionHeader} /> تهویه</span> {ventChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ventilation" size={UI_TOKENS.icon.sectionHeader} moduleId="set" /> تهویه</span> {ventChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <VentilationEditor std={std} def={def} updateBird={updateBird} />
       </div>
@@ -60,7 +60,7 @@ export default function EnvironmentSection({ std, def, updateBird }: SectionProp
       {/* کیفیت آب (اختیاری) */}
       <div style={{ paddingTop: 12, borderTop: '1px dashed var(--border)' }}>
         <div style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="water" size={UI_TOKENS.icon.sectionHeader} /> کیفیت آب (اختیاری)</span> {waterChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="water" size={UI_TOKENS.icon.sectionHeader} moduleId="set" /> کیفیت آب (اختیاری)</span> {waterChanged && <span style={{ color: 'var(--warn)' }}>•</span>}
         </div>
         <WaterQualityEditor std={std} def={def} updateBird={updateBird} />
       </div>

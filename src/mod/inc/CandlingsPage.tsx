@@ -250,17 +250,17 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
           gap: 6,
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><OptionIcon icon="breed" size={UI_TOKENS.icon.inlineHint} /> نطفه‌داری کل</span>
+            <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}><OptionIcon icon="breed" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> نطفه‌داری کل</span>
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--accent)' }}>{fmt.code(summary.fertilePercent.toFixed(1))}٪</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} /><span>{t('mortality')}</span> کل</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /><span>{t('mortality')}</span> کل</span>
             <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: summary.lossPercent > 50 ? 'var(--danger)' : summary.lossPercent > 20 ? 'var(--warn)' : 'var(--muted)' }}>{fmt.code(summary.lossPercent.toFixed(1))}٪</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gridColumn: '1 / -1', paddingTop: 8, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>
-            <span><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(summary.totalEntries)} ورودی</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> {fmt.count(summary.totalAlive)} {t('status_healthy')}</span>
+            <span><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> {fmt.count(summary.totalEntries)} ورودی</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> {fmt.count(summary.totalCandlings)} کندلینگ</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> {fmt.count(summary.totalAlive)} {t('status_healthy')}</span>
           </div>
         </div>
       )}
@@ -281,7 +281,7 @@ export default function CandlingsPage({ initialEntry = '', onGoTo, active = true
       />
 
       {candlings.length === 0 ? (
-        <Empty icon={<OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.heroEmpty} />}
+        <Empty icon={<OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.heroEmpty} moduleId="inc" />}
           title="کندلینگی ثبت نشده"
           desc="کندلینگ در روزهای دلخواه انجام می‌شود."
           action={<Btn variant="primary" onClick={() => handleOpenNew()}>+ ثبت کندلینگ</Btn>} />

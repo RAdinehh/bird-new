@@ -69,7 +69,7 @@ export default function GuideModal({ open, onClose }: Props) {
           lineHeight: 1.8,
           textAlign: 'center',
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> نکته:</span> از دکمه‌ی «؟» در هدر یا Ctrl + H هر زمان که خواستید، راهنما را ببینید.
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> نکته:</span> از دکمه‌ی «؟» در هدر یا Ctrl + H هر زمان که خواستید، راهنما را ببینید.
         </div>
       </div>
     </Modal>

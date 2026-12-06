@@ -174,10 +174,10 @@ export default function LogCard(props: LogCardProps) {
       isOpen={isOpen} onToggle={onToggle}
       badge={<BadgeOverflow badges={allBadges} max={2} modalTitle={`برچسب‌های «${flock?.name || 'لاگ'}»`} />}
       stats={<>
-        {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.temperature)}°</span>}
-        {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.humidity)}٪</span>}
-        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.feedDelivered)} {t('unit_kg')}</span>}
-        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} /> {fmt.num(l.waterAmount)} {t('unit_liter')}</span>}
+        {l.temperature !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> {fmt.num(l.temperature)}°</span>}
+        {l.humidity !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="humidity" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> {fmt.num(l.humidity)}٪</span>}
+        {l.feedDelivered !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> {fmt.num(l.feedDelivered)} {t('unit_kg')}</span>}
+        {l.waterAmount !== null && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}><OptionIcon icon="water_system" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> {fmt.num(l.waterAmount)} {t('unit_liter')}</span>}
       </>}
     >
  {flock ? <Row l={t('flock')}v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}

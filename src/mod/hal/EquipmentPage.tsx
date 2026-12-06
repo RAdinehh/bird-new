@@ -235,7 +235,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
         />
       )}
         <Empty
-          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} moduleId="hal" />}
           title="اول یک سالن بسازید"
           desc="تجهیزات داخل سالن قرار می‌گیرند. اول از تب «سالن‌ها» استفاده کنید."
         />
@@ -306,7 +306,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="equipment" size={UI_TOKENS.icon.heroEmpty} moduleId="hal" />}
           title="تجهیزی ثبت نشده"
           desc="لامپ، فن، هیتر، آبخوری، دانخوری، دوربین و سنسور را اضافه کنید."
           action={<Btn variant="primary" onClick={handleOpenNew}>+ افزودن تجهیز</Btn>}

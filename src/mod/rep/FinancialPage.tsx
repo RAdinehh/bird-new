@@ -34,7 +34,7 @@ function ParetoCard({ invoices }: { invoices: any[] }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 'var(--pad-comfy)', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)' }}>
-      <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'pareto')} size={UI_TOKENS.icon.sectionHeader} /><span>تحلیل Pareto — اقلام پرهزینه</span></span></div>
+      <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'pareto')} size={UI_TOKENS.icon.sectionHeader} moduleId="rep" /><span>تحلیل Pareto — اقلام پرهزینه</span></span></div>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.7 }}>
         {getGlobalFormat().count(top80.length)} قلم اول = حدود ۸۰٪ کل خرید
       </div>
@@ -141,7 +141,7 @@ export default function FinancialPage() {
           {receivables > 0 ? (
             <div style={{ padding: 'var(--pad-comfy)', background: 'var(--accent-soft)',
                border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'receivable')} size={UI_TOKENS.icon.sectionHeader} /><span>طلب از مشتریان</span></span></div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'receivable')} size={UI_TOKENS.icon.sectionHeader} moduleId="rep" /><span>طلب از مشتریان</span></span></div>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--accent)', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
                 {fmt.money(receivables, { withUnit: false })}
               </div>
@@ -150,7 +150,7 @@ export default function FinancialPage() {
           ) : null}
           {payables > 0 ? (
             <div style={{ padding: 'var(--pad-comfy)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'payable')} size={UI_TOKENS.icon.sectionHeader} /><span>بدهی به فروشندگان</span></span></div>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'payable')} size={UI_TOKENS.icon.sectionHeader} moduleId="rep" /><span>بدهی به فروشندگان</span></span></div>
               <div style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--warn)', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>
                 {fmt.money(payables, { withUnit: false })}
               </div>
@@ -161,22 +161,22 @@ export default function FinancialPage() {
       ) : null}
 
       {/* نمودار فروش */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} /><span>فروش ۶ ماه اخیر</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>فروش ۶ ماه اخیر</span></span>}>
         <BarChart data={salesData} color="var(--accent)" />
       </Section>
 
       {/* نمودار خرید */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} /><span>خرید ۶ ماه اخیر</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('period', '6m')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>خرید ۶ ماه اخیر</span></span>}>
         <BarChart data={purchaseData} color="var(--warn)" />
       </Section>
 
       {/* جریان نقدی */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'cashflow')} size={UI_TOKENS.icon.inlineHint} /><span>جریان نقدی</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('finance', 'cashflow')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>جریان نقدی</span></span>}>
         <DualBarChart data={cashData} colorA="var(--accent)" colorB="var(--danger)" labelA="دریافت" labelB={t('payment')} />
       </Section>
 
       {/* روند سود */}
-      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('profit', 'trend')} size={UI_TOKENS.icon.fieldControl} /><span>روند سود</span></span>}>
+      <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('profit', 'trend')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>روند سود</span></span>}>
         <LineChart
           data={months.map(m => ({
             label: monthLabel(m),
@@ -188,14 +188,14 @@ export default function FinancialPage() {
 
       {/* سهم دسته‌ها */}
       {catSales.length > 0 ? (
-        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'share')} size={UI_TOKENS.icon.inlineHint} /><span>سهم دسته‌ها در فروش</span></span>}>
+        <Section title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('analytics', 'share')} size={UI_TOKENS.icon.inlineHint} moduleId="rep" /><span>سهم دسته‌ها در فروش</span></span>}>
           <PieChart data={catSales} />
         </Section>
       ) : null}
 
       {/* خروجی‌ها */}
       <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', padding: '4px 4px 8px' }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} /><span>خروجی گرفتن</span></span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} moduleId="rep" /><span>خروجی گرفتن</span></span>
       </div>
       <ExportButtons />
     </PageContainer>

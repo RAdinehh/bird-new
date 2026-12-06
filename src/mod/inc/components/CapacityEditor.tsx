@@ -174,7 +174,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                     <span style={{ fontSize: 'var(--fs-md)', fontWeight: 700, flex: 1 }}>
                       {c.birdName}
                       {prof ? (
-                        <span title="از پروفایل انکوباسیون" style={{ marginRight: 4, display: 'inline-flex' }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /></span>
+                        <span title="از پروفایل انکوباسیون" style={{ marginRight: 4, display: 'inline-flex' }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /></span>
                       ) : null}
                     </span>
                     <span style={{ fontSize: 12, color: 'var(--muted)', transform: isExpanded ? 'rotate(180deg)' : 'none', transition: 'transform .2s', flexShrink: 0 }}>▼</span>
@@ -188,19 +188,19 @@ export default function CapacityEditor(props: CapacityEditorProps) {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)' as any, flexWrap: 'wrap', marginTop: 6, fontSize: 'var(--fs-sm)' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_setter" size={UI_TOKENS.icon.inlineHint} /> ستر</span>
+                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_setter" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> ستر</span>
                       <span style={{ fontWeight: 700 }}>{fmt(c.setterTemp)}°</span>
                       <span style={{ color: 'var(--dim)', fontWeight: 600 }}>{fmt(c.setterHumidity)}٪</span>
                     </span>
                     <span style={{ color: 'var(--dim)', fontSize: 14 }}>→</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_hatcher" size={UI_TOKENS.icon.inlineHint} /> هچر</span>
+                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="mode_hatcher" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هچر</span>
                       <span style={{ fontWeight: 700 }}>{fmt(c.hatcherTemp)}°</span>
                       <span style={{ color: 'var(--dim)', fontWeight: 600 }}>{fmt(c.hatcherHumidity)}٪</span>
                     </span>
                     <span style={{ color: 'var(--dim)', fontSize: 14 }}>·</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <OptionIcon icon="reminder" size={UI_TOKENS.icon.inlineHint} />
+                      <OptionIcon icon="reminder" size={UI_TOKENS.icon.inlineHint} moduleId="inc" />
                       <span style={{ fontWeight: 600 }}>{fmt(c.totalDays)}/{fmt(c.lockdownDay)}</span>
                     </span>
                   </div>
@@ -220,7 +220,7 @@ export default function CapacityEditor(props: CapacityEditorProps) {
                       borderRadius: 'var(--r-sm)',
                       cursor: 'pointer', fontFamily: 'inherit',
                       fontSize: 'var(--fs-sm)', fontWeight: 600,
-                    }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /> پر کردن از پروفایل</span></button>
+                    }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> پر کردن از پروفایل</span></button>
 
                     <SectionHeader label="ستر" showReset={setterOv && !!prof} onReset={() => resetSection(c.birdName, 'setter')} />
                     <Grid2>

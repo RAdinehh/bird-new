@@ -57,7 +57,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
             flexShrink: 0,
           }}
         >
-          <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.inlineHint} />
+          <OptionIcon icon={resolveSemanticIconKey(icon)} prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
         </span>
         <span
           style={{

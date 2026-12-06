@@ -152,7 +152,7 @@ export default function FlocksModal(props: FlocksModalProps) {
       footer={
         <BtnRow>
           {form.id && form.status === 'archived' && onRestore && (
-            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} /> {dt('action_restore')}</span></Btn>
+            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('action_restore')}</span></Btn>
           )}
           {form.id && form.status !== 'archived' && onArchive && (
             <Btn onClick={onArchive}>{dt('action_archive')}</Btn>
@@ -235,7 +235,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
             <SectionHeader icon="breed" title="پرنده و نژاد" />
       <Grid2>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> {dt('bird')}</span> : dt('bird')} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('bird')}</span> : dt('bird')} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
             value={form.birdId}
             onChange={v => !isSourceLinked && setForm(f => ({ ...f, birdId: v, breedId: '' }))}
@@ -249,7 +249,7 @@ export default function FlocksModal(props: FlocksModalProps) {
             disabled={isSourceLinked}
           />
         </Field>
-        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /> {dt('breed')}</span> : dt('breed')} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
+        <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('breed')}</span> : dt('breed')} error={isSourceLinked ? undefined : (form.breedKind === 'mixed' ? undefined : showError('breedId'))} onTouch={() => !isSourceLinked && markTouched('breedId')}>
           {form.breedKind === 'mixed' ? (
             <Input
               value={form.breedLabel || ''}
@@ -384,7 +384,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <Grid2>
         <Field
-          label={isSourceLinked ? <span>تعداد اولیه <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span> : 'تعداد اولیه'}
+          label={isSourceLinked ? <span>تعداد اولیه <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /></span> : 'تعداد اولیه'}
           required
           hint={isSourceLinked ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined}
           error={showError('initialCount')}

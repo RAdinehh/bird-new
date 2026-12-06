@@ -118,7 +118,7 @@ export default function BirdNameField({ value, onChange, onPick, error, openMana
         }
       >
         <div style={{ padding: 'var(--pad-normal)', lineHeight: 1.8, textAlign: 'center' }}>
-          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} /></div>
+          <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'center' }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} moduleId="brd" /></div>
           <div style={{ fontWeight: 700, marginBottom: 8 }}>«{notFound}» توی استانداردها نیست</div>
           <div style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
             برای ساختنش برو تنظیمات → پیکربندی → استانداردها

@@ -339,7 +339,7 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         />
       )}
       {list.length === 0 ? (
-        <Empty icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} />}
+        <Empty icon={<OptionIcon icon="hall" size={UI_TOKENS.icon.heroEmpty} moduleId="hal" />}
           title="هنوز سالنی نساخته‌اید" desc="اولین سالن خود را بسازید. ابعاد را وارد کنید تا مساحت و حجم خودکار محاسبه شود."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن سالن</Btn>} />
       ) : (

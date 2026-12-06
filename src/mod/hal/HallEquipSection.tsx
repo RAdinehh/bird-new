@@ -254,7 +254,7 @@ export function HallEquipSection({ hallId, needInput, legacy }: Props) {
             fontFamily: 'inherit', cursor: 'pointer', textAlign: 'right',
           }}
         >
-          <OptionIcon icon="equipment" size={UI_TOKENS.icon.fieldControl} />
+          <OptionIcon icon="equipment" size={UI_TOKENS.icon.fieldControl} moduleId="hal" />
           <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
             تجهیزات سالن
           </span>
@@ -285,13 +285,13 @@ export function HallEquipSection({ hallId, needInput, legacy }: Props) {
           }}>
             {issueCount > 0 ? (
               <>
-                <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> <span style={{ fontWeight: 700, color: 'var(--warn)' }}>
+                <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /> <span style={{ fontWeight: 700, color: 'var(--warn)' }}>
                   {fmt.count(issueCount)} {t('label_category')}
                 </span>{' '}
                 نیاز به توجه داره
               </>
             ) : displayCats.length > 0 ? (
-              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> همه تجهیزات کافی هستن</span>
+              <span style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /> همه تجهیزات کافی هستن</span>
             ) : (
               <span style={{ color: 'var(--muted)' }}>تجهیزی ثبت نشده</span>
             )}

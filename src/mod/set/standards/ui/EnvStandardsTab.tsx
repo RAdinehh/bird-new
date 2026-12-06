@@ -64,7 +64,7 @@ function BreedCard({
         color: '#fff',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 12, flexShrink: 0,
-      }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} /> : <OptionIcon icon={icon || "breed"} size={UI_TOKENS.icon.inlineHint} />}</span>
+      }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> : <OptionIcon icon={icon || "breed"} size={UI_TOKENS.icon.inlineHint} moduleId="set" />}</span>
 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
@@ -276,7 +276,7 @@ export default function EnvStandardsTab() {
           background: 'var(--input-bg)',
           borderRadius: 'var(--r-md)',
         }}>
-          <div style={{ marginBottom: 8 }}><OptionIcon icon="chicken" size={UI_TOKENS.icon.galleryCard} /></div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="chicken" size={UI_TOKENS.icon.galleryCard} moduleId="set" /></div>
           <div style={{ fontWeight: 700, color: 'var(--text)' }}>هنوز گله فعالی ندارید</div>
           <div style={{ fontSize: 'var(--fs-xs)', marginTop: 4 }}>
             ابتدا در ماژول «گله» یک گله بسازید

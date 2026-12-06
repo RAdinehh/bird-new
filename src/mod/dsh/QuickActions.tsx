@@ -23,7 +23,7 @@ function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: s
         cursor: 'pointer'
       }}
     >
-      <OptionIcon icon={typeof icon === 'string' ? (isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)) : icon} size={UI_TOKENS.icon.sectionHeader} />
+      <OptionIcon icon={typeof icon === 'string' ? (isValidIconKey(icon) ? icon : resolveSemanticIconKey(icon)) : icon} size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" />
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text)', marginTop: 4, fontWeight: 600 }}>
         {label}
       </div>

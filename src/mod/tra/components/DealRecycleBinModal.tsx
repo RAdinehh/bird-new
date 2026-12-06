@@ -126,7 +126,7 @@ export default function DealRecycleBinModal({ open, onClose }: Props) {
                 {/* ردیف ۱: تیتر + بج */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <OptionIcon icon={typeEmoji} size={UI_TOKENS.icon.fieldControl} />
+                    <OptionIcon icon={typeEmoji} size={UI_TOKENS.icon.fieldControl} moduleId="tra" />
                     <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
                       {partyName} — {typeLabel}
                     </div>

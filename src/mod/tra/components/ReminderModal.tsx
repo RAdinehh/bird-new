@@ -229,7 +229,7 @@ ${farmName}`;
       <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 3 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800 }}>{salutation} {party?.name || '—'}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}>{itemName} • <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{amountFa} {t('unit_toman')}</strong></div>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} /> {daysPhrase}</div>
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> {daysPhrase}</div>
       </div>
 
       {/* کانال */}
@@ -252,8 +252,8 @@ ${farmName}`;
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 16, paddingTop: 12, borderTop: '1px dashed var(--border)', marginBottom: 6 }}>
         <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>پیام</span>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button type="button"onClick={handleShare} title="ارسال" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="export_doc" size={UI_TOKENS.icon.inlineHint} /></button>
-          <button type="button"onClick={handleCopy} title="کپی" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="ui_clipboard" size={UI_TOKENS.icon.inlineHint} /></button>
+          <button type="button"onClick={handleShare} title="ارسال" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="export_doc" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /></button>
+          <button type="button"onClick={handleCopy} title="کپی" style={{ width: 32, height: 32, borderRadius:'var(--r-sm)', background:'var(--btn-bg)', border:'1px solid var(--border)', cursor:'pointer', fontSize: 16, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)'}}><OptionIcon icon="ui_clipboard" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /></button>
         </div>
       </div>
         <Textarea placeholder="متن" value={message} onChange={e => setMessage(e.target.value)} rows={isMessageExpanded ? 8 : 4} maxHeight={isMessageExpanded ? 240 : 120} />

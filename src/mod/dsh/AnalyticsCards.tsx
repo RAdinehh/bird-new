@@ -113,7 +113,7 @@ export default function AnalyticsCards({
                     gap: 8,
                   }}>
                     <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} /><span>روند تخم‌گذاری</span></span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /><span>روند تخم‌گذاری</span></span>
                     </div>
                     <div style={{ display: 'flex', gap: 3 }}>
                       {([7, 30, 90] as const).map(d => (
@@ -221,7 +221,7 @@ export default function AnalyticsCards({
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
                   <KpiCard
                     icon="monthly_sales"
-                    label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>فروش ماه {momComparison.salesChange !== 0 && <OptionIcon icon={momComparison.salesChange > 0 ? 'profit_trend' : 'monthly_loss'} size={UI_TOKENS.icon.inlineHint} />}</span> as any}
+                    label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>فروش ماه {momComparison.salesChange !== 0 && <OptionIcon icon={momComparison.salesChange > 0 ? 'profit_trend' : 'monthly_loss'} size={UI_TOKENS.icon.inlineHint} moduleId="dsh" />}</span> as any}
                     value={salesThisMonth}
                     unit={`تومان${momComparison.salesChange !== 0 ? ` • ${momComparison.salesChange > 0 ? '+' : ''}${fmt.num(momComparison.salesChange)}٪` : ''}`}
                     color="accent"
@@ -266,7 +266,7 @@ export default function AnalyticsCards({
                     }}
                   >
                     <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--accent)', fontWeight: 700 }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /><span>طلب از مشتریان</span></span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /><span>طلب از مشتریان</span></span>
                     </span>
                     <span style={{ fontSize: 'var(--fs-md)', color: 'var(--accent)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                       {fmt.money(receivables)}

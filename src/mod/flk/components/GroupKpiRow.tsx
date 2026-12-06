@@ -44,15 +44,15 @@ export function GroupKpiRow({ group, onOpen }: GroupKpiRowProps) {
       }}
       title="کلیک برای گزارش کامل"
     >
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.sectionHeader} /> <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalCurrent)}</b></span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="flock" prefer="svg" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /> <b style={{ color: 'var(--text)' }}>{fmt.count(kpi.totalCurrent)}</b></span>
       {(kpi.totalMale > 0 || kpi.totalFemale > 0) && (
         <span title="نر / ماده"><AppIcon name="sex_male" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 2 }} />{fmt.count(kpi.totalMale)} / <AppIcon name="sex_female" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 2 }} />{fmt.count(kpi.totalFemale)}</span>
       )}
       {kpi.totalDeaths > 0 && (
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} prefer="svg" size={UI_TOKENS.icon.inlineHint} /><b style={{ color: mortalityTone }}>{fmt.count(kpi.totalDeaths)}</b> ({fmt.num(kpi.mortalityRate)}٪)</span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon={resolveCategoryIconKey('production', 'mortality')} prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><b style={{ color: mortalityTone }}>{fmt.count(kpi.totalDeaths)}</b> ({fmt.num(kpi.mortalityRate)}٪)</span>
       )}
-      {kpi.totalCost > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>{fmt.num(kpi.totalCost / 1_000_000)}M</b></span>}
-      {kpi.totalRevenue > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="profit_trend" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: profitTone }}>{fmt.num(kpi.totalProfit / 1_000_000)}M</b></span>}
+      {kpi.totalCost > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b style={{ color: 'var(--text)' }}>{fmt.num(kpi.totalCost / 1_000_000)}M</b></span>}
+      {kpi.totalRevenue > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="profit_trend" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b style={{ color: profitTone }}>{fmt.num(kpi.totalProfit / 1_000_000)}M</b></span>}
     </div>
   );
 }

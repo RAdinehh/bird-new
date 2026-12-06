@@ -68,7 +68,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
     <Modal
       open={open}
       onClose={handleClose}
-      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.fieldControl} /><span>جابجایی: {equipment.name}</span></span>}
+      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.fieldControl} moduleId="hal" /><span>جابجایی: {equipment.name}</span></span>}
       footer={
         <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
           <Btn

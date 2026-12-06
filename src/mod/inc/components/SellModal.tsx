@@ -100,7 +100,7 @@ export default function SellModal(props: SellModalProps) {
           borderRadius: 'var(--r-sm)',
           fontWeight: 700,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} /> جمع کل:</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> جمع کل:</span>
           <span>{fmt.money(total)}</span>
         </div>
       )}

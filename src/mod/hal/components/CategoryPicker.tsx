@@ -98,7 +98,7 @@ export default function CategoryPicker({ open, onClose, onPick, grouped }: Props
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   background: soft, color,
                 }}>
-                  <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.fieldControl} />
+                  <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.fieldControl} moduleId="hal" />
                 </span>
                 <span style={{ flex: 1, fontSize: 'var(--fs-base)', fontWeight: 600, color: 'var(--text)' }}>{label}</span>
                 {count > 0 && <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>{fmt.count(count)} {t('label_item_count')}</span>}

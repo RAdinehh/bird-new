@@ -84,12 +84,12 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}>
-              <OptionIcon icon={(detailList[0]?.type && EQUIP_LABELS[detailList[0].type]?.icon) || (detailCat && CATEGORY_LABELS[detailCat as keyof typeof CATEGORY_LABELS]?.icon) || 'auxiliary'} size={UI_TOKENS.icon.fieldControl} />
+              <OptionIcon icon={(detailList[0]?.type && EQUIP_LABELS[detailList[0].type]?.icon) || (detailCat && CATEGORY_LABELS[detailCat as keyof typeof CATEGORY_LABELS]?.icon) || 'auxiliary'} size={UI_TOKENS.icon.fieldControl} moduleId="hal" />
             </span>
             <span>{detailCatLabel}</span>
             {detailTone !== 'none' && (
               <span style={{ fontSize: 14 }}>
-                <OptionIcon icon={detailTone === 'ok' ? 'equip_healthy' : detailTone === 'low' ? 'equip_service' : detailTone === 'very-low' ? 'equip_broken' : detailTone === 'over' ? 'equip_repairing' : 'equip_retired'} size={UI_TOKENS.icon.inlineHint} />
+                <OptionIcon icon={detailTone === 'ok' ? 'equip_healthy' : detailTone === 'low' ? 'equip_service' : detailTone === 'very-low' ? 'equip_broken' : detailTone === 'over' ? 'equip_repairing' : 'equip_retired'} size={UI_TOKENS.icon.inlineHint} moduleId="hal" />
               </span>
             )}
           </span>
@@ -147,7 +147,7 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     flexShrink: 0,
                   }}>
-                    <OptionIcon icon={EQUIP_LABELS[e.type]?.icon || CATEGORY_LABELS[e.category]?.icon || 'auxiliary'} size={UI_TOKENS.icon.fieldControl} />
+                    <OptionIcon icon={EQUIP_LABELS[e.type]?.icon || CATEGORY_LABELS[e.category]?.icon || 'auxiliary'} size={UI_TOKENS.icon.fieldControl} moduleId="hal" />
                   </span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.name}</div>
@@ -161,13 +161,13 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}><OptionIcon icon="action_edit" size={UI_TOKENS.icon.inlineHint} /></button>
+                  }}><OptionIcon icon="action_edit" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /></button>
                   <button type="button" onClick={() => removeEquip(e.id, e.name)} aria-label={t('action_delete')} style={{
                     width: 32, height: 32, borderRadius: 'var(--r-sm)',
                     background: 'var(--input-bg)', border: '1px solid var(--border)',
                     cursor: 'pointer', fontSize: 'var(--fs-base)', padding: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} /></button>
+                  }}><OptionIcon icon="action_delete" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /></button>
                 </div>
               ))}
             </div>

@@ -125,7 +125,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
         <MasterRedirectModal />
         {undoData && <UndoBar label="حذف شد" onUndo={undoDelete} onDismiss={() => setUndoData(null)} />}
         <Empty
-          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} moduleId="brd" />}
           title="اول باید پرنده بسازید"
           desc="نژاد به پرنده متصل می‌شود. اول به تب «پرنده‌ها» بروید و یک پرنده بسازید." />
       </PageContainer>
@@ -196,7 +196,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="breed" size={UI_TOKENS.icon.heroEmpty} moduleId="brd" />}
           title="نژادی ثبت نشده"
           desc="برای هر نوع پرنده می‌توانید چند نژاد تعریف کنید؛ مانند مرغ مرندی، بوقلمون برنز، اردک پکنی و بلدرچین ژاپنی."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن نژاد</Btn>} />

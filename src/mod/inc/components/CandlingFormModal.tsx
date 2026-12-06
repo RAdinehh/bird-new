@@ -97,7 +97,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       }
     >
       <SectionTitle>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} />
+        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
         {' '}زمان‌بندی
       </SectionTitle>
 
@@ -110,7 +110,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           color: 'var(--accent)', fontWeight: 700,
           display: 'flex', justifyContent: 'space-between',
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={UI_TOKENS.icon.sectionHeader} /> {firstSelectedBirdName}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="chick" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> {firstSelectedBirdName}</span>
           <span>مدت {fmt.day(profile.totalDays)} روز • قفل {fmt.day(profile.lockdownDay)}</span>
         </div>
       ) : null}
@@ -134,7 +134,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       </Grid2>
 
       <SectionTitle>
-        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} />
+        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
         {' '}انتخاب ورودی‌ها
       </SectionTitle>
 

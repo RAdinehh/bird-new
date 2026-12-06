@@ -4,16 +4,54 @@ import React from 'react';
 import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
 import { normalizePersianText } from '../domain/normalizeFa';
 
-export interface FrameAwareOptions {
-  readonly frameSize?: number;
-  readonly safeMargin?: number;
-  readonly hasBadge?: boolean;
-}
+export type FrameShape = 'square' | 'rounded' | 'circle';
 
 export interface FrameAwareOptions {
   readonly frameSize?: number;
   readonly safeMargin?: number;
   readonly hasBadge?: boolean;
+  readonly frameShape?: FrameShape;
+  readonly isDark?: boolean;
+  readonly inline?: boolean;
+}
+
+export const RTL_FLIP_ICON_KEYS: ReadonlySet<string> = new Set([
+  'cal_arrow_right',
+  'cal_arrow_left',
+  'undo_reset',
+  'price_chart_trend',
+  'profit_trend',
+  'stock_in',
+  'stock_out',
+  'delivery_truck_green',
+]);
+
+export function shouldRtlFlipIcon(key: string): boolean {
+  return RTL_FLIP_ICON_KEYS.has(key);
+}
+
+export interface OpticalTransformOptions {
+  readonly rtlFlip?: boolean;
+  readonly inline?: boolean;
+}
+
+export function getOpticalTransform(key: string, opts?: OpticalTransformOptions): string | undefined {
+  const entry = (ICON_OPTICAL_WEIGHTS as Record<string, (typeof ICON_OPTICAL_WEIGHTS)[string] | undefined>)[key];
+  const parts: string[] = [];
+  if (entry) {
+    const ox = entry.offsetX ?? 0;
+    const oy = entry.offsetY ?? 0;
+    if (Math.abs(ox) >= 0.001 || Math.abs(oy) >= 0.001) {
+      parts.push(`translate(${(ox * 100).toFixed(2)}%, ${(oy * 100).toFixed(2)}%)`);
+    }
+  }
+  if (opts?.inline) {
+    parts.push('translateY(0.06em)');
+  }
+  if (opts?.rtlFlip) {
+    parts.push('scaleX(-1)');
+  }
+  return parts.length > 0 ? parts.join(' ') : undefined;
 }
 
 export function getOpticalSize(
@@ -23,7 +61,16 @@ export function getOpticalSize(
 ): number | string {
   if (typeof size !== 'number') return size;
   const entry = (ICON_OPTICAL_WEIGHTS as Record<string, (typeof ICON_OPTICAL_WEIGHTS)[string] | undefined>)[key];
-  let scale = entry ? entry.scale : 1.0;
+  const rawScale = entry ? entry.scale : 1.0;
+
+  // منحنی میراشونده غیرخطی: در 16px اثر کامل، در 48px+ میرا تا 0.35
+  const damping = Math.max(0.35, Math.min(1, 1 - (size - 16) / 48));
+  let scale = 1 + (rawScale - 1) * damping;
+
+  // جبران هاله‌زنی تم تاریک (Dark Mode Halation Compensation)
+  if (frame?.isDark) {
+    scale *= 0.96;
+  }
 
   if (frame?.hasBadge) {
     scale = Math.min(scale, 1.18);
@@ -33,7 +80,11 @@ export function getOpticalSize(
 
   if (typeof frame?.frameSize === 'number' && frame.frameSize > 0) {
     const margin = typeof frame.safeMargin === 'number' ? Math.max(0, frame.safeMargin) : 3;
-    const maxAllowed = Math.max(12, frame.frameSize - margin * 2);
+    const effectiveFrame =
+      frame.frameShape === 'circle'
+        ? Math.floor(frame.frameSize * Math.SQRT1_2)
+        : frame.frameSize;
+    const maxAllowed = Math.max(12, effectiveFrame - margin * 2);
     computed = Math.min(computed, maxAllowed);
   }
 
@@ -220,6 +271,10 @@ interface AppIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   safeMargin?: number;
   hasBadge?: boolean;
   observeFrame?: boolean;
+  frameShape?: FrameShape;
+  isDark?: boolean;
+  inline?: boolean;
+  rtlFlip?: boolean;
 }
 
 export const AppIcon: React.FC<AppIconProps> = ({
@@ -228,6 +283,10 @@ export const AppIcon: React.FC<AppIconProps> = ({
   frameSize,
   safeMargin,
   hasBadge,
+  frameShape,
+  isDark,
+  inline,
+  rtlFlip,
   observeFrame = false,
   style,
   onError,
@@ -277,6 +336,9 @@ export const AppIcon: React.FC<AppIconProps> = ({
     frameSize: measuredFrame,
     safeMargin,
     hasBadge,
+    frameShape,
+    isDark,
+    inline,
   });
 
   return (
@@ -293,6 +355,7 @@ export const AppIcon: React.FC<AppIconProps> = ({
         verticalAlign: 'middle',
         objectFit: 'contain',
         ...style,
+        transform: [getOpticalTransform(key, { rtlFlip, inline }), style?.transform].filter(Boolean).join(" ") || undefined
       }}
       {...props}
     />

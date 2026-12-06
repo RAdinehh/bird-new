@@ -166,7 +166,7 @@ export default function CandlingEntryRow(props: CandlingEntryRowProps) {
             مجموع تلفات: {fmt.count(sum)} از {fmt.count(baseInfo.base)}
             {remaining > 0 && ' • باقی — ' + fmt.count(remaining)}
             {remaining < 0 && ' — بیشتر از مبنای مرحله قبل!'}
-            {remaining === 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} /> کامل</span>}
+            {remaining === 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> کامل</span>}
           </div>
 
           <Grid2>

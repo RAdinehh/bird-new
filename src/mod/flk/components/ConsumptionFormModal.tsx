@@ -76,7 +76,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
     <Modal open={open} onClose={onClose} title={'ثبت دان/آب — ' + flock.name}>
 
       {/* ═══ داده اصلی — دو ستونه ═══ */}
-      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} /> داده اصلی</span></div>
+      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> داده اصلی</span></div>
 
       <Grid2>
         <Field label={t('label_date')} required>
@@ -134,7 +134,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
       </Grid2>
 
       {/* ═══ جزئیات — تک ستونه ═══ */}
-      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} /> جزئیات — اختیاری</span></div>
+      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> جزئیات — اختیاری</span></div>
 
       <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
         <Select value={source} onChange={e => setSource(e.target.value as any)}>
@@ -165,7 +165,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
           borderRadius: 'var(--r-sm)',
           marginTop: 4,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود</span>
         </div>
       )}
 

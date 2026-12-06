@@ -45,7 +45,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
           background: soft, color,
           overflow: 'hidden',
           flexShrink: 0,
-        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.inlineHint} /> : icon}</span>
+        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.inlineHint} moduleId="hal" /> : icon}</span>
         <span style={{
           fontSize: 'var(--fs-2xs)',
           opacity: 0.9,

@@ -9,7 +9,7 @@ import { UI_TOKENS } from '../../../../../shr/ui/uiTokens';
 
 const F = ({ label, icon, children }: { label: string; icon?: string; children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-    <label style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon && <OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} />}{label}</label>
+    <label style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5 }}>{icon && <OptionIcon icon={icon} size={UI_TOKENS.icon.inlineHint} moduleId="set" />}{label}</label>
     {children}
   </div>
 );

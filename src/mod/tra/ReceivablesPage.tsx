@@ -235,13 +235,13 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* سوییچ نوع — فشرده */}
       <div style={{ display: 'flex', gap: 6, marginBottom: 4 }}>
         <button onClick={() => setKind('sale')} style={tab(kind === 'sale')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={UI_TOKENS.icon.inlineHint} /> مطالبات</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_cash" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> مطالبات</span>
         </button>
         <button onClick={() => setKind('purchase')} style={tab(kind === 'purchase')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} /> بدهی</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="pay_check" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> بدهی</span>
         </button>
         <button onClick={() => setKind('deal')} style={tab(kind === 'deal')}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="handshake_deal_green" size={UI_TOKENS.icon.inlineHint} /> {t('trades')}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="handshake_deal_green" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> {t('trades')}</span>
         </button>
       </div>
 
@@ -315,7 +315,7 @@ export default function ReceivablesPage({ active = true }: { active?: boolean } 
       {/* خالی */}
       {effectiveTotal === 0 ? (
         <Empty
-          icon={<OptionIcon icon={kind === 'sale' ? 'stock_in' : kind === 'deal' ? 'handshake_deal_green' : 'stock_out'} size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon={kind === 'sale' ? 'stock_in' : kind === 'deal' ? 'handshake_deal_green' : 'stock_out'} size={UI_TOKENS.icon.heroEmpty} moduleId="tra" />}
           title={kind === 'sale' ? 'طلبی وجود ندارد' : kind === 'deal' ? 'معامله باز وجود ندارد' : 'بدهی وجود ندارد'}
           desc={kind === 'deal' ? 'همه‌ی معاملات تسویه شده‌اند.' : 'همه‌ی فاکتورها تسویه شده‌اند.'}
         />

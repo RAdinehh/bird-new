@@ -219,7 +219,7 @@ export default function FeedSection({ form, setForm }: Props) {
       </div>
 
    <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginBottom: 6 }}>
-    <OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} /> منابع دان مصرفی
+    <OptionIcon icon="feed" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> منابع دان مصرفی
     
    </div>
 
@@ -412,7 +412,7 @@ export default function FeedSection({ form, setForm }: Props) {
    {form.waterMethod !== 'manual' && form.waterMethod !== '' && (
     <>
      <div style={{ padding: 'var(--pad-normal)', background: 'var(--info-soft)', border: '1px solid var(--info)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--info)', fontWeight: 600 }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> سیستم {WATER_SYSTEM_LABEL[form.waterMethod as 'nipple' | 'trough' | 'tank']} — مقدار تخمینی روزانه را وارد کنید</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> سیستم {WATER_SYSTEM_LABEL[form.waterMethod as 'nipple' | 'trough' | 'tank']} — مقدار تخمینی روزانه را وارد کنید</span>
      </div>
      <Field label="آب مصرفی" required={isWaterAuto}>
       <NumField placeholder="۱۰۰" value={form.waterAmount} onChange={e => setForm({ ...form, waterAmount: e.target.value })} unit="L" min={0} />

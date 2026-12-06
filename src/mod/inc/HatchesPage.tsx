@@ -306,7 +306,7 @@ export default function HatchesPage({ initialEntry = '', onGoTo, active = true }
       />
 
       {filtered.length === 0 ? (
-        <Empty icon={<OptionIcon icon="chick" size={UI_TOKENS.icon.heroEmpty} />}
+        <Empty icon={<OptionIcon icon="chick" size={UI_TOKENS.icon.heroEmpty} moduleId="inc" />}
           title="هچی ثبت نشده" desc="نتیجه‌ی نهایی را ثبت کنید."
           action={<Btn variant="primary" onClick={() => openNew()}>+ ثبت هچ</Btn>} />
       ) : (

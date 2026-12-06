@@ -272,7 +272,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
             )}
             {enabled && !isValid && (
               <div style={{ marginTop: 6, padding: 'var(--pad-tight)', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> حداقل ۲ گله برای ادغام لازم است</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> حداقل ۲ گله برای ادغام لازم است</span>
               </div>
             )}
           </div>

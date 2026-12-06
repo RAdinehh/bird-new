@@ -321,11 +321,11 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
       {devices.length > 0 && (
         <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, padding: '0 4px' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(devices.length)} دستگاه</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equipment" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> {fmt.count(devices.length)} دستگاه</span>
         </div>
       )}
       {list.length === 0 ? (
-        <Empty icon={<OptionIcon icon="incubator" size={UI_TOKENS.icon.heroEmpty} />}
+        <Empty icon={<OptionIcon icon="incubator" size={UI_TOKENS.icon.heroEmpty} moduleId="inc" />}
           title="هنوز دستگاهی نساخته‌اید" desc="اولین دستگاه جوجه‌کشی خود را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن دستگاه</Btn>} />
       ) : (

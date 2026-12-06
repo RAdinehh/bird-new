@@ -46,7 +46,7 @@ function FeatureToggle({ icon, title, desc, featureKey, defaultOn = true }: { ic
       background: 'var(--card)', border: '1px solid var(--border)',
       borderRadius: 'var(--r-md)',
     }}>
-      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
+      <OptionIcon icon={icon} prefer="svg" size={UI_TOKENS.icon.fieldControl} moduleId="set" />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 600 }}>{title}</div>
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{desc}</div>
@@ -107,7 +107,7 @@ export default function ModulesTab() {
         fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)',
         display: 'flex', alignItems: 'center', gap: 6,
       }}>
-        <OptionIcon icon="tab_system" size={UI_TOKENS.icon.inlineHint} /> ویژگی‌های داخلی
+        <OptionIcon icon="tab_system" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> ویژگی‌های داخلی
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -160,7 +160,7 @@ export default function ModulesTab() {
               }}
             >
               <span style={{ fontSize: 18, lineHeight: 1, flexShrink: 0 }} aria-hidden="true">
-                <OptionIcon icon={m.icon || 'ui_modules_grid'} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
+                <OptionIcon icon={m.icon || 'ui_modules_grid'} prefer="svg" size={UI_TOKENS.icon.fieldControl} moduleId="set" />
               </span>
               <span style={{
                 flex: 1,

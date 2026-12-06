@@ -245,7 +245,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="bird" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="bird" size={UI_TOKENS.icon.heroEmpty} moduleId="brd" />}
           title="هنوز پرنده‌ای اضافه نکرده‌اید"
           desc="اولین پرنده‌ی خود را بسازید (مانند مرغ یا بوقلمون). بعد از آن می‌توانید نژادهایش را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن پرنده</Btn>}

@@ -64,7 +64,7 @@ export default function HallEquipCatCard({ cat, count, tone, pct, onClick }: Pro
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           background: soft, color, flexShrink: 0,
         }}>
-          <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.inlineHint} />
+          <OptionIcon icon={getCategoryLabel(cat)?.icon || cat} size={UI_TOKENS.icon.inlineHint} moduleId="hal" />
         </span>
         <span style={{
           flex: 1,

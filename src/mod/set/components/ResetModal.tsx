@@ -27,7 +27,7 @@ export default function ResetModal({ open, onClose, onConfirm }: Props) {
         }
       >
         <div style={{ textAlign: 'center', fontSize: 'var(--fs-md)', lineHeight: 1.9 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} /> تمام گله‌ها،</span> سالن‌ها، معاملات، مخاطبین و تنظیمات پاک می‌شوند.
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> تمام گله‌ها،</span> سالن‌ها، معاملات، مخاطبین و تنظیمات پاک می‌شوند.
           <br />
           <span style={{ color: 'var(--danger)', fontSize: 'var(--fs-sm)', fontWeight: 700 }}>
             این عمل قابل بازگشت نیست.

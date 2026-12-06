@@ -765,13 +765,13 @@ export default function FlockComparisonPanel({
           </CardSection>
 
           <CardSection
-            title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} /><span>{t('action_export')}</span></span>}
+            title={<span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('export', 'report')} size={UI_TOKENS.icon.fieldControl} moduleId="arc" /><span>{t('action_export')}</span></span>}
             meta={`${fmt.count(orderedCandidates.length)} از ${fmt.count(MAX_FLOCKS)} گله`}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <Btn size="sm" variant="primary" disabled={!canCompare} onClick={handleExportCSV}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.inlineHint} /><span>خروجی CSV</span></span></Btn>
-                <Btn size="sm" variant="primary" disabled={!canCompare} onClick={handleExportPDF}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.inlineHint} /><span>خروجی PDF</span></span></Btn>
+                <Btn size="sm" variant="primary" disabled={!canCompare} onClick={handleExportCSV}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'csv')} size={UI_TOKENS.icon.inlineHint} moduleId="arc" /><span>خروجی CSV</span></span></Btn>
+                <Btn size="sm" variant="primary" disabled={!canCompare} onClick={handleExportPDF}><span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('export', 'pdf')} size={UI_TOKENS.icon.inlineHint} moduleId="arc" /><span>خروجی PDF</span></span></Btn>
               </div>
             </div>
           </CardSection>

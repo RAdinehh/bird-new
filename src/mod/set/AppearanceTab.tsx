@@ -150,7 +150,7 @@ export default function AppearanceTab() {
                 color: i === 0 ? 'var(--accent)' : 'var(--dim)',
                 fontWeight: i === 0 ? 600 : 400
               }}>
-                <OptionIcon icon={m ? m.icon : undefined} prefer="svg" size={UI_TOKENS.icon.fieldControl} />
+                <OptionIcon icon={m ? m.icon : undefined} prefer="svg" size={UI_TOKENS.icon.fieldControl} moduleId="set" />
                 <span style={{ fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
                   {m ? m.name : '—'}
                 </span>

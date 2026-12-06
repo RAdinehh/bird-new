@@ -292,7 +292,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
         tone="info"
       />
       <div style={{ display: 'flex', gap: 6, padding: '0 8px 8px' }}>
-        <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="broken" size={UI_TOKENS.icon.inlineHint} /> ثبت دور ریخت</span></Btn>
+        <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="broken" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> ثبت دور ریخت</span></Btn>
       </div>
       <FilterBar
         filterDefs={config.filterDefs}
@@ -327,7 +327,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="egg" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="egg" size={UI_TOKENS.icon.heroEmpty} moduleId="egg" />}
           title="تخم‌گذاری ثبت نشده"
           desc={activeFlocks.length === 0 ? 'اول یک گله تخم‌گذار بسازید.' : 'اولین تخم‌گذاری امروز را ثبت کنید.'}
           action={<Btn variant="primary" onClick={openNew}>+ ثبت تخم‌گذاری</Btn>}

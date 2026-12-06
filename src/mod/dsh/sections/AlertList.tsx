@@ -27,7 +27,7 @@ export default function AlertList({ active, counts, nav }: Props) {
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 4px 8px' }}>
                   <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_bell" size={UI_TOKENS.icon.sectionHeader} /><span>هشدارهای فعال</span></span> ({fmt.count(counts.total)})
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="alert_bell" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /><span>هشدارهای فعال</span></span> ({fmt.count(counts.total)})
                   </span>
                   <span onClick={() => nav('/alt')} style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', cursor: 'pointer' }}>
                     مشاهده همه ←
@@ -50,7 +50,7 @@ export default function AlertList({ active, counts, nav }: Props) {
                         cursor: 'pointer'
                       }}
                     >
-                      <OptionIcon icon={resolveAlertIcon(a)} size={UI_TOKENS.icon.fieldControl} />
+                      <OptionIcon icon={resolveAlertIcon(a)} size={UI_TOKENS.icon.fieldControl} moduleId="dsh" />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{
                           fontSize: 'var(--fs-sm)', fontWeight: 600,

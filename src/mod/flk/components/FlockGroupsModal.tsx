@@ -68,7 +68,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
     <Modal open={open} onClose={onClose} title={'گروه‌های «' + flock.name + '»'}>
       {availableGroups.length === 0 ? (
         <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-          <div style={{ marginBottom: 8 }}><OptionIcon icon="folder" size={UI_TOKENS.icon.galleryCard} /></div>
+          <div style={{ marginBottom: 8 }}><OptionIcon icon="folder" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
           <div>هنوز گروهی نساخته‌ای</div>
           <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>
             از منوی گله‌ها → «گروه‌ها» گروه بساز
@@ -107,7 +107,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
                   disabled={isSmart}
                   style={{ accentColor: isSmart ? 'var(--purple)' : 'var(--accent)' }}
                 />
-                <OptionIcon icon={TYPE_ICON[g.type]} size={UI_TOKENS.icon.inlineHint} />
+                <OptionIcon icon={TYPE_ICON[g.type]} size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 600, fontSize: 'var(--fs-sm)' }}>
                     {g.name}
@@ -116,7 +116,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
                         marginRight: 6, fontSize: 9, fontWeight: 700,
                         color: 'var(--purple)', background: 'rgba(168,85,247,.15)',
                         padding: '1px 6px', borderRadius: 4,
-                      }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} /> خودکار</span></span>
+                      }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> خودکار</span></span>
                     )}
                   </div>
                   {g.description && (

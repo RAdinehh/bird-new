@@ -115,7 +115,7 @@ export default function SexingHistoryModal({ open, onClose, flock }: Props) {
                 paddingBottom: 6,
                 marginBottom: 6,
               }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="cal_today" size={UI_TOKENS.icon.sectionHeader} /><span>{getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}</span></span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="cal_today" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /><span>{getGlobalFormat().raw.digits(String(g.label), getGlobalFormat().units.numberFormat)}</span></span>
               </div>
 
               {/* wrapper کل گروه */}

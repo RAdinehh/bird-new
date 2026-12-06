@@ -44,7 +44,7 @@ export default function PickHatchModal({ open, onClose, onSelect }: Props) {
     <Modal open={open} onClose={onClose} title="انتخاب هچ (جوجه‌کشی)">
       {availableHatches.length === 0 ? (
         <div style={{ padding: 'var(--sp-8)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={UI_TOKENS.icon.galleryCard} /></div>
+          <div style={{ marginBottom: 8, display: "flex", justifyContent: "center" }}><OptionIcon icon="bird" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
           <div>هیچ هچ آماده‌ای پیدا نشد</div>
           <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>ابتدا از بخش جوجه‌کشی، نتیجه هچ ثبت کنید</div>
         </div>

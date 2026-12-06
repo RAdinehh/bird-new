@@ -253,7 +253,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
       {list.length === 0 ? (
         <Empty
-          icon={<OptionIcon icon="stats" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="stats" size={UI_TOKENS.icon.heroEmpty} moduleId="fed" />}
           title="نیازی ثبت نشده"
           desc="نیازهای غذایی هر مرحله از پرورش را تعریف کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن نیاز</Btn>}
@@ -361,11 +361,11 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
         {presetAvailable ? (
           <Btn size="sm" full onClick={applyPreset}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} /> پر کردن خودکار با مقادیر پیش‌فرض</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="fed" /> پر کردن خودکار با مقادیر پیش‌فرض</span>
           </Btn>
         ) : null}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} /> نیازهای مغذی</span></SectionTitle>
+        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> نیازهای مغذی</span></SectionTitle>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label={t('nutrient_energy')}><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>

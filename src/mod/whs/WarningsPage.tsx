@@ -45,7 +45,7 @@ export default function WarningsPage() {
         tone="info"
       />
         <Empty
-          icon={<OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
           title="همه‌چیز مرتب است"
           desc="هیچ هشداری در انبار وجود ندارد."
         />
@@ -72,7 +72,7 @@ export default function WarningsPage() {
 
       {totalWarnings === 0 ? (
         <Empty
-          icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} />}
+          icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
           title="نتیجه‌ای پیدا نشد"
           desc="هیچ هشداری با فیلترهای فعلی هم‌خوانی ندارد."
         />
@@ -85,7 +85,7 @@ export default function WarningsPage() {
         borderRadius: 'var(--r-lg)',
       }}>
         <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--warn)', fontWeight: 700, marginBottom: 10 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} /> {fmt.count(totalWarnings)} هشدار</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> {fmt.count(totalWarnings)} هشدار</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: 4 }}>
           <StatBox icon="expired" label="منقضی" value={fmt.count(expired.length)} tone={expired.length > 0 ? 'danger' : 'default'} />

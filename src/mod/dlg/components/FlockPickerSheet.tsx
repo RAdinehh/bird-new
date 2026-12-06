@@ -66,7 +66,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
         )}
         {items.length === 0 && (
           <div style={{ padding: '24px 16px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <OptionIcon icon="chicken" size={UI_TOKENS.icon.kpiCard} />
+            <OptionIcon icon="chicken" size={UI_TOKENS.icon.kpiCard} moduleId="dlg" />
             <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)' }}>
               هنوز گله فعالی ثبت نشده است
             </div>

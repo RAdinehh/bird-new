@@ -55,7 +55,7 @@ export default function AboutTab() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 28, color: '#fff', fontWeight: 700,
             flexShrink: 0,
-          }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={UI_TOKENS.icon.galleryCard} /></div>
+          }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={UI_TOKENS.icon.galleryCard} moduleId="set" /></div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700 }}>
               مدیریت مرغداری

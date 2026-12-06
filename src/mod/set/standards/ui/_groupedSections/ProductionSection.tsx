@@ -301,7 +301,7 @@ export default function ProductionSection({ std, def, updateBird, overrides, set
             background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',
             fontSize: 11, color: 'var(--muted)', lineHeight: 1.8,
           }}>
-            <OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} /> <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
+            <OptionIcon icon="candling" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> <b style={{ color: 'var(--text)' }}>روزهای تخم‌نما:</b>{' '}
             {std.incubation.candlingDays.join(' • ')}
           </div>
         )}

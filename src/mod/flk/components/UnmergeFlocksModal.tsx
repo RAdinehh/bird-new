@@ -176,7 +176,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
           {targetItem && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-                <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} /> گله اصلی (فعلی)</span>
+                <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> گله اصلی (فعلی)</span>
                 <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--info, #0284c7)', background: 'var(--info-soft, rgba(2,132,199,.08))', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>{t('status_active')}</span>
               </div>
               <div style={{ padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-md)' }}>
@@ -199,7 +199,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
             <div>
               <div style={{ marginBottom: 8, paddingBottom: 6, borderBottom: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', marginBottom: 2 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} /> منابع ادغام‌شده ({fmt.count(sourceItems.length)} گله)</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="flk" /> منابع ادغام‌شده ({fmt.count(sourceItems.length)} گله)</span>
                 </div>
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.6 }}>
                   این گله از ادغام {fmt.count(sourceItems.length)} گله ساخته شده. برای بازگردانی یکی را انتخاب کنید.

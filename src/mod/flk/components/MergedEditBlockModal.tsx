@@ -30,7 +30,7 @@ export default function MergedEditBlockModal({ open, onClose, onUnmerge, flockNa
       }
     >
       <div style={{ padding: 'var(--pad-normal)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16 }}>
-        <OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} />
+        <OptionIcon icon="alert_important" size={UI_TOKENS.icon.galleryCard} moduleId="flk" />
         <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.8, color: 'var(--text)' }}>
           {t('flock')} <b>«{flockName}»</b> از ادغام چند گله دیگر ساخته شده است و داده‌های آن با گله اصلی یکی شده است.
           <br /><br />
