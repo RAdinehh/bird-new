@@ -15,6 +15,7 @@ import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 export default function WarningsPage() {
   const fmt = useFormat();
+  const coldTag = (it: Item) => it.storage === 'fridge' ? ' • زنجیره سرد (یخچال)' : it.storage === 'freezer' ? ' • زنجیره سرد (فریزر)' : '';
   const navigate = useNavigate();
   const { items, movements } = useWhs();
   const activeItems = useMemo(() => items.filter((i) => !i.archived), [items]);
@@ -115,7 +116,12 @@ export default function WarningsPage() {
           icon="expired"
           color="red"
           items={expired}
-          renderLine={(it) => `تاریخ انقضا گذشته — ${fmt.day(Math.abs(daysToExpiry(it.expireDate) || 0))} روز پیش`}
+          renderLine={(it) => {
+            const eff = getEffectiveExpiry(it, movements);
+            const d = Math.abs(eff.daysLeft ?? daysToExpiry(it.expireDate) ?? 0);
+            const batchHint = eff.source === 'batch' && eff.nearestDate ? ` (بچ ${fmt.date(eff.nearestDate)})` : '';
+            return `تاریخ انقضا گذشته — ${fmt.day(d)} روز پیش${batchHint}${coldTag(it)}`;
+          }}
         />
       ) : null}
 
@@ -148,7 +154,7 @@ export default function WarningsPage() {
             const eff = getEffectiveExpiry(it, movements);
             const d = eff.daysLeft ?? daysToExpiry(it.expireDate) ?? 0;
             const batchHint = eff.source === 'batch' && eff.nearestDate ? ` (بچ ${fmt.date(eff.nearestDate)})` : '';
-            return `${fmt.day(d)} روز تا انقضا${batchHint}`;
+            return `${fmt.day(d)} روز تا انقضا${batchHint}${coldTag(it)}`;
           }}
         />
       ) : null}

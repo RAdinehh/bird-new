@@ -16,6 +16,7 @@ import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import type { Person } from '../../ctc/store';
 import type { F } from '../MovesPage';
 import type React from 'react';
+import { useState, useEffect } from 'react';
 
 const REASONS_BY_TYPE: Record<MovementType, MovementReason[]> = {
   in: ['purchase', 'gift', 'return', 'adjustment'],
@@ -43,6 +44,11 @@ export default function MoveFormModal(props: Props) {
 
   const movements = useWhs((s) => s.movements);
   const selectedItem = items.find((i) => i.id === form.itemId);
+  const subUnits = (selectedItem?.subUnits || []).filter((s) => s.name && s.factor > 0);
+  const [subUnitIdx, setSubUnitIdx] = useState<number>(-1);
+  const [subQty, setSubQty] = useState<string>('');
+  useEffect(() => { setSubUnitIdx(-1); setSubQty(''); }, [form.itemId, open]);
+  const activeSub = subUnitIdx >= 0 ? subUnits[subUnitIdx] : null;
   const fefoInfo = form.type === 'out' && selectedItem ? getEffectiveExpiry(selectedItem, movements) : null;
   const currentStock = selectedItem ? getStockAt(selectedItem, (form as { locationId?: string }).locationId || 'stock') : 0;
   const isAdjustment = form.type === 'adjust';
@@ -116,13 +122,64 @@ export default function MoveFormModal(props: Props) {
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-            <Field label={t('unit_count')} required error={showError?.('quantity')} onTouch={() => markTouched?.('quantity')}>
-              <NumField placeholder="۰"
-                value={form.quantity}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, quantity: e.target.value })}
-                unit={selectedItem ? UNIT_LABEL[selectedItem.unit] : ''}
-                max={form.type === 'out' ? currentStock : undefined} min={0} />
-            </Field>
+            <Field
+            label={t('unit_count')}
+            required
+            hint={activeSub && Number(form.quantity) > 0 && selectedItem ? `معادل ${fmt.num(Number(form.quantity))} ${UNIT_LABEL[selectedItem.unit]}` : undefined}
+            error={showError?.('quantity')}
+            onTouch={() => markTouched?.('quantity')}
+          >
+            <NumField placeholder="۰"
+              value={activeSub ? subQty : form.quantity}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                const raw = e.target.value;
+                if (activeSub) {
+                  setSubQty(raw);
+                  const n = Number(raw);
+                  setForm({ ...form, quantity: raw === '' || isNaN(n) ? '' : String(Number((n * activeSub.factor).toFixed(4))) });
+                } else {
+                  setForm({ ...form, quantity: raw });
+                }
+              }}
+              unit={activeSub ? activeSub.name : (selectedItem ? UNIT_LABEL[selectedItem.unit] : '')}
+              max={form.type === 'out' ? (activeSub ? Number((currentStock / activeSub.factor).toFixed(4)) : currentStock) : undefined}
+              min={0} />
+            {subUnits.length > 0 && selectedItem ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => { setSubUnitIdx(-1); setSubQty(''); }}
+                  style={{
+                    padding: '2px 8px', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 600, cursor: 'pointer',
+                    border: subUnitIdx === -1 ? '1px solid var(--accent)' : '1px solid var(--border)',
+                    background: subUnitIdx === -1 ? 'var(--accent-soft)' : 'var(--card)',
+                    color: subUnitIdx === -1 ? 'var(--accent)' : 'var(--muted)',
+                  }}
+                >
+                  {UNIT_LABEL[selectedItem.unit]}
+                </button>
+                {subUnits.map((su, idx) => (
+                  <button
+                    key={`${su.name}-${idx}`}
+                    type="button"
+                    onClick={() => {
+                      setSubUnitIdx(idx);
+                      const baseNum = Number(form.quantity);
+                      setSubQty(baseNum > 0 ? String(Number((baseNum / su.factor).toFixed(4))) : '');
+                    }}
+                    style={{
+                      padding: '2px 8px', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 600, cursor: 'pointer',
+                      border: subUnitIdx === idx ? '1px solid var(--accent)' : '1px solid var(--border)',
+                      background: subUnitIdx === idx ? 'var(--accent-soft)' : 'var(--card)',
+                      color: subUnitIdx === idx ? 'var(--accent)' : 'var(--muted)',
+                    }}
+                  >
+                    {su.name} ({fmt.num(su.factor)})
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </Field>
             {!showError?.('quantity') && <FieldHint fieldPath={selectedItem ? `whs.qty_${selectedItem.unit}` : ''} value={form.quantity} context={{ itemId: form.itemId }} />}
           </div>
           <Field label={t('label_unit_price')}>
