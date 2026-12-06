@@ -59,3 +59,10 @@
 ## اگر ابهام داشتی
 
 **حدس نزن. `grep` کن. `sed -n` کن. `cat` کن.** حدس = همان اشتباهی که ۱۵ بار rollback داد.
+
+## قانون الزامی: بررسی کامپوننت‌ها و ابزارهای مشترک پیش از هر تغییر (Shared-First)
+قبل از ساخت هر کامپوننت UI، کارت آمار/KPI، فرم، فیلتر، یا منطق هوشمندی در `src/mod/`:
+1. ابتدا فهرست `src/shr/components/ui/` (از جمله `KpiCard`, `StatBox`, `SummaryCard`, `MiniStat`, `Modal`, `Sheet`, `Tabs`, `ActionMenu`, `AlertBox`, `QuantityUnitInput`) و `src/shr/components/` را بررسی کن و **فقط از کامپوننت مشترک ایمپورت کن**.
+2. برای هوشمندی قیمت/ناهنجاری و پروفایل‌های تورمی، ابتدا `src/shr/intelligence/` را بررسی کن و منطق موازی نساز.
+3. برای برچسب‌ها و واحدهای فارسی، ابتدا `src/shr/domain/dictionary` را بررسی کن و از `t('...')` استفاده کن.
+4. این قانون با گارد `[RCA-SHARED-UI-SHADOW]` در `npm run verify:guards` به‌صورت خودکار کنترل می‌شود.

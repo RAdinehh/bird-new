@@ -138,4 +138,37 @@ describe('Phase 3 RCA Architecture Guard (Cycles & Shared Components)', () => {
         `فایل‌ها:\n${rawSelectFiles.sort().join('\n')}`,
     ).toBeLessThanOrEqual(RCA_BASELINE.rawSelectFilesInMod);
   });
+
+  it(`[RCA-SHARED-UI-SHADOW] blocks duplicating shared src/shr/components/ui components inside src/mod/ (ceiling: 11)`, () => {
+    const uiDir = 'src/shr/components/ui';
+    const sharedUiNames = new Set<string>();
+    for (const file of fs.readdirSync(uiDir)) {
+      if (!file.endsWith('.tsx')) continue;
+      const src = fs.readFileSync(path.join(uiDir, file), 'utf8');
+      for (const m of src.matchAll(/export\s+(?:default\s+)?(?:function|const)\s+([A-Z][A-Za-z0-9]+)/g)) {
+        sharedUiNames.add(m[1]);
+      }
+    }
+    const shadows: string[] = [];
+    const walkMod = (dir: string) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) walkMod(p);
+        else if (p.endsWith('.tsx') || p.endsWith('.ts')) {
+          const src = fs.readFileSync(p, 'utf8');
+          for (const m of src.matchAll(/(?:^|\n)\s*(?:export\s+)?(?:default\s+)?(?:function|const)\s+([A-Z][A-Za-z0-9]+)\s*(?:\(|=)/g)) {
+            if (sharedUiNames.has(m[1])) shadows.push(`${p} -> ${m[1]}`);
+          }
+        }
+      }
+    };
+    walkMod('src/mod');
+    expect(
+      shadows.length,
+      `❌ [RULE: RCA-SHARED-UI-SHADOW] کامپوننت مشترک داخل src/mod/ دوباره ساخته شد (${shadows.length} > 11).\n` +
+      `✅ راه‌حل: قبل از ساخت هر کامپوننت UI، پوشه src/shr/components/ui/ را چک کنید و از نسخه مشترک ایمپورت کنید.\n` +
+      `موارد:
+${shadows.sort().join('\n')}`,
+    ).toBeLessThanOrEqual(11);
+  });
 });

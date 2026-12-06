@@ -16,6 +16,8 @@ import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { Row, SectionTitle , getWhsItemIcon } from '../helpers';
 import EntityLink from '../../../shr/components/EntityLink';
 import { CATEGORY_ICON, CATEGORY_LABEL, UNIT_LABEL, STORAGE_LABEL, stockWarning, expiryWarning, daysToExpiry, getAvgPrice } from '../store';
+import { getMovementMeta } from '../movementMeta';
+import StockHealthPill from './StockHealthPill';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { logAction } from '../../../cor/logger/auditLog';
@@ -156,7 +158,8 @@ export default function ItemCard(props: ItemCardProps) {
 
  {myMovements.length >0 ? (
  <>
- <SectionTitle>آخرین گردش‌ها ({fmt.count(myMovements.length)})</SectionTitle>
+ <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}><StockHealthPill item={it} movements={myMovements} /></div>
+      <SectionTitle>آخرین گردش‌ها ({fmt.count(myMovements.length)})</SectionTitle>
  {myMovements.slice(-3).reverse().map((m) =>{
  const inv = m.sourceModule === 'tra'&& m.sourceId ? useTra.getState().invoices.find(x =>x.id === m.sourceId) : undefined;
  const flkId = (m as any).flockId;
@@ -164,7 +167,7 @@ export default function ItemCard(props: ItemCardProps) {
  return (
  <div key={m.id} style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap'}}>
  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap'}}>
- <span>{m.type === 'in'? 'ورود': 'خروج'} {formatQty(m.quantity, it.unit)}</span>
+ <span>{getMovementMeta(m.type).label} {formatQty(m.quantity, it.unit)}</span>
  {inv ? createElement(EntityLink, { type: 'invoice', id: inv.id, label: formatInvoiceNumber(inv.number) }) : null}
  {flk ? createElement(EntityLink, { type: 'flock', id: flk.id, label: flk.name }) : null}
  </span>

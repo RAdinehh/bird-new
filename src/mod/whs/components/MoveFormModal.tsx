@@ -10,7 +10,7 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 import { getWhsItemIcon } from '../helpers';
 import { toFa } from '../../../shr/utils/fa';
 import { FieldHint } from '../../../shr/intelligence';
-import { MOVEMENT_REASON, UNIT_LABEL, CATEGORY_ICON, CATEGORY_LABEL, type MovementType, type MovementReason, type Item } from '../store';
+import { MOVEMENT_REASON, UNIT_LABEL, getStockAt, CATEGORY_ICON, CATEGORY_LABEL, type MovementType, type MovementReason, type Item } from '../store';
 import type { Person } from '../../ctc/store';
 import type { F } from '../MovesPage';
 import type React from 'react';
@@ -40,7 +40,7 @@ export default function MoveFormModal(props: Props) {
   const { open, setOpen, form, setForm, err, vErrors, showError, markTouched, items, filteredContacts, onSave } = props;
 
   const selectedItem = items.find((i) => i.id === form.itemId);
-  const currentStock = selectedItem?.currentStock || 0;
+  const currentStock = selectedItem ? getStockAt(selectedItem, (form as { locationId?: string }).locationId || 'stock') : 0;
   const isAdjustment = form.type === 'adjust';
   const isPurchase = form.reason === 'purchase';
   const isSale = form.reason === 'sale';

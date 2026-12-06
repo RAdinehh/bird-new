@@ -10,6 +10,7 @@ import { useState, useMemo, useEffect } from 'react';
 import MoveFormModal from './components/MoveFormModal';
 import { useFab } from '../../shr/hooks/useFab';
 import { useWhs, UNIT_LABEL, MOVEMENT_REASON, CATEGORY_ICON, type Movement, type MovementType, type MovementReason } from './store';
+import { getMovementMeta } from './movementMeta';
 import { formatQty } from '../../shr/utils/fa';
 import { useCtc } from '../ctc/store';
 import { Btn, Empty, PageContainer, Tag } from '../../shr/components/ui';;
@@ -209,7 +210,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
     // فیلتر مخاطبین بر اساس دلیل
   const isPurchase = form.reason === 'purchase';
   const isSale = form.reason === 'sale';
-  const isAdjustment = form.reason === 'adjustment';
+  const isAdjustment = form.type === 'adjust';
   const filteredContacts = isPurchase
     ? contacts.filter(c => c.roles.includes('supplier'))
     : isSale
@@ -292,7 +293,8 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
             const moveFlock = m.flockId ? flocks.find(f => f.id === m.flockId) : undefined;
             const moveInv = (m.sourceModule === 'tra' && m.sourceId) ? invoices.find(inv => inv.id === m.sourceId) : undefined;
             const isOpen = !ms.selectionMode && expandedId === m.id;
-            const accent = m.type === 'in' ? 'accent' : 'warn';
+            const meta = getMovementMeta(m.type);
+          const accent = meta.accent;
             const total = m.quantity * m.unitPrice;
 
             return (
@@ -307,7 +309,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
                 subtitle={`${fmt.date(m.date)} • ${MOVEMENT_REASON[m.reason]}`}
                 isOpen={isOpen}
                 onToggle={() => setExpandedId(isOpen ? null : m.id)}
-                badge={<Tag tone={m.type === 'in' ? 'green' : 'amber'}>{m.type === 'in' ? 'ورود' : 'خروج'}</Tag>}
+                badge={<Tag tone={meta.tone}>{meta.label}</Tag>}
                 stats={
                   <>
                     <span>مقدار: <b style={{ color: 'var(--text)' }}>{item ? formatQty(m.quantity, item.unit) : fmt.num(m.quantity)}</b></span>
@@ -318,7 +320,7 @@ export default function MovesPage({ active = true }: { active?: boolean } = {}) 
               >
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات گردش</SectionTitle>
  <Row l="کالا"v={item ? createElement(EntityLink, { type: "item", id: item.id, label: item.name }) : '—'} />
- <Row l={t('label_type')}v={m.type === 'in'? 'ورود': 'خروج'} />
+ <Row l={t('label_type')} v={meta.label} />
  <Row l="دلیل"v={MOVEMENT_REASON[m.reason]} />
  <Row l={t('label_date')}v={fmt.date(m.date)} />
  <Row l={t('label_amount')}v={item ? formatQty(m.quantity, item.unit) : fmt.num(m.quantity)} />

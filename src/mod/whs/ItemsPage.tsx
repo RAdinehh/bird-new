@@ -7,6 +7,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { VET_METHOD_LABEL } from '../../shr/constants/vetMethods';
 import { recordHistory } from '../../shr/intelligence';
 import ItemCard from './components/ItemCard';
+import WarehouseKpiBar from './components/WarehouseKpiBar';
 import ItemsFormModal from './components/ItemsFormModal';
 import { useFab } from '../../shr/hooks/useFab';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
@@ -432,6 +433,7 @@ export default function ItemsPage({ active = true }: { active?: boolean } = {}) 
           description="موجودی و قیمت از اینجا مدیریت می‌شود. برای ثبت خرید از فروشنده به بخش «معاملات → خرید» بروید. برای ضایعات یا اصلاح دستی به «انبار → ورود/خروج» بروید."
           tone="info"
         />
+        <WarehouseKpiBar items={items} movements={movements} />
         <FilterBar
           filterDefs={config.filterDefs}
           sortDefs={config.sortDefs}
