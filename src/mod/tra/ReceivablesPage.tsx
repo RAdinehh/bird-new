@@ -385,7 +385,7 @@ renderDetails={(d) => {
                       </div>
                       <div>
                         <Line l="دریافت‌شده" v={fmt.money(bal.paidIn)} />
-                        <Line l="باقی‌مانده" v={<span style={{ fontWeight: 800, color: balColor }}>{fmt.money(Math.abs(bal.balance))}ومان</span>} />
+                        <Line l="باقی‌مانده" v={<span style={{ fontWeight: 800, color: balColor }}>{fmt.money(Math.abs(bal.balance))}</span>} />
                       </div>
                       {(d.dueDate || (d.deferrals && d.deferrals.length > 0) || d.nextReminderAt || (d.reminderLog && d.reminderLog.length > 0)) && (
                         <div>

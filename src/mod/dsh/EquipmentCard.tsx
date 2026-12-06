@@ -82,7 +82,8 @@ export default function EquipmentCard({ nav }: Props) {
         <KpiCard
           icon="coin_stack_gold"
           label="ارزش تجهیزات"
-          value={stats.totalValue}
+          value={fmt.money(stats.totalValue, { compact: true, withUnit: false })}
+          fullValue={fmt.money(stats.totalValue)}
           unit={t('unit_toman')}
           color="accent"
           onClick={() => nav('/whs/items')}

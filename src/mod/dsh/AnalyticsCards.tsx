@@ -222,7 +222,8 @@ export default function AnalyticsCards({
                   <KpiCard
                     icon="monthly_sales"
                     label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>فروش ماه {momComparison.salesChange !== 0 && <OptionIcon icon={momComparison.salesChange > 0 ? 'profit_trend' : 'monthly_loss'} size={UI_TOKENS.icon.inlineHint} moduleId="dsh" />}</span> as any}
-                    value={salesThisMonth}
+                    value={fmt.money(salesThisMonth, { compact: true, withUnit: false })}
+          fullValue={fmt.money(salesThisMonth)}
                     unit={`تومان${momComparison.salesChange !== 0 ? ` • ${momComparison.salesChange > 0 ? '+' : ''}${fmt.num(momComparison.salesChange)}٪` : ''}`}
                     color="accent"
                     onClick={() => nav('/tra')}
@@ -230,7 +231,8 @@ export default function AnalyticsCards({
                   <KpiCard
                     icon="purchase"
                     label="خرید ماه"
-                    value={purchasesThisMonth}
+                    value={fmt.money(purchasesThisMonth, { compact: true, withUnit: false })}
+          fullValue={fmt.money(purchasesThisMonth)}
                     unit={`تومان${momComparison.purchaseChange !== 0 ? ` • ${momComparison.purchaseChange > 0 ? '+' : ''}${fmt.num(momComparison.purchaseChange)}٪` : ''}`}
                     color="warn"
                     onClick={() => nav('/tra')}
@@ -238,7 +240,8 @@ export default function AnalyticsCards({
                   <KpiCard
                     icon={profit >= 0 ? 'profit_trend' : 'monthly_loss'}
                   label={profit >= 0 ? 'سود ماه' : 'زیان ماه'}
-                    value={Math.abs(profit)}
+                    value={fmt.money(Math.abs(profit), { compact: true, withUnit: false })}
+          fullValue={fmt.money(Math.abs(profit))}
                     unit={t('unit_toman')}
                     color={profit >= 0 ? 'accent' : 'danger'}
                     onClick={() => nav('/rep')}
@@ -246,7 +249,8 @@ export default function AnalyticsCards({
                   <KpiCard
                     icon="inventory"
                     label="ارزش انبار"
-                    value={inventoryValue}
+                    value={fmt.money(inventoryValue, { compact: true, withUnit: false })}
+          fullValue={fmt.money(inventoryValue)}
                     unit={t('unit_toman')}
                     color="info"
                     onClick={() => nav('/whs')}

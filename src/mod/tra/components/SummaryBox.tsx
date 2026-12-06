@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
@@ -12,6 +13,7 @@ interface Props {
 
 export default function SummaryBox({ kind, totalInvoiced, totalOpen, settledAmount, dueSoonAmount, openCount }: Props) {
   const fmt = useFormat();
+  const [showExact, setShowExact] = useState(false);
   if (totalInvoiced <= 0) return null;
   const isSale = kind === 'sale';
   const isDeal = kind === 'deal';
@@ -31,18 +33,18 @@ export default function SummaryBox({ kind, totalInvoiced, totalOpen, settledAmou
           {fmt.money(totalInvoiced, { withUnit: false })} <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)' }}>{t('unit_toman')}</span>
         </span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, alignItems: 'center', borderTop: '1px solid rgba(148, 163, 184, 0.4)', paddingTop: 8 }}>
+      <div role="button" tabIndex={0} onClick={() => setShowExact((v) => !v)} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8, alignItems: 'center', borderTop: '1px solid rgba(148, 163, 184, 0.4)', paddingTop: 8, cursor: 'pointer' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1, whiteSpace: 'nowrap' }}>
           <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', fontWeight: 500 }}>باقی‌مانده</span>
-          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--warn)' }}>{fmt.money(totalOpen, { withUnit: false })}</span>
+          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--warn)' }}>{fmt.money(totalOpen, { compact: !showExact, withUnit: false })}</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1, whiteSpace: 'nowrap' }}>
           <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', fontWeight: 500 }}>{isDeal ? 'دریافت‌شده' : 'پرداخت‌شده'}</span>
-          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--accent)' }}>{fmt.money(settledAmount, { withUnit: false })}</span>
+          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--accent)' }}>{fmt.money(settledAmount, { compact: !showExact, withUnit: false })}</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1, whiteSpace: 'nowrap' }}>
           <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', fontWeight: 500 }}>نزدیک سرسید</span>
-          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--danger)' }}>{fmt.money(dueSoonAmount, { withUnit: false })}</span>
+          <span style={{ fontWeight: 800, fontVariantNumeric: 'tabular-nums', direction: 'ltr', fontSize: 'var(--fs-md)', color: 'var(--danger)' }}>{fmt.money(dueSoonAmount, { compact: !showExact, withUnit: false })}</span>
         </div>
       </div>
     </div>

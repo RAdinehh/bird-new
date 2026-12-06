@@ -1,3 +1,4 @@
+import { useState } from 'react';
 /**
  * FlocksKpiCards — ۳ کارت KPI بالای لیست گله‌ها
  * الگو: FOUNDATION-PATTERNS ب۲۲ (KPI Cards)
@@ -17,10 +18,13 @@ interface KpiCardProps {
   icon: string;
   label: string;
   value: string;
+  fullValue?: string;
   tone: 'accent' | 'purple' | 'info';
 }
 
-function KpiCard({ icon, label, value, tone }: KpiCardProps) {
+function KpiCard({ icon, label, value, fullValue, tone }: KpiCardProps) {
+  const [showExact, setShowExact] = useState(false);
+  const hasExact = Boolean(fullValue && fullValue !== value);
   const color = `var(--${tone})`;
   const soft =
     tone === 'accent'
@@ -31,7 +35,12 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
 
   return (
     <div
+      role={hasExact ? 'button' : undefined}
+      tabIndex={hasExact ? 0 : undefined}
+      onClick={hasExact ? () => setShowExact((v) => !v) : undefined}
+      title={fullValue}
       style={{
+        cursor: hasExact ? 'pointer' : 'default',
         padding: 'var(--pad-tight)',
         background: 'var(--card-solid)',
         border: '1px solid var(--border)',
@@ -118,6 +127,7 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
         icon="coin_stack_gold"
         label="ارزش کل"
         value={fmt.money(totalValue, { compact: true, withUnit: false })}
+        fullValue={fmt.money(totalValue)}
         tone="info"
       />
     </div>
