@@ -1,3 +1,4 @@
+import { ACCENT_PRESETS, normalizeAccentColor } from '../../cor/theme/applyTheme';
 /**
  * helpers.tsx — ماژول set
  */
@@ -58,14 +59,12 @@ export function ToggleRow({ label, sub, value, onChange }: any) {
 }
 
 export function ColorBtn({ color, active, onClick }: any) {
-  const colors: Record<string, string> = {
-    green: '#16a34a', blue: '#0284c7', turquoise: '#0891b2', olive: '#65a30d'
-  };
+  const preset = ACCENT_PRESETS[normalizeAccentColor(color)];
   return (
-    <button type="button" onClick={onClick} style={{
+    <button type="button" aria-label={preset.label} aria-pressed={active} title={preset.label} onClick={onClick} style={{
       flex: 1, height: 52,
       borderRadius: 'var(--r-md)',
-      background: colors[color],
+      background: preset.light.accent,
       border: '2px solid transparent',
       outline: active ? '2px solid var(--text)' : 'none',
       outlineOffset: 2,

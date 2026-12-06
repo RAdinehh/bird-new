@@ -1,3 +1,4 @@
+import { ACCENT_PRESETS, normalizeAccentColor } from '../cor/theme/applyTheme';
 import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
@@ -359,5 +360,48 @@ describe('Executable Constitution Laws (CONSTITUTION.md + SAFETY.md + DELETION-R
     expect(syncSrc.includes('computeSvgOpticalProfile'), '[LAW-OPTICAL-ENGINE] Phase 1 geometry extractor missing').toBe(true);
     expect(appIconsSrc.includes('getOpticalSize') && appIconsSrc.includes('getOpticalTransform') && appIconsSrc.includes('shouldRtlFlipIcon'), '[LAW-OPTICAL-ENGINE] Phases 2-3 runtime optical APIs missing').toBe(true);
     expect(hierarchySrc.includes('resolveIconHierarchy'), '[LAW-OPTICAL-ENGINE] Phase 4 5-level hierarchy resolver missing').toBe(true);
+  });
+
+  it('[LAW-THEME-SYSTEM] Theme & Palette Governance: enforces WCAG AA contrast, CSS sync, fallback safety, and no hardcoded color labels', () => {
+    const hexToRgb = (hex: string): [number, number, number] => {
+      const clean = hex.replace('#', '');
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16),
+      ];
+    };
+    const relLum = ([r, g, b]: [number, number, number]) => {
+      const toLin = (c: number) => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    };
+    const contrast = (h1: string, h2: string) => {
+      const l1 = relLum(hexToRgb(h1));
+      const l2 = relLum(hexToRgb(h2));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+
+    const css = fs.readFileSync(path.resolve(process.cwd(), 'src/shr/styles/global.css'), 'utf8');
+    const appearanceSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/mod/set/AppearanceTab.tsx'), 'utf8');
+
+    // 1. هر پالت باید کنتراست استاندارد متن آواتار روی رنگ اصلی (>= 3.0 در روشن و >= 4.5 در تاریک) داشته باشد
+    for (const [key, preset] of Object.entries(ACCENT_PRESETS)) {
+      expect(preset.label.trim().length, `[LAW-THEME-SYSTEM] Missing Persian label for accent "${key}"`).toBeGreaterThan(0);
+      expect(contrast(preset.light.accent, preset.light.avatarText), `[LAW-THEME-SYSTEM] Low light contrast for "${key}"`).toBeGreaterThanOrEqual(3.0);
+      expect(contrast(preset.dark.accent, preset.dark.avatarText), `[LAW-THEME-SYSTEM] Low dark contrast for "${key}"`).toBeGreaterThanOrEqual(4.5);
+      if (key !== 'green') {
+        expect(css.includes(`data-accent="${key}"`), `[LAW-THEME-SYSTEM] Accent "${key}" missing in global.css`).toBe(true);
+      }
+    }
+
+    // 2. نرمالایز ایمن برای دادهٔ خراب یا ناشناخته در localStorage
+    expect(normalizeAccentColor('corrupted_theme_xyz')).toBe('green');
+    expect(normalizeAccentColor('emerald')).toBe('emerald');
+
+    // 3. ممنوعیت هاردکد شدن نام رنگ در زیرعنوان تنظیمات ظاهر
+    expect(appearanceSrc.includes('روشن • سبز'), '[LAW-THEME-SYSTEM] AppearanceTab must not hardcode color label').toBe(false);
   });
 });

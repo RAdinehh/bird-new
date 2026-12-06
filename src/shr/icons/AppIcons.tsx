@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '../../cor/store/theme';
 import { ICON_OPTICAL_WEIGHTS } from './opticalWeights.generated';
 import React from 'react';
 import { ICON_ASSET_HASHES, ICON_ASSET_FILES } from './iconManifest';
@@ -292,6 +293,8 @@ export const AppIcon: React.FC<AppIconProps> = ({
   onError,
   ...props
 }) => {
+  const { theme } = useTheme();
+  const resolvedIsDark = isDark ?? theme === 'dark';
   const key = normalizeIconKey(name);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [measuredFrame, setMeasuredFrame] = useState<number | undefined>(frameSize);
@@ -337,7 +340,7 @@ export const AppIcon: React.FC<AppIconProps> = ({
     safeMargin,
     hasBadge,
     frameShape,
-    isDark,
+    isDark: resolvedIsDark,
     inline,
   });
 

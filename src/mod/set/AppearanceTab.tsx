@@ -1,3 +1,4 @@
+import { ACCENT_PRESETS, normalizeAccentColor } from '../../cor/theme/applyTheme';
 import { t } from '../../shr/domain/dictionary';
 import { AppIcon } from '../../shr/icons/AppIcons';
 import { useFormat } from '../../shr/units/useFormat';
@@ -20,7 +21,7 @@ export default function AppearanceTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
 
-      <SettingsGroup icon="palette" title="تم و رنگ" subtitle={s.theme === 'light' ? 'روشن • سبز' : 'تیره • سبز'} tone="accent">
+      <SettingsGroup icon="palette" title="تم و رنگ" subtitle={`${s.theme === 'light' ? 'روشن' : 'تیره'} • ${ACCENT_PRESETS[normalizeAccentColor(s.accentColor)].label}`} tone="accent">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           {themes.map(([v, ic, l]) => (
             <button key={v} type="button" onClick={() => s.update({ theme: v as any })} style={{
@@ -43,6 +44,8 @@ export default function AppearanceTab() {
             <ColorBtn color="blue" active={s.accentColor === 'blue'} onClick={() => s.update({ accentColor: 'blue' })} />
             <ColorBtn color="turquoise" active={s.accentColor === 'turquoise'} onClick={() => s.update({ accentColor: 'turquoise' })} />
             <ColorBtn color="olive" active={s.accentColor === 'olive'} onClick={() => s.update({ accentColor: 'olive' })} />
+            <ColorBtn color="emerald" active={s.accentColor === 'emerald'} onClick={() => s.update({ accentColor: 'emerald' })} />
+            <ColorBtn color="teal" active={s.accentColor === 'teal'} onClick={() => s.update({ accentColor: 'teal' })} />
           </div>
         </Field>
       </SettingsGroup>

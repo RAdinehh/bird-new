@@ -48,7 +48,7 @@ export interface Settings {
 
   // ظاهر
   theme: 'light' | 'dark';
-  accentColor: 'green' | 'blue' | 'turquoise' | 'olive';
+  accentColor: 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal';
   fontSize: 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge' | 'huge' | 'xhuge' | 'max';
   fontSizePercent: number;
   density: 'compact' | 'comfortable';

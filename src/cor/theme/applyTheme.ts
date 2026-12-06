@@ -28,24 +28,57 @@ const FONT_BASE = {
   xxl: 24.6
 };
 
-const ACCENT_PRESETS: Record<string, { dark: any; light: any }> = {
+export type AccentColorKey = 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal';
+
+export interface AccentTokenSet {
+  readonly accent: string;
+  readonly soft: string;
+  readonly border: string;
+  readonly avatarText: string;
+}
+
+export interface AccentPreset {
+  readonly label: string;
+  readonly light: AccentTokenSet;
+  readonly dark: AccentTokenSet;
+}
+
+export const ACCENT_PRESETS: Record<AccentColorKey, AccentPreset> = {
   green: {
+    label: 'سبز',
     light: { accent: '#16a34a', soft: 'rgba(22,163,74,.12)', border: 'rgba(22,163,74,.35)', avatarText: '#ffffff' },
-    dark:  { accent: '#22c55e', soft: 'rgba(34,197,94,.15)', border: 'rgba(34,197,94,.4)',  avatarText: '#0f172a' }
+    dark:  { accent: '#22c55e', soft: 'rgba(34,197,94,.15)', border: 'rgba(34,197,94,.4)',  avatarText: '#0f172a' },
   },
   blue: {
+    label: 'آبی',
     light: { accent: '#0284c7', soft: 'rgba(2,132,199,.12)', border: 'rgba(2,132,199,.35)', avatarText: '#ffffff' },
-    dark:  { accent: '#38bdf8', soft: 'rgba(56,189,248,.15)', border: 'rgba(56,189,248,.4)',  avatarText: '#0f172a' }
+    dark:  { accent: '#38bdf8', soft: 'rgba(56,189,248,.15)', border: 'rgba(56,189,248,.4)',  avatarText: '#0f172a' },
   },
   turquoise: {
+    label: 'فیروزه‌ای',
     light: { accent: '#0891b2', soft: 'rgba(8,145,178,.12)', border: 'rgba(8,145,178,.35)', avatarText: '#ffffff' },
-    dark:  { accent: '#22d3ee', soft: 'rgba(34,211,238,.15)', border: 'rgba(34,211,238,.4)',  avatarText: '#0f172a' }
+    dark:  { accent: '#22d3ee', soft: 'rgba(34,211,238,.15)', border: 'rgba(34,211,238,.4)',  avatarText: '#0f172a' },
   },
   olive: {
+    label: 'زیتونی',
     light: { accent: '#65a30d', soft: 'rgba(101,163,13,.12)', border: 'rgba(101,163,13,.35)', avatarText: '#ffffff' },
-    dark:  { accent: '#a3e635', soft: 'rgba(163,230,53,.15)', border: 'rgba(163,230,53,.4)',  avatarText: '#0f172a' }
-  }
+    dark:  { accent: '#a3e635', soft: 'rgba(163,230,53,.15)', border: 'rgba(163,230,53,.4)',  avatarText: '#0f172a' },
+  },
+  emerald: {
+    label: 'زمردی',
+    light: { accent: '#174d38', soft: 'rgba(23,77,56,.12)', border: 'rgba(23,77,56,.35)', avatarText: '#ffffff' },
+    dark:  { accent: '#5ebe97', soft: 'rgba(94,190,151,.15)', border: 'rgba(94,190,151,.4)',  avatarText: '#071d16' },
+  },
+  teal: {
+    label: 'اقیانوسی',
+    light: { accent: '#0b6b6e', soft: 'rgba(11,107,110,.12)', border: 'rgba(11,107,110,.35)', avatarText: '#ffffff' },
+    dark:  { accent: '#2ed4c7', soft: 'rgba(46,212,199,.15)', border: 'rgba(46,212,199,.4)',  avatarText: '#062c30' },
+  },
 };
+
+export function normalizeAccentColor(accentColor: string): AccentColorKey {
+  return (accentColor in ACCENT_PRESETS ? accentColor : 'green') as AccentColorKey;
+}
 
 export function applyTheme(
   theme: Theme,
@@ -60,9 +93,10 @@ export function applyTheme(
 
   // ===== رنگ اصلی =====
   // روش ۱: data-attribute (مطمئن‌تر)
-  root.setAttribute('data-accent', accentColor);
+  const safeAccent = normalizeAccentColor(accentColor);
+  root.setAttribute('data-accent', safeAccent);
   // روش ۲: inline style (پشتیبان)
-  const preset = ACCENT_PRESETS[accentColor] || ACCENT_PRESETS.green;
+  const preset = ACCENT_PRESETS[safeAccent];
   const accent = theme === 'dark' ? preset.dark : preset.light;
   root.style.setProperty('--accent', accent.accent);
   root.style.setProperty('--accent-soft', accent.soft);
