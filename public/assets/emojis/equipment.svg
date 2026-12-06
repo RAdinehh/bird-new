@@ -6,7 +6,7 @@
     </linearGradient>
     <!-- ماسک هم‌زاویه با آچار (از مرکز به پایین-چپ) -->
     <mask id="gearCut">
-      <rect width="128" height="128" fill="#ffffff"/>
+      
       <circle cx="68" cy="58" r="24" fill="#000000"/>
       <line x1="68" y1="58" x2="12" y2="114" stroke="#000000" stroke-width="34" stroke-linecap="round"/>
     </mask>

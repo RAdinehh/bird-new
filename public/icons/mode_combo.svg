@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <!-- قاب بیرونی بسیار نازک و ظریف -->
-  <rect x="10" y="10" width="108" height="108" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  
   <!-- طبقه بالا: راک مورب ستری -->
   <g transform="rotate(-18 64 40)">
     <ellipse cx="46" cy="33" rx="7" ry="9.5" fill="#fef08a" stroke="#1e293b" stroke-width="3"/>
