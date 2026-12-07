@@ -9,6 +9,7 @@
  */
 import { t } from '../../shr/domain/dictionary';
 import { FORM_LABEL } from '../../shr/constants/herbal';
+import { EGG_TYPE_LABEL } from '../../shr/utils/itemDetails';
 import type { ItemCategory, ItemUnit } from './store';
 
 export type IssuePolicy = 'FEFO' | 'FIFO' | 'AVERAGE';
@@ -67,7 +68,7 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { id: 'edible', label: t('table_egg'), placeholder: 'مثلاً تخم خوراکی تازه' },
       { id: 'fertile', label: t('fertile_egg'), placeholder: 'مثلاً تخم نطفه‌دار بوقلمون' },
       { id: 'double_yolk', label: 'دوزرده', placeholder: 'مثلاً تخم دوزرده سالن ۱' },
-      { id: 'size_grade', label: 'ریزه / درشت', placeholder: 'مثلاً تخم ریزه روزانه' },
+      { id: 'size_grade', label: EGG_TYPE_LABEL.small, placeholder: 'مثلاً تخم ریزه روزانه' },
     ],
     namePlaceholder: 'مثلاً تخم نطفه‌دار یا خوراکی',
     storageDefault: 'room',
@@ -91,9 +92,9 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'شانه', factor: 30 },
     ],
     subcategories: [
-      { id: 'sellable', label: 'شکسته سالم', placeholder: 'مثلاً تخم شکسته سالن ۱' },
+      { id: 'sellable', label: EGG_TYPE_LABEL.broken, placeholder: 'مثلاً تخم شکسته سالن ۱' },
       { id: 'cracked', label: 'ترک‌دار', placeholder: 'مثلاً تخم ترک‌دار روزانه' },
-      { id: 'dirty', label: 'کثیف / بدشکل', placeholder: 'مثلاً تخم لکه‌دار سالن' },
+      { id: 'dirty', label: EGG_TYPE_LABEL.dirty, placeholder: 'مثلاً تخم لکه‌دار سالن' },
       { id: 'waste', label: 'ضایعات', placeholder: 'مثلاً تخم ضایعاتی' },
     ],
     namePlaceholder: 'مثلاً تخم شکسته یا ترک‌دار',
@@ -123,7 +124,7 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { id: 'complete_feed', label: 'دان آماده', placeholder: 'مثلاً دان استارتر گوشتی' },
       { id: 'raw_material', label: 'ماده خام', placeholder: 'مثلاً ذرت دامی یا سویا' },
       { id: 'concentrate', label: 'کنسانتره', placeholder: 'مثلاً کنسانتره ۵٪ گوشتی' },
-      { id: 'supplement', label: 'مکمل و پرمیکس', placeholder: 'مثلاً پرمیکس ویتامینه' },
+      { id: 'supplement', label: 'مکمل و افزودنی', placeholder: 'مثلاً پرمیکس ویتامینه' },
       { id: 'mineral_oil', label: 'معدنی و روغن', placeholder: 'مثلاً پودر صدف یا روغن', defaultUnit: 'kg' },
     ],
     namePlaceholder: 'مثلاً دان استارتر یا ذرت',
@@ -241,7 +242,7 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { id: 'hvac', label: 'تهویه و گرمایش', placeholder: 'مثلاً فن ۱۴۰ یا هیتر گازی' },
       { id: 'incubation', label: 'جوجه‌کشی', placeholder: 'مثلاً شانه ستر یا هچر' },
       { id: 'spare_part', label: 'قطعه یدکی', placeholder: 'مثلاً نیپل آبخوری استیل' },
-      { id: 'sensor_tool', label: 'سنسور و ابزار', placeholder: 'مثلاً دماسنج دیجیتال سالن' },
+      { id: 'sensor_tool', label: 'ابزار دستی', placeholder: 'مثلاً دماسنج دیجیتال سالن' },
     ],
     namePlaceholder: 'مثلاً دانخوری یا آبخوری',
     storageDefault: 'room',
@@ -269,7 +270,7 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { id: 'litter', label: t('litter'), placeholder: 'مثلاً پوشال چوب خشک', defaultUnit: 'bag' },
       { id: 'fuel', label: 'سوخت', placeholder: 'مثلاً گازوئیل هیتر', defaultUnit: 'l' },
       { id: 'biosecurity', label: 'بهداشتی', placeholder: 'مثلاً دستکش یا آهک پاشی', defaultUnit: 'pack' },
-      { id: 'detergent', label: 'شوینده', placeholder: 'مثلاً مایع شست‌وشوی سالن', defaultUnit: 'l' },
+      { id: 'detergent', label: 'شستشو', placeholder: 'مثلاً مایع شست‌وشوی سالن', defaultUnit: 'l' },
     ],
     namePlaceholder: 'مثلاً شانه خالی یا پوشال',
     storageDefault: 'room',
