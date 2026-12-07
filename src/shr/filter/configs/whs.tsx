@@ -1,7 +1,7 @@
 import { t } from '../../domain/dictionary';
 /** filter/configs/whs.tsx */
 import { IconFolder, IconActivity, IconTag, IconChart, IconDollar, IconClock, IconUser, IconCalendar } from '../../icons';
-import { CATEGORY_LABEL, CATEGORY_ICON, stockWarning, expiryWarning, MOVEMENT_REASON, type Item, type ItemCategory, type Movement } from '../../../mod/whs/store';
+import { CATEGORY_LABEL, CATEGORY_ICON, stockWarning, expiryWarning, daysToExpiry, getAvgPrice, MOVEMENT_REASON, type Item, type ItemCategory, type Movement } from '../../../mod/whs/store';
 import type { Person } from '../../../mod/ctc/store';
 import type { FilterConfig } from './_types';
 
@@ -39,6 +39,26 @@ export function getWhsItemsConfig(ctx: { suppliers: Person[] }): FilterConfig<It
     ],
     sortDefs: [
       {
+        key: 'priority', label: 'اولویت بحرانی', icon: <IconActivity size={18} />,
+        hint: 'تمام شده ← کم ← موجود',
+        compare: (a: Item, b: Item) => {
+          const rank = (it: Item) => (stockWarning(it) === 'critical' ? 0 : stockWarning(it) === 'low' ? 1 : 2);
+          return rank(a) - rank(b) || a.name.localeCompare(b.name, 'fa');
+        },
+      },
+      {
+        key: 'expiry', label: 'تاریخ انقضا', icon: <IconCalendar size={18} />,
+        hint: 'نزدیک‌ترین انقضا ابتدا',
+        compare: (a: Item, b: Item) => {
+          const da = daysToExpiry(a.expireDate);
+          const db = daysToExpiry(b.expireDate);
+          if (da === null && db === null) return 0;
+          if (da === null) return 1;
+          if (db === null) return -1;
+          return da - db;
+        },
+      },
+      {
         key: 'name', label: 'نام کالا', icon: <IconTag size={18} />,
         hint: 'از الف به ی',
         compare: (a: Item, b: Item) => a.name.localeCompare(b.name, 'fa'),
@@ -52,9 +72,8 @@ export function getWhsItemsConfig(ctx: { suppliers: Person[] }): FilterConfig<It
         key: 'value', label: 'ارزش موجودی', icon: <IconDollar size={18} />,
         hint: 'موجودی × قیمت میانگین',
         compare: (a: Item, b: Item) => {
-          // نگاشت موقت: از getAvgPrice در store استفاده نمی‌کنیم چون اینجا import سخت‌تره
-          const aVal = (a.currentStock || 0) * (a.avgPrice ?? a.lastPrice ?? 0);
-          const bVal = (b.currentStock || 0) * (b.avgPrice ?? b.lastPrice ?? 0);
+          const aVal = (a.currentStock || 0) * getAvgPrice(a);
+          const bVal = (b.currentStock || 0) * getAvgPrice(b);
           return aVal - bVal;
         },
       },
@@ -87,6 +106,7 @@ export function getWhsMovesConfig(ctx: { items: Item[] }): FilterConfig<Movement
         options: [
           { value: 'in', label: 'ورود', icon: 'export_doc' },
           { value: 'out', label: 'خروج', icon: 'inventory' },
+          { value: 'adjust', label: MOVEMENT_REASON.adjustment, icon: 'action_edit' },
         ],
         getValue: (m: Movement) => m.type,
       },

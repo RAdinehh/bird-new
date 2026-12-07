@@ -263,3 +263,57 @@ export function analyzeStocktakeVariance(item: Item, countedQty: number, movemen
         requiresReview,
     };
 }
+
+export interface ReorderPointResult {
+  rop: number;
+  safetyStock: number;
+  shouldReorder: boolean;
+}
+
+/** نقطه سفارش استاندارد (ASCM): ROP = (مصرف روزانه × زمان تأمین) + ذخیره احتیاطی */
+export function calcReorderPoint(
+  item: Item,
+  movements: Movement[],
+  leadDays: number = 5,
+  safetyDays: number = 2
+): ReorderPointResult {
+  const dos = calcDaysOfSupply(item, movements);
+  const current = Math.max(0, item.currentStock || 0);
+  if (dos.avgDailyUse > 0) {
+    const safetyStock = Math.ceil(dos.avgDailyUse * safetyDays);
+    const rop = Math.ceil(dos.avgDailyUse * leadDays) + safetyStock;
+    return { rop, safetyStock, shouldReorder: current <= rop };
+  }
+  const fallbackRop = Math.max(0, item.minStock || 0);
+  return { rop: fallbackRop, safetyStock: 0, shouldReorder: fallbackRop > 0 && current <= fallbackRop };
+}
+
+export type AbcClass = 'A' | 'B' | 'C';
+
+/** طبقه‌بندی ABC بر اساس ارزش موجودی اقلام فعال (A ≤ 80%، B ≤ 95%، C > 95%) */
+export function calcAbcClassification(items: Item[]): Record<string, AbcClass> {
+  const active = items
+    .filter((i) => !i.archived)
+    .map((i) => ({
+      id: i.id,
+      value: Math.max(0, i.currentStock || 0) * Math.max(0, i.avgPrice ?? i.lastPrice ?? 0),
+    }))
+    .sort((a, b) => b.value - a.value);
+
+  const total = active.reduce((s, x) => s + x.value, 0);
+  const result: Record<string, AbcClass> = {};
+  if (total <= 0) {
+    for (const x of active) result[x.id] = 'C';
+    return result;
+  }
+
+  let cumulative = 0;
+  for (const x of active) {
+    const shareBefore = cumulative / total;
+    cumulative += x.value;
+    if (shareBefore < 0.8) result[x.id] = 'A';
+    else if (shareBefore < 0.95) result[x.id] = 'B';
+    else result[x.id] = 'C';
+  }
+  return result;
+}
