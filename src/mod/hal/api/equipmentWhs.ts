@@ -7,21 +7,21 @@ import type { Equipment } from '../store';
 /**
  * نگاشت وضعیت hal → whs
  */
-function mapEquipmentStatus(halStatus?: string): string {
+function mapEquipmentStatus(halStatus?: string): 'active' | 'repair' | 'scrapped' {
   switch (halStatus) {
-    case 'broken':      return 'broken';
-    case 'maintenance': return 'maintenance';
+    case 'broken':
+    case 'maintenance':
     case 'repairing':   return 'repair';
     case 'retired':     return 'scrapped';
-    case 'active':      return 'active';
+    case 'active':
     default:            return 'active';
   }
 }
 
 /** نگاشت واحد تجهیز → واحد انبار */
-function mapUnit(u: string): 'pcs' | 'kg' | 'L' {
+function mapUnit(u: string): 'pcs' | 'kg' | 'l' {
   if (u === 'kg') return 'kg';
-  if (u === 'L') return 'L';
+  if (u === 'L' || u === 'l') return 'l';
   return 'pcs';
 }
 

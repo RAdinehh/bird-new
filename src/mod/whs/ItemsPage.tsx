@@ -256,8 +256,8 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
       hallId: it.hallId || '',
       equipmentStatus: it.equipmentStatus || 'active',
       warrantyUntil: it.warrantyUntil || '',
-      initialPrice: '',
-      usageTypes: (() => { const raw: string[] = (it as any).usageTypes || ((it as any).usageType ? [(it as any).usageType] : []); return raw.map((t: string) => t === 'water' ? 'drinking_water' : t === 'injectable' ? 'injection' : t); })(),
+      initialPrice: it.initialPrice ? fmt.code(it.initialPrice) : (it.lastPrice ? fmt.code(it.lastPrice) : ''),
+      usageTypes: (() => { const raw: string[] = (it as any).usageTypes || ((it as any).usageType ? [(it as any).usageType] : []); return raw.map((t: string) => t === 'drinking_water' ? 'water' : t === 'injectable' ? 'injection' : t); })(),
       productionDate: it.productionDate || '',
       dosePerBird: it.dosePerBird ? fmt.code(it.dosePerBird) : '',
       dosePerLiter: it.dosePerLiter !== null && it.dosePerLiter !== undefined ? fmt.code(it.dosePerLiter) : '',
@@ -288,7 +288,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
       unit: form.unit,
       minStock: num(form.minStock),
       currentStock: form.id ? 0 : num(form.initialStock),
-      lastPrice: 0,
+      lastPrice: num(form.initialPrice),
       supplierId: form.supplierId || '',
       expireDate: form.expireDate || '',
       withdrawalDays: form.withdrawalDays ? int(form.withdrawalDays) : null,
@@ -326,7 +326,8 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
         subUnits: form.subUnits || [],
         minStock: num(form.minStock),
         currentStock: num(form.initialStock),   // ← موجودی اولیه
-        lastPrice: 0,                            // ← صفر (بعد از خرید پر میشه)
+        initialPrice: num(form.initialPrice),   // ← قیمت هر واحد پایه در موجودی اولیه
+        lastPrice: num(form.initialPrice),      // ← هم‌تراز با قیمت اولیه تا زمان اولین خرید
         supplierId: form.supplierId,
         expireDate: hasExpiry ? form.expireDate : '',
         withdrawalDays: isMed && form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null,
@@ -337,7 +338,6 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
         hallId: form.category === 'equipment' ? form.hallId : '',
         equipmentStatus: form.category === 'equipment' ? form.equipmentStatus : '',
         warrantyUntil: form.category === 'equipment' ? form.warrantyUntil : '',
-        initialPrice: num(form.initialPrice),
         usageTypes: isMed ? form.usageTypes : [],
         productionDate: isMed ? form.productionDate : '',
         dosePerBird: isMed && form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : 0,

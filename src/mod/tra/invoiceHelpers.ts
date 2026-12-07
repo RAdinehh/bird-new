@@ -235,7 +235,7 @@ function ensureWhsItem(it: any, inv: Invoice, whs: any): string {
       brand: it.brand || '', hallId: it.hallId || '',
       equipmentStatus: it.equipmentStatus || '',
       purchaseDate: inv.deliveryDate || inv.date || '',
-      purchasePrice: Number(it.unitPrice) || 0,
+      purchasePrice: (Number(it.quantity) || 1) * (Number(it.unitPrice) || 0),
     } as any);
     addMovement(id);
     return id;
