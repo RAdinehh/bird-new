@@ -110,7 +110,7 @@ const EQUIP_STATUS: Record<string, string> = { active: t('status_active'), repai
 
 export default function ItemsPage({ active = true, archiveOnly = false }: { active?: boolean; archiveOnly?: boolean } = {}) {
   const fmt = useFormat();
-  useFocusParam();
+  const focusId = useFocusParam();
   const navigate = useNavigate();
   const { items, movements, addItem, updateItem, deleteItem, archiveItem, unarchiveItem } = useWhs();
   const { contacts } = useCtc();
@@ -243,7 +243,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
     setForm({
       id: it.id, name: it.name, category: it.category, unit: it.unit, subUnits: it.subUnits || [],
       minStock: it.minStock ? fmt.code(it.minStock) : '',
-      initialStock: '',
+      initialStock: it.currentStock !== undefined ? fmt.code(it.currentStock) : '',
       supplierId: it.supplierId || '',
       expireDate: it.expireDate || '',
       withdrawalDays: it.withdrawalDays === null || it.withdrawalDays === undefined ? '' : fmt.code(it.withdrawalDays),
@@ -354,6 +354,9 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
     } else {
       // ویرایش: currentStock و lastPrice نباید تغییر کنن
       updateItem(form.id, {
+        ...(!movements.some((m) => m.itemId === form.id)
+          ? { initialStock: num(form.initialStock), currentStock: num(form.initialStock), stockByLocation: { stock: num(form.initialStock) } }
+          : {}),
         name: form.name.trim(),
         category: form.category,
         icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
@@ -414,6 +417,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
 
   // آبشاری: فیلدهای اضافی مستقیماً از CATEGORY_DEFAULTS (منبع واحد حقیقت)
   const currentStockForEdit = form.id ? (items.find(x => x.id === form.id)?.currentStock || 0) : 0;
+  const hasMovementsForEdit = form.id ? movements.some((m) => m.itemId === form.id) : false;
   const extras = CATEGORY_DEFAULTS[form.category];
   const hasExtras = !!(extras && (extras.needsExpiry || extras.needsBatch || extras.needsWithdrawal || extras.needsStorage));
   const isMedicine = form.category === 'medicine' || form.category === 'vaccine';
@@ -537,6 +541,12 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
         suppliers={suppliers}
         halls={halls}
         currentStockForEdit={currentStockForEdit}
+        hasMovementsForEdit={hasMovementsForEdit}
+        onOpenAdjust={() => {
+          const target = items.find((x) => x.id === form.id);
+          setOpen(false);
+          if (target) adjustStock(target);
+        }}
         save={save}
       />
           <div style={{ marginTop: 12 }}>

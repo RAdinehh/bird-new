@@ -2,6 +2,7 @@
  * index.tsx — بخش whs
  */
 import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { t } from '../../shr/domain/dictionary';
 import { useCarousel } from '../../shr/hooks/useCarousel';
 import { Tabs, useTabCountPulse, type Tab } from '../../shr/components/ui/Tabs';
@@ -13,6 +14,7 @@ import { useWhs, stockWarning, expiryWarning } from './store';
 type TabId = 'items' | 'moves' | 'warnings' | 'archived';
 
 export default function Whs() {
+  const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<TabId>('items');
   const { items } = useWhs();
 
@@ -52,6 +54,26 @@ export default function Whs() {
     tab,
     (id) => setTab(id as TabId)
   );
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    const focusParam = searchParams.get('focus');
+    if (tabParam && (tabParam === 'items' || tabParam === 'moves' || tabParam === 'warnings' || (tabParam === 'archived' && archivedCount > 0))) {
+      if (tabParam !== tab) {
+        setInstant();
+        setTab(tabParam);
+      }
+      return;
+    }
+    if (focusParam) {
+      const targetItem = items.find((i) => i.id === focusParam);
+      const nextTab: TabId = targetItem?.archived && archivedCount > 0 ? 'archived' : 'items';
+      if (tab !== nextTab) {
+        setInstant();
+        setTab(nextTab);
+      }
+    }
+  }, [searchParams, items, archivedCount, tab, setInstant]);
 
   return (
     <div>
@@ -117,3 +139,15 @@ export {
   sortItemsForStocktake,
   analyzeStocktakeVariance,
 } from './analytics';
+// --- Phase 5 Clean UI Bridge Export ---
+export {
+  WhsPhase5StatusBar,
+  buildLiveWhsUiSnapshot,
+  buildWhsSyncStatusSummary,
+  canPerformWhsUiAction,
+  resolveActiveWarehouseForUi,
+  type LiveWhsUiSnapshot,
+  type WhsPhase5StatusBarProps,
+  type WhsSyncStatusSummary,
+  type WhsWarehouseOption,
+} from './phase5UiBridge';

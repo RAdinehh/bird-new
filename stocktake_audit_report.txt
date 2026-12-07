@@ -1,0 +1,1924 @@
+=== STOCKTAKE RELATED FILES ===
+ - src/mod/whs/ItemsPage.tsx
+ - src/mod/whs/analytics.ts
+ - src/mod/whs/components/StocktakeModal.tsx
+ - src/mod/whs/index.tsx
+ - src/mod/whs/phase0Guards.ts
+ - src/mod/whs/phase3Sync.ts
+ - src/mod/whs/phase5UiBridge.ts
+ - src/mod/whs/store.ts
+ - src/cor/context/accessControl.ts
+ - src/cor/context/types.ts
+ - src/cor/sync/syncEngine.ts
+ - src/test/store-whs-deep.test.ts
+ - src/test/store-whs-stress.test.ts
+ - src/test/whs-phase4-access.test.ts
+ - src/test/whs-phase5-regression.test.ts
+ - src/test/whs-phase5-ui-bridge.test.ts
+ - src/test/whs-stocktake-analytics.test.ts
+
+============================================================
+FILE: src/mod/whs/ItemsPage.tsx
+============================================================
+
+[IMPORTS]
+  import { t } from '../../shr/domain/dictionary';
+  import { OptionIcon } from '../../shr/components/OptionIcon';
+  import { CATEGORY_ICON } from './store';
+  import { getWhsItemIcon } from './helpers';
+  import { useFormat } from '../../shr/units/useFormat';
+  import { useState, useMemo, useEffect } from 'react';
+  import { VET_METHOD_LABEL } from '../../shr/constants/vetMethods';
+  import { recordHistory } from '../../shr/intelligence';
+  import ItemCard from './components/ItemCard';
+  import WarehouseKpiBar from './components/WarehouseKpiBar';
+  import StocktakeModal from './components/StocktakeModal';
+  import ItemsFormModal from './components/ItemsFormModal';
+  import { useFab } from '../../shr/hooks/useFab';
+  import { useFocusParam } from '../../shr/hooks/useFocusParam';
+  import { useWhs, CATEGORY_DEFAULTS, UNIT_LABEL, type Item, type ItemCategory, type ItemUnit } from './store';
+  import { useCtc } from '../ctc/store';
+  import { useHal } from '../hal/store';
+  import { Btn, Empty, PageContainer } from '../../shr/components/ui';
+  import { exportTableToCSV } from '../../shr/utils/export';
+  import { useMultiSelect } from '../../shr/multiSelect/useMultiSelect';
+  import MultiSelectBar from '../../shr/multiSelect/MultiSelectBar';
+  import { toFa, toEn } from '../../shr/utils/fa';
+  import { format as formatJ } from 'date-fns-jalali';
+  import { showConfirmAsync, showPromptAsync } from '../../cor/store/dialog';
+  import UndoBar from '../../cor/ui/UndoBar';
+  import { toastMsg } from '../../cor/store/toast';
+  import HelpBanner from '../../shr/components/HelpBanner';
+  import { useNavigate } from 'react-router-dom';
+  import { useFilterSort, FilterBar, getWhsItemsConfig } from '../../shr/filter';
+  import { UI_TOKENS } from '../../shr/ui/uiTokens';
+  import { IconEgg, IconWheat, IconPill, IconSyringe, IconLeaf, IconTool, IconBox, } from '../../shr/icons';
+  import { useValidation } from '../../shr/validation/useValidation';
+  import { createItemSchema } from '../../shr/validation/rules/whs';
+  import { useFormErrors } from '../../shr/hooks/useFormErrors';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L111..L558 ---
+export default function ItemsPage({ active = true, archiveOnly = false }: { active?: boolean; archiveOnly?: boolean } = {}) {
+  const fmt = useFormat();
+  useFocusParam();
+  const navigate = useNavigate();
+  const { items, movements, addItem, updateItem, deleteItem, archiveItem, unarchiveItem } = useWhs();
+  const { contacts } = useCtc();
+  const { halls } = useHal();
+  const suppliers = contacts.filter(c => c.roles.includes('supplier'));
+
+  const [open, setOpen] = useState(false);
+  const [stocktakeOpen, setStocktakeOpen] = useState(false);
+  const [form, setForm] = useState<F>(empty());
+  const [err, setErr] = useState('');
+  const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  // ─── تعریف مشترک فیلترها و مرتب‌سازی ───
+  // ─── فیلتر / جستجو / مرتب‌سازی (از config مرکزی) ───
+  const config = useMemo(
+    () => getWhsItemsConfig({ suppliers }),
+    [suppliers]
+  );
+
+  const { filtered: list, filters, setFilter, clearFilter,
+          sort, setSort, toggleSort, resetAll, hasActiveFilters,
+          total, count } = useFilterSort<Item>({
+    items,
+    filters: config.filterDefs,
+    sorts: config.sortDefs,
+    persistKey: config.persistKey,
+    initialSort: config.initialSort,
+  });
+
+  // ─── Multi-Select ───
+  const ms = useMultiSelect({
+    items: list,
+    getId: (x: any) => x.id,
+    onDelete: async (ids: string[]) => {
+      // 🆕 تشخیص خودکار: کالاهای دارای تاریخچه → آرشیو، بقیه → حذف کامل
+      const withMovements = ids.filter(id => movements.some(m => m.itemId === id));
+      const withoutMovements = ids.filter(id => !movements.some(m => m.itemId === id));
+
+      const parts: string[] = [];
+      if (withoutMovements.length > 0) parts.push(`${fmt.count(withoutMovements.length)} کالا حذف کامل`);
+      if (withMovements.length > 0) parts.push(`${fmt.count(withMovements.length)} کالا آرشیو (تاریخچه حفظ می‌شود)`);
+      const msg = parts.join(' و ') + '. ادامه می‌دهید؟';
+
+      const ok = await showConfirmAsync('تأیید عملیات گروهی', msg, { danger: true });
+      if (!ok) return;
+
+      const backups: any[] = [];
+      for (const id of withoutMovements) {
+        const it = items.find(x => x.id === id);
+        if (!it) continue;
+        backups.push(it);
+        try { deleteItem(id); } catch {}
+      }
+      for (const id of withMovements) {
+        try { archiveItem(id); } catch {}
+      }
+
+      if (backups.length > 0) {
+        setUndoData({ item: backups });
+        setTimeout(() => setUndoData((cur: any) => cur && Array.isArray(cur.item) && cur.item.length === backups.length ? null : cur), 8000);
+      }
+      toastMsg.deletedBulk(withoutMovements.length + withMovements.length, 'کالا');
+    },
+  });
+
+  useEffect(() => {
+    if (ms.selectionMode) setExpandedId(null);
+  }, [ms.selectionMode]);
+
+  const undoDelete = () => {
+    if (!undoData) return;
+    const raw = (undoData as any).item;
+    const arr: any[] = Array.isArray(raw) ? raw : [raw];
+    try {
+      for (const it of arr) {
+        try { addItem(it); } catch {}
+      }
+      toastMsg.restoredBulk(arr.length, t('label_item_count'))
+    } catch { toastMsg.error('بازگردانی ناموفق') }
+    setUndoData(null);
+  };
+
+  const openNew = () => {
+    const lastR = items.filter(x => x.category).slice().reverse()[0];
+    setForm({ ...empty(), ...(lastR?.category ? { category: lastR.category } : {}) }); setErr(''); reset(); setOpen(true);
+  };
+  useFab(active && items.length > 0 ? { label: 'افزودن کالا', onClick: openNew } : null);
+
+  /** اصلاح موجودی — از prompt می‌گیره، adjust می‌سازه */
+  const adjustStock = async (it: Item) => {
+    const current = it.currentStock || 0;
+    const input = await showPromptAsync(
+      'اصلاح موجودی',
+      `موجودی فعلی: ${fmt.num(current)} ${UNIT_LABEL[it.unit]}\n\nموجودی واقعی چقدر است؟`,
+      {
+        placeholder: '۰',
+        confirmText: 'ثبت اصلاح',
+        defaultValue: String(current),
+      }
+    );
+    if (input === null || input === undefined) return;
+    const val = parseFloat(toEn(String(input)).replace('٫', '.')) || 0;
+    if (val === current) { toastMsg.info('موجودی تغییری نکرد'); return; }
+    const ok = await showConfirmAsync(
+      'تأیید اصلاح',
+      `موجودی از ${fmt.num(current)} به ${fmt.num(val)} ${UNIT_LABEL[it.unit]} تغییر کند؟\n(در تاریخچه ثبت می‌شود)`,
+      { danger: false }
+    );
+    if (!ok) return;
+    try {
+      const { addMovement } = useWhs.getState();
+      const newId = addMovement({
+        itemId: it.id,
+        type: 'adjust',
+        quantity: val,
+        unitPrice: 0,
+        reason: 'adjustment',
+        date: todayJalali(),
+        partyId: '',
+        notes: 'اصلاح موجودی از کارت قلم',
+      });
+      if (newId) toastMsg.saved('اصلاح موجودی');
+    } catch (e: any) {
+      toastMsg.error(e.message || 'خطا در اصلاح موجودی');
+    }
+  };
+
+  const openEdit = (it: Item) => {
+    setForm({
+      id: it.id, name: it.name, category: it.category, unit: it.unit, subUnits: it.subUnits || [],
+      minStock: it.minStock ? fmt.code(it.minStock) : '',
+      initialStock: '',
+      supplierId: it.supplierId || '',
+      expireDate: it.expireDate || '',
+      withdrawalDays: it.withdrawalDays === null || it.withdrawalDays === undefined ? '' : fmt.code(it.withdrawalDays),
+      storage: it.storage || 'room',
+      notes: it.notes || '',
+      purchaseDate: it.purchaseDate || '',
+      purchasePrice: it.purchasePrice ? fmt.code(it.purchasePrice) : '',
+      hallId: it.hallId || '',
+      equipmentStatus: it.equipmentStatus || 'active',
+      warrantyUntil: it.warrantyUntil || '',
+      initialPrice: '',
+      usageTypes: (() => { const raw: string[] = (it as any).usageTypes || ((it as any).usageType ? [(it as any).usageType] : []); return raw.map((t: string) => t === 'water' ? 'drinking_water' : t === 'injectable' ? 'injection' : t); })(),
+      productionDate: it.productionDate || '',
+      dosePerBird: it.dosePerBird ? fmt.code(it.dosePerBird) : '',
+      dosePerLiter: it.dosePerLiter !== null && it.dosePerLiter !== undefined ? fmt.code(it.dosePerLiter) : '',
+      dosePerKgFeed: it.dosePerKgFeed !== null && it.dosePerKgFeed !== undefined ? fmt.code(it.dosePerKgFeed) : '',
+      feedType: it.feedType || '',
+      brand: it.brand || '',
+      protein: it.protein ? fmt.code(it.protein) : '',
+      energy: it.energy ? fmt.code(it.energy) : '',
+      fat: it.fat ? fmt.code(it.fat) : '',
+      fiber: it.fiber ? fmt.code(it.fiber) : '',
+      calcium: it.calcium ? fmt.code(it.calcium) : '',
+      phosphorus: it.phosphorus ? fmt.code(it.phosphorus) : '',
+      methionine: it.methionine ? fmt.code(it.methionine) : '',
+      lysine: it.lysine ? fmt.code(it.lysine) : ''
+    });
+    setErr(''); reset(); setOpen(true);
+  };
+
+  const num = (s: string) => s ? parseFloat(toEn(s).replace('٫','.')) || 0 : 0;
+  const int = (s: string) => s ? parseInt(toEn(s)) || 0 : 0;
+
+  // ═══ اعتبارسنجی زنده ═══
+  const { errors: vErrors } = useValidation(
+    createItemSchema(),
+    {
+      name: form.name || '',
+      category: form.category,
+      unit: form.unit,
+      minStock: num(form.minStock),
+      currentStock: form.id ? 0 : num(form.initialStock),
+      lastPrice: 0,
+      supplierId: form.supplierId || '',
+      expireDate: form.expireDate || '',
+      withdrawalDays: form.withdrawalDays ? int(form.withdrawalDays) : null,
+      storage: form.storage || 'room',
+      notes: form.notes || '',
+    },
+  );
+
+  const { showError, markTouched, attemptSave, reset } = useFormErrors(vErrors);
+
+  const save = () => {
+    attemptSave();
+    if (Object.keys(vErrors).length > 0) return;
+
+    // جلوگیری قاطع از نام تکراری کالا
+    if (!form.id) {
+      const _trimmed = form.name.trim();
+      const _dup = items.find((x) => x.name.trim() === _trimmed);
+      if (_dup) {
+        setErr(`کالایی با نام «${_dup.name}» قبلاً ثبت شده. لطفاً نام دیگری انتخاب کنید یا همان را ویرایش کنید.`);
+        return;
+      }
+    }
+    const isMed = form.category === 'medicine' || form.category === 'vaccine';
+    const hasExpiry = ['medicine', 'vaccine', 'herbal', 'egg'].includes(form.category);
+
+    if (form.id === undefined) {
+      // ایجاد جدید: موجودی اولیه از فرم + قیمت صفر
+      addItem({
+        name: form.name.trim(),
+        category: form.category,
+        icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
+        unit: form.unit,
+        subUnits: form.subUnits || [],
+        minStock: num(form.minStock),
+        currentStock: num(form.initialStock),   // ← موجودی اولیه
+        lastPrice: 0,                            // ← صفر (بعد از خرید پر میشه)
+        supplierId: form.supplierId,
+        expireDate: hasExpiry ? form.expireDate : '',
+        withdrawalDays: isMed && form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null,
+        storage: form.storage,
+        notes: form.notes.trim(),
+        purchaseDate: form.category === 'equipment' ? form.purchaseDate : '',
+        purchasePrice: form.category === 'equipment' ? num(form.purchasePrice) : 0,
+        hallId: form.category === 'equipment' ? form.hallId : '',
+        equipmentStatus: form.category === 'equipment' ? form.equipmentStatus : '',
+        warrantyUntil: form.category === 'equipment' ? form.warrantyUntil : '',
+        initialPrice: num(form.initialPrice),
+        usageTypes: isMed ? form.usageTypes : [],
+        productionDate: isMed ? form.productionDate : '',
+        dosePerBird: isMed && form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : 0,
+        dosePerLiter: isMed && form.dosePerLiter.trim() !== '' ? num(form.dosePerLiter) : null,
+        dosePerKgFeed: isMed && form.dosePerKgFeed.trim() !== '' ? num(form.dosePerKgFeed) : null,
+        feedType: form.feedType || '',
+        brand: form.brand || '',
+        protein: num(form.protein),
+        energy: num(form.energy),
+        fat: num(form.fat),
+        fiber: num(form.fiber),
+        calcium: num(form.calcium),
+        phosphorus: num(form.phosphorus),
+        methionine: num(form.methionine),
+        lysine: num(form.lysine)
+      });
+    } else {
+      // ویرایش: currentStock و lastPrice نباید تغییر کنن
+      updateItem(form.id, {
+        name: form.name.trim(),
+        category: form.category,
+        icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
+        unit: form.unit,
+        subUnits: form.subUnits || [],
+        minStock: num(form.minStock),
+        supplierId: form.supplierId,
+        expireDate: hasExpiry ? form.expireDate : '',
+        withdrawalDays: isMed && form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null,
+        storage: form.storage,
+        notes: form.notes.trim(),
+        purchaseDate: form.category === 'equipment' ? form.purchaseDate : '',
+        purchasePrice: form.category === 'equipment' ? num(form.purchasePrice) : 0,
+        hallId: form.category === 'equipment' ? form.hallId : '',
+        equipmentStatus: form.category === 'equipment' ? form.equipmentStatus : '',
+        warrantyUntil: form.category === 'equipment' ? form.warrantyUntil : '',
+        usageTypes: isMed ? form.usageTypes : [],
+        productionDate: isMed ? form.productionDate : '',
+        dosePerBird: isMed && form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : 0,
+        dosePerLiter: isMed && form.dosePerLiter.trim() !== '' ? num(form.dosePerLiter) : null,
+        dosePerKgFeed: isMed && form.dosePerKgFeed.trim() !== '' ? num(form.dosePerKgFeed) : null,
+        feedType: form.feedType || '',
+        brand: form.brand || '',
+        protein: num(form.protein),
+        energy: num(form.energy),
+        fat: num(form.fat),
+        fiber: num(form.fiber),
+        calcium: num(form.calcium),
+        phosphorus: num(form.phosphorus),
+        methionine: num(form.methionine),
+        lysine: num(form.lysine)
+      });
+    // 🆕 Intelligence — ثبت تاریخچه
+    try {
+      if (form.category === 'feed') {
+        const rn = (p: string, v: number | null) => {
+          if (v !== null && Number.isFinite(v) && v > 0) recordHistory(p, v, {});
+        };
+        rn('feed.protein', num(form.protein));
+        rn('feed.energy', num(form.energy));
+        rn('feed.fat', num(form.fat));
+        rn('feed.fiber', num(form.fiber));
+        rn('feed.calcium', num(form.calcium));
+        rn('feed.phosphorus', num(form.phosphorus));
+        rn('feed.methionine', num(form.methionine));
+        rn('feed.lysine', num(form.lysine));
+      }
+      if (form.category === 'medicine' || form.category === 'vaccine') {
+        const dose = form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : null;
+        const wd = form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null;
+        if (dose !== null && Number.isFinite(dose) && dose > 0) recordHistory('whs.dosePerBird', dose, {});
+        if (wd !== null && Number.isFinite(wd) && wd > 0) recordHistory('whs.withdrawalDays', wd, {});
+      }
+    } catch { /* silent */ }
+    }
+    setOpen(false);
+  };
+
+  // آبشاری: فیلدهای اضافی مستقیماً از CATEGORY_DEFAULTS (منبع واحد حقیقت)
+  const currentStockForEdit = form.id ? (items.find(x => x.id === form.id)?.currentStock || 0) : 0;
+  const extras = CATEGORY_DEFAULTS[form.category];
+  const hasExtras = !!(extras && (extras.needsExpiry || extras.needsBatch || extras.needsWithdrawal || extras.needsStorage));
+  const isMedicine = form.category === 'medicine' || form.category === 'vaccine';
+
+  return (
+    <PageContainer>
+      {undoData && (
+        <UndoBar
+          label="حذف شد"
+          onUndo={undoDelete}
+          onDismiss={() => setUndoData(null)}
+        />
+      )}
+        <HelpBanner
+          id="items-intro"
+          icon="inventory"
+          title="اینجا فقط کالاها تعریف می‌شوند"
+          description="موجودی و قیمت از اینجا مدیریت می‌شود. برای ثبت خرید از فروشنده به بخش «معاملات → خرید» بروید. برای ضایعات یا اصلاح دستی به «انبار → ورود/خروج» بروید."
+          tone="info"
+        />
+        {!archiveOnly ? <WarehouseKpiBar items={items} movements={movements} /> : null}
+        {!archiveOnly && items.length > 0 ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, overflowX: 'auto', scrollbarWidth: 'none' }}>
+            <Btn size="sm" variant="ghost" onClick={() => setStocktakeOpen(true)}>
+              انبارگردانی سریع
+            </Btn>
+          </div>
+        ) : null}
+        <StocktakeModal open={stocktakeOpen} onClose={() => setStocktakeOpen(false)} />
+        <FilterBar
+          filterDefs={config.filterDefs}
+          sortDefs={config.sortDefs}
+          filterState={filters}
+          sortState={sort}
+          setFilter={setFilter}
+          clearFilter={clearFilter}
+          setSort={setSort}
+          toggleSort={toggleSort}
+          resetAll={resetAll}
+          hasActiveFilters={hasActiveFilters}
+          total={total}
+          count={count}
+        />
+      {!ms.selectionMode && list.length > 1 && (
+        <div style={{ fontSize: '10px', color: 'var(--dim)', textAlign: 'center', paddingBottom: 2 }}>
+          برای انتخاب چندتایی، روی یک کارت نگه دارید
+        </div>
+      )}
+
+      {ms.selectionMode && list.length > 1 && (
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
+          <button type="button"
+            onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll}
+            style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}>
+            {ms.selectedIds.size === list.length ? t('action_deselect_all') : t('action_select_all')}
+          </button>
+        </div>
+      )}
+
+    {list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived).length === 0 ? (
+        items.length === 0 ? (
+          <Empty
+            icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
+            title="انبار خالی است"
+            desc="اولین قلم انبار خود را اضافه کنید — دان، دارو، واکسن، تجهیزات."
+            action={<Btn variant="primary" onClick={openNew}>+ افزودن قلم</Btn>}
+          />
+        ) : (
+          <Empty
+            icon={<OptionIcon icon="inventory" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />}
+            title="نتیجه‌ای پیدا نشد"
+            desc="هیچ کالایی با فیلترهای فعلی هم‌خوانی ندارد. فیلترها را تغییر دهید یا پاک کنید."
+          />
+        )
+      ) : (
+        <>
+          {list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived).map((it, i) => {
+            const sup = contacts.find(c => c.id === it.supplierId);
+            const hall = it.hallId ? halls.find(h => h.id === it.hallId) : null;
+            const myMovements = movements.filter(m => m.itemId === it.id);
+            const isOpen = !ms.selectionMode && expandedId === it.id;
+            return (
+              <ItemCard
+                key={it.id}
+                it={it}
+                i={i}
+                hall={hall}
+                sup={sup}
+                myMovements={myMovements}
+                isOpen={isOpen}
+                ms={ms}
+                onToggle={() => setExpandedId(isOpen ? null : it.id)}
+                onEdit={() => openEdit(it)}
+                onAdjust={() => adjustStock(it)}
+                onDelete={deleteItem}
+                        onArchive={() => archiveItem(it.id)}
+                        onUnarchive={() => unarchiveItem(it.id)}
+                onUndo={(item: any) => {
+                  setUndoData({ item });
+                  setTimeout(() => setUndoData((cur: any) => cur && cur.item.id === item.id ? null : cur), 6000);
+                }}
+              />
+            );
+          })}
+        </>
+      )}
+
+      <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
+
+      {ms.selectionMode && <div style={{ height: 90 }} />}
+
+      <ItemsFormModal
+        open={open}
+        setOpen={setOpen}
+        form={form}
+        setForm={setForm}
+        vErrors={vErrors}
+        showError={showError}
+        markTouched={markTouched}
+        err={err}
+        suppliers={suppliers}
+        halls={halls}
+        currentStockForEdit={currentStockForEdit}
+        save={save}
+      />
+          <div style={{ marginTop: 12 }}>
+        <Btn full variant="primary" onClick={() => {
+          const headers = [t('label_name'), t('label_category'), t('label_unit'), 'موجودی', 'حداقل', t('label_price')];
+          const rows = list.map(it => [
+            it.name,
+            it.category,
+            it.unit,
+            it.currentStock || 0,
+            it.minStock || 0,
+            it.lastPrice || 0,
+          ]);
+          exportTableToCSV(t('inventory'), headers, rows);
+        }}>دانلود CSV</Btn>
+      </div>
+</PageContainer>
+  );
+}
+
+[JSX LAYOUT & PROPS]
+  L422 <PageContainer> :: 
+  L424 <UndoBar> :: label="حذف شد" | onUndo={undoDelete} | onDismiss={() => setUndoData(null)}
+  L430 <HelpBanner> :: id="items-intro" | icon="inventory" | title="اینجا فقط کالاها تعریف می‌شوند" | description="موجودی و قیمت از اینجا مدیریت می‌شود. برای ثبت خرید از فروشنده به بخش «معاملات → خرید» بروید. برای ضایعات یا اصلاح دستی به «انبار → ورود/خروج» بروید." | tone="info"
+  L437 <WarehouseKpiBar> :: items={items} | movements={movements}
+  L439 <div> :: style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, overflowX: 'auto', scrollbarWidth: 'none' }}
+  L440 <Btn> :: size="sm" | variant="ghost" | onClick={() => setStocktakeOpen(true)}
+  L445 <StocktakeModal> :: open={stocktakeOpen} | onClose={() => setStocktakeOpen(false)}
+  L446 <FilterBar> :: filterDefs={config.filterDefs} | sortDefs={config.sortDefs} | filterState={filters} | sortState={sort} | setFilter={setFilter} | clearFilter={clearFilter} | setSort={setSort} | toggleSort={toggleSort} | resetAll={resetAll} | hasActiveFilters={hasActiveFilters} | total={total} | count={count}
+  L461 <div> :: style={{ fontSize: '10px', color: 'var(--dim)', textAlign: 'center', paddingBottom: 2 }}
+  L467 <div> :: style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}
+  L468 <button> :: type="button" | onClick={ms.selectedIds.size === list.length ? ms.clearSelection : ms.selectAll} | style={{ padding: '4px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--muted)', fontFamily: 'inherit', fontSize: '10px', fontWeight: 600, cursor: 'pointer' }}
+  L478 <Empty> :: icon={<OptionIcon icon="search_empty" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />} | title="انبار خالی است" | desc="اولین قلم انبار خود را اضافه کنید — دان، دارو، واکسن، تجهیزات." | action={<Btn variant="primary" onClick={openNew}>+ افزودن قلم</Btn>}
+  L479 <OptionIcon> :: icon="search_empty" | size={UI_TOKENS.icon.heroEmpty} | moduleId="whs"
+  L482 <Btn> :: variant="primary" | onClick={openNew}
+  L485 <Empty> :: icon={<OptionIcon icon="inventory" size={UI_TOKENS.icon.heroEmpty} moduleId="whs" />} | title="نتیجه‌ای پیدا نشد" | desc="هیچ کالایی با فیلترهای فعلی هم‌خوانی ندارد. فیلترها را تغییر دهید یا پاک کنید."
+  L486 <OptionIcon> :: icon="inventory" | size={UI_TOKENS.icon.heroEmpty} | moduleId="whs"
+  L499 <ItemCard> :: key={it.id} | it={it} | i={i} | hall={hall} | sup={sup} | myMovements={myMovements} | isOpen={isOpen} | ms={ms} | onToggle={() => setExpandedId(isOpen ? null : it.id)} | onEdit={() => openEdit(it)} | onAdjust={() => adjustStock(it)} | onDelete={deleteItem} | onArchive={() => archiveItem(it.id)} | onUnarchive={() => unarchiveItem(it.id)} | onUndo={(item: any) => { setUndoData({ item }); setTimeout(() => setUndoData((cur: any) => cur && cur.item.id === item.id ? null : cur), 6000); }}
+  L524 <MultiSelectBar> :: ms={ms} | deleteLabel={t('action_delete')}
+  L526 <div> :: style={{ height: 90 }}
+  L528 <ItemsFormModal> :: open={open} | setOpen={setOpen} | form={form} | setForm={setForm} | vErrors={vErrors} | showError={showError} | markTouched={markTouched} | err={err} | suppliers={suppliers} | halls={halls} | currentStockForEdit={currentStockForEdit} | save={save}
+  L542 <div> :: style={{ marginTop: 12 }}
+  L543 <Btn> :: full=true | variant="primary" | onClick={() => { const headers = [t('label_name'), t('label_category'), t('label_unit'), 'موجودی', 'حداقل', t('label_price')]; const rows = list.map(it => [ it.name, it.category, it.unit, it.currentStock || 0, it.minStock || 0, it.lastPrice || 0, ]); exportTableToCSV(t('inventory'), headers, rows); }}
+
+============================================================
+FILE: src/mod/whs/analytics.ts
+============================================================
+
+[IMPORTS]
+  import type { Item, Movement } from './store';
+  import { daysToExpiry, expiryWarning, stockWarning, totalInventoryValue, checkIntegrity, } from './store';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L191..L195 ---
+export type StocktakePriorityReason =
+  | 'expired_or_soon'
+  | 'low_supply'
+  | 'high_value'
+  | 'stale_count';
+
+--- Decl L197..L202 ---
+export interface StocktakePriorityResult {
+  score: number;
+  level: 'high' | 'medium' | 'low';
+  reasons: StocktakePriorityReason[];
+  daysSinceLastAudit: number | null;
+}
+
+--- Decl L204..L210 ---
+export type StocktakeVarianceReason =
+  | 'exact'
+  | 'shrinkage'
+  | 'flock_consumption'
+  | 'expiry_loss'
+  | 'unrecorded_out'
+  | 'unrecorded_in';
+
+--- Decl L212..L220 ---
+export interface StocktakeVarianceResult {
+  diffQty: number;
+  diffPercent: number | null;
+  diffValue: number;
+  severity: 'none' | 'minor' | 'major';
+  suggestedReason: StocktakeVarianceReason;
+  isAnomalous: boolean;
+  requiresReview: boolean;
+}
+
+--- Decl L222..L271 ---
+export function calcStocktakePriority(
+  item: Item,
+  movements: Movement[],
+  nowMs = Date.now()
+): StocktakePriorityResult {
+  let score = 0;
+  const reasons: StocktakePriorityReason[] = [];
+
+  const eff = getEffectiveExpiry(item, movements);
+  if (eff.daysLeft !== null && eff.daysLeft <= 30) {
+    score += eff.daysLeft <= 0 ? 50 : 40;
+    reasons.push('expired_or_soon');
+  }
+
+  const dos = calcDaysOfSupply(item, movements, 14);
+  if (dos.status === 'critical') {
+    score += 30;
+    reasons.push('low_supply');
+  } else if (dos.status === 'soon') {
+    score += 20;
+    reasons.push('low_supply');
+  }
+
+  const unitPrice = item.avgPrice || item.lastPrice || 0;
+  const stockValue = (item.currentStock || 0) * unitPrice;
+  if (stockValue >= 10_000_000) {
+    score += 20;
+    reasons.push('high_value');
+  }
+
+  const itemAudits = movements
+    .filter((m) => m.itemId === item.id && m.type === 'adjust')
+    .map((m) => new Date(m.createdAt || '').getTime())
+    .filter((ts) => !Number.isNaN(ts));
+
+  const lastAuditMs = itemAudits.length > 0 ? Math.max(...itemAudits) : null;
+  const daysSinceLastAudit =
+    lastAuditMs !== null ? Math.max(0, Math.floor((nowMs - lastAuditMs) / 86_400_000)) : null;
+
+  if (daysSinceLastAudit === null || daysSinceLastAudit >= 14) {
+    score += 15;
+    reasons.push('stale_count');
+  }
+
+  const finalScore = Math.min(100, score);
+  const level: 'high' | 'medium' | 'low' =
+    finalScore >= 50 ? 'high' : finalScore >= 25 ? 'medium' : 'low';
+
+  return { score: finalScore, level, reasons, daysSinceLastAudit };
+}
+
+--- Decl L273..L282 ---
+export function sortItemsForStocktake(
+  items: Item[],
+  movements: Movement[],
+  nowMs = Date.now()
+): Array<{ item: Item; priority: StocktakePriorityResult }> {
+  return items
+    .filter((i) => !i.archived)
+    .map((item) => ({ item, priority: calcStocktakePriority(item, movements, nowMs) }))
+    .sort((a, b) => b.priority.score - a.priority.score);
+}
+
+--- Decl L284..L344 ---
+export function analyzeStocktakeVariance(
+  item: Item,
+  countedQty: number,
+  movements: Movement[]
+): StocktakeVarianceResult {
+  const current = item.currentStock || 0;
+  const diffQty = Math.round((countedQty - current) * 1000) / 1000;
+  const diffPercent =
+    current > 0
+      ? Math.round((Math.abs(diffQty) / current) * 1000) / 10
+      : diffQty !== 0
+      ? 100
+      : 0;
+
+  const unitPrice = item.avgPrice || item.lastPrice || 0;
+  const diffValue = Math.round(diffQty * unitPrice);
+
+  const severity: 'none' | 'minor' | 'major' =
+    diffQty === 0 ? 'none' : diffPercent !== null && diffPercent <= 2 ? 'minor' : 'major';
+
+  const isAnomalous =
+    current > 0 &&
+    (countedQty > current * 3 || (countedQty > 0 && countedQty < current * 0.1));
+
+  let suggestedReason: StocktakeVarianceReason = 'exact';
+  if (diffQty > 0) {
+    suggestedReason = 'unrecorded_in';
+  } else if (diffQty < 0) {
+    if (severity === 'minor') {
+      suggestedReason = 'shrinkage';
+    } else {
+      const eff = getEffectiveExpiry(item, movements);
+      const hasRecentFlockOut = movements.some(
+        (m) =>
+          m.itemId === item.id &&
+          m.type === 'out' &&
+          (Boolean((m as { flockId?: string }).flockId) || m.sourceModule === 'dlg')
+      );
+      if (eff.daysLeft !== null && eff.daysLeft <= 14) {
+        suggestedReason = 'expiry_loss';
+      } else if (hasRecentFlockOut) {
+        suggestedReason = 'flock_consumption';
+      } else {
+        suggestedReason = 'unrecorded_out';
+      }
+    }
+  }
+
+  const requiresReview =
+    severity === 'major' || isAnomalous || Math.abs(diffValue) >= 5_000_000;
+
+  return {
+    diffQty,
+    diffPercent,
+    diffValue,
+    severity,
+    suggestedReason,
+    isAnomalous,
+    requiresReview,
+  };
+}
+
+============================================================
+FILE: src/mod/whs/components/StocktakeModal.tsx
+============================================================
+
+[IMPORTS]
+  import { useState, useEffect, useMemo } from 'react';
+  import { Modal, Btn, BtnRow, NumField, Tag } from '../../../shr/components/ui';
+  import { AlertBox } from '../../../shr/components/ui/AlertBox';
+  import { t } from '../../../shr/domain/dictionary';
+  import { useFormat } from '../../../shr/units/useFormat';
+  import { toEn } from '../../../shr/utils/fa';
+  import { useWhs, UNIT_LABEL } from '../store';
+  import { sortItemsForStocktake, analyzeStocktakeVariance, type StocktakeVarianceReason, type StocktakePriorityReason, } from '../analytics';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L9..L12 ---
+interface Props {
+    open: boolean;
+    onClose: () => void;
+}
+
+--- Decl L13..L20 ---
+const REASON_LABELS: Record<StocktakeVarianceReason, string> = {
+    exact: 'بدون اختلاف',
+    shrinkage: 'ریزش / خطای توزین',
+    flock_consumption: 'مصرف ثبت‌نشده',
+    expiry_loss: 'ضایعات انقضا/کیفیت',
+    unrecorded_out: 'خروج ثبت‌نشده',
+    unrecorded_in: 'ورود ثبت‌نشده',
+};
+
+--- Decl L21..L27 ---
+const EDITABLE_REASONS: StocktakeVarianceReason[] = [
+    'shrinkage',
+    'flock_consumption',
+    'expiry_loss',
+    'unrecorded_out',
+    'unrecorded_in',
+];
+
+--- Decl L28..L33 ---
+const PRIORITY_BADGE: Record<StocktakePriorityReason, string> = {
+    expired_or_soon: 'انقضا',
+    low_supply: 'دوام کم',
+    high_value: 'ارزش بالا',
+    stale_count: 'نیاز به شمارش',
+};
+
+--- Decl L34..L192 ---
+export default function StocktakeModal({ open, onClose }: Props) {
+    const fmt = useFormat();
+    const { items, movements, adjustStockTo } = useWhs();
+    const [counts, setCounts] = useState<Record<string, string>>({});
+    const [reasonOverrides, setReasonOverrides] = useState<Record<string, StocktakeVarianceReason>>({});
+    const [blindMode, setBlindMode] = useState(false);
+    const [highOnly, setHighOnly] = useState(false);
+    useEffect(() => {
+        if (open) {
+            setCounts({});
+            setReasonOverrides({});
+        }
+    }, [open]);
+    const prioritized = useMemo(() => sortItemsForStocktake(items, movements), [items, movements]);
+    const visibleList = useMemo(() => (highOnly ? prioritized.filter((x) => x.priority.level === 'high') : prioritized), [prioritized, highOnly]);
+    const parseVal = (raw: string): number | null => {
+        const trimmed = raw.trim();
+        if (!trimmed)
+            return null;
+        const n = parseFloat(toEn(trimmed).replace('٫', '.'));
+        return Number.isNaN(n) || n < 0 ? null : n;
+    };
+    const summary = useMemo(() => {
+        let counted = 0;
+        let changed = 0;
+        let totalDiffValue = 0;
+        let anomalousCount = 0;
+        for (const { item } of prioritized) {
+            const parsed = parseVal(counts[item.id] || '');
+            if (parsed === null)
+                continue;
+            counted++;
+            const v = analyzeStocktakeVariance(item, parsed, movements);
+            if (v.diffQty !== 0) {
+                changed++;
+                totalDiffValue += v.diffValue;
+            }
+            if (v.isAnomalous)
+                anomalousCount++;
+        }
+        return { counted, changed, totalDiffValue, anomalousCount };
+    }, [prioritized, counts, movements]);
+    const handleSave = () => {
+        for (const { item } of prioritized) {
+            const next = parseVal(counts[item.id] || '');
+            if (next === null)
+                continue;
+            const v = analyzeStocktakeVariance(item, next, movements);
+            if (v.diffQty !== 0) {
+                const reasonKey = reasonOverrides[item.id] || v.suggestedReason;
+                const note = `انبارگردانی سریع — ${REASON_LABELS[reasonKey]}`;
+                adjustStockTo(item.id, next, { notes: note });
+            }
+        }
+        onClose();
+    };
+    return (<Modal open={open} onClose={onClose} title="انبارگردانی هوشمند" footer={<BtnRow>
+          <Btn variant="primary" onClick={handleSave} disabled={summary.changed === 0}>
+            {t('action_save')} {summary.changed > 0 ? `(${fmt.count(summary.changed)})` : ''}
+          </Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
+        </BtnRow>}>
+      <div style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 8
+    }} className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        {/* نوار کنترل لایه‌ای: شمارش کور + فیلتر اولویت */}
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+          <Btn size="sm" variant={blindMode ? 'primary' : 'ghost'} onClick={() => setBlindMode((b) => !b)}>
+            شمارش کور: {blindMode ? t('status_active') : 'خاموش'}
+          </Btn>
+          <Btn size="sm" variant={highOnly ? 'primary' : 'ghost'} onClick={() => setHighOnly((h) => !h)}>
+            فقط اولویت بالا
+          </Btn>
+          {summary.counted > 0 ? (<span style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 6,
+            fontSize: "var(--fs-xs)",
+            color: "var(--muted)",
+            fontVariantNumeric: "tabular-nums"
+        }} className="block text-xs text-slate-600 mb-2 leading-relaxed">
+              شمارش‌شده: {fmt.count(summary.counted)} | اختلاف مالی:{' '}
+              <b style={{ color: summary.totalDiffValue < 0 ? 'var(--danger, #dc2626)' : 'var(--accent)' }}>
+                {fmt.money(summary.totalDiffValue)}
+              </b>
+            </span>) : null}
+        </div>
+
+        {summary.anomalousCount > 0 ? (<AlertBox tone="warn">
+            {fmt.count(summary.anomalousCount)} قلم اختلاف غیرعادی دارد — لطفاً پیش از ثبت، عدد شمارش‌شده را دوباره چک کنید.
+          </AlertBox>) : null}
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: '55vh', overflowY: 'auto' }}>
+          {visibleList.map(({ item: it, priority }) => {
+            const raw = counts[it.id] ?? '';
+            const parsed = parseVal(raw);
+            const variance = parsed !== null ? analyzeStocktakeVariance(it, parsed, movements) : null;
+            const activeReason = variance ? (reasonOverrides[it.id] || variance.suggestedReason) : null;
+            return (<div key={it.id} style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+                maxHeight: "58vh",
+                overflowY: "auto",
+                paddingInlineEnd: 2
+            }} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-2xs">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <div style={{ minWidth: 0, flex: 1 }} className="flex items-center justify-between gap-2">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <span style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}>{it.name}</span>
+                      {priority.level === 'high' && priority.reasons[0] ? (<Tag tone="amber">{PRIORITY_BADGE[priority.reasons[0]]}</Tag>) : null}
+                    </div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>
+                      {blindMode
+                    ? `واحد: ${UNIT_LABEL[it.unit]}`
+                    : `سیستم: ${fmt.num(it.currentStock)} ${UNIT_LABEL[it.unit]}`}
+                      {variance && variance.diffQty !== 0 ? (<span style={{
+                        marginRight: 6,
+                        fontWeight: 700,
+                        color: variance.diffQty > 0 ? 'var(--accent)' : 'var(--danger, #dc2626)',
+                    }}>
+                          ({variance.diffQty > 0 ? '+' : ''}{fmt.num(variance.diffQty)}
+                          {variance.diffValue !== 0 ? ` • ${fmt.money(variance.diffValue)}` : ''})
+                        </span>) : null}
+                    </div>
+                  </div>
+                  <div style={{ width: 120, flexShrink: 0 }} className="flex items-center justify-between gap-2 pt-1">
+                    <NumField placeholder={blindMode ? 'شمارش...' : fmt.num(it.currentStock)} value={raw} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCounts((prev) => ({ ...prev, [it.id]: e.target.value }))} unit={UNIT_LABEL[it.unit]} min={0}/>
+                  </div>
+                </div>
+
+                {/* لایه پیشنهاد هوشمند دلیل مغایرت */}
+                {variance && variance.diffQty !== 0 && activeReason ? (<div style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 4, borderTop: '1px dashed var(--border)' }} className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 'var(--fs-xs)' }}>
+                      <span style={{ color: 'var(--muted)' }}>دلیل پیشنهادی:</span>
+                      {variance.isAnomalous ? <Tag tone="red">جهش غیرعادی</Tag> : null}
+                      {!variance.isAnomalous && variance.requiresReview ? <Tag tone="amber">نیاز به بررسی</Tag> : null}
+                    </div>
+                    <div style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    flexWrap: "wrap"
+                }}>
+                      {EDITABLE_REASONS.map((rKey) => (<Btn key={rKey} size="sm" variant="ghost" onClick={() => setReasonOverrides((prev) => ({ ...prev, [it.id]: rKey }))} style={activeReason === rKey ? { borderColor: "var(--accent)", background: "var(--input-bg)", fontWeight: 700 } : {}}>
+                          {REASON_LABELS[rKey]}
+                        </Btn>))}
+                    </div>
+                  </div>) : null}
+              </div>);
+        })}
+        </div>
+      </div>
+    </Modal>);
+}
+
+[JSX LAYOUT & PROPS]
+  L90 <Modal> :: open={open} | onClose={onClose} | title="انبارگردانی هوشمند" | footer={<BtnRow> <Btn variant="primary" onClick={handleSave} disabled={summary.changed === 0}> {t('action_save')} {summary.changed > 0 ? `(${fmt.count(summary.changed)})` : ''} </Btn> <Btn onClick={onClose}>{t('action_cancel')}</Btn> </BtnRow>}
+  L90 <BtnRow> :: 
+  L91 <Btn> :: variant="primary" | onClick={handleSave} | disabled={summary.changed === 0}
+  L94 <Btn> :: onClick={onClose}
+  L96 <div> :: style={{ display: "flex", flexDirection: "column", gap: 8 }} | className="flex flex-wrap items-center justify-between gap-2 mb-2"
+  L102 <div> :: style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}
+  L103 <Btn> :: size="sm" | variant={blindMode ? 'primary' : 'ghost'} | onClick={() => setBlindMode((b) => !b)}
+  L106 <Btn> :: size="sm" | variant={highOnly ? 'primary' : 'ghost'} | onClick={() => setHighOnly((h) => !h)}
+  L109 <span> :: style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6, fontSize: "var(--fs-xs)", color: "var(--muted)", fontVariantNumeric: "tabular-nums" }} | className="block text-xs text-slate-600 mb-2 leading-relaxed"
+  L120 <b> :: style={{ color: summary.totalDiffValue < 0 ? 'var(--danger, #dc2626)' : 'var(--accent)' }}
+  L126 <AlertBox> :: tone="warn"
+  L130 <div> :: style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: '55vh', overflowY: 'auto' }}
+  L136 <div> :: key={it.id} | style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: "58vh", overflowY: "auto", paddingInlineEnd: 2 }} | className="rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-2xs"
+  L144 <div> :: style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
+  L145 <div> :: style={{ minWidth: 0, flex: 1 }} | className="flex items-center justify-between gap-2"
+  L146 <div> :: style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}
+  L147 <span> :: style={{ fontWeight: 700, fontSize: 'var(--fs-sm)' }}
+  L148 <Tag> :: tone="amber"
+  L150 <div> :: style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}
+  L154 <span> :: style={{ marginRight: 6, fontWeight: 700, color: variance.diffQty > 0 ? 'var(--accent)' : 'var(--danger, #dc2626)', }}
+  L164 <div> :: style={{ width: 120, flexShrink: 0 }} | className="flex items-center justify-between gap-2 pt-1"
+  L165 <NumField> :: placeholder={blindMode ? 'شمارش...' : fmt.num(it.currentStock)} | value={raw} | onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCounts((prev) => ({ ...prev, [it.id]: e.target.value }))} | unit={UNIT_LABEL[it.unit]} | min={0}
+  L170 <div> :: style={{ display: 'flex', flexDirection: 'column', gap: 4, paddingTop: 4, borderTop: '1px dashed var(--border)' }} | className="flex flex-wrap items-center gap-1.5 pt-1"
+  L171 <div> :: style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 'var(--fs-xs)' }}
+  L172 <span> :: style={{ color: 'var(--muted)' }}
+  L173 <Tag> :: tone="red"
+  L174 <Tag> :: tone="amber"
+  L176 <div> :: style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}
+  L182 <Btn> :: key={rKey} | size="sm" | variant="ghost" | onClick={() => setReasonOverrides((prev) => ({ ...prev, [it.id]: rKey }))} | style={activeReason === rKey ? { borderColor: "var(--accent)", background: "var(--input-bg)", fontWeight: 700 } : {}}
+
+============================================================
+FILE: src/mod/whs/index.tsx
+============================================================
+
+[IMPORTS]
+  import { useState, useMemo, useEffect } from 'react';
+  import { t } from '../../shr/domain/dictionary';
+  import { useCarousel } from '../../shr/hooks/useCarousel';
+  import { Tabs, useTabCountPulse, type Tab } from '../../shr/components/ui/Tabs';
+  import ItemsPage from './ItemsPage';
+  import MovesPage from './MovesPage';
+  import WarningsPage from './WarningsPage';
+  import { useWhs, stockWarning, expiryWarning } from './store';
+
+[TOP-LEVEL DECLARATIONS]
+
+[JSX LAYOUT & PROPS]
+  L57 <div> :: 
+  L58 <Tabs> :: tabs={tabList} | activeTab={tab} | onTabChange={(id) => { setInstant(); setTab(id); }} | newTabBadge={archivePulsing ? 'archived' : null}
+  L68 <div> :: ref={containerRef} | style={{ overflow: 'hidden', overflowX: 'hidden', width: '100%', isolation: 'isolate', touchAction: 'pan-y', }}
+  L78 <div> :: ref={trackRef} | style={{ display: 'flex', direction: 'ltr', willChange: 'transform', touchAction: 'pan-y', width: '100%', minWidth: 0, }}
+  L89 <div> :: key="items" | style={{ flex: '0 0 100%', width: '100%', minWidth: 0, maxWidth: '100%', direction: 'rtl', overflow: 'hidden', boxSizing: 'border-box', isolation: 'isolate' }}
+  L90 <ItemsPage> :: active={tab === 'items'}
+  L92 <div> :: key="moves" | style={{ flex: '0 0 100%', width: '100%', minWidth: 0, maxWidth: '100%', direction: 'rtl', overflow: 'hidden', boxSizing: 'border-box', isolation: 'isolate' }}
+  L93 <MovesPage> :: active={tab === 'moves'}
+  L95 <div> :: key="warnings" | style={{ flex: '0 0 100%', width: '100%', minWidth: 0, maxWidth: '100%', direction: 'rtl', overflow: 'hidden', boxSizing: 'border-box', isolation: 'isolate' }}
+  L96 <WarningsPage> :: 
+  L99 <div> :: key="archived" | style={{ flex: '0 0 100%', width: '100%', minWidth: 0, maxWidth: '100%', direction: 'rtl', overflow: 'hidden', boxSizing: 'border-box', isolation: 'isolate' }}
+  L100 <ItemsPage> :: active={tab === 'archived'} | archiveOnly=true
+
+============================================================
+FILE: src/mod/whs/phase0Guards.ts
+============================================================
+
+[IMPORTS]
+  import { assertExecutionContext, ContractGuardError, } from '../../cor/context/contextResolver';
+  import type { EntityId, ExecutionContext, PartialExecutionContext, } from '../../cor/context/types';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L11..L17 ---
+export interface Phase0RecordGuardInput {
+  entityType: 'item' | 'movement' | 'transfer' | 'stocktake';
+  entityId: EntityId;
+  context: PartialExecutionContext;
+  idempotencyKey?: string;
+  version?: number;
+}
+
+============================================================
+FILE: src/mod/whs/phase3Sync.ts
+============================================================
+
+[IMPORTS]
+  import type { EntityId, ExecutionContext, IsoDateTime, } from '../../cor/context/types';
+  import { advanceSyncCursor, applyOutboxPushResult, reconcileRecordWithRemote, type ConflictStrategy, type DeltaPullBatch, type SyncConflictRecord, type SyncableLike, } from '../../cor/sync/syncEngine';
+  import type { WhsOutboxMutation } from './phase2Outbox';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L23..L64 ---
+export function mergeWhsDeltaBatch<T extends SyncableLike>(params: {
+  entityType: 'item' | 'movement' | 'transfer' | 'stocktake';
+  currentRecords: readonly T[];
+  batch: DeltaPullBatch<T>;
+  context: ExecutionContext;
+  strategy?: ConflictStrategy;
+  nowIso?: IsoDateTime;
+}): WhsDeltaSyncResult<T> {
+  const strategy = params.strategy ?? 'manual-review';
+  const nowIso = params.nowIso ?? new Date().toISOString();
+
+  const byId = new Map<EntityId, T>();
+  for (const rec of params.currentRecords) {
+    byId.set(rec.id, rec);
+  }
+
+  const conflicts: SyncConflictRecord<T>[] = [];
+
+  for (const remoteRec of params.batch.upserts) {
+    const localRec = byId.get(remoteRec.id);
+    const reconciled = reconcileRecordWithRemote({
+      entityType: params.entityType,
+      localRecord: localRec,
+      remoteRecord: remoteRec,
+      context: params.context,
+      strategy,
+      nowIso,
+    });
+    byId.set(remoteRec.id, reconciled.record);
+    if (reconciled.conflict) {
+      conflicts.push(reconciled.conflict);
+    }
+  }
+
+  const nextCursor = advanceSyncCursor(params.batch.nextCursor, params.batch.upserts);
+
+  return {
+    nextCursor,
+    mergedRecords: Array.from(byId.values()),
+    conflicts,
+  };
+}
+
+============================================================
+FILE: src/mod/whs/phase5UiBridge.ts
+============================================================
+
+[IMPORTS]
+  import { ContractGuardError, resolveExecutionContext, } from '../../cor/context/contextResolver';
+  import type { AccessPolicyContext, AccessRole, WhsPermission, } from '../../cor/context/accessControl';
+  import type { EntityId, PartialExecutionContext } from '../../cor/context/types';
+  import { filterOutboxMutations } from '../../cor/sync/outboxStore';
+  import { assertWhsActionPermission, getScopedWhsCacheKey, } from './phase4Access';
+  import type { WhsOutboxMutation } from './phase2Outbox';
+  import React from 'react';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L156..L168 ---
+export interface LiveWhsUiSnapshot {
+  activeWarehouseId: string;
+  allowedWarehouses: WhsWarehouseOption[];
+  role: AccessRole;
+  syncSummary: WhsSyncStatusSummary;
+  canWriteMovement: boolean;
+  canExecuteTransfer: boolean;
+  canApproveStocktake: boolean;
+  canDeleteRecord: boolean;
+  canManageSync: boolean;
+  itemCount: number;
+  movementCount: number;
+}
+
+--- Decl L170..L271 ---
+export function buildLiveWhsUiSnapshot(params?: {
+  selectedWarehouseId?: string;
+  tenantId?: string;
+  actorId?: string;
+  deviceId?: string;
+  role?: AccessRole;
+  allowedWarehouseIds?: readonly string[];
+  availableWarehouses?: readonly WhsWarehouseOption[];
+  cursor?: string;
+}): LiveWhsUiSnapshot {
+  const rawState: Record<string, unknown> = liveStateReader
+    ? (liveStateReader() as Record<string, unknown>)
+    : {};
+  const storeWarehouseId =
+    typeof rawState.activeWarehouseId === 'string' && rawState.activeWarehouseId.trim()
+      ? rawState.activeWarehouseId.trim()
+      : 'main-warehouse';
+  const storeTenantId =
+    typeof rawState.activeTenantId === 'string' && rawState.activeTenantId.trim()
+      ? rawState.activeTenantId.trim()
+      : 'default-tenant';
+  const storeActorId =
+    typeof rawState.activeActorId === 'string' && rawState.activeActorId.trim()
+      ? rawState.activeActorId.trim()
+      : 'system-actor';
+  const storeDeviceId =
+    typeof rawState.deviceId === 'string' && rawState.deviceId.trim()
+      ? rawState.deviceId.trim()
+      : 'local-device';
+  const storeCursor =
+    typeof rawState.syncCursor === 'string' ? rawState.syncCursor : '';
+
+  const tenantId = params?.tenantId?.trim() || storeTenantId;
+  const actorId = params?.actorId?.trim() || storeActorId;
+  const deviceId = params?.deviceId?.trim() || storeDeviceId;
+  const role: AccessRole = params?.role ?? 'warehouse_manager';
+
+  const warehousesFromStore = Array.isArray(rawState.warehouses)
+    ? (rawState.warehouses as Array<Record<string, unknown>>)
+        .filter((w) => typeof w.id === 'string' && w.id.trim().length > 0)
+        .map((w) => ({
+          id: String(w.id).trim(),
+          label:
+            typeof w.name === 'string' && w.name.trim()
+              ? w.name.trim()
+              : String(w.id).trim(),
+        }))
+    : [];
+
+  const availableWarehouses =
+    params?.availableWarehouses && params.availableWarehouses.length > 0
+      ? [...params.availableWarehouses]
+      : warehousesFromStore.length > 0
+        ? warehousesFromStore
+        : [{ id: storeWarehouseId, label: storeWarehouseId }];
+
+  const resolved = resolveActiveWarehouseForUi({
+    selectedWarehouseId: params?.selectedWarehouseId ?? storeWarehouseId,
+    availableWarehouses,
+    accessContext: {
+      tenantId,
+      warehouseId: storeWarehouseId,
+      actorId,
+      deviceId,
+      role,
+      allowedWarehouseIds: params?.allowedWarehouseIds
+        ? [...params.allowedWarehouseIds]
+        : undefined,
+    },
+  });
+
+  const accessCtx: AccessPolicyContext = {
+    tenantId,
+    warehouseId: resolved.activeWarehouseId,
+    actorId,
+    deviceId,
+    role: resolved.role,
+    allowedWarehouseIds: params?.allowedWarehouseIds
+      ? [...params.allowedWarehouseIds]
+      : undefined,
+  };
+
+  const syncSummary = buildWhsSyncStatusSummary({
+    queue: [],
+    cursor: params?.cursor ?? storeCursor,
+    context: accessCtx,
+  });
+
+  return {
+    activeWarehouseId: resolved.activeWarehouseId,
+    allowedWarehouses: resolved.allowedWarehouses,
+    role: resolved.role,
+    syncSummary,
+    canWriteMovement: canPerformWhsUiAction('movement.write', accessCtx).allowed,
+    canExecuteTransfer: canPerformWhsUiAction('transfer.execute', accessCtx).allowed,
+    canApproveStocktake: canPerformWhsUiAction('stocktake.approve', accessCtx).allowed,
+    canDeleteRecord: canPerformWhsUiAction('record.delete', accessCtx).allowed,
+    canManageSync: canPerformWhsUiAction('sync.manage', accessCtx).allowed,
+    itemCount: Array.isArray(rawState.items) ? rawState.items.length : 0,
+    movementCount: Array.isArray(rawState.movements) ? rawState.movements.length : 0,
+  };
+}
+
+--- Decl L284..L386 ---
+export function WhsPhase5StatusBar(
+  props: WhsPhase5StatusBarProps
+): React.JSX.Element {
+  const snap = buildLiveWhsUiSnapshot({
+    selectedWarehouseId: props.selectedWarehouseId,
+    availableWarehouses: props.availableWarehouses,
+    role: props.role,
+    allowedWarehouseIds: props.allowedWarehouseIds,
+  });
+
+  const roleLabelMap: Record<AccessRole, string> = {
+    viewer: 'VIEWER',
+    operator: 'OPERATOR',
+    warehouse_manager: 'MANAGER',
+    admin: 'ADMIN',
+  };
+
+  const handleWarehouseChange = (
+    event: React.ChangeEvent<HTMLSelectElement>
+  ): void => {
+    const nextId = event.target.value;
+    if (props.onSelectWarehouse && nextId) {
+      props.onSelectWarehouse(nextId);
+    }
+  };
+
+  const selectEl =
+    snap.allowedWarehouses.length > 0
+      ? React.createElement(
+          'select',
+          {
+            'aria-label': 'WH-SELECT',
+            value: snap.activeWarehouseId,
+            onChange: handleWarehouseChange,
+            className: 'rounded border px-2 py-1',
+          },
+          snap.allowedWarehouses.map((wh) =>
+            React.createElement(
+              'option',
+              { key: wh.id, value: wh.id },
+              wh.label
+            )
+          )
+        )
+      : null;
+
+  const leftGroup = React.createElement(
+    'div',
+    { className: 'flex items-center gap-2' },
+    React.createElement(
+      'span',
+      { 'data-whs-active-warehouse': snap.activeWarehouseId },
+      `WH: ${snap.activeWarehouseId}`
+    ),
+    selectEl
+  );
+
+  const rightGroup = React.createElement(
+    'div',
+    { className: 'flex items-center gap-2' },
+    React.createElement(
+      'span',
+      { 'data-whs-sync-pending': String(snap.syncSummary.pendingCount) },
+      `P:${snap.syncSummary.pendingCount}`
+    ),
+    React.createElement(
+      'span',
+      { 'data-whs-sync-synced': String(snap.syncSummary.syncedCount) },
+      `S:${snap.syncSummary.syncedCount}`
+    ),
+    React.createElement(
+      'span',
+      { 'data-whs-sync-conflict': String(snap.syncSummary.conflictCount) },
+      `C:${snap.syncSummary.conflictCount}`
+    ),
+    React.createElement(
+      'span',
+      { 'data-whs-role': snap.role },
+      `ROLE:${roleLabelMap[snap.role]}`
+    ),
+    React.createElement(
+      'span',
+      { 'data-whs-can-write': String(snap.canWriteMovement) },
+      `W:${snap.canWriteMovement ? '1' : '0'}`
+    ),
+    React.createElement(
+      'span',
+      { 'data-whs-can-approve': String(snap.canApproveStocktake) },
+      `A:${snap.canApproveStocktake ? '1' : '0'}`
+    )
+  );
+
+  return React.createElement(
+    'div',
+    {
+      'data-whs-phase5-bar': 'true',
+      className:
+        'flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs',
+    },
+    leftGroup,
+    rightGroup
+  );
+}
+
+============================================================
+FILE: src/mod/whs/store.ts
+============================================================
+
+[IMPORTS]
+  import { t } from '../../shr/domain/dictionary';
+  import { create } from 'zustand';
+  import { parse as parseJ, differenceInCalendarDays as diffCalDays, startOfDay } from 'date-fns-jalali';
+  import { persist, createJSONStorage } from 'zustand/middleware';
+  import { zustandHybridStorage } from '../../cor/storage/hybridStorage';
+  import { v4 as uuid } from 'uuid';
+  import { validate } from '../../shr/validation/helpers';
+  import { createItemSchema, createMovementSchema } from '../../shr/validation/rules/whs';
+  import { getBaseUnit } from '../../shr/units/uom';
+  import { bus } from '../../cor/events';
+  import { resolveExecutionContext, } from '../../cor/context/contextResolver';
+  import type { EntityId, IsoDateTime, JalaliOrIsoDate, PartialExecutionContext, } from '../../cor/context/types';
+  import { buildIdempotencyKey } from '../../cor/sync/idempotency';
+  import { assertPhase0RecordContract } from './phase0Guards';
+  import { migrateWhsItem, migrateWhsMovement, } from './phase0Migration';
+  import { calcWarehouseStockByLocation, calcWarehouseWeightedAvgPrice, createAtomicTransferPair, type ScopedMovementLike, } from './phase1Engine';
+  import { enqueueWhsMovementToOutbox, enqueueWhsTransferToOutbox, markOutboxSynced, markOutboxConflict, type WhsOutboxMutation, } from './phase2Outbox';
+  import { mergeWhsDeltaBatch, settleWhsOutboxMutation, } from './phase3Sync';
+  import { assertWhsActionPermission, filterWhsItemsForTenant, getScopedWhsCacheKey, } from './phase4Access';
+  import { buildWhsSyncStatusSummary, canPerformWhsUiAction, resolveActiveWarehouseForUi, type WhsSyncStatusSummary, type WhsWarehouseOption, } from './phase5UiBridge';
+  import { registerWhsLiveStateReader } from './phase5UiBridge';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L104..L125 ---
+interface State {
+  items: Item[];
+  movements: Movement[];
+  addItem: (i: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>) => string;
+  updateItem: (id: string, patch: Partial<Item>) => void;
+  deleteItem: (id: string) => void;
+  /** آرشیو کالا — از لیست پنهان، حرکات حفظ */
+  archiveItem: (id: string) => void;
+  /** بازگردانی از آرشیو */
+  unarchiveItem: (id: string) => void;
+  /** دریافت حرکات انبار مرتبط با یک کالا */
+  getItemMovements: (id: string) => Movement[];
+  addMovement: (m: Omit<Movement, 'id' | 'createdAt'>) => string;
+  deleteMovement: (id: string) => void;
+  /** انبارگردانی: تنظیم موجودی روی مقدار شمارش‌شده */
+  adjustStockTo: (itemId: string, actualQty: number, opts?: { date?: string; locationId?: string; notes?: string; createdBy?: string }) => string;
+  archiveMovements: (movementIds: string[]) => Promise<number>;
+  restoreMovements: (movementIds: string[]) => Promise<number>;
+
+  /** 🆕 وضعیت لود داده‌ها از IndexedDB */
+  isLoading: boolean;
+}
+
+--- Decl L281..L547 ---
+export const useWhs = create<State>()(
+  persist(
+    (set, get) => ({
+      isLoading: true,
+      items: [],
+      movements: [],
+
+      addItem: (i) => {
+        assertItem(i);
+        const id = uuid();
+        set({ items: [...get().items, {
+          ...i,
+          id,
+          initialStock: i.currentStock ?? 0,
+          initialPrice: i.initialPrice ?? i.lastPrice ?? 0,
+          avgPrice: i.avgPrice ?? i.lastPrice ?? 0,
+          stockByLocation: i.stockByLocation ?? { stock: i.currentStock ?? 0 },
+          initialStockByLocation: i.initialStockByLocation ?? { stock: i.currentStock ?? 0 },
+          createdAt: now(),
+          updatedAt: now()
+        }] });
+        return id;
+      },
+      updateItem: (id, patch) => {
+        const current = get().items.find(x => x.id === id);
+        if (current) assertItem({ ...current, ...patch });
+        set({ items: get().items.map(x => x.id === id ? { ...x, ...patch, updatedAt: now() } : x) });
+      },
+      deleteItem: (id) => set({
+        items: get().items.filter(x => x.id !== id)
+        // حرکات انبار حفظ می‌شوند — تاریخچه نباید پاک شود
+      }),
+      archiveItem: (id) => set({
+        items: get().items.map(x => x.id === id ? { ...x, archived: true } : x) }),
+      unarchiveItem: (id) => set({
+        items: get().items.map(x => x.id === id ? { ...x, archived: false } : x) }),
+      getItemMovements: (id) => get().movements.filter(m => m.itemId === id),
+
+      addMovement: (m) => {
+        assertMovement(m);
+        const item = get().items.find(x => x.id === m.itemId);
+        if (item === undefined) return '';
+        // 🆕 Phase G-1: per-location update
+        const loc = m.locationId || 'stock';
+        const byLoc = item.stockByLocation ?? { stock: item.currentStock ?? 0 };
+        const locStock = byLoc[loc] ?? 0;
+        let newLocStock = locStock;
+        if (m.type === 'in') newLocStock += m.quantity;
+        else if (m.type === 'out') newLocStock -= m.quantity;
+        else newLocStock = m.quantity;
+        const newByLoc = { ...byLoc, [loc]: newLocStock };
+        const newStock = Object.values(newByLoc).reduce((a, b) => a + b, 0);
+        // میانگین موزون: فقط برای in با قیمت > 0
+        let newAvg = getAvgPrice(item);
+        if (m.type === 'in' && m.unitPrice > 0) {
+          const stockBefore = item.currentStock;
+          const stockAfter = stockBefore + m.quantity;
+          if (stockBefore > 0 && stockAfter > 0) {
+            newAvg = (stockBefore * newAvg + m.quantity * m.unitPrice) / stockAfter;
+          } else {
+            newAvg = m.unitPrice;
+          }
+          newAvg = Math.round(newAvg * 100) / 100;
+        }
+        const newId = uuid();
+        const newMove: Movement = { ...m, locationId: loc, id: newId, createdAt: now() };
+        const nextMovements = [...get().movements, newMove];
+        const isBackdated = get().movements.some(x => x.itemId === m.itemId && (x.date || '') > (m.date || ''));
+
+        let finalByLoc = newByLoc;
+        let finalStock = newStock;
+        let finalAvg = newAvg;
+        if (isBackdated) {
+          const recalc = recalcStockByLocation(item, nextMovements);
+          finalByLoc = recalc.byLoc;
+          finalStock = recalc.total;
+          finalAvg = recalcAvgPrice({ ...item, currentStock: finalStock }, nextMovements).avg;
+        }
+
+        set({
+          movements: nextMovements,
+          items: get().items.map(x => x.id === m.itemId ? {
+            ...x,
+            stockByLocation: finalByLoc,
+            currentStock: finalStock,
+            lastPrice: m.unitPrice > 0 ? m.unitPrice : x.lastPrice,
+            avgPrice: finalAvg,
+            updatedAt: now()
+          } : x)
+        });
+        if (m.type === 'in' && m.unitPrice > 0 && m.unitPrice !== item.lastPrice) {
+          bus.emit('whs:price:changed', {
+            itemId: m.itemId,
+            prevPrice: item.lastPrice || 0,
+            nextPrice: m.unitPrice,
+            avgPrice: finalAvg,
+            source: 'whs',
+          }, { source: 'whs' });
+        }
+        if (stockWarning({ ...item, currentStock: finalStock }) === 'critical') {
+          bus.emit('whs:stock:critical', {
+            itemId: m.itemId,
+            currentStock: finalStock,
+            minStock: item.minStock,
+            source: 'whs',
+          }, { source: 'whs' });
+        }
+        return newId;
+      },
+
+      adjustStockTo: (itemId, actualQty, opts) => {
+        const today = opts?.date || new Date().toISOString().slice(0, 10);
+        return get().addMovement({
+          itemId,
+          type: 'adjust',
+          quantity: actualQty,
+          unitPrice: 0,
+          reason: 'adjustment',
+          date: today,
+          partyId: '',
+          notes: opts?.notes || 'انبارگردانی و اصلاح موجودی',
+          locationId: opts?.locationId || 'stock',
+          sourceModule: 'manual',
+          createdBy: opts?.createdBy,
+        });
+      },
+
+      deleteMovement: (id) => {
+        const mv = get().movements.find(x => x.id === id);
+        if (mv === undefined) return;
+        const item = get().items.find(x => x.id === mv.itemId);
+        if (item === undefined) return;
+
+        // محاسبه مجدد از تاریخچه بعد از حذف — درست برای همه انواع (in/out/adjust)
+        const remaining = get().movements.filter(x => x.id !== id);
+        const recalc = recalcStockByLocation(item, remaining);
+        const newStock = recalc.total;  // soft: اجازه منفی
+        const recalcAvg = recalcAvgPrice({ ...item, currentStock: newStock }, remaining);
+
+        set({
+          movements: remaining,
+          items: get().items.map(x => x.id === mv.itemId ? {
+            ...x,
+            stockByLocation: recalc.byLoc,
+            currentStock: newStock,
+            avgPrice: recalcAvg.avg,
+            updatedAt: now()
+          } : x)
+        });
+      } ,
+      archiveMovements: async (movementIds) => {
+        if (!movementIds.length) return 0;
+        const idSet = new Set(movementIds);
+        const state = get();
+        const toArc = state.movements.filter(m => idSet.has(m.id));
+        if (!toArc.length) return 0;
+
+        const { ARCHIVE_STORES, putArchiveRecord } = await import('../../cor/storage/historyArchive');
+        const { applyMovementCheckpoint } = await import('./archivePolicy');
+
+        for (const mv of toArc) {
+          await putArchiveRecord({
+            id: mv.id,
+            flockId: mv.flockId || mv.itemId,
+            date: mv.date || mv.createdAt,
+            archivedAt: Date.now(),
+            reason: 'age' as const,
+            log: mv as any });
+        }
+
+        const remaining = state.movements.filter(m => !idSet.has(m.id));
+        const nextItems = state.items.map(it => {
+          const itemArc = toArc.filter(m => m.itemId === it.id);
+          if (!itemArc.length) return it;
+          const checkpointed = applyMovementCheckpoint(it, itemArc);
+          const recalc = recalcStockByLocation(checkpointed, remaining);
+          const recalcAvg = recalcAvgPrice({ ...checkpointed, currentStock: recalc.total }, remaining);
+          return {
+            ...checkpointed,
+            stockByLocation: recalc.byLoc,
+            currentStock: recalc.total,
+            avgPrice: recalcAvg.avg,
+            updatedAt: now() };
+        });
+
+        set({ movements: remaining, items: nextItems });
+        return toArc.length;
+      },
+      restoreMovements: async (movementIds) => {
+        if (!movementIds.length) return 0;
+        const { ARCHIVE_STORES, getArchived, purgeArchiveIds } = await import('../../cor/storage/historyArchive');
+        const restoredMoves: Movement[] = [];
+        const restoredIds: string[] = [];
+
+        for (const id of movementIds) {
+          const rec = await getArchived(id, ARCHIVE_STORES.whs) as { log?: Movement } | null;
+          if (rec?.log) {
+            restoredMoves.push(rec.log);
+            restoredIds.push(id);
+          }
+        }
+        if (!restoredMoves.length) return 0;
+
+        const state = get();
+        const existingIds = new Set(state.movements.map(m => m.id));
+        const mergedMoves = [
+          ...state.movements,
+          ...restoredMoves.filter(m => !existingIds.has(m.id)),
+        ];
+
+        const nextItems = state.items.map(it => {
+          const itemMoves = restoredMoves.filter(m => m.itemId === it.id);
+          if (!itemMoves.length) return it;
+          const recalc = recalcStockByLocation(it, mergedMoves);
+          const recalcAvg = recalcAvgPrice({ ...it, currentStock: recalc.total }, mergedMoves);
+          return {
+            ...it,
+            stockByLocation: recalc.byLoc,
+            currentStock: recalc.total,
+            avgPrice: recalcAvg.avg,
+            updatedAt: now() };
+        });
+
+        set({ movements: mergedMoves, items: nextItems });
+        await purgeArchiveIds(restoredIds, ARCHIVE_STORES.whs);
+        return restoredMoves.length;
+      }
+    }),
+    {
+      name: 'pm-whs',
+      storage: createJSONStorage(() => zustandHybridStorage),
+      partialize: (state) => {
+        const { isLoading, ...rest } = state;
+        return rest as any;
+      },
+      onRehydrateStorage: () => {
+        return (state, error) => {
+          if (error) {
+            console.error('[whs] Hydration failed:', error);
+          }
+          useWhs.setState({ isLoading: false });
+        };
+      },
+      version: 1,
+      migrate: (persisted: unknown, version: number) => {
+        if (version >= 1) return persisted;
+        if (!persisted || typeof persisted !== 'object') return persisted;
+        const p = persisted as { items?: unknown; movements?: unknown };
+        if (Array.isArray(p.items)) {
+          p.items = p.items.map((raw) => {
+            const it = raw as Item;
+            return {
+              ...it,
+              stockByLocation: it.stockByLocation ?? { stock: it.currentStock ?? 0 },
+              initialStockByLocation: it.initialStockByLocation ?? { stock: it.initialStock ?? it.currentStock ?? 0 } };
+          });
+        }
+        if (Array.isArray(p.movements)) {
+          p.movements = p.movements.map((raw) => {
+            const mv = raw as Movement;
+            return { ...mv, locationId: mv.locationId ?? 'stock' };
+          });
+        }
+        return persisted;
+      } }
+  )
+);
+
+============================================================
+FILE: src/cor/context/accessControl.ts
+============================================================
+
+[IMPORTS]
+  import { assertExecutionContext, ContractGuardError } from './contextResolver';
+  import type { EntityId, PartialExecutionContext } from './types';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L6..L12 ---
+export type WhsPermission =
+  | 'movement.read'
+  | 'movement.write'
+  | 'transfer.execute'
+  | 'stocktake.approve'
+  | 'record.delete'
+  | 'sync.manage';
+
+--- Decl L14..L33 ---
+const ROLE_PERMISSIONS: Record<AccessRole, ReadonlySet<WhsPermission>> = {
+  viewer: new Set(['movement.read']),
+  operator: new Set(['movement.read', 'movement.write', 'transfer.execute']),
+  warehouse_manager: new Set([
+    'movement.read',
+    'movement.write',
+    'transfer.execute',
+    'stocktake.approve',
+    'record.delete',
+    'sync.manage',
+  ]),
+  admin: new Set([
+    'movement.read',
+    'movement.write',
+    'transfer.execute',
+    'stocktake.approve',
+    'record.delete',
+    'sync.manage',
+  ]),
+};
+
+--- Decl L45..L95 ---
+export function assertWarehouseActionAccess(params: {
+  permission: WhsPermission;
+  scope: string;
+  entityType?: 'item' | 'movement' | 'transfer' | 'stocktake';
+  entityId?: EntityId;
+  context: AccessPolicyContext;
+}): { tenantId: EntityId; warehouseId: EntityId; actorId: EntityId; role: AccessRole } {
+  const ctx = assertExecutionContext(params.context, params.scope, params.entityId);
+  const role: AccessRole = params.context.role ?? 'operator';
+
+  if (
+    Array.isArray(params.context.allowedWarehouseIds) &&
+    params.context.allowedWarehouseIds.length > 0 &&
+    !params.context.allowedWarehouseIds.includes(ctx.warehouseId)
+  ) {
+    throw new ContractGuardError(
+      `کاربر ${ctx.actorId} به انبار ${ctx.warehouseId} دسترسی ندارد`,
+      {
+        code: 'PHASE4_WAREHOUSE_ACCESS_DENIED',
+        scope: params.scope,
+        entityType: params.entityType,
+        entityId: params.entityId,
+        warehouseId: ctx.warehouseId,
+        actorId: ctx.actorId,
+        details: { role, allowedWarehouseIds: params.context.allowedWarehouseIds },
+      }
+    );
+  }
+
+  if (!hasPermission(role, params.permission)) {
+    throw new ContractGuardError(
+      `نقش ${role} مجوز انجام عملیات ${params.permission} را ندارد`,
+      {
+        code: 'PHASE4_PERMISSION_DENIED',
+        scope: params.scope,
+        entityType: params.entityType,
+        entityId: params.entityId,
+        warehouseId: ctx.warehouseId,
+        actorId: ctx.actorId,
+        details: { role, requiredPermission: params.permission },
+      }
+    );
+  }
+
+  return {
+    tenantId: ctx.tenantId,
+    warehouseId: ctx.warehouseId,
+    actorId: ctx.actorId,
+    role,
+  };
+}
+
+============================================================
+FILE: src/cor/context/types.ts
+============================================================
+
+[IMPORTS]
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L29..L38 ---
+export interface ErrorTrace {
+  code: string;
+  scope: string;
+  entityType?: 'item' | 'movement' | 'transfer' | 'stocktake';
+  entityId?: EntityId;
+  warehouseId?: EntityId;
+  actorId?: EntityId;
+  idempotencyKey?: string;
+  details?: Record<string, unknown>;
+}
+
+============================================================
+FILE: src/cor/sync/syncEngine.ts
+============================================================
+
+[IMPORTS]
+  import type { EntityId, ErrorTrace, ExecutionContext, IsoDateTime, } from '../context/types';
+  import { enqueueOutboxMutation, markOutboxConflict, markOutboxSynced, } from './outboxStore';
+  import type { OutboxMutation, SyncMeta } from './types';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L16..L29 ---
+export interface SyncConflictRecord<TData = unknown> {
+  id: EntityId;
+  entityType: 'item' | 'movement' | 'transfer' | 'stocktake';
+  entityId: EntityId;
+  idempotencyKey: string;
+  warehouseId?: EntityId;
+  actorId?: EntityId;
+  reason: string;
+  detectedAt: IsoDateTime;
+  resolved: boolean;
+  resolution?: ConflictStrategy;
+  localData: TData;
+  remoteData: TData;
+}
+
+--- Decl L56..L143 ---
+export function reconcileRecordWithRemote<T extends SyncableLike>(params: {
+  entityType: 'item' | 'movement' | 'transfer' | 'stocktake';
+  localRecord: T | undefined;
+  remoteRecord: T;
+  context: ExecutionContext;
+  strategy: ConflictStrategy;
+  nowIso: IsoDateTime;
+}): {
+  record: T;
+  conflict?: SyncConflictRecord<T>;
+} {
+  const { entityType, localRecord, remoteRecord, context, strategy, nowIso } = params;
+
+  if (!localRecord) {
+    return { record: remoteRecord };
+  }
+
+  // احترام به حذف نرم (Tombstone): اگر یکی حذف نرم شده و دیگری نسخهٔ متفاوت دارد
+  if (localRecord.isDeleted && !remoteRecord.isDeleted) {
+    const localVer = localRecord.version ?? 1;
+    const remoteVer = remoteRecord.serverVersion ?? remoteRecord.version ?? 1;
+    if (strategy === 'server-wins' && remoteVer > localVer) {
+      return { record: remoteRecord };
+    }
+    if (strategy === 'manual-review') {
+      return {
+        record: localRecord,
+        conflict: {
+          id: `conf-${remoteRecord.id}-${nowIso}`,
+          entityType,
+          entityId: remoteRecord.id,
+          idempotencyKey: remoteRecord.idempotencyKey || localRecord.idempotencyKey || remoteRecord.id,
+          warehouseId: remoteRecord.warehouseId ?? localRecord.warehouseId ?? context.warehouseId,
+          actorId: context.actorId,
+          reason: 'TOMBSTONE_VS_ACTIVE_REMOTE',
+          detectedAt: nowIso,
+          resolved: false,
+          localData: localRecord,
+          remoteData: remoteRecord,
+        },
+      };
+    }
+    return { record: localRecord };
+  }
+
+  const localDirty = localRecord.syncState === 'pending' || localRecord.syncState === 'conflict';
+  const remoteVer = remoteRecord.serverVersion ?? remoteRecord.version ?? 1;
+  const syncedVer = localRecord.serverVersion ?? 0;
+
+  if (!localDirty) {
+    return { record: remoteRecord };
+  }
+
+  // تغییر محلی هم‌زمان با تغییر جدیدتر در سرور
+  if (remoteVer > syncedVer && localRecord.updatedAt !== remoteRecord.updatedAt) {
+    if (strategy === 'server-wins') {
+      return { record: remoteRecord };
+    }
+    if (strategy === 'client-wins') {
+      return { record: localRecord };
+    }
+
+    const conflict: SyncConflictRecord<T> = {
+      id: `conf-${remoteRecord.id}-${nowIso}`,
+      entityType,
+      entityId: remoteRecord.id,
+      idempotencyKey: remoteRecord.idempotencyKey || localRecord.idempotencyKey || remoteRecord.id,
+      warehouseId: remoteRecord.warehouseId ?? localRecord.warehouseId ?? context.warehouseId,
+      actorId: context.actorId,
+      reason: 'CONCURRENT_MODIFICATION',
+      detectedAt: nowIso,
+      resolved: false,
+      localData: localRecord,
+      remoteData: remoteRecord,
+    };
+
+    return {
+      record: {
+        ...localRecord,
+        syncState: 'conflict',
+        conflictReason: conflict.reason,
+      },
+      conflict,
+    };
+  }
+
+  return { record: localRecord };
+}
+
+============================================================
+FILE: src/test/store-whs-deep.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect, beforeEach } from 'vitest';
+  import { useWhs, recalcStock, checkIntegrity } from '../mod/whs/store';
+
+[TOP-LEVEL DECLARATIONS]
+
+============================================================
+FILE: src/test/store-whs-stress.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect, beforeEach } from 'vitest';
+  import { useWhs, recalcStock, checkIntegrity } from '../mod/whs/store';
+
+[TOP-LEVEL DECLARATIONS]
+
+============================================================
+FILE: src/test/whs-phase4-access.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect } from 'vitest';
+  import { ContractGuardError } from '../cor/context/contextResolver';
+  import { assertWhsActionPermission, filterWhsItemsForTenant, getScopedWhsCacheKey, } from '../mod/whs/phase4Access';
+
+[TOP-LEVEL DECLARATIONS]
+
+============================================================
+FILE: src/test/whs-phase5-regression.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect, beforeEach } from 'vitest';
+  import { useWhs, getStockAt, recalcStockByLocation, checkIntegrity } from '../mod/whs/store';
+  import { getEffectiveExpiry } from '../mod/whs/analytics';
+  import { useEgg } from '../mod/egg/store';
+  import { bus } from '../cor/events';
+  import { registerEggWhsHandlers } from '../mod/whs/handlers';
+
+[TOP-LEVEL DECLARATIONS]
+
+============================================================
+FILE: src/test/whs-phase5-ui-bridge.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect } from 'vitest';
+  import { buildWhsSyncStatusSummary, canPerformWhsUiAction, resolveActiveWarehouseForUi, } from '../mod/whs/store';
+  import { enqueueWhsMovementToOutbox, type WhsOutboxMutation } from '../mod/whs/phase2Outbox';
+
+[TOP-LEVEL DECLARATIONS]
+
+============================================================
+FILE: src/test/whs-stocktake-analytics.test.ts
+============================================================
+
+[IMPORTS]
+  import { describe, it, expect } from 'vitest';
+  import type { Item, Movement } from '../mod/whs/store';
+  import { calcStocktakePriority, sortItemsForStocktake, analyzeStocktakeVariance, } from '../mod/whs/analytics';
+
+[TOP-LEVEL DECLARATIONS]
+
+--- Decl L9..L20 ---
+const baseItem = (overrides: Partial<Item> = {}): Item => ({
+  id: 'it-1',
+  name: 'دان استارتر',
+  category: 'feed',
+  unit: 'kg',
+  currentStock: 100,
+  minStock: 20,
+  avgPrice: 200_000,
+  lastPrice: 200_000,
+  createdAt: new Date().toISOString(),
+  ...overrides,
+});

@@ -29,12 +29,14 @@ export interface ItemsFormModalProps {
   suppliers: any[];
   halls: any[];
   currentStockForEdit: number;
+  hasMovementsForEdit?: boolean;
+  onOpenAdjust?: () => void;
   save: () => void;
 }
 
 export default function ItemsFormModal(props: ItemsFormModalProps) {
   const fmt = useFormat();
-  const { open, setOpen, form, setForm, vErrors, showError, markTouched, err, suppliers, halls, currentStockForEdit, save } = props;
+  const { open, setOpen, form, setForm, vErrors, showError, markTouched, err, suppliers, halls, currentStockForEdit, hasMovementsForEdit = true, onOpenAdjust, save } = props;
   const extras = (CATEGORY_DEFAULTS as any)[form.category];
   const isMedicine = form.category === 'medicine' || form.category === 'vaccine';
 
@@ -196,7 +198,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           </div>
         </Field>
 
-        {!form.id ? (
+        {!form.id || !hasMovementsForEdit ? (
           <>
             <Grid2>
               <Field label="موجودی اولیه" hint="فقط هنگام ایجاد" error={showError?.('currentStock')} onTouch={() => markTouched?.('currentStock')}>
@@ -212,7 +214,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           </>
         ) : (
           <Grid2>
-            <Field label="موجودی فعلی" hint="برای تغییر، از تب «ورود/خروج» استفاده کن">
+            <Field label="موجودی فعلی" hint="از طریق اصلاح موجودی یا ورود/خروج تغییر می‌یابد">
               <div style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 padding: '8px 12px', background: 'var(--input-bg)',
