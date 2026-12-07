@@ -1,96 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import {
+  HIGHLIGHT_CLASS,
+  HIGHLIGHT_DURATION_MS,
+  findScrollContainer,
+  pickActiveFocusElement,
+  scrollElementIntoSmartView,
+} from '../utils/smartScroll';
 
-const HIGHLIGHT_CLASS = 'pm-entity-focused';
-const HIGHLIGHT_DURATION_MS = 4500;
 const MAX_LOOKUP_FRAMES = 90;
 const MAX_SETTLE_FRAMES = 24;
-const FOLLOWUP_SCROLL_DELAY_MS = 260;
-const CLEAR_PARAM_DELAY_MS = 520;
-
-function isScrollableY(el: HTMLElement): boolean {
-  const style = window.getComputedStyle(el);
-  const oy = style.overflowY;
-  return (
-    (oy === 'auto' || oy === 'scroll' || oy === 'overlay') &&
-    el.scrollHeight > el.clientHeight + 2
-  );
-}
-
-function findScrollContainer(el: Element): HTMLElement | null {
-  let curr = el.parentElement;
-  while (curr && curr !== document.documentElement) {
-    if (isScrollableY(curr)) {
-      return curr;
-    }
-    curr = curr.parentElement;
-  }
-
-  const rootEl = document.getElementById('root') as HTMLElement | null;
-  if (rootEl && rootEl.scrollHeight > rootEl.clientHeight + 2) {
-    return rootEl;
-  }
-
-  const docEl = document.documentElement as HTMLElement | null;
-  if (docEl && docEl.scrollHeight > docEl.clientHeight + 2) {
-    return docEl;
-  }
-
-  return null;
-}
-
-function getTopObstructionBottom(targetEl: Element): number {
-  let maxBottom = 64;
-
-  const topBars = document.querySelectorAll('header, [role="tablist"]');
-  topBars.forEach((bar) => {
-    const r = bar.getBoundingClientRect();
-    if (r.height > 0 && r.top >= -8 && r.top < 180 && r.bottom > maxBottom) {
-      maxBottom = r.bottom;
-    }
-  });
-
-  const panelRoot =
-    targetEl.closest('[data-tab-panel]') || targetEl.parentElement?.parentElement || document;
-  const banners = panelRoot.querySelectorAll(
-    '[data-help-banner], .pm-help-banner, [role="region"][aria-label*="راهنما"]'
-  );
-  banners.forEach((banner) => {
-    const r = banner.getBoundingClientRect();
-    if (r.height > 0 && r.top >= 0 && r.top < 280 && r.bottom > maxBottom) {
-      maxBottom = r.bottom;
-    }
-  });
-
-  return maxBottom + 12;
-}
-
-function getBottomSafeInset(vh: number): number {
-  let bottomInset = 36;
-  const floatingBars = document.querySelectorAll('nav, [role="navigation"], [data-fab], .pm-fab');
-  floatingBars.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.height > 0 && r.height < 160 && r.bottom >= vh - 16 && r.top > vh - 160) {
-      const needed = vh - r.top + 16;
-      if (needed > bottomInset) bottomInset = needed;
-    }
-  });
-  return bottomInset;
-}
-
-function computeSafeBounds(el: HTMLElement, container: HTMLElement) {
-  const cRect = container.getBoundingClientRect();
-  const vh =
-    window.visualViewport?.height ||
-    window.innerHeight ||
-    document.documentElement.clientHeight;
-  const topObs = getTopObstructionBottom(el);
-  const bottomInset = getBottomSafeInset(vh);
-
-  const topSafe = Math.max(cRect.top, topObs);
-  const bottomSafe = Math.min(cRect.bottom || vh, vh) - bottomInset;
-  return { topSafe, bottomSafe };
-}
+const HEIGHT_RECHECK_DELAY_MS = 350;
+const CLEAR_PARAM_DELAY_MS = 650;
 
 export function useFocusParam(autoClear = true): string | null {
   const [params, setParams] = useSearchParams();
@@ -164,48 +85,6 @@ export function useFocusParam(autoClear = true): string | null {
     let prevHeight: number | null = null;
     let prevScrollHeight: number | null = null;
 
-    const performScrollStep = (el: HTMLElement, isFollowup: boolean) => {
-      const container = findScrollContainer(el);
-      if (!container) return;
-
-      const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
-      if (maxScroll <= 2) return;
-
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-
-      const { topSafe, bottomSafe } = computeSafeBounds(el, container);
-      if (rect.top >= topSafe && rect.bottom <= bottomSafe) {
-        return;
-      }
-
-      let delta = 0;
-      if (rect.bottom > bottomSafe) {
-        delta = rect.bottom - bottomSafe;
-      } else if (rect.top < topSafe) {
-        delta = rect.top - topSafe;
-      }
-
-      if (Math.abs(delta) <= 1) return;
-
-      let desiredTop = Math.min(maxScroll, Math.max(0, container.scrollTop + delta));
-      if (maxScroll - desiredTop <= 10 && delta > 0) {
-        desiredTop = maxScroll;
-      }
-
-      if (Math.abs(desiredTop - container.scrollTop) <= 1) return;
-
-      container.scrollTo({ top: desiredTop, behavior: 'auto' });
-
-      if (!isFollowup) {
-        if (followupTimerRef.current) clearTimeout(followupTimerRef.current);
-        followupTimerRef.current = setTimeout(() => {
-          if (cancelled || !el.isConnected) return;
-          performScrollStep(el, true);
-        }, FOLLOWUP_SCROLL_DELAY_MS);
-      }
-    };
-
     const scheduleParamCleanup = () => {
       if (!autoClear) return;
       if (clearUrlTimerRef.current) clearTimeout(clearUrlTimerRef.current);
@@ -226,7 +105,7 @@ export function useFocusParam(autoClear = true): string | null {
     const tick = () => {
       if (cancelled) return;
 
-      const found = document.querySelector(`[data-focus-id="${focusId}"]`) as HTMLElement | null;
+      const found = pickActiveFocusElement(focusId);
       if (!found) {
         lookupFrames++;
         if (lookupFrames < MAX_LOOKUP_FRAMES) {
@@ -258,8 +137,21 @@ export function useFocusParam(autoClear = true): string | null {
       }
 
       handledIdRef.current = focusId;
-      performScrollStep(found, false);
+      const heightAtScroll = currentScrollHeight;
+      scrollElementIntoSmartView(found);
       applyHighlight(found);
+
+      // فقط اگر ارتفاع کانتینر پس از رندر مجدد تغییر کرد، یک‌بار بی‌صدا اصلاح کن
+      if (followupTimerRef.current) clearTimeout(followupTimerRef.current);
+      followupTimerRef.current = setTimeout(() => {
+        if (cancelled || !found.isConnected) return;
+        const c = findScrollContainer(found);
+        const nowHeight = c ? c.scrollHeight : 0;
+        if (Math.abs(nowHeight - heightAtScroll) > 4) {
+          scrollElementIntoSmartView(found);
+        }
+      }, HEIGHT_RECHECK_DELAY_MS);
+
       scheduleParamCleanup();
     };
 

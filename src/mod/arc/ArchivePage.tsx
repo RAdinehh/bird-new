@@ -6,7 +6,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { useFlk, getAgeDays, calcCosts, formatAge, SOURCE_LABEL, type Flock } from '../flk/store';
 import { useBrd } from '../brd/store';
 import { useHal } from '../hal/store';
-import { Btn, Empty, PageContainer, Tag, Row, TabButton } from '../../shr/components/ui';
+import { Btn, Empty, PageContainer, Tag, Row, RowGrid, TabButton } from '../../shr/components/ui';
 import FlockComparisonPanel, { type ComparisonCandidate } from './FlockComparisonPanel';
 import ExpandableCard from '../../shr/components/ExpandableCard';
 import HelpBanner from '../../shr/components/HelpBanner';
@@ -897,6 +897,7 @@ export default function ArchivePage() {
             return (
               <ExpandableCard
                 key={f.id}
+                id={f.id}
                 accent="dim"
                 index={fmt.count(i + 1)}
                 iconEmoji="archive_box_amber"
@@ -914,6 +915,7 @@ export default function ArchivePage() {
                 }
               >
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات گله</SectionTitle>
+ <RowGrid>
  <Row l={t('bird')}v={bird?.name || '—'} />
  <Row l={t('breed')}v={breed?.name || '—'} />
  <Row l={t('hall')}v={hall?.name || '—'} />
@@ -922,17 +924,22 @@ export default function ArchivePage() {
  <Row l="تعداد اولیه"v={f.initialCount ? fmt.count(f.initialCount) : '—'} />
  {f.currentCount ? <Row l="تعداد نهایی"v={fmt.count(f.currentCount)} />: null}
  <Row l="سن نهایی"v={fmt.day(ageDays) + 'روز ('+ formatAge(ageDays) + ')'} />
+ </RowGrid>
 
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>تاریخ‌ها</SectionTitle>
+ <RowGrid>
  {f.hatchDate ? <Row l={t('hatch')}v={fmt.date(f.hatchDate)} />: null}
  {f.purchaseDate ? <Row l={t('purchase')}v={fmt.date(f.purchaseDate)} />: null}
  {f.startDate ? <Row l="شروع"v={fmt.date(f.startDate)} />: null}
+ </RowGrid>
 
  {costs.total >0 ? (
  <>
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>هزینه‌ها</SectionTitle>
+ <RowGrid>
  <Row l="جمع کل"v={fmt.money(costs.total)} />
  {costs.perBird >0 ? <Row l="هر پرنده"v={fmt.money(Math.round(costs.perBird))} />: null}
+ </RowGrid>
  </>
  ) : null}
 

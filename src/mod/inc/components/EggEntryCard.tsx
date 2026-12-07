@@ -9,7 +9,7 @@ import { findEggEntryPurchaseInvoice } from '../../tra/invoiceLinks';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
-import { Btn, Tag } from '../../../shr/components/ui';
+import { Btn, Tag, RowGrid } from '../../../shr/components/ui';
 import ExpandableCard, { StatBox, Dot } from '../../../shr/components/ExpandableCard';
 import { Row } from '../helpers';
 import EntityLink from '../../../shr/components/EntityLink';
@@ -77,6 +77,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
 
   return (
     <ExpandableCard
+      id={e.id}
       accent={accent}
       index={fmt.count(i + 1)}
       iconEmoji="fertile_egg"
@@ -97,7 +98,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  })()}
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  <Row l="دستگاه"v={dev?.name || '—'} />
  <Row l={t('bird')}v={(bird?.name || '—') + (breed ? '• '+ breed.name : '')} />
  <Row l={t('unit_count')}v={fmt.count(e.count || 0) + t('egg')} />
@@ -133,10 +134,10 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  })()}
  {e.trayNumbers && <Row l="طبقات"v={e.trayNumbers} />}
  <Row l={t('label_status')}v={(ENTRY_STATUS_LABEL as any)[e.status]} />
- </div>
+ </RowGrid>
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>منبع</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  <Row l={t('label_type')} v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={e.dealType === 'own' ? 'hall' : e.dealType === 'partnership' ? 'deal_partnership' : e.dealType === 'purchase' ? 'purchase' : e.dealType === 'rent' ? 'deal_rental' : 'deal_consignment'} size={UI_TOKENS.icon.inlineHint} moduleId="inc" />{(DEAL_LABEL as any)[e.dealType]}</span>} />
  {e.dealType === 'own'&& (e as any).flockId && <Row l={t('flock')}v={(flocks.find((f) =>f.id === (e as any).flockId)?.name) || '—'} />}
  {e.dealType === 'purchase'&& sellerName && <Row l={t('seller')}v={String(sellerName)} />}
@@ -145,6 +146,8 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  {e.dealType === 'rent'&& lessorName && <Row l="اجاره‌دهنده"v={String(lessorName)} />}
  {e.dealType === 'rent'&& e.dealData.rentAmount && <Row l="اجاره"v={fmt.money(Number(e.dealData.rentAmount))} />}
  {e.dealType === 'consignment'&& consigneeName && <Row l="امانت‌دار"v={String(consigneeName)} />}
+ </RowGrid>
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {(e as any).dealStatus === 'withdrawn'&& (
  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, padding: '4px 8px', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)'}}>
  کنار کشیده {((e as any).dealWithdrawnAt ? '('+ fmt.date((e as any).dealWithdrawnAt) + ')': '')}
@@ -155,9 +158,11 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  {(e.unitPrice || e.totalPrice || (e as any).shippingCost) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مالی</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {e.unitPrice && <Row l="قیمت هر تخم"v={fmt.money(e.unitPrice)} />}
  {(e as any).shippingCost && <Row l={t('flock_shipping_cost')}v={fmt.money((e as any).shippingCost)} />}
+ </RowGrid>
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {e.totalPrice && (
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--input-bg)', color: 'var(--text)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
  <span>جمع تخم:</span><span>{fmt.money(e.totalPrice)}</span>

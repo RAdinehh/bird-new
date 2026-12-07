@@ -14,7 +14,7 @@ import { useWhs } from '../whs/store';
 import { useEgg, healthyCount, henDayRate, brokenRate, type EggProduction } from './store';
 import { useFlk, getAgeDays } from '../flk/store';
 import { useBrd } from '../brd/store';
-import { Btn, Empty, PageContainer, Tag } from '../../shr/components/ui';
+import { Btn, Empty, PageContainer, Tag, RowGrid } from '../../shr/components/ui';
 import HelpBanner from '../../shr/components/HelpBanner';
 import { useMultiSelect } from '../../shr/multiSelect/useMultiSelect';
 import MultiSelectBar from '../../shr/multiSelect/MultiSelectBar';
@@ -370,6 +370,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
                 }
               >
  <SectionTitle>آمار تخم‌گذاری</SectionTitle>
+ <RowGrid>
  {p.eatingCount >0 && <Row l={t('table_egg')}v={fmt.count(p.eatingCount)} />}
  {p.fertileCount >0 && <Row l={t('fertile_egg')}v={fmt.count(p.fertileCount)} />}
  <Row l="تخم سالم"v={fmt.count(healthy2)} />
@@ -377,6 +378,7 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
  {p.softCount >0 ? <Row l="تخم نرم"v={fmt.count(p.softCount)} />: null}
  {p.dirtyCount >0 ? <Row l={t('dirty_egg')}v={fmt.count(p.dirtyCount)} />: null}
  <Row l="جمع کل"v={fmt.count((p.totalCount || 0) + (p.brokenCount || 0) + (p.softCount || 0) + (p.dirtyCount || 0))} />
+ </RowGrid>
 
  {rate >0 ? (
  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>

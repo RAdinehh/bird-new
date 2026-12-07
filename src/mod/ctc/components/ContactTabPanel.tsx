@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useState, useRef, useMemo, useEffect } from 'react';
 import { useFab } from '../../../shr/hooks/useFab';
 import { useCtc, type Person, type Role, ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, avatarLetter } from '../store';
-import { Btn, Empty, PageContainer, Tag } from '../../../shr/components/ui';
+import { Btn, Empty, PageContainer, Tag, RowGrid } from '../../../shr/components/ui';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useMultiSelect } from '../../../shr/multiSelect/useMultiSelect';
@@ -320,12 +320,12 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <ShareBtn title={`تماس ${p.name}`} text={formatContactSection(p)} />
  </div>
  </div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  <Row l="تلفن اصلی"v={p.phone || '—'} />
  {p.phone2 && <Row l="تلفن دوم"v={p.phone2} />}
  {p.email && <Row l="ایمیل"v={p.email} />}
  {p.nationalId && <Row l="کد ملی"v={p.nationalId} />}
- </div>
+ </RowGrid>
 
  {(p.city || p.address) && (
  <>
@@ -404,7 +404,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  return (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'customer')} size={UI_TOKENS.icon.inlineHint} moduleId="ctc" />اطلاعات مشتری</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  <Row l={t('label_type')} v={typesLabel} />
  {typeof p.creditBalance === 'number' && p.creditBalance !== 0 && (
  <Row l="مانده اعتبار" v={`${p.creditBalance > 0 ? 'طلبکار ' : 'بدهکار '}${fmt.money(Math.abs(p.creditBalance))}`} />
@@ -414,7 +414,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  )}
  {p.trustScore && <Row l="اعتبار"v={`${fmt.num(p.trustScore)} از ۱۰`} />}
  {p.defaultDiscount && <Row l="تخفیف پیش‌فرض"v={`${fmt.num(p.defaultDiscount)}٪`} />}
- </div>
+ </RowGrid>
  </>
  );
  })()}
@@ -439,12 +439,12 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  {p.roles.includes('worker') && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'worker')} size={UI_TOKENS.icon.inlineHint} moduleId="ctc" />اطلاعات کارگر</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {p.position && <Row l="سمت"v={p.position} />}
  {p.startDate && <Row l="تاریخ شروع"v={fmt.date(p.startDate)} />}
  {p.salaryAmount && <Row l={`حقوق ${SALARY_TYPES.find(x =>x[0] === p.salaryType)?.[1] || ''}`} v={fmt.money(p.salaryAmount)} />}
  {p.insurance && <Row l="بیمه"v={t('label_has')}accent />}
- </div>
+ </RowGrid>
  </>
  )}
 

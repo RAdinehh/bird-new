@@ -154,6 +154,7 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
             return (
               <ExpandableCard
                 key={a.id}
+                id={a.id}
                 accent={accent}
                 index={fmt.count(i + 1)}
                 iconEmoji={resolveAlertIcon(a)}

@@ -113,6 +113,11 @@ export default function ExpandableCard({
                 <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 2 }}>{subtitle}</div>
               )}
             </div>
+            {badge && (
+              <div style={{ display: 'flex', gap: 4, flexShrink: 0, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                {badge}
+              </div>
+            )}
             {headerAction && (
               <div onClick={(e) => e.stopPropagation()} style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
                 {headerAction}
@@ -207,6 +212,7 @@ export default function ExpandableCard({
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             if (isSelectionMode && id && ms) ms.toggleSelect(id);
+            else if (onTap) onTap();
             else onToggle();
           }
         }}
@@ -284,7 +290,7 @@ export default function ExpandableCard({
         gridTemplateRows: isOpen ? '1fr' : '0fr',
         transition: noAnim ? 'none' : 'grid-template-rows 250ms cubic-bezier(.16,1,.3,1)',
       }}>
-        <div style={{ overflow: 'hidden' }}>
+        <div style={{ overflow: 'hidden', minHeight: 0 }}>
           <div style={{ padding: '0 18px 14px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
             {children}
           </div>

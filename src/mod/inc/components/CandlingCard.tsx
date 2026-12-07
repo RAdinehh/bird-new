@@ -14,6 +14,7 @@ import ExpandableCard, { StatBox, Dot } from '../../../shr/components/Expandable
 
 export interface CandlingCardProps {
   entryId: string;
+  index?: number;
   list: CandlingLike[];
   agg: { alive: number; infertile: number; dead: number; broken: number };
   total: number;
@@ -33,7 +34,7 @@ export interface CandlingCardProps {
 export default function CandlingCard(props: CandlingCardProps) {
   const fmt = useFormat();
   const {
-    entryId, list, agg, total, entryTotal,
+    entryId, index, list, agg, total, entryTotal,
     fertilePercent, lossPercent,
     birdName, deviceName, entryDate,
     isOpen, onToggle, onEdit, onNew, onDelete,
@@ -54,6 +55,8 @@ export default function CandlingCard(props: CandlingCardProps) {
 
   return (
     <ExpandableCard
+      id={entryId}
+      index={index !== undefined ? fmt.count(index + 1) : undefined}
       accent="accent"
       iconEmoji="candling"
       title={birdName || '—'}
