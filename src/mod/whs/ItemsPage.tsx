@@ -54,6 +54,8 @@ interface F {
   id?: string;
   name: string;
   category: ItemCategory;
+  subCategory?: string;
+  _manual?: Record<string, boolean>;
   icon?: string;
   iconManual?: boolean;
   unit: ItemUnit;
@@ -92,7 +94,7 @@ interface F {
 }
 
 const empty = (): F => ({
-  name: '', category: 'feed', icon: '', iconManual: false, unit: 'kg', subUnits: [],
+  name: '', category: 'feed', subCategory: '', _manual: {}, icon: '', iconManual: false, unit: 'kg', subUnits: [],
   minStock: '', initialStock: '',
   supplierId: '', expireDate: '',
   withdrawalDays: '', storage: 'room',
