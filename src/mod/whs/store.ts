@@ -803,3 +803,4 @@ registerWhsLiveStateReader(() => {
         movements: s.movements,
     };
 });
+export { CATEGORY_SPEC, ALL_ITEM_UNITS, getCategorySpec, type CategorySpec, type SubUnitPreset, type IssuePolicy } from './categorySpec';
