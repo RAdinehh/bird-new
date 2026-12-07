@@ -16,6 +16,8 @@ export interface Item {
     id: string;
     name: string;
     category: ItemCategory;
+    /** زیردسته تخصصی (مطابق CATEGORY_SPEC) */
+    subCategory?: string;
     icon?: string;
     feedType?: string;
     brand?: string;
@@ -803,4 +805,4 @@ registerWhsLiveStateReader(() => {
         movements: s.movements,
     };
 });
-export { CATEGORY_SPEC, ALL_ITEM_UNITS, getCategorySpec, type CategorySpec, type SubUnitPreset, type IssuePolicy } from './categorySpec';
+export { CATEGORY_SPEC, ALL_ITEM_UNITS, getCategorySpec, getDynamicPlaceholder, getSubCategoryLabel, type CategorySpec, type SubCategorySpec, type SubUnitPreset, type IssuePolicy } from './categorySpec';

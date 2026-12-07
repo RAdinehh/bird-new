@@ -1,10 +1,10 @@
 /**
- * categorySpec.ts — منبع حقیقت واحد (SSOT) برای دسته‌بندی اقلام انبار (WHS)
+ * categorySpec.ts — منبع حقیقت واحد (SSOT) برای دسته‌ها، زیردسته‌ها و Placeholder پویا در انبار (WHS)
  *
  * قوانین معماری:
- * 1. تمام فرم‌ها، فیلترها، اعتبارسنجی‌ها و ماژول‌های متصل باید قواعد دسته را از اینجا بخوانند.
+ * 1. تمام فرم‌ها، فیلترها، اعتبارسنجی‌ها و ماژول‌های متصل باید قواعد دسته/زیردسته را از اینجا بخوانند.
  * 2. defaultUnit هر دسته باید حتماً عضوی از allowedUnits همان دسته باشد.
- * 3. قرارداد ورودی/خروجی (ioContract) مشخص می‌کند هر دسته از کدام ماژول ورودی و به کدام ماژول خروجی دارد.
+ * 3. تمام placeholderها باید کوتاه و استاندارد موبایل باشند (حداکثر ۲۸ کاراکتر) تا در کادر بریده نشوند.
  */
 import { t } from '../../shr/domain/dictionary';
 import type { ItemCategory, ItemUnit } from './store';
@@ -18,12 +18,21 @@ export interface SubUnitPreset {
   factor: number;
 }
 
+export interface SubCategorySpec {
+  id: string;
+  label: string;
+  placeholder: string;
+  defaultUnit?: ItemUnit;
+  storageDefault?: StorageType;
+}
+
 export interface CategorySpec {
   id: ItemCategory;
   icon: string;
   defaultUnit: ItemUnit;
   allowedUnits: readonly ItemUnit[];
   suggestedSubUnits: readonly SubUnitPreset[];
+  subcategories: readonly SubCategorySpec[];
   namePlaceholder: string;
   storageDefault: StorageType;
   issuePolicy: IssuePolicy;
@@ -52,7 +61,12 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'شانه', factor: 30 },
       { name: 'کارتن', factor: 360 },
     ],
-    namePlaceholder: 'مثلاً تخم نطفه‌دار بوقلمون یا تخم خوراکی',
+    subcategories: [
+      { id: 'edible', label: t('table_egg'), placeholder: 'مثلاً تخم خوراکی تازه' },
+      { id: 'fertile', label: t('fertile_egg'), placeholder: 'مثلاً تخم نطفه‌دار بوقلمون' },
+      { id: 'grade2', label: 'درجه ۲ / دوزرده', placeholder: 'مثلاً تخم دوزرده سالن ۱' },
+    ],
+    namePlaceholder: 'مثلاً تخم نطفه‌دار یا خوراکی',
     storageDefault: 'room',
     issuePolicy: 'FEFO',
     needsExpiry: true,
@@ -72,6 +86,11 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     allowedUnits: ['pcs', 'kg'],
     suggestedSubUnits: [
       { name: 'شانه', factor: 30 },
+    ],
+    subcategories: [
+      { id: 'sellable', label: 'شکسته قابل فروش', placeholder: 'مثلاً تخم شکسته سالن ۱' },
+      { id: 'cracked', label: 'ترک‌دار', placeholder: 'مثلاً تخم ترک‌دار روزانه' },
+      { id: 'waste', label: 'ضایعات غیرقابل مصرف', placeholder: 'مثلاً تخم ضایعاتی' },
     ],
     namePlaceholder: 'مثلاً تخم شکسته یا ترک‌دار',
     storageDefault: 'fridge',
@@ -96,7 +115,13 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'کیسه ۲۵ کیلویی', factor: 25 },
       { name: t('unit_ton'), factor: 1000 },
     ],
-    namePlaceholder: 'مثلاً دان استارتر، ذرت یا کنجاله سویا',
+    subcategories: [
+      { id: 'complete_feed', label: 'دان آماده', placeholder: 'مثلاً دان استارتر گوشتی' },
+      { id: 'raw_material', label: 'ماده خام جیره', placeholder: 'مثلاً ذرت دامی یا سویا' },
+      { id: 'supplement', label: 'مکمل و پرمیکس', placeholder: 'مثلاً پرمیکس ویتامینه' },
+      { id: 'mineral_oil', label: 'مواد معدنی و روغن', placeholder: 'مثلاً پودر صدف یا روغن', defaultUnit: 'kg' },
+    ],
+    namePlaceholder: 'مثلاً دان استارتر یا ذرت',
     storageDefault: 'room',
     issuePolicy: 'FEFO',
     needsExpiry: true,
@@ -118,7 +143,14 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'بطری ۱ لیتری', factor: 1000 },
       { name: 'بسته ۱۰ عددی', factor: 10 },
     ],
-    namePlaceholder: 'مثلاً انروفلوکساسین ۱۰٪ یا مولتی‌ویتامین',
+    subcategories: [
+      { id: 'antibiotic', label: 'آنتی‌بیوتیک', placeholder: 'مثلاً انروفلوکساسین ۱۰٪' },
+      { id: 'vitamin', label: 'ویتامین و الکترولیت', placeholder: 'مثلاً مولتی‌ویتامین AD3E' },
+      { id: 'anticoccidial', label: 'کوکسیدیواستات', placeholder: 'مثلاً تولترازوریل ۲.۵٪' },
+      { id: 'disinfectant', label: 'ضدعفونی‌کننده', placeholder: 'مثلاً ویرکن اس یا فرمالین', storageDefault: 'room' },
+      { id: 'therapeutic', label: 'مکمل درمانی', placeholder: 'مثلاً پروبیوتیک آشامیدنی' },
+    ],
+    namePlaceholder: 'مثلاً انروفلوکساسین ۱۰٪',
     storageDefault: 'fridge',
     issuePolicy: 'FEFO',
     needsExpiry: true,
@@ -140,7 +172,12 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'ویال ۱۰۰۰ دوزی', factor: 1000 },
       { name: 'ویال ۵۰۰ دوزی', factor: 500 },
     ],
-    namePlaceholder: 'مثلاً واکسن نیوکاسل B1 یا گامبورو',
+    subcategories: [
+      { id: 'live', label: 'واکسن زنده', placeholder: 'مثلاً واکسن نیوکاسل B1', storageDefault: 'fridge' },
+      { id: 'inactivated', label: 'واکسن کشته‌شده / روغنی', placeholder: 'مثلاً نیوکاسل روغنی دوگانه', storageDefault: 'fridge' },
+      { id: 'diluent', label: 'حلال واکسن', placeholder: 'مثلاً حلال واکسن مارک', defaultUnit: 'ml', storageDefault: 'room' },
+    ],
+    namePlaceholder: 'مثلاً واکسن نیوکاسل B1',
     storageDefault: 'fridge',
     issuePolicy: 'FEFO',
     needsExpiry: true,
@@ -161,6 +198,12 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     suggestedSubUnits: [
       { name: 'گالن ۴ لیتری', factor: 4000 },
       { name: 'بسته ۱ کیلویی', factor: 1000 },
+    ],
+    subcategories: [
+      { id: 'distillate', label: 'عرق / هیدروسول', placeholder: 'مثلاً عرق آویشن شیرازی', defaultUnit: 'ml' },
+      { id: 'essential_oil', label: 'اسانس / روغن گیاهی', placeholder: 'مثلاً اسانس نعناع فلفلی', defaultUnit: 'ml' },
+      { id: 'extract', label: 'عصاره گیاهی', placeholder: 'مثلاً عصاره اکالیپتوس', defaultUnit: 'ml' },
+      { id: 'powder', label: 'پودر / گیاه خشک', placeholder: 'مثلاً پودر سیر خوراکی', defaultUnit: 'g' },
     ],
     namePlaceholder: 'مثلاً عرق آویشن یا پودر سیر',
     storageDefault: 'room',
@@ -183,7 +226,12 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     suggestedSubUnits: [
       { name: 'کارتن ۱۰ عددی', factor: 10 },
     ],
-    namePlaceholder: 'مثلاً دانخوری بشقابی یا آبخوری نیپل',
+    subcategories: [
+      { id: 'hall_equip', label: 'تجهیزات سالن', placeholder: 'مثلاً دانخوری بشقابی' },
+      { id: 'spare_part', label: 'قطعه یدکی', placeholder: 'مثلاً نیپل آبخوری استیل' },
+      { id: 'sensor_tool', label: 'ابزار و سنسور', placeholder: 'مثلاً دماسنج دیجیتال سالن' },
+    ],
+    namePlaceholder: 'مثلاً دانخوری یا آبخوری',
     storageDefault: 'room',
     issuePolicy: 'AVERAGE',
     needsExpiry: false,
@@ -204,7 +252,13 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     suggestedSubUnits: [
       { name: 'بسته ۱۰۰ عددی', factor: 100 },
     ],
-    namePlaceholder: 'مثلاً شانه خالی، پوشال بستر یا دستکش',
+    subcategories: [
+      { id: 'packaging', label: 'بسته‌بندی', placeholder: 'مثلاً شانه تخم ۳۰ عددی', defaultUnit: 'pcs' },
+      { id: 'litter', label: 'بستر سالن', placeholder: 'مثلاً پوشال چوب خشک', defaultUnit: 'bag' },
+      { id: 'fuel', label: 'سوخت و انرژی', placeholder: 'مثلاً گازوئیل هیتر', defaultUnit: 'l' },
+      { id: 'biosecurity', label: 'بهداشت و بیوسکیوریتی', placeholder: 'مثلاً دستکش یا آهک پاشی', defaultUnit: 'pack' },
+    ],
+    namePlaceholder: 'مثلاً شانه خالی یا پوشال',
     storageDefault: 'room',
     issuePolicy: 'FIFO',
     needsExpiry: false,
@@ -226,6 +280,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'کیسه ۳۰ کیلویی', factor: 30 },
       { name: t('unit_ton'), factor: 1000 },
     ],
+    subcategories: [
+      { id: 'fresh', label: 'کود تازه', placeholder: 'مثلاً کود تازه سالن ۱' },
+      { id: 'dry', label: 'کود خشک / فرآوری‌شده', placeholder: 'مثلاً کود خشک کیسه‌ای' },
+    ],
     namePlaceholder: 'مثلاً کود خشک مرغی',
     storageDefault: 'room',
     issuePolicy: 'FIFO',
@@ -243,4 +301,21 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
 
 export function getCategorySpec(cat: ItemCategory): CategorySpec {
   return CATEGORY_SPEC[cat] || CATEGORY_SPEC.consumable;
+}
+
+/** بازگرداندن Placeholder کوتاه و پویا متناسب با دسته و زیردسته */
+export function getDynamicPlaceholder(cat: ItemCategory, subCategory?: string): string {
+  const spec = getCategorySpec(cat);
+  if (subCategory) {
+    const sub = spec.subcategories.find((s) => s.id === subCategory);
+    if (sub?.placeholder) return sub.placeholder;
+  }
+  return spec.namePlaceholder;
+}
+
+/** بازگرداندن برچسب فارسی زیردسته */
+export function getSubCategoryLabel(cat: ItemCategory, subCategory?: string): string {
+  if (!subCategory) return '';
+  const spec = getCategorySpec(cat);
+  return spec.subcategories.find((s) => s.id === subCategory)?.label || '';
 }

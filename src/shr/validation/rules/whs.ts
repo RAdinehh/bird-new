@@ -17,6 +17,7 @@ export function createItemSchema(_ctx: ValidationContext = {}) {
   return z.object({
     name: requiredStr('نام کالا', 2, 80),
     category: oneOf(t('label_category'), CATEGORIES),
+    subCategory: optionalStr(60),
     unit: oneOf(t('label_unit'), UNITS),
     minStock: floatNonNeg('حد هشدار', 1_000_000),
     currentStock: floatNonNeg('موجودی فعلی', 10_000_000),
