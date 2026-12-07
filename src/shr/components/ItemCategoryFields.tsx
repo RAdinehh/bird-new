@@ -43,7 +43,7 @@ export function MedicineUsageFields({ form, update, showError, markTouched, modu
 
       {(form.usageTypes || []).some((u: string) => u === 'oral' || u === 'injection') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label="دوز هر پرنده" hint="ml" error={showError?.('dosePerBird')} onTouch={() => markTouched?.('dosePerBird')}>
+          <Field label="دوز هر پرنده" error={showError?.('dosePerBird')} onTouch={() => markTouched?.('dosePerBird')}>
             <NumField placeholder="۰.۵" value={form.dosePerBird} onChange={(e) => update({ dosePerBird: e.target.value })} unit="ml" min={0} />
           </Field>
           {!showError?.('dosePerBird') && <FieldHint fieldPath="whs.dosePerBird" value={form.dosePerBird} />}
@@ -52,7 +52,7 @@ export function MedicineUsageFields({ form, update, showError, markTouched, modu
 
       {(form.usageTypes || []).includes('water') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label="دوز در لیتر آب" hint="ml/L" error={showError?.('dosePerLiter')} onTouch={() => markTouched?.('dosePerLiter')}>
+          <Field label="دوز در لیتر آب" error={showError?.('dosePerLiter')} onTouch={() => markTouched?.('dosePerLiter')}>
             <NumField placeholder="۰.۵" value={form.dosePerLiter || ''} onChange={(e) => update({ dosePerLiter: e.target.value })} unit="ml/L" min={0} />
           </Field>
           {!showError?.('dosePerLiter') && <FieldHint fieldPath="whs.dosePerLiter" value={form.dosePerLiter || ''} />}
@@ -61,13 +61,13 @@ export function MedicineUsageFields({ form, update, showError, markTouched, modu
 
       {(form.usageTypes || []).includes('feed') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
-          <Field label="دوز در کیلو دان" hint="ml/kg" error={showError?.('dosePerKgFeed')} onTouch={() => markTouched?.('dosePerKgFeed')}>
-            <NumField placeholder="۰.۵" value={form.dosePerKgFeed} onChange={(e) => update({ dosePerKgFeed: e.target.value })} unit="ml/kg" min={0} />
+          <Field label="دوز در کیلو دان" error={showError?.('dosePerKgFeed')} onTouch={() => markTouched?.('dosePerKgFeed')}>
+            <NumField placeholder="۰.۵" value={form.dosePerKgFeed} onChange={(e) => update({ dosePerKgFeed: e.target.value })} unit={form.unit === 'g' || form.unit === 'kg' ? 'g/kg' : 'ml/kg'} min={0} />
           </Field>
         </div>
       )}
 
-      <Field label="تاریخ تولید" hint={t('label_optional')}>
+      <Field label="تاریخ تولید">
         <DatePicker value={form.productionDate} onChange={(v) => update({ productionDate: v })} />
       </Field>
     </>
@@ -89,9 +89,14 @@ export function FeedNutritionFields({ form, update, moduleId = 'whs' }: BaseProp
             placeholder={t('label_select_placeholder')}
             modalTitle="نوع دان"
             options={[
-              { value: 'starter', label: 'آغازین (Starter)', icon: 'chick' },
-              { value: 'grower', label: 'میانی (Grower)', icon: 'fed_stage_grower' },
-              { value: 'finisher', label: 'پایانی (Finisher)', icon: 'adult_bird' },
+              { value: 'prestarter', label: 'پیش‌آغازین (Pre-starter)', icon: 'chick' },
+              { value: 'starter', label: 'آغازین (Starter)', icon: 'fed_stage_starter' },
+              { value: 'grower', label: 'میانی / رشد (Grower)', icon: 'fed_stage_grower' },
+              { value: 'finisher', label: 'پایانی (Finisher)', icon: 'fed_stage_finisher' },
+              { value: 'layer', label: 'تخم‌گذار (Layer)', icon: 'egg' },
+              { value: 'breeder', label: 'مادر (Breeder)', icon: 'adult_bird' },
+              { value: 'raw_material', label: 'ماده خام جیره', icon: 'corn' },
+              { value: 'supplement', label: 'مکمل و پرمیکس', icon: 'premix' },
             ]}
             onChange={(v) => update({ feedType: v })}
           />
@@ -172,12 +177,12 @@ export function EquipmentInfoFields({ form, update, halls, moduleId = 'whs' }: B
         <Field label={t('flock_purchase_date')}>
           <DatePicker value={form.purchaseDate} onChange={(v) => update({ purchaseDate: v })} />
         </Field>
-        <Field label="گارانتی تا" hint={t('label_optional')}>
+        <Field label="گارانتی تا">
           <DatePicker value={form.warrantyUntil} onChange={(v) => update({ warrantyUntil: v })} />
         </Field>
       </Grid2>
       <Grid2>
-        <Field label="سالن استقرار" hint={t('label_optional')}>
+        <Field label="سالن استقرار">
           <SmartSelect
             value={form.hallId}
             placeholder="— بدون سالن —"

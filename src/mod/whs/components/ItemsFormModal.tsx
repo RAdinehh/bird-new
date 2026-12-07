@@ -22,6 +22,8 @@ import {
   type ItemCategory,
 } from '../store';
 import HerbalForm from '../../../shr/components/HerbalForm';
+import SubUnitEditor from '../../../shr/components/SubUnitEditor';
+import { getItemIconOptions } from '../iconCatalog';
 import { MedicineUsageFields, FeedNutritionFields, EquipmentInfoFields } from '../../../shr/components/ItemCategoryFields';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
@@ -92,10 +94,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
   const initStockNum = parseFloat(toEn(String(form.initialStock || ''))) || 0;
   const initPriceNum = parseFloat(toEn(String(form.initialPrice || ''))) || 0;
   const initTotalValue = initStockNum > 0 && initPriceNum > 0 ? Math.round(initStockNum * initPriceNum) : 0;
-
-  // پیش‌فرض‌های واحد فرعی که هنوز اضافه نشده‌اند
-  const existingSubNames = new Set((form.subUnits || []).map((s: any) => String(s.name || '').trim()));
-  const availablePresets = spec.suggestedSubUnits.filter((p) => !existingSubNames.has(p.name));
 
   return (
     <Modal
@@ -187,138 +185,17 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           value={form.icon || getWhsItemIcon(form.name, form.category, spec.icon)}
           modalTitle="انتخاب آیکون قلم"
           onChange={(v) => setForm((f: any) => ({ ...f, icon: v, iconManual: true }))}
-          options={[
-            { value: 'corn', label: 'ذرت', icon: 'corn', group: t('feed') },
-            { value: 'wheat', label: 'گندم', icon: 'wheat', group: t('feed') },
-            { value: 'barley', label: 'جو', icon: 'barley', group: t('feed') },
-            { value: 'bran', label: 'سبوس گندم', icon: 'bran', group: t('feed') },
-            { value: 'soybean_meal', label: 'کنجاله سویا', icon: 'soybean_meal', group: t('feed') },
-            { value: 'canola_meal', label: 'کنجاله کلزا / کانولا', icon: 'canola_meal', group: t('feed') },
-            { value: 'sunflower_meal', label: 'کنجاله آفتابگردان', icon: 'sunflower_meal', group: t('feed') },
-            { value: 'sesame_meal', label: 'کنجاله کنجد', icon: 'sesame_meal', group: t('feed') },
-            { value: 'fish_meal', label: 'پودر ماهی', icon: 'fish_meal', group: t('feed') },
-            { value: 'alfalfa', label: 'یونجه خشک', icon: 'alfalfa', group: t('feed') },
-            { value: 'oil', label: 'روغن', icon: 'oil', group: t('feed') },
-            { value: 'feed', label: 'خوراک آماده / کنسانتره', icon: 'feed', group: t('feed') },
-            { value: 'corn_cob_gold', label: 'ذرت دانه‌ای / بلال', icon: 'corn_cob_gold', group: t('feed') },
-            { value: 'grain_sheaf_gold', label: 'غلات / خوشه گندم', icon: 'grain_sheaf_gold', group: t('feed') },
-            { value: 'sack_grain_scoop', label: 'کیسه دان باز', icon: 'sack_grain_scoop', group: t('feed') },
-            { value: 'sack_sealed_tag', label: 'کیسه پلمپ‌شده', icon: 'sack_sealed_tag', group: t('feed') },
-            { value: 'pallet_sacks', label: 'پالت کیسه انبار', icon: 'pallet_sacks', group: t('feed') },
-            { value: 'wheelbarrow_farm', label: 'فرغون / حمل مزرعه', icon: 'wheelbarrow_farm', group: t('label_other') },
-            { value: 'delivery_truck_green', label: 'حمل و تحویل بار', icon: 'delivery_truck_green', group: t('label_other') },
-            { value: 'premix', label: 'پرمیکس / ویتامین', icon: 'premix', group: 'مکمل و مواد معدنی' },
-            { value: 'amino_acid', label: 'اسید آمینه (لیزین / متیونین)', icon: 'amino_acid', group: 'مکمل و مواد معدنی' },
-            { value: 'calcium_powder', label: 'کلسیم / دی‌کلسیم فسفات', icon: 'calcium_powder', group: 'مکمل و مواد معدنی' },
-            { value: 'oyster_shell', label: 'پودر صدف', icon: 'oyster_shell', group: 'مکمل و مواد معدنی' },
-            { value: 'calcium_bicarbonate', label: 'جوش شیرین / بی‌کربنات', icon: 'calcium_bicarbonate', group: 'مکمل و مواد معدنی' },
-            { value: 'rock_salt', label: 'سنگ نمک', icon: 'rock_salt', group: 'مکمل و مواد معدنی' },
-            { value: 'salt', label: 'نمک طعام', icon: 'salt', group: 'مکمل و مواد معدنی' },
-            { value: 'meds', label: 'دارو', icon: 'meds', group: 'بهداشت و درمان' },
-            { value: 'vet_injection', label: 'واکسن / تزریقی', icon: 'syringe_vaccine', group: 'بهداشت و درمان' },
-            { value: 'syringe_blue', label: 'سرنگ تزریق', icon: 'syringe_blue', group: 'بهداشت و درمان' },
-            { value: 'syringe_dose', label: 'دوز تزریقی', icon: 'syringe_dose', group: 'بهداشت و درمان' },
-            { value: 'syringe_vial_combo', label: 'واکسن و ویال', icon: 'syringe_vial_combo', group: 'بهداشت و درمان' },
-            { value: 'vial_ampoule', label: 'ویال / آمپول', icon: 'vial_ampoule', group: 'بهداشت و درمان' },
-            { value: 'pill_blister', label: 'قرص / بلیستر', icon: 'pill_blister', group: 'بهداشت و درمان' },
-            { value: 'medicine_bottle_green', label: 'شیشه دارو', icon: 'medicine_bottle_green', group: 'بهداشت و درمان' },
-            { value: 'syrup_dropper', label: 'قطره / شربت خوراکی', icon: 'syrup_dropper', group: 'بهداشت و درمان' },
-            { value: 'first_aid_kit', label: 'جعبه کمک‌های اولیه', icon: 'first_aid_kit', group: 'بهداشت و درمان' },
-            { value: 'biohazard_disinfect', label: 'ضدعفونی‌کننده / امنیت زیستی', icon: 'biohazard_disinfect', group: 'بهداشت و درمان' },
-            { value: 'lab_test_tubes', label: 'کیت آزمایشگاهی', icon: 'lab_test_tubes', group: 'بهداشت و درمان' },
-            { value: 'herbal', label: 'گیاه دارویی', icon: 'herbal', group: 'بهداشت و درمان' },
-            { value: 'equipment', label: t('equipment'), icon: 'equipment', group: t('label_other') },
-            { value: 'consumable', label: 'مصرفی / عمومی', icon: 'consumable', group: t('label_other') },
-            { value: 'egg', label: 'تخم مرغ / نطفه‌دار', icon: 'egg', group: t('label_other') },
-            { value: 'manure', label: t('manure'), icon: 'manure', group: t('label_other') },
-          ]}
+          options={getItemIconOptions(form.category)}
         />
       </Field>
 
-      {/* ─── گروه ۳: واحدهای فرعی و پیشنهادهای هوشمند دسته ─── */}
-      <Field label="واحدهای فرعی" hint="تعریف واحد فرعی و ضریب تبدیل به واحد پایه">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {availablePresets.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {availablePresets.map((preset) => (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() =>
-                    setForm({
-                      ...form,
-                      subUnits: [...(form.subUnits || []), { name: preset.name, factor: preset.factor }],
-                    })
-                  }
-                  style={{
-                    fontSize: 'var(--fs-xs)',
-                    padding: '4px 10px',
-                    borderRadius: 'var(--r-sm)',
-                    border: '1px dashed var(--accent)',
-                    background: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  + {preset.name} ({fmt.num(preset.factor)} {unitLabel})
-                </button>
-              ))}
-            </div>
-          )}
-
-          {(form.subUnits || []).map((su: any, idx: number) => (
-            <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingBottom: 8, borderBottom: '1px dashed var(--border)' }}>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <div style={{ flex: 1 }}>
-                  <Input
-                    placeholder={t('label_name')}
-                    value={su.name}
-                    onChange={(e) => {
-                      const newSubs = (form.subUnits || []).map((s: any, i: number) =>
-                        i === idx ? { ...s, name: e.target.value } : s
-                      );
-                      setForm({ ...form, subUnits: newSubs });
-                    }}
-                  />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <NumField
-                    placeholder="معادل"
-                    value={String(su.factor || '')}
-                    onChange={(e) => {
-                      const newSubs = (form.subUnits || []).map((s: any, i: number) =>
-                        i === idx ? { ...s, factor: parseFloat(toEn(e.target.value)) || 0 } : s
-                      );
-                      setForm({ ...form, subUnits: newSubs });
-                    }}
-                    unit={unitLabel}
-                    min={0}
-                  />
-                </div>
-                <Btn
-                  variant="danger-outline"
-                  onClick={() => {
-                    const newSubs = (form.subUnits || []).filter((_: any, i: number) => i !== idx);
-                    setForm({ ...form, subUnits: newSubs });
-                  }}
-                >
-                  ×
-                </Btn>
-              </div>
-              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="whs" /> ۱ {su.name || 'واحد فرعی'} = {su.factor || '؟'} {unitLabel}
-                </span>
-              </div>
-            </div>
-          ))}
-          <Btn onClick={() => setForm({ ...form, subUnits: [...(form.subUnits || []), { name: '', factor: 0 }] })}>
-            + افزودن واحد فرعی
-          </Btn>
-        </div>
-      </Field>
+      {/* ─── گروه ۳: واحدهای فرعی (کامپوننت مشترک) ─── */}
+      <SubUnitEditor
+        subUnits={form.subUnits || []}
+        onChange={(next) => setForm({ ...form, subUnits: next })}
+        unitLabel={unitLabel}
+        presets={spec.suggestedSubUnits}
+      />
 
       {/* ─── گروه ۴: موجودی، آستانه هشدار و قیمت‌گذاری شفاف ─── */}
       {!form.id || !hasMovementsForEdit ? (
