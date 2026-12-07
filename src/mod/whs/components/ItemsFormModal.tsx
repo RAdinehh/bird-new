@@ -1,13 +1,8 @@
 import { t } from '../../../shr/domain/dictionary';
 /**
- * ItemsFormModal — فرم افزودن/ویرایش قلم انبار (فاز D)
- * - ردیف ۱ (۲ ستونه هم‌معنا): دسته + زیردسته
- * - ردیف ۲ (تمام‌عرض): نام قلم با placeholder پویا متناسب با دسته و زیردسته
- * - ردیف ۳ (۲ ستونه هم‌معنا): واحد پایه + آیکون قلم (با پشتیبانی از قفل ایمن در ویرایش اقلام دارای گردش)
- * - ردیف ۴ (تمام‌عرض): SubUnitEditor مشترک
- * - ردیف ۵ (۲ ستونه هم‌معنا): موجودی اولیه/فعلی + حداقل موجودی (با راهنمای ?)
- * - ردیف ۶ (۲ ستونه هم‌معنا): قیمت هر واحد پایه (با راهنمای ?) + تأمین‌کننده + نوار زنده ارزش کل
- * - بدون hint ایستا زیر کادرها؛ توضیحات تخصصی از طریق علامت سؤال مشترک (HELP.whs.item.*)
+ * ItemsFormModal — فرم افزودن/ویرایش قلم انبار
+ * - علامت سؤال (?) فقط برای «واحدهای فرعی» و بخش «non-DAN» (سایر فیلدها بدیهی و بدون ? اضافه هستند)
+ * - زیرمجموعه‌های هر دسته یک توضیح بسیار خلاصه و کاربردی دارند
  */
 import { useFormat } from '../../../shr/units/useFormat';
 import { toEn } from '../../../shr/utils/fa';
@@ -89,16 +84,15 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
   } = props;
 
   const isEditingWithHistory = Boolean(form.id) && hasMovementsForEdit;
-  const spec = getCategorySpec((form.category || 'consumable') as ItemCategory);
-  const extras = (CATEGORY_DEFAULTS as any)[form.category];
-  const isMedicine = form.category === 'medicine' || form.category === 'vaccine';
+  const currentCat = (form.category || 'consumable') as ItemCategory;
+  const isNonDan = currentCat !== 'feed';
+  const spec = getCategorySpec(currentCat);
+  const extras = (CATEGORY_DEFAULTS as any)[currentCat];
+  const isMedicine = currentCat === 'medicine' || currentCat === 'vaccine';
   const unitLabel = (UNIT_LABEL as any)[form.unit] || t('unit_pcs');
-  const dynamicNamePlaceholder = getDynamicPlaceholder(
-    (form.category || 'consumable') as ItemCategory,
-    form.subCategory
-  );
+  const dynamicNamePlaceholder = getDynamicPlaceholder(currentCat, form.subCategory);
+  const subSummary = spec.subcategories.map((s) => s.label).join('، ');
 
-  // واحدهای مجاز همین دسته (+ واحد فعلی برای سازگاری با داده‌های قدیمی)
   const allowedUnitSet = new Set<ItemUnit>(spec.allowedUnits.filter((u) => u !== 'L'));
   if (form.unit && form.unit !== 'L') {
     allowedUnitSet.add(form.unit as ItemUnit);
@@ -109,7 +103,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
     icon: unitIcons[u] || 'scale',
   }));
 
-  // محاسبه زنده ارزش کل موجودی اولیه
   const initStockNum = parseFloat(toEn(String(form.initialStock || ''))) || 0;
   const initPriceNum = parseFloat(toEn(String(form.initialPrice || ''))) || 0;
   const initTotalValue = initStockNum > 0 && initPriceNum > 0 ? Math.round(initStockNum * initPriceNum) : 0;
@@ -126,13 +119,12 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </BtnRow>
       }
     >
-      {/* ─── ردیف ۱ (۲ ستونه هم‌معنا): دسته + زیردسته ─── */}
       <Grid2>
         <Field
           label={t('label_category')}
           required
           locked={isEditingWithHistory}
-          help={isEditingWithHistory ? HELP.whs.item.categoryLocked : undefined}
+          help={isNonDan ? HELP.whs.item.nonDan : undefined}
           error={showError?.('category')}
           onTouch={() => markTouched?.('category')}
         >
@@ -203,7 +195,12 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </Field>
       </Grid2>
 
-      {/* ─── ردیف ۲ (تمام‌عرض): نام قلم با placeholder پویا ─── */}
+      {subSummary && (
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: -4 }}>
+          زیرمجموعه‌ها: {subSummary}
+        </div>
+      )}
+
       <Field label="نام قلم" required error={showError?.('name')} onTouch={() => markTouched?.('name')}>
         <Input
           placeholder={dynamicNamePlaceholder}
@@ -225,13 +222,11 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         />
       </Field>
 
-      {/* ─── ردیف ۳ (۲ ستونه هم‌معنا): واحد پایه + آیکون قلم ─── */}
       <Grid2>
         <Field
           label={t('label_unit')}
           required
           locked={isEditingWithHistory}
-          help={isEditingWithHistory ? HELP.whs.item.categoryLocked : undefined}
           error={showError?.('unit')}
           onTouch={() => markTouched?.('unit')}
         >
@@ -251,7 +246,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           />
         </Field>
 
-        <Field label="آیکون قلم" help={HELP.whs.item.icon}>
+        <Field label="آیکون قلم">
           <SmartSelect
             value={form.icon || getWhsItemIcon(form.name, form.category, spec.icon)}
             modalTitle="انتخاب آیکون قلم"
@@ -268,7 +263,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </Field>
       </Grid2>
 
-      {/* ─── ردیف ۴ (تمام‌عرض): واحدهای فرعی مشترک ─── */}
       <SubUnitEditor
         subUnits={form.subUnits || []}
         onChange={(next) => setForm({ ...form, subUnits: next })}
@@ -276,12 +270,10 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         presets={spec.suggestedSubUnits}
       />
 
-      {/* ─── ردیف ۵ (۲ ستونه هم‌معنا): موجودی + حداقل موجودی ─── */}
       {!form.id || !hasMovementsForEdit ? (
         <Grid2>
           <Field
             label="موجودی اولیه"
-            help={HELP.whs.item.initialStock}
             error={showError?.('currentStock')}
             onTouch={() => markTouched?.('currentStock')}
           >
@@ -295,7 +287,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           </Field>
           <Field
             label="حداقل موجودی"
-            help={HELP.whs.item.minStock}
             error={showError?.('minStock')}
             onTouch={() => markTouched?.('minStock')}
           >
@@ -310,7 +301,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </Grid2>
       ) : (
         <Grid2>
-          <Field label="موجودی فعلی" help={HELP.whs.item.initialStock}>
+          <Field label="موجودی فعلی">
             <div
               style={{
                 display: 'flex',
@@ -333,7 +324,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           </Field>
           <Field
             label="حداقل موجودی"
-            help={HELP.whs.item.minStock}
             error={showError?.('minStock')}
             onTouch={() => markTouched?.('minStock')}
           >
@@ -348,12 +338,10 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </Grid2>
       )}
 
-      {/* ─── ردیف ۶ (۲ ستونه هم‌معنا): قیمت هر واحد پایه + تأمین‌کننده ─── */}
       <Grid2>
         {(!form.id || !hasMovementsForEdit) && (
           <Field
             label={`قیمت هر ${unitLabel}`}
-            help={HELP.whs.item.initialPrice}
             error={showError?.('lastPrice')}
             onTouch={() => markTouched?.('lastPrice')}
           >
@@ -364,7 +352,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             />
           </Field>
         )}
-        <Field label="تأمین‌کننده" help={HELP.whs.item.supplier}>
+        <Field label="تأمین‌کننده">
           <SmartSelect
             value={form.supplierId}
             onChange={(v) => setForm((f: any) => ({ ...f, supplierId: v }))}
@@ -399,7 +387,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </div>
       )}
 
-      {/* ─── بخش تخصصی پویا بر اساس دسته ─── */}
       {!!extras && (
         <>
           {extras.title && <SectionTitle>{extras.title}</SectionTitle>}
@@ -416,7 +403,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
                   <Field
                     label="دوره منع مصرف"
-                    help={HELP.whs.item.withdrawalDays}
                     error={showError?.('withdrawalDays')}
                     onTouch={() => markTouched?.('withdrawalDays')}
                   >
@@ -432,7 +418,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
                 </div>
               )}
               {extras.needsStorage && (
-                <Field label="نگهداری" help={HELP.whs.item.storage} error={showError?.('storage')} onTouch={() => markTouched?.('storage')}>
+                <Field label="نگهداری" error={showError?.('storage')} onTouch={() => markTouched?.('storage')}>
                   <SmartSelect
                     value={form.storage}
                     modalTitle="شرایط نگهداری"
@@ -464,7 +450,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </>
       )}
 
-      {form.category === 'herbal' && (
+      {currentCat === 'herbal' && (
         <div style={{ marginTop: 12, marginBottom: 12 }}>
           <SectionTitle>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -475,9 +461,9 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </div>
       )}
 
-      {form.category === 'feed' && <FeedNutritionFields form={form} update={(patch) => setForm({ ...form, ...patch })} />}
+      {currentCat === 'feed' && <FeedNutritionFields form={form} update={(patch) => setForm({ ...form, ...patch })} />}
 
-      {form.category === 'equipment' && (
+      {currentCat === 'equipment' && (
         <EquipmentInfoFields form={form} update={(patch) => setForm({ ...form, ...patch })} halls={halls} />
       )}
 

@@ -1,4 +1,3 @@
-import { t } from '../domain/dictionary';
 import { useFormat } from '../units/useFormat';
 import { toEn } from '../utils/fa';
 import { Btn, Field, Input, NumField } from './ui';
@@ -20,8 +19,8 @@ export interface SubUnitEditorProps {
 }
 
 /**
- * SubUnitEditor — کامپوننت مشترک تعریف واحدهای فرعی و ضریب تبدیل
- * بدون hint ایستا زیر کادر؛ توضیحات تخصصی از طریق علامت سؤال مشترک (HELP.whs.item.subUnits)
+ * SubUnitEditor — کامپوننت مشترک واحدهای فرعی
+ * علامت سؤال (?) فقط برای منطق تبدیل واحدهای فرعی استفاده می‌شود.
  */
 export default function SubUnitEditor({
   subUnits,

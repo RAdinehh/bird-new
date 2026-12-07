@@ -3,31 +3,33 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * گارد فاز D — UX فرم اقلام، زیردسته، قفل ویرایش ایمن و استفاده از راهنمای مشترک (?)
+ * گارد فاز D — UX فرم اقلام، زیردسته، قفل ویرایش ایمن و قاعده محدود علامت سؤال (?)
  */
 describe('WHS Phase D — ItemsFormModal UX, Subcategory & Edit Lock Guard', () => {
   const modalSrc = fs.readFileSync(
     path.resolve(__dirname, '../mod/whs/components/ItemsFormModal.tsx'),
     'utf-8'
   );
+  const subSrc = fs.readFileSync(
+    path.resolve(__dirname, '../shr/components/SubUnitEditor.tsx'),
+    'utf-8'
+  );
 
-  it('includes subcategory selector and dynamic placeholder resolver', () => {
+  it('includes subcategory selector, concise subcategory summary, and dynamic placeholder resolver', () => {
     expect(modalSrc).toContain('label="زیردسته"');
+    expect(modalSrc).toContain('زیرمجموعه‌ها:');
     expect(modalSrc).toContain('getDynamicPlaceholder(');
   });
 
-  it('locks category & unit when editing an item with movement history and wires HELP.whs.item', () => {
+  it('locks category & unit when editing an item with movement history and restricts (?) to non-DAN & subUnits', () => {
     expect(modalSrc).toContain('disabled={isEditingWithHistory}');
-    expect(modalSrc).toContain('HELP.whs.item.categoryLocked');
-    expect(modalSrc).toContain('HELP.whs.item.initialPrice');
-    expect(modalSrc).toContain('HELP.whs.item.minStock');
+    expect(modalSrc).toContain('HELP.whs.item.nonDan');
+    expect(subSrc).toContain('help={HELP.whs.item.subUnits}');
   });
 
   it('does not use autoToday on item expiry date picker', () => {
-    const expSection = modalSrc.slice(
-      modalSrc.indexOf('label="تاریخ انقضا"'),
-      modalSrc.indexOf('label="تاریخ انقضا"') + 220
-    );
+    const expIdx = modalSrc.indexOf('label="تاریخ انقضا"');
+    const expSection = modalSrc.slice(expIdx, expIdx + 220);
     expect(expSection).not.toContain('autoToday');
   });
 });
