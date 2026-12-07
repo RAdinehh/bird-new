@@ -2,6 +2,7 @@
  * equipmentWhs.ts — سینک خودکار تجهیزات با انبار (whs)
  */
 import { useWhs } from '../../whs/store';
+import { normalizeEquipmentStatus, normalizeEquipmentUnit, calcTotalPurchasePrice } from '../../../shr/utils/whsIoAdapter';
 import type { Equipment } from '../store';
 
 /**
@@ -52,7 +53,7 @@ export function ensureWhsItem(eq: Equipment): string {
       name: eq.name,
       category: 'equipment',
       subCategory: 'hall_equip',
-      unit: mapUnit(eq.unit),
+      unit: normalizeEquipmentUnit(eq.unit),
       minStock: 0,
       currentStock: eq.count || 0,
       lastPrice: eq.unitPrice || 0,
@@ -62,9 +63,9 @@ export function ensureWhsItem(eq: Equipment): string {
       storage: 'room',
       notes: '',
       purchaseDate: eq.purchasedAt || '',
-      purchasePrice: (eq.count || 0) * (eq.unitPrice || 0),
+      purchasePrice: eq.count ? calcTotalPurchasePrice(eq.count, eq.unitPrice) : 0,
       hallId: eq.hallId,
-      equipmentStatus: mapEquipmentStatus(eq.status),
+      equipmentStatus: normalizeEquipmentStatus(eq.status),
       warrantyUntil: warrantyUntil(eq.purchasedAt, eq.warranty),
     });
     return id;
@@ -84,7 +85,7 @@ export function syncWhsItem(eq: Equipment): void {
     whs.updateItem(eq.warehouseItemId, {
       name: eq.name,
       supplierId: eq.supplierId || '',
-      equipmentStatus: mapEquipmentStatus(eq.status),
+      equipmentStatus: normalizeEquipmentStatus(eq.status),
       hallId: eq.hallId,
     });
   } catch (err) {

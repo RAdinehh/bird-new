@@ -11,6 +11,7 @@ import { getStandardFor } from '../set/standards/resolve';
 import { useHal } from '../hal/store';
 import { useEgg } from '../egg/store';
 import { useWhs } from '../whs/store';
+import { calcTotalPurchasePrice } from '../../shr/utils/whsIoAdapter';
 import type { Invoice, InvoiceItem, InvoiceType } from './types';
 
 /** اعمال اثر فاکتور روی گله‌ها — خرید جوجه/پرنده → افزودن، فروش → کاهش */
@@ -235,7 +236,7 @@ function ensureWhsItem(it: any, inv: Invoice, whs: any): string {
       brand: it.brand || '', hallId: it.hallId || '',
       equipmentStatus: it.equipmentStatus || '',
       purchaseDate: inv.deliveryDate || inv.date || '',
-      purchasePrice: (Number(it.quantity) || 1) * (Number(it.unitPrice) || 0),
+      purchasePrice: calcTotalPurchasePrice(it.quantity, it.unitPrice),
     } as any);
     addMovement(id);
     return id;

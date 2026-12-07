@@ -2,6 +2,7 @@ import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from './store';
 import { getWhsItemIcon } from './helpers';
+import { normalizeUsageTypes } from '../../shr/utils/whsIoAdapter';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo, useEffect } from 'react';
 import { VET_METHOD_LABEL } from '../../shr/constants/vetMethods';
@@ -257,7 +258,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
       equipmentStatus: it.equipmentStatus || 'active',
       warrantyUntil: it.warrantyUntil || '',
       initialPrice: it.initialPrice ? fmt.code(it.initialPrice) : (it.lastPrice ? fmt.code(it.lastPrice) : ''),
-      usageTypes: (() => { const raw: string[] = (it as any).usageTypes || ((it as any).usageType ? [(it as any).usageType] : []); return raw.map((t: string) => t === 'drinking_water' ? 'water' : t === 'injectable' ? 'injection' : t); })(),
+      usageTypes: normalizeUsageTypes((it as any).usageTypes || ((it as any).usageType ? [(it as any).usageType] : [])),
       productionDate: it.productionDate || '',
       dosePerBird: it.dosePerBird ? fmt.code(it.dosePerBird) : '',
       dosePerLiter: it.dosePerLiter !== null && it.dosePerLiter !== undefined ? fmt.code(it.dosePerLiter) : '',

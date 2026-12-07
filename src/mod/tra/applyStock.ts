@@ -3,6 +3,7 @@
  * delta-based: فقط تفاضل با نسخه قبلی ثبت می‌شه
  */
 import { useWhs } from '../whs/store';
+import { calcTotalPurchasePrice } from '../../shr/utils/whsIoAdapter';
 import { getCategorySpec } from '../whs/categorySpec';
 import type { Invoice, InvoiceItem } from './store';
 
@@ -93,7 +94,7 @@ function ensureItem(it: InvoiceItem, inv: Invoice, whs: any): string {
       usageType: (it as any).usageType || '',
       usageTypes: (it as any).usageTypes || [],
       purchaseDate: inv.deliveryDate || inv.date || '',
-      purchasePrice: (Number(it.quantity) || 1) * (Number(it.unitPrice) || 0),
+      purchasePrice: calcTotalPurchasePrice(it.quantity, it.unitPrice),
     } as any);
   } catch (e) {
     console.error('[applyInvoiceStock] addItem failed:', e);
