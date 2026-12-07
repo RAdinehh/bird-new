@@ -173,7 +173,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
             options={spec.subcategories.map((s) => ({
               value: s.id,
               label: s.label,
-              icon: spec.icon,
+              icon: s.icon || spec.icon,
+              badge: s.badge,
             }))}
             onChange={(v) => {
               const subId = String(v || '');
