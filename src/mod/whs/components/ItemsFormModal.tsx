@@ -85,7 +85,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
 
   const isEditingWithHistory = Boolean(form.id) && hasMovementsForEdit;
   const currentCat = (form.category || 'consumable') as ItemCategory;
-  const isNonDan = currentCat !== 'feed';
   const spec = getCategorySpec(currentCat);
   const extras = (CATEGORY_DEFAULTS as any)[currentCat];
   const isMedicine = currentCat === 'medicine' || currentCat === 'vaccine';
@@ -124,7 +123,6 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
           label={t('label_category')}
           required
           locked={isEditingWithHistory}
-          help={isNonDan ? HELP.whs.item.nonDan : undefined}
           error={showError?.('category')}
           onTouch={() => markTouched?.('category')}
         >

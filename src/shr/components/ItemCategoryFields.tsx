@@ -1,3 +1,4 @@
+import { HELP } from '../help/helpTexts';
 import { t } from '../domain/dictionary';
 import { OptionIcon } from './OptionIcon';
 import { Field, Grid2, Input, MoneyField, NumField, SectionTitle } from './ui';
@@ -83,7 +84,7 @@ export function FeedNutritionFields({ form, update, moduleId = 'whs' }: BaseProp
         </span>
       </SectionTitle>
       <Grid2>
-        <Field label="نوع دان">
+        <Field label="نوع دان" help={HELP.whs.item.feedRation}>
           <SmartSelect
             value={form.feedType || ''}
             placeholder={t('label_select_placeholder')}

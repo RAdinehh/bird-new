@@ -23,7 +23,7 @@ describe('WHS Phase D — ItemsFormModal UX, Subcategory & Edit Lock Guard', () 
 
   it('locks category & unit when editing an item with movement history and restricts (?) to non-DAN & subUnits', () => {
     expect(modalSrc).toContain('disabled={isEditingWithHistory}');
-    expect(modalSrc).toContain('HELP.whs.item.nonDan');
+    expect(fs.readFileSync(path.resolve(__dirname, '../shr/components/ItemCategoryFields.tsx'), 'utf-8')).toContain('HELP.whs.item.feedRation');
     expect(subSrc).toContain('help={HELP.whs.item.subUnits}');
   });
 

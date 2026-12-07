@@ -1,57 +1,74 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CATEGORY_SPEC, ALL_ITEM_UNITS } from '../mod/whs/categorySpec';
+import {
+  CATEGORY_SPEC,
+  ALL_ITEM_UNITS,
+  getDynamicPlaceholder,
+} from '../mod/whs/categorySpec';
 import { CATEGORY_LABEL, type ItemCategory } from '../mod/whs/store';
 import { createItemSchema } from '../shr/validation/rules/whs';
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * WHS Architecture & Standards Lock (CI Guard — AI & Developer Contract)
+ * WHS Master Architecture & Standards Lock (CI Guard — AI & Developer Contract)
  * ═══════════════════════════════════════════════════════════════════════════
  *
- * قوانین غیرقابل نقض ماژول انبار (src/mod/whs):
+ * قوانین غیرقابل نقض ماژول انبار (src/mod/whs) — تثبیت‌شده در فازهای ۲ تا F:
  *
- * [WHS-ARCH-1] منبع حقیقت واحد دسته‌ها (CategorySpec SSOT):
- *   تمام دسته‌های تعریف‌شده در store.ts باید دارای Spec کامل در categorySpec.ts باشند
- *   (defaultUnit عضو allowedUnits، پیشنهاد واحد فرعی معتبر، placeholder اختصاصی و قرارداد I/O).
+ * [WHS-ARCH-1] منبع حقیقت واحد دسته‌ها و زیردسته‌ها (CategorySpec SSOT):
+ *   تمام ۹ دسته در store.ts باید دارای Spec کامل در categorySpec.ts باشند:
+ *   defaultUnit عضو allowedUnits، حداقل ۲ زیردسته با شناسه یکتا،
+ *   placeholderهای کوتاه استاندارد موبایل (<= ۲۸ کاراکتر) و قرارداد I/O غیرخالی.
  *
  * [WHS-ARCH-2] همگامی کامل واحدهای Store و اعتبارسنجی Zod:
  *   تمام ItemUnitها از جمله 'l' و 'dose' باید در createItemSchema پذیرفته شوند.
  *
- * [WHS-ARCH-3] سلسله‌مراتب آبشاری فرم اقلام (ItemsFormModal):
- *   فیلد «دسته» باید پیش از «نام قلم» قرار گیرد، واحدهای پایه از spec.allowedUnits فیلتر شوند
- *   و قیمت اولیه با لیبل شفاف «قیمت هر ${unitLabel}» همراه با ارزش کل زنده نمایش داده شود.
+ * [WHS-ARCH-3] UX، آبشار و قفل ایمن فرم اقلام (ItemsFormModal):
+ *   - فیلد «دسته» پیش از «نام قلم»، وجود سلکتور «زیردسته» و موتور getDynamicPlaceholder.
+ *   - فیلتر واحدهای پایه از spec.allowedUnits و لیبل شفاف «قیمت هر ${unitLabel}».
+ *   - قفل ایمن دسته و واحد پایه در ویرایش اقلام دارای گردش (disabled={isEditingWithHistory}).
+ *   - ممنوعیت استفاده از autoToday روی تاریخ انقضا.
  *
- * [WHS-ARCH-4] استاندارد IAS 2 و تحلیل‌های WMS:
- *   کارت قلم (ItemCard) برای نمایش ارزش موجودی باید از getAvgPrice(it) استفاده کند (نه lastPrice خام)
- *   و StockHealthPill باید هر دو شاخص دوام (DOS) و نقطه سفارش (ROP) را پوشش دهد.
+ * [WHS-ARCH-4] کامپوننت‌های مشترک و قانون محدود علامت سؤال (?):
+ *   - استفاده از SubUnitEditor مشترک و getItemIconOptions(form.category) بدون تکرار.
+ *   - علامت سؤال (?) فقط برای منطق‌های غیربدیهی: واحدهای فرعی (HELP.whs.item.subUnits)
+ *     و بخش نوع دان/جیره (HELP.whs.item.feedRation)؛ بدون hint ایستا در SubUnitEditor.
  *
- * [WHS-ARCH-5] یکپارچگی UI کارت قلم:
- *   ItemCard باید از ExpandableCard با prop صریح id و RowGrid دو ستونه استفاده کند.
+ * [WHS-ARCH-5] استاندارد IAS 2، تحلیل‌های WMS و یکپارچگی کارت قلم:
+ *   - ItemCard باید از getAvgPrice(it) > 0 برای نمایش ارزش موجودی استفاده کند (نه lastPrice خام)،
+ *     زیردسته را نمایش دهد و از ExpandableCard با id صریح و RowGrid دو ستونه استفاده کند.
+ *   - StockHealthPill باید هر دو شاخص دوام (DOS) و نقطه سفارش (ROP) را پوشش دهد.
+ *
+ * [WHS-ARCH-6] هم‌ترازی ورودی/خروجی ماژول‌های متصل (fed / hal / tra):
+ *   ساخت خودکار قلم در ماژول‌های جیره‌نویسی، تجهیزات سالن و فاکتورها باید از
+ *   subCategory و CATEGORY_SPEC تبعیت کند.
  */
-describe('WHS Master Architecture Guard (Phases 2–5 Lock)', () => {
-  const modalSrc = fs.readFileSync(
-    path.resolve(__dirname, '../mod/whs/components/ItemsFormModal.tsx'),
-    'utf-8'
-  );
-  const cardSrc = fs.readFileSync(
-    path.resolve(__dirname, '../mod/whs/components/ItemCard.tsx'),
-    'utf-8'
-  );
-  const pillSrc = fs.readFileSync(
-    path.resolve(__dirname, '../mod/whs/components/StockHealthPill.tsx'),
-    'utf-8'
-  );
+describe('WHS Master Architecture Guard (Full Phases Lock)', () => {
+  const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), 'utf-8');
 
-  it('[WHS-ARCH-1] enforces CategorySpec SSOT completeness for all categories', () => {
+  const modalSrc = read('../mod/whs/components/ItemsFormModal.tsx');
+  const pageSrc = read('../mod/whs/ItemsPage.tsx');
+  const cardSrc = read('../mod/whs/components/ItemCard.tsx');
+  const pillSrc = read('../mod/whs/components/StockHealthPill.tsx');
+  const subSrc = read('../shr/components/SubUnitEditor.tsx');
+  const icfSrc = read('../shr/components/ItemCategoryFields.tsx');
+
+  it('[WHS-ARCH-1] enforces CategorySpec SSOT, subcategories, and mobile-safe placeholders (<= 28 chars)', () => {
     const cats = Object.keys(CATEGORY_LABEL) as ItemCategory[];
     for (const cat of cats) {
       const spec = CATEGORY_SPEC[cat];
       expect(spec, `Missing CATEGORY_SPEC for ${cat}`).toBeDefined();
       expect(spec.allowedUnits).toContain(spec.defaultUnit);
+      expect(spec.namePlaceholder.length).toBeLessThanOrEqual(28);
+      expect(spec.subcategories.length).toBeGreaterThanOrEqual(2);
       expect(spec.ioContract.inbound.length).toBeGreaterThan(0);
       expect(spec.ioContract.outbound.length).toBeGreaterThan(0);
+
+      for (const sub of spec.subcategories) {
+        expect(sub.placeholder.length).toBeLessThanOrEqual(28);
+        expect(getDynamicPlaceholder(cat, sub.id)).toBe(sub.placeholder);
+      }
     }
   });
 
@@ -71,25 +88,45 @@ describe('WHS Master Architecture Guard (Phases 2–5 Lock)', () => {
     }
   });
 
-  it('[WHS-ARCH-3] locks top-down waterfall and unambiguous per-unit pricing in ItemsFormModal', () => {
+  it('[WHS-ARCH-3] locks waterfall, subcategory, edit history lock, and no autoToday on expiry', () => {
     const catPos = modalSrc.indexOf("label={t('label_category')}");
     const namePos = modalSrc.indexOf('label="نام قلم"');
     expect(catPos).toBeGreaterThan(-1);
     expect(namePos).toBeGreaterThan(-1);
     expect(catPos).toBeLessThan(namePos);
+    expect(modalSrc).toContain('label="زیردسته"');
+    expect(modalSrc).toContain('getDynamicPlaceholder(');
     expect(modalSrc).toContain('spec.allowedUnits');
     expect(modalSrc).toContain('label={`قیمت هر ${unitLabel}`}');
+    expect(modalSrc).toContain('disabled={isEditingWithHistory}');
+    expect(pageSrc).toContain('hasMovementsForEdit=');
+
+    const expIdx = modalSrc.indexOf('label="تاریخ انقضا"');
+    expect(modalSrc.slice(expIdx, expIdx + 220)).not.toContain('autoToday');
   });
 
-  it('[WHS-ARCH-4] locks IAS 2 WAC valuation in ItemCard and DOS+ROP in StockHealthPill', () => {
+  it('[WHS-ARCH-4] locks shared SubUnitEditor, category-sorted iconCatalog, and targeted (?) help', () => {
+    expect(modalSrc).toContain('<SubUnitEditor');
+    expect(modalSrc).toContain('getItemIconOptions(form.category)');
+    expect(subSrc).toContain('help={HELP.whs.item.subUnits}');
+    expect(subSrc).not.toContain('hint=');
+    expect(icfSrc).toContain('help={HELP.whs.item.feedRation}');
+  });
+
+  it('[WHS-ARCH-5] locks IAS 2 WAC valuation, subCategory display, DOS+ROP pill, and ExpandableCard layout', () => {
     expect(cardSrc).toContain('it.currentStock > 0 && getAvgPrice(it) > 0');
+    expect(cardSrc).toContain('getSubCategoryLabel(it.category, it.subCategory)');
+    expect(cardSrc).toContain('<ExpandableCard');
+    expect(cardSrc).toContain('id={it.id}');
+    expect(cardSrc).toContain('<RowGrid>');
     expect(pillSrc).toContain('calcDaysOfSupply');
     expect(pillSrc).toContain('calcReorderPoint');
   });
 
-  it('[WHS-ARCH-5] locks ExpandableCard + 2-column RowGrid layout in ItemCard', () => {
-    expect(cardSrc).toContain('<ExpandableCard');
-    expect(cardSrc).toContain('id={it.id}');
-    expect(cardSrc).toContain('<RowGrid>');
+  it('[WHS-ARCH-6] locks cross-module I/O alignment with CATEGORY_SPEC & subCategory', () => {
+    expect(read('../mod/fed/store.ts')).toContain("subCategory: 'raw_material'");
+    expect(read('../mod/hal/api/equipmentWhs.ts')).toContain("subCategory: 'hall_equip'");
+    expect(read('../mod/tra/invoiceHelpers.ts')).toContain("subCategory: 'hall_equip'");
+    expect(read('../mod/tra/applyStock.ts')).toContain('getCategorySpec(targetCat).storageDefault');
   });
 });
