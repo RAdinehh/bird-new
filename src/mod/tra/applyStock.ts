@@ -3,6 +3,7 @@
  * delta-based: فقط تفاضل با نسخه قبلی ثبت می‌شه
  */
 import { useWhs } from '../whs/store';
+import { getCategorySpec } from '../whs/categorySpec';
 import type { Invoice, InvoiceItem } from './store';
 
 // ─── UOM base + factors (inlined to avoid circular dep with useInvoiceForm) ───
@@ -84,7 +85,8 @@ function ensureItem(it: InvoiceItem, inv: Invoice, whs: any): string {
       lastPrice: Number(it.unitPrice) || 0,
       supplierId: inv.partyId || '', expireDate: String(it.expiryDate || ''),
       withdrawalDays: Number(it.withdrawalDays) || null,
-      storage: String((it as any).storage || 'room'),
+      subCategory: (it as any).subCategory || undefined,
+      storage: String((it as any).storage || getCategorySpec(targetCat).storageDefault),
       notes: `از فاکتور ${inv.number || ''}`,
       brand: (it as any).brand || '', hallId: (it as any).hallId || '',
       equipmentStatus: (it as any).equipmentStatus || '',

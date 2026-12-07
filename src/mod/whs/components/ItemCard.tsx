@@ -16,7 +16,7 @@ import { RowGrid } from '../../../shr/components/ui/Row';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { Row, SectionTitle, getWhsItemIcon } from '../helpers';
 import EntityLink from '../../../shr/components/EntityLink';
-import { CATEGORY_ICON, CATEGORY_LABEL, UNIT_LABEL, STORAGE_LABEL, stockWarning, expiryWarning, daysToExpiry, getAvgPrice } from '../store';
+import { CATEGORY_ICON, CATEGORY_LABEL, getSubCategoryLabel, UNIT_LABEL, STORAGE_LABEL, stockWarning, expiryWarning, daysToExpiry, getAvgPrice } from '../store';
 import { getMovementMeta } from '../movementMeta';
 import StockHealthPill from './StockHealthPill';
 import { showConfirmAsync } from '../../../cor/store/dialog';
@@ -76,7 +76,7 @@ export default function ItemCard(props: ItemCardProps) {
         logAction('update', 'whs', 'آرشیو کالا');
         toastMsg.deleted(it.name);
     };
-    return (<ExpandableCard key={it.id} id={it.id} ms={ms} accent={accent} index={fmt.count(i + 1)} iconEmoji={it.icon || getWhsItemIcon(it.name, it.category, (CATEGORY_ICON as any)[it.category])} title={it.name} subtitle={[(CATEGORY_LABEL as any)[it.category], hall ? hall.name : null].filter(Boolean).join(' • ')} isOpen={isOpen} onToggle={onToggle} badge={(() => {
+    return (<ExpandableCard key={it.id} id={it.id} ms={ms} accent={accent} index={fmt.count(i + 1)} iconEmoji={it.icon || getWhsItemIcon(it.name, it.category, (CATEGORY_ICON as any)[it.category])} title={it.name} subtitle={[(CATEGORY_LABEL as any)[it.category], getSubCategoryLabel(it.category, it.subCategory) || null, hall ? hall.name : null].filter(Boolean).join(' • ')} isOpen={isOpen} onToggle={onToggle} badge={(() => {
       const allBadges: BadgeItem[] = [];
       if (exp === 'expired') allBadges.push({ key: 'exp', node: <Tag tone="red">منقضی</Tag> });
       if (it.currentStock < 0) allBadges.push({ key: 'stock', node: <Tag tone="red">منفی</Tag> });
@@ -107,6 +107,7 @@ export default function ItemCard(props: ItemCardProps) {
  <SectionTitle>مشخصات قلم</SectionTitle>
  <RowGrid>
 <Row l={t('label_category')} v={(CATEGORY_LABEL as any)[it.category]}/>
+ {it.subCategory ? <Row l="زیردسته" v={getSubCategoryLabel(it.category, it.subCategory)}/> : null}
  <Row l={t('label_unit')} v={(UNIT_LABEL as any)[it.unit]}/>
  <Row l="موجودی فعلی" v={formatQty(it.currentStock, it.unit)}/>
  {Array.isArray(it.subUnits) && it.subUnits.some((s: any) => s?.name && s?.factor > 0) ? (

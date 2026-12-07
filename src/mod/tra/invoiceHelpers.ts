@@ -226,7 +226,7 @@ function ensureWhsItem(it: any, inv: Invoice, whs: any): string {
 
   try {
     const id = whs.addItem({
-      name, category: 'equipment', unit: (it.unit || 'pcs') as any,
+      name, category: 'equipment', subCategory: 'hall_equip', unit: (it.unit || 'pcs') as any,
       minStock: 0, currentStock: 0,
       lastPrice: Number(it.unitPrice) || 0,
       supplierId: inv.partyId || '', expireDate: '',

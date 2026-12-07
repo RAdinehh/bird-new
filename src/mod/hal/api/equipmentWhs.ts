@@ -51,6 +51,7 @@ export function ensureWhsItem(eq: Equipment): string {
     const id = whs.addItem({
       name: eq.name,
       category: 'equipment',
+      subCategory: 'hall_equip',
       unit: mapUnit(eq.unit),
       minStock: 0,
       currentStock: eq.count || 0,

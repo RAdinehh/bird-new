@@ -76,6 +76,7 @@ function autoLinkIngredient(ing: { name: string; category: string; price: number
     const newId = whs.addItem({
       name: ing.name.trim(),
       category: 'feed',
+      subCategory: 'raw_material',
       unit: 'kg',
       minStock: 0,
       currentStock: 0,

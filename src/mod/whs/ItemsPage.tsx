@@ -243,7 +243,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
 
   const openEdit = (it: Item) => {
     setForm({
-      id: it.id, name: it.name, category: it.category, unit: it.unit, subUnits: it.subUnits || [],
+      id: it.id, name: it.name, category: it.category, subCategory: it.subCategory || '', _manual: { subCategory: Boolean(it.subCategory), unit: true, storage: true, icon: Boolean(it.icon) }, unit: it.unit, subUnits: it.subUnits || [],
       minStock: it.minStock ? fmt.code(it.minStock) : '',
       initialStock: it.currentStock !== undefined ? fmt.code(it.currentStock) : '',
       supplierId: it.supplierId || '',
@@ -320,6 +320,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
       addItem({
         name: form.name.trim(),
         category: form.category,
+        subCategory: form.subCategory || undefined,
         icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
         unit: form.unit,
         subUnits: form.subUnits || [],
