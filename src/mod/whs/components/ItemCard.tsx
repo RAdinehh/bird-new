@@ -109,6 +109,15 @@ export default function ItemCard(props: ItemCardProps) {
 <Row l={t('label_category')} v={(CATEGORY_LABEL as any)[it.category]}/>
  <Row l={t('label_unit')} v={(UNIT_LABEL as any)[it.unit]}/>
  <Row l="موجودی فعلی" v={formatQty(it.currentStock, it.unit)}/>
+ {Array.isArray(it.subUnits) && it.subUnits.some((s: any) => s?.name && s?.factor > 0) ? (
+  <Row
+    l="واحدهای فرعی"
+    v={it.subUnits
+      .filter((s: any) => s?.name && s?.factor > 0)
+      .map((s: any) => `${s.name} (${fmt.num(s.factor)} ${(UNIT_LABEL as any)[it.unit] || ''})`)
+      .join(' • ')}
+  />
+) : null}
  {it.minStock > 0 ? <Row l="حداقل موجودی" v={`${fmt.num(it.minStock)} ${(UNIT_LABEL as any)[it.unit]}`}/> : null}
  {it.avgPrice && it.avgPrice > 0 ? <Row l="قیمت میانگین" v={fmt.money(getAvgPrice(it))}/> : null}
  {it.lastPrice > 0 ? <Row l="آخرین قیمت خرید" v={fmt.money(it.lastPrice)}/> : null}
@@ -116,7 +125,7 @@ export default function ItemCard(props: ItemCardProps) {
  {hall ? <Row l={t('hall')} v={<EntityLink type="hall" id={hall.id} label={hall.name} />} /> : null}
 </RowGrid>
 
- {it.currentStock > 0 && it.lastPrice > 0 ? (<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
+ {it.currentStock > 0 && getAvgPrice(it) > 0 ? (<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
  <span>ارزش موجودی:</span>
  <span>{fmt.money(it.currentStock * getAvgPrice(it))}</span>
  </div>) : null}
