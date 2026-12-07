@@ -4,9 +4,11 @@
  * قوانین معماری:
  * 1. تمام فرم‌ها، فیلترها، اعتبارسنجی‌ها و ماژول‌های متصل باید قواعد دسته/زیردسته را از اینجا بخوانند.
  * 2. defaultUnit هر دسته باید حتماً عضوی از allowedUnits همان دسته باشد.
- * 3. تمام placeholderها باید کوتاه و استاندارد موبایل باشند (حداکثر ۲۸ کاراکتر) تا در کادر بریده نشوند.
+ * 3. تمام placeholderها باید کوتاه و استاندارد موبایل باشند (حداکثر ۲۸ کاراکتر).
+ * 4. زیردسته‌های herbal مستقیماً از FORM_LABEL (استاندارد طب سنتی در constants/herbal.ts) خوانده می‌شوند.
  */
 import { t } from '../../shr/domain/dictionary';
+import { FORM_LABEL } from '../../shr/constants/herbal';
 import type { ItemCategory, ItemUnit } from './store';
 
 export type IssuePolicy = 'FEFO' | 'FIFO' | 'AVERAGE';
@@ -64,7 +66,8 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     subcategories: [
       { id: 'edible', label: t('table_egg'), placeholder: 'مثلاً تخم خوراکی تازه' },
       { id: 'fertile', label: t('fertile_egg'), placeholder: 'مثلاً تخم نطفه‌دار بوقلمون' },
-      { id: 'grade2', label: 'درجه ۲ / دوزرده', placeholder: 'مثلاً تخم دوزرده سالن ۱' },
+      { id: 'double_yolk', label: 'دوزرده', placeholder: 'مثلاً تخم دوزرده سالن ۱' },
+      { id: 'size_grade', label: 'ریزه / درشت', placeholder: 'مثلاً تخم ریزه روزانه' },
     ],
     namePlaceholder: 'مثلاً تخم نطفه‌دار یا خوراکی',
     storageDefault: 'room',
@@ -88,9 +91,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'شانه', factor: 30 },
     ],
     subcategories: [
-      { id: 'sellable', label: 'شکسته قابل فروش', placeholder: 'مثلاً تخم شکسته سالن ۱' },
+      { id: 'sellable', label: 'شکسته سالم', placeholder: 'مثلاً تخم شکسته سالن ۱' },
       { id: 'cracked', label: 'ترک‌دار', placeholder: 'مثلاً تخم ترک‌دار روزانه' },
-      { id: 'waste', label: 'ضایعات غیرقابل مصرف', placeholder: 'مثلاً تخم ضایعاتی' },
+      { id: 'dirty', label: 'کثیف / بدشکل', placeholder: 'مثلاً تخم لکه‌دار سالن' },
+      { id: 'waste', label: 'ضایعات', placeholder: 'مثلاً تخم ضایعاتی' },
     ],
     namePlaceholder: 'مثلاً تخم شکسته یا ترک‌دار',
     storageDefault: 'fridge',
@@ -117,9 +121,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     ],
     subcategories: [
       { id: 'complete_feed', label: 'دان آماده', placeholder: 'مثلاً دان استارتر گوشتی' },
-      { id: 'raw_material', label: 'ماده خام جیره', placeholder: 'مثلاً ذرت دامی یا سویا' },
+      { id: 'raw_material', label: 'ماده خام', placeholder: 'مثلاً ذرت دامی یا سویا' },
+      { id: 'concentrate', label: 'کنسانتره', placeholder: 'مثلاً کنسانتره ۵٪ گوشتی' },
       { id: 'supplement', label: 'مکمل و پرمیکس', placeholder: 'مثلاً پرمیکس ویتامینه' },
-      { id: 'mineral_oil', label: 'مواد معدنی و روغن', placeholder: 'مثلاً پودر صدف یا روغن', defaultUnit: 'kg' },
+      { id: 'mineral_oil', label: 'معدنی و روغن', placeholder: 'مثلاً پودر صدف یا روغن', defaultUnit: 'kg' },
     ],
     namePlaceholder: 'مثلاً دان استارتر یا ذرت',
     storageDefault: 'room',
@@ -145,9 +150,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     ],
     subcategories: [
       { id: 'antibiotic', label: 'آنتی‌بیوتیک', placeholder: 'مثلاً انروفلوکساسین ۱۰٪' },
-      { id: 'vitamin', label: 'ویتامین و الکترولیت', placeholder: 'مثلاً مولتی‌ویتامین AD3E' },
+      { id: 'vitamin', label: 'ویتامین', placeholder: 'مثلاً مولتی‌ویتامین AD3E' },
       { id: 'anticoccidial', label: 'کوکسیدیواستات', placeholder: 'مثلاً تولترازوریل ۲.۵٪' },
-      { id: 'disinfectant', label: 'ضدعفونی‌کننده', placeholder: 'مثلاً ویرکن اس یا فرمالین', storageDefault: 'room' },
+      { id: 'antiparasitic', label: 'ضدانگل', placeholder: 'مثلاً لوامیزول یا پایپرازین' },
+      { id: 'disinfectant', label: 'ضدعفونی', placeholder: 'مثلاً ویرکن اس یا فرمالین', storageDefault: 'room' },
       { id: 'therapeutic', label: 'مکمل درمانی', placeholder: 'مثلاً پروبیوتیک آشامیدنی' },
     ],
     namePlaceholder: 'مثلاً انروفلوکساسین ۱۰٪',
@@ -173,9 +179,9 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
       { name: 'ویال ۵۰۰ دوزی', factor: 500 },
     ],
     subcategories: [
-      { id: 'live', label: 'واکسن زنده', placeholder: 'مثلاً واکسن نیوکاسل B1', storageDefault: 'fridge' },
-      { id: 'inactivated', label: 'واکسن کشته‌شده / روغنی', placeholder: 'مثلاً نیوکاسل روغنی دوگانه', storageDefault: 'fridge' },
-      { id: 'diluent', label: 'حلال واکسن', placeholder: 'مثلاً حلال واکسن مارک', defaultUnit: 'ml', storageDefault: 'room' },
+      { id: 'live', label: 'زنده', placeholder: 'مثلاً واکسن نیوکاسل B1', storageDefault: 'fridge' },
+      { id: 'inactivated', label: 'روغنی', placeholder: 'مثلاً نیوکاسل روغنی دوگانه', storageDefault: 'fridge' },
+      { id: 'diluent', label: 'حلال', placeholder: 'مثلاً حلال واکسن مارک', defaultUnit: 'ml', storageDefault: 'room' },
     ],
     namePlaceholder: 'مثلاً واکسن نیوکاسل B1',
     storageDefault: 'fridge',
@@ -194,16 +200,20 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     id: 'herbal',
     icon: 'herbal',
     defaultUnit: 'ml',
-    allowedUnits: ['ml', 'l', 'L', 'g', 'kg', 'pack'],
+    allowedUnits: ['ml', 'l', 'L', 'g', 'kg', 'pcs', 'pack'],
     suggestedSubUnits: [
       { name: 'گالن ۴ لیتری', factor: 4000 },
       { name: 'بسته ۱ کیلویی', factor: 1000 },
     ],
     subcategories: [
-      { id: 'distillate', label: 'عرق / هیدروسول', placeholder: 'مثلاً عرق آویشن شیرازی', defaultUnit: 'ml' },
-      { id: 'essential_oil', label: 'اسانس / روغن گیاهی', placeholder: 'مثلاً اسانس نعناع فلفلی', defaultUnit: 'ml' },
-      { id: 'extract', label: 'عصاره گیاهی', placeholder: 'مثلاً عصاره اکالیپتوس', defaultUnit: 'ml' },
-      { id: 'powder', label: 'پودر / گیاه خشک', placeholder: 'مثلاً پودر سیر خوراکی', defaultUnit: 'g' },
+      { id: 'giyah_salem', label: FORM_LABEL.giyah_salem, placeholder: 'مثلاً آویشن یا پونه خشک', defaultUnit: 'g' },
+      { id: 'aragh', label: FORM_LABEL.aragh, placeholder: 'مثلاً عرق آویشن یا نعناع', defaultUnit: 'ml' },
+      { id: 'safuf', label: FORM_LABEL.safuf, placeholder: 'مثلاً پودر سیر یا زردچوبه', defaultUnit: 'g' },
+      { id: 'bazr', label: FORM_LABEL.bazr, placeholder: 'مثلاً سیاه‌دانه یا رازیانه', defaultUnit: 'g' },
+      { id: 'roghan', label: FORM_LABEL.roghan, placeholder: 'مثلاً روغن دارچین یا سیر', defaultUnit: 'ml' },
+      { id: 'hab', label: FORM_LABEL.hab, placeholder: 'مثلاً حب گیاهی تقویتی', defaultUnit: 'pcs' },
+      { id: 'sharbat', label: FORM_LABEL.sharbat, placeholder: 'مثلاً شربت عسل و آویشن', defaultUnit: 'ml' },
+      { id: 'other', label: FORM_LABEL.other, placeholder: 'مثلاً ترکیب گیاهی خاص', defaultUnit: 'g' },
     ],
     namePlaceholder: 'مثلاً عرق آویشن یا پودر سیر',
     storageDefault: 'room',
@@ -228,8 +238,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     ],
     subcategories: [
       { id: 'hall_equip', label: 'تجهیزات سالن', placeholder: 'مثلاً دانخوری بشقابی' },
+      { id: 'hvac', label: 'تهویه و گرمایش', placeholder: 'مثلاً فن ۱۴۰ یا هیتر گازی' },
+      { id: 'incubation', label: 'جوجه‌کشی', placeholder: 'مثلاً شانه ستر یا هچر' },
       { id: 'spare_part', label: 'قطعه یدکی', placeholder: 'مثلاً نیپل آبخوری استیل' },
-      { id: 'sensor_tool', label: 'ابزار و سنسور', placeholder: 'مثلاً دماسنج دیجیتال سالن' },
+      { id: 'sensor_tool', label: 'سنسور و ابزار', placeholder: 'مثلاً دماسنج دیجیتال سالن' },
     ],
     namePlaceholder: 'مثلاً دانخوری یا آبخوری',
     storageDefault: 'room',
@@ -254,9 +266,10 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     ],
     subcategories: [
       { id: 'packaging', label: 'بسته‌بندی', placeholder: 'مثلاً شانه تخم ۳۰ عددی', defaultUnit: 'pcs' },
-      { id: 'litter', label: 'بستر سالن', placeholder: 'مثلاً پوشال چوب خشک', defaultUnit: 'bag' },
-      { id: 'fuel', label: 'سوخت و انرژی', placeholder: 'مثلاً گازوئیل هیتر', defaultUnit: 'l' },
-      { id: 'biosecurity', label: 'بهداشت و بیوسکیوریتی', placeholder: 'مثلاً دستکش یا آهک پاشی', defaultUnit: 'pack' },
+      { id: 'litter', label: t('litter'), placeholder: 'مثلاً پوشال چوب خشک', defaultUnit: 'bag' },
+      { id: 'fuel', label: 'سوخت', placeholder: 'مثلاً گازوئیل هیتر', defaultUnit: 'l' },
+      { id: 'biosecurity', label: 'بهداشتی', placeholder: 'مثلاً دستکش یا آهک پاشی', defaultUnit: 'pack' },
+      { id: 'detergent', label: 'شوینده', placeholder: 'مثلاً مایع شست‌وشوی سالن', defaultUnit: 'l' },
     ],
     namePlaceholder: 'مثلاً شانه خالی یا پوشال',
     storageDefault: 'room',
@@ -282,7 +295,8 @@ export const CATEGORY_SPEC: Record<ItemCategory, CategorySpec> = {
     ],
     subcategories: [
       { id: 'fresh', label: 'کود تازه', placeholder: 'مثلاً کود تازه سالن ۱' },
-      { id: 'dry', label: 'کود خشک / فرآوری‌شده', placeholder: 'مثلاً کود خشک کیسه‌ای' },
+      { id: 'dry', label: 'کود خشک', placeholder: 'مثلاً کود خشک کیسه‌ای' },
+      { id: 'compost', label: 'کمپوست', placeholder: 'مثلاً کمپوست پلت‌شده' },
     ],
     namePlaceholder: 'مثلاً کود خشک مرغی',
     storageDefault: 'room',

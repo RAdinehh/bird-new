@@ -7,6 +7,7 @@ import {
   getDynamicPlaceholder,
 } from '../mod/whs/categorySpec';
 import { CATEGORY_LABEL, type ItemCategory } from '../mod/whs/store';
+import { FORM_LABEL } from '../shr/constants/herbal';
 import { createItemSchema } from '../shr/validation/rules/whs';
 
 /**
@@ -111,6 +112,8 @@ describe('WHS Master Architecture Guard (Full Phases Lock)', () => {
     expect(subSrc).toContain('help={HELP.whs.item.subUnits}');
     expect(subSrc).not.toContain('hint=');
     expect(icfSrc).toContain('help={HELP.whs.item.feedRation}');
+    expect(modalSrc).toContain('hideIdentityFields');
+    expect(CATEGORY_SPEC.herbal.subcategories.map((s) => s.id)).toEqual(Object.keys(FORM_LABEL));
   });
 
   it('[WHS-ARCH-5] locks IAS 2 WAC valuation, subCategory display, DOS+ROP pill, and ExpandableCard layout', () => {

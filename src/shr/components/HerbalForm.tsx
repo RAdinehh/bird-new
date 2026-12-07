@@ -12,7 +12,7 @@ import { ToggleChip } from './itemFormHelpers';
 import { AppIcon } from '../icons/AppIcons';
 import { UI_TOKENS } from '../ui/uiTokens';
 
-export default function HerbalForm({ item, updateItem }: { item: any; updateItem: (p: any) => void }) {
+export default function HerbalForm({ item, updateItem, hideIdentityFields = false }: { item: any; updateItem: (p: any) => void; hideIdentityFields?: boolean }) {
   const h: HerbalDetails = item.herbalDetails || {
     name: '', temperament: '', properties: [], form: '',
     doseValue: null, doseUnit: t('unit_gram'), useMethod: '', durationDays: null, times: [],
@@ -42,29 +42,40 @@ export default function HerbalForm({ item, updateItem }: { item: any; updateItem
         <AppIcon name="herbal" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" style={{ marginLeft: 4 }} />داروی سنتی (گیاهی)
       </div>
 
-      <Field label="نام دوا" required>
-        <Input value={h.name} onChange={e => setH({ name: e.target.value })} placeholder={t('label_name')} />
-      </Field>
+      {!hideIdentityFields && (
+        <Field label="نام دوا" required>
+          <Input value={h.name} onChange={e => setH({ name: e.target.value })} placeholder={t('label_name')} />
+        </Field>
+      )}
 
-      <Grid2>
+      {hideIdentityFields ? (
         <Field label="طبع">
           <Select value={h.temperament} onChange={e => setH({ temperament: e.target.value as MedicineTemperament })}>
             <option value="">— انتخاب کنید —</option>
             {Object.entries(TEMPERAMENT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </Select>
         </Field>
-        <Field label={<>نوع دوا <HelpIcon text={h.form ? FORM_DESC[h.form] : "ابتدا نوع دوا را انتخاب کنید"} /></>}>
-          <SmartSelect
-            value={h.form}
-            onChange={v => setH({ form: v as MedicineForm })}
-            options={Object.entries(FORM_LABEL).map(([k, v]) => ({ value: k, label: v }))}
-            placeholder={t('label_select_placeholder')}
-            modalTitle="انتخاب نوع دوا"
-          />
-        </Field>
-      </Grid2>
+      ) : (
+        <Grid2>
+          <Field label="طبع">
+            <Select value={h.temperament} onChange={e => setH({ temperament: e.target.value as MedicineTemperament })}>
+              <option value="">— انتخاب کنید —</option>
+              {Object.entries(TEMPERAMENT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </Select>
+          </Field>
+          <Field label={<>نوع دوا <HelpIcon text={h.form ? FORM_DESC[h.form] : "ابتدا نوع دوا را انتخاب کنید"} /></>}>
+            <SmartSelect
+              value={h.form}
+              onChange={v => setH({ form: v as MedicineForm })}
+              options={Object.entries(FORM_LABEL).map(([k, v]) => ({ value: k, label: v }))}
+              placeholder={t('label_select_placeholder')}
+              modalTitle="انتخاب نوع دوا"
+            />
+          </Field>
+        </Grid2>
+      )}
 
-      {h.form === 'other' && (
+      {(h.form === 'other' || (hideIdentityFields && item.subCategory === 'other')) && (
         <Field label="توضیح نوع دارو">
           <Input
             value={h.customForm || ''}

@@ -455,7 +455,7 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               <OptionIcon icon="herbal" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> اطلاعات گیاهی (طب سنتی)
             </span>
           </SectionTitle>
-          <HerbalForm item={form} updateItem={(patch: any) => setForm({ ...form, ...patch })} />
+          <HerbalForm item={form} hideIdentityFields updateItem={(patch: any) => setForm({ ...form, ...patch, herbalDetails: { ...(form.herbalDetails || {}), ...(patch.herbalDetails || {}), name: form.name, form: form.subCategory || (patch.herbalDetails?.form ?? '') } })} />
         </div>
       )}
 
