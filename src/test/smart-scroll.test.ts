@@ -74,3 +74,15 @@ describe('computeSmartScrollTop (Universal Smart Scroll Engine)', () => {
     expect(res).toBeNull();
   });
 });
+
+describe('scrollToFocusId (Modal / Form Scroll Guard)', () => {
+  it('scrollToFocusId defaults to highlight: false so EntityLink ring never leaks into forms', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const src = fs.readFileSync(
+      path.resolve(__dirname, '../shr/utils/scrollToFocusId.ts'),
+      'utf-8'
+    );
+    expect(src).toContain('options?.highlight ?? false');
+  });
+});

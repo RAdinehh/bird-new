@@ -160,21 +160,26 @@ export default function ItemCard(props: ItemCardProps) {
  {myMovements.length > 0 ? (<>
  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}><StockHealthPill item={it} movements={myMovements}/></div>
       <SectionTitle>آخرین گردش‌ها ({fmt.count(myMovements.length)})</SectionTitle>
- {myMovements.slice(-3).reverse().map((m) => {
-                const inv = m.sourceModule === 'tra' && m.sourceId ? useTra.getState().invoices.find(x => x.id === m.sourceId) : undefined;
-                const flkId = (m as any).flockId;
-                const flk = flkId ? useFlk.getState().flocks.find(x => x.id === flkId) : undefined;
-                const mvParty = !inv && m.partyId ? contacts.find(x => x.id === m.partyId) : undefined;
-                return (<div key={m.id} style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
- <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
- <span>{getMovementMeta(m.type).label} {formatQty(m.quantity, it.unit)}</span>
- {inv ? <EntityLink type="invoice" id={inv.id} label={formatInvoiceNumber(inv.number)} /> : null}
- {flk ? <EntityLink type="flock" id={flk.id} label={flk.name} /> : null}
-                        {mvParty ? <EntityLink type="party" id={mvParty.id} label={mvParty.name} /> : null}
- </span>
- <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>{fmt.date(m.date)}</span>
- </div>);
-            })}
+ <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' }}>
+        {myMovements.slice(-3).reverse().map((m) => {
+          const inv = m.sourceModule === 'tra' && m.sourceId ? useTra.getState().invoices.find(x => x.id === m.sourceId) : undefined;
+          const flkId = (m as any).flockId;
+          const flk = flkId ? useFlk.getState().flocks.find(x => x.id === flkId) : undefined;
+          const mvParty = !inv && m.partyId ? contacts.find(x => x.id === m.partyId) : undefined;
+          return (
+            <div key={m.id}>
+              <RowGrid>
+                <Row l={t('label_type')} v={getMovementMeta(m.type).label} />
+                <Row l={t('label_amount')} v={formatQty(m.quantity, it.unit)} />
+                <Row l={t('label_date')} v={fmt.date(m.date)} />
+                {inv ? <Row l={t('invoice')} v={<EntityLink type="invoice" id={inv.id} label={formatInvoiceNumber(inv.number)} />} /> : null}
+                {flk ? <Row l={t('flock')} v={<EntityLink type="flock" id={flk.id} label={flk.name} />} /> : null}
+                {mvParty ? <Row l="طرف حساب" v={<EntityLink type="party" id={mvParty.id} label={mvParty.name} />} /> : null}
+              </RowGrid>
+            </div>
+          );
+        })}
+      </div>
  </>) : null}
 
  {it.notes ? (<>

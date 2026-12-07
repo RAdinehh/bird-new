@@ -1,26 +1,21 @@
-import {
-  HIGHLIGHT_CLASS,
-  HIGHLIGHT_DURATION_MS,
-  pickActiveFocusElement,
-  scrollElementIntoSmartView,
-} from './smartScroll';
+import { focusElementById } from './smartScroll';
 
-export function scrollToFocusId(focusId: string, delay = 150): void {
+/**
+ * اسکرول هوشمند به المان دارای data-focus-id در فرم‌ها و مودال‌ها.
+ * نکته: به‌صورت پیش‌فرض بدون کادر آبی EntityLink (highlight: false) اجرا می‌شود
+ * تا کادر فوکوس فقط مخصوص ناوبری با EntityLink (?focus=) باقی بماند.
+ */
+export function scrollToFocusId(
+  focusId: string,
+  delay = 150,
+  options?: { highlight?: boolean }
+): void {
   if (!focusId) return;
-
-  setTimeout(() => {
-    const el =
-      pickActiveFocusElement(focusId) ||
-      (document.querySelector(`[data-focus-id="${focusId}"]`) as HTMLElement | null);
-    if (!el) return;
-
-    scrollElementIntoSmartView(el);
-
-    el.classList.remove(HIGHLIGHT_CLASS);
-    void el.offsetWidth;
-    el.classList.add(HIGHLIGHT_CLASS);
-    setTimeout(() => {
-      el.classList.remove(HIGHLIGHT_CLASS);
-    }, HIGHLIGHT_DURATION_MS);
+  const highlight = options?.highlight ?? false;
+  window.setTimeout(() => {
+    focusElementById(focusId, {
+      align: 'center',
+      highlight,
+    });
   }, delay);
 }

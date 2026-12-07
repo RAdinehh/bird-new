@@ -656,7 +656,7 @@ html {
 
 .pm-entity-focused {
   border-color: var(--info, #0284c7) !important;
-  animation: pm-focus-crisp 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: pm-focus-crisp 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
