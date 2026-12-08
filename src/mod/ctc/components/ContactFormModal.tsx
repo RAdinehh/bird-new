@@ -1,408 +1,193 @@
 import { t } from '../../../shr/domain/dictionary';
-import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
-/**
- * ContactFormModal — فرم افزودن/ویرایش مخاطب
- */
-import { useFormat } from '../../../shr/units/useFormat';
-
 import { Btn, BtnRow, DigitField, Field, Grid2, Input, Modal, PhoneField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { OptionIcon } from '../../../shr/components/OptionIcon';
-import { ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, BANKS_BY_GROUP, BANKS, isBankCode, findBankByShabaCode, findBankByCardBin, type Role, type Gender, type BankAccount , useCtc} from '../store';
-import { toEn , toFa} from '../../../shr/utils/fa';
-import { cardValidation, shabaValidation, accountValidation } from '../validators';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
-
-const CUSTOMER_TYPE_ICON: Record<string, string> = {
-  wholesale: 'bag',
-  retail: 'tag',
-  restaurant: 'shop_restaurant',
-  shop: 'shop_store',
-  other: 'other',
-};
-
-const GENDER_OPTIONS: { value: Gender; label: string }[] = [
-  { value: 'unspecified', label: 'بی‌طرف' },
-  { value: 'male', label: 'مرد' },
-  { value: 'female', label: 'زن' },
-];
-
-interface F {
-  id?: string; name: string; phone: string; phone2: string; email: string;
-  address: string; city: string; nationalId: string; roles: Role[]; notes: string;
-  customerType: string; customerTypes: string[]; trustScore: string; defaultDiscount: string;
-  supplierTypes: string[]; position: string; startDate: string; salaryType: string; salaryAmount: string; insurance: boolean;
-
-  creditLimit?: number | null;
-  gender?: Gender;
-  bankAccount?: BankAccount;
-}
+import { ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, useCtc, type Role, type Gender } from '../store';
+import { toEn } from '../../../shr/utils/fa';
+import BankAccountSection from './BankAccountSection';
 
 interface Props {
   open: boolean;
   setOpen: (v: boolean) => void;
-  form: F;
-  setForm: React.Dispatch<React.SetStateAction<F>>;
+  form: any;
+  setForm: React.Dispatch<React.SetStateAction<any>>;
   err: string;
   onSave: () => void;
 }
 
 export default function ContactFormModal({ open, setOpen, form, setForm, err, onSave }: Props) {
-  const fmt = useFormat();
   const { contacts } = useCtc();
-  const toggleRole = (r: Role) => setForm(f => ({ ...f, roles: f.roles.includes(r) ? f.roles.filter(x => x !== r) : [...f.roles, r] }));
+  const hasCustomer = form.roles?.includes('customer');
+  const hasSupplier = form.roles?.includes('supplier');
+  const hasWorker = form.roles?.includes('worker');
+
+  // Placeholderهای استاندارد (بدون کلمه مثلاً)
+  const getDynamicPlaceholder = (field: string) => {
+    if (field === 'salary') {
+      return form.salaryType === 'daily' ? '۲۵۰,۰۰۰ (روزانه)' : '۸,۰۰۰,۰۰۰ (ماهانه)';
+    }
+    if (field === 'address') {
+      if (hasSupplier) return 'تهران، جاده مخصوص...';
+      if (hasCustomer) return 'کرج، عظیمیه، پلاک ۱۲';
+      return 'آدرس دقیق';
+    }
+    if (field === 'nationalId') return '۱۰ رقم بدون خط تیره';
+    if (field === 'startDate') return '۱۴۰۴/۰۱/۰۱';
+    return '';
+  };
+
+  // 🆕 فوتر ثابت (Sticky Footer) شامل دکمه‌ها و ارور باکس
+  const modalFooter = (
+    <div className="flex flex-col gap-3 w-full">
+      {err && <ErrorBox>{err}</ErrorBox>}
+      <BtnRow>
+        <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
+        <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
+      </BtnRow>
+    </div>
+  );
 
   return (
-      <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش مخاطب' : 'افزودن مخاطب'}
-          footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
-          {(() => {
-            const hasCustomer = (form.roles || []).includes('customer');
-            const hasSupplier = (form.roles || []).includes('supplier');
-            const bothSelected = hasCustomer && hasSupplier;
+    <Modal 
+      open={open} 
+      onClose={() => setOpen(false)} 
+      title={form.id ? 'ویرایش مخاطب' : 'افزودن مخاطب'}
+      size="lg"
+      footer={modalFooter}
+    >
+      <div className="flex flex-col gap-4 p-4">
+        
+        {/* ۱. نقش‌ها */}
+        <Field label="نقش‌ها" required>
+          <SmartSelect
+            multiple
+            options={(['customer', 'supplier', 'worker'] as Role[]).map(r => ({ value: r, label: ROLE_LABEL[r] }))}
+            values={form.roles || []}
+            onMultiChange={next => setForm((f: any) => ({ ...f, roles: next }))}
+          />
+        </Field>
 
-            const rolesField = (
-              <Field label="نقش‌ها" required hint="یک شخص می‌تواند چند نقش داشته باشد">
-                <SmartSelect
-                  multiple
-                  confirmFooter={false}
-                  modalTitle="انتخاب نقش‌ها"
-                  options={(['customer', 'supplier', 'worker'] as Role[]).map(r => ({
-                    value: r,
-                    label: ROLE_LABEL[r],
-                    icon: resolveCategoryIconKey('contact', r === 'supplier' ? 'vendor' : r),
-                  }))}
-                  values={form.roles || []}
-                  onMultiChange={next => setForm(f => ({ ...f, roles: next as Role[] }))}
-                />
-              </Field>
-            );
-
-            const customerField = hasCustomer ? (
-              <Field label="نوع مشتری" hint="می‌تواند چند مورد باشد">
-                <SmartSelect
-                  multiple
-                  modalTitle="انتخاب نوع مشتری"
-                  options={CUSTOMER_TYPES.map(([value, label]) => ({ value, label, icon: CUSTOMER_TYPE_ICON[value] || 'contact_user' }))}
-                  values={form.customerTypes || []}
-                  onMultiChange={next => setForm(f => ({ ...f, customerTypes: next }))}
-                />
-              </Field>
-            ) : null;
-
-            const supplierField = hasSupplier ? (
-              <Field label="نوع تأمین‌کننده" hint="می‌تواند چند مورد باشد">
-                <SmartSelect
-                  multiple
-                  modalTitle="انتخاب نوع تأمین‌کننده"
-                  options={SUPPLIER_TYPES.map(([value, label]) => ({
-                    value,
-                    label,
-                    icon: value === 'egg' ? 'fertile_egg' : value === 'chick' ? 'chick' : value === 'adult' ? 'chicken' : value === 'feed' ? 'feed' : value === 'medicine' ? 'meds' : 'equipment',
-                  }))}
-                  values={form.supplierTypes || []}
-                  onMultiChange={next => setForm(f => ({ ...f, supplierTypes: next }))}
-                />
-              </Field>
-            ) : null;
-
-            if (bothSelected) {
-              return (
-                <>
-                  {rolesField}
-                  {customerField}
-                  {supplierField}
-                </>
-              );
-            }
-
-            if (hasCustomer || hasSupplier) {
-              return (
-                <Grid2>
-                  {rolesField}
-                  {hasCustomer ? customerField : supplierField}
-                </Grid2>
-              );
-            }
-
-            return rolesField;
-          })()}
-          {form.roles.includes('worker') && (
-            <>
-              <div style={{ paddingTop: 6, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <OptionIcon icon={resolveCategoryIconKey('contact', 'worker')} size={UI_TOKENS.icon.fieldControl} moduleId="ctc" />
-                <span>مشخصات کارگر</span>
-              </div>
-              <Grid2>
-                <Field label="سمت / عنوان شغلی">
-                  <Input placeholder="سمت" value={form.position || ''} onChange={e => setForm({ ...form, position: e.target.value })} />
-                </Field>
-                <Field label="تاریخ شروع همکاری">
-                  <Input placeholder="مثلاً ۱۴۰۴/۰۱/۰۱" value={form.startDate || ''} onChange={e => setForm({ ...form, startDate: e.target.value })} />
-                </Field>
-              </Grid2>
-              <Grid2>
-                <Field label="نوع حقوق">
-                  <SmartSelect
-                    value={form.salaryType || 'monthly'}
-                    onChange={v => setForm({ ...form, salaryType: v })}
-                    options={SALARY_TYPES.map(([value, label]) => ({ value, label }))}
-                  />
-                </Field>
-                <Field label="مبلغ حقوق / دستمزد">
-                  <Input
-                    mode="number"
-                    placeholder="۰"
-                    value={form.salaryAmount || ''}
-                    onChange={e => {
-                      const cleaned = toEn(String(e.target.value)).replace(/[^0-9.]/g, '');
-                      setForm({ ...form, salaryAmount: cleaned });
-                    }}
-                    unit={t('unit_toman')}
-                  />
-                </Field>
-              </Grid2>
-              <Field label="بیمه">
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 'var(--fs-sm)', color: 'var(--text)' }}>
-                  <input
-                    type="checkbox"
-                    checked={Boolean(form.insurance)}
-                    onChange={e => setForm({ ...form, insurance: e.target.checked })}
-                  />
-                  <span>تحت پوشش بیمه است</span>
-                </label>
-              </Field>
-            </>
-          )}
-          <Grid2>
-            <Field label={t('label_name')} required><Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></Field>
-            <Field label="تلفن"><PhoneField placeholder="۰۹..." value={form.phone} onChange={e => setForm({...form, phone: e.target.value.replace(/[^0-9+۰-۹]/g, '')})} /></Field>
-            {(form.roles || []).includes('customer') && (
-              <Field label="سقف اعتبار" hint="خالی = بدون سقف">
-                <Input
-                  mode="number"
-                  placeholder="۰"
-                  value={form.creditLimit != null && form.creditLimit > 0 ? String(form.creditLimit) : ''}
-                  onChange={e => {
-                    // 🆕 حذف همه کاراکترهای غیرعددی (شامل ٬ U+066C که formatNumWhileTyping اضافه می‌کند)
-                    const cleaned = String(e.target.value).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[^\d]/g, '');
-                    const v = parseInt(cleaned, 10) || 0;
-                    setForm({ ...form, creditLimit: v > 0 ? v : null });
-                  }}
-                  unit={t('unit_toman')}
-                />
-              
-                {form.id && (() => {
-                  const _c = contacts.find(c => c.id === form.id);
-                  const _debt = Math.max(0, -(_c?.creditBalance || 0));
-                  const _credit = Math.max(0, (_c?.creditBalance || 0));
-                  const _limit = form.creditLimit || 0;
-                  if (_debt === 0 && _credit === 0 && _limit === 0) return null;
-                  return (
-                    <div style={{ marginTop: 6, fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                      {_debt > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="ctc" /> بدهی فعلی: <b style={{ color: 'var(--danger)' }}>{fmt.money(_debt)}</b></span>
-                      )}
-                      {_credit > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.inlineHint} moduleId="ctc" /> پیش‌پرداخت: <b style={{ color: 'var(--accent)' }}>{fmt.money(_credit)}</b></span>
-                      )}
-                      {_limit > 0 && (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="ctc" /> فضای باقی‌مانده: <b style={{ color: 'var(--accent)' }}>{fmt.money(Math.max(0, _limit - _debt))}</b></span>
-                      )}
-                    </div>
-                  );
-                })()}</Field>
-            )}
-          </Grid2>
-          <Grid2>
-            <Field label="کد ملی">
-              <DigitField
-                maxLength={10}
-                placeholder="کد ملی"
-                value={(form.nationalId || '').replace(/[^0-9۰-۹]/g, '').slice(0, 10)}
-                onChange={(e) => setForm({ ...form, nationalId: e.target.value.replace(/[^0-9۰-۹]/g, '').slice(0, 10) })}
-              />
-            </Field>
-            <Field label="آدرس"><Input placeholder="آدرس" value={form.address} onChange={e => setForm({...form, address: e.target.value})} /></Field>
-          </Grid2>
-
-          <Field label={t('label_gender')} hint="برای پیام‌های محترمانه (یادآوری، صورت‌حساب)">
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {GENDER_OPTIONS.map(opt => {
-                const active = (form.gender || 'unspecified') === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => setForm({ ...form, gender: opt.value })}
-                    style={{
-                      padding: '6px 12px', fontSize: 'var(--fs-sm)',
-                      background: active ? 'var(--accent-soft)' : 'var(--btn-bg)',
-                      border: `1px solid ${active ? 'var(--accent-border)' : 'var(--border)'}`,
-                      borderRadius: 'var(--r-sm)',
-                      color: active ? 'var(--accent)' : 'var(--muted)',
-                      fontWeight: active ? 600 : 500,
-                      cursor: 'pointer', fontFamily: 'inherit',
-                    }}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
+        {/* ۲. مشخصات پایه */}
+        <Grid2>
+          <Field label={t('label_name')} required>
+            <Input placeholder="نام شخص یا شرکت" value={form.name || ''} onChange={e => setForm({...form, name: e.target.value})} />
+          </Field>
+          
+          <Field label="تلفن همراه" required={hasCustomer || hasSupplier}>
+            <PhoneField placeholder="۰۹۱۲۳۴۵۶۷۸۹" value={form.phone || ''} onChange={e => setForm({...form, phone: e.target.value})} />
+          </Field>
+          
+          <Field label="تلفن دوم (اختیاری)">
+            <PhoneField placeholder="۰۲۱۱۲۳۴۵۶۷۸" value={form.phone2 || ''} onChange={e => setForm({...form, phone2: e.target.value})} />
           </Field>
 
-          <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={form.bankAccount?.bank ? `bank_${form.bankAccount.bank}` : 'cash'} size={UI_TOKENS.icon.fieldControl} moduleId="ctc" />اطلاعات بانکی (اختیاری)</span></div>
-
-          <Grid2>
-            <Field label={t('bank')} hint={(() => {
-              const card = form.bankAccount?.cardNumber || '';
-              if (card.length < 4) return undefined;
-              const det = findBankByCardBin(card);
-              const current = form.bankAccount?.bank;
-
-              if (det.bank) {
-                const bank = BANKS.find(b => b.key === det.bank);
-                if (current && current !== det.bank) {
-                  const selected = BANKS.find(b => b.key === current);
-                  return `انتخاب شما: ${selected?.label || current}`;
-                }
-                return`تشخیص از کارت: ${bank?.label || det.bank}`;
-              }
-              if (det.possibleBanks && det.possibleBanks.length > 0) {
-                const names = det.possibleBanks.map(b => BANKS.find(x => x.key === b)?.shortLabel || b).join(' / ');
-                return `ممکن: ${names}`;
-              }
-              return undefined;
-            })()}>
-              <SmartSelect
-                value={form.bankAccount?.bank || ''}
-                onChange={v => {
-                  if (v === '') {
-                    setForm(f => ({ ...f, bankAccount: { ...f.bankAccount, bank: undefined } }));
-                  } else if (isBankCode(v)) {
-                    setForm(f => ({ ...f, bankAccount: { ...f.bankAccount, bank: v } }));
-                  }
-                }}
-                options={[
-                  ...BANKS_BY_GROUP.gov.map(b => ({
-                    value: b.key,
-                    label: b.label,
-                    subtitle: `کد شبا: ${b.code}`,
-                    group: 'gov',
-                    icon: b.icon,
-                  })),
-                  ...BANKS_BY_GROUP.private.map(b => ({
-                    value: b.key,
-                    label: b.label,
-                    subtitle: `کد شبا: ${b.code}`,
-                    group: 'private',
-                    icon: b.icon,
-                  })),
-                  ...BANKS_BY_GROUP.other.map(b => ({
-                    value: b.key,
-                    label: b.label,
-                    group: 'other',
-                    icon: b.icon,
-                  })),
-                ]}
-                groupLabels={{ gov: 'دولتی', private: 'خصوصی', other: t('label_other') }}
-                groupIcons={{ gov: 'hall', private: 'cash', other: 'other' }}
-                placeholder={t('label_select_placeholder')}
-                modalTitle="انتخاب بانک"
-              />
-            </Field>
-            <Field label="نام صاحب حساب" hint="اگر با نام مخاطب فرق دارد">
-              <Input
-                placeholder="..."
-                value={form.bankAccount?.accountHolder || ''}
-                onChange={e => setForm(f => ({ ...f, bankAccount: { ...f.bankAccount, accountHolder: e.target.value } }))}
-              />
-            </Field>
-          </Grid2>
-
-          <Grid2>
-            <Field label="شماره حساب" hint={(() => {
-              const v = accountValidation(form.bankAccount?.accountNumber || '');
-              if (v.state === 'invalid') return v.message;
-              if (v.state === 'partial') return v.message;
-              return undefined;
-            })()}>
-              <Input
-                dir="ltr"
-                inputMode="tel"
-                maxLength={20}
-                placeholder={t('label_number')}
-                value={form.bankAccount?.accountNumber || ''}
-                onChange={e => {
-                  const v = toEn(e.target.value).replace(/\D/g, '').slice(0, 20);
-                  setForm(f => ({ ...f, bankAccount: { ...f.bankAccount, accountNumber: v } }));
-                }}
-              />
-            </Field>
-            <Field label="شماره کارت" hint={(() => {
-              const card = form.bankAccount?.cardNumber || '';
-              const v = cardValidation(card);
-              if (v.state === 'invalid') return v.message;
-              if (v.state === 'partial') return v.message;
-              if (v.state ==='valid') return'شماره کارت معتبر است';
-              return '۱۶ رقم';
-            })()}>
-              <Input
-                dir="ltr"
-                inputMode="tel"
-                maxLength={16}
-                placeholder={t('label_number')}
-                value={form.bankAccount?.cardNumber || ''}
-                onChange={e => {
-                  const v = toEn(e.target.value).replace(/\D/g, '').slice(0, 16);
-                  const det = findBankByCardBin(v);
-                  setForm(f => ({
-                    ...f,
-                    bankAccount: {
-                      ...f.bankAccount,
-                      cardNumber: v,
-                      bank: det.bank || f.bankAccount?.bank,
-                    },
-                  }));
-                }}
-              />
-            </Field>
-          </Grid2>
-
-          <Field
-            label="شماره شبا"
-            hint={(() => {
-              const v = shabaValidation(form.bankAccount?.shaba || '');
-              if (v.state === 'invalid') return v.message;
-              if (v.state === 'partial') return v.message;
-              if (v.state ==='valid') return'شماره شبا معتبر است (MOD-97)';
-              return 'IR + ۲۴ رقم — با ورود، بانک خودکار تشخیص داده می‌شود';
-            })()}
-          >
-            <Input
-              dir="ltr"
-              maxLength={26}
-              placeholder="شبا"
-              value={form.bankAccount?.shaba || ''}
-              onChange={e => {
-                const raw = toEn(e.target.value).toUpperCase();
-                const v = raw.replace(/[^IR0-9]/g, '').slice(0, 26);
-                const digits = v.replace(/\D/g, '');
-                let detectedBank = form.bankAccount?.bank;
-                if (digits.length >= 5) {
-                  const bankCode = digits.slice(2, 5);
-                  const found = findBankByShabaCode(bankCode);
-                  if (found) detectedBank = found.key;
-                }
-                setForm(f => ({ ...f, bankAccount: { ...f.bankAccount, shaba: v, bank: detectedBank } }));
-              }}
+          <Field label="ایمیل (اختیاری)">
+            <Input dir="ltr" type="email" placeholder="example@site.com" value={form.email || ''} onChange={e => setForm({...form, email: e.target.value})} />
+          </Field>
+          
+          <Field label="کد ملی / شناسه ملی">
+            <DigitField 
+              maxLength={10} 
+              placeholder={getDynamicPlaceholder('nationalId')} 
+              value={form.nationalId || ''} 
+              onChange={(e) => setForm({ ...form, nationalId: e.target.value })} 
             />
           </Field>
 
-          <Field label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'note')} size={UI_TOKENS.icon.inlineHint} moduleId="ctc" />{t('label_notes')}</span> as any}>
-            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+          <Field label="شهر">
+            <Input placeholder="تهران" value={form.city || ''} onChange={e => setForm({...form, city: e.target.value})} />
           </Field>
-          <ErrorBox>{err}</ErrorBox>
-        </Modal>
+          
+          {/* جنسیت تمام‌عرض (col-span-2) */}
+          <div className="col-span-2">
+            <Field label={t('label_gender')}>
+               <div className="flex gap-2">
+                  {[
+                    { v: 'unspecified', label: 'بی‌طرف' },
+                    { v: 'male', label: 'مرد' },
+                    { v: 'female', label: 'زن' }
+                  ].map(opt => (
+                      <button 
+                        key={opt.v} 
+                        type="button" 
+                        onClick={() => setForm({...form, gender: opt.v as Gender})} 
+                        className={`flex-1 px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
+                          (form.gender || 'unspecified') === opt.v 
+                            ? 'bg-green-50 border-green-500 text-green-700' 
+                            : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'
+                        }`}
+                      >
+                          {opt.label}
+                      </button>
+                  ))}
+               </div>
+            </Field>
+          </div>
+        </Grid2>
+
+        {/* ۳. بخش مشتری/فروشنده */}
+        {(hasCustomer || hasSupplier) && (
+          <div className="border-t border-dashed pt-4 mt-2">
+            <div className="text-sm font-bold mb-3 text-gray-700">اطلاعات تجاری</div>
+            <Grid2>
+              {hasCustomer && (
+                <Field label="نوع مشتری">
+                  <SmartSelect multiple options={CUSTOMER_TYPES.map(([v, l]) => ({ value: v, label: l, icon: v === 'restaurant' ? 'shop_restaurant' : 'contact_user' }))} values={form.customerTypes || []} onMultiChange={next => setForm((f: any) => ({ ...f, customerTypes: next }))} />
+                </Field>
+              )}
+              {hasSupplier && (
+                <Field label="نوع تأمین‌کننده">
+                  <SmartSelect multiple options={SUPPLIER_TYPES.map(([v, l]) => ({ value: v, label: l }))} values={form.supplierTypes || []} onMultiChange={next => setForm((f: any) => ({ ...f, supplierTypes: next }))} />
+                </Field>
+              )}
+              {hasCustomer && (
+                <Field label="سقف اعتبار" hint="خالی = بدون سقف">
+                  <Input mode="number" placeholder="۰" value={form.creditLimit || ''} onChange={e => setForm({...form, creditLimit: parseInt(e.target.value) || null})} unit={t('unit_toman')} />
+                </Field>
+              )}
+              
+              <div className={(hasCustomer && hasSupplier) ? 'col-span-2' : ''}>
+                <Field label="آدرس">
+                  <Textarea placeholder={getDynamicPlaceholder('address')} value={form.address || ''} onChange={e => setForm({...form, address: e.target.value})} />
+                </Field>
+              </div>
+            </Grid2>
+          </div>
+        )}
+
+        {/* ۴. بخش کارگر */}
+        {hasWorker && (
+          <div className="border-t border-dashed pt-4 mt-2">
+            <div className="text-sm font-bold mb-3 text-gray-700">مشخصات کارگر</div>
+            <Grid2>
+              <Field label="سمت / عنوان شغلی">
+                <Input placeholder="کارگر خط تولید" value={form.position || ''} onChange={e => setForm({ ...form, position: e.target.value })} />
+              </Field>
+              <Field label="تاریخ شروع همکاری">
+                <Input placeholder={getDynamicPlaceholder('startDate')} value={form.startDate || ''} onChange={e => setForm({ ...form, startDate: e.target.value })} />
+              </Field>
+              <Field label="نوع حقوق">
+                <SmartSelect value={form.salaryType || 'monthly'} onChange={v => setForm({ ...form, salaryType: v })} options={SALARY_TYPES.map(([value, label]) => ({ value, label }))} />
+              </Field>
+              <Field label="مبلغ حقوق / دستمزد">
+                <Input mode="number" placeholder={getDynamicPlaceholder('salary')} value={form.salaryAmount || ''} onChange={e => setForm({ ...form, salaryAmount: toEn(e.target.value) })} unit={t('unit_toman')} />
+              </Field>
+            </Grid2>
+            <div className="flex items-center gap-2 mt-4">
+              <input type="checkbox" id="insurance" checked={form.insurance || false} onChange={e => setForm({...form, insurance: e.target.checked})} className="w-5 h-5 text-green-600 rounded border-gray-300 focus:ring-green-500" />
+              <label htmlFor="insurance" className="text-sm font-semibold text-gray-700 cursor-pointer">تحت پوشش بیمه است</label>
+            </div>
+          </div>
+        )}
+
+        {/* ۵. اطلاعات بانکی (تک‌ستونه) */}
+        <BankAccountSection form={form} setForm={setForm} />
+
+        {/* ۶. یادداشت */}
+        <Field label={t('label_notes')}>
+          <Textarea placeholder="یادداشت‌های خاص..." value={form.notes || ''} onChange={e => setForm({...form, notes: e.target.value})} />
+        </Field>
+
+      </div>
+    </Modal>
   );
 }

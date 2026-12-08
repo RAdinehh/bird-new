@@ -228,7 +228,7 @@ export interface Person {
   notes: string;
 
   // مشتری
-  customerType: string;        // [قدیمی] wholesale | retail | ...
+
   customerTypes: string[];     // [جدید] چندتایی: wholesale, retail, ...
   trustScore: number | null; // 1-10
   /** 🆕 سقف اعتبار مشتری (تومان) — 0 یا null = بدون سقف */

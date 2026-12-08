@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useState, useRef, useMemo, useEffect } from 'react';
 import { useFab } from '../../../shr/hooks/useFab';
 import { useCtc, type Person, type Role, ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, avatarLetter } from '../store';
-import { Btn, Empty, PageContainer, Tag, RowGrid } from '../../../shr/components/ui';
+import { Btn, Empty, PageContainer, Tag, RowGrid, CardActions } from '../../../shr/components/ui';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useMultiSelect } from '../../../shr/multiSelect/useMultiSelect';
@@ -21,6 +21,7 @@ import { toastMsg } from '../../../cor/store/toast';
 import { copyText, shareText } from '../../../shr/utils/clipboard';
 import { formatContactSection, formatAddressSection, formatBankSection, formatFullContact } from '../format';
 import { showConfirmAsync } from '../../../cor/store/dialog';
+import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
 import { logAction } from '../../../cor/logger/auditLog';
 import { Row } from '../helpers';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
@@ -90,6 +91,8 @@ function ShareBtn({ title, text }: { title: string; text: string }) {
     </button>
   );
 }
+
+const ALL_ROLES_LABEL = 'همه نقش‌ها';
 
 export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
   const fmt = useFormat();
@@ -202,34 +205,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
         <UndoBar label="مخاطب حذف شد" onUndo={undoDelete} onDismiss={() => setUndoData(null)} />
       )}
 
-{tab === 'all' && (
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {(['all', 'customer', 'supplier', 'worker'] as const).map((rk) => {
-              const activeChip = quickRole === rk;
-              const chipLabel = rk === 'all' ? 'همه نقش‌ها' : ROLE_LABEL[rk];
-              return (
-                <button
-                  key={rk}
-                  type="button"
-                  onClick={() => setQuickRole(rk)}
-                  style={{
-                    padding: '5px 11px',
-                    fontSize: 'var(--fs-xs)',
-                    background: activeChip ? 'var(--accent-soft)' : 'var(--btn-bg)',
-                    border: `1px solid ${activeChip ? 'var(--accent-border)' : 'var(--border)'}`,
-                    borderRadius: 'var(--r-sm)',
-                    color: activeChip ? 'var(--accent)' : 'var(--muted)',
-                    fontWeight: activeChip ? 700 : 500,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  {chipLabel}
-                </button>
-              );
-            })}
-          </div>
-        )}
+
               <FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}
@@ -315,13 +291,10 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
               >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'info')} size={UI_TOKENS.icon.inlineHint} moduleId="ctc" />اطلاعات تماس</div>
- <div style={{ display: 'flex', gap: 4 }}>
- <CopyBtn text={formatContactSection(p)} />
- <ShareBtn title={`تماس ${p.name}`} text={formatContactSection(p)} />
- </div>
+ 
  </div>
  <RowGrid>
- <Row l="تلفن اصلی"v={p.phone || '—'} />
+ <Row l="تلفن اصلی" v={<bdi dir="ltr" style={{ unicodeBidi: 'isolate', fontFamily: 'monospace', textAlign: 'left' }}>{p.phone || '—'}</bdi>} />
  {p.phone2 && <Row l="تلفن دوم"v={p.phone2} />}
  {p.email && <Row l="ایمیل"v={p.email} />}
  {p.nationalId && <Row l="کد ملی"v={p.nationalId} />}
@@ -331,10 +304,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={resolveCategoryIconKey('contact', 'address')} size={UI_TOKENS.icon.inlineHint} moduleId="ctc" />آدرس</div>
- <div style={{ display: 'flex', gap: 4 }}>
- <CopyBtn text={formatAddressSection(p)} />
- <ShareBtn title={`آدرس ${p.name}`} text={formatAddressSection(p)} />
- </div>
+ 
  </div>
  <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)',
  background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', lineHeight: 1.7 }}>
@@ -348,10 +318,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  <>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon={p.bankAccount?.bank ? `bank_${p.bankAccount.bank}` : 'cash'} size={UI_TOKENS.icon.fieldControl} moduleId="ctc" />اطلاعات بانکی</div>
- <div style={{ display: 'flex', gap: 4 }}>
- <CopyBtn text={formatBankSection(p)} />
- <ShareBtn title={`بانک ${p.name}`} text={formatBankSection(p)} />
- </div>
+ 
  </div>
  <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', lineHeight: 1.7, whiteSpace: 'pre-wrap'}}>
  {formatBankSection(p)}
@@ -390,7 +357,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  {p.roles.includes('customer') && (() => {
  const typesList = Array.isArray(p.customerTypes) && p.customerTypes.length > 0
  ? p.customerTypes
- : (p.customerType ? [p.customerType] : []);
+ : (p.customerTypes?.[0] ? [p.customerTypes?.[0]] : []);
  const typesLabel = typesList.length > 0 ? (
  <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-end' }}>
  {typesList.map(code => (
@@ -472,19 +439,19 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
  اشتراک
  </Btn>
  </div>
- <div style={{ display: 'flex', gap: 'var(--sp-2)'}}>
- <Btn size="sm"onClick={() =>onEdit(p)} style={{ flex: 1 }}>{t('action_edit')}</Btn>
- <Btn size="sm"onClick={async () =>{
- const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مخاطب حذف شود؟', { danger: true });
- if (!ok) return;
- const removed = remove(p.id);
-  if (!removed) return;
-  setUndoData({ item: p });
-  scheduleUndoClear(6000, (cur) => Boolean(cur && !Array.isArray(cur.item) && cur.item.id === p.id));
-  logAction('delete', 'ctc', 'حذف از مخاطبین');
-  toastMsg.deleted('مخاطب');
- }} style={{ flex: 1 }}>{t('action_delete')}</Btn>
- </div>
+ <CardActions actions={[
+  { ...ACTION_PRESETS.EDIT, onClick: () => onEdit(p) },
+  { ...ACTION_PRESETS.DELETE, onClick: async () => {
+    const ok = await showConfirmAsync(t('action_confirm_delete'), 'این مخاطب حذف شود؟', { danger: true });
+    if (!ok) return;
+    const removed = remove(p.id);
+    if (!removed) return;
+    setUndoData({ item: p });
+    scheduleUndoClear(6000, (cur) => Boolean(cur && !Array.isArray(cur.item) && cur.item.id === p.id));
+    logAction('delete', 'ctc', 'حذف از مخاطبین');
+    toastMsg.deleted('مخاطب');
+  } }
+]} />
  </ExpandableCard>
             );
           })}

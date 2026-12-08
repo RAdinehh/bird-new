@@ -19,7 +19,6 @@ import { cardValidation, shabaValidation, accountValidation } from './validators
 interface F {
   id?: string; name: string; phone: string; phone2: string; email: string;
   address: string; city: string; nationalId: string; roles: Role[]; notes: string;
-  customerType: string;
   customerTypes: string[]; trustScore: string; defaultDiscount: string;
   supplierTypes: string[]; position: string; startDate: string; salaryType: string; salaryAmount: string; insurance: boolean;
   creditLimit?: number | null;
@@ -28,8 +27,7 @@ interface F {
 }
 
 const empty: F = {
-  name: '', phone: '', phone2: '', email: '', address: '', city: '', nationalId: '', roles: ['customer'], notes: '',
-  customerType: 'wholesale', customerTypes: [], trustScore: '', defaultDiscount: '', supplierTypes: [],
+  name: '', phone: '', phone2: '', email: '', address: '', city: '', nationalId: '', roles: ['customer'], notes: '', customerTypes: [], trustScore: '', defaultDiscount: '', supplierTypes: [],
   position: '', startDate: '', salaryType: 'monthly', salaryAmount: '', insurance: false,
   creditLimit: null,
   gender: 'unspecified',
@@ -55,8 +53,7 @@ export default function ContactsPage() {
       creditLimit: p.creditLimit ?? null,
       id: p.id, name: p.name, phone: p.phone, phone2: p.phone2, email: p.email,
       address: p.address, city: p.city, nationalId: p.nationalId, roles: p.roles, notes: p.notes,
-      customerType: p.customerType || 'wholesale',
-      customerTypes: p.customerTypes || (p.customerType ? [p.customerType] : []),
+      customerTypes: p.customerTypes || (p.customerTypes?.[0] ? [p.customerTypes?.[0]] : []),
       trustScore: p.trustScore ? getGlobalFormat().code(p.trustScore) : '',
       defaultDiscount: p.defaultDiscount ? getGlobalFormat().code(p.defaultDiscount) : '',
       supplierTypes: p.supplierTypes || [],
@@ -125,7 +122,7 @@ export default function ContactsPage() {
     const data: Omit<Person, 'id' | 'createdAt' | 'updatedAt'> = {
       name: form.name.trim(), phone: form.phone.trim(), phone2: form.phone2.trim(), email: form.email.trim(),
       address: form.address.trim(), city: form.city.trim(), nationalId: form.nationalId.trim(),
-      roles: form.roles, notes: form.notes.trim(), customerType: form.customerTypes[0] || '',
+      roles: form.roles, notes: form.notes.trim(),
       customerTypes: form.customerTypes,
       trustScore: form.trustScore ? parseInt(toEn(form.trustScore)) || null : null,
       defaultDiscount: num(form.defaultDiscount), supplierTypes: form.supplierTypes,
@@ -158,8 +155,7 @@ export default function ContactsPage() {
     (id) => setTab(id as TabId),
   );
 
-  const tabCount = (t: TabId) => t === 'all' ? contacts.length : contacts.filter(c => c.roles.includes(t as Role)).length;
-
+  
   const tabs: { id: TabId; label: string }[] = [
     { id: 'all', label: t('label_all') },
     { id: 'customer', label: 'مشتریان' },
@@ -195,14 +191,7 @@ export default function ContactsPage() {
             }}
           >
             {t.label}
-            <span style={{
-              fontSize: 12,
-              background: tab === t.id ? 'var(--accent-soft)' : 'var(--input-bg)',
-              color: tab === t.id ? 'var(--accent)' : 'var(--muted)',
-              padding: '1px 5px',
-              borderRadius: 8,
-              fontWeight: 700,
-            }}>{fmt.count(tabCount(t.id))}</span>
+            
             {tab === t.id && (
               <div style={{
                 position: 'absolute', bottom: 0,
