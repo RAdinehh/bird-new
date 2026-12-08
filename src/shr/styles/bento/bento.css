@@ -1,0 +1,10 @@
+/**
+ * Bento+ Design System — Modular Entrypoint
+ * هر ماژول مستقل و زیر سقف ۵۰۰ خط نگه‌داری می‌شود.
+ */
+@import './bento-core.css';
+@import './bento-shell.css';
+@import './bento-kpi.css';
+@import './bento-cards.css';
+@import './bento-rows.css';
+@import './bento-controls.css';

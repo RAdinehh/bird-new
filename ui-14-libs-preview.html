@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>مقایسه ۱۴ کتابخانه UI رایگان — Bird-new</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-grad: none;
+      --card: #ffffff;
+      --ctrl: #ffffff;
+      --text: #09090b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-fg: #ffffff;
+      --accent-soft: #f4f4f5;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #dc2626;
+      --bad-soft: #fee2e2;
+      --r-card: 12px;
+      --r-ctrl: 8px;
+      --r-btn: 8px;
+      --shadow: 0 1px 2px rgba(0,0,0,0.05);
+      --border-w: 1px;
+    }
+
+    /* 1. shadcn/ui — مینیمال، مونوکروم، حاشیه تیز و دقیق */
+    [data-lib="shadcn"] {
+      --bg: #fafafa; --card: #ffffff; --ctrl: #ffffff;
+      --text: #09090b; --muted: #71717a; --border: #e4e4e7;
+      --accent: #18181b; --accent-fg: #fafafa; --accent-soft: #f4f4f5;
+      --r-card: 12px; --r-ctrl: 8px; --r-btn: 8px;
+      --shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* 2. Base UI — خنثی، مهندسی، تمیز و بدون زرق‌وبرق */
+    [data-lib="baseui"] {
+      --bg: #f8fafc; --card: #ffffff; --ctrl: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --border: #cbd5e1;
+      --accent: #2563eb; --accent-fg: #ffffff; --accent-soft: #eff6ff;
+      --r-card: 10px; --r-ctrl: 6px; --r-btn: 6px;
+      --shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+
+    /* 3. Radix UI — پالت نرم و دقیق با اکسنت بنفش/ایندیگو */
+    [data-lib="radix"] {
+      --bg: #fcfcfd; --card: #ffffff; --ctrl: #f9f9fb;
+      --text: #1c2024; --muted: #60646c; --border: #e0e1e6;
+      --accent: #5b5bd6; --accent-fg: #ffffff; --accent-soft: #f0f0ff;
+      --r-card: 12px; --r-ctrl: 8px; --r-btn: 8px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* 4. HeroUI (NextUI) — نرم، مدرن، گوشه‌های گرد و سایه رنگی */
+    [data-lib="heroui"] {
+      --bg: #f4f4f5; --card: #ffffff; --ctrl: #f4f4f5;
+      --text: #11181c; --muted: #71717a; --border: transparent;
+      --accent: #006fee; --accent-fg: #ffffff; --accent-soft: #e6f1fe;
+      --r-card: 18px; --r-ctrl: 12px; --r-btn: 12px;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.08), 0 4px 10px -4px rgba(0,0,0,0.04);
+    }
+
+    /* 5. Mantine UI — متعادل، تمیز، خوانایی بالا با آبی مانتین */
+    [data-lib="mantine"] {
+      --bg: #f8f9fa; --card: #ffffff; --ctrl: #ffffff;
+      --text: #212529; --muted: #868e96; --border: #dee2e6;
+      --accent: #228be6; --accent-fg: #ffffff; --accent-soft: #e7f5ff;
+      --r-card: 12px; --r-ctrl: 8px; --r-btn: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    /* 6. Ant Design — تجاری، فشرده، گوشه‌های تیز ۶ پیکسل */
+    [data-lib="antd"] {
+      --bg: #f5f5f5; --card: #ffffff; --ctrl: #ffffff;
+      --text: rgba(0,0,0,0.88); --muted: rgba(0,0,0,0.45); --border: #d9d9d9;
+      --accent: #1677ff; --accent-fg: #ffffff; --accent-soft: #e6f4ff;
+      --r-card: 8px; --r-ctrl: 6px; --r-btn: 6px;
+      --shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    /* 7. Material UI (M3) — سطح‌های بنفش‌فام نرم و دکمه‌های کپسولی */
+    [data-lib="mui"] {
+      --bg: #fef7ff; --card: #f7f2fa; --ctrl: #ffffff;
+      --text: #1d1b20; --muted: #49454f; --border: #cac4d0;
+      --accent: #6750a4; --accent-fg: #ffffff; --accent-soft: #eaddff;
+      --r-card: 16px; --r-ctrl: 12px; --r-btn: 999px;
+      --shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* 8. Chakra UI — نرم، دوستانه، اکسنت فیروزه‌ای-سبز */
+    [data-lib="chakra"] {
+      --bg: #f7fafc; --card: #ffffff; --ctrl: #ffffff;
+      --text: #1a202c; --muted: #718096; --border: #e2e8f0;
+      --accent: #319795; --accent-fg: #ffffff; --accent-soft: #e6fffa;
+      --r-card: 12px; --r-ctrl: 8px; --r-btn: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+    }
+
+    /* 9. DaisyUI (Cupcake / Modern) — پاستلی، گرد و سرزنده */
+    [data-lib="daisy"] {
+      --bg: #faf7f5; --card: #ffffff; --ctrl: #efeae6;
+      --text: #291334; --muted: #7c6f82; --border: #e7e2df;
+      --accent: #65c3c8; --accent-fg: #1b2e35; --accent-soft: #e4f6f7;
+      --r-card: 20px; --r-ctrl: 14px; --r-btn: 999px;
+      --shadow: 0 4px 14px rgba(41,19,52,0.05);
+    }
+
+    /* 10. Aceternity UI — تاریک، گرادیان نوری و حس مدرن */
+    [data-lib="aceternity"] {
+      --bg: #020617;
+      --bg-grad: radial-gradient(at 50% 0%, rgba(56,189,248,0.18) 0px, transparent 55%);
+      --card: #0f172a; --ctrl: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.18);
+      --accent: #38bdf8; --accent-fg: #020617; --accent-soft: rgba(56,189,248,0.15);
+      --ok: #34d399; --ok-soft: rgba(52,211,153,0.14);
+      --warn: #fbbf24; --warn-soft: rgba(251,191,36,0.14);
+      --bad: #fb7185; --bad-soft: rgba(251,113,133,0.14);
+      --r-card: 18px; --r-ctrl: 10px; --r-btn: 10px;
+      --shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    /* 11. React Aria (Adobe Spectrum) — استاندارد، کنتراست بالا و دقیق */
+    [data-lib="reactaria"] {
+      --bg: #f5f5f5; --card: #ffffff; --ctrl: #ffffff;
+      --text: #222222; --muted: #6e6e6e; --border: #cacaca;
+      --accent: #0265dc; --accent-fg: #ffffff; --accent-soft: #e6f0ff;
+      --r-card: 10px; --r-ctrl: 6px; --r-btn: 999px;
+      --shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    /* 12. 21st.dev — تاریکِ کربنی با نورپردازی ظریف */
+    [data-lib="21stdev"] {
+      --bg: #09090b;
+      --bg-grad: radial-gradient(at 80% 0%, rgba(168,85,247,0.16) 0px, transparent 50%);
+      --card: #121215; --ctrl: #1b1b20;
+      --text: #fafafa; --muted: #a1a1aa; --border: rgba(255,255,255,0.1);
+      --accent: #a855f7; --accent-fg: #ffffff; --accent-soft: rgba(168,85,247,0.16);
+      --ok: #4ade80; --ok-soft: rgba(74,222,128,0.14);
+      --warn: #facc15; --warn-soft: rgba(250,204,21,0.14);
+      --bad: #f87171; --bad-soft: rgba(248,113,113,0.14);
+      --r-card: 16px; --r-ctrl: 10px; --r-btn: 10px;
+      --shadow: 0 14px 32px rgba(0,0,0,0.55);
+    }
+
+    /* 13. Untitled UI — تمیزترین کیت SaaS دنیا با بنفش برند */
+    [data-lib="untitled"] {
+      --bg: #f9fafb; --card: #ffffff; --ctrl: #ffffff;
+      --text: #101828; --muted: #475467; --border: #eaecf0;
+      --accent: #7f56d9; --accent-fg: #ffffff; --accent-soft: #f4ebff;
+      --r-card: 16px; --r-ctrl: 10px; --r-btn: 10px;
+      --shadow: 0 1px 3px rgba(16,24,40,0.08), 0 1px 2px rgba(16,24,40,0.04);
+    }
+
+    /* 14. AlignUI — داشبورد مدرن با اکسنت آبی-سرمه‌ای و فاصله دقیق */
+    [data-lib="alignui"] {
+      --bg: #f6f8fa; --card: #ffffff; --ctrl: #ffffff;
+      --text: #0e121b; --muted: #525866; --border: #e1e4ea;
+      --accent: #335cff; --accent-fg: #ffffff; --accent-soft: #ebf1ff;
+      --r-card: 16px; --r-ctrl: 10px; --r-btn: 10px;
+      --shadow: 0 2px 8px rgba(14,18,27,0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap { max-width: 470px; margin: 0 auto; padding: 12px; }
+
+    /* Library Selector Bar */
+    .lib-bar {
+      position: sticky; top: 8px; z-index: 50;
+      background: var(--card);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--r-card);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lib-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .lib-name { font-size: 13px; font-weight: 800; color: var(--accent); }
+    .lib-count { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .lib-desc { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border); background: var(--ctrl); color: var(--text);
+      padding: 5px 10px; border-radius: var(--r-btn); font-size: 11.5px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: var(--border-w) solid var(--border);
+      border-radius: var(--r-card);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .sec-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.bad { background: var(--bad-soft); color: var(--bad); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .kpi-num { font-size: 22px; font-weight: 800; margin: 4px 0; }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .field { margin-bottom: 10px; }
+    .grid-2 .field { margin-bottom: 0; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .ctrl {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      height: 44px; padding: 0 11px;
+      background: var(--ctrl); border: 1px solid var(--border); border-radius: var(--r-ctrl);
+    }
+    .ctrl input, .ctrl select {
+      width: 100%; border: none; background: transparent; outline: none;
+      color: var(--text); font-size: 13.5px; font-weight: 600; font-family: inherit;
+    }
+    .unit { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: var(--r-ctrl);
+      background: var(--ctrl); border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .row-t { font-size: 13px; font-weight: 700; }
+    .row-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn {
+      height: 44px; border: none; border-radius: var(--r-btn);
+      background: var(--accent); color: var(--accent-fg);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sec {
+      height: 44px; border: 1px solid var(--border); border-radius: var(--r-btn);
+      background: var(--ctrl); color: var(--text);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; max-width: 470px; margin: 0 auto;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06); z-index: 60;
+    }
+    .nav button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 4px; border-radius: var(--r-btn); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav button.active { background: var(--accent-soft); color: var(--accent); }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+  </style>
+</head>
+<body data-lib="shadcn">
+  <div class="wrap">
+    <div class="lib-bar">
+      <div class="lib-meta">
+        <span class="lib-name" id="libTitle">۱. shadcn/ui</span>
+        <span class="lib-count">۱۴ کتابخانه رایگان</span>
+      </div>
+      <div class="lib-desc" id="libDesc">مینیمال، مونوکروم، حاشیه‌های دقیق و کنترل کامل کد روی Tailwind</div>
+      <div class="pills" id="libPills"></div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="t-dsh" class="pane active">
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0">
+          <div class="kpi-lbl">تولید تخم امروز</div>
+          <div class="kpi-num">۴,۸۲۰</div>
+          <span class="badge ok">+۴.۲٪ رشد</span>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="kpi-lbl">ضریب تبدیل (FCR)</div>
+          <div class="kpi-num">۱.۶۸</div>
+          <span class="badge">بهتر از استاندارد</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title"><span>هشدارهای فوری</span><span class="badge bad">۲ مورد</span></div>
+        <div class="row">
+          <div><div class="row-t">پنجره هچ دستگاه ۱</div><div class="row-s">۲ روز مانده به هچ</div></div>
+          <span class="badge warn">فوری</span>
+        </div>
+        <div class="row">
+          <div><div class="row-t">کمبود کنجاله سویا</div><div class="row-s">موجودی ۳۲۰ کیلوگرم</div></div>
+          <span class="badge bad">بحرانی</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY LOG -->
+    <section id="t-dlg" class="pane">
+      <div class="card">
+        <div class="sec-title"><span>ثبت روزانه جدید</span><span class="badge">/dlg</span></div>
+        <div class="grid-2">
+          <div class="field"><label>تاریخ *</label><div class="ctrl"><input value="۱۴۰۵/۰۹/۱۷" /></div></div>
+          <div class="field"><label>ساعت *</label><div class="ctrl"><input value="۰۱:۱۳" /></div></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label>گله *</label>
+          <div class="ctrl"><select><option>مرندی قدیم (۴۵۵ قطعه)</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>حداقل دما *</label><div class="ctrl"><input value="۲۰" /><span class="unit">°C</span></div></div>
+          <div class="field"><label>حداکثر دما *</label><div class="ctrl"><input value="۲۵" /><span class="unit">°C</span></div></div>
+        </div>
+        <div class="actions">
+          <button class="btn">ذخیره ثبت روزانه</button>
+          <button class="btn-sec">لغو</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLOCKS -->
+    <section id="t-flk" class="pane">
+      <div class="card">
+        <div class="sec-title"><span>گله‌های فعال</span><span class="badge ok">۱ گله</span></div>
+        <div class="row">
+          <div><div class="row-t">مرندی قدیم</div><div class="row-s">سن ۱۳۶ روز • ۴۵۵ قطعه • راندمان ۷۶٪</div></div>
+          <span class="badge ok">فعال</span>
+        </div>
+        <div class="actions">
+          <button class="btn">+ افزودن گله جدید</button>
+          <button class="btn-sec">فیلتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INVENTORY -->
+    <section id="t-whs" class="pane">
+      <div class="card">
+        <div class="sec-title"><span>مدیریت موجودی و افزودن قلم</span><span class="badge warn">/whs</span></div>
+        <div class="grid-2">
+          <div class="field"><label>دسته *</label><div class="ctrl"><select><option>تخم مرغ</option></select></div></div>
+          <div class="field"><label>واحد *</label><div class="ctrl"><select><option>کیلوگرم</option></select></div></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label>نام قلم *</label>
+          <div class="ctrl"><input placeholder="مثلاً تخم نطفه‌دار یا خوراکی" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>موجودی اولیه</label><div class="ctrl"><input value="0" /><span class="unit">کیلوگرم</span></div></div>
+          <div class="field"><label>قیمت واحد</label><div class="ctrl"><input value="0" /><span class="unit">تومان</span></div></div>
+        </div>
+        <div class="actions">
+          <button class="btn">ذخیره قلم</button>
+          <button class="btn-sec">لغو</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="setTab('dsh',this)">داشبورد</button>
+    <button onclick="setTab('dlg',this)">ثبت روزانه</button>
+    <button onclick="setTab('flk',this)">گله‌ها</button>
+    <button onclick="setTab('whs',this)">انبار</button>
+  </nav>
+
+  <script>
+    const LIBS = [
+      ['shadcn', '۱. shadcn/ui', 'مینیمال، مونوکروم، حاشیه‌های دقیق و کنترل کامل کد روی Tailwind'],
+      ['baseui', '۲. Base UI', 'خنثی، مهندسی، تمیز و آماده شخصی‌سازی بدون سبک تحمیلی'],
+      ['radix', '۳. Radix UI', 'پالت نرم و دقیق با اکسنت ایندیگو و دسترس‌پذیری استاندارد'],
+      ['heroui', '۴. HeroUI', 'مدرن، گوشه‌های گرد ۱۸ پیکسل و سایه‌های نرم و زنده'],
+      ['mantine', '۵. Mantine UI', 'متعادل، خوانایی بالا و فرم‌های بسیار تمیز با آبی مانتین'],
+      ['antd', '۶. Ant Design', 'تجاری، فشرده، گوشه‌های تیز و عالی برای انبار و فرم‌های سنگین'],
+      ['mui', '۷. Material UI (M3)', 'سطوح نرم بنفش‌فام گوگل با دکمه‌های کپسولی'],
+      ['chakra', '۸. Chakra UI', 'نرم، دوستانه و آرامش‌بخش با رنگ فیروزه‌ای-سبز'],
+      ['daisy', '۹. DaisyUI', 'پاستلی، گرد و تم‌پذیر روی Tailwind'],
+      ['aceternity', '۱۰. Aceternity UI', 'تاریک، هاله نوری مدرن و حس اپلیکیشن‌های جدید'],
+      ['reactaria', '۱۱. React Aria', 'استاندارد Adobe Spectrum با کنتراست و فوکوس بی‌نقص'],
+      ['21stdev', '۱۲. 21st.dev', 'تاریک کربنی با نورپردازی ظریف بنفش و کنتراست بالا'],
+      ['untitled', '۱۳. Untitled UI', 'تمیزترین زبان بصری SaaS با بنفش برند و فاصله‌گذاری طلایی'],
+      ['alignui', '۱۴. AlignUI', 'طراحی‌شده برای داشبوردهای مدیریتی مدرن با آبی کبالت'],
+    ];
+
+    const pillsEl = document.getElementById('libPills');
+    LIBS.forEach(([id, title, desc], idx) => {
+      const b = document.createElement('button');
+      b.className = 'pill' + (idx === 0 ? ' active' : '');
+      b.textContent = title;
+      b.onclick = () => {
+        document.body.setAttribute('data-lib', id);
+        document.getElementById('libTitle').textContent = title;
+        document.getElementById('libDesc').textContent = desc;
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        b.classList.add('active');
+      };
+      pillsEl.appendChild(b);
+    });
+
+    function setTab(id, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('t-' + id).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

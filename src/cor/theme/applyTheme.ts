@@ -1,6 +1,6 @@
 type Theme = 'light' | 'dark';
+export type UiStyle = 'classic' | 'bento';
 
-// مقیاس فونت به درصد (0.85 تا 1.30)
 const FONT_SCALES: Record<string, number> = {
   small: 0.90,
   medium: 0.95,
@@ -12,7 +12,6 @@ const FONT_SCALES: Record<string, number> = {
   max: 1.25
 };
 
-/** تبدیل عدد درصدی (۸۵ تا ۱۳۰) به scale */
 export function fontScaleFromPercent(pct: number): number {
   const clamped = Math.max(85, Math.min(130, pct));
   return clamped / 100;
@@ -28,7 +27,7 @@ const FONT_BASE = {
   xxl: 24.6
 };
 
-export type AccentColorKey = 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal';
+export type AccentColorKey = 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal' | 'indigo';
 
 export interface AccentTokenSet {
   readonly accent: string;
@@ -66,13 +65,18 @@ export const ACCENT_PRESETS: Record<AccentColorKey, AccentPreset> = {
   },
   emerald: {
     label: 'زمردی',
-    light: { accent: '#174d38', soft: 'rgba(23,77,56,.12)', border: 'rgba(23,77,56,.35)', avatarText: '#ffffff' },
-    dark:  { accent: '#5ebe97', soft: 'rgba(94,190,151,.15)', border: 'rgba(94,190,151,.4)',  avatarText: '#071d16' },
+    light: { accent: '#059669', soft: 'rgba(5,150,105,.12)', border: 'rgba(5,150,105,.35)', avatarText: '#ffffff' },
+    dark:  { accent: '#34d399', soft: 'rgba(52,211,153,.15)', border: 'rgba(52,211,153,.4)',  avatarText: '#071d16' },
   },
   teal: {
     label: 'اقیانوسی',
     light: { accent: '#0b6b6e', soft: 'rgba(11,107,110,.12)', border: 'rgba(11,107,110,.35)', avatarText: '#ffffff' },
     dark:  { accent: '#2ed4c7', soft: 'rgba(46,212,199,.15)', border: 'rgba(46,212,199,.4)',  avatarText: '#062c30' },
+  },
+  indigo: {
+    label: 'نیلی (Linear)',
+    light: { accent: '#4f46e5', soft: 'rgba(79,70,229,.12)', border: 'rgba(79,70,229,.35)', avatarText: '#ffffff' },
+    dark:  { accent: '#818cf8', soft: 'rgba(129,140,248,.16)', border: 'rgba(129,140,248,.4)', avatarText: '#0f172a' },
   },
 };
 
@@ -87,15 +91,14 @@ export function applyTheme(
   animations: boolean,
   lowPowerMode: boolean,
   highContrast: boolean,
-  density: string = 'comfortable'
+  density: string = 'comfortable',
+  uiStyle: UiStyle = 'classic'
 ) {
   const root = document.documentElement;
+  root.setAttribute('data-ui', uiStyle === 'bento' ? 'bento' : 'classic');
 
-  // ===== رنگ اصلی =====
-  // روش ۱: data-attribute (مطمئن‌تر)
   const safeAccent = normalizeAccentColor(accentColor);
   root.setAttribute('data-accent', safeAccent);
-  // روش ۲: inline style (پشتیبان)
   const preset = ACCENT_PRESETS[safeAccent];
   const accent = theme === 'dark' ? preset.dark : preset.light;
   root.style.setProperty('--accent', accent.accent);
@@ -103,9 +106,6 @@ export function applyTheme(
   root.style.setProperty('--accent-border', accent.border);
   root.style.setProperty('--avatar-text', accent.avatarText);
 
-  // ===== اندازه فونت =====
-  // اگه fontSize عددی بود، مستقیم از همون استفاده کن
-  // اگه اسمی بود، از FONT_SCALES
   let scale = 1;
   if (typeof fontSize === 'number') {
     scale = Math.max(0.85, Math.min(1.30, fontSize / 100));
@@ -120,7 +120,6 @@ export function applyTheme(
   root.style.setProperty('--fs-xl',  (FONT_BASE.xl  * scale) + 'px');
   root.style.setProperty('--fs-2xl', (FONT_BASE.xxl * scale) + 'px');
 
-  // ===== انیمیشن‌ها =====
   const enableAnim = animations && !lowPowerMode;
   if (enableAnim) {
     root.style.setProperty('--dur-fast', '150ms');
@@ -138,25 +137,13 @@ export function applyTheme(
     root.classList.add('pm-no-anim');
   }
 
-  // ===== حالت کم‌مصرف =====
-  if (lowPowerMode) {
-    root.classList.add('pm-low-power');
-  } else {
-    root.classList.remove('pm-low-power');
-  }
+  if (lowPowerMode) root.classList.add('pm-low-power');
+  else root.classList.remove('pm-low-power');
 
-  // ===== کنتراست بالا =====
-  if (highContrast) {
-    root.classList.add('pm-high-contrast');
-  } else {
-    root.classList.remove('pm-high-contrast');
-  }
+  if (highContrast) root.classList.add('pm-high-contrast');
+  else root.classList.remove('pm-high-contrast');
 
-  // ===== تراکم نمایش =====
   root.classList.remove('pm-dense', 'pm-comfy');
-  if (density === 'compact') {
-    root.classList.add('pm-dense');
-  } else {
-    root.classList.add('pm-comfy');
-  }
+  if (density === 'compact') root.classList.add('pm-dense');
+  else root.classList.add('pm-comfy');
 }

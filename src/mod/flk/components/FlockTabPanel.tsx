@@ -21,7 +21,8 @@ import MultiSelectBar from '../../../shr/multiSelect/MultiSelectBar';
 import UndoBar from '../../../cor/ui/UndoBar';
 import { Btn, Empty, PageContainer } from '../../../shr/components/ui';
 import HelpBanner from '../../../shr/components/HelpBanner';
-import { useFilterSort, FilterBar, getFlkFlocksConfig } from '../../../shr/filter';
+import { useFilterSort, FilterBar } from '../../../shr/filter';
+import { getFlkFlocksConfig } from '../flkFilterConfig';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { logAction } from '../../../cor/logger/auditLog';
@@ -418,7 +419,7 @@ export default function FlockTabPanel({
             tab !== 'all' ? 'اولین گله‌ی این نوع را بسازید یا فیلتر را پاک کنید.' :
             'اولین گله‌ی خود را بسازید — گله‌ها به پرنده، نژاد و سالن متصل می‌شوند.'
           }
-          action={!hasActiveFilters && tab !== 'archived' ? <Btn variant="primary" onClick={onAdd}>+ افزودن گله</Btn> : undefined}
+          action={hasActiveFilters ? <Btn variant="ghost" onClick={resetAll}>پاک کردن فیلترها</Btn> : tab !== 'archived' ? <Btn variant="primary" onClick={onAdd}>+ افزودن گله</Btn> : undefined}
         />
       ) : (
         <>

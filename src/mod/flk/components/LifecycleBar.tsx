@@ -43,11 +43,22 @@ export default function LifecycleBar({ type, ageDays, endOfCycleDay, layingStart
 
   const currentColor = stages[currentIdx].color;
 
+  // طیف تدریجی و ملایم سبز در مرحله تخم‌گذاری: با نزدیک شدن به پایان چرخه کمی عمیق‌تر می‌شود
+  const isLayingStage = type !== 'broiler' && currentIdx === 3;
+  const layingProgress = isLayingStage
+    ? Math.min(1, Math.max(0, (ageDays - start) / Math.max(1, cycle - start)))
+    : 0;
+  const deepMix = Math.round(layingProgress * 22);
+  const fillBackground = isLayingStage
+    ? `linear-gradient(270deg, color-mix(in srgb, var(--accent) 72%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) ${100 - deepMix}%, #064e3b) 100%)`
+    : currentColor;
+
   // موقعیت دقیق بر اساس سن (نه مرکز مرحله)
   const pos = Math.min(100, Math.max(0, (ageDays / cycle) * 100));
 
   return (
     <div
+      className="pm-ui-lifecycle"
       role="progressbar"
       aria-valuenow={Math.round(pos)}
       aria-valuemin={0}
@@ -64,19 +75,21 @@ export default function LifecycleBar({ type, ageDays, endOfCycleDay, layingStart
     >
       {/* فیلد رنگی — از راست تا موقعیت فعلی (RTL) */}
       <div
+        className="pm-ui-lifecycle-fill"
         style={{
           position: 'absolute',
           top: 0,
           bottom: 0,
           right: 0,
           width: `${pos}%`,
-          background: currentColor,
+          background: fillBackground,
           transition: 'width 200ms ease-out',
         }}
       />
 
       {/* خط نشانگر موقعیت — نازک و تیره */}
       <div
+        className="pm-ui-lifecycle-marker"
         aria-hidden="true"
         style={{
           position: 'absolute',

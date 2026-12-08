@@ -250,7 +250,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
           desc="اولین پرنده‌ی خود را بسازید (مانند مرغ یا بوقلمون). بعد از آن می‌توانید نژادهایش را اضافه کنید."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن پرنده</Btn>}
         />
-      ) : (
+      ) : <div className="pm-brd-birds-list">
         <>
           {list.map((b, i) => {
             const birdBreeds = breedsByBird.get(b.id) || [];
@@ -278,7 +278,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
           })}
           
         </>
-      )}
+      )</div>}
 
       <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
 

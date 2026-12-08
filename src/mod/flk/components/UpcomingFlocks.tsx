@@ -3,12 +3,9 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * UpcomingFlocks — گله‌های نزدیک به شروع تخم‌گذاری
  * طراحی: رینگ دایره‌ای + responsive (۱-۳ تک‌ستونه • ۴+ دو‌ستونه)
- * الگو: FOUNDATION-PATTERNS ب۲۲ (KPI Cards)
+ * الگو: FOUNDATION-PATTERNS ب۲۲ + Bento+ (حذف Box-in-Box)
  */
 import { useFormat } from '../../../shr/units/useFormat';
-
-
-import { toFa } from '../../../shr/utils/fa';
 import { DEFAULT_LAYING_START, getAgeDays, getLayingStartDay } from '../store';
 import type { Flock } from '../store';
 import type { TabId } from '../types-flocks';
@@ -37,7 +34,7 @@ function Ring({ pct, color, size = 40 }: RingProps) {
   const c = 2 * Math.PI * r;
   const offset = c - (Math.min(100, pct) / 100) * c;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ flexShrink: 0 }}>
+    <svg className="pm-ui-upcoming-ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ flexShrink: 0 }}>
       <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--border)" strokeWidth={4} />
       <circle
         cx={size / 2} cy={size / 2} r={r} fill="none"
@@ -60,7 +57,6 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
       if (f.status !== 'active') return false;
       if (f.paused) return false;
       if (f.type !== 'layer' && f.type !== 'breeder') return false;
-      // 🆕 فیلتر بر اساس tab
       if (tab === 'layer' && f.type !== 'layer') return false;
       if (tab === 'breeder' && f.type !== 'breeder') return false;
       const std = breedStd.byBreedId(f.breedId);
@@ -85,19 +81,19 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
   });
 
   return (
-    <div style={{
+    <div className="pm-ui-upcoming" style={{
       background: 'var(--accent-soft)',
       border: '1px solid var(--accent-border)',
       borderRadius: 'var(--r-lg)',
       padding: '8px 10px',
     }}>
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
+      <div className="pm-ui-upcoming-header" style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '6px' }}>
         <OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.inlineHint} moduleId="flk" />
-        <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)', flex: 1 }}>
+        <span className="pm-ui-upcoming-title" style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--accent)', flex: 1 }}>
           نزدیک به شروع تخم‌گذاری
         </span>
-        <span style={{
+        <span className="pm-ui-upcoming-badge" style={{
           fontSize: 'var(--fs-2xs)', fontWeight: 700,
           background: 'var(--accent)', color: 'var(--avatar-text, #fff)',
           padding: '1px 7px', borderRadius: 'var(--r-sm)',
@@ -105,7 +101,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
       </div>
 
       {/* Grid / List */}
-      <div style={{
+      <div className="pm-ui-upcoming-list" data-multi={isMulti ? 'true' : 'false'} style={{
         display: isMulti ? 'grid' : 'flex',
         gridTemplateColumns: isMulti ? '1fr 1fr' : undefined,
         flexDirection: isMulti ? undefined : 'column',
@@ -117,7 +113,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
 
           if (isMulti) {
             return (
-              <div key={f.id} style={{
+              <div key={f.id} className="pm-ui-upcoming-item" data-warn={isWarn ? 'true' : 'false'} style={{
                 background: 'var(--card)',
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--r-md)',
@@ -135,7 +131,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
                   whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                   width: '100%',
                 }}>{f.name}</div>
-                <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color, lineHeight: 1.1 }}>
+                <div className="pm-ui-upcoming-remain" style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color, lineHeight: 1.1 }}>
                   {fmt.int(remain)}
                   <div style={{ fontSize: 'var(--fs-2xs)', fontWeight: 500, color: 'var(--muted)', marginTop: 1 }}>{t('days_remaining')}</div>
                 </div>
@@ -144,7 +140,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
           }
 
           return (
-            <div key={f.id} style={{
+            <div key={f.id} className="pm-ui-upcoming-item" data-warn={isWarn ? 'true' : 'false'} style={{
               background: 'var(--card)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--r-md)',
@@ -155,7 +151,6 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
               minWidth: 0,
             }}>
               <Ring pct={pct} color={color} size={36} />
-              {/* (رینگ اول توی DOM = راست توی RTL) */}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{
                   fontSize: 'var(--fs-base)', fontWeight: 700, marginBottom: 4,
@@ -167,7 +162,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
                   <span>شروع: <b style={{ color: 'var(--text)' }}>{fmt.count(startDay)}</b> {t('unit_day')}</span>
                 </div>
               </div>
-              <div style={{
+              <div className="pm-ui-upcoming-remain" style={{
                 flexShrink: 0, textAlign: 'center', lineHeight: 1.1, color,
               }}>
                 <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{fmt.int(remain)}</div>

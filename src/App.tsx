@@ -171,7 +171,8 @@ export default function App() {
       settings.animations,
       settings.lowPowerMode,
       settings.highContrast,
-      settings.density
+      settings.density,
+      settings.uiStyle || 'classic'
     );
   }, [
     theme,
@@ -180,7 +181,8 @@ export default function App() {
     settings.animations,
     settings.lowPowerMode,
     settings.highContrast,
-    settings.density
+    settings.density,
+    settings.uiStyle
   ]);
 
   // 🆕 نشان دادن صفحه لودینگ فقط اگر بارگذاری > ۲۰۰ms طول بکشد (ضد فلیکر)

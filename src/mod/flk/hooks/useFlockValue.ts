@@ -1,25 +1,46 @@
-import { t } from '../domain/dictionary';
+import { t } from '../../../shr/domain/dictionary';
 /**
  * useFlockValue — محاسبه ارزش روز گله
  * - تشخیص چندمنبعی گونه (breedId, breedName, birdId, sourceInvoice, items)
  * - قیمت از marketPrices بر اساس birdKind
  */
-import { useSet } from '../../mod/set/store';
-import { useBrd } from '../../mod/brd/store';
-import { useTra } from '../../mod/tra/store';
-import { useBreedStandard } from './useBreedStandard';
+import { useSet } from '../../set/store';
+import { useBrd } from '../../brd/store';
+import { useTra } from '../../tra/store';
+import { useBreedStandard } from '../../../shr/hooks/useBreedStandard';
 import { parse as parseJ, differenceInDays as diffDaysJ } from 'date-fns-jalali';
+
+interface FlockItemLike {
+  birdId?: string;
+  breedId?: string;
+}
 
 interface FlockLike {
   breedId?: string;
   breedName?: string;
   birdId?: string;
   sourceInvoiceId?: string;
-  items?: any[];
+  items?: FlockItemLike[];
   startDate?: string;
   date?: string;
   hatchDate?: string;
   currentCount?: number;
+}
+
+interface BirdLike {
+  id: string;
+  birdKind?: string;
+  kind?: string;
+}
+
+interface BreedLike {
+  id: string;
+  birdKind?: string;
+}
+
+interface InvoiceLike {
+  id: string;
+  items?: FlockItemLike[];
 }
 
 export interface FlockValueResult {
@@ -38,16 +59,16 @@ export const KIND_LABEL: Record<string, string> = {
 export function useFlockValue() {
   const marketPrices = useSet(s => s.marketPrices);
   const breedStd = useBreedStandard();
-  const breeds = useBrd((s: any) => s.breeds) || [];
-  const birds = useBrd((s: any) => s.birds) || [];
-  const invoices = useTra((s: any) => s.invoices) || [];
+  const breeds = (useBrd(s => s.breeds) || []) as BreedLike[];
+  const birds = (useBrd(s => s.birds) || []) as BirdLike[];
+  const invoices = (useTra(s => s.invoices) || []) as InvoiceLike[];
 
   const resolveFlockKind = (flock: FlockLike): string | null => {
     const std = breedStd.byBreedId(flock.breedId);
     if (std?.birdKind) return std.birdKind;
 
     if (flock.breedId) {
-      const br = breeds.find((b: any) => b.id === flock.breedId);
+      const br = breeds.find(b => b.id === flock.breedId);
       if (br?.birdKind) return br.birdKind;
     }
 
@@ -55,21 +76,21 @@ export function useFlockValue() {
     if (std2?.birdKind) return std2.birdKind;
 
     if (flock.birdId) {
-      const bird = birds.find((b: any) => b.id === flock.birdId);
+      const bird = birds.find(b => b.id === flock.birdId);
       if (bird?.birdKind) return bird.birdKind;
-      if ((bird as any)?.kind) return (bird as any).kind;
+      if (bird?.kind) return bird.kind;
     }
 
     if (flock.sourceInvoiceId) {
-      const inv = invoices.find((i: any) => i.id === flock.sourceInvoiceId);
+      const inv = invoices.find(i => i.id === flock.sourceInvoiceId);
       if (inv?.items) {
         for (const it of inv.items) {
           if (it.birdId) {
-            const bird = birds.find((b: any) => b.id === it.birdId);
+            const bird = birds.find(b => b.id === it.birdId);
             if (bird?.birdKind) return bird.birdKind;
           }
           if (it.breedId) {
-            const br = breeds.find((b: any) => b.id === it.breedId);
+            const br = breeds.find(b => b.id === it.breedId);
             if (br?.birdKind) return br.birdKind;
             const s = breedStd.byBreedId(it.breedId);
             if (s?.birdKind) return s.birdKind;
@@ -81,11 +102,11 @@ export function useFlockValue() {
     if (Array.isArray(flock.items)) {
       for (const it of flock.items) {
         if (it.birdId) {
-          const bird = birds.find((b: any) => b.id === it.birdId);
+          const bird = birds.find(b => b.id === it.birdId);
           if (bird?.birdKind) return bird.birdKind;
         }
         if (it.breedId) {
-          const br = breeds.find((b: any) => b.id === it.breedId);
+          const br = breeds.find(b => b.id === it.breedId);
           if (br?.birdKind) return br.birdKind;
         }
       }

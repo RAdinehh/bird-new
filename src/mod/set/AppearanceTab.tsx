@@ -46,6 +46,31 @@ export default function AppearanceTab() {
             <ColorBtn color="olive" active={s.accentColor === 'olive'} onClick={() => s.update({ accentColor: 'olive' })} />
             <ColorBtn color="emerald" active={s.accentColor === 'emerald'} onClick={() => s.update({ accentColor: 'emerald' })} />
             <ColorBtn color="teal" active={s.accentColor === 'teal'} onClick={() => s.update({ accentColor: 'teal' })} />
+            <ColorBtn color="indigo" active={s.accentColor === 'indigo'} onClick={() => s.update({ accentColor: 'indigo' })} />
+          </div>
+        </Field>
+        <Field label="سبک رابط کاربری">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            {([
+              ['classic', 'ui_modules_grid', 'کلاسیک'],
+              ['bento', 'ui_sparkles', 'بنتو مدرن'],
+            ] as const).map(([v, ic, l]) => {
+              const active = (s.uiStyle || 'classic') === v;
+              return (
+                <button key={v} type="button" onClick={() => s.update({ uiStyle: v })} style={{
+                  padding: '12px 10px',
+                  background: active ? 'var(--accent-soft)' : 'var(--btn-bg)',
+                  border: '2px solid ' + (active ? 'var(--accent-border)' : 'var(--border)'),
+                  borderRadius: 'var(--r-md)', cursor: 'pointer', fontFamily: 'inherit',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--gap-sm)',
+                  color: active ? 'var(--accent)' : 'var(--muted)',
+                  fontWeight: 600, fontSize: 'var(--fs-base)'
+                }}>
+                  <AppIcon name={ic} size={UI_TOKENS.icon.sectionHeader} />
+                  <span>{l}</span>
+                </button>
+              );
+            })}
           </div>
         </Field>
       </SettingsGroup>

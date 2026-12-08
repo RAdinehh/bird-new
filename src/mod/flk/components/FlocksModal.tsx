@@ -1,5 +1,5 @@
 import { t as dt } from '../../../shr/domain/dictionary';
-import { SectionHeader } from '../../../shr/components/SectionHeader';
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -162,7 +162,7 @@ export default function FlocksModal(props: FlocksModalProps) {
         </BtnRow>
       }
     >
-      <SectionHeader icon="tag" title="هویت" />
+      <FormSection icon="tag" title="هویت" divided={false}>
       <Grid2>
   <Field label="نام گله" required error={showError('name')} onTouch={() => markTouched('name')}>
     <Input
@@ -231,9 +231,11 @@ export default function FlocksModal(props: FlocksModalProps) {
   />
       </Grid2>
 
+      </FormSection>
+
       <FlockDealSection form={form} setForm={setForm} showError={showError} markTouched={markTouched} />
 
-            <SectionHeader icon="breed" title="پرنده و نژاد" />
+            <FormSection icon="breed" title="پرنده و نژاد" divided={false}>
       <Grid2>
         <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('bird')}</span> : dt('bird')} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect
@@ -314,7 +316,9 @@ export default function FlocksModal(props: FlocksModalProps) {
           </div>
         )}
 
-      <SectionHeader icon="hall" title="مکان" />
+      </FormSection>
+
+      <FormSection icon="hall" title="مکان" divided={false}>
       <Grid2>
         <Field label="سالن (اختیاری)" hint="قابل تخصیص بعداً" error={showError('hallId')} onTouch={() => markTouched('hallId')}>
           <SmartSelect
@@ -341,7 +345,9 @@ export default function FlocksModal(props: FlocksModalProps) {
         </Field>
       </Grid2>
 
-      <SectionHeader icon="stats" title={dt('unit_count')} />
+      </FormSection>
+
+      <FormSection icon="stats" title={dt('unit_count')} divided={false}>
 
       {(form.type === 'layer' || form.type === 'breeder') && (
         <Grid2>
@@ -474,6 +480,7 @@ export default function FlocksModal(props: FlocksModalProps) {
           })()}
         </DepBox>
       )}
+      </FormSection>
 
 
       <FlockDetailsSection

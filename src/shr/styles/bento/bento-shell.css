@@ -1,0 +1,211 @@
+/* حالت کم‌مصرف (Low-Power) و ترجیح کاهش حرکت: خاموش‌سازی بلور و بازگشت به سطح مات */
+html[data-ui="bento"].pm-low-power nav[style*="position: fixed"],
+html[data-ui="bento"].pm-low-power .pm-ui-modal-header,
+html[data-ui="bento"].pm-low-power .pm-ui-modal-footer,
+html[data-ui="bento"].pm-low-power [data-glass-surface="true"],
+html[data-ui="bento"].pm-low-power [role="dialog"] > header,
+html[data-ui="bento"].pm-low-power [role="dialog"] > footer {
+  background: var(--card-solid) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"] nav[style*="position: fixed"],
+  html[data-ui="bento"] .pm-ui-modal-header,
+  html[data-ui="bento"] .pm-ui-modal-footer,
+  html[data-ui="bento"] [data-glass-surface="true"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ============================================================================
+   بخش دوم (چیدمان، تایپوگرافی و ریتم بنتو) — صرفاً در html[data-ui="bento"]
+   ============================================================================ */
+
+/* هم‌عرض بودن اعداد در کارت‌ها، جداول و شاخص‌ها بدون لرزش ستون‌ها */
+html[data-ui="bento"] .kpi-value,
+html[data-ui="bento"] .stat-num,
+html[data-ui="bento"] [data-numeric="true"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* جلوگیری از قفل شدن آیتم‌های flex/grid روی عرض محتوای طولانی */
+html[data-ui="bento"] main,
+html[data-ui="bento"] section,
+html[data-ui="bento"] .card,
+html[data-ui="bento"] .pm-ui-form-section {
+  min-width: 0;
+}
+
+/* ریتم متوازن کارت‌های قابل‌بازشدن و باکس‌های اطلاعاتی در حالت بنتو */
+html[data-ui="bento"] .pm-ui-section-card {
+  border-radius: var(--r-lg, 16px);
+}
+
+/* فضای تنفس مناسب در نمایشگرهای پهن‌تر (وب / رصد مدیریتی) بدون کشیدگی افراطی */
+@media (min-width: 900px) {
+  html[data-ui="bento"] #root > div {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+}
+
+/* صیقل ریتم SectionHeader و کارت‌های بازشونده در حالت بنتو */
+html[data-ui="bento"] .pm-ui-sec-head[data-divided="true"] {
+  border-top-style: solid !important;
+  border-top-color: var(--border) !important;
+}
+
+html[data-ui="bento"] [data-focus-id] {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html[data-ui="bento"].pm-low-power [data-focus-id],
+html[data-ui="bento"].pm-low-power [data-focus-id] * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+/* ============================================================================
+   بخش سوم (تعامل، حرکت، عملکرد و سناریوهای لبه‌ای) — ایمنی در کاهش حرکت و لایه‌ها
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"],
+  html[data-ui="bento"] * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* جلوگیری از سرریز افقی و قفل شدن لایه‌های مودال/شیت در سناریوهای لبه‌ای */
+html[data-ui="bento"] .pm-ui-modal-body {
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ============================================================================
+   بخش چهارم (دسترسی‌پذیری، کنتراست و ارگونومی) — فوکوس واضح و لمس ایمن در بنتو
+   ============================================================================ */
+
+html[data-ui="bento"] :is(button, [role="button"], a[href], input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html[data-ui="bento"] :is(input, select, textarea)[style*="var(--danger)"]:focus-visible {
+  outline-color: var(--danger);
+}
+
+html[data-ui="bento"] .pm-ui-btn {
+  min-height: 44px;
+}
+/* ============================================================================
+   فازبندی یکپارچه ماژول‌ها در حالت بنتو (پرنده و نژاد، سالن و تب‌هایش، گله، معاملات، انبار)
+   وابستگی حل‌شده: کامپوننت مشترک -> کارت گروه‌بندی (--card-solid) -> کادر کنترل (--input-bg) + هاله سبز
+   ============================================================================ */
+html[data-ui="bento"] :is(.pm-brd-birds-list, .pm-brd-breeds-list) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  html[data-ui="bento"] :is(.pm-brd-birds-list, .pm-brd-breeds-list) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+}
+
+html[data-ui="bento"] :is(.pm-ui-input, .pm-ui-select:not([data-compact="true"])) {
+  background: var(--input-bg);
+  border-color: var(--border);
+}
+
+html[data-ui="bento"] :is(.pm-ui-input, .pm-ui-select:not([data-compact="true"])):focus-within,
+html[data-ui="bento"] :is(.pm-ui-input, .pm-ui-select:not([data-compact="true"]), .pm-ui-textarea):focus-visible {
+  background: var(--card-solid) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-ui="bento"] .pm-brd-info-section {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 14px);
+  padding: 12px;
+  box-shadow: var(--elev-1);
+}
+
+html[data-ui="bento"] .pm-brd-stats-grid {
+  gap: 8px !important;
+}
+
+html[data-ui="bento"] :is(.pm-brd-stat-box, .pm-brd-stat-row) {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md, 12px);
+  gap: 8px;
+  min-width: 0;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+html[data-ui="bento"] :is(.pm-brd-stat-box, .pm-brd-stat-row):focus-within {
+  background: var(--card-solid) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html[data-ui="bento"] :is(.pm-brd-stat-val, .pm-brd-stat-row > span:last-child) {
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="bento"] .pm-brd-stat-box > span:last-child {
+  margin-inline-start: auto;
+}
+
+html[data-ui="bento"] .pm-brd-stat-row > span:last-child {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+html[data-ui="bento"] .pm-brd-tip-box,
+html[data-ui="bento"] .pm-brd-std-grid {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 12px);
+}
+
+html[data-ui="bento"] .pm-brd-std-grid {
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ui="bento"] .pm-brd-purpose-grid {
+  gap: 8px !important;
+}
+
+html[data-ui="bento"] .pm-brd-purpose-grid > button {
+  min-height: 44px;
+  border-radius: var(--r-md, 12px);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+html[data-ui="bento"] .pm-brd-purpose-grid > button:is(:focus-visible, [aria-pressed="true"]) {
+  background: var(--card-solid);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* فضای امن سراسری پایین صفحه برای داک و FAB (در لایه Shell، نه روی کارت‌ها) */
+html[data-ui="bento"] main {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
+}

@@ -75,6 +75,8 @@ export function Tag({
     return (
       <button
         type="button"
+        className="pm-ui-tag"
+        data-tone={tone}
         onClick={onClick}
         title={title}
         aria-label={ariaLabel}
@@ -85,7 +87,7 @@ export function Tag({
     );
   }
   return (
-    <span title={title} aria-label={ariaLabel} style={sharedStyle}>
+    <span className="pm-ui-tag" data-tone={tone} title={title} aria-label={ariaLabel} style={sharedStyle}>
       {children}
     </span>
   );

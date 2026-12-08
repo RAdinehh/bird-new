@@ -115,7 +115,7 @@ interface Props {
 /** ردیف استاندارد label/value */
 function StatRow({ icon, label, value }: { icon?: string; label: string; value: React.ReactNode }) {
   return (
-    <div style={{
+    <div className="pm-brd-stat-row" style={{
       display: 'flex', justifyContent: 'space-between',
       fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)',
       background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',

@@ -97,7 +97,7 @@ export function Input({ unit, error, warn, mode = 'text', showWords, min, max, a
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
-      <div style={{
+      <div className="pm-ui-input" style={{
         width: '100%', minWidth: 0, height: customHeight ?? 38,
         background: 'var(--input-bg)',
         border: `1px solid ${error ? 'var(--danger)' : warn ? 'var(--warn)' : 'var(--border)'}`,
@@ -121,7 +121,7 @@ export function Input({ unit, error, warn, mode = 'text', showWords, min, max, a
             textOverflow: 'ellipsis'
           }}
         />
-        {unit && <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--dim)', flexShrink: 0 }}>{unit}</span>}
+        {unit && <span className="pm-ui-unit" style={{ fontSize: 'var(--fs-sm)', color: 'var(--dim)', flexShrink: 0 }}>{unit}</span>}
       </div>
       {wordsText && (
         <div style={{
@@ -184,7 +184,7 @@ export function Textarea({ error, warn, style, rows = 2, autoGrow = true, minRow
   
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
-      <textarea ref={ref} rows={rows} {...rest} style={{
+      <textarea ref={ref} rows={rows} {...rest} className={['pm-ui-textarea', rest.className].filter(Boolean).join(' ')} style={{
 
         ...style,        width: '100%', minWidth: 0,
         background: 'var(--input-bg)',

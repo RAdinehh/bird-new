@@ -35,7 +35,7 @@ interface Props {
 /** ردیف استاندارد نمایش label/value */
 function StatRow({ label, value }: { label: React.ReactNode; value: string }) {
   return (
-    <div style={{
+    <div className="pm-brd-stat-row" style={{
       display: 'flex', justifyContent: 'space-between',
       fontSize: 'var(--fs-sm)', padding: 'var(--pad-tight)',
       background: 'var(--input-bg)', borderRadius: 'var(--r-sm)',

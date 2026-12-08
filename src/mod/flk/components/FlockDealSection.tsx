@@ -1,5 +1,6 @@
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDealSection.tsx — مدل بهره‌برداری (مالکیت، شراکت، امانی، اجاره)
@@ -130,8 +131,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
   });
 
   return (
-    <>
-      <SectionHeader icon="deal_partnership" title="مدل بهره‌برداری" />
+    <FormSection icon="deal_partnership" title="مدل بهره‌برداری" divided={false}>
 
       <Field label="نوع مالکیت" help={HELP.flk.ownership.type}>
         <SmartSelect
@@ -349,6 +349,6 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
           />
         </Field>
       )}
-    </>
+    </FormSection>
   );
 }

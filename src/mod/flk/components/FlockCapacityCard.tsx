@@ -18,7 +18,7 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
   if (!hallCapacity) return null;
 
   return (
-    <div style={{
+    <div className="pm-ui-callout" data-tone={hallCapacity.ok ? 'ok' : 'warn'} style={{
       padding: 'var(--pad-normal)',
       background: hallCapacity.ok ? 'var(--accent-soft)' : 'var(--warn-soft)',
       border: '1px solid ' + (hallCapacity.ok ? 'var(--accent-border)' : 'var(--warn)'),

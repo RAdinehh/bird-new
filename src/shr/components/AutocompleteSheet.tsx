@@ -133,7 +133,7 @@ export default function AutocompleteSheet({
   return (
     <>
       {/* فیلد اصلی: input + دکمه ▼ */}
-      <div style={{
+      <div className="pm-ui-input" style={{
         display: 'flex', alignItems: 'stretch', width: '100%', minWidth: 0, maxWidth: '100%',
         position: 'relative',
         background: 'var(--input-bg)',

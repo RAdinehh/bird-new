@@ -48,7 +48,8 @@ export interface Settings {
 
   // ظاهر
   theme: 'light' | 'dark';
-  accentColor: 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal';
+  accentColor: 'green' | 'blue' | 'turquoise' | 'olive' | 'emerald' | 'teal' | 'indigo';
+  uiStyle?: 'classic' | 'bento';
   fontSize: 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge' | 'huge' | 'xhuge' | 'max';
   fontSizePercent: number;
   density: 'compact' | 'comfortable';
@@ -112,6 +113,7 @@ const defaultSettings: Settings = {
   security: { pinEnabled: false, pin: '', autoLockMin: 0 },
   theme: 'light',
   accentColor: 'green',
+  uiStyle: 'classic',
   fontSize: 'medium',
   fontSizePercent: 100,
   density: 'comfortable',

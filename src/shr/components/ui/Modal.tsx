@@ -346,6 +346,7 @@ export function Modal({
 
         {/* Body */}
         <div
+          className="pm-ui-modal-body"
           style={{
             padding: '8px 14px 14px 14px',
             overflowY: 'auto',

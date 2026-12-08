@@ -1,0 +1,229 @@
+/* فاز ۲: کارت «نزدیک به شروع تخم‌گذاری» در حالت Bento+ (حذف Box-in-Box + سلول فرورفته نرم) */
+html[data-ui="bento"] .pm-ui-upcoming {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--card-solid)) 0%, var(--card-solid) 48%) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border)) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 14px -6px rgba(15, 23, 42, 0.07);
+}
+html[data-ui="bento"] .pm-ui-upcoming-header {
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+html[data-ui="bento"] .pm-ui-upcoming-title {
+  color: var(--text) !important;
+  font-size: var(--fs-sm) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+html[data-ui="bento"] .pm-ui-upcoming-badge {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: 999px !important;
+  padding: 2px 9px !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-ui="bento"] .pm-ui-upcoming-list {
+  gap: 8px !important;
+}
+html[data-ui="bento"] .pm-ui-upcoming-item {
+  background: color-mix(in srgb, var(--bg) 78%, var(--card-solid)) !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: none !important;
+  gap: 10px !important;
+}
+html[data-ui="bento"] .pm-ui-upcoming-item[data-warn="true"] {
+  background: color-mix(in srgb, var(--warn-soft) 55%, var(--bg)) !important;
+}
+html[data-ui="bento"] .pm-ui-upcoming-remain {
+  min-width: 52px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+html[data-ui="bento"] .pm-ui-upcoming-list[data-multi="true"] .pm-ui-upcoming-remain {
+  min-width: 0;
+  padding-inline-start: 0;
+  border-inline-start: none;
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-upcoming {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--card-solid)) 0%, var(--card-solid) 52%) !important;
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--elev-1);
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-upcoming-item {
+  background: color-mix(in srgb, var(--bg) 65%, transparent) !important;
+}
+html[data-ui="bento"].pm-low-power .pm-ui-upcoming {
+  box-shadow: none !important;
+}
+
+/* فاز ۳: کارت‌های بازشونده مشترک (ExpandableCard) در حالت Bento+ */
+html[data-ui="bento"] .pm-ui-ec {
+  overflow-anchor: none;
+  background: var(--card-solid) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent) !important;
+  border-radius: 16px !important;
+  margin-bottom: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 14px -6px rgba(15, 23, 42, 0.07);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease !important;
+}
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--elev-2);
+}
+html[data-ui="bento"] .pm-ui-ec-rail {
+  width: 3.5px !important;
+  opacity: 0.92;
+}
+html[data-ui="bento"] .pm-ui-ec-trigger {
+  transition: background-color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-ui="bento"] .pm-ui-ec-trigger:active {
+  transform: scale(0.992);
+}
+html[data-ui="bento"] .pm-ui-ec-avatar {
+  border-radius: 12px !important;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+html[data-ui="bento"] .pm-ui-ec-stats {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent) !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+}
+html[data-ui="bento"] .pm-ui-ec-stats > span {
+  background: color-mix(in srgb, var(--bg) 78%, var(--card-solid));
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] .pm-ui-ec-content {
+  border-top: 1px solid color-mix(in srgb, var(--border) 48%, transparent);
+  padding-top: 12px !important;
+}
+html[data-ui="bento"] .pm-ui-ec--inner {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--bg) 75%, var(--card-solid)) !important;
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-ec {
+  border-color: color-mix(in srgb, var(--border) 90%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--elev-1);
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-ec-stats > span {
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+}
+html[data-ui="bento"].pm-low-power .pm-ui-ec,
+html[data-ui="bento"].pm-low-power .pm-ui-ec-trigger,
+html[data-ui="bento"].pm-low-power .pm-ui-ec-trigger:active {
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* انیمیشن ملایم باز و بسته شدن کارت و هاله ظریف حالت باز */
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 2%, var(--card-solid)) 0%, var(--card-solid) 14%) !important;
+}
+html[data-ui="bento"] .pm-ui-ec-body {
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-ui="bento"] .pm-ui-ec-content {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] .pm-ui-ec-content {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"] .pm-ui-ec-body,
+  html[data-ui="bento"] .pm-ui-ec-content {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+html[data-ui="bento"].pm-low-power .pm-ui-ec-body,
+html[data-ui="bento"].pm-low-power .pm-ui-ec-content {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* قاعده FAB در حالت Bento+: تعادل سایه و عدم تداخل اضافه با محتوای کارت */
+html[data-ui="bento"] .floating-add:not([data-hidden="true"]):active {
+  transform: scale(0.92) !important;
+}
+html[data-ui="bento"] .floating-add {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 28%, rgba(0, 0, 0, 0.22)) !important;
+}
+html[data-ui="bento"].pm-low-power .floating-add,
+html[data-ui="bento"].pm-low-power .floating-add:active {
+  transition: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"] .floating-add,
+  html[data-ui="bento"] .floating-add:active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* فاز ۳ج: سلسله‌مراتب نوار دکمه‌های CardActions و حاشیه امن FAB در حالت Bento+ */
+html[data-ui="bento"] .pm-ui-card-actions {
+  gap: 6px !important;
+  padding-top: 8px !important;
+}
+html[data-ui="bento"] .pm-ui-card-actions-row {
+  gap: 6px !important;
+}
+html[data-ui="bento"] .pm-ui-card-action-btn[data-primary-slot="true"] {
+  background: color-mix(in srgb, var(--accent-soft) 85%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent) !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+html[data-ui="bento"] .pm-ui-card-actions-more {
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+  background: transparent !important;
+  border: 1px dashed color-mix(in srgb, var(--border) 85%, transparent) !important;
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* ═══ Bento+ ExpandableCard Asymmetric Motion (60fps / Battery-Safe) ═══ */
+html[data-ui="bento"] .pm-ui-ec-body {
+  transition: grid-template-rows 190ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] .pm-ui-ec-body {
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-ui="bento"] .pm-ui-ec-content {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 140ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-ui="bento"] .pm-ui-ec[data-open="true"] .pm-ui-ec-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 210ms ease 30ms, transform 240ms cubic-bezier(0.22, 1, 0.36, 1) 20ms;
+}
+html[data-ui="bento"].pm-low-power .pm-ui-ec-body,
+html[data-ui="bento"].pm-low-power .pm-ui-ec-content {
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"] .pm-ui-ec-body,
+  html[data-ui="bento"] .pm-ui-ec-content {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

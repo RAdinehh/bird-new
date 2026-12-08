@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>پیش‌نمایش اختصاصی Material 3 — Bird-new</title>
+  <style>
+    :root {
+      /* Material 3 Light Surfaces */
+      --surface: #f8f6fb;
+      --surface-low: #ffffff;
+      --surface-mid: #f2eef7;
+      --surface-high: #eae4f2;
+      --text: #1d1b20;
+      --text-sub: #49454f;
+      --outline: rgba(121, 116, 126, 0.16);
+
+      /* Primary Material Violet */
+      --primary: #6750a4;
+      --primary-container: #eaddff;
+      --on-primary-container: #21005d;
+
+      /* Section Palettes (Harmonic & Low-Saturation) */
+      --sec-flk-bg: #e6f4ef; --sec-flk-fg: #0f6b53; --sec-flk-card: #f3fbf8;
+      --sec-inc-bg: #fef3db; --sec-inc-fg: #a15c07; --sec-inc-card: #fffaf0;
+      --sec-whs-bg: #e3f2fd; --sec-whs-fg: #0b5ea8; --sec-whs-card: #f4faff;
+      --sec-fin-bg: #efe8ff; --sec-fin-fg: #5b3fa6; --sec-fin-card: #f9f6ff;
+      --sec-alt-bg: #fde8ec; --sec-alt-fg: #b4233c; --sec-alt-card: #fff5f7;
+
+      --shadow-1: 0 1px 3px rgba(29, 27, 32, 0.05), 0 4px 12px rgba(29, 27, 32, 0.04);
+      --r-lg: 24px;
+      --r-md: 16px;
+      --r-sm: 12px;
+    }
+
+    [data-mode="dark"] {
+      --surface: #121116;
+      --surface-low: #1b1922;
+      --surface-mid: #23202c;
+      --surface-high: #2d2938;
+      --text: #e6e0e9;
+      --text-sub: #cac4d0;
+      --outline: rgba(202, 196, 208, 0.14);
+
+      --primary: #d0bcff;
+      --primary-container: #4f378b;
+      --on-primary-container: #eaddff;
+
+      --sec-flk-bg: rgba(52, 211, 153, 0.16); --sec-flk-fg: #6ee7b7; --sec-flk-card: #16221f;
+      --sec-inc-bg: rgba(251, 191, 36, 0.16); --sec-inc-fg: #fcd34d; --sec-inc-card: #241f16;
+      --sec-whs-bg: rgba(56, 189, 248, 0.16); --sec-whs-fg: #7dd3fc; --sec-whs-card: #151f28;
+      --sec-fin-bg: rgba(167, 139, 250, 0.18); --sec-fin-fg: #c4b5fd; --sec-fin-card: #1e1a29;
+      --sec-alt-bg: rgba(251, 113, 133, 0.18); --sec-alt-fg: #fda4af; --sec-alt-card: #27181d;
+
+      --shadow-1: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--surface);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app { max-width: 460px; margin: 0 auto; padding: 14px; }
+
+    /* Top App Bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; padding: 4px 2px;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .topbar p { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .mode-btn {
+      border: 1px solid var(--outline); background: var(--surface-low); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; box-shadow: var(--shadow-1);
+    }
+
+    /* Section Header with Tinted Icon */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 20px 2px 10px;
+    }
+    .sec-head:first-child { margin-top: 0; }
+    .sec-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .sec-dot {
+      width: 28px; height: 28px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800;
+    }
+    .sec-title { font-size: 14px; font-weight: 800; }
+
+    /* Tonal Cards */
+    .card {
+      background: var(--surface-low);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-1);
+      border: 1px solid var(--outline);
+      margin-bottom: 12px;
+    }
+    .card.tone-flk { background: var(--sec-flk-card); border-color: transparent; }
+    .card.tone-inc { background: var(--sec-inc-card); border-color: transparent; }
+    .card.tone-whs { background: var(--sec-whs-card); border-color: transparent; }
+    .card.tone-fin { background: var(--sec-fin-card); border-color: transparent; }
+    .card.tone-alt { background: var(--sec-alt-card); border-color: transparent; }
+
+    /* Tinted Icon Box */
+    .ico {
+      width: 40px; height: 40px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ico-flk { background: var(--sec-flk-bg); color: var(--sec-flk-fg); }
+    .ico-inc { background: var(--sec-inc-bg); color: var(--sec-inc-fg); }
+    .ico-whs { background: var(--sec-whs-bg); color: var(--sec-whs-fg); }
+    .ico-fin { background: var(--sec-fin-bg); color: var(--sec-fin-fg); }
+    .ico-alt { background: var(--sec-alt-bg); color: var(--sec-alt-fg); }
+
+    /* Pills / Badges */
+    .pill {
+      display: inline-flex; align-items: center; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-flk { background: var(--sec-flk-bg); color: var(--sec-flk-fg); }
+    .pill-inc { background: var(--sec-inc-bg); color: var(--sec-inc-fg); }
+    .pill-whs { background: var(--sec-whs-bg); color: var(--sec-whs-fg); }
+    .pill-fin { background: var(--sec-fin-bg); color: var(--sec-fin-fg); }
+    .pill-alt { background: var(--sec-alt-bg); color: var(--sec-alt-fg); }
+
+    /* Grid & KPI */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi { margin-bottom: 0; display: flex; flex-direction: column; gap: 8px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-lbl { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .kpi-val { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; }
+
+    /* Rows */
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border-radius: var(--r-md);
+      background: var(--surface-low); margin-bottom: 8px;
+      border: 1px solid var(--outline);
+    }
+    .row:last-child { margin-bottom: 0; }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .row-t { font-size: 13.5px; font-weight: 700; }
+    .row-s { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+
+    /* Progress Bar */
+    .prog { height: 8px; border-radius: 999px; background: var(--surface-high); overflow: hidden; margin-top: 10px; }
+    .prog > i { display: block; height: 100%; border-radius: 999px; background: var(--sec-inc-fg); }
+
+    /* M3 Form Controls */
+    .field { margin-bottom: 12px; }
+    .grid-2 .field { margin-bottom: 0; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+    .ctrl {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      height: 48px; padding: 0 14px;
+      background: var(--surface-mid); border: 1px solid transparent; border-radius: 14px;
+      transition: all 0.15s ease;
+    }
+    .ctrl:focus-within { background: var(--surface-low); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-container); }
+    .ctrl input, .ctrl select {
+      width: 100%; border: none; background: transparent; outline: none;
+      color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit;
+    }
+    .unit { font-size: 11px; font-weight: 700; color: var(--text-sub); background: var(--surface-low); padding: 3px 8px; border-radius: 8px; }
+
+    /* M3 Pill Buttons */
+    .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-m3 {
+      height: 48px; border: none; border-radius: 999px;
+      background: var(--primary); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    [data-mode="dark"] .btn-m3 { color: #21005d; }
+    .btn-tonal {
+      height: 48px; border: none; border-radius: 999px;
+      background: var(--surface-high); color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* M3 Bottom Navigation Bar */
+    .m3-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; max-width: 460px; margin: 0 auto;
+      background: var(--surface-low); border-top: 1px solid var(--outline);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px; z-index: 60;
+    }
+    .m3-nav button {
+      border: none; background: transparent; color: var(--text-sub);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .m3-pill {
+      width: 56px; height: 30px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease;
+    }
+    .m3-nav button.active { color: var(--text); }
+    .m3-nav button.active .m3-pill { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+  </style>
+</head>
+<body data-mode="light">
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>مدیریت مرغداری هوشمند</h1>
+        <p>سه‌شنبه ۱۸ آذر ۱۴۰۵ — استاندارد Material 3</p>
+      </div>
+      <button class="mode-btn" id="modeBtn" onclick="toggleMode()">حالت تیره</button>
+    </header>
+
+    <!-- 1. DASHBOARD (Multi-Section Harmonic Palettes) -->
+    <section id="p-dsh" class="pane active">
+      <div class="grid-2">
+        <div class="card kpi tone-flk">
+          <div class="kpi-top">
+            <span class="ico ico-flk">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a9 9 0 0 0-9 9 9 9 0 0 0 18 0 9 9 0 0 0-9-9z"/></svg>
+            </span>
+            <span class="pill pill-flk">+۴.۲٪</span>
+          </div>
+          <div>
+            <div class="kpi-lbl">تولید تخم امروز</div>
+            <div class="kpi-val">۴,۸۲۰</div>
+          </div>
+        </div>
+
+        <div class="card kpi tone-fin">
+          <div class="kpi-top">
+            <span class="ico ico-fin">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/></svg>
+            </span>
+            <span class="pill pill-fin">تراز مثبت</span>
+          </div>
+          <div>
+            <div class="kpi-lbl">فروش این ماه</div>
+            <div class="kpi-val">۱۴۲ م‌ت</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts Section (Coral Palette) -->
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-dot ico-alt">!</span>
+          <span class="sec-title">هشدارهای فوری</span>
+        </div>
+        <span class="pill pill-alt">۲ مورد فعال</span>
+      </div>
+      <div class="card tone-alt">
+        <div class="row">
+          <div class="row-left">
+            <span class="ico ico-alt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </span>
+            <div>
+              <div class="row-t">کمبود کنجاله سویا</div>
+              <div class="row-s">موجودی ۳۲۰ کیلوگرم (حداقل مجاز ۵۰۰)</div>
+            </div>
+          </div>
+          <span class="pill pill-alt">بحرانی</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="ico ico-inc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <div class="row-t">سررسید چک خوراک</div>
+              <div class="row-s">۲۵ آذر — مبلغ ۴۵ میلیون تومان</div>
+            </div>
+          </div>
+          <span class="pill pill-inc">۷ روز</span>
+        </div>
+      </div>
+
+      <!-- Incubation Section (Amber Palette) -->
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-dot ico-inc">هچ</span>
+          <span class="sec-title">جوجه‌کشی فعال</span>
+        </div>
+        <span class="pill pill-inc">روز ۱۹ از ۲۱</span>
+      </div>
+      <div class="card tone-inc">
+        <div class="row-t">دوره #۱۴ — تخم نطفه‌دار مرندی (۱,۲۰۰ عدد)</div>
+        <div class="row-s">دما ۳۷.۵°C • رطوبت ۶۸٪ • پنجره هچ نزدیک است</div>
+        <div class="prog"><i style="width:90%"></i></div>
+      </div>
+    </section>
+
+    <!-- 2. DAILY LOG FORM -->
+    <section id="p-dlg" class="pane">
+      <div class="sec-head">
+        <div class="sec-title-wrap"><span class="sec-dot ico-flk">۱</span><span class="sec-title">اطلاعات پایه ثبت روزانه</span></div>
+        <span class="pill pill-flk">/dlg</span>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>تاریخ *</label><div class="ctrl"><input value="۱۴۰۵/۰۹/۱۷" /></div></div>
+          <div class="field"><label>ساعت ورود *</label><div class="ctrl"><input value="۰۱:۱۳" /></div></div>
+        </div>
+        <div class="field" style="margin-top:12px;margin-bottom:0">
+          <label>گله *</label>
+          <div class="ctrl"><select><option>مرندی قدیم (۴۵۵ قطعه)</option></select></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title-wrap"><span class="sec-dot ico-whs">۲</span><span class="sec-title">دما و رطوبت سالن</span></div>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field"><label>حداقل دما *</label><div class="ctrl"><input value="۲۰" /><span class="unit">°C</span></div></div>
+          <div class="field"><label>حداکثر دما *</label><div class="ctrl"><input value="۲۵" /><span class="unit">°C</span></div></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field"><label>حداقل رطوبت</label><div class="ctrl"><input value="۵۰" /><span class="unit">٪</span></div></div>
+          <div class="field"><label>حداکثر رطوبت</label><div class="ctrl"><input value="۷۰" /><span class="unit">٪</span></div></div>
+        </div>
+        <div class="actions">
+          <button class="btn-m3">ذخیره ثبت روزانه</button>
+          <button class="btn-tonal">لغو</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INVENTORY SECTION (Ocean Blue Palette) -->
+    <section id="p-whs" class="pane">
+      <div class="sec-head">
+        <div class="sec-title-wrap"><span class="sec-dot ico-whs">انبار</span><span class="sec-title">موجودی کلیدی انبار</span></div>
+        <span class="pill pill-whs">۲ قلم مهم</span>
+      </div>
+      <div class="card tone-whs">
+        <div class="row">
+          <div class="row-left">
+            <span class="ico ico-whs">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8v13H3V8M1 3h22v5H1z"/></svg>
+            </span>
+            <div>
+              <div class="row-t">ذرت دامی برزیل</div>
+              <div class="row-s">موجودی: ۱,۸۵۰ کیلوگرم</div>
+            </div>
+          </div>
+          <span class="pill pill-flk">کافی</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="ico ico-alt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8v13H3V8M1 3h22v5H1z"/></svg>
+            </span>
+            <div>
+              <div class="row-t">کنجاله سویا پلت</div>
+              <div class="row-s">موجودی: ۳۲۰ کیلوگرم</div>
+            </div>
+          </div>
+          <span class="pill pill-alt">کمبود</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FINANCE SECTION (Material Violet Palette) -->
+    <section id="p-fin" class="pane">
+      <div class="sec-head">
+        <div class="sec-title-wrap"><span class="sec-dot ico-fin">مالی</span><span class="sec-title">خلاصه مالی ماه</span></div>
+        <span class="pill pill-fin">آذر ۱۴۰۵</span>
+      </div>
+      <div class="card tone-fin">
+        <div class="row">
+          <div><div class="row-t">طلب از مشتریان</div><div class="row-s">۳ فاکتور باز</div></div>
+          <span class="pill pill-fin">۶۸.۵ م‌ت</span>
+        </div>
+        <div class="row">
+          <div><div class="row-t">سود خالص تخمینی</div><div class="row-s">پس از کسر دان و دارو</div></div>
+          <span class="pill pill-flk">+۴۲.۱ م‌ت</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="m3-nav">
+    <button class="active" onclick="setTab('dsh',this)">
+      <span class="m3-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11.5L12 3l9 8.5M5 10v10h14V10"/></svg></span>
+      <span>داشبورد</span>
+    </button>
+    <button onclick="setTab('dlg',this)">
+      <span class="m3-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span>ثبت روزانه</span>
+    </button>
+    <button onclick="setTab('whs',this)">
+      <span class="m3-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8v13H3V8M1 3h22v5H1z"/></svg></span>
+      <span>انبار</span>
+    </button>
+    <button onclick="setTab('fin',this)">
+      <span class="m3-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18M7 14v-4M12 14V7M17 14v-6"/></svg></span>
+      <span>مالی</span>
+    </button>
+  </nav>
+
+  <script>
+    function setTab(id, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('p-' + id).classList.add('active');
+      document.querySelectorAll('.m3-nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function toggleMode() {
+      const isDark = document.body.getAttribute('data-mode') === 'dark';
+      document.body.setAttribute('data-mode', isDark ? 'light' : 'dark');
+      document.getElementById('modeBtn').textContent = isDark ? 'حالت تیره' : 'حالت روشن';
+    }
+  </script>
+</body>
+</html>

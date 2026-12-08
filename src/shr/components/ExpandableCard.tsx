@@ -74,7 +74,7 @@ export default function ExpandableCard({
   if (variant === 'inner') {
     const innerColor = (COLORS[accent] || COLORS.accent).c;
     return (
-      <div
+      <div className="pm-ui-ec pm-ui-ec--inner" data-open={isOpen ? 'true' : 'false'}
         data-focus-id={focusId}
         style={{
           position: 'relative',
@@ -148,7 +148,7 @@ export default function ExpandableCard({
             )}
           </div>
         </div>
-        <div
+        <div className="pm-ui-ec-body"
           style={{
             display: 'grid',
             gridTemplateRows: isOpen ? '1fr' : '0fr',
@@ -173,7 +173,7 @@ export default function ExpandableCard({
   const { c: color, s: soft } = COLORS[safeAccent];
 
   const card = (
-    <div
+    <div className="pm-ui-ec" data-open={isOpen ? 'true' : 'false'} data-accent={safeAccent}
       data-focus-id={focusId}
       style={{
       position: 'relative',
@@ -184,7 +184,7 @@ export default function ExpandableCard({
       marginBottom: 8,
       transition: 'border-color var(--dur-base)',
     }}>
-      <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 4, background: color, zIndex: 1 }} />
+      <div className="pm-ui-ec-rail" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 4, background: color, zIndex: 1 }} />
 
 
 
@@ -216,7 +216,7 @@ export default function ExpandableCard({
             else onToggle();
           }
         }}
-        className="ec-trigger"
+        className="ec-trigger pm-ui-ec-trigger"
         style={{
           padding: compact ? '8px 14px 8px 12px' : '12px 18px 12px 16px',
           cursor: 'pointer',
@@ -227,7 +227,7 @@ export default function ExpandableCard({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <div style={{
+          <div className="pm-ui-ec-avatar" style={{
             width: compact ? 34 : 42, height: compact ? 34 : 42, borderRadius: 'var(--r-md)',
             background: soft, color: color,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -272,7 +272,7 @@ export default function ExpandableCard({
         </div>
 
         {(summary || stats) && !compact && (
-          <div style={{
+          <div className="pm-ui-ec-stats" style={{
             display: 'flex', gap: 10, marginTop: 8, paddingTop: 8,
             borderTop: '1px dashed var(--border)',
             fontSize: 'var(--fs-xs)', color: 'var(--muted)', flexWrap: 'wrap',
@@ -285,13 +285,13 @@ export default function ExpandableCard({
         )}
       </div>
 
-      <div style={{
+      <div className="pm-ui-ec-body" style={{
         display: 'grid',
         gridTemplateRows: isOpen ? '1fr' : '0fr',
         transition: noAnim ? 'none' : 'grid-template-rows 250ms cubic-bezier(.16,1,.3,1)',
       }}>
         <div style={{ overflow: 'hidden', minHeight: 0 }}>
-          <div style={{ padding: '0 18px 14px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="pm-ui-ec-content" style={{ padding: '0 18px 14px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
             {children}
           </div>
         </div>

@@ -205,6 +205,8 @@ export default function DatePicker({
     <>
       <button
         type="button"
+        className="pm-ui-date-trigger"
+        data-compact={compact ? 'true' : 'false'}
         disabled={disabled}
         onClick={() => !disabled && setOpen(true)}
         aria-haspopup="dialog"

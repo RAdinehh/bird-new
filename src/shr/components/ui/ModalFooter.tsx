@@ -23,9 +23,9 @@ export function ModalFooter({ actions }: Props) {
   const sorted = [...actions].sort((a, b) => rank(a.role) - rank(b.role));
 
   return (
-    <div style={{ display: 'flex', gap: 'var(--sp-2)', width: '100%' }}>
+    <div className="pm-ui-actions" style={{ display: 'flex', gap: 'var(--sp-2)', width: '100%' }}>
       {sorted.map((a, i) => (
-        <div key={i} style={{ flex: 1, minWidth: 0 }}>
+        <div key={i} data-role={a.role} style={{ flex: 1, minWidth: 0 }}>
           <Btn
             variant={a.role === 'secondary' ? 'outline' : a.role}
             onClick={a.onClick}

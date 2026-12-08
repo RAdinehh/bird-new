@@ -200,7 +200,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
           title="نژادی ثبت نشده"
           desc="برای هر نوع پرنده می‌توانید چند نژاد تعریف کنید؛ مانند مرغ مرندی، بوقلمون برنز، اردک پکنی و بلدرچین ژاپنی."
           action={<Btn variant="primary" onClick={openNew}>+ افزودن نژاد</Btn>} />
-      ) : (
+      ) : <div className="pm-brd-breeds-list">(
         <>
           {list.map((b, i) => {
             const bird = birds.find(x => x.id === b.birdId);
@@ -219,7 +219,7 @@ export default function BreedsPage({ active = true }: { active?: boolean } = {})
             );
           })}
         </>
-      )}
+      )</div>}
 
       <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />
       {ms.selectionMode && <div style={{ height: 90 }} />}

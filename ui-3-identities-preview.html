@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>مقایسه ۳ هویت اختصاصی روی صفحه شلوغ — Bird-new</title>
+  <style>
+    :root {
+      --canvas: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-fg: #ffffff;
+      --ok: #059669; --ok-soft: rgba(5, 150, 105, 0.11);
+      --warn: #d97706; --warn-soft: rgba(217, 119, 6, 0.12);
+      --bad: #dc2626; --bad-soft: rgba(220, 38, 38, 0.11);
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      --r-card: 16px;
+      --r-ctrl: 10px;
+      --r-pill: 999px;
+      --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -6px rgba(15,23,42,0.07);
+    }
+
+    /* 1. مهندسی و دقیق (Cool Precision) */
+    [data-id="engineering"] {
+      --canvas: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09);
+      --accent: #3b5bdb;
+      --accent-soft: rgba(59, 91, 219, 0.10);
+      --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #3b5bdb 100%);
+      --r-card: 14px;
+      --r-ctrl: 9px;
+      --shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 20px -8px rgba(15,23,42,0.08);
+    }
+
+    /* 2. طبیعی و آرام (Warm Organic) */
+    [data-id="organic"] {
+      --canvas: #f5f2eb;
+      --surface: #fffdf9;
+      --surface-2: #efeae0;
+      --text: #26211a;
+      --muted: #746b5e;
+      --border: rgba(68, 60, 48, 0.10);
+      --accent: #3f6a34;
+      --accent-soft: rgba(63, 106, 52, 0.12);
+      --ok: #3f6a34; --ok-soft: rgba(63, 106, 52, 0.12);
+      --warn: #b45309; --warn-soft: rgba(180, 83, 9, 0.12);
+      --bad: #b91c1c; --bad-soft: rgba(185, 28, 28, 0.11);
+      --hero-bg: linear-gradient(135deg, #252b22 0%, #2f422b 60%, #4d7c3f 100%);
+      --r-card: 18px;
+      --r-ctrl: 12px;
+      --shadow: 0 2px 6px rgba(38,33,26,0.04), 0 10px 22px -10px rgba(38,33,26,0.08);
+    }
+
+    /* 3. مدرن و نرم (Soft M3) */
+    [data-id="softm3"] {
+      --canvas: #f6f3fa;
+      --surface: #ffffff;
+      --surface-2: #f0ebf7;
+      --text: #1d1b20;
+      --muted: #595461;
+      --border: rgba(103, 80, 164, 0.10);
+      --accent: #6750a4;
+      --accent-soft: #eaddff;
+      --hero-bg: linear-gradient(135deg, #2b1d4d 0%, #4f378b 60%, #6750a4 100%);
+      --r-card: 22px;
+      --r-ctrl: 14px;
+      --shadow: 0 2px 8px rgba(29,27,32,0.05);
+    }
+
+    /* حالت تیره سازگار با هر ۳ هویت */
+    [data-mode="dark"] {
+      --canvas: #0c0d11;
+      --surface: #15171e;
+      --surface-2: #1d202a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    [data-mode="dark"][data-id="organic"] {
+      --canvas: #14120f; --surface: #1d1a16; --surface-2: #26221c;
+      --accent: #74b362; --accent-soft: rgba(116, 179, 98, 0.16);
+    }
+    [data-mode="dark"][data-id="softm3"] {
+      --canvas: #121116; --surface: #1c1a24; --surface-2: #262330;
+      --accent: #d0bcff; --accent-fg: #21005d; --accent-soft: rgba(208, 188, 255, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      background: var(--canvas); color: var(--text);
+      min-height: 100vh; padding-bottom: 86px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app { max-width: 470px; margin: 0 auto; padding: 12px; }
+
+    /* Switcher */
+    .switcher {
+      position: sticky; top: 8px; z-index: 60;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 8px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .sw-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; }
+    .sw-top span { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .mode-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 4px 10px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .sw-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .sw-pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 7px 4px; border-radius: var(--r-ctrl); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .sw-pill.active { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+
+    /* Dense Header + Quick Filter Chips */
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
+    .head h1 { font-size: 18px; font-weight: 800; }
+    .head p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 6px 12px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+    /* Hero Summary */
+    .hero {
+      background: var(--hero-bg); color: #fff; border-radius: var(--r-card);
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; }
+    .hero-val { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .hero-meta { display: flex; gap: 14px; font-size: 11px; opacity: 0.85; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.16); }
+
+    /* Dense 3x2 KPI Grid */
+    .sec-title { display: flex; justify-content: space-between; align-items: center; margin: 16px 2px 8px; font-size: 13px; font-weight: 800; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+      padding: 10px 8px; box-shadow: var(--shadow); text-align: center;
+    }
+    .kpi-l { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .kpi-v { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
+    .kpi-s { font-size: 10px; font-weight: 700; }
+    .c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-bad { color: var(--bad); }
+
+    /* Cards & Rows */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 12px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px; border-radius: var(--r-ctrl); background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 7px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .row-t { font-size: 12.5px; font-weight: 700; }
+    .row-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .badge { padding: 3px 8px; border-radius: var(--r-pill); font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: var(--warn-soft); color: var(--warn); }
+    .b-bad { background: var(--bad-soft); color: var(--bad); }
+    .b-acc { background: var(--accent-soft); color: var(--accent); }
+
+    .prog { height: 6px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 6px; }
+    .prog > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+    /* Quick Log Form inside Dense Page */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .ctrl {
+      display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-ctrl);
+    }
+    .ctrl input { width: 100%; border: none; background: transparent; outline: none; color: var(--text); font-size: 13px; font-weight: 700; font-family: inherit; }
+    .unit { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .btn {
+      width: 100%; height: 44px; border: none; border-radius: var(--r-ctrl);
+      background: var(--accent); color: var(--accent-fg); font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 446px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; box-shadow: var(--shadow);
+    }
+    .nav span { text-align: center; padding: 8px 4px; border-radius: var(--r-ctrl); font-size: 11px; font-weight: 700; color: var(--muted); }
+    .nav span.active { background: var(--accent-soft); color: var(--accent); }
+  </style>
+</head>
+<body data-id="engineering" data-mode="light">
+  <div class="app">
+    <div class="switcher">
+      <div class="sw-top">
+        <span>مقایسه ۳ هویت اختصاصی (صفحه شلوغ واقعی)</span>
+        <button class="mode-btn" id="mBtn" onclick="toggleMode()">حالت تیره</button>
+      </div>
+      <div class="sw-pills">
+        <button class="sw-pill active" onclick="setId('engineering',this)">۱. مهندسی و دقیق</button>
+        <button class="sw-pill" onclick="setId('organic',this)">۲. طبیعی و آرام</button>
+        <button class="sw-pill" onclick="setId('softm3',this)">۳. مدرن نرم (M3)</button>
+      </div>
+    </div>
+
+    <div class="head">
+      <div><h1>اتاق عملیات مزرعه</h1><p>سه‌شنبه ۱۸ آذر ۱۴۰۵ • ۳ سالن فعال</p></div>
+      <span class="badge b-ok">آفلاین امن</span>
+    </div>
+
+    <div class="chips">
+      <span class="chip active">همه سالن‌ها (۳)</span>
+      <span class="chip">هشدارها (۴)</span>
+      <span class="chip">جوجه‌کشی (۲)</span>
+      <span class="chip">انبار دان</span>
+      <span class="chip">سررسید مالی</span>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <span style="font-size:11.5px;opacity:.85">تولید تخم امروز (راندمان کل ۸۹.۴٪)</span>
+        <span style="background:rgba(255,255,255,.18);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">+۴.۸٪</span>
+      </div>
+      <div class="hero-val">۴,۸۲۰ <span style="font-size:13px;opacity:.8">عدد</span></div>
+      <div class="hero-meta">
+        <span>ضریب تبدیل: ۱.۶۸</span>
+        <span>مصرف دان: ۶۳ گرم/پرنده</span>
+        <span>تلفات: ۰.۱۲٪</span>
+      </div>
+    </div>
+
+    <!-- 6 Dense KPIs -->
+    <div class="sec-title"><span>شاخص‌های لحظه‌ای امروز</span><span class="badge b-acc">۶ شاخص</span></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-l">دمای سالن ۱</div><div class="kpi-v">۲۳.۵°</div><div class="kpi-s c-ok">ایده‌آل</div></div>
+      <div class="kpi"><div class="kpi-l">رطوبت سالن</div><div class="kpi-v">۵۸٪</div><div class="kpi-s c-ok">نرمال</div></div>
+      <div class="kpi"><div class="kpi-l">آب مصرفی</div><div class="kpi-v">۴۲۰ لیتر</div><div class="kpi-s c-ok">+۲٪</div></div>
+      <div class="kpi"><div class="kpi-l">تخم شکسته</div><div class="kpi-v">۱۸ عدد</div><div class="kpi-s c-warn">۰.۳۷٪</div></div>
+      <div class="kpi"><div class="kpi-l">موجودی دان</div><div class="kpi-v">۳.۴ تن</div><div class="kpi-s c-bad">۴ روز</div></div>
+      <div class="kpi"><div class="kpi-l">تراز نقدی</div><div class="kpi-v">۱۴۲ م‌ت</div><div class="kpi-s c-ok">مثبت</div></div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="sec-title"><span>هشدارها و سررسیدهای فوری</span><span class="badge b-bad">۳ مورد</span></div>
+    <div class="card">
+      <div class="row">
+        <div><div class="row-t">کمبود کنجاله سویا پلت</div><div class="row-s">موجودی ۳۲۰ کیلوگرم • حداقل مجاز ۵۰۰</div></div>
+        <span class="badge b-bad">بحرانی</span>
+      </div>
+      <div class="row">
+        <div><div class="row-t">پنجره هچ دستگاه شماره ۱</div><div class="row-s">روز ۱۹ از ۲۱ • رطوبت ۶۸٪ تثبیت شود</div></div>
+        <span class="badge b-warn">۲ روز</span>
+      </div>
+      <div class="row">
+        <div><div class="row-t">چک پرداختی خوراک طیور</div><div class="row-s">۲۵ آذر • ۴۵,۰۰۰,۰۰۰ تومان</div></div>
+        <span class="badge b-warn">۷ روز</span>
+      </div>
+    </div>
+
+    <!-- Flocks & Incubation -->
+    <div class="sec-title"><span>گله‌ها و جوجه‌کشی فعال</span><span class="badge b-ok">در جریان</span></div>
+    <div class="card">
+      <div class="row" style="display:block">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="row-t">سالن ۱ — مرندی قدیم (۴۵۵ قطعه)</div>
+          <span class="badge b-ok">سن ۱۳۶ روز</span>
+        </div>
+        <div class="row-s">۴۲ روز تا شروع تخم‌گذاری • وضعیت بستر: خشک</div>
+        <div class="prog"><i style="width:76%"></i></div>
+      </div>
+      <div class="row" style="display:block">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="row-t">ستر ۱ — تخم نطفه‌دار بومی (۱,۲۰۰ عدد)</div>
+          <span class="badge b-warn">۹۰٪ پیشرفت</span>
+        </div>
+        <div class="row-s">دما ۳۷.۵°C • رطوبت ۶۸٪ • نطفه‌سنجی ۸۸٪</div>
+        <div class="prog"><i style="width:90%"></i></div>
+      </div>
+    </div>
+
+    <!-- Quick Log -->
+    <div class="sec-title"><span>ثبت سریع دما و تلفات</span><span class="badge b-acc">میانبر</span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div class="ctrl"><input value="23.5" /><span class="unit">°C دما</span></div>
+        <div class="ctrl"><input value="58" /><span class="unit">٪ رطوبت</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="ctrl"><input value="0" /><span class="unit">تلفات</span></div>
+        <div class="ctrl"><input value="63" /><span class="unit">گرم دان</span></div>
+      </div>
+      <button class="btn">ثبت فوری گزارش امروز</button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <span class="active">داشبورد</span>
+    <span>ثبت روزانه</span>
+    <span>گله‌ها</span>
+    <span>انبار/مالی</span>
+  </nav>
+
+  <script>
+    function setId(id, btn) {
+      document.body.setAttribute('data-id', id);
+      document.querySelectorAll('.sw-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function toggleMode() {
+      const dark = document.body.getAttribute('data-mode') === 'dark';
+      document.body.setAttribute('data-mode', dark ? 'light' : 'dark');
+      document.getElementById('mBtn').textContent = dark ? 'حالت تیره' : 'حالت روشن';
+    }
+  </script>
+</body>
+</html>

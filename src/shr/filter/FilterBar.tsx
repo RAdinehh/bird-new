@@ -141,7 +141,7 @@ export function FilterBar<T>({
 
   return (
     <>
-      <div style={{
+      <div className="pm-ui-filter-bar" style={{
         display: 'flex', gap: 'var(--sp-2)',
         padding: 'var(--sp-2) var(--sp-3)',
         alignItems: 'center', overflowX: 'auto', scrollbarWidth: 'none',
@@ -149,11 +149,11 @@ export function FilterBar<T>({
         touchAction: 'pan-x',
       }}>
         <button type="button" onClick={() => setOpenFilters(true)}
-          aria-label="فیلترها" style={topBtn(activeCount > 0)}>
+          className="pm-ui-filter-btn" data-filter-kind="filter" data-active={activeCount > 0 ? 'true' : undefined} aria-label="فیلترها" style={topBtn(activeCount > 0)}>
           <IconFilter size={13} />
           <span>فیلتر</span>
           {activeCount > 0 && (
-            <span style={{
+            <span className="pm-ui-filter-count" style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               minWidth: 16, height: 16, padding: '0 4px',
               background: 'rgba(255,255,255,0.28)',
@@ -165,7 +165,7 @@ export function FilterBar<T>({
 
         {sortDefs.length > 0 && (
           <button type="button" onClick={() => setOpenSort(true)}
-            aria-label="مرتب‌سازی" style={topBtn(!!sortState)}>
+            className="pm-ui-filter-btn" data-filter-kind="sort" data-active={sortState ? 'true' : undefined} aria-label="مرتب‌سازی" style={topBtn(!!sortState)}>
             <IconSort size={13} />
             <span>{sortLabel || 'مرتب'}</span>
             {sortState && (
@@ -178,7 +178,7 @@ export function FilterBar<T>({
         
         {setGroupBy && (
           <button type="button" onClick={() => setOpenGroup(true)}
-            aria-label={t('label_group_by')} style={topBtn(groupBy !== 'none')}>
+            className="pm-ui-filter-btn" data-filter-kind="group" data-active={groupBy !== 'none' ? 'true' : undefined} aria-label={t('label_group_by')} style={topBtn(groupBy !== 'none')}>
             <span>{getGroupLabel(groupBy)}</span>
           </button>
         )}
@@ -218,7 +218,7 @@ export function FilterBar<T>({
 
         {activeCount > 0 && (
           <button type="button" onClick={resetAll}
-            aria-label="پاک کردن فیلترها"
+            className="pm-ui-filter-reset" aria-label="پاک کردن فیلترها"
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               width: 32, height: 32, padding: 0,
@@ -248,7 +248,7 @@ export function FilterBar<T>({
       </div>
 
       {chips.length > 0 && (
-        <div dir="rtl" style={{
+        <div className="pm-ui-filter-chips" dir="rtl" style={{
           display: 'flex', gap: 6,
           padding: '8px var(--sp-3)',
           alignItems: 'center',
@@ -260,7 +260,7 @@ export function FilterBar<T>({
           touchAction: 'pan-x',
         }}>
           {chips.map(c => (
-            <div key={c.key} style={{
+            <div key={c.key} className="pm-ui-filter-chip" style={{
               display: 'inline-flex', alignItems: 'center', gap: 4,
               padding: '4px 4px 4px 10px', height: 28,
               background: 'var(--card)',
@@ -275,7 +275,7 @@ export function FilterBar<T>({
               <span style={{ opacity: 1, color: 'var(--muted)' }}>·</span>
               <span>{c.text}</span>
               <button type="button" onClick={() => clearFilter(c.key)}
-                aria-label="حذف فیلتر"
+                className="pm-ui-filter-chip-x" aria-label="حذف فیلتر"
                 style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   width: 18, height: 18, flexShrink: 0, marginRight: 2,

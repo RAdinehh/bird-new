@@ -17,6 +17,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './shr/styles/global.css';
+import './shr/styles/bento/bento.css';
 import { registerSW } from 'virtual:pwa-register';
 import ErrorBoundary from './shr/components/ErrorBoundary';
 import { showAlert } from './cor/store/dialog';
@@ -42,7 +43,8 @@ try {
       s.animations,
       s.lowPowerMode,
       s.highContrast,
-      s.density
+      s.density,
+      s.uiStyle || 'classic'
     );
   }
 } catch (e) {

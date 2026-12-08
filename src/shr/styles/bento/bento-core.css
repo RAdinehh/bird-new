@@ -1,0 +1,382 @@
+/* ============================================================================
+   UI اختصاصی (ترکیب دقت مهندسی + گوشه‌های نرم)
+   - صفر رنگ جدید: تکیه ۱۰۰٪ بر توکن‌های رنگ فعلی global.css و applyTheme.ts
+   - ایزوله زیر html[data-ui="bento"] (صفر تداخل با حالت کلاسیک)
+   ============================================================================ */
+
+html[data-ui="bento"] {
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -8px rgba(15, 23, 42, 0.09);
+  --elev-1: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --elev-2: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --elev-3: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+}
+
+html[data-ui="bento"][data-theme="dark"] {
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elev-2: 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+  --elev-3: 0 14px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+html[data-ui="bento"] body,
+html[data-ui="bento"] #root {
+  font-variant-numeric: tabular-nums;
+}
+
+/* عمق یکدست مهندسی روی کارت‌های پروژه */
+html[data-ui="bento"] [style*="var(--card)"] {
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--r-lg) !important;
+}
+
+/* فیلدهای ورودی استاندارد (ارتفاع لمسی ۴۴px + فوکوس نرم) */
+html[data-ui="bento"] .pm-ui-input {
+  min-height: 44px;
+  border-radius: var(--r-md) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+html[data-ui="bento"] .pm-ui-input:focus-within,
+html[data-ui="bento"] .pm-ui-textarea:focus {
+  background: var(--card-solid) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+html[data-ui="bento"] .pm-ui-textarea {
+  border-radius: var(--r-md) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* واحد اندازه تمیز و بدون کادر (حذف Box-in-Box) */
+html[data-ui="bento"] .pm-ui-unit {
+  background: transparent !important;
+  border: none !important;
+  color: var(--muted) !important;
+  font-size: var(--fs-xs) !important;
+  font-weight: 600;
+  padding: 0 2px;
+  line-height: 1.4;
+}
+
+/* خلاصه محاسبات و زیربخش‌های شرطی با پس‌زمینه خنثی و آرام */
+html[data-ui="bento"] .pm-ui-summary-box {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+}
+
+/* دکمه‌ها و نسبت ۲ به ۱ در فوتر فرم‌ها */
+html[data-ui="bento"] .pm-ui-btn[data-size="md"] {
+  min-height: 44px;
+  border-radius: var(--r-md) !important;
+  font-weight: 700;
+}
+html[data-ui="bento"] .pm-ui-btn[data-variant="primary"] {
+  box-shadow: 0 4px 12px var(--accent-soft);
+}
+html[data-ui="bento"] .pm-ui-actions > [data-role="primary"] {
+  flex: 1.85 !important;
+}
+
+/* تیتر بخش‌های فرم با جداکننده تمیز و کادر آیکون */
+html[data-ui="bento"] .pm-ui-sec-head[data-divided="true"] {
+  border-top-style: solid !important;
+  padding-top: 14px !important;
+  margin-top: 6px;
+}
+html[data-ui="bento"] .pm-ui-sec-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+}
+
+/* گروه‌بندی کارت‌بندی‌شده بخش‌های فرم (فاصله‌گذاری استاندارد بدون فضای پرت) */
+html[data-ui="bento"] .pm-ui-form-section {
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  box-shadow: var(--elev-1);
+  margin-bottom: 0;
+}
+html[data-ui="bento"] .pm-ui-form-section > .pm-ui-sec-head {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+}
+html[data-ui="bento"] .pm-ui-form-section-body {
+  gap: 8px !important;
+}
+
+/* پس‌زمینه نرم و ریتم فاصله یکدست برای بدنه مودال */
+html[data-ui="bento"] .pm-ui-modal-body {
+  background: var(--bg);
+  padding: 10px 12px 14px !important;
+  gap: 10px !important;
+}
+
+/* هم‌ارتفاعی کامل Select و SmartSelect با Input */
+html[data-ui="bento"] .pm-ui-select:not([data-compact="true"]) {
+  min-height: 44px;
+  height: 44px !important;
+  border-radius: var(--r-md) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+/* داک شناور پایین */
+html[data-ui="bento"] nav[style*="position: fixed"] {
+  bottom: 10px !important;
+  width: calc(100% - 24px) !important;
+  max-width: 456px !important;
+  border-radius: var(--r-xl) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--elev-3) !important;
+  padding-bottom: 8px !important;
+}
+
+/* احترام کامل به حالت کم‌مصرف */
+html[data-ui="bento"].pm-low-power [style*="var(--card)"],
+html[data-ui="bento"].pm-low-power .pm-ui-btn[data-variant="primary"],
+html[data-ui="bento"].pm-low-power .pm-ui-form-section {
+  box-shadow: none !important;
+}
+
+/* کارت‌های هشدار/ظرفیت با پس‌زمینه خنثی و نوار وضعیت لبه راست */
+html[data-ui="bento"] .pm-ui-callout {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-inline-start: 3px solid var(--accent) !important;
+  color: var(--text) !important;
+  border-radius: var(--r-md) !important;
+}
+html[data-ui="bento"] .pm-ui-callout[data-tone="warn"] {
+  border-inline-start-color: var(--warn) !important;
+}
+html[data-ui="bento"] .pm-ui-callout[data-tone="warn"] > div:first-child > span:first-child {
+  color: var(--warn);
+}
+html[data-ui="bento"] .pm-ui-callout > div[style*="dashed"] {
+  border-top: 1px solid var(--border) !important;
+}
+
+/* زیربخش‌های شرطی (مثل اطلاعات گله مادر) بدون رنگ اضافه */
+html[data-ui="bento"] .pm-ui-sub-box {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+}
+
+/* استانداردسازی زیربخش شرطی (DepBox): فیلدهای سفید روی پس‌زمینه خنثی + تیتر خنثی */
+html[data-ui="bento"] .pm-ui-sub-box .pm-ui-input,
+html[data-ui="bento"] .pm-ui-sub-box .pm-ui-select,
+html[data-ui="bento"] .pm-ui-sub-box .pm-ui-textarea {
+  background: var(--card-solid) !important;
+}
+html[data-ui="bento"] .pm-ui-sub-box > div:first-child {
+  color: var(--text) !important;
+}
+
+/* حالت جمع‌شده FormSection بدون فاصله اضافی */
+html[data-ui="bento"] .pm-ui-form-section[data-collapsed="true"] > .pm-ui-sec-head {
+  margin-bottom: 0 !important;
+}
+
+/* فوکوس قرمز برای فیلدهای دارای خطا */
+html[data-ui="bento"] .pm-ui-input[style*="var(--danger)"]:focus-within,
+html[data-ui="bento"] .pm-ui-textarea[style*="var(--danger)"]:focus {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px var(--danger-soft) !important;
+}
+
+/* هم‌ارتفاعی کامل DatePicker با Input و Select (به‌جز حالت compact) */
+html[data-ui="bento"] .pm-ui-date-trigger:not([data-compact="true"]) {
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: var(--r-md) !important;
+}
+
+/* هماهنگی گوشه دکمه حذف (DeleteBtn) با فیلدهای کنارش */
+html[data-ui="bento"] .pm-ui-del-btn {
+  border-radius: var(--r-md) !important;
+}
+
+/* ============================================================================
+   لایه تکمیلی: سلسله‌مراتب تایپوگرافی + جزئیات حسی (Micro-interactions)
+   ============================================================================ */
+
+/* ۱. سلسله‌مراتب فونت: داده کاربر خواناتر و پروزن‌تر از برچسب */
+html[data-ui="bento"] [id^="modal-title-"] {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+html[data-ui="bento"] .pm-ui-form-section > .pm-ui-sec-head {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+html[data-ui="bento"] .pm-ui-modal-body label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+html[data-ui="bento"] .pm-ui-input input,
+html[data-ui="bento"] .pm-ui-textarea,
+html[data-ui="bento"] .pm-ui-select,
+html[data-ui="bento"] .pm-ui-date-trigger {
+  font-size: 14px !important;
+  font-weight: 500;
+}
+html[data-ui="bento"] .pm-ui-input input::placeholder,
+html[data-ui="bento"] .pm-ui-textarea::placeholder {
+  color: var(--dim);
+  opacity: 0.72;
+  font-weight: 400;
+}
+
+/* ۲. حس لمسی زنده هنگام ضربه روی دکمه‌ها و انتخابگرها (Tactile Press) */
+html[data-ui="bento"] .pm-ui-btn,
+html[data-ui="bento"] .pm-ui-del-btn,
+html[data-ui="bento"] .pm-ui-select,
+html[data-ui="bento"] .pm-ui-date-trigger {
+  transition: transform 100ms ease, border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+html[data-ui="bento"] .pm-ui-btn:not(:disabled):active,
+html[data-ui="bento"] .pm-ui-del-btn:active,
+html[data-ui="bento"] .pm-ui-select:not(:disabled):active,
+html[data-ui="bento"] .pm-ui-date-trigger:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ۳. شفافیت نرم شیشه‌ای برای داک پایین (Frosted Glass) */
+html[data-ui="bento"] nav[style*="position: fixed"] {
+  background: color-mix(in srgb, var(--card-solid) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ۴. نور لبه بالا در حالت شب برای عمق تمیز کارت‌ها (Dark Specular Edge) */
+html[data-ui="bento"][data-theme="dark"] .pm-ui-form-section {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--elev-1);
+}
+html[data-ui="bento"][data-theme="dark"] [style*="var(--card)"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow) !important;
+}
+
+/* احترام به حالت کم‌مصرف و کاهش حرکت */
+html[data-ui="bento"].pm-low-power nav[style*="position: fixed"] {
+  background: var(--card-solid) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-ui="bento"].pm-low-power .pm-ui-btn:active,
+html[data-ui="bento"].pm-low-power .pm-ui-select:active,
+html[data-ui="bento"].pm-low-power .pm-ui-date-trigger:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui="bento"] .pm-ui-btn:active,
+  html[data-ui="bento"] .pm-ui-del-btn:active,
+  html[data-ui="bento"] .pm-ui-select:active,
+  html[data-ui="bento"] .pm-ui-date-trigger:active {
+    transform: none;
+  }
+}
+
+/* بهبود کنتراست متن‌های راهنما و لینک‌های متنی در حالت دارک */
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-body [style*="var(--dim)"],
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-body [style*="var(--muted)"] {
+  color: color-mix(in srgb, var(--text) 68%, var(--muted) 32%);
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-body button[style*="text-decoration: underline"] {
+  color: color-mix(in srgb, var(--text) 76%, var(--accent) 24%) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================================
+   Glass System (فاز ۱ و ۲): لایه پوششی ظریف صرفاً برای سطوح شناور/ثابت
+   - انحصار به html[data-ui="bento"] (حالت کلاسیک کاملاً دست‌نخورده)
+   - ممنوعیت استفاده روی فرم‌ها، کارت‌های داده اصلی و دکمه‌های اصلی اقدام
+   - پشتیبانی از سناریوهای پیچیده (تودرتو/z-index بالا) و fallback خودکار
+   ============================================================================ */
+
+html[data-ui="bento"] {
+  --glass-mix: 88%;
+  --glass-blur: 12px;
+  --glass-bg: color-mix(in srgb, var(--card-solid) var(--glass-mix), transparent);
+  --glass-border: color-mix(in srgb, var(--border) 82%, transparent);
+  --glass-edge-dark: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html[data-ui="bento"][data-theme="dark"] {
+  --glass-mix: 86%;
+  --glass-bg: color-mix(in srgb, var(--card-solid) var(--glass-mix), var(--bg) calc(100% - var(--glass-mix)));
+}
+
+/* داک پایین ثابت */
+html[data-ui="bento"] nav[style*="position: fixed"] {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* هدر و فوتر مودال‌ها و دیالوگ‌ها (شامل مودال‌های لایه‌بالا مثل DatePicker) */
+html[data-ui="bento"] .pm-ui-modal-header,
+html[data-ui="bento"] .pm-ui-modal-footer {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+html[data-ui="bento"] .pm-ui-modal-header {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+html[data-ui="bento"] .pm-ui-modal-footer {
+  border-top: 1px solid var(--glass-border);
+}
+
+/* سناریوهای پیچیده/نادر: نوارهای شناور/عملیات چندتایی و پاپ‌آورهای روی محتوا */
+html[data-ui="bento"] [data-glass-surface="true"],
+html[data-ui="bento"] [role="dialog"] > header,
+html[data-ui="bento"] [role="dialog"] > footer {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* تقویت نور لبه در حالت دارک برای سطوح شیشه‌ای مجاز */
+html[data-ui="bento"][data-theme="dark"] nav[style*="position: fixed"],
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-header,
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-footer,
+html[data-ui="bento"][data-theme="dark"] [data-glass-surface="true"] {
+  box-shadow: var(--glass-edge-dark);
+}
+
+/* تضمین مات ماندن بدنه فرم‌ها، کارت‌های داده و دکمه‌های اصلی اقدام */
+html[data-ui="bento"] .pm-ui-modal-body,
+html[data-ui="bento"] .pm-ui-form-section,
+html[data-ui="bento"] .pm-ui-btn--primary {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -156,7 +156,7 @@ export default function SmartSelect({
         aria-label={required ? `${placeholder} (اجباری)` : placeholder}
         aria-invalid={!!error}
         aria-required={required}
-        style={{
+        className="pm-ui-select" data-compact={compact ? "true" : "false"} style={{
           width: '100%', height, boxSizing: 'border-box',
           textAlign: 'right',
           padding: compact ? '0 8px' : (current?.icon ? '0 10px' : '0 8px'),

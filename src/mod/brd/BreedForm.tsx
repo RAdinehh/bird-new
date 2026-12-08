@@ -268,7 +268,7 @@ export default function BreedForm({
       </div>
 
       <Field label="هدف پرورش" hint="می‌تونی چند تا انتخاب کنی" error={errors.purposes?.message}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+        <div className="pm-brd-purpose-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           {PURPOSE_OPTIONS.map(opt => {
             const active = watchedPurposes.includes(opt.key);
             return (
@@ -287,10 +287,10 @@ export default function BreedForm({
 
       {std && (
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
-            {std.production?.eggsPerYear && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
-            {std.production?.peakLayingPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
+            <div className="pm-brd-std-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
+            {std.production?.eggsPerYear && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
+            {std.biology?.layingStartDay && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
+            {std.production?.peakLayingPct && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
             {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
             {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('hatch')} {fmt.num(std.production.hatchabilityPct)}٪</div>}
           </div>

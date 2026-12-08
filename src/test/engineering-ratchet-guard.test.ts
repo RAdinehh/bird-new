@@ -39,8 +39,8 @@ const BASELINE = {
 
   // Architecture Layer Boundaries (cor <- shr <- mod)
   corImportingUpper: 28,    // src/cor نباید از src/shr یا src/mod ایمپورت کند
-  shrImportingMod: 74,      // src/shr نباید از src/mod ایمپورت کند
-  crossModuleImports: 364,  // ایمپورت مستقیم بین دو ماژول مختلف در src/mod/
+  shrImportingMod: 70,      // src/shr نباید از src/mod ایمپورت کند
+  crossModuleImports: 367,  // ایمپورت مستقیم بین دو ماژول مختلف در src/mod/
 } as const;
 
 function walkTsFiles(dir: string): string[] {

@@ -1,5 +1,5 @@
 import { t } from '../../../shr/domain/dictionary';
-import { SectionHeader } from '../../../shr/components/SectionHeader';
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * FlockDetailsSection.tsx — تاریخ‌ها + هزینه‌ها + واکسن + یادداشت
@@ -33,7 +33,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
   const fmt = useFormat();
   return (
     <>
-      <SectionHeader icon="date" title="تاریخ‌ها" />
+      <FormSection icon="date" title="تاریخ‌ها" divided={false}>
 
       <Grid2>
         <Field
@@ -58,7 +58,9 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       </Grid2>
 
-      <SectionHeader icon="cost_ledger" title="هزینه‌ها" />
+      </FormSection>
+
+      <FormSection icon="cost_ledger" title="هزینه‌ها" divided={false}>
       <Grid2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
           <Field label={isSourceLinked ? <span>قیمت هر پرنده <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /></span> : 'قیمت هر پرنده'} hint={isSourceLinked && form.sourceInvoiceId ? 'برای تغییر، فاکتور را ویرایش کنید' : undefined} error={showError('purchasePrice')} onTouch={() => markTouched('purchasePrice')}>
@@ -81,7 +83,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
       </div>
 
       {liveCosts.total > 0 && (
-        <div style={{ padding: 'var(--pad-comfy)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 'var(--fs-sm)' }}>
+        <div className="pm-ui-summary-box" style={{ padding: 'var(--pad-comfy)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 'var(--fs-sm)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--muted)' }}>
             <span>قیمت پرنده‌ها:</span>
             <span style={{ color: 'var(--text)', fontWeight: 600 }}>{fmt.money(liveCosts.bird)}</span>
@@ -111,7 +113,9 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </div>
       )}
 
-      <SectionHeader icon="vet_injection" title="برنامه واکسن" />
+      </FormSection>
+
+      <FormSection icon="daily_log" title="تنظیمات تکمیلی" divided={false}>
       {vaccineEnabled && (
         <Field
           label="برنامه واکسن"
@@ -135,10 +139,11 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
         </Field>
       )}
 
-      <SectionHeader icon="daily_log" title={t('label_notes')} />
+      
       <Field label={t('label_notes')}>
         <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
       </Field>
+          </FormSection>
     </>
   );
 }

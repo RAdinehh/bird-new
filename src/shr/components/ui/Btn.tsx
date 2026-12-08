@@ -23,7 +23,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(({  variant = 'ghost'
   };
   const isDisabled = disabled || loading;
   return (
-    <button ref={ref} {...rest} disabled={isDisabled} style={{
+    <button ref={ref} {...rest} disabled={isDisabled} data-variant={variant} data-size={size} className={['pm-ui-btn', rest.className].filter(Boolean).join(' ')} style={{
       height: size === 'sm' ? 32 : 38,
       padding: size === 'sm' ? '0 12px' : '0 16px',
       borderRadius: 'var(--r-md)', fontFamily: 'inherit',
@@ -59,9 +59,9 @@ export function BtnRow({ children }: { children: React.ReactNode }) {
       })
     : rawItems;
   return (
-    <div style={{ display: 'flex', gap: 'var(--sp-2)', width: '100%' }}>
+    <div className="pm-ui-actions" style={{ display: 'flex', gap: 'var(--sp-2)', width: '100%' }}>
       {items.map((child, i) => (
-        <div key={i} style={{ flex: 1, minWidth: 0, display: 'flex' }}>
+        <div key={i} data-role={isPrimary(child) ? 'primary' : 'secondary'} style={{ flex: 1, minWidth: 0, display: 'flex' }}>
           {React.isValidElement(child)
             ? React.cloneElement(child as React.ReactElement<{ style?: React.CSSProperties }>, {
                 style: { flex: 1, ...((child as React.ReactElement<{ style?: React.CSSProperties }>).props.style || {}) },
@@ -79,6 +79,7 @@ export function DeleteBtn({ onClick, title = t('action_delete'), size = 'md' }: 
   return (
     <button
       type="button"
+      className="pm-ui-del-btn"
       onClick={onClick}
       title={title}
       aria-label={title}

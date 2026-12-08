@@ -39,7 +39,7 @@ interface Props {
 // ═══ کارت اطلاعات (2 ستونه) ═══
 function StatBox({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
-    <div style={{
+    <div className="pm-brd-stat-box" style={{
       padding: 'var(--pad-tight)',
       background: 'var(--input-bg)',
       borderRadius: 'var(--r-sm)',
@@ -52,7 +52,7 @@ function StatBox({ icon, label, value }: { icon: string; label: string; value: s
         <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', fontWeight: 600 }}>
           {label}
         </div>
-        <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)' }}>
+        <div className="pm-brd-stat-val" style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)' }}>
           {value}
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
 
       {/* 🆕 کارت اطلاعات (پویا — فقط بعد از انتخاب پرنده) */}
       {stats && (
-        <div style={{ marginTop: 8 }}>
+        <div className="pm-brd-info-section" style={{ marginTop: 8 }}>
           <div style={{
             fontSize: 'var(--fs-xs)',
             fontWeight: 700,
@@ -147,7 +147,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
           }}>
             <OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اطلاعات {form.name}
           </div>
-          <div style={{
+          <div className="pm-brd-stats-grid" style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: 6,
@@ -171,7 +171,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
         </div>
       )}
 
-      <div style={{
+      <div className="pm-brd-tip-box" style={{
         fontSize: 'var(--fs-xs)',
         color: 'var(--muted)',
         lineHeight: 1.7,

@@ -11,7 +11,7 @@ export function DepBox({ title, children, tone = 'accent' }: { title: string; ch
   const s = tone === 'purple' ? 'var(--purple-soft)' : 'var(--accent-soft)';
   const b = tone === 'purple' ? 'var(--purple)' : 'var(--accent-border)';
   return (
-    <div style={{ background: s, border: `1px dashed ${b}`, borderRadius: 'var(--r-md)', padding: 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginTop: 4 }}>
+    <div className="pm-ui-sub-box" style={{ background: s, border: `1px dashed ${b}`, borderRadius: 'var(--r-md)', padding: 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginTop: 4 }}>
       <div style={{ fontSize: 'var(--fs-xs)', color: c, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 'var(--sp-2)', paddingBottom: 'var(--sp-2)', borderBottom: '1px solid var(--border)' }}>
         <span style={{ width: 6, height: 6, borderRadius: '50%', background: c }} />
         {title}

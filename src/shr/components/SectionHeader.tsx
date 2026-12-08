@@ -31,6 +31,8 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div
+      className="pm-ui-sec-head"
+      data-divided={divided ? 'true' : 'false'}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -55,7 +57,7 @@ export function SectionHeader({
         }}
       >
         {(icon || concept) && (
-          <OptionIcon icon={icon} concept={concept} size={iconSize} />
+          <span className="pm-ui-sec-ico" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><OptionIcon icon={icon} concept={concept} size={iconSize} /></span>
         )}
         <span>{title}</span>
       </span>

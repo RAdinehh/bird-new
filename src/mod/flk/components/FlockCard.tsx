@@ -326,7 +326,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {(bird || breed) && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>پرنده و نژاد</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>پرنده و نژاد</div>
  <RowGrid>
  {bird && <Row l={t('bird')}v={<EntityLink type="bird"id={bird.id} label={bird.name} />} />}
  {breed && <Row l={t('breed')}v={<EntityLink type="breed"id={breed.id} label={breed.name} badge badgeBg="var(--purple-soft)"/>} />}
@@ -339,7 +339,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {(hall || zone) && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مکان</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مکان</div>
  <RowGrid>
  {hall && <Row l={t('hall')}v={<EntityLink type="hall"id={hall.id} label={hall.name} />} />}
  {zone && <Row l={t('hall_section')}v={<EntityLink type="zone"id={zone.id} label={zone.name} />} />}
@@ -347,7 +347,7 @@ export default function FlockCard(props: FlockCardProps) {
  </>
  )}
 
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>مشخصات</div>
  <RowGrid>
  {f.hatchId && (() =>{
  const incState = useInc.getState();
@@ -405,7 +405,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {(f.hatchDate || f.purchaseDate || f.startDate) && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>تاریخ‌ها</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>تاریخ‌ها</div>
  <RowGrid>
  {f.hatchDate && <Row l={t('hatch')}v={getGlobalFormat().date(f.hatchDate)} />}
  {f.purchaseDate && <Row l={t('purchase')}v={getGlobalFormat().date(f.purchaseDate)} />}
@@ -416,8 +416,9 @@ export default function FlockCard(props: FlockCardProps) {
 
  {(costs.total >0 || consumption.totalCost >0) && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>هزینه‌ها</div>
- <RowGrid>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>هزینه‌ها</div>
+ <div className="pm-ui-financial-grid">
+      <RowGrid>
  {costs.birdCost >0 && <Row l="قیمت پرنده‌ها"v={fmt.money(costs.birdCost)} />}
  {costs.delivery >0 && <Row l={t('flock_shipping_cost')}v={fmt.money(costs.delivery)} />}
  {costs.other >0 && <Row l={t('label_other')}v={fmt.money(costs.other)} />}
@@ -448,6 +449,7 @@ export default function FlockCard(props: FlockCardProps) {
  )}
  {totalCost >0 && !hasConsignmentLosses && (f.currentCount || 0) >0 && <Row l="هر پرنده"v={fmt.money(Math.round(totalCost / (f.currentCount || 1)))} accent />}
  </RowGrid>
+      </div>
  </>
  )}
 
@@ -460,7 +462,7 @@ export default function FlockCard(props: FlockCardProps) {
  const color = isProfit ? 'var(--accent)': 'var(--danger)';
  return (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>درآمد و سود</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>درآمد و سود</div>
  <RowGrid>
  {f.hatchId && (() =>{
  const incState = useInc.getState();
@@ -504,7 +506,7 @@ export default function FlockCard(props: FlockCardProps) {
  <>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%'}}>
  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
- <span style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>گله ادغام‌شده</span>
+ <span className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>گله ادغام‌شده</span>
  <HelpIcon text={HELP.flk.merged} />
  <span style={{
  fontSize: 'var(--fs-2xs)',
@@ -547,7 +549,7 @@ export default function FlockCard(props: FlockCardProps) {
  if (!hasAnyQty && cons.totalCost === 0) return null;
  return (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'flex', alignItems: 'center', gap: 4 }}>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', display: 'flex', alignItems: 'center', gap: 4 }}>
  مصرف انبار
  <HelpIcon text={HELP.flk.consumption} />
  </div>
@@ -574,7 +576,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {f.notes && (
  <>
- <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
+ <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>{t('label_notes')}</div>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7, padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)'}}>{f.notes}</div>
  </>
  )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Btn } from './index';
 import { ActionMenu } from './ActionMenu';
 
@@ -14,8 +14,28 @@ export interface CardAction {
   group?: string;
 }
 
-function getLayout(total: number): { cols: number[][]; visible: number; more: number } {
+function useIsBentoUi(): boolean {
+  const [isBento, setIsBento] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui') === 'bento'
+  );
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    const el = document.documentElement;
+    const sync = () => setIsBento(el.getAttribute('data-ui') === 'bento');
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(el, { attributes: true, attributeFilter: ['data-ui'] });
+    return () => obs.disconnect();
+  }, []);
+  return isBento;
+}
+
+function getLayout(total: number, maxCap: number): { cols: number[][]; visible: number; more: number } {
   if (total === 0) return { cols: [], visible: 0, more: 0 };
+  if (maxCap <= 3) {
+    const vis = Math.min(total, 3);
+    return { cols: [[vis]], visible: vis, more: Math.max(0, total - vis) };
+  }
   if (total === 1) return { cols: [[1]], visible: 1, more: 0 };
   if (total === 2) return { cols: [[2]], visible: 2, more: 0 };
   if (total === 3) return { cols: [[3]], visible: 3, more: 0 };
@@ -27,21 +47,19 @@ function getLayout(total: number): { cols: number[][]; visible: number; more: nu
 
 export function CardActions({ actions }: { actions: CardAction[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isBentoUi = useIsBentoUi();
 
-  // 🆕 مرتب‌سازی هوشمند بر اساس وزن (اولویت) و نوع دکمه
   const getPriority = (a: CardAction) => {
     if (a.priority !== undefined) return a.priority;
-    if (a.variant === 'danger' || a.variant === 'danger-outline') return 99; // مخرب‌ها همیشه آخر
-    if (a.variant === 'primary') return 10; // اقدامات اصلی اول
-    if (a.variant === 'subtle') return 50;  // اقدامات کم‌اهمیت‌تر
-    return 20; // outline (پیش‌فرض)
+    if (a.variant === 'danger' || a.variant === 'danger-outline') return 99;
+    if (a.variant === 'primary') return 10;
+    if (a.variant === 'subtle') return 50;
+    return 20;
   };
 
-  // ۱. فیلتر دکمه‌های مخفی
   const visible = actions.filter(a => !a.hidden);
   if (visible.length === 0) return null;
 
-  // ۲. گروه‌بندی
   const groups = new Map<string, CardAction[]>();
   const singles: CardAction[] = [];
 
@@ -54,23 +72,20 @@ export function CardActions({ actions }: { actions: CardAction[] }) {
     }
   });
 
-  // ۳. ساخت واحدهای قابل مرتب‌سازی (تک دکمه‌ها یا گروه‌ها)
   const units = [
     ...singles.map(a => ({ items: [a], weight: getPriority(a) })),
     ...Array.from(groups.values()).map(grp => ({
       items: grp,
-      weight: Math.min(...grp.map(getPriority))
-    }))
+      weight: Math.min(...grp.map(getPriority)),
+    })),
   ];
 
-  // ۴. مرتب‌سازی واحدها
   units.sort((a, b) => a.weight - b.weight);
 
-  // ۵. محاسبه حد مجاز دکمه‌های قابل نمایش
-  const theoreticalLayout = getLayout(visible.length);
+  const maxCap = isBentoUi ? 3 : 6;
+  const theoreticalLayout = getLayout(visible.length, maxCap);
   const maxVisible = theoreticalLayout.visible;
 
-  // ۶. تخصیص واحدها به ردیف اصلی یا منوی بیشتر (با حفظ گروه‌ها)
   const mainActions: CardAction[] = [];
   const hiddenActions: CardAction[] = [];
 
@@ -82,8 +97,7 @@ export function CardActions({ actions }: { actions: CardAction[] }) {
     }
   }
 
-  // ۷. چیدمان نهایی بر اساس تعداد واقعی دکمه‌های اصلی
-  const layout = getLayout(mainActions.length);
+  const layout = getLayout(mainActions.length, maxCap);
   const rows: CardAction[][] = [];
   let idx = 0;
   for (const rowCols of layout.cols) {
@@ -92,42 +106,63 @@ export function CardActions({ actions }: { actions: CardAction[] }) {
     idx += count;
   }
 
+  const hasExplicitPrimary = mainActions.some(a => a.variant === 'primary');
+
   return (
     <>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', paddingTop: 'var(--sp-2)', width: '100%' }}>
+      <div
+        className="pm-ui-card-actions"
+        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', paddingTop: 'var(--sp-2)', width: '100%' }}
+      >
         {rows.map((row, ri) => (
-          <div key={ri} style={{ display: 'grid', gridTemplateColumns: 'repeat(' + row.length + ', 1fr)', gap: 'var(--sp-2)' }}>
-            {row.map((action, i) => (
-              <Btn
-                key={i}
-                size="sm"
-                variant={action.variant || 'outline'}
-                disabled={action.disabled}
-                onClick={(e) => { e.stopPropagation(); action.onClick(); }}
-                style={{ width: '100%', justifyContent: 'center', padding: '8px 4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-              >
-                {action.label}
-              </Btn>
-            ))}
+          <div
+            key={ri}
+            className="pm-ui-card-actions-row"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(' + row.length + ', minmax(0, 1fr))', gap: 'var(--sp-2)' }}
+          >
+            {row.map((action, i) => {
+              const isAutoPrimary =
+                isBentoUi &&
+                !hasExplicitPrimary &&
+                ri === 0 &&
+                i === 0 &&
+                action.variant !== 'danger' &&
+                action.variant !== 'danger-outline';
+              return (
+                <Btn
+                  key={i}
+                  size="sm"
+                  variant={action.variant || 'outline'}
+                  disabled={action.disabled}
+                  data-primary-slot={isAutoPrimary ? 'true' : undefined}
+                  className="pm-ui-card-action-btn"
+                  onClick={(e) => { e.stopPropagation(); action.onClick(); }}
+                  style={{ width: '100%', minWidth: 0, justifyContent: 'center', padding: '8px 4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+                >
+                  {action.label}
+                </Btn>
+              );
+            })}
           </div>
         ))}
         {hiddenActions.length > 0 && (
           <Btn
             size="sm"
             variant="outline"
+            className="pm-ui-card-actions-more"
             onClick={(e) => { e.stopPropagation(); setMenuOpen(true); }}
-            style={{ 
-              width: '100%', 
-              justifyContent: 'center', 
-              padding: '8px 4px', 
-              whiteSpace: 'nowrap', 
-              overflow: 'hidden', 
+            style={{
+              width: '100%',
+              justifyContent: 'center',
+              padding: '8px 4px',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
               textOverflow: 'ellipsis',
               color: 'var(--info)',
-              borderColor: 'var(--accent)'
+              borderColor: 'var(--accent)',
             }}
           >
-            بیشتر
+            {isBentoUi ? `بیشتر (${hiddenActions.length})` : 'بیشتر'}
           </Btn>
         )}
       </div>

@@ -48,13 +48,14 @@ export function Tabs<T extends string = string>({
           50% { transform: scale(1.25); opacity: 0.75; }
         }
       `}</style>
-      <div style={{
+      <div className="pm-ui-tabs-bar" style={{
         display: 'flex', alignItems: 'stretch',
         borderBottom: '1px solid var(--border)',
         background: 'var(--header-bg)',
         position: 'sticky', top: 52, zIndex: 11,
       }}>
         <div
+          className="pm-ui-tabs-scroll"
           ref={barRef}
           style={{
           flex: 1, minWidth: 0,
@@ -65,7 +66,9 @@ export function Tabs<T extends string = string>({
           {tabs.map(t => (
             <div
               key={t.id}
+              className="pm-ui-tab-item"
               data-tab-id={t.id}
+              data-active={activeTab === t.id ? 'true' : undefined}
               onClick={() => onTabChange(t.id)}
               style={{
                 padding: '11px 14px',

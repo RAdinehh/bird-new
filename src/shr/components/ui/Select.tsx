@@ -187,7 +187,7 @@ export function Select({
       <button
         type="button"
         id={id}
-        className={className}
+        className={['pm-ui-select', className].filter(Boolean).join(' ')}
         disabled={disabled}
         onClick={() => { if (!disabled) { setOpen(true); setQuery(""); } }}
         aria-haspopup="listbox"
