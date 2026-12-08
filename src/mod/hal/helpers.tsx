@@ -1,3 +1,4 @@
+import { Row } from '../../shr/components/ui/Row';
 import { renderMaybeIcon } from '../../shr/components/OptionIcon';
 import React from 'react';
 /**
@@ -98,36 +99,25 @@ export function RowWithStatus({
   hint?: string;
 }) {
   const defaultIcon = tone === 'good' ? 'status_active'
-             : tone === 'warn' ? 'alert_important'
-             : tone === 'danger' ? 'alert_critical'
-             : null;
+    : tone === 'warn' ? 'alert_important'
+    : tone === 'danger' ? 'alert_critical'
+    : null;
   const showIcon = icon || defaultIcon;
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      fontSize: 'var(--fs-sm)',
-      padding: 'var(--pad-tight)',
-      background: 'var(--input-bg)',
-      borderRadius: 'var(--r-sm)',
-      gap: 'var(--sp-2)',
-    }}>
-      <span style={{ color: 'var(--muted)', flexShrink: 0 }}>{l}:</span>
-      <span style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 'var(--sp-1)',
-        fontWeight: 600,
-        fontVariantNumeric: 'tabular-nums',
-        minWidth: 0,
-      }}>
-        {showIcon && <span style={{ fontSize: 'var(--fs-sm)', flexShrink: 0 }}>{renderMaybeIcon(showIcon, 14)}</span>}
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {v}{hint && <span style={{ color: 'var(--muted)', fontWeight: 500, marginRight: 4 }}> • {hint}</span>}
+    <Row
+      l={l}
+      warn={tone === 'warn' || tone === 'danger'}
+      fullWidth
+      v={
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--sp-1)', minWidth: 0 }}>
+          {showIcon && <span style={{ fontSize: 'var(--fs-sm)', flexShrink: 0 }}>{renderMaybeIcon(showIcon, 14)}</span>}
+          <span>
+            {v}
+            {hint && <span style={{ color: 'var(--muted)', fontWeight: 500, marginRight: 4 }}> • {hint}</span>}
+          </span>
         </span>
-      </span>
-    </div>
+      }
+    />
   );
 }
 

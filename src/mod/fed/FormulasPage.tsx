@@ -1,3 +1,4 @@
+import { RowGrid } from '../../shr/components/ui/Row';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
@@ -307,18 +308,18 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
  </div>
 
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مواد مغذی</SectionTitle>
- <Grid2>
+ <RowGrid>
  <Row l={t('nutrient_protein')}v={`${fmt.num(n.protein)} ٪`} />
  <Row l={t('nutrient_energy')}v={`${fmt.num(n.energy)} kcal`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('calcium')}v={`${fmt.num(n.calcium)} ٪`} />
  <Row l={t('nutrient_phosphorus')}v={`${fmt.num(n.phosphorus)} ٪`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('nutrient_methionine')}v={`${fmt.num(n.methionine)} ٪`} />
  <Row l={t('nutrient_lysine')}v={`${fmt.num(n.lysine)} ٪`} />
- </Grid2>
+ </RowGrid>
 
  {n.price >0 ? (
  <>

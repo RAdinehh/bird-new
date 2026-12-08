@@ -12,7 +12,7 @@ import { useTra, DEAL_LABEL, type Deal, type DealType, type SettlementType, type
 
 const DEAL_ICON: Record<string, string> = { consignment: 'deal_consignment', partnership: 'deal_partnership', barter: 'deal_barter', rental: 'deal_rental' };
 import { generateDealNumber, dealAgingLevel } from './calc';
-import { Row, SectionTitle } from './helpers';
+import { Row, RowGrid, SectionTitle } from './helpers';
 import { useNavigate } from 'react-router-dom';
 import { useCtc } from '../ctc/store';
 import { useFlk, getAgeDays, getLifecycle } from '../flk/store';
@@ -589,19 +589,19 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
  {(d.dealNumber || d.startDate || d.settlementType) && (
  <>
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات قرارداد</SectionTitle>
- <Grid2>
+ <RowGrid>
  {d.dealNumber ? <Row l="شماره قرارداد"v={fmt.code(d.dealNumber)} />: null}
  {d.startDate ? <Row l="دوره"v={d.endDate ? `${fmt.date(d.startDate)} تا ${fmt.date(d.endDate)}`: fmt.date(d.startDate)} />: null}
  {d.settlementType ? <Row l="نوع تسویه"v={d.settlementType === 'percent'? 'کمیسیون درصدی': d.settlementType === 'barter'? 'تهاتر مستقیم': d.settlementType} />: null}
  {d.settlementValue ? <Row l="مقدار تسویه"v={fmt.num(d.settlementValue)} />: null}
- </Grid2>
+ </RowGrid>
  </>
  )}
 
  {(d.goods && d.goods.length >0) && (
  <>
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>کالاها و موجودی</SectionTitle>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {d.goods.map(g =>{
  const out = (d.deliveries || []).filter(dv =>dv.goodId === g.id && dv.type === 'out').reduce((s, dv) =>s + (Number(dv.quantity) || 0), 0);
  const ret = (d.deliveries || []).filter(dv =>dv.goodId === g.id && dv.type === 'return').reduce((s, dv) =>s + (Number(dv.quantity) || 0), 0);
@@ -613,15 +613,15 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
  <Row key={g.id} l={g.name} v={`تحویل: ${fmt.count(delivered)} | فروش: ${fmt.count(sold)} | مانده: ${fmt.count(inHand)}`} />
  );
  })}
- </div>
+ </RowGrid>
  </>
  )}
 
  <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>خلاصه مالی</SectionTitle>
- <Grid2>
+ <RowGrid>
  <Row l="فروش کل"v={fmt.money((d.sales || []).reduce((s, x) =>s + ((Number(x.quantity) || 0) * (Number(x.unitPrice) || 0)), 0))} />
  <Row l="دریافت‌شده"v={fmt.money((d.payments || []).filter(p =>p.direction === 'in').reduce((s, p) =>s + (Number(p.amount) || 0), 0))} />
- </Grid2>
+ </RowGrid>
  <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 6 }}>
  <button type="button"onClick={(e) =>{ e.stopPropagation(); setPrintDeal(d); }}
  style={{ padding: '6px 12px', background: 'var(--btn-bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontFamily: 'inherit', fontSize: 'var(--fs-xs)', fontWeight: 600, cursor: 'pointer'}}>

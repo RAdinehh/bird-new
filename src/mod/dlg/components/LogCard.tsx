@@ -1,3 +1,4 @@
+import { RowGrid } from '../../../shr/components/ui/Row';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { createElement } from "react";
@@ -182,7 +183,7 @@ export default function LogCard(props: LogCardProps) {
     >
  {flock ? <Row l={t('flock')}v={createElement(EntityLink, { type: "flock", id: flock.id, label: flock.name })} />: null}
  <LogSection title="محیط">
- <Grid2>
+ <RowGrid>
  {l.temperature !== null && <Row l="دما"v={`${fmt.num(l.temperature)} °C`} warn={tIsBad} />}
  {l.humidity !== null && <Row l="رطوبت"v={`${fmt.num(l.humidity)} ٪`} warn={hIsBad} />}
  {(l.temperatureMin !== null || l.temperatureMax !== null) && (
@@ -193,7 +194,7 @@ export default function LogCard(props: LogCardProps) {
  )}
  {l.ventilation !== 'ok'&& <Row l="تهویه"v={VENTILATION_LABEL[l.ventilation] || '—'} />}
  {l.litter !== 'dry'&& <Row l={t('litter')}v={LITTER_LABEL[l.litter] || '—'} />}
- </Grid2>
+ </RowGrid>
  </LogSection>
 
  {(l.behavior !== 'active'|| l.distribution !== 'uniform'|| l.sound !== 'normal'|| l.appearance) && (
@@ -209,7 +210,7 @@ export default function LogCard(props: LogCardProps) {
 
  {(l.feedDelivered !== null || l.waterAmount !== null) && (
  <LogSection title="تغذیه و آب">
- <Grid2>
+ <RowGrid>
  {l.feedType && <Row l="جیره/دان"v={l.feedType} />}
  {l.feedDelivered !== null && <Row l="دان داده‌شده"v={`${fmt.num(l.feedDelivered)} کیلوگرم`} />}
  {l.feedConsumed !== null && l.feedConsumed !== undefined && l.feedConsumed !== l.feedDelivered && (
@@ -230,20 +231,20 @@ export default function LogCard(props: LogCardProps) {
  if (!l.waterAmount || !effectiveFeed || effectiveFeed <= 0) return null;
  return <Row l="نسبت آب/دان"v={fmt.code((l.waterAmount / effectiveFeed).toFixed(2))} />;
  })()}
- </Grid2>
+ </RowGrid>
  </LogSection>
  )}
 
  {((l.eatingEggs || 0) + (l.fertileEggs || 0) + (l.brokenEggs || 0) + (l.otherEggs || 0)) >0 && (
  <LogSection title={t('egg')}>
- <Grid2>
+ <RowGrid>
  {l.eatingEggs ? <Row l="خوراکی"v={fmt.count(l.eatingEggs)} />: null}
  {l.fertileEggs ? <Row l="نطفه‌دار"v={fmt.count(l.fertileEggs)} />: null}
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  {l.brokenEggs ? <Row l="شکسته"v={fmt.count(l.brokenEggs)} />: null}
  {l.otherEggs ? <Row l={t('label_other')}v={fmt.count(l.otherEggs)} />: null}
- </Grid2>
+ </RowGrid>
  <Row l="مجموع"v={fmt.num((l.eatingEggs||0)+(l.fertileEggs||0)+(l.brokenEggs||0)+(l.otherEggs||0))} />
  </LogSection>
  )}
@@ -267,16 +268,16 @@ export default function LogCard(props: LogCardProps) {
  const cvLbl = cvText(cv);
  return (
  <LogSection title="وزن‌کشی">
- <Grid2>
+ <RowGrid>
  <Row l="تعداد نمونه"v={fmt.count(weights.length)} />
  <Row l="میانگین"v={formatWeightGrams(avg)} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  {l.weightGender ? (
  <Row l={t('label_gender')}v={GENDER_LABEL[l.weightGender] || l.weightGender} />
  ) : <div />}
  <Row l="ضریب تغییرات"v={`${fmt.num(cv)}٪`} />
- </Grid2>
+ </RowGrid>
  <div style={{ fontSize: 'var(--fs-xs)', color: cvLbl.color, fontWeight: 600, paddingRight: 4, marginTop: 2 }}>
  {cvLbl.text}
  </div>
@@ -296,15 +297,15 @@ export default function LogCard(props: LogCardProps) {
  return (
  <LogSection title="سلامت">
  {hasDeaths && (
- <Grid2>
+ <RowGrid>
  {deaths.map(d =>(
  <Row key={d.id} l={t('mortality')}v={`${fmt.num(d.count)} پرنده`} warn={isMortalityHigh} />
  ))}
- </Grid2>
+ </RowGrid>
  )}
 
  {hasVaccines && (
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: hasDeaths ? 8 : 0 }}>
+ <RowGrid>
  {vaccines.map(v =>{
  const methodLabel = v.method ? (VET_METHOD_LABEL[v.method] || v.method) : null;
  const detail = [
@@ -315,11 +316,11 @@ export default function LogCard(props: LogCardProps) {
  ].filter(Boolean).join('• ');
  return <Row key={v.id} l={t('vaccine')}v={detail} />;
  })}
- </div>
+ </RowGrid>
  )}
 
  {hasMeds && (
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: (hasDeaths || hasVaccines) ? 8 : 0 }}>
+ <RowGrid>
  {medications.map(m =>{
  const methodLabel = m.method ? (VET_METHOD_LABEL[m.method] || m.method) : null;
  const detail = [
@@ -331,7 +332,7 @@ export default function LogCard(props: LogCardProps) {
  ].filter(Boolean).join('• ');
  return <Row key={m.id} l="دارو"v={detail} />;
  })}
- </div>
+ </RowGrid>
  )}
  </LogSection>
  );

@@ -276,10 +276,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  );
  })}
  </div>
- <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
- <span>جمع کل:</span>
- <span>{fmt.money(inv.total, { withUnit: false })} {t('unit_toman')}</span>
- </div>
+ <Row l="جمع کل" v={`${fmt.money(inv.total, { withUnit: false })} ${t('unit_toman')}`} accent fullWidth />
 
  {inv.installments && inv.installments.length >0 && (() =>{
  const totalCount = inv.installments.length;

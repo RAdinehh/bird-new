@@ -164,9 +164,7 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  </RowGrid>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {e.totalPrice && (
- <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--input-bg)', color: 'var(--text)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
- <span>جمع تخم:</span><span>{fmt.money(e.totalPrice)}</span>
- </div>
+ <Row l="جمع تخم" v={fmt.money(e.totalPrice)} accent fullWidth />
  )}
  </div>
  </>

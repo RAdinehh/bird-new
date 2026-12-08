@@ -1,3 +1,4 @@
+import { RowGrid } from '../../shr/components/ui/Row';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { getSmartFeedIcon, type AppIconKey } from '../../shr/icons/AppIcons';
@@ -332,22 +333,22 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
                 }
               >
  <SectionTitle>ترکیبات</SectionTitle>
- <Grid2>
+ <RowGrid>
  <Row l={t('nutrient_protein')}v={`${fmt.num(it.protein)} ٪`} />
  <Row l={t('nutrient_energy')}v={`${fmt.num(it.energy)} kcal`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l="چربی"v={`${fmt.num(it.fat)} ٪`} />
  <Row l="فیبر"v={`${fmt.num(it.fiber)} ٪`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('calcium')}v={`${fmt.num(it.calcium)} ٪`} />
  <Row l={t('nutrient_phosphorus')}v={`${fmt.num(it.phosphorus)} ٪`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('nutrient_methionine')}v={`${fmt.num(it.methionine)} ٪`} />
  <Row l={t('nutrient_lysine')}v={`${fmt.num(it.lysine)} ٪`} />
- </Grid2>
+ </RowGrid>
 
  {(it.minPercent >0 || it.maxPercent >0) && (
  <>

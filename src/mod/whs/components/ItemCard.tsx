@@ -126,10 +126,7 @@ export default function ItemCard(props: ItemCardProps) {
  {hall ? <Row l={t('hall')} v={<EntityLink type="hall" id={hall.id} label={hall.name} />} /> : null}
 </RowGrid>
 
- {it.currentStock > 0 && getAvgPrice(it) > 0 ? (<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--accent-soft)', color: 'var(--accent)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
- <span>ارزش موجودی:</span>
- <span>{fmt.money(it.currentStock * getAvgPrice(it))}</span>
- </div>) : null}
+ {it.currentStock > 0 && getAvgPrice(it) > 0 ? (<Row l="ارزش موجودی" v={fmt.money(it.currentStock * getAvgPrice(it))} accent fullWidth />) : null}
 
  {(it.category === 'medicine' || it.category === 'vaccine') ? (<>
  <SectionTitle>اطلاعات دارویی</SectionTitle>

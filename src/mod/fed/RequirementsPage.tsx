@@ -1,3 +1,4 @@
+import { RowGrid } from '../../shr/components/ui/Row';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import SmartSelect from '../../shr/components/SmartSelect';
@@ -289,18 +290,18 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
  <Row l={t('growth_stage')}v={stageLabel} />
 
  <SectionTitle>نیازهای مغذی</SectionTitle>
- <Grid2>
+ <RowGrid>
  <Row l="پروتئین خام"v={`${fmt.num(r.protein)} ٪`} />
  <Row l={t('nutrient_energy')}v={`${fmt.num(r.energy)} kcal/kg`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('calcium')}v={`${fmt.num(r.calcium)} ٪`} />
  <Row l={t('nutrient_phosphorus')}v={`${fmt.num(r.phosphorus)} ٪`} />
- </Grid2>
- <Grid2>
+ </RowGrid>
+ <RowGrid>
  <Row l={t('nutrient_methionine')}v={`${fmt.num(r.methionine)} ٪`} />
  <Row l={t('nutrient_lysine')}v={`${fmt.num(r.lysine)} ٪`} />
- </Grid2>
+ </RowGrid>
 
  {r.notes ? (
  <>

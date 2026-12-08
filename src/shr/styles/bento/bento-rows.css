@@ -1,48 +1,69 @@
-/* فاز ۳ب: کادر یکپارچه جزئیات (Grouped Adaptive RowGrid / Row) در حالت Bento+ */
+/* فاز ۳ب — Bento+ Pro: کپسول‌های نرم هوشمند با عمق، تایپوگرافی خوانا و صفر بریدگی */
 html[data-ui="bento"] {
   --bento-tile-h: 38px;
-  --bento-tile-radius: 12px;
+  --bento-tile-radius: 13px;
 }
 
 /* ریتم بدنه بازشونده در کل نرم‌افزار */
 html[data-ui="bento"] .pm-ui-ec[data-open="true"] .pm-ui-ec-content {
   gap: 8px !important;
-  padding-top: 10px !important;
-  padding-bottom: 14px !important;
+  padding-top: 8px !important;
+  padding-bottom: 12px !important;
+  padding-inline: 10px !important;
 }
 
-/* شبکه یکپارچه: یک کادر واحد با خطوط جداکننده ۱ پیکسلی لطیف (حذف شلوغی کادرهای مجزا) */
+/* شبکه دو ستونه کپسول‌های نرم: بدون کادر بیرونی و بدون خطوط جدول */
 html[data-ui="bento"] .pm-ui-row-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 1px !important;
-  background: color-mix(in srgb, var(--border) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
-  border-radius: var(--bento-tile-radius);
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025), inset 0 1px 0 color-mix(in srgb, #ffffff 70%, transparent);
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
 }
-html[data-ui="bento"] .pm-ui-row-grid > .pm-ui-row:last-child:nth-child(odd) {
+html[data-ui="bento"] .pm-ui-row-grid > .pm-ui-row:last-child:nth-child(odd),
+html[data-ui="bento"] .pm-ui-row-grid > .pm-ui-row[data-full="true"] {
   grid-column: 1 / -1;
 }
 
-/* سلول‌های داخلی یکپارچه بدون حاشیه و گوشه مجزا */
+/* کپسول نرم با حاشیه مویی و نورپردازی لطیف */
 html[data-ui="bento"] .pm-ui-row {
+  position: relative;
   padding: 8px 11px !important;
-  border-radius: 0 !important;
-  border: none !important;
+  border-radius: var(--bento-tile-radius) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 48%, transparent) !important;
   min-height: var(--bento-tile-h);
   box-sizing: border-box;
-  background: color-mix(in srgb, var(--bg) 76%, var(--card-solid)) !important;
-  box-shadow: none !important;
+  background: color-mix(in srgb, var(--bg) 72%, var(--card-solid)) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.025),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 78%, transparent) !important;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
 }
 html[data-ui="bento"] .pm-ui-row[data-tone="accent"] {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) 9%, var(--card-solid)) 100%) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 11%, var(--card-solid)) 0%,
+    color-mix(in srgb, var(--accent) 6%, var(--card-solid)) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent) !important;
+  box-shadow:
+    0 1px 3px color-mix(in srgb, var(--accent) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 65%, transparent) !important;
 }
 html[data-ui="bento"] .pm-ui-row[data-tone="warn"] {
-  background: color-mix(in srgb, var(--warn-soft) 68%, var(--card-solid)) !important;
+  background: color-mix(in srgb, var(--warn-soft) 64%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--warn) 24%, transparent) !important;
+}
+html[data-ui="bento"] .pm-ui-row[data-inspectable="true"] {
+  cursor: pointer;
+}
+html[data-ui="bento"] .pm-ui-row[data-inspectable="true"]:active {
+  transform: scale(0.985);
 }
 
-/* چیدمان تطبیقی هوشمند (Adaptive Flex-Wrap) */
+/* چیدمان تطبیقی هوشمند (Adaptive Flex-Wrap): در صورت کمبود جا بدون بریدگی و سه‌نقطه می‌شکند */
 html[data-ui="bento"] .pm-ui-row-inner {
   display: flex !important;
   flex-direction: row !important;
@@ -52,29 +73,70 @@ html[data-ui="bento"] .pm-ui-row-inner {
   column-gap: 8px !important;
   row-gap: 3px !important;
 }
+
+/* حذف دو‌نقطه اضافی در زبان Bento+ */
+html[data-ui="bento"] .pm-ui-row-colon {
+  display: none !important;
+}
+
+/* تایپوگرافی خوانا و لطیف */
 html[data-ui="bento"] .pm-ui-row-label {
   max-width: 100% !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  color: var(--muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: color-mix(in srgb, var(--muted) 88%, transparent) !important;
   line-height: 1.3;
   white-space: nowrap;
 }
 html[data-ui="bento"] .pm-ui-row[data-tone="accent"] .pm-ui-row-label {
-  color: color-mix(in srgb, var(--accent) 85%, var(--muted)) !important;
+  color: color-mix(in srgb, var(--accent) 84%, var(--muted)) !important;
+  font-weight: 600 !important;
 }
 html[data-ui="bento"] .pm-ui-row[data-tone="warn"] .pm-ui-row-label {
-  color: color-mix(in srgb, var(--warn) 85%, var(--muted)) !important;
+  color: color-mix(in srgb, var(--warn) 84%, var(--muted)) !important;
+  font-weight: 600 !important;
 }
 html[data-ui="bento"] .pm-ui-row-value {
   margin-inline-start: auto;
   text-align: end !important;
   font-size: 13px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
+  color: color-mix(in srgb, var(--text) 88%, var(--muted)) !important;
   font-variant-numeric: tabular-nums;
   word-break: keep-all !important;
   overflow-wrap: break-word;
   line-height: 1.35;
+}
+html[data-ui="bento"] .pm-ui-row[data-tone="accent"] .pm-ui-row-value {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+html[data-ui="bento"] .pm-ui-row[data-tone="warn"] .pm-ui-row-value {
+  color: var(--warn) !important;
+  font-weight: 700 !important;
+}
+html[data-ui="bento"] .pm-ui-row[data-inspectable="true"] .pm-ui-row-value {
+  text-decoration: underline dotted color-mix(in srgb, currentColor 34%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* پاپ‌اور نمایش مقدار کامل هنگام لمس (Tap-to-Inspect) */
+html[data-ui="bento"] .pm-ui-row-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 30;
+  max-width: min(280px, 82vw);
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 92%, black);
+  color: var(--card-solid);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
 }
 
 /* حذف آیکون‌های تزئینی داخل برچسب کاشی‌های Row */
@@ -85,13 +147,27 @@ html[data-ui="bento"] .pm-ui-row-label > span:has(> img) {
   display: none !important;
 }
 
-/* دکمه‌های اکشن پایین کارت: ابعاد متعادل و خوش‌دست (36px) */
+/* گریدهای مالی و عددی */
+html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd)[data-tone="accent"] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 13%, var(--card-solid)) 0%,
+    color-mix(in srgb, var(--accent) 7%, var(--card-solid)) 100%
+  ) !important;
+}
+html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd) .pm-ui-row-value {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+/* دکمه‌های اکشن پایین کارت */
 html[data-ui="bento"] .pm-ui-card-actions button {
   min-height: 36px !important;
   padding: 6px 12px !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   line-height: 1.25 !important;
   transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
 }
@@ -99,170 +175,112 @@ html[data-ui="bento"] .pm-ui-card-actions button:active {
   transform: scale(0.975);
 }
 html[data-ui="bento"].pm-low-power .pm-ui-card-actions button,
-html[data-ui="bento"].pm-low-power .pm-ui-card-actions button:active {
+html[data-ui="bento"].pm-low-power .pm-ui-card-actions button:active,
+html[data-ui="bento"].pm-low-power .pm-ui-row {
   transform: none !important;
   transition: none !important;
 }
 
-/* حالت تیره */
-html[data-ui="bento"][data-theme="dark"] .pm-ui-row-grid {
-  background: color-mix(in srgb, var(--border) 62%, transparent);
-  border-color: color-mix(in srgb, var(--border) 78%, transparent);
-}
+/* حالت تیره با عمق مخملی */
 html[data-ui="bento"][data-theme="dark"] .pm-ui-row {
-  background: color-mix(in srgb, var(--bg) 64%, var(--card-solid)) !important;
+  background: color-mix(in srgb, var(--bg) 62%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--border) 55%, transparent) !important;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
 html[data-ui="bento"][data-theme="dark"] .pm-ui-row[data-tone="accent"] {
-  background: color-mix(in srgb, var(--accent-soft) 52%, var(--card-solid)) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 18%, var(--card-solid)) 0%,
+    color-mix(in srgb, var(--accent) 10%, var(--card-solid)) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent) !important;
 }
 html[data-ui="bento"][data-theme="dark"] .pm-ui-row[data-tone="warn"] {
-  background: color-mix(in srgb, var(--warn-soft) 52%, var(--card-solid)) !important;
+  background: color-mix(in srgb, var(--warn-soft) 48%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent) !important;
 }
 
 /* تیتر آرام بخش‌های داخل کارت بازشونده (سطح ۲) */
 html[data-ui="bento"] .pm-ui-section-label {
-  font-size: 13px !important;
-  font-weight: 800 !important;
-  color: color-mix(in srgb, var(--text) 82%, var(--muted)) !important;
-  letter-spacing: -0.015em !important;
-}
-html[data-ui="bento"] .pm-ui-value-notice {
-  border-radius: var(--bento-tile-radius) !important;
-  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent) !important;
-  background: color-mix(in srgb, var(--bg) 76%, var(--card-solid)) !important;
-  font-size: 12px !important;
-}
-
-/* مخفی کردن آیکون/ایموجی تزئینی کنار تیتر بخش‌ها در حالت Bento+ (حفظ یکدستی تیترها) */
-html[data-ui="bento"] .pm-ui-section-icon {
-  display: none !important;
-}
-
-/* گریدهای مالی و عددی (هزینه‌ها / ارزش روز گله): تراز عمودی یکدست در ۲ ستون + نوار جمع‌بندی افقی در ردیف آخر */
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row-inner {
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  row-gap: 4px !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row-value {
-  margin-inline-start: 0 !important;
-  text-align: start !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd) .pm-ui-row-inner {
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd) .pm-ui-row-value {
-  margin-inline-start: auto !important;
-  text-align: end !important;
-}
-
-/* ظرافت‌های سطح بالا (Micro-Polish) برای جزئیات کارت بازشونده */
-html[data-ui="bento"] .pm-ui-section-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-/* نوار جمع‌بندی پایین گریدهای مالی: تفکیک نرم بدون تیزی گوشه + عدد قهرمان */
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd)[data-tone="accent"] {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 15%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) 10%, var(--card-solid)) 100%) !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row:last-child:nth-child(odd) .pm-ui-row-value {
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--text) 74%, var(--muted)) !important;
+  letter-spacing: -0.01em !important;
 }
-
-/* هماهنگی لبه نوری و رنگ مخملی در حالت تیره */
-html[data-ui="bento"][data-theme="dark"] .pm-ui-row-grid {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+html[data-ui="bento"] .pm-ui-value-notice {
+  border-radius: var(--bento-tile-radius) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--bg) 72%, var(--card-solid)) !important;
+  font-size: 12px !important;
 }
-html[data-ui="bento"][data-theme="dark"] .pm-ui-row[data-tone="accent"] {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) 12%, var(--card-solid)) 100%) !important;
+html[data-ui="bento"] .pm-ui-section-icon {
+  display: none !important;
 }
-
-/* قانون مجاورت تیترها: فاصله بیشتر از کادر بالایی و چسبندگی به کادر خودش */
 html[data-ui="bento"] .pm-ui-ec-content > .pm-ui-section-label:not(:first-child) {
   margin-top: 6px !important;
 }
 html[data-ui="bento"] .pm-ui-ec-content > .pm-ui-section-label {
-  margin-bottom: -4px !important;
+  margin-bottom: -2px !important;
 }
 
-/* حذف بلوک Lشکل سبز در گریدهای مالی: فقط نوار جمع‌بندی پایینی پس‌زمینه سبز می‌گیرد */
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row[data-tone="accent"]:not(:last-child) {
-  background: var(--card-solid) !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row[data-tone="accent"]:not(:last-child) .pm-ui-row-label {
-  color: var(--muted) !important;
-}
-html[data-ui="bento"] .pm-ui-financial-grid .pm-ui-row[data-tone="accent"]:not(:last-child) .pm-ui-row-value {
-  color: var(--accent) !important;
-  font-weight: 700 !important;
-}
-
-/* هماهنگی دکمه ویرایش قیمت در ارزش روز گله با زبان Bento+ */
+/* دکمه ویرایش قیمت در ارزش روز گله */
 html[data-ui="bento"] .pm-ui-price-edit-btn {
   width: 26px !important;
   height: 26px !important;
-  border-radius: 8px !important;
-  background: color-mix(in srgb, var(--bg) 70%, var(--card-solid)) !important;
-  border-color: color-mix(in srgb, var(--border) 75%, transparent) !important;
+  border-radius: 9px !important;
+  background: color-mix(in srgb, var(--bg) 72%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--border) 55%, transparent) !important;
 }
 
 /* برجسته‌سازی کارت بازشده (Active Elevation) و تفکیک بخش اکشن‌ها */
 html[data-ui="bento"] .pm-ui-ec:has(.pm-ui-ec-content) {
-  border-color: color-mix(in srgb, var(--accent) 26%, var(--border)) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.055), 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border)) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03) !important;
 }
 html[data-ui="bento"][data-theme="dark"] .pm-ui-ec:has(.pm-ui-ec-content) {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36) !important;
 }
 html[data-ui="bento"] .pm-ui-card-actions {
   margin-top: 6px !important;
   padding-top: 10px !important;
-  border-top: 1px solid color-mix(in srgb, var(--border) 68%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--border) 52%, transparent) !important;
 }
 
-/* ظرافت نوار چرخه عمر (LifecycleBar) در کارت بازشده Bento+ */
+/* نوار چرخه عمر (LifecycleBar) */
 html[data-ui="bento"] .pm-ui-lifecycle {
   height: 8px !important;
   border-radius: 999px !important;
-  background: color-mix(in srgb, var(--border) 45%, var(--bg)) !important;
-  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent) !important;
+  background: color-mix(in srgb, var(--border) 42%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent) !important;
 }
 html[data-ui="bento"] .pm-ui-lifecycle-fill {
   border-radius: 999px;
 }
 html[data-ui="bento"] .pm-ui-lifecycle-marker {
   width: 2px !important;
-  background: color-mix(in srgb, var(--text) 72%, transparent) !important;
+  background: color-mix(in srgb, var(--text) 70%, transparent) !important;
 }
 
-/* رفع جداکننده دوتایی در مرز نوار سبز جمع‌بندی مالی */
-html[data-ui="bento"] .pm-ui-row-grid .pm-ui-row[data-tone="accent"] {
-  border-top: none !important;
-  box-shadow: none !important;
-}
-
-/* استاندارد جهانی دکمه «بیشتر» (Tertiary Action — بدون کادر و خط‌چین) */
+/* دکمه «بیشتر» (Tertiary Action — بدون کادر) */
 html[data-ui="bento"] .pm-ui-card-actions-more {
-  height: 32px !important;
-  min-height: 32px !important;
+  height: 34px !important;
+  min-height: 34px !important;
   border: none !important;
-  border-radius: 10px !important;
-  background: color-mix(in srgb, var(--bg) 78%, var(--border)) !important;
-  color: var(--muted) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 74%, var(--border)) !important;
+  color: color-mix(in srgb, var(--muted) 92%, var(--text)) !important;
   font-size: 12px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
   transition: background-color 140ms ease, color 140ms ease;
 }
 html[data-ui="bento"] .pm-ui-card-actions-more:active {
-  background: color-mix(in srgb, var(--bg) 62%, var(--border)) !important;
+  background: color-mix(in srgb, var(--bg) 58%, var(--border)) !important;
   color: var(--text) !important;
 }
 html[data-ui="bento"][data-theme="dark"] .pm-ui-card-actions-more {

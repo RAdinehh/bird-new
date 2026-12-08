@@ -20,7 +20,7 @@ import UndoBar from '../../../cor/ui/UndoBar';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { logAction } from '../../../cor/logger/auditLog';
-import { Row } from '../../../shr/components/ui';
+import { Row, RowGrid } from '../../../shr/components/ui';
 import HelpBanner from '../../../shr/components/HelpBanner';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
@@ -173,13 +173,15 @@ export default function AlertTabPanel({ tab, active: isActive }: Props) {
  </div>
 
  <SectionTitle>اطلاعات</SectionTitle>
- <Row l="سطح"v={LEVEL_LABEL[a.level]} />
+ <RowGrid>
+<Row l="سطح"v={LEVEL_LABEL[a.level]} />
  <Row l={t('label_category')}v={CATEGORY_LABEL[a.category]} />
  <Row l="منبع"v={a.source} />
  <Row l="تاریخ هشدار"v={fmt.date(a.date)} />
  {a.status === 'snoozed'&& a.snoozeUntil ? (
  <Row l="به تعویق تا"v={fmt.date(a.snoozeUntil)} />
  ) : null}
+</RowGrid>
 
  <div style={{ display: 'flex', gap: 6, paddingTop: 4, flexWrap: 'wrap'}}>
  {a.status === 'active'? (

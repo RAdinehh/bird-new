@@ -1,3 +1,4 @@
+import { Row, RowGrid } from '../../../shr/components/ui/Row';
 import { t } from '../../../shr/domain/dictionary';
 import { createElement } from "react";
 /**
@@ -8,7 +9,6 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { toFa } from '../../../shr/utils/fa';
 import { Btn, Tag } from '../../../shr/components/ui';
 import ExpandableCard, { StatBox, Dot } from '../../../shr/components/ExpandableCard';
-import { Row } from '../helpers';
 import EntityLink from '../../../shr/components/EntityLink';
 import { costPerChick, type HatchResult } from '../store';
 import { calcChickYield } from '../api/needs';
@@ -69,7 +69,7 @@ export default function HatchCard(props: HatchCardProps) {
  )}
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>نتیجه هچ</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {dev ? <Row l="دستگاه"v={createElement(EntityLink, { type: "device", id: dev.id, label: dev.name })} />: null}
  {h.generatedFlockId ? <Row l="گله ایجادشده"v={createElement(EntityLink, { type: "flock", id: h.generatedFlockId, label: 'مشاهده گله'})} />: null}
  <Row l="جوجه هچ‌شده"v={fmt.count(h.hatched || 0)} />
@@ -77,33 +77,33 @@ export default function HatchCard(props: HatchCardProps) {
  {h.deadInShell ? <Row l="مرده در پوسته"v={fmt.count(h.deadInShell)} />: null}
  {h.pipped ? <Row l="نوک‌زده"v={fmt.count(h.pipped)} />: null}
  {h.other ? <Row l={t('label_other')}v={fmt.count(h.other)} />: null}
- </div>
+ </RowGrid>
 
  {(h.gradeA || h.gradeB) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>تفکیک کیفی</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {h.gradeA ? <Row l="درجه A"v={fmt.count(h.gradeA)} />: null}
  {h.gradeB ? <Row l="درجه B"v={fmt.count(h.gradeB)} />: null}
- </div>
+ </RowGrid>
  </>
  )}
 
  {(h.maleCount || h.femaleCount || h.unknownCount) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_gender')}</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {h.maleCount ? <Row l={t('sex_male')}v={fmt.count(h.maleCount)} />: null}
  {h.femaleCount ? <Row l={t('sex_female')}v={fmt.count(h.femaleCount)} />: null}
  {h.unknownCount ? <Row l="? نامعلوم"v={fmt.count(h.unknownCount)} />: null}
- </div>
+ </RowGrid>
  </>
  )}
 
  {h.avgWeight ? <><div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>وزن</div><Row l="وزن متوسط"v={fmt.num(h.avgWeight) + t('unit_gram')} /></>: null}
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>نرخ‌ها</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  <Row l="نرخ هچ کل"v={fmt.code(hr.toFixed(1)) + '٪'} />
  {aliveAfter !== total && <Row l="نرخ از نطفه‌دار"v={fmt.code(realRate.toFixed(1)) + '٪'} />}
  {entry?.sampleWeightInitial && h.avgWeight && (() =>{
@@ -112,7 +112,7 @@ export default function HatchCard(props: HatchCardProps) {
  const icon = cy.level === 'ok'? '': cy.level === 'warn'? '': '';
  return <Row l="Chick Yield"v={`${icon} ${fmt.num(cy.value)}٪`} />;
  })()}
- </div>
+ </RowGrid>
 
  {entry?.totalPrice && h.hatched ? (
  <>

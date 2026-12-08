@@ -1,3 +1,4 @@
+import { Row, RowGrid } from '../../../shr/components/ui/Row';
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { toFa } from '../../../shr/utils/fa';
@@ -6,7 +7,6 @@ import ExpandableCard, { StatBox, Dot } from '../../../shr/components/Expandable
 import { LineChart } from '../../../shr/components/Charts';
 import type { Device, DeviceStatus } from '../store';
 import { STATUS_FA, MODE_FA } from '../types-devices';
-import { Row } from '../helpers';
 import { warrantyInfo } from '../api/warranty';
 import { CardActions } from '../../../shr/components/ui';
 import { ACTION_PRESETS } from '../../../shr/constants/cardActions';
@@ -72,9 +72,11 @@ export default function DeviceCard({
  {(d.purchasedAt || d.price || d.warranty) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مالی</div>
- {d.price && <Row l={t('label_price')}v={fmt.money(d.price)} />}
+ <RowGrid>
+{d.price && <Row l={t('label_price')}v={fmt.money(d.price)} />}
  {d.purchasedAt && <Row l={t('flock_purchase_date')}v={fmt.date(d.purchasedAt)} />}
  {d.warranty && <Row l="گارانتی"v={fmt.int(d.warranty) + t('label_month')} />}
+</RowGrid>
  {w && w.expired && (
  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, padding: '4px 8px', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', textAlign: 'center'}}>
  اتمام گارانتی شده ({fmt.date(w.end)})
@@ -86,14 +88,14 @@ export default function DeviceCard({
  {(d.temp != null || d.humidity != null || d.estCurrent != null || d.co2Current != null || d.o2Current != null) && (
  <>
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>پایش زنده</div>
- <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+ <RowGrid>
  {d.temp != null && <Row l="دما محیط"v={fmt.num(d.temp) + '°C'} />}
  {d.humidity != null && <Row l="رطوبت"v={fmt.num(d.humidity) + '٪'} />}
  {d.estCurrent != null && <Row l="EST (پوسته تخم)"v={fmt.num(d.estCurrent) + '°C'} />}
  {d.co2Current != null && <Row l="CO₂"v={fmt.num(d.co2Current) + '٪'} />}
  {d.o2Current != null && <Row l="O₂"v={fmt.num(d.o2Current) + '٪'} />}
  {d.turningCurrent && <Row l="چرخش"v={d.turningCurrent === 'on'? 'روشن': d.turningCurrent === 'off'? 'قطع': 'خودکار'} />}
- </div>
+ </RowGrid>
  <Btn size="sm"full onClick={onRecordReading}>ثبت قرائت</Btn>
 
  {(d.readings || []).length >0 && (
