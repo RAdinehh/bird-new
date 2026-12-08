@@ -198,7 +198,7 @@ export default function ContactTabPanel({ tab, active, onEdit, onAdd }: Props) {
                 ms={ms}
                 accent={accent as 'accent' | 'info' | 'purple'}
                 index={fmt.count(i + 1)}
-                iconEmoji={primaryRole === 'supplier' ? 'contact_supplier' : primaryRole === 'worker' ? 'contact_worker' : 'contact_user'}
+                icon={<OptionIcon icon={primaryRole === 'supplier' ? 'manager' : primaryRole === 'worker' ? 'worker_helmet' : 'contact_user'} size={36} moduleId="ctc" />}
                 title={p.name}
                 subtitle={`${p.phone || '—'}${p.city ? ` • ${p.city}` : ''}`}
                 isOpen={isOpen}
