@@ -49,3 +49,5 @@ coverage
 limits_survey.txt
 full_limits_survey.txt
 docs/STATUS.md
+.bak/
+build/
