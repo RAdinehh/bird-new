@@ -227,3 +227,131 @@ html[data-ui="bento"].pm-low-power .pm-ui-ec-content {
     opacity: 1 !important;
   }
 }
+
+/* ═══ Bento+ SexingModal Surface & Balance Hierarchy ═══ */
+.pm-sexing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--pad-normal);
+  margin-bottom: 10px;
+  border-radius: var(--r-md);
+}
+
+.pm-sexing-total-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pm-sexing-total-box {
+  min-height: 40px;
+  padding: 9px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.pm-sexing-total-box[data-tone="warn"] {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.pm-sexing-total-box[data-tone="ok"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pm-sexing-guide {
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--bg) 65%, var(--card-solid));
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.pm-sexing-guide[data-tone="muted"] {
+  color: var(--muted);
+}
+
+.pm-sexing-guide[data-tone="info"] {
+  color: var(--info);
+  background: color-mix(in srgb, var(--info) 8%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--info) 28%, var(--border));
+}
+
+.pm-sexing-guide[data-tone="warn"] {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+
+.pm-sexing-status-note {
+  margin-top: 10px;
+  padding: var(--pad-tight);
+  background: var(--input-bg);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pm-sexing-error {
+  margin-top: 8px;
+  padding: var(--pad-tight);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  color: var(--danger);
+}
+
+html[data-ui="bento"] .pm-sexing-section {
+  background: var(--card-solid);
+  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+}
+
+html[data-ui="bento"] .pm-sexing-total-box {
+  background: color-mix(in srgb, var(--bg) 75%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+html[data-ui="bento"] .pm-sexing-total-box[data-tone="ok"] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+}
+
+html[data-ui="bento"] .pm-sexing-total-box[data-tone="warn"] {
+  background: color-mix(in srgb, var(--danger) 8%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+}
+
+html[data-ui="bento"] .pm-sexing-status-note {
+  background: color-mix(in srgb, var(--bg) 78%, var(--card-solid));
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+html[data-ui="bento"] .pm-sexing-error {
+  background: color-mix(in srgb, var(--danger) 10%, var(--card-solid));
+  border-color: color-mix(in srgb, var(--danger) 60%, var(--border));
+}
+
+html[data-ui="bento"] [role="dialog"] button:disabled,
+html[data-ui="bento"] .pm-ui-btn:disabled {
+  opacity: 0.72;
+  background: color-mix(in srgb, var(--card-solid, #fff) 86%, var(--bg) 14%) !important;
+  color: var(--muted) !important;
+  border: 1px solid color-mix(in srgb, var(--border) 88%, var(--muted) 12%) !important;
+  cursor: not-allowed;
+}

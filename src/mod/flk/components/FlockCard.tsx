@@ -545,7 +545,7 @@ export default function FlockCard(props: FlockCardProps) {
 
  {(() =>{
  const cons = computeFlockConsumption(f.id, whsMovements, whsItems);
- const hasAnyQty = cons.feed.total >0 || cons.medicine.total >0 || cons.vaccine.total >0 || cons.other.total >0;
+ const hasAnyQty = cons.feed.total >0 || cons.medicine.total >0 || cons.herbal.total >0 || cons.vaccine.total >0 || cons.other.total >0;
  if (!hasAnyQty && cons.totalCost === 0) return null;
  return (
  <>
