@@ -9,6 +9,8 @@ import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '..
 import DatePicker from '../../../shr/components/DatePicker';
 import { useFlk, type Flock } from '../store';
 import { todayJ } from '../api/flocksCalc';
+import { daysBetweenJalali } from '../../../shr/date/jalali';
+import { getSpeciesExpected, getSexFeedStandardGrams } from '../../../shr/calc/species-expected';
 import { toastMsg } from '../../../cor/store/toast';
 import { toEn } from '../../../shr/utils/fa';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -154,20 +156,100 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
   const accuracyLabel = source === 'sensor_level' ? 'تخمینی' : 'دقیق';
 
   const aliveCount = activeFlock.currentCount ?? activeFlock.initialCount ?? 0;
+  const initialFlockCount = activeFlock.initialCount ?? aliveCount;
+  const flockAny = activeFlock as any;
+  const effectiveSex = type === 'feed' && hasSplit ? sex : '';
+  const targetPopulation = (() => {
+    if (effectiveSex === 'male' && typeof flockAny.maleCount === 'number' && flockAny.maleCount > 0) {
+      return flockAny.maleCount;
+    }
+    if (effectiveSex === 'female' && typeof flockAny.femaleCount === 'number' && flockAny.femaleCount > 0) {
+      return flockAny.femaleCount;
+    }
+    if (effectiveSex === 'mixed' && typeof flockAny.unknownCount === 'number' && flockAny.unknownCount > 0) {
+      return flockAny.unknownCount;
+    }
+    return aliveCount;
+  })();
+
+  const birthOrStartDate = activeFlock.hatchDate || activeFlock.startDate || '';
+  const rawAgeDays = birthOrStartDate && date ? daysBetweenJalali(birthOrStartDate, date) : null;
+  const ageDays = typeof rawAgeDays === 'number' && Number.isFinite(rawAgeDays) && rawAgeDays >= 0 ? rawAgeDays : 0;
+  const resolvedFlockType: 'broiler' | 'layer' | 'breeder' | 'ornamental' =
+    activeFlock.type === 'layer'
+      ? 'layer'
+      : activeFlock.type === 'breeder'
+        ? 'breeder'
+        : activeFlock.type === 'broiler'
+          ? 'broiler'
+          : 'ornamental';
+
+  const sexFeedStandard =
+    type === 'feed' && activeFlock.breedId
+      ? getSexFeedStandardGrams(activeFlock.breedId, ageDays, effectiveSex, {
+          breedId: activeFlock.breedId,
+          flockType: resolvedFlockType,
+          ageDays,
+          aliveCount: targetPopulation,
+          initialCount: initialFlockCount,
+        })
+      : { gramsPerDay: null, sourceName: null };
+
+  const sexSpecificGrams: number | null = sexFeedStandard.gramsPerDay;
+
+  const standardRangeText =
+    type === 'feed'
+      ? (sexSpecificGrams != null
+          ? `${Math.round(sexSpecificGrams)} گرم/روز`
+          : 'عددی ثبت نشده')
+      : null;
+
+  const maxFeedPerHeadKg =
+    sexSpecificGrams != null && sexSpecificGrams > 0
+      ? (sexSpecificGrams * 1.1) / 1000
+      : null;
+  const maxWaterPerHeadL = 10;
+
   const perHead =
-    num > 0 && aliveCount > 0
-      ? num / aliveCount
+    num > 0 && targetPopulation > 0
+      ? num / targetPopulation
       : null;
 
   const isHighVsFlock =
     num > 0 &&
-    aliveCount > 0 &&
-    ((type === 'feed' && perHead !== null && perHead > 2) ||
-      (type === 'water' && perHead !== null && perHead > 10));
+    targetPopulation > 0 &&
+    ((type === 'feed' && maxFeedPerHeadKg !== null && perHead !== null && perHead > maxFeedPerHeadKg) ||
+      (type === 'water' && perHead !== null && perHead > maxWaterPerHeadL));
+
+  const breedNameForLabel = activeFlock.breedLabel || sexFeedStandard.sourceName || activeFlock.name || '';
+  const sexGroupLabel =
+    effectiveSex === 'male'
+      ? t('sex_male')
+      : effectiveSex === 'female'
+        ? t('sex_female')
+        : effectiveSex === 'mixed'
+          ? 'مخلوط'
+          : 'کل گله';
+
+
+
+
+  const sexTargetPhrase = effectiveSex === 'male' ? 'برای نر' : effectiveSex === 'female' ? 'برای ماده' : effectiveSex === 'mixed' ? 'برای مخلوط' : 'برای کل گله';
+  const hasRegisteredStandard =
+    type === 'feed' && Boolean(standardRangeText) && standardRangeText !== 'عددی ثبت نشده';
 
   const amountWarning =
     !amountError && isValidAmount && isHighVsFlock
-      ? 'بیشتر از سرانه معمول گله'
+      ? (hasRegisteredStandard
+          ? `بیش از استاندارد (${standardRangeText})`
+          : `بیش از حد معمول ${sexTargetPhrase}`)
+      : undefined;
+
+  const amountHint =
+    !amountError && !amountWarning && type === 'feed' && standardRangeText
+      ? (hasRegisteredStandard
+          ? `استاندارد: ${standardRangeText}`
+          : `${sexTargetPhrase} عددی ثبت نشده`)
       : undefined;
 
   const handleTypeChange = (nextType: 'feed' | 'water') => {
@@ -292,6 +374,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
             required
             error={amountError}
             warning={amountWarning}
+            hint={amountHint}
             onTouch={() => setAmountTouched(true)}
           >
             <NumField
@@ -305,25 +388,31 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
         </Grid2>
 
         {isValidAmount && (
-          <div className="pm-consumption-summary" data-tone={isHighVsFlock ? 'warn' : 'ok'}>
-            <div className="pm-consumption-summary-item">
+          <div className="pm-consumption-summary" data-tone={isHighVsFlock ? 'warn' : 'ok'} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, minWidth: 0 }}>
+            <div className="pm-consumption-summary-item" style={{ flex: '1 1 120px', minWidth: 0, overflow: 'visible' }}>
               <span className="pm-consumption-summary-k">مقدار ثبتی</span>
-              <span className="pm-consumption-summary-v">
+              <span className="pm-consumption-summary-v" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', wordBreak: 'break-word', whiteSpace: 'normal', maxWidth: '100%' }}>
                 <bdi>{fmt.raw.digits(`${num}`, fmt.units.numberFormat)}</bdi>
                 <span>{unitFa}</span>
               </span>
             </div>
-            <div className="pm-consumption-summary-item">
+            <div className="pm-consumption-summary-item" style={{ flex: '1 1 120px', minWidth: 0, overflow: 'visible' }}>
               <span className="pm-consumption-summary-k">دقت ثبت</span>
-              <span className="pm-consumption-summary-v">{accuracyLabel}</span>
+              <span className="pm-consumption-summary-v" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', wordBreak: 'break-word', whiteSpace: 'normal', maxWidth: '100%' }}>{accuracyLabel}</span>
             </div>
             {perHead !== null && (
-              <div className="pm-consumption-summary-item">
-                <span className="pm-consumption-summary-k">سرانه زنده</span>
-                <span className="pm-consumption-summary-v">
+              <div className="pm-consumption-summary-item" style={{ flex: '1 1 120px', minWidth: 0, overflow: 'visible' }}>
+                <span className="pm-consumption-summary-k">سهم هر پرنده</span>
+                <span className="pm-consumption-summary-v" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', wordBreak: 'break-word', whiteSpace: 'normal', maxWidth: '100%' }}>
                   <bdi>{fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)}`, fmt.units.numberFormat)}</bdi>
                   <span>{unitFa}</span>
                 </span>
+              </div>
+            )}
+            {type === 'feed' && standardRangeText && (
+              <div className="pm-consumption-summary-item" style={{ flex: '1 1 120px', minWidth: 0, overflow: 'visible' }}>
+                <span className="pm-consumption-summary-k">استاندارد سن و نژاد</span>
+                <span className="pm-consumption-summary-v" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', wordBreak: 'break-word', whiteSpace: 'normal', maxWidth: '100%' }}>{standardRangeText}</span>
               </div>
             )}
           </div>
@@ -347,7 +436,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
           <Textarea
             value={notes}
             onChange={e => setNotes(e.target.value)}
-            placeholder={t('label_description')}
+            placeholder="نکته کوتاه (حداکثر یک خط)"
             rows={2}
           />
         </Field>

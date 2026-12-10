@@ -17,6 +17,14 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, '
   /** 🆕 وقتی autoClamp فوراً clamp کرد */
   onClamp?: (clampedTo: number) => void;
 }
+
+function getWordsThreshold(isMoneyField: boolean, currency?: string): number {
+  if (!isMoneyField) return 1_000_000;
+  if (currency === 'rial') return 10_000_000;
+  if (currency === 'usd') return 10_000;
+  return 1_000_000;
+}
+
 export function Input({ unit, error, warn, mode = 'text', showWords, min, max, autoClamp, height: customHeight, style, value, onChange, onBlur, disabled, onClamp, ...rest }: InputProps) {
   // اگر inputMode عددی بود، خودکار حالت number فعال شود
   const isCodeLike = mode === 'code';
@@ -92,7 +100,10 @@ export function Input({ unit, error, warn, mode = 'text', showWords, min, max, a
   if (show && value && value !== '') {
     const n = parseFaNum(value);
     // فقط برای اعداد بالا از ۱۰۰٬۰۰۰ نمایش داده شود
-    if (n >= 100000) wordsText = numberToWords(n);
+        const activeCurrency = fmt.units?.currency ?? getGlobalFormat().units.currency;
+    const isMoney = unit === t('unit_toman') || unit === 'ریال' || unit === t('unit_usd') || unit === '$';
+    const threshold = getWordsThreshold(isMoney, activeCurrency);
+    if (n >= threshold) wordsText = numberToWords(n);
   }
 
   return (

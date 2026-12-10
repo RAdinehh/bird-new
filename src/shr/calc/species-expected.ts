@@ -149,3 +149,41 @@ export function getSpeciesExpected(
 
   return null;
 }
+
+export interface SexFeedStandardResult {
+  gramsPerDay: number | null;
+  sourceName: string | null;
+}
+
+export function getSexFeedStandardGrams(
+  breedId: string | null | undefined,
+  ageDays: number,
+  sex: '' | 'male' | 'female' | 'mixed',
+  ctx: CalcContext,
+): SexFeedStandardResult {
+  if (!breedId) return { gramsPerDay: null, sourceName: null };
+  const std = getStandardFor(breedId);
+  const sourceName = std?.nameFa || std?.key || null;
+  const range = std?.feed ? findInRange(std.feed, ageDays) : null;
+
+  if (range) {
+    if (sex === 'male') {
+      const g = typeof range.maleFeedG === 'number' && range.maleFeedG > 0 ? range.maleFeedG : null;
+      return { gramsPerDay: g, sourceName };
+    }
+    if (sex === 'female') {
+      const g = typeof range.femaleFeedG === 'number' && range.femaleFeedG > 0 ? range.femaleFeedG : null;
+      return { gramsPerDay: g, sourceName };
+    }
+    if (typeof range.feedG === 'number' && range.feedG > 0) {
+      return { gramsPerDay: range.feedG, sourceName };
+    }
+  }
+
+  const expected = getSpeciesExpected('feed.perBirdGramsPerDay', ctx);
+  const fallbackG = expected?.target && expected.target > 0 ? expected.target : null;
+  return {
+    gramsPerDay: fallbackG,
+    sourceName: sourceName || expected?.source || null,
+  };
+}
