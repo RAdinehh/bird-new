@@ -2,7 +2,7 @@ import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * ConsumptionFormModal.tsx — فرم ثبت دان/آب
- * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، هشدار هوشمندی و رعایت مرزهای معماری
+ * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، کلیدهای دیکشنری و رعایت مرزهای معماری
  */
 import { useState, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
@@ -14,6 +14,7 @@ import { toEn } from '../../../shr/utils/fa';
 import { useFormat } from '../../../shr/units/useFormat';
 import { HELP } from '../../../shr/help/helpTexts';
 import { FIELD_PROFILES } from '../../../shr/intelligence/fieldProfiles';
+import { MSG } from '../../../shr/validation/errorMessages';
 
 interface Props {
   open: boolean;
@@ -25,6 +26,13 @@ interface Props {
 const DEFAULT_MAX_FEED_KG = 100_000;
 const MAX_WATER_L = 500_000;
 
+function formatFaUnit(unit: 'kg' | 'L' | 'g' | 'ton'): string {
+  if (unit === 'kg') return t('unit_kg');
+  if (unit === 'L') return t('unit_liter');
+  if (unit === 'g') return t('unit_gram');
+  return t('unit_ton');
+}
+
 function validateConsumptionAmount(
   rawNumStr: string,
   parsedAmount: number,
@@ -33,14 +41,15 @@ function validateConsumptionAmount(
   hasStockCap: boolean,
   formatDigits: (v: string) => string,
 ): { ok: true; value: number } | { ok: false; message: string } {
+  const amountLabel = t('label_amount');
   if (rawNumStr === '') {
-    return { ok: false, message: 'مقدار را وارد کنید' };
+    return { ok: false, message: MSG.required(amountLabel).replace(/.$/, '') };
   }
   if (!Number.isFinite(parsedAmount)) {
     return { ok: false, message: 'عدد معتبر وارد کنید' };
   }
   if (parsedAmount <= 0) {
-    return { ok: false, message: 'مقدار باید مثبت باشد' };
+    return { ok: false, message: MSG.positiveNumber(amountLabel).replace(/.$/, '') };
   }
   if (parsedAmount > maxAllowed) {
     const limitText = formatDigits(String(Math.round(maxAllowed * 100) / 100));
@@ -48,13 +57,13 @@ function validateConsumptionAmount(
       return {
         ok: false,
         message: hasStockCap
-          ? `بیش از موجودی انبار (${limitText} kg)`
-          : `حداکثر ${limitText} kg مجاز است`,
+          ? `بیش از موجودی انبار (${limitText} ${t('unit_kg')})`
+          : `حداکثر ${limitText} ${t('unit_kg')} مجاز است`,
       };
     }
     return {
       ok: false,
-      message: `حداکثر ${limitText} L مجاز است`,
+      message: `حداکثر ${limitText} ${t('unit_liter')} مجاز است`,
     };
   }
   return { ok: true, value: parsedAmount };
@@ -95,19 +104,24 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
   const parsedAmount = rawNumStr === '' ? NaN : parseFloat(rawNumStr);
   const hasRawInput = rawNumStr !== '';
   const unit = type === 'feed' ? 'kg' : 'L';
+  const unitFa = formatFaUnit(unit);
 
   const normalizedStock =
     typeof availableFeedStockKg === 'number' && Number.isFinite(availableFeedStockKg) && availableFeedStockKg > 0
       ? availableFeedStockKg
       : null;
 
-  const maxAllowed =
-    type === 'feed'
-      ? (normalizedStock !== null ? normalizedStock : DEFAULT_MAX_FEED_KG)
-      : MAX_WATER_L;
-
   const profileKey = type === 'feed' ? 'dlg.feedDelivered' : 'dlg.waterAmount';
   const intelProfile = FIELD_PROFILES[profileKey];
+  const profileHardMax =
+    intelProfile && typeof intelProfile.hardMax === 'number' && Number.isFinite(intelProfile.hardMax)
+      ? intelProfile.hardMax
+      : (type === 'feed' ? DEFAULT_MAX_FEED_KG : MAX_WATER_L);
+
+  const maxAllowed =
+    type === 'feed'
+      ? (normalizedStock !== null ? normalizedStock : profileHardMax)
+      : profileHardMax;
 
   const amountCheck = validateConsumptionAmount(
     rawNumStr,
@@ -120,7 +134,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
   const isValidAmount = amountCheck.ok;
   const num = amountCheck.ok ? amountCheck.value : 0;
 
-  const dateError = submitAttempted && !date.trim() ? 'تاریخ اجباری است' : undefined;
+  const dateError = submitAttempted && !date.trim() ? MSG.required(t('label_date')).replace(/.$/, '') : undefined;
   const shouldShowAmountError =
     !amountCheck.ok && (submitAttempted || (amountTouched && (hasRawInput || Number.isNaN(parsedAmount))));
   const amountError = shouldShowAmountError && !amountCheck.ok ? amountCheck.message : undefined;
@@ -134,14 +148,11 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
       ? num / aliveCount
       : null;
 
-  const profileHardMax =
-    intelProfile && 'hardMax' in intelProfile && typeof intelProfile.hardMax === 'number'
-      ? intelProfile.hardMax
-      : DEFAULT_MAX_FEED_KG;
   const isHighVsFlock =
     num > 0 &&
-    ((aliveCount > 0 && ((type === 'feed' && perHead !== null && perHead > 2) || (type === 'water' && perHead !== null && perHead > 10))) ||
-      (type === 'feed' && num > profileHardMax));
+    aliveCount > 0 &&
+    ((type === 'feed' && perHead !== null && perHead > 2) ||
+      (type === 'water' && perHead !== null && perHead > 10));
 
   const amountWarning =
     !amountError && isValidAmount && isHighVsFlock
@@ -165,7 +176,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
     setSubmitAttempted(true);
     setAmountTouched(true);
     if (!date.trim()) {
-      const msg = 'تاریخ اجباری است';
+      const msg = MSG.required(t('label_date')).replace(/.$/, '');
       setErr(msg);
       toastMsg.error(msg);
       return;
@@ -266,7 +277,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
           )}
 
           <Field
-            label={`مقدار (${unit})`}
+            label={`${t('label_amount')} (${unit})`}
             required
             error={amountError}
             warning={amountWarning}
@@ -286,7 +297,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
           <div className="pm-consumption-summary" data-tone={confidence === 'estimated' || isHighVsFlock ? 'warn' : 'ok'}>
             <div className="pm-consumption-summary-item">
               <span className="pm-consumption-summary-k">مقدار ثبتی</span>
-              <span className="pm-consumption-summary-v">{fmt.raw.digits(`${num} ${unit}`, fmt.units.numberFormat)}</span>
+              <span className="pm-consumption-summary-v">{fmt.raw.digits(`${num} ${unitFa}`, fmt.units.numberFormat)}</span>
             </div>
             <div className="pm-consumption-summary-item">
               <span className="pm-consumption-summary-k">دقت ثبت</span>
@@ -296,16 +307,10 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
               <div className="pm-consumption-summary-item">
                 <span className="pm-consumption-summary-k">سرانه زنده</span>
                 <span className="pm-consumption-summary-v">
-                  {fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)} ${unit}`, fmt.units.numberFormat)}
+                  {fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)} ${unitFa}`, fmt.units.numberFormat)}
                 </span>
               </div>
             )}
-          </div>
-        )}
-
-        {isValidAmount && isHighVsFlock && (
-          <div className="pm-consumption-notice">
-            مقدار نسبت به تعداد پرنده زنده گله بالاست؛ در صورت تأخیر ثبت انبار یا استثنا پیش از ثبت بررسی کنید
           </div>
         )}
       </div>
