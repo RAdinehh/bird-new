@@ -36,6 +36,7 @@ import { calculateMortality } from '../../../shr/calc/formulas/mortality';
 import { calculateStockingDensity } from '../../../shr/calc/formulas/stocking';
 import { useHal } from '../../hal/store';
 import { AppIcon } from '../../../shr/icons/AppIcons';
+import { BentoGrid, BentoStatTile, formatEventReasonFa } from '../../../shr/components/bento/BentoPrimitives';
 
 const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string }[] = [
   { value: 'data_entry_error', label: 'خطای ثبت', icon: 'invoice' },
@@ -630,7 +631,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
       {mortalityResult && mortalityResult.cumulativePct > 0 && (
         <div>
           <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--muted)', paddingBottom: 6, marginBottom: 6, borderBottom: '1px dashed var(--border)', display: 'flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="mortality" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>نرخ تلفات</span></div>
-          <div style={{ padding: '8px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
+          <div className="bento-card" style={{ padding: '8px 10px', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', fontSize: 11, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(mortalityResult.cumulativePct)}٪</span>
               <span style={{ fontSize: 9, padding: '1px 5px', borderRadius: 3, background: 'var(--muted)', color: 'white', fontWeight: 700 }}>تجمعی</span>
@@ -1017,7 +1018,7 @@ function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
       {e.reason && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-sm)' }}>
           <span style={{ color: 'var(--muted)' }}>دلیل:</span>
-          <span style={{ color: 'var(--text)' }}>{e.reason}</span>
+          <span style={{ color: 'var(--text)', minWidth: 0, overflowWrap: 'anywhere' }}>{formatEventReasonFa(e.reason)}</span>
         </div>
       )}
 

@@ -8,6 +8,7 @@ import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useRef } from 'react';
 import { Modal, Btn, BtnRow, Field, Input, Select, Textarea, Grid2, ErrorBox } from '../../../shr/components/ui';
+import { BentoGrid } from '../../../shr/components/bento/BentoPrimitives';
 import { IconX, IconSearch } from '../../../shr/icons';
 import { useFlk, type FlockGroup, type FlockGroupType, type FlockGroupRule } from '../store';
 import { useBrd } from '../../brd/store';
