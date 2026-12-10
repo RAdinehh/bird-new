@@ -79,7 +79,9 @@ describe('ConsumptionFormModal — سناریوهای مرزی و اعتبارس
     const submitBtn = getByText('ثبت').closest('button') as HTMLButtonElement;
     expect(submitBtn.disabled).toBe(true);
     await waitFor(() => {
-      expect(document.body.textContent || '').toContain('حداکثر مقدار مجاز دان');
+      const text = document.body.textContent || '';
+      expect(text).toContain('حداکثر');
+      expect(text).toContain('مجاز است');
     });
     expect(useFlk.getState().consumptionEvents).toHaveLength(0);
   });

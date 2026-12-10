@@ -2,7 +2,7 @@ import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * ConsumptionFormModal.tsx — فرم ثبت دان/آب
- * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، هشدار هوشمندی و سازگاری با تم و گاردها
+ * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، هشدار هوشمندی و رعایت مرزهای معماری
  */
 import { useState, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
@@ -19,9 +19,10 @@ interface Props {
   open: boolean;
   onClose: () => void;
   flock: Flock;
+  availableFeedStockKg?: number | null;
 }
 
-const MAX_FEED_KG = 100_000;
+const DEFAULT_MAX_FEED_KG = 100_000;
 const MAX_WATER_L = 500_000;
 
 function validateConsumptionAmount(
@@ -29,31 +30,37 @@ function validateConsumptionAmount(
   parsedAmount: number,
   maxAllowed: number,
   type: 'feed' | 'water',
+  hasStockCap: boolean,
   formatDigits: (v: string) => string,
 ): { ok: true; value: number } | { ok: false; message: string } {
   if (rawNumStr === '') {
     return { ok: false, message: 'مقدار را وارد کنید' };
   }
   if (!Number.isFinite(parsedAmount)) {
-    return { ok: false, message: 'مقدار عددی معتبر وارد کنید' };
+    return { ok: false, message: 'عدد معتبر وارد کنید' };
   }
   if (parsedAmount <= 0) {
-    return { ok: false, message: 'مقدار باید بزرگ‌تر از صفر باشد' };
+    return { ok: false, message: 'مقدار باید مثبت باشد' };
   }
   if (parsedAmount > maxAllowed) {
-    const limitText = formatDigits(String(maxAllowed));
+    const limitText = formatDigits(String(Math.round(maxAllowed * 100) / 100));
+    if (type === 'feed') {
+      return {
+        ok: false,
+        message: hasStockCap
+          ? `بیش از موجودی انبار (${limitText} kg)`
+          : `حداکثر ${limitText} kg مجاز است`,
+      };
+    }
     return {
       ok: false,
-      message:
-        type === 'feed'
-          ? `حداکثر مقدار مجاز دان ${limitText} کیلوگرم است`
-          : `حداکثر مقدار مجاز آب ${limitText} لیتر است`,
+      message: `حداکثر ${limitText} L مجاز است`,
     };
   }
   return { ok: true, value: parsedAmount };
 }
 
-export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
+export default function ConsumptionFormModal({ open, onClose, flock, availableFeedStockKg = null }: Props) {
   const fmt = useFormat();
   const liveFlock = useFlk(s => s.flocks.find(f => f.id === flock.id) ?? flock);
   const activeFlock = liveFlock ?? flock;
@@ -88,7 +95,17 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
   const parsedAmount = rawNumStr === '' ? NaN : parseFloat(rawNumStr);
   const hasRawInput = rawNumStr !== '';
   const unit = type === 'feed' ? 'kg' : 'L';
-  const maxAllowed = type === 'feed' ? MAX_FEED_KG : MAX_WATER_L;
+
+  const normalizedStock =
+    typeof availableFeedStockKg === 'number' && Number.isFinite(availableFeedStockKg) && availableFeedStockKg > 0
+      ? availableFeedStockKg
+      : null;
+
+  const maxAllowed =
+    type === 'feed'
+      ? (normalizedStock !== null ? normalizedStock : DEFAULT_MAX_FEED_KG)
+      : MAX_WATER_L;
+
   const profileKey = type === 'feed' ? 'dlg.feedDelivered' : 'dlg.waterAmount';
   const intelProfile = FIELD_PROFILES[profileKey];
 
@@ -97,6 +114,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
     parsedAmount,
     maxAllowed,
     type,
+    type === 'feed' && normalizedStock !== null,
     val => fmt.raw.digits(val, fmt.units.numberFormat),
   );
   const isValidAmount = amountCheck.ok;
@@ -119,15 +137,15 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
   const profileHardMax =
     intelProfile && 'hardMax' in intelProfile && typeof intelProfile.hardMax === 'number'
       ? intelProfile.hardMax
-      : maxAllowed;
+      : DEFAULT_MAX_FEED_KG;
   const isHighVsFlock =
     num > 0 &&
     ((aliveCount > 0 && ((type === 'feed' && perHead !== null && perHead > 2) || (type === 'water' && perHead !== null && perHead > 10))) ||
-      num > profileHardMax);
+      (type === 'feed' && num > profileHardMax));
 
   const amountWarning =
     !amountError && isValidAmount && isHighVsFlock
-      ? 'مقدار واردشده نسبت به موجودی زنده گله زیاد به نظر می‌رسد؛ پیش از ثبت بررسی کنید'
+      ? 'بیشتر از سرانه معمول گله'
       : undefined;
 
   const handleTypeChange = (nextType: 'feed' | 'water') => {
@@ -147,7 +165,7 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
     setSubmitAttempted(true);
     setAmountTouched(true);
     if (!date.trim()) {
-      const msg = 'تاریخ را وارد کنید';
+      const msg = 'تاریخ اجباری است';
       setErr(msg);
       toastMsg.error(msg);
       return;
@@ -282,6 +300,12 @@ export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
                 </span>
               </div>
             )}
+          </div>
+        )}
+
+        {isValidAmount && isHighVsFlock && (
+          <div className="pm-consumption-notice">
+            مقدار نسبت به تعداد پرنده زنده گله بالاست؛ در صورت تأخیر ثبت انبار یا استثنا پیش از ثبت بررسی کنید
           </div>
         )}
       </div>
