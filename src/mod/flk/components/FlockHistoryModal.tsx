@@ -28,8 +28,8 @@ import type { DailyLog as DlgLog } from '../../dlg/store';
 import { applyCorrections } from '../../dlg/api/applyCorrections';
 import { aggregateConsumptionEvents } from '../consumptionEventsCalc';
 import { useBrd } from '../../brd/store';
-import { getStandardFor } from '../../set/standards/resolve';
 import { getAgeDays } from '../helpers-store';
+import { getStandardFor } from '../../set/standards/resolve';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 import { calculateEPEF } from '../../../shr/calc/formulas/epef';
 import { calculateMortality } from '../../../shr/calc/formulas/mortality';
@@ -579,10 +579,10 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <div>
               <SectionHeader icon="flock_summary_chart" title="خلاصه ۳۰ روز اخیر" />
               <div style={{ padding: '8px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 11 }}>
-                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="feed" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>دان:</span> <b>{fmt.num(consumptionSummary.totalFeedKg)} kg</b></span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><OptionIcon icon="water" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>آب:</span> <b>{fmt.num(consumptionSummary.totalWaterL)} L</b></span>
-                  <span style={{ color: 'var(--muted)', fontSize: 10 }}>({fmt.count(consumptionSummary.eventCount)} رویداد)</span>
+                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', minWidth: 0 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minWidth: 0, flexWrap: 'wrap' }}><OptionIcon icon="feed" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>دان:</span> <bdi style={{ fontWeight: 700 }}>{fmt.num(consumptionSummary.totalFeedKg)}</bdi> <span>{t('unit_kg') || 'kg'}</span></span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minWidth: 0, flexWrap: 'wrap' }}><OptionIcon icon="water" prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /><span>آب:</span> <bdi style={{ fontWeight: 700 }}>{fmt.num(consumptionSummary.totalWaterL)}</bdi> <span>'L'</span></span>
+                  <span style={{ color: 'var(--muted)', fontSize: 10, minWidth: 0 }}>({fmt.count(consumptionSummary.eventCount)} رویداد)</span>
                 </div>
                 {(consumptionSummary.bySex.male > 0 || consumptionSummary.bySex.female > 0) && (
                   <div style={{ marginTop: 4, fontSize: 10, color: 'var(--muted)' }}>

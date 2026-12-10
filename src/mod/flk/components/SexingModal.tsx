@@ -5,6 +5,7 @@ import { t } from '../../../shr/domain/dictionary';
  * Invariant: male + female + unknown === currentCount
  */
 import { useFormat } from '../../../shr/units/useFormat';
+import { toEn } from '../../../shr/utils/fa';
 
 import { useState, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, NumField, Input } from '../../../shr/components/ui';
@@ -35,8 +36,7 @@ function todayJalali(): string {
 }
 
 function toEnNum(s: string): number {
-  const en = s.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
-  const n = parseInt(en.replace(/[^0-9]/g, ''), 10);
+  const n = parseInt(toEn(s).replace(/[^0-9]/g, ''), 10);
   return isNaN(n) ? 0 : n;
 }
 

@@ -77,12 +77,17 @@ export default function WithdrawalModal({ open, onClose }: Props) {
             {/* KPI Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--sp-2)' }}>
               <div style={{
-                padding: 'var(--sp-3)',
-                background: 'var(--danger-soft)',
-                border: '1px solid var(--danger)',
-                borderRadius: 'var(--r-md)',
-                display: 'flex', flexDirection: 'column', gap: 2,
-                alignItems: 'center', textAlign: 'center',
+                  padding: 'var(--sp-3)',
+                  background: 'var(--danger-soft)',
+                  border: '1px solid var(--danger)',
+                  borderRadius: 'var(--r-md)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  minWidth: 0,
+                  overflowWrap: 'anywhere',
               }}>
                 <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 700, color: 'var(--danger)', lineHeight: 1.2 }}>
                   {fmt.count(urgentCount)}
