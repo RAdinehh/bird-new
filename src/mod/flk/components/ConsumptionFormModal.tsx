@@ -2,7 +2,7 @@ import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * ConsumptionFormModal.tsx — فرم ثبت دان/آب
- * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، کلیدهای دیکشنری و رعایت مرزهای معماری
+ * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی دقیق محدوده (شامل اعداد بزرگ)، کلیدهای دیکشنری و رعایت مرزهای معماری
  */
 import { useState, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
@@ -33,6 +33,18 @@ function formatFaUnit(unit: 'kg' | 'L' | 'g' | 'ton'): string {
   return t('unit_ton');
 }
 
+function normalizeNumericInput(raw: string): { normalizedStr: string; value: number } {
+  const cleaned = toEn(raw)
+    .replace(/[٬,،s]/g, '')
+    .replace('٫', '.')
+    .trim();
+  if (!cleaned) {
+    return { normalizedStr: '', value: NaN };
+  }
+  const num = Number(cleaned);
+  return { normalizedStr: cleaned, value: num };
+}
+
 function validateConsumptionAmount(
   rawNumStr: string,
   parsedAmount: number,
@@ -45,7 +57,7 @@ function validateConsumptionAmount(
   if (rawNumStr === '') {
     return { ok: false, message: MSG.required(amountLabel).replace(/.$/, '') };
   }
-  if (!Number.isFinite(parsedAmount)) {
+  if (!Number.isFinite(parsedAmount) || Number.isNaN(parsedAmount)) {
     return { ok: false, message: 'عدد معتبر وارد کنید' };
   }
   if (parsedAmount <= 0) {
@@ -100,8 +112,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
     }
   }, [open, flock.id]);
 
-  const rawNumStr = toEn(amount).replace('٫', '.').trim();
-  const parsedAmount = rawNumStr === '' ? NaN : parseFloat(rawNumStr);
+  const { normalizedStr: rawNumStr, value: parsedAmount } = normalizeNumericInput(amount);
   const hasRawInput = rawNumStr !== '';
   const unit = type === 'feed' ? 'kg' : 'L';
   const unitFa = formatFaUnit(unit);
@@ -136,11 +147,11 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
 
   const dateError = submitAttempted && !date.trim() ? MSG.required(t('label_date')).replace(/.$/, '') : undefined;
   const shouldShowAmountError =
-    !amountCheck.ok && (submitAttempted || (amountTouched && (hasRawInput || Number.isNaN(parsedAmount))));
+    !amountCheck.ok && (submitAttempted || amountTouched || hasRawInput);
   const amountError = shouldShowAmountError && !amountCheck.ok ? amountCheck.message : undefined;
 
   const hasSplit = !!activeFlock.genderSplitAt;
-  const confidence: 'exact' | 'estimated' = source === 'sensor_level' ? 'estimated' : 'exact';
+  const accuracyLabel = source === 'sensor_level' ? 'تخمینی' : 'دقیق';
 
   const aliveCount = activeFlock.currentCount ?? activeFlock.initialCount ?? 0;
   const perHead =
@@ -194,7 +205,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
       unit,
       sex: type === 'feed' && hasSplit ? sex : '',
       source,
-      confidence,
+      confidence: accuracyLabel === 'تخمینی' ? 'estimated' : 'exact',
       notes: notes.trim(),
     });
     setErr('');
@@ -294,20 +305,24 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
         </Grid2>
 
         {isValidAmount && (
-          <div className="pm-consumption-summary" data-tone={confidence === 'estimated' || isHighVsFlock ? 'warn' : 'ok'}>
+          <div className="pm-consumption-summary" data-tone={isHighVsFlock ? 'warn' : 'ok'}>
             <div className="pm-consumption-summary-item">
               <span className="pm-consumption-summary-k">مقدار ثبتی</span>
-              <span className="pm-consumption-summary-v">{fmt.raw.digits(`${num} ${unitFa}`, fmt.units.numberFormat)}</span>
+              <span className="pm-consumption-summary-v">
+                <bdi>{fmt.raw.digits(`${num}`, fmt.units.numberFormat)}</bdi>
+                <span>{unitFa}</span>
+              </span>
             </div>
             <div className="pm-consumption-summary-item">
               <span className="pm-consumption-summary-k">دقت ثبت</span>
-              <span className="pm-consumption-summary-v">{confidence === 'estimated' ? 'تخمینی' : 'دقیق'}</span>
+              <span className="pm-consumption-summary-v">{accuracyLabel}</span>
             </div>
             {perHead !== null && (
               <div className="pm-consumption-summary-item">
                 <span className="pm-consumption-summary-k">سرانه زنده</span>
                 <span className="pm-consumption-summary-v">
-                  {fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)} ${unitFa}`, fmt.units.numberFormat)}
+                  <bdi>{fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)}`, fmt.units.numberFormat)}</bdi>
+                  <span>{unitFa}</span>
                 </span>
               </div>
             )}
