@@ -43,6 +43,7 @@ function toEnNum(s: string): number {
 export default function SexingModal({ open, onClose, flock }: Props) {
   const fmt = useFormat();
   const recordSexing = useFlk(s => s.recordSexing);
+  const liveFlock = useFlk(s => (flock ? s.flocks.find(f => f.id === flock.id) ?? flock : null));
 
   const [maleStr, setMaleStr] = useState('');
   const [femaleStr, setFemaleStr] = useState('');
@@ -51,7 +52,8 @@ export default function SexingModal({ open, onClose, flock }: Props) {
   const [note, setNote] = useState('');
   const [err, setErr] = useState('');
 
-  const currentCount = flock?.currentCount ?? 0;
+  const activeFlock = liveFlock ?? flock;
+  const currentCount = activeFlock?.currentCount ?? 0;
   const maleRaw = toEnNum(maleStr);
   const femaleRaw = toEnNum(femaleStr);
   const unknownRaw = toEnNum(unknownStr);
@@ -100,40 +102,60 @@ export default function SexingModal({ open, onClose, flock }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, flock?.id]);
 
+  const handleMaleChange = (val: string) => {
+    if (err) setErr('');
+    setMaleStr(val);
+  };
+
+  const handleFemaleChange = (val: string) => {
+    if (err) setErr('');
+    setFemaleStr(val);
+  };
+
+  const handleUnknownChange = (val: string) => {
+    if (err) setErr('');
+    setUnknownStr(val);
+  };
+
   const handleSave = async () => {
-    if (!flock) return;
+    if (!activeFlock) return;
+    const latestCurrent = activeFlock.currentCount ?? 0;
+    const effectiveTotal = maleNum + femaleNum + unknownNum;
+    const effectiveDiff = effectiveTotal - latestCurrent;
+
     if (isIncomplete) {
       setErr('هر سه فیلد نر، ماده و نامشخص باید پر باشند');
       return;
     }
-    if (mismatch) {
-      setErr(`جمع (${totalInput}) با تعداد زنده (${currentCount}) برابر نیست — اختلاف: ${diff}`);
+    if (effectiveDiff !== 0) {
+      setErr(`جمع (${effectiveTotal}) با تعداد زنده (${latestCurrent}) برابر نیست — اختلاف: ${effectiveDiff}`);
       return;
     }
 
     // 🆕 کانفرم قبل از ثبت (فاز ۳ تکمیلی)
-    const _isFirst = !flock.genderSplitAt;
+    const _isFirst = !activeFlock.genderSplitAt;
     const _before = {
-      m: flock.maleCount ?? 0,
-      f: flock.femaleCount ?? 0,
-      u: flock.unknownCount ?? 0,
+      m: activeFlock.maleCount ?? 0,
+      f: activeFlock.femaleCount ?? 0,
+      u: activeFlock.unknownCount ?? 0,
     };
     const _msg = _isFirst
-      ? `تفکیک اولیه گله «${flock.name}»:\nنر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\nجمع: ${totalInput} = زنده: ${currentCount}`
-      : `تغییر تفکیک گله «${flock.name}»:\nاز: نر ${_before.m} · ماده ${_before.f} · ? ${_before.u}\nبه: نر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\n\nتاریخچه قبلی حفظ می‌شود.`;
+      ? `تفکیک اولیه گله «${activeFlock.name}»:\nنر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\nجمع: ${effectiveTotal} = زنده: ${latestCurrent}`
+      : `تغییر تفکیک گله «${activeFlock.name}»:\nاز: نر ${_before.m} · ماده ${_before.f} · ? ${_before.u}\nبه: نر ${maleNum} · ماده ${femaleNum} · ? ${unknownNum}\n\nتاریخچه قبلی حفظ می‌شود.`;
     const _ok = await showConfirmAsync('تأیید تفکیک جنسیت', _msg, {
       confirmText: _isFirst ? 'ثبت تفکیک' : 'اعمال تغییر',
     });
     if (!_ok) return;
 
     try {
-      recordSexing(flock.id, {
+      recordSexing(activeFlock.id, {
         male: maleNum,
         female: femaleNum,
         unknown: unknownNum,
         date: date || todayJalali(),
         note: note.trim() || undefined,
       });
+      setErr('');
       toastMsg.success('تفکیک جنسیت ثبت شد');
       onClose();
     } catch (e) {
@@ -141,9 +163,9 @@ export default function SexingModal({ open, onClose, flock }: Props) {
     }
   };
 
-  if (!flock) return null;
+  if (!activeFlock) return null;
 
-  const isFirst = !flock.genderSplitAt;
+  const isFirst = !activeFlock.genderSplitAt;
   const isFinal = unknownNum === 0;
   const totalTone = isOverAlive ? 'warn' : (!isIncomplete && !mismatch) ? 'ok' : 'idle';
 
@@ -153,9 +175,11 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       ? 'بقیه فیلدها را تکمیل کنید تا جمع برابر موجودی زنده شود'
       : isIncomplete && autoFillField
         ? `پیشنهاد باقیمانده برای ${autoFillField === 'male' ? t('sex_male') : autoFillField === 'female' ? t('sex_female') : t('status_unknown')}: ${fmt.count(autoFillValue)} (در فیلد خالی وارد کنید)`
-        : mismatch
-          ? `${fmt.count(Math.abs(diff))} ${t('bird')} ${diff > 0 ? 'بیشتر' : 'کمتر'} از موجودی زنده (${fmt.count(currentCount)})`
-          : null;
+        : isIncomplete && userFilledCount === 2 && remaining === 0
+          ? 'باقیمانده صفر است؛ فیلد باقی‌مانده را تکمیل کنید (مثلاً 0)'
+          : mismatch
+            ? `${fmt.count(Math.abs(diff))} ${t('bird')} ${diff > 0 ? 'بیشتر' : 'کمتر'} از موجودی زنده (${fmt.count(currentCount)})`
+            : null;
 
   const guideTone = isOverAlive ? 'warn' : autoFillField ? 'info' : 'muted';
 
@@ -179,7 +203,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
           <Field label="تعداد نر" required>
             <NumField
               value={maleStr}
-              onChange={e => setMaleStr(e.target.value)}
+              onChange={e => handleMaleChange(e.target.value)}
               placeholder="0"
               unit={t('bird')}
             />
@@ -187,7 +211,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
           <Field label="تعداد ماده" required>
             <NumField
               value={femaleStr}
-              onChange={e => setFemaleStr(e.target.value)}
+              onChange={e => handleFemaleChange(e.target.value)}
               placeholder="0"
               unit={t('bird')}
             />
@@ -198,7 +222,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
           <Field label="تعداد نامشخص">
             <NumField
               value={unknownStr}
-              onChange={e => setUnknownStr(e.target.value)}
+              onChange={e => handleUnknownChange(e.target.value)}
               placeholder="0"
               unit={t('bird')}
             />
@@ -239,7 +263,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       <div className="pm-sexing-status-note">
         {isFirst
           ? 'این اولین تفکیک است. پس از ثبت، گله به‌عنوان «تفکیک‌شده» علامت می‌خورد.'
-          : isFinal && flock.unknownCount && flock.unknownCount > 0
+          : isFinal && activeFlock.unknownCount && activeFlock.unknownCount > 0
             ? 'تکمیل تفکیک — همه پرنده‌ها تعیین جنسیت می‌شوند.'
             : 'تفکیک مجدد — تاریخچه قبلی حفظ می‌شود.'}
       </div>
