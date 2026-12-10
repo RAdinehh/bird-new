@@ -1,19 +1,19 @@
 import { t } from '../../../shr/domain/dictionary';
-import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
  * ConsumptionFormModal.tsx — فرم ثبت دان/آب
- * فاز ۸b — داده اصلی دو ستونه، جزئیات تک ستونه
+ * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی محدوده (onBlur + submit)، هشدار هوشمندی و سازگاری با تم و گاردها
  */
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { useFlk, type Flock } from '../store';
 import { todayJ } from '../api/flocksCalc';
 import { toastMsg } from '../../../cor/store/toast';
 import { toEn } from '../../../shr/utils/fa';
+import { useFormat } from '../../../shr/units/useFormat';
 import { HELP } from '../../../shr/help/helpTexts';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { FIELD_PROFILES } from '../../../shr/intelligence/fieldProfiles';
 
 interface Props {
   open: boolean;
@@ -21,158 +21,305 @@ interface Props {
   flock: Flock;
 }
 
-// الگوی group header — match dlg/FormModal.tsx
-const GROUP_TITLE: React.CSSProperties = {
-  fontSize: 'var(--fs-base)',
-  color: 'var(--text)',
-  fontWeight: 700,
-  letterSpacing: '.3px',
-  paddingTop: 8,
-  paddingBottom: 6,
-};
+const MAX_FEED_KG = 100_000;
+const MAX_WATER_L = 500_000;
+
+function validateConsumptionAmount(
+  rawNumStr: string,
+  parsedAmount: number,
+  maxAllowed: number,
+  type: 'feed' | 'water',
+  formatDigits: (v: string) => string,
+): { ok: true; value: number } | { ok: false; message: string } {
+  if (rawNumStr === '') {
+    return { ok: false, message: 'مقدار را وارد کنید' };
+  }
+  if (!Number.isFinite(parsedAmount)) {
+    return { ok: false, message: 'مقدار عددی معتبر وارد کنید' };
+  }
+  if (parsedAmount <= 0) {
+    return { ok: false, message: 'مقدار باید بزرگ‌تر از صفر باشد' };
+  }
+  if (parsedAmount > maxAllowed) {
+    const limitText = formatDigits(String(maxAllowed));
+    return {
+      ok: false,
+      message:
+        type === 'feed'
+          ? `حداکثر مقدار مجاز دان ${limitText} کیلوگرم است`
+          : `حداکثر مقدار مجاز آب ${limitText} لیتر است`,
+    };
+  }
+  return { ok: true, value: parsedAmount };
+}
 
 export default function ConsumptionFormModal({ open, onClose, flock }: Props) {
+  const fmt = useFormat();
+  const liveFlock = useFlk(s => s.flocks.find(f => f.id === flock.id) ?? flock);
+  const activeFlock = liveFlock ?? flock;
+
   const [type, setType] = useState<'feed' | 'water'>('feed');
   const [date, setDate] = useState(todayJ());
   const [amount, setAmount] = useState('');
   const [sex, setSex] = useState<'' | 'male' | 'female' | 'mixed'>('');
   const [source, setSource] = useState<'bulk_manual' | 'daily_manual' | 'sensor_scale' | 'sensor_level' | 'auto_feeder'>('bulk_manual');
   const [notes, setNotes] = useState('');
+  const [amountTouched, setAmountTouched] = useState(false);
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [err, setErr] = useState('');
+
   const add = useFlk(s => s.addConsumptionEvent);
 
-  const num = parseFloat(toEn(amount).replace('٫', '.')) || 0;
+  useEffect(() => {
+    if (open) {
+      setType('feed');
+      setDate(todayJ());
+      setAmount('');
+      setSex('');
+      setSource('bulk_manual');
+      setNotes('');
+      setAmountTouched(false);
+      setSubmitAttempted(false);
+      setErr('');
+    }
+  }, [open, flock.id]);
+
+  const rawNumStr = toEn(amount).replace('٫', '.').trim();
+  const parsedAmount = rawNumStr === '' ? NaN : parseFloat(rawNumStr);
+  const hasRawInput = rawNumStr !== '';
   const unit = type === 'feed' ? 'kg' : 'L';
-  const hasSplit = !!flock.genderSplitAt;
-  const amountPlaceholder = '۰';
+  const maxAllowed = type === 'feed' ? MAX_FEED_KG : MAX_WATER_L;
+  const profileKey = type === 'feed' ? 'dlg.feedDelivered' : 'dlg.waterAmount';
+  const intelProfile = FIELD_PROFILES[profileKey];
+
+  const amountCheck = validateConsumptionAmount(
+    rawNumStr,
+    parsedAmount,
+    maxAllowed,
+    type,
+    val => fmt.raw.digits(val, fmt.units.numberFormat),
+  );
+  const isValidAmount = amountCheck.ok;
+  const num = amountCheck.ok ? amountCheck.value : 0;
+
+  const dateError = submitAttempted && !date.trim() ? 'تاریخ اجباری است' : undefined;
+  const shouldShowAmountError =
+    !amountCheck.ok && (submitAttempted || (amountTouched && (hasRawInput || Number.isNaN(parsedAmount))));
+  const amountError = shouldShowAmountError && !amountCheck.ok ? amountCheck.message : undefined;
+
+  const hasSplit = !!activeFlock.genderSplitAt;
   const confidence: 'exact' | 'estimated' = source === 'sensor_level' ? 'estimated' : 'exact';
 
+  const aliveCount = activeFlock.currentCount ?? activeFlock.initialCount ?? 0;
+  const perHead =
+    num > 0 && aliveCount > 0
+      ? num / aliveCount
+      : null;
+
+  const profileHardMax =
+    intelProfile && 'hardMax' in intelProfile && typeof intelProfile.hardMax === 'number'
+      ? intelProfile.hardMax
+      : maxAllowed;
+  const isHighVsFlock =
+    num > 0 &&
+    ((aliveCount > 0 && ((type === 'feed' && perHead !== null && perHead > 2) || (type === 'water' && perHead !== null && perHead > 10))) ||
+      num > profileHardMax);
+
+  const amountWarning =
+    !amountError && isValidAmount && isHighVsFlock
+      ? 'مقدار واردشده نسبت به موجودی زنده گله زیاد به نظر می‌رسد؛ پیش از ثبت بررسی کنید'
+      : undefined;
+
+  const handleTypeChange = (nextType: 'feed' | 'water') => {
+    if (err) setErr('');
+    setType(nextType);
+    if (nextType === 'water') {
+      setSex('');
+    }
+  };
+
+  const handleAmountChange = (val: string) => {
+    if (err) setErr('');
+    setAmount(val);
+  };
+
   const handleSave = () => {
-    if (num <= 0) {
-      toastMsg.error('مقدار را وارد کنید');
+    setSubmitAttempted(true);
+    setAmountTouched(true);
+    if (!date.trim()) {
+      const msg = 'تاریخ را وارد کنید';
+      setErr(msg);
+      toastMsg.error(msg);
       return;
     }
-    if (!date) {
-      toastMsg.error('تاریخ را وارد کنید');
+    if (!amountCheck.ok) {
+      setErr(amountCheck.message);
+      toastMsg.error(amountCheck.message);
       return;
     }
     add({
-      flockId: flock.id,
+      flockId: activeFlock.id,
       type,
-      date,
-      amount: num,
+      date: date.trim(),
+      amount: amountCheck.value,
       unit,
       sex: type === 'feed' && hasSplit ? sex : '',
       source,
       confidence,
       notes: notes.trim(),
     });
+    setErr('');
     toastMsg.success(type === 'feed' ? 'دان ثبت شد' : 'آب ثبت شد');
     setAmount('');
     setNotes('');
     onClose();
   };
 
+  const canSubmit = isValidAmount && Boolean(date.trim());
+
   return (
-    <Modal open={open} onClose={onClose} title={'ثبت دان/آب — ' + flock.name}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={'ثبت دان/آب — ' + activeFlock.name}
+      size="md"
+      footer={
+        <BtnRow>
+          <Btn variant="primary" onClick={handleSave} disabled={!canSubmit}>
+            ثبت
+          </Btn>
+          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
+        </BtnRow>
+      }
+    >
+      <div className="pm-consumption-section">
+        <div className="pm-consumption-group-title">داده اصلی</div>
 
-      {/* ═══ داده اصلی — دو ستونه ═══ */}
-      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> داده اصلی</span></div>
-
-      <Grid2>
-        <Field label={t('label_date')} required>
-          <DatePicker value={date} onChange={setDate} />
-        </Field>
-        <Field label={t('label_type')} required>
-          <SmartSelect
-            value={type}
-            modalTitle="انتخاب نوع مصرف"
-            options={[
-              { value: 'feed', label: t('feed_grain'), icon: 'feed' },
-              { value: 'water', label: t('water'), icon: 'water' },
-            ]}
-            onChange={v => setType(v as 'feed' | 'water')}
-          />
-        </Field>
-      </Grid2>
-
-      <Grid2>
-        {type === 'water' ? (
-          <Field label={t('label_gender')} hint="آب بین همه مشترک است">
-            <Select value="" disabled>
-              <option value="">— بدون تفکیک —</option>
-            </Select>
-          </Field>
-        ) : hasSplit ? (
-          <Field label={t('label_gender')}>
-            <SmartSelect
-              value={sex}
-              modalTitle="انتخاب جنسیت"
-              options={[
-                { value: '', label: 'کل گله', icon: 'flock' },
-                { value: 'male', label: t('sex_male'), icon: 'rooster_red' },
-                { value: 'female', label: t('sex_female'), icon: 'hen_nesting_box' },
-                { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
-              ]}
-              onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
+        <Grid2>
+          <Field label={t('label_date')} required error={dateError}>
+            <DatePicker
+              value={date}
+              onChange={v => {
+                if (err) setErr('');
+                setDate(v);
+              }}
             />
           </Field>
-        ) : (
-          <Field label={t('label_gender')} hint={`گله «${flock.name}» تفکیک نشده`}>
-            <Select value="" disabled>
-              <option value="">— ابتدا تفکیک کنید —</option>
-            </Select>
+          <Field label={t('label_type')} required>
+            <SmartSelect
+              value={type}
+              modalTitle="انتخاب نوع مصرف"
+              options={[
+                { value: 'feed', label: t('feed_grain'), icon: 'feed' },
+                { value: 'water', label: t('water'), icon: 'water' },
+              ]}
+              onChange={v => handleTypeChange(v as 'feed' | 'water')}
+            />
           </Field>
+        </Grid2>
+
+        <Grid2>
+          {type === 'water' ? (
+            <Field label={t('label_gender')} hint="آب بین همه مشترک است">
+              <Select value="" disabled>
+                <option value="">— بدون تفکیک —</option>
+              </Select>
+            </Field>
+          ) : hasSplit ? (
+            <Field label={t('label_gender')}>
+              <SmartSelect
+                value={sex}
+                modalTitle="انتخاب جنسیت"
+                options={[
+                  { value: '', label: 'کل گله', icon: 'flock' },
+                  { value: 'male', label: t('sex_male'), icon: 'rooster_red' },
+                  { value: 'female', label: t('sex_female'), icon: 'hen_nesting_box' },
+                  { value: 'mixed', label: 'مخلوط', icon: 'sex_mixed' },
+                ]}
+                onChange={v => setSex(v as '' | 'male' | 'female' | 'mixed')}
+              />
+            </Field>
+          ) : (
+            <Field label={t('label_gender')} hint={`گله «${activeFlock.name}» تفکیک نشده`}>
+              <Select value="" disabled>
+                <option value="">— ابتدا تفکیک کنید —</option>
+              </Select>
+            </Field>
+          )}
+
+          <Field
+            label={`مقدار (${unit})`}
+            required
+            error={amountError}
+            warning={amountWarning}
+            onTouch={() => setAmountTouched(true)}
+          >
+            <NumField
+              value={amount}
+              onChange={e => handleAmountChange(e.target.value)}
+              onBlur={() => setAmountTouched(true)}
+              placeholder="۰"
+              unit={unit}
+            />
+          </Field>
+        </Grid2>
+
+        {isValidAmount && (
+          <div className="pm-consumption-summary" data-tone={confidence === 'estimated' || isHighVsFlock ? 'warn' : 'ok'}>
+            <div className="pm-consumption-summary-item">
+              <span className="pm-consumption-summary-k">مقدار ثبتی</span>
+              <span className="pm-consumption-summary-v">{fmt.raw.digits(`${num} ${unit}`, fmt.units.numberFormat)}</span>
+            </div>
+            <div className="pm-consumption-summary-item">
+              <span className="pm-consumption-summary-k">دقت ثبت</span>
+              <span className="pm-consumption-summary-v">{confidence === 'estimated' ? 'تخمینی' : 'دقیق'}</span>
+            </div>
+            {perHead !== null && (
+              <div className="pm-consumption-summary-item">
+                <span className="pm-consumption-summary-k">سرانه زنده</span>
+                <span className="pm-consumption-summary-v">
+                  {fmt.raw.digits(`${perHead.toFixed(perHead < 1 ? 3 : 2)} ${unit}`, fmt.units.numberFormat)}
+                </span>
+              </div>
+            )}
+          </div>
         )}
-        <Field label={`مقدار (${unit})`} required>
-          <NumField
-            value={amount}
-            onChange={e => setAmount(e.target.value)}
-            placeholder={amountPlaceholder}
-            unit={unit}
+      </div>
+
+      <div className="pm-consumption-section">
+        <div className="pm-consumption-group-title">جزئیات — اختیاری</div>
+
+        <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
+          <Select value={source} onChange={e => setSource(e.target.value as any)}>
+            <option value="bulk_manual" data-icon="bucket">پر کردن سطل</option>
+            <option value="daily_manual" data-icon="feeder_manual">روزانه دستی</option>
+            <option value="sensor_scale" data-icon="feed_scale">سنسور وزن</option>
+            <option value="sensor_level" data-icon="sensor">سنسور سطح</option>
+            <option value="auto_feeder" data-icon="turn_auto">اتومات هوشمند</option>
+          </Select>
+        </Field>
+
+        <Field label={t('label_notes')}>
+          <Textarea
+            value={notes}
+            onChange={e => setNotes(e.target.value)}
+            placeholder={t('label_description')}
+            rows={2}
           />
         </Field>
-      </Grid2>
 
-      {/* ═══ جزئیات — تک ستونه ═══ */}
-      <div style={GROUP_TITLE}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> جزئیات — اختیاری</span></div>
+        {source === 'sensor_level' && (
+          <div className="pm-consumption-notice">
+            سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود
+          </div>
+        )}
+      </div>
 
-      <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
-        <Select value={source} onChange={e => setSource(e.target.value as any)}>
-          <option value="bulk_manual" data-icon="bucket">پر کردن سطل</option>
-          <option value="daily_manual" data-icon="feeder_manual">روزانه دستی</option>
-          <option value="sensor_scale" data-icon="feed_scale">سنسور وزن</option>
-          <option value="sensor_level" data-icon="sensor">سنسور سطح</option>
-          <option value="auto_feeder" data-icon="turn_auto">اتومات هوشمند</option>
-        </Select>
-      </Field>
-
-      <Field label={t('label_notes')}>
-        <Textarea
-          value={notes}
-          onChange={e => setNotes(e.target.value)}
-          placeholder={t('label_description')}
-          rows={2}
-        />
-      </Field>
-
-      {source === 'sensor_level' && (
-        <div style={{
-          fontSize: 10,
-          color: 'var(--warn)',
-          padding: '6px 10px',
-          background: 'var(--warn-soft)',
-          border: '1px solid var(--warn)',
-          borderRadius: 'var(--r-sm)',
-          marginTop: 4,
-        }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود</span>
+      {err && (
+        <div className="pm-consumption-error">
+          {err}
         </div>
       )}
-
-      <BtnRow>
-        <Btn variant="primary" onClick={handleSave}>ثبت</Btn>
-        <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-      </BtnRow>
     </Modal>
   );
 }

@@ -1,0 +1,31 @@
+/* ═══ Bento+ FLK Modals Surface & Hierarchy ═══ */
+.pm-sexing-history-list { display: flex; flex-direction: column; gap: 12px; }
+.pm-sexing-history-empty { padding: var(--pad-normal); text-align: center; color: var(--muted); font-size: var(--fs-sm); border-radius: var(--r-md); border: 1px dashed var(--border); }
+.pm-sexing-history-date { text-align: right; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); padding-bottom: 6px; margin-bottom: 6px; }
+.pm-sexing-history-group-items { display: flex; flex-direction: column; gap: 7px; }
+.pm-sexing-history-card { padding: 8px 10px; background: var(--input-bg); border-radius: var(--r-sm); border: 1px solid var(--border); }
+.pm-sexing-history-card-head { display: flex; align-items: center; gap: 8px; padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1px dashed var(--border); }
+.pm-sexing-history-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.pm-sexing-history-metric-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 2px; }
+.pm-sexing-history-metric-val { font-weight: 700; font-size: var(--fs-base); }
+.pm-sexing-history-delta { font-size: var(--fs-xs); margin-right: 4px; }
+.pm-sexing-history-note { font-size: var(--fs-xs); color: var(--muted); margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--border); white-space: normal; word-break: break-word; }
+.pm-sexing-history-more { padding: 10px; background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--r-sm); font-size: var(--fs-sm); color: var(--accent); font-weight: 600; cursor: pointer; font-family: inherit; }
+html[data-ui="bento"] .pm-sexing-history-card { background: var(--card-solid); border: 1px solid color-mix(in srgb, var(--border) 88%, transparent); border-radius: var(--r-md); box-shadow: var(--shadow-xs, none); }
+html[data-ui="bento"] .pm-sexing-history-empty { background: var(--card-solid); border-color: color-mix(in srgb, var(--border) 85%, transparent); }
+html[data-ui="bento"] .pm-sexing-history-more { background: color-mix(in srgb, var(--card-solid) 92%, var(--bg) 8%); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); border-radius: var(--r-md); }
+
+.pm-consumption-section { display: flex; flex-direction: column; gap: 10px; padding: 12px; margin-bottom: 12px; border-radius: var(--r-md); background: var(--card-bg, var(--input-bg)); border: 1px solid var(--border); }
+.pm-consumption-section:last-of-type { margin-bottom: 4px; }
+.pm-consumption-group-title { font-size: var(--fs-base); color: var(--text); font-weight: 700; letter-spacing: 0.2px; }
+.pm-consumption-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--input-bg); border: 1px solid var(--border); }
+.pm-consumption-summary[data-tone="ok"] { border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }
+.pm-consumption-summary[data-tone="warn"] { border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); background: var(--warn-soft); }
+.pm-consumption-summary-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; text-align: center; }
+.pm-consumption-summary-k { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+.pm-consumption-summary-v { font-size: var(--fs-sm); font-weight: 700; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.pm-consumption-notice { font-size: var(--fs-xs); color: var(--warn); padding: 7px 10px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border)); border-radius: var(--r-sm); }
+.pm-consumption-error { margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--danger); padding: 8px 10px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--danger) 10%, var(--card-bg, var(--input-bg))); border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border)); }
+html[data-ui="bento"] .pm-consumption-section { background: var(--card-solid); border: 1px solid color-mix(in srgb, var(--border) 88%, transparent); box-shadow: var(--shadow-xs, none); }
+html[data-ui="bento"] .pm-consumption-summary { background: color-mix(in srgb, var(--card-solid) 86%, var(--bg) 14%); }
+
