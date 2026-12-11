@@ -92,7 +92,7 @@ export default function FinancialPage() {
     invoices.filter(i => i.type === 'sale').forEach(i => {
       map[i.category] = (map[i.category] || 0) + (i.total || 0);
     });
-    const colors = ['#16a34a', '#0284c7', '#7c3aed', '#d97706', '#dc2626', '#64748b', '#0891b2'];
+    const colors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)'];
     return Object.entries(map)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6)

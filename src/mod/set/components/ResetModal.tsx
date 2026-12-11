@@ -1,9 +1,10 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * ResetModal — مودال پاک کردن همه داده‌ها
  */
-import { Btn, BtnRow, Modal } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
@@ -20,10 +21,12 @@ export default function ResetModal({ open, onClose, onConfirm }: Props) {
         onClose={() => onClose()}
         title="پاک کردن همه‌ی داده‌ها"
         footer={
-          <BtnRow>
-            <Btn variant="danger" onClick={onConfirm}>بله، پاک کن</Btn>
-            <Btn onClick={() => onClose()}>{t('action_cancel')}</Btn>
-          </BtnRow>
+          <ModalFooter
+            actions={[
+              { label: 'بله، پاک کن', role: 'danger', onClick: onConfirm },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => onClose() },
+            ]}
+          />
         }
       >
         <div style={{ textAlign: 'center', fontSize: 'var(--fs-md)', lineHeight: 1.9 }}>

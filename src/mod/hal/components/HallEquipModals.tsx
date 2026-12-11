@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -97,9 +98,15 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
         }
         footer={
           detailCat && (
-            <Btn variant="primary" full onClick={() => { const c = detailCat; setDetailCat(null); openPicker(c); }}>
-              + افزودن {detailCatLabel}
-            </Btn>
+            <ModalFooter
+              actions={[
+                {
+                  label: `+ افزودن ${detailCatLabel}`,
+                  role: 'primary',
+                  onClick: () => { const c = detailCat; setDetailCat(null); openPicker(c); },
+                },
+              ]}
+            />
           )
         }
       >

@@ -34,7 +34,7 @@ export default function UndoBar({ label, onUndo, onDismiss, duration = 5000 }: U
         maxWidth: 460,
         width: 'calc(100% - 32px)',
         background: 'var(--accent)',
-        color: 'var(--avatar-text, #fff)',
+        color: 'var(--on-solid)',
         borderRadius: 16,
         padding: '12px 16px 14px',
         display: 'flex',

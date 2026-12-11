@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { renderMaybeIcon } from '../../../shr/components/OptionIcon';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
@@ -547,12 +548,12 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}>توضیح (اختیاری)</span>
-              <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_reason')} style={{ background: '#ffffff', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', height: 40, padding: '0 var(--sp-3)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', color: 'var(--text)', outline: 'none', width: '100%' }} />
+              <input type="text" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_reason')} style={{ background: 'var(--card-solid)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', height: 40, padding: '0 var(--sp-3)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', color: 'var(--text)', outline: 'none', width: '100%' }} />
             </div>
           </div>
 
           {validationError && (
-            <div style={{ padding: 'var(--sp-2) var(--sp-3)', background: 'var(--danger-soft)', border: '1px solid rgba(239,68,68,.3)', borderRadius: 'var(--r-md)', color: 'var(--danger)', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>{validationError}</div>
+            <AlertBox tone="danger" variant="solid">{validationError}</AlertBox>
           )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(130px, 100%), 1fr))', gap: 8 }}>

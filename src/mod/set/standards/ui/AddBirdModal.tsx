@@ -1,8 +1,9 @@
+import { ModalFooter } from '../../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../../shr/components/ui/FormSection';
 import { t } from '../../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
-import { Btn, Field, Input, Modal, ErrorBox } from '../../../../shr/components/ui';
+import { Field, Input, Modal, ErrorBox } from '../../../../shr/components/ui';
 import { DEFAULT_STANDARDS, type BirdStandard } from '../index';
 import { DEFAULT_SPECIES } from '../../../brd/species';
 import { Select } from '../../../../shr/components/ui/Select';
@@ -55,10 +56,12 @@ export function AddBirdModal({
       onClose={onClose}
       title="افزودن نژاد جدید"
       footer={
-        <div style={{ display: 'flex', gap: 6, flexDirection: 'column' }}>
-          <Btn onClick={handleAdd} variant="primary" full>افزودن</Btn>
-          <Btn onClick={onClose} full>{t('action_cancel')}</Btn>
-        </div>
+        <ModalFooter
+          actions={[
+            { label: 'افزودن', role: 'primary', onClick: handleAdd },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="chicken" title="نژاد" divided={false}>

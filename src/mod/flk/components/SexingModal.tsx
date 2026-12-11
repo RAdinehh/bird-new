@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -9,7 +10,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { toEn } from '../../../shr/utils/fa';
 
 import { useState, useEffect } from 'react';
-import { Modal, Btn, BtnRow, Field, Grid2, NumField, Input } from '../../../shr/components/ui';
+import { Modal, Field, Grid2, NumField, Input } from '../../../shr/components/ui';
 import { HelpIcon } from '../../../shr/components/ui/HelpIcon';
 import DatePicker from '../../../shr/components/DatePicker';
 import { HELP } from '../../../shr/help/helpTexts';
@@ -191,12 +192,12 @@ export default function SexingModal({ open, onClose, flock }: Props) {
       title="تفکیک جنسیت"
       size="md"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave} disabled={mismatch || isIncomplete}>
-            ثبت تفکیک
-          </Btn>
-          <Btn onClick={onClose}>انصراف</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت تفکیک', role: 'primary', onClick: handleSave, disabled: mismatch || isIncomplete },
+            { label: 'انصراف', role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="scale" title={t('unit_count')} divided={false}>

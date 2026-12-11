@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t as dt } from '../../../shr/domain/dictionary';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
@@ -12,7 +13,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { useEffect, useRef, useState } from 'react';
 import { toFa, toEn } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Grid3, Input, Modal, MoneyField,
+  ErrorBox, Field, Grid2, Grid3, Input, Modal, MoneyField,
   NumField, Select, Textarea,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -150,16 +151,14 @@ export default function FlocksModal(props: FlocksModalProps) {
       onClose={onClose}
       title={form.id ? 'ویرایش گله' : 'افزودن گله'}
       footer={
-        <BtnRow>
-          {form.id && form.status === 'archived' && onRestore && (
-            <Btn onClick={onRestore} style={{ color: 'var(--accent)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="archive_box" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('action_restore')}</span></Btn>
-          )}
-          {form.id && form.status !== 'archived' && onArchive && (
-            <Btn onClick={onArchive}>{dt('action_archive')}</Btn>
-          )}
-          <Btn variant="primary" onClick={onSave} disabled={props.saving}>{dt('action_save')}</Btn>
-          <Btn onClick={onClose}>{dt('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: dt('action_save'), role: 'primary', onClick: onSave, disabled: props.saving },
+            ...(form.id && form.status === 'archived' && onRestore ? [{ label: dt('action_restore'), role: 'secondary' as const, onClick: onRestore }] : []),
+            ...(form.id && form.status !== 'archived' && onArchive ? [{ label: dt('action_archive'), role: 'secondary' as const, onClick: onArchive }] : []),
+            { label: dt('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="tag" title="هویت" divided={false}>

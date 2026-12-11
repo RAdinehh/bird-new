@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -6,7 +8,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, BtnRow, Field, Grid2, Input, Modal, Select, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, Input, Modal, Select, ErrorBox } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
@@ -61,10 +63,12 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       onClose={onClose}
       title="ساخت گله جدید"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={onCreate}>ساخت گله</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ساخت گله', role: 'primary', onClick: onCreate },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
@@ -119,9 +123,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
 
       {sourceData && (sourceData.maleCount || sourceData.femaleCount || sourceData.unknownCount) ? (
         <FormSection icon="scale" title={t('label_gender')} divided={false}>
-          <div style={{ padding: 8, background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> جنسیت از نتیجه هچ</span> — در صورت نیاز اصلاح کنید
-          </div>
+          <AlertBox tone="info" variant="flat" style={{ marginTop: 4, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> جنسیت از نتیجه هچ</span> — در صورت نیاز اصلاح کنید</AlertBox>
           <Grid2>
             <Field label={t('sex_male')}>
               <Input type="text" inputMode="numeric" placeholder="۰" value={form.maleCount ?? ''} onChange={e => setForm({ ...form, maleCount: e.target.value })} />
@@ -138,9 +140,7 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
 
       {sourceData && sourceData.unitPrice ? (
         <FormSection icon="cash" title="هزینه‌ها" divided={false}>
-          <div style={{ padding: 8, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="purchase" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هزینه‌های تخم خریداری‌شده</span>
-          </div>
+          <AlertBox tone="warn" variant="flat" style={{ marginTop: 4, marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="purchase" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هزینه‌های تخم خریداری‌شده</span></AlertBox>
           <Grid2>
             <Field label="قیمت هر تخم">
               <Input type="text" inputMode="numeric" dir="ltr" placeholder="۰" value={form.unitPrice ?? ''} onChange={e => setForm({ ...form, unitPrice: e.target.value })} />

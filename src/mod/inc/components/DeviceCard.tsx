@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { Row, RowGrid } from '../../../shr/components/ui/Row';
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -78,9 +79,9 @@ export default function DeviceCard({
  {d.warranty && <Row l="گارانتی"v={fmt.int(d.warranty) + t('label_month')} />}
 </RowGrid>
  {w && w.expired && (
- <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, padding: '4px 8px', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', textAlign: 'center'}}>
- اتمام گارانتی شده ({fmt.date(w.end)})
- </div>
+ <AlertBox tone="danger" variant="flat" align="center">
+  اتمام گارانتی شده ({fmt.date(w.end)})
+  </AlertBox>
  )}
  </>
  )}

@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -271,17 +272,9 @@ export function SmartRuleEditor({ rule, onChange, breeds, halls }: SmartRuleEdit
       )}
 
       {ageConflict && (
-        <div style={{
-          padding: '6px 10px',
-          background: 'var(--danger-soft)',
-          border: '1px solid var(--danger)',
-          borderRadius: 'var(--r-sm)',
-          fontSize: 'var(--fs-xs)',
-          color: 'var(--danger)',
-          fontWeight: 600,
-        }}>
-          سن از ({rule.minAge}) باید کمتر از سن تا ({rule.maxAge}) باشه
-        </div>
+        <AlertBox tone="danger" variant="solid">
+            سن از ({rule.minAge}) باید کمتر از سن تا ({rule.maxAge}) باشه
+          </AlertBox>
       )}
 
       <div style={{ fontSize: 10, color: 'var(--purple)', fontStyle: 'italic' }}>

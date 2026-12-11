@@ -1,8 +1,9 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * TransferModal — تغییر وضعیت workflow فاکتور
  */
-import { Btn, BtnRow, Field, Modal, Textarea } from '../../../shr/components/ui';
+import { Field, Modal, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { WORKFLOW_LABEL, type WorkflowStatus } from '../store';
 
@@ -25,7 +26,14 @@ export default function TransferModal(props: TransferModalProps) {
       open={!!transferModal}
       onClose={onClose}
       title={transferModal ? `تغییر به ${WORKFLOW_LABEL[transferModal.to]}` : ''}
-      footer={<BtnRow><Btn variant="primary" onClick={onConfirm}>{t('action_confirm')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
+      footer={
+        <ModalFooter
+          actions={[
+            { label: t('action_confirm'), role: 'primary', onClick: onConfirm },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
+      }
     >
       {transferModal && (
         <>

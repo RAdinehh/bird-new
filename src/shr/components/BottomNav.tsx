@@ -94,7 +94,7 @@ export default function BottomNav() {
         .pm-bottom-nav-shell {
           position: relative;
           z-index: 1;
-          background: var(--card-solid, #fff);
+          background: var(--card-solid);
           border-radius: 0;
           display: flex;
           padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
@@ -151,8 +151,8 @@ export default function BottomNav() {
           padding: 7px 6px;
           background: linear-gradient(
             180deg,
-            color-mix(in srgb, var(--accent) 5%, var(--card-solid, #fff)) 0%,
-            var(--card-solid, #fff) 65%
+            color-mix(in srgb, var(--accent) 5%, var(--card-solid)) 0%,
+            var(--card-solid) 65%
           );
         }
         html[data-ui="bento"].pm-low-power .pm-bottom-nav-bento-frame {
@@ -254,7 +254,7 @@ export default function BottomNav() {
                           style={{
                             position: 'relative',
                             zIndex: 1,
-                            color: isActive ? '#ffffff' : 'var(--muted)',
+                            color: isActive ? 'var(--on-solid)' : 'var(--muted)',
                             animation: isPressed ? 'pmNavPressSubtle 140ms ease-out' : 'none',
                             transition: 'color 180ms ease, stroke-width 180ms ease',
                             filter: 'none',

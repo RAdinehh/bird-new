@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t as dt } from '../../../shr/domain/dictionary';
 /**
@@ -5,7 +6,7 @@ import { t as dt } from '../../../shr/domain/dictionary';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, ErrorBox, Field, Grid2, Input, Modal, MoneyField, NumField, Select } from '../../../shr/components/ui';
+import { ErrorBox, Field, Grid2, Input, Modal, MoneyField, NumField, Select } from '../../../shr/components/ui';
 import { getUnitLabel, getEquipLabel } from '../_typedLabels';
 import { getPlaceholderForType } from '../_equipHelpers';
 import type { BirdStandard } from '../../set/standards/types';
@@ -64,7 +65,14 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش تجهیز' : 'افزودن تجهیز'}
-        footer={<div style={{ display: "flex", gap: 'var(--sp-2)' }}><Btn variant="primary" onClick={save} style={{ flex: 1 }}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)} style={{ flex: 1 }}>{dt('action_cancel')}</Btn></div>}>
+        footer={
+          <ModalFooter
+            actions={[
+              { label: dt('action_save'), role: 'primary', onClick: save },
+              { label: dt('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
+        }>
         <FormSection icon="zone" title="مکان" divided={false}>
           <Grid2>
           <Field label={dt('hall')} required error={vErrors.hallId}>

@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -9,7 +10,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 
 import { useEffect, useState } from 'react';
-import { Btn, Field, Grid2, Input, Modal, NumField, Select , SummaryCard } from '../../../shr/components/ui';
+import { Field, Grid2, Input, Modal, NumField, Select , SummaryCard } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { todayJ } from '../../flk/api/flocksCalc';
@@ -86,34 +87,34 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
       onClose={handleClose}
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.fieldControl} moduleId="hal" /><span>خروج تجهیز: {equipment.name}</span></span>}
       footer={
-        <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
-          <Btn
-            variant={reason === 'scrap' ? 'danger' : 'primary'}
-            onClick={() => {
-              if (!canSave) return;
-              const resolvedBuyer = selectedContact?.name || buyer.trim() || undefined;
-              const info: SaleInfo = {
-                reason,
-                count: qtyNum,
-                salePrice: salePriceNum,
-                totalCost,
-                profit,
-                soldAt,
-                buyer: resolvedBuyer,
-                partyId: reason === 'sale' && partyId ? partyId : undefined,
-                note: note.trim() || undefined,
-                createdAt: new Date().toISOString(),
-              };
-              onConfirm(equipment, info, { qty: qtyNum, createInvoice: reason === 'sale' && createInvoice && !!partyId });
-              handleClose();
-            }}
-            style={{ flex: 1 }}
-            disabled={!canSave}
-          >
-            {reason === 'scrap' ? 'تایید اسقاط' : <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="monthly_sales" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /><span>ثبت فروش</span></span>}
-          </Btn>
-          <Btn onClick={handleClose} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
-        </div>
+        <ModalFooter
+          actions={[
+            {
+              label: reason === 'scrap' ? 'تایید اسقاط' : 'ثبت فروش',
+              role: reason === 'scrap' ? 'danger' : 'primary',
+              disabled: !canSave,
+              onClick: () => {
+                if (!canSave) return;
+                const resolvedBuyer = selectedContact?.name || buyer.trim() || undefined;
+                const info: SaleInfo = {
+                  reason,
+                  count: qtyNum,
+                  salePrice: salePriceNum,
+                  totalCost,
+                  profit,
+                  soldAt,
+                  buyer: resolvedBuyer,
+                  partyId: reason === 'sale' && partyId ? partyId : undefined,
+                  note: note.trim() || undefined,
+                  createdAt: new Date().toISOString(),
+                };
+                onConfirm(equipment, info, { qty: qtyNum, createInvoice: reason === 'sale' && createInvoice && !!partyId });
+                handleClose();
+              },
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: handleClose },
+          ]}
+        />
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

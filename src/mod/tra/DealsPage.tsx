@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -25,7 +26,6 @@ import { Btn, BtnRow, CardActions, Empty, Field, Input, MoneyField, PercentField
   Grid2, Modal, NumField,
   PageContainer, Select, Tag, ErrorBox , Textarea } from '../../shr/components/ui';
 import { ACTION_PRESETS } from '../../shr/constants/cardActions';import SmartSelect from '../../shr/components/SmartSelect';
-import EntityLink from '../../shr/components/EntityLink';
 import { BadgeOverflow, type BadgeItem } from '../../shr/components/ui/BadgeOverflow';
 import { FieldHint } from '../../shr/intelligence';;
 import ExpandableCard from '../../shr/components/ExpandableCard';
@@ -948,9 +948,6 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           <Field label="دسته کالا" hint="انتخاب دسته، منبع کالا را تعیین می‌کند" error={showError?.(`goods.${gi}.category`)} onTouch={() => markTouched?.(`goods.${gi}.category`)}>
             <Select modalTitle="دسته کالا" value={g.category || ''} onChange={e => {
               const newCat = (e.target.value || undefined) as any;
-              const DEFAULT_NAMES: Record<string, string> = {
-                chick: t('chick'), adult: t('adult_bird'), egg: t('table_egg'), fertile_egg: t('fertile_egg')
-              };
               setForm(f => ({
                 ...f,
                 goods: f.goods.map(x => {
@@ -1069,14 +1066,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
                 )}
               </div>
                   {g.source === 'hatch' && hatches.length === 0 && (
-                    <div style={{ gridColumn: '1 / -1', padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
+                    <AlertBox tone="danger" variant="solid" style={{ gridColumn: '1 / -1', marginBottom: 4 }}>
                       هیچ هچری‌ای ثبت نشده — ابتدا از «جوجه‌کشی» جوجه تولید کنید
-                    </div>
+                    </AlertBox>
                   )}
                   {g.source === 'hatch' && hatches.length > 0 && !hatches.some(h => (h.hatched || 0) > 0) && (
-                    <div style={{ gridColumn: '1 / -1', padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
+                    <AlertBox tone="warn" variant="solid" style={{ gridColumn: '1 / -1', marginBottom: 4 }}>
                       همه هچ‌ها خالی هستن (هچ موفق صفر) — ابتدا از «جوجه‌کشی» ثبت کنید
-                    </div>
+                    </AlertBox>
                   )}
               </Grid2>
             )}
@@ -1107,14 +1104,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               return (
                 <>
                   {noEgg && (
-                    <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
-                      هیچ تخمی در انبار موجود نیست — ابتدا از «ثبت روزانه» تخم‌گذاری را ثبت کنید یا از «خرید» تخم بخرید
-                    </div>
+                    <AlertBox tone="danger" variant="solid" style={{ marginBottom: 4 }}>
+                        هیچ تخمی در انبار موجود نیست — ابتدا از «ثبت روزانه» تخم‌گذاری را ثبت کنید یا از «خرید» تخم بخرید
+                      </AlertBox>
                   )}
                   {noStock && (
-                    <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
-                      موجودی تخم در انبار صفر است — ابتدا از «ثبت روزانه» تخم ثبت کنید
-                    </div>
+                    <AlertBox tone="warn" variant="solid" style={{ marginBottom: 4 }}>
+                        موجودی تخم در انبار صفر است — ابتدا از «ثبت روزانه» تخم ثبت کنید
+                      </AlertBox>
                   )}
                   <Field label="کالای تخم (انبار)" required hint={g.stockItemId ? 'تخم تولیدشده از گله — کاهش از انبار' : undefined}>
                     <SmartSelect
@@ -1150,14 +1147,14 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
               return (
                 <>
                   {showEmptyWarning && (
-                    <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, marginBottom: 4 }}>
-                      هیچ «{catName}»ی در انبار موجود نیست — ابتدا از «خرید» ثبت کنید
-                    </div>
+                    <AlertBox tone="danger" variant="solid" style={{ marginBottom: 4 }}>
+                        هیچ «{catName}»ی در انبار موجود نیست — ابتدا از «خرید» ثبت کنید
+                      </AlertBox>
                   )}
                   {noStock && (
-                    <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700, marginBottom: 4 }}>
-                      موجودی «{catName}» صفر است — ابتدا از «خرید» ثبت کنید
-                    </div>
+                    <AlertBox tone="warn" variant="solid" style={{ marginBottom: 4 }}>
+                        موجودی «{catName}» صفر است — ابتدا از «خرید» ثبت کنید
+                      </AlertBox>
                   )}
                   <Field label="کالای انبار" required>
                     <SmartSelect
@@ -1525,9 +1522,9 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           <div style={{ fontWeight: 700, color: 'var(--accent)', fontSize: 'var(--fs-sm)', display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> خلاصه مالی</div>
           
           {calc.inHand < 0 && (
-            <div style={{ padding: '6px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', fontWeight: 700, textAlign: 'center' }}>
-              فروش از موجودی بیشتر است — ذخیره ممکن نیست.
-            </div>
+            <AlertBox tone="danger" variant="solid" align="center">
+                فروش از موجودی بیشتر است — ذخیره ممکن نیست.
+              </AlertBox>
           )}
 
           {/* بخش عملیاتی */}

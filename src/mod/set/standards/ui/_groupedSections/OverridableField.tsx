@@ -199,9 +199,9 @@ export default function OverridableField({
             height: 38,
             padding: unit ? '0 45px 0 12px' : '0 12px',
             background: 'var(--input-bg)',
-            border: '1px solid ' + (error ? 'var(--danger, #dc2626)' : (focused ? 'var(--accent)' : 'var(--border)')),
+            border: '1px solid ' + (error ? 'var(--danger)' : (focused ? 'var(--accent)' : 'var(--border)')),
             borderRadius: 'var(--r-md)',
-            color: error ? 'var(--danger, #dc2626)' : 'var(--text)',
+            color: error ? 'var(--danger)' : 'var(--text)',
             fontFamily: 'inherit',
             fontSize: 'var(--fs-base)',
             fontWeight: 600,
@@ -235,7 +235,7 @@ export default function OverridableField({
           aria-live="polite"
           style={{
             fontSize: 10.5,
-            color: 'var(--danger, #dc2626)',
+            color: 'var(--danger)',
             fontWeight: 700,
             paddingRight: 4,
             lineHeight: 1.4,

@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
@@ -14,7 +15,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { toFa, toEn } from '../../../shr/utils/fa';
 import { clampPercent, complement } from '../../../shr/utils/smart';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Input, Modal, MoneyField,
+  Btn, ErrorBox, Field, Grid2, Input, Modal, MoneyField,
   NumField, Select, Textarea,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -87,10 +88,12 @@ export default function EggEntryModal(props: EggEntryModalProps) {
       onClose={onClose}
       title={editingRowId ? 'ویرایش ردیف' : 'ورود تخم به دستگاه'}
       footer={
-        <BtnRow>
-          <Btn onClick={saveAll} disabled={draftRows.length === 0}>ذخیره همه ({fmt.count(draftRows.length)})</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: `ذخیره همه (${fmt.count(draftRows.length)})`, role: 'primary', onClick: saveAll, disabled: draftRows.length === 0 },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
@@ -227,7 +230,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
                 return r.ready;
               });
               if (activeFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>گله فعالی نیست</div>;
-              if (readyFlocks.length === 0) return <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', padding: 10, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', textAlign: 'center' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هیچ گله آماده‌ای نیست</span></div>;
+              if (readyFlocks.length === 0) return <AlertBox tone="warn" variant="flat" align="center"><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_critical" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هیچ گله آماده‌ای نیست</span></AlertBox>;
               return (
                 <SmartSelect
                   value={currentRow.flockId}
@@ -383,9 +386,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           <Grid2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
   {sourceLinked && (
-    <div style={{ padding: '6px 10px', background: 'var(--warn-soft)', border: '1px dashed var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginBottom: 6 }}>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید
-    </div>
+    <AlertBox tone="warn" variant="dashed" style={{ marginBottom: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> این ردیف از فاکتور خرید اومده</span> — برای تغییر، فاکتور را ویرایش کنید</AlertBox>
   )}
   <Field label={sourceLinked ? <span>تعداد تخم <OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /></span> : 'تعداد تخم'} required>
                 <NumField value={currentRow.count} onChange={e => !sourceLinked && setCurrentRow(f => ({ ...f, count: e.target.value }))} unit={t('unit_pcs')} min={0} max={999999} disabled={sourceLinked} />
@@ -428,10 +429,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             }
             if (!liveUsage) return null;
             if (liveUsage.percent > 100) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> بیشتر از ظرفیت —</span> {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</div>;
+              return <AlertBox tone="danger" variant="solid"><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> بیشتر از ظرفیت —</span> {fmt.count(Math.abs(liveUsage.remaining))} واحد اضافی</AlertBox>;
             }
             if (liveUsage.percent > 90) {
-              return <div style={{ padding: 'var(--pad-tight)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> نزدیک به ظرفیت —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
+              return <AlertBox tone="warn" variant="solid"><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> نزدیک به ظرفیت —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</AlertBox>;
             }
             return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> قابل قبول —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
           })()}

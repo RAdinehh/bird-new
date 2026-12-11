@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -10,7 +11,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useEffect, useRef } from 'react';
-import { Btn, BtnRow, Grid2, Input, Modal, Textarea } from '../../../shr/components/ui';
+import { Grid2, Input, Modal, Textarea } from '../../../shr/components/ui';
 import { toEn } from '../../../shr/utils/fa';
 import { daysUntilDue, daysUntilJalali } from '../helpers';
 import { useSet } from '../../set/store';
@@ -220,10 +221,12 @@ ${farmName}`;
       title="ثبت یادآوری"
       size="md"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave}>ثبت یادآوری</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت یادآوری', role: 'primary', onClick: handleSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       {/* Context box */}

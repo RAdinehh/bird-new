@@ -53,7 +53,7 @@ export default function AboutTab() {
             width: 56, height: 56, borderRadius: 'var(--r-lg)',
             background: 'linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, black))',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 28, color: '#fff', fontWeight: 700,
+            fontSize: 28, color: 'var(--on-solid)', fontWeight: 700,
             flexShrink: 0,
           }} aria-hidden="true"><OptionIcon icon="chicken" prefer="svg" size={UI_TOKENS.icon.galleryCard} moduleId="set" /></div>
           <div style={{ flex: 1, minWidth: 0 }}>

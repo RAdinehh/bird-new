@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { RowGrid } from '../../shr/components/ui/Row';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -364,11 +365,9 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
  {stockItem ? (
  <Row l="کالای انبار"v={`${stockItem.name} (${fmt.num(stockItem.currentStock)} ${UNIT_LABEL[stockItem.unit]})`} />
  ) : (
- <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)',
- padding: 'var(--pad-tight)', background: 'var(--warn-soft)',
- borderRadius: 'var(--r-sm)'}}>
- به انبار وصل نیست — موقع مصرف، موجودی کم نمیشه
- </div>
+ <AlertBox tone="warn" variant="flat">
+  به انبار وصل نیست — موقع مصرف، موجودی کم نمیشه
+  </AlertBox>
  )}
 
  {it.notes && (

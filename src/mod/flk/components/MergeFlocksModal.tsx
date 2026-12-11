@@ -1,3 +1,6 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { SummaryCard } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -6,12 +9,11 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Btn, BtnRow } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { useFlk, getAgeDays, type Flock } from '../store';
 import { useBrd } from '../../brd/store';
-import { toFa } from '../../../shr/utils/fa';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 import { AppIcon } from '../../../shr/icons/AppIcons';
 
@@ -20,8 +22,8 @@ const _TYPE_LBL: Record<string, string> = { layer: t('farm_layer'), broiler: t('
 
 const GROUP_COLORS = [
   { soft: 'var(--accent-soft)', border: 'var(--accent-border)', text: 'var(--accent)' },
-  { soft: 'var(--info-soft, rgba(2,132,199,.08))', border: 'var(--info, #0284c7)', text: 'var(--info, #0284c7)' },
-  { soft: 'var(--purple-soft, rgba(147,51,234,.08))', border: 'var(--purple, #9333ea)', text: 'var(--purple, #9333ea)' },
+  { soft: 'var(--info-soft)', border: 'var(--info)', text: 'var(--info)' },
+  { soft: 'var(--purple-soft)', border: 'var(--purple)', text: 'var(--purple)' },
   { soft: 'var(--warn-soft)', border: 'var(--warn)', text: 'var(--warn)' },
 ];
 
@@ -165,18 +167,22 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
       title="ادغام گله‌ها"
       footer={
         enabledGroups.length > 0 ? (
-          <BtnRow>
-            <Btn variant="primary" onClick={handleMerge}>
-              {enabledGroups.length === 1 ? `ادغام ${fmt.count(enabledGroups[0].sel.size)} گله` : `ادغام ${fmt.count(enabledGroups.length)} گروه`}
-            </Btn>
-            <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-          </BtnRow>
+          <ModalFooter
+            actions={[
+              {
+                label: enabledGroups.length === 1 ? `ادغام ${fmt.count(enabledGroups[0].sel.size)} گله` : `ادغام ${fmt.count(enabledGroups.length)} گروه`,
+                role: 'primary',
+                onClick: handleMerge,
+              },
+              { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+            ]}
+          />
         ) : (
-          <BtnRow><Btn onClick={onClose}>{t('action_close')}</Btn></BtnRow>
+          <ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: onClose }]} />
         )
       }
     >
-      <div dir="rtl" style={{ padding: 'var(--pad-normal)', background: 'var(--info-soft, rgba(2,132,199,.08))', border: '1px solid var(--info, #0284c7)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', marginBottom: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <SummaryCard tone="info" style={{ gap: 8 }}>
         <div>گله‌ها خودکار گروه‌بندی می‌شوند. با تیک هر گله، آن را به ادغام اضافه یا حذف کنید.</div>
         {!showAll ? (
           <button type="button" onClick={() => setShowAll(true)} style={{ alignSelf: 'flex-start', padding: '4px 10px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-sm)', color: 'var(--accent)', fontSize: 'var(--fs-xs)', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
@@ -187,7 +193,7 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
             − فقط انتخاب‌شده‌ها ({fmt.count(flockIds.length)})
           </button>
         )}
-      </div>
+      </SummaryCard>
 
       {multiGroups.map(g => {
         const enabled = isGroupEnabled(g.key);
@@ -271,20 +277,18 @@ export default function MergeFlocksModal({ open, onClose, flockIds, onMergeGroup
               </div>
             )}
             {enabled && !isValid && (
-              <div style={{ marginTop: 6, padding: 'var(--pad-tight)', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> حداقل ۲ گله برای ادغام لازم است</span>
-              </div>
+              <AlertBox tone="danger" variant="flat" style={{ marginTop: 6 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> حداقل ۲ گله برای ادغام لازم است</span></AlertBox>
             )}
           </div>
         );
       })}
 
       {multiGroups.length === 0 && (
-        <div style={{ padding: 'var(--pad-normal)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--warn)', textAlign: 'center', marginTop: 12 }}>
+        <AlertBox tone="warn" variant="solid" align="center" style={{ marginTop: 12 }}>
           {showAll
             ? 'هیچ گروهی با ۲ گله یا بیشتر وجود ندارد — ادغام ممکن نیست.'
             : <><AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />برای ادغام، حداقل ۲ گله از یک پرنده و نوع انتخاب کنید.</>}
-        </div>
+        </AlertBox>
       )}
     </Modal>
   );

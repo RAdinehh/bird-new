@@ -1,10 +1,11 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * MergedEditBlockModal — راهنمای ویرایش گله ادغام‌شده
  * طبق استاندارد SAP: «راهنمایی به جای مسدود کردن»
  */
-import { Modal, Btn, BtnRow } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 interface Props {
@@ -23,10 +24,12 @@ export default function MergedEditBlockModal({ open, onClose, onUnmerge, flockNa
       size="sm"
       center
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={() => { onClose(); onUnmerge(); }}>بازگردانی گله</Btn>
-          <Btn onClick={onClose}>انصراف</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'بازگردانی گله', role: 'primary', onClick: () => { onClose(); onUnmerge(); } },
+            { label: 'انصراف', role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <div style={{ padding: 'var(--pad-normal)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 16 }}>

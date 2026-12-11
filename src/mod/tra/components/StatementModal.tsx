@@ -53,7 +53,7 @@ const KIND_INFO: Record<LineKind, { icon: string; label: string; color: string }
 
 const CHECK_INFO: Record<CheckStatus, { label: string; bg: string; color: string }> = {
   pending: { label: 'در انتظار', bg: 'var(--warn-soft)', color: 'var(--warn)' },
-  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft, rgba(2,132,199,.12))', color: 'var(--info, #0284c7)' },
+  in_transit: { label: t('check_in_progress'), bg: 'var(--info-soft)', color: 'var(--info)' },
   cleared: { label: 'پاس شده', bg: 'var(--accent-soft)', color: 'var(--accent)' },
   bounced: { label: t('check_bounced'), bg: 'var(--danger-soft)', color: 'var(--danger)' },
 };

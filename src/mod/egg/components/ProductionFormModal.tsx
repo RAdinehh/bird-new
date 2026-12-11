@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -6,7 +8,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, BtnRow, Field, Grid2, Modal, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, Modal, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import { SectionTitle } from '../helpers';
 import { FieldHint } from '../../../shr/intelligence';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -58,7 +60,14 @@ export default function ProductionFormModal(props: Props) {
         open={open}
         onClose={() => setOpen(false)}
         title={form.id ? 'ویرایش تخم‌گذاری' : 'ثبت تخم‌گذاری'}
-        footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
+        footer={
+          <ModalFooter
+            actions={[
+              { label: t('action_save'), role: 'primary', onClick: onSave },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
+        }
       >
         <FormSection icon="flock" title="زمان" divided={false}>
           <Grid2>
@@ -102,21 +111,18 @@ export default function ProductionFormModal(props: Props) {
         </Grid2>
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0) && (
-          <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7, textAlign: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span>
-          </div>
+          <AlertBox tone="accent" variant="solid" align="center"><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> ترکیب سالم: <b>{fmt.num(eatingPercent)}٪ خوراکی</b> • <b>{fmt.num(fertilePercent)}٪ نطفه‌دار</b></span></AlertBox>
         )}
 
         {/* خطاهای زنده */}
         {liveErrors.length > 0 && (
-          <div style={{ padding: 'var(--pad-normal)', background: 'var(--danger-soft)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <AlertBox tone="danger" variant="solid"><div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {liveErrors.map((er: any, i: number) => (
               <div key={i} style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="egg" />
                 <span>{er.msg}</span>
               </div>
-            ))}
-          </div>
+            ))}</div></AlertBox>
         )}
 
                 <Grid2>
@@ -178,13 +184,13 @@ export default function ProductionFormModal(props: Props) {
         ) : null}
 
         {(int(form.eatingCount) > 0 || int(form.fertileCount) > 0 || (int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount)) > 0) && (
-          <div style={{ padding: 'var(--pad-normal)', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, lineHeight: 1.7 }}>
+          <AlertBox tone="accent" variant="solid">
             {int(form.eatingCount) >0 &&<div>{fmt.count(int(form.eatingCount))} تخم مرغ خوراکی → انبار</div>}
             {int(form.fertileCount) >0 &&<div>{fmt.count(int(form.fertileCount))} تخم نطفه‌دار → انبار</div>}
             {(int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount)) > 0 && (
               <div>{fmt.count(int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount))} تخم مصرفی → انبار مصرفی</div>
-            )}
-          </div>
+              )}
+            </AlertBox>
         )}
 
         </FormSection>

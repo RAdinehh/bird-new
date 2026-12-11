@@ -50,7 +50,7 @@ export default function LifecycleBar({ type, ageDays, endOfCycleDay, layingStart
     : 0;
   const deepMix = Math.round(layingProgress * 22);
   const fillBackground = isLayingStage
-    ? `linear-gradient(270deg, color-mix(in srgb, var(--accent) 72%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) ${100 - deepMix}%, #064e3b) 100%)`
+    ? `linear-gradient(270deg, color-mix(in srgb, var(--accent) 72%, var(--card-solid)) 0%, color-mix(in srgb, var(--accent) ${100 - deepMix}%, color-mix(in srgb, var(--accent) 55%, black)) 100%)`
     : currentColor;
 
   // موقعیت دقیق بر اساس سن (نه مرکز مرحله)

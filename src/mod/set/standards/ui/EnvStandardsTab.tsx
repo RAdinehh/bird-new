@@ -60,8 +60,8 @@ function BreedCard({
       <span style={{
         width: 24, height: 24,
         borderRadius: 6,
-        background: isNative ? '#34C759' : '#5856D6',
-        color: '#fff',
+        background: isNative ? 'var(--success)' : 'var(--purple)',
+        color: 'var(--on-solid)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: 12, flexShrink: 0,
       }}>{isNative ? <OptionIcon icon="iran" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> : <OptionIcon icon={icon || "breed"} size={UI_TOKENS.icon.inlineHint} moduleId="set" />}</span>
@@ -260,7 +260,7 @@ export default function EnvStandardsTab() {
             [onlyActive ? 'right' : 'left']: 2,
             width: 16, height: 16,
             borderRadius: '50%',
-            background: '#fff',
+            background: 'var(--card-solid)',
             transition: 'all 200ms',
           }} />
         </span>

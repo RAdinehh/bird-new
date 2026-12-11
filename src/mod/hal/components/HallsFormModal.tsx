@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t as dt } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -12,7 +13,7 @@ import { type HallFormData } from '../_hallsHelpers';
 import type { Bird, Breed } from '../../brd/store';
 import type { Person } from '../../ctc/store';
 import { useTempUnit } from '../../../shr/utils/temp';
-import { Field, Grid2, Grid3, Input, Modal, BtnRow, Btn, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, Grid3, Input, Modal, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { useOverride } from '../../../shr/hooks/useOverride';
 import OverrideHint from '../../../shr/components/OverrideHint';
@@ -194,7 +195,14 @@ export default function HallsFormModal(props: HallsFormModalProps) {
   const humAtStandard = stdHumidity != null && humCurrent != null && humCurrent === stdHumidity;
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش سالن' : 'افزودن سالن'}
-        footer={<BtnRow><Btn variant="primary" onClick={save}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{dt('action_cancel')}</Btn></BtnRow>}>
+        footer={
+          <ModalFooter
+            actions={[
+              { label: dt('action_save'), role: 'primary', onClick: save },
+              { label: dt('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
+        }>
         <FormSection icon="hall" title={dt('hall')} divided={false}>
           <Grid2>
           <Field label="نام سالن" required error={vErrors.name}>

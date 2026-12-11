@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -8,7 +10,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa, toEn } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Input, MoneyField, Modal,
+  ErrorBox, Field, Grid2, Input, MoneyField, Modal,
   NumField, SectionTitle, Select,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -40,7 +42,14 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
 
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش دستگاه' : 'افزودن دستگاه'}
-        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
+        footer={
+          <ModalFooter
+            actions={[
+              { label: t('action_save'), role: 'primary', onClick: save, disabled: Object.keys(vErrors).length > 0 },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
+        }>
 
         <FormSection icon="daily_log" title="هویت" divided={false}>
         <Field label="نام دستگاه" required hint={

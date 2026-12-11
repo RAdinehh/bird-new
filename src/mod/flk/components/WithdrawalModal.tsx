@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -8,7 +9,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 
 import { useMemo } from 'react';
-import { Modal, Btn, BtnRow, Tag, Empty } from '../../../shr/components/ui';
+import { Modal, Tag, Empty } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import { useFlk, type Flock } from '../store';
 import { parse as parseJ, differenceInCalendarDays as diffCalDays, startOfDay } from 'date-fns-jalali';
@@ -59,7 +60,7 @@ export default function WithdrawalModal({ open, onClose }: Props) {
       onClose={onClose}
       title="مدیریت دوره پرهیز"
       size="md"
-      footer={<BtnRow><Btn onClick={onClose} full>{t('action_close')}</Btn></BtnRow>}
+      footer={<ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: onClose }]} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
         {items.length === 0 ? (

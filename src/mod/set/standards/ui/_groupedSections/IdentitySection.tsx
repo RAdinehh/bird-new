@@ -153,7 +153,7 @@ export default function IdentitySection({ std, def, updateBird, setOverride, cle
               height: 38,
               padding: '0 12px',
               background: 'var(--input-bg)',
-              border: `1px solid ${keyError ? 'var(--danger, #e53935)' : 'var(--border)'}`,
+              border: `1px solid ${keyError ? 'var(--danger)' : 'var(--border)'}`,
               borderRadius: 'var(--r-md)',
               color: 'var(--text)',
               fontFamily: 'monospace',
@@ -171,7 +171,7 @@ export default function IdentitySection({ std, def, updateBird, setOverride, cle
                 height: 38,
                 padding: '0 14px',
                 background: 'var(--accent)',
-                color: '#fff',
+                color: 'var(--on-solid)',
                 border: 'none',
                 borderRadius: 'var(--r-md)',
                 fontFamily: 'inherit',
@@ -186,7 +186,7 @@ export default function IdentitySection({ std, def, updateBird, setOverride, cle
           )}
         </div>
         {keyError && (
-          <div style={{ fontSize: 11, color: 'var(--danger, #e53935)', marginTop: 4 }}>
+          <div style={{ fontSize: 11, color: 'var(--danger)', marginTop: 4 }}>
             {keyError}
           </div>
         )}

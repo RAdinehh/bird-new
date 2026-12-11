@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -12,7 +13,7 @@ import { useFlk } from '../../flk/store';
 import type { F } from '../types';
 import type { Flock } from '../../flk/store';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { Btn, BtnRow, Field, Grid2, Modal, ErrorBox, SectionTitle, AlertBox, Textarea } from '../../../shr/components/ui';
+import { Field, Grid2, Modal, ErrorBox, SectionTitle, AlertBox, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import TimePicker from '../../../shr/components/TimePicker';
 import { getAgeDays } from '../../flk/store';
@@ -57,7 +58,14 @@ export default function FormModal(props: FormModalProps) {
 
   return (
     <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش ثبت روزانه' : 'ثبت روزانه جدید'}
-      footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}>
+      footer={
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: save },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
+      }>
       <FormSection icon="cal_today" title="زمان" divided={false}>
         <Grid2>
         <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>

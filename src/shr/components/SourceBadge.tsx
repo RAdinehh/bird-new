@@ -19,19 +19,19 @@ const CONFIG: Record<SourceType, { icon: string; bg: string; color: string; titl
   standard: {
     icon:'',
     bg: 'var(--accent)',
-    color: '#fff',
+    color: 'var(--on-solid)',
     title: 'از استاندارد',
   },
   preset: {
     icon: 'power',
-    bg: 'var(--info, #0ea5e9)',
-    color: '#fff',
+    bg: 'var(--info)',
+    color: 'var(--on-solid)',
     title: 'از preset',
   },
   parent: {
     icon: 'profit_trend',
     bg: 'var(--warn)',
-    color: '#fff',
+    color: 'var(--on-solid)',
     title: 'از والد',
   },
   manual: {

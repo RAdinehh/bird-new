@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -10,7 +11,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, Field, Grid2, Modal, NumField,
+  Field, Grid2, Modal, NumField,
   SectionTitle, Select, ErrorBox,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -85,16 +86,17 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
       onClose={onClose}
       title={editingId ? 'ویرایش کندلینگ' : 'ثبت کندلینگ'}
       footer={
-        <BtnRow>
-          <Btn
-            variant="primary"
-            onClick={onSave}
-            disabled={Object.keys(vErrors).length > 0}
-          >
-            ذخیره ({fmt.count(editingId ? 1 : selectedIds.size)})
-          </Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            {
+              label: `ذخیره (${fmt.count(editingId ? 1 : selectedIds.size)})`,
+              role: 'primary',
+              onClick: onSave,
+              disabled: Object.keys(vErrors).length > 0,
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="date" title="زمان‌بندی" divided={false}>

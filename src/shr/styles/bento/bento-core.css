@@ -64,11 +64,14 @@ html[data-ui="bento"] .pm-ui-unit {
 }
 
 /* خلاصه محاسبات و زیربخش‌های شرطی با پس‌زمینه خنثی و آرام */
-html[data-ui="bento"] .pm-ui-summary-box {
-  background: var(--bg) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--r-md) !important;
-}
+html[data-ui="bento"] .pm-ui-summary-box { padding: 10px 12px !important; border-radius: var(--r-lg) !important; }
+html[data-ui="bento"] .pm-ui-summary-box[data-tone="neutral"] { background: var(--bg) !important; border: 1px solid var(--border) !important; color: var(--text) !important; }
+html[data-ui="bento"] .pm-ui-modal-summary { flex-shrink: 0; }
+html[data-ui="bento"] .pm-ui-quick-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+html[data-ui="bento"] .pm-ui-quick-chip { flex: 1; min-width: 56px; min-height: 36px; padding: 6px 8px; font-size: var(--fs-xs); font-weight: 600; font-family: inherit; font-variant-numeric: tabular-nums; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer; transition: background 140ms ease, border-color 140ms ease, transform 100ms ease; }
+html[data-ui="bento"] .pm-ui-quick-chip[data-active="true"] { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+html[data-ui="bento"] .pm-ui-quick-chip:active:not(:disabled) { transform: scale(0.97); }
+html[data-ui="bento"] .pm-ui-quick-chip:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* دکمه‌ها و نسبت ۲ به ۱ در فوتر فرم‌ها */
 html[data-ui="bento"] .pm-ui-btn[data-size="md"] {

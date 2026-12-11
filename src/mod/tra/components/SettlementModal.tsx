@@ -1,3 +1,5 @@
+import { SummaryCard } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -9,7 +11,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect } from 'react';
 import { format as formatJ } from 'date-fns-jalali';
-import { Btn, BtnRow, Modal, Field, ErrorBox } from '../../../shr/components/ui';
+import { Modal, Field, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { computeSettlement } from '../settlement';
 import type { Deal, Settlement } from '../types';
@@ -70,12 +72,15 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
     <Modal
       open={open}
       onClose={onClose}
-      title={'تسویه دوره‌ای — ' + titleText}
+      title="تسویه دوره‌ای"
+      summary={<SummaryCard tone="neutral" title={titleText}>{null}</SummaryCard>}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave}>ایجاد تسویه</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ایجاد تسویه', role: 'primary', onClick: handleSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="date" title="بازه" divided={false}>

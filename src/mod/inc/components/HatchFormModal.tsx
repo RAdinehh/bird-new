@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
@@ -9,7 +11,7 @@ import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Modal, NumField,
+  ErrorBox, Field, Grid2, Modal, NumField,
   SectionTitle, Select, Textarea,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -68,16 +70,17 @@ export default function HatchFormModal(props: HatchFormModalProps) {
       onClose={onClose}
       title={editingId ? 'ویرایش هچ' : 'ثبت هچ'}
       footer={
-        <BtnRow>
-          <Btn
-            variant="primary"
-            onClick={onSave}
-            disabled={Object.keys(vErrors).length > 0}
-          >
-            ذخیره ({fmt.count(editingId ? 1 : selectedIds.size)})
-          </Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            {
+              label: `ذخیره (${fmt.count(editingId ? 1 : selectedIds.size)})`,
+              role: 'primary',
+              onClick: onSave,
+              disabled: Object.keys(vErrors).length > 0,
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="inventory" title="ورودی‌ها" divided={false}>
@@ -226,16 +229,9 @@ function EditFields({ data: d, update }: { data: HatchRowData; update: (p: Parti
       </Grid2>
 
       {hatchedNum === 0 ? (
-        <div style={{
-          padding: 'var(--pad-normal)',
-          background: 'var(--warn-soft)',
-          border: '1px dashed var(--warn)',
-          borderRadius: 'var(--r-md)',
-          fontSize: 'var(--fs-xs)', color: 'var(--warn)',
-          fontWeight: 700, textAlign: 'center',
-        }}>
+        <AlertBox tone="warn" variant="dashed" align="center">
           <AppIcon name="profit_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن
-        </div>
+        </AlertBox>
       ) : (
         <>
           <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px' }}>

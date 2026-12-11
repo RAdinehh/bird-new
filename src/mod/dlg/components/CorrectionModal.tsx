@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -14,7 +16,7 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Modal, Btn, BtnRow, Field, Input } from '../../../shr/components/ui';
+import { Modal, Field, Input } from '../../../shr/components/ui';
 import type { DailyLog } from '../store';
 import { useFlk, getBirdAgeAt, getLayingStartDay } from '../../flk/store';
 import { toEn } from '../../../shr/utils/fa';
@@ -438,12 +440,17 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
       onClose={onClose}
       title="ثبت اصلاح"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave} disabled={saveDisabled}>
-             ثبت اصلاح{changedCount >0 ?`(${fmt.count(changedCount)})`:''}
-          </Btn>
-          <Btn onClick={onClose}>انصراف</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            {
+              label: changedCount > 0 ? `ثبت اصلاح (${fmt.count(changedCount)})` : 'ثبت اصلاح',
+              role: 'primary',
+              onClick: handleSave,
+              disabled: saveDisabled,
+            },
+            { label: 'انصراف', role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>
@@ -498,19 +505,11 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
         ))}
 
         {multiDeathsBlocked && (
-          <div style={{
-            padding: 'var(--pad-normal)',
-            background: 'var(--warn-soft)',
-            border: '1px dashed var(--warn)',
-            borderRadius: 'var(--r-md)',
-            fontSize: 'var(--fs-sm)',
-            color: 'var(--warn)',
-            lineHeight: 1.7,
-          }}>
+          <AlertBox tone="warn" variant="dashed">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="dlg" /> این لاگ {fmt.count(log.deaths.length)} رکورد تلفات دارد.</span>
             اصلاح تعداد کل روی مجموع اعمال نمی‌شود.
             برای اصلاح، ابتدا از ویرایش لاگ رکوردها را تغییر دهید.
-          </div>
+          </AlertBox>
         )}
 
         {selected.size > 0 && (

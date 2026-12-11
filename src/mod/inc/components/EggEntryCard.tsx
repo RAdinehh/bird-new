@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useTra } from '../../tra/store';
@@ -149,9 +150,9 @@ export default function EggEntryCard(props: EggEntryCardProps) {
  </RowGrid>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
  {(e as any).dealStatus === 'withdrawn'&& (
- <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--danger)', fontWeight: 700, padding: '4px 8px', background: 'var(--danger-soft)', borderRadius: 'var(--r-sm)'}}>
- کنار کشیده {((e as any).dealWithdrawnAt ? '('+ fmt.date((e as any).dealWithdrawnAt) + ')': '')}
- </div>
+ <AlertBox tone="danger" variant="flat">
+  کنار کشیده {((e as any).dealWithdrawnAt ? '('+ fmt.date((e as any).dealWithdrawnAt) + ')': '')}
+  </AlertBox>
  )}
  </div>
 

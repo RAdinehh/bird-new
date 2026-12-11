@@ -199,7 +199,7 @@ export default function AutocompleteSheet({
             height: 16,
             borderRadius: '50%',
             background: 'var(--accent)',
-            color: '#fff',
+            color: 'var(--on-solid)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',

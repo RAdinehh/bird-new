@@ -1,10 +1,11 @@
+import { ModalFooter } from '../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useState, useRef } from 'react';
 import { addFile, fileCategory, CATEGORY_LABEL, CATEGORY_ICON, LINKED_TYPE_LABEL, formatSize, type DocCategory } from './store';
-import { Btn, BtnRow, Field, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
+import { Field, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
@@ -90,12 +91,17 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       onClose={handleCancel}
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="attachment" size={UI_TOKENS.icon.fieldControl} moduleId="doc" /><span>افزودن فایل</span></span>}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleUpload} disabled={uploading || file === null}>
-            {uploading ? 'در حال ذخیره...' : t('action_save')}
-          </Btn>
-          <Btn onClick={handleCancel}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            {
+              label: uploading ? 'در حال ذخیره...' : t('action_save'),
+              role: 'primary',
+              onClick: handleUpload,
+              disabled: uploading || file === null,
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: handleCancel },
+          ]}
+        />
       }
     >
       {/* انتخاب فایل */}

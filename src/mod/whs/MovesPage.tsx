@@ -277,7 +277,7 @@ export default function MovesPage({ active = true }: {
             {m.unitPrice > 0 && m.quantity !== 1 ? <span>قیمت: <b style={{ color: 'var(--text)' }}>{fmt.money(m.unitPrice, { withUnit: false })}</b></span> : null}
             {total > 0 ? <span>جمع: <b style={{ color: 'var(--text)' }}>{fmt.money(total)}</b></span> : null}
           </>}>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>اطلاعات گردش</SectionTitle>
+ <SectionTitle>اطلاعات گردش</SectionTitle>
  <RowGrid>
 <Row l="کالا" v={item ? <EntityLink type="item" id={item.id} label={item.name} /> : '—'} />
  <Row l={t('label_type')} v={meta.label}/>
@@ -291,7 +291,7 @@ export default function MovesPage({ active = true }: {
 </RowGrid>
 
  {m.unitPrice > 0 ? (<>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>مالی</SectionTitle>
+ <SectionTitle>مالی</SectionTitle>
  <Row l={t('label_unit_price')} v={fmt.money(m.unitPrice)}/>
  <div style={{ display: 'flex', justifyContent: 'space-between',
                             fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)',
@@ -303,7 +303,7 @@ export default function MovesPage({ active = true }: {
  </>) : null}
 
  {m.notes ? (<>
- <SectionTitle><span style={{ fontSize: '1.05em', lineHeight: 1, display: 'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
+ <SectionTitle>{t('label_notes')}</SectionTitle>
  <div style={{ fontSize: 'var(--fs-sm)', lineHeight: 1.7,
                             padding: 'var(--pad-normal)', background: 'var(--input-bg)',
                             borderRadius: 'var(--r-sm)' }}>{m.notes}</div>

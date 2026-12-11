@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -8,7 +9,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa, toEn } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Modal, MoneyField, NumField, Select,
+  ErrorBox, Field, Grid2, Modal, MoneyField, NumField, Select,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -48,10 +49,12 @@ export default function SellModal(props: SellModalProps) {
       onClose={onClose}
       title="ثبت فروش جوجه"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={onSell}>ثبت فاکتور</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت فاکتور', role: 'primary', onClick: onSell },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}

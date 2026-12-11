@@ -217,7 +217,7 @@ export function FormTabs({ tabs, active, onChange }: FormTabsProps) {
       position: 'sticky',
       top: 0,
       zIndex: 100,
-      background: '#ffffff',
+      background: 'var(--card-solid)',
       borderBottom: '1px solid var(--border)',
       padding: '14px 0 8px 0',
       margin: '0 0 12px 0',

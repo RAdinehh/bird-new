@@ -4,9 +4,7 @@ import { getGlobalFormat } from '../units/useFormat';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useUI } from '../../cor/store/ui';
 import { useAlt, activeAlerts } from '../../mod/alt/store';
-import { useWhs, stockWarning, expiryWarning } from '../../mod/whs/store';
-import { toFa } from '../utils/fa';
-import { UI_TOKENS } from '../ui/uiTokens';
+import { useWhs, stockWarning, expiryWarning } from '../../mod/whs/store';import { UI_TOKENS } from '../ui/uiTokens';
 
 interface MenuItem {
   to: string;
@@ -142,7 +140,7 @@ export default function MenuDrawer() {
         <div style={{
           padding: '24px 20px 20px',
           background: 'linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, black) 100%)',
-          color: '#fff',
+          color: 'var(--on-solid)',
           position: 'relative',
           overflow: 'hidden',
           flexShrink: 0
@@ -254,7 +252,7 @@ export default function MenuDrawer() {
 
                     {it.badge === 'alerts' && alertCount > 0 ? (
                       <span style={{
-                        background: 'var(--danger)', color: '#fff',
+                        background: 'var(--danger)', color: 'var(--on-solid)',
                         fontSize: 10, fontWeight: 700,
                         minWidth: 20, height: 20, borderRadius: 999, whiteSpace: 'nowrap', lineHeight: 1,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -264,7 +262,7 @@ export default function MenuDrawer() {
 
                     {it.badge === 'stock' && stockCount > 0 ? (
                       <span style={{
-                        background: 'var(--warn)', color: '#fff',
+                        background: 'var(--warn)', color: 'var(--on-solid)',
                         fontSize: 10, fontWeight: 700,
                         minWidth: 20, height: 20, borderRadius: 999, whiteSpace: 'nowrap', lineHeight: 1,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',

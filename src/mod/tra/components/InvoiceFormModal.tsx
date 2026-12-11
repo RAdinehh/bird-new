@@ -1,3 +1,5 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { AppIcon } from '../../../shr/icons/AppIcons';
 import { t } from '../../../shr/domain/dictionary';
@@ -12,7 +14,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import React, { useState, useEffect } from 'react';
 import { toEn } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, Field, Grid2, Grid3, Input, Modal, MoneyField, NumField,
+  Btn, Field, Grid2, Grid3, Input, Modal, MoneyField, NumField,
   SectionTitle, Select, Textarea, ErrorBox,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -189,14 +191,14 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       footer={
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', width: '100%' }}>
           {err && (
-            <div style={{ marginBottom: 'var(--sp-1)', padding: '10px 12px', background: 'var(--danger-soft)', color: 'var(--danger)', border: '1px solid var(--danger)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, direction: 'rtl' }}>
-              <AppIcon name="alert_critical" size={UI_TOKENS.icon.inlineHint} /> <span>{err}</span>
-            </div>
+            <AlertBox tone="danger" variant="solid" icon={<AppIcon name="alert_critical" size={UI_TOKENS.icon.inlineHint} />} style={{ marginBottom: 'var(--sp-1)', direction: 'rtl' }}>{err}</AlertBox>
           )}
-          <BtnRow>
-            <Btn variant="primary" onClick={save}>ذخیره فاکتور</Btn>
-            <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
-          </BtnRow>
+          <ModalFooter
+            actions={[
+              { label: 'ذخیره فاکتور', role: 'primary', onClick: save },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
         </div>
       }
     >

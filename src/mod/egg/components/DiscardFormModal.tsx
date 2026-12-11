@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -7,7 +8,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
  * برای تخم‌هایی که فروخته نمی‌شوند و دور ریخته می‌شوند:
  * شکسته/نرم/کثیف
  */
-import { Btn, BtnRow, Field, Grid2, Modal, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, Modal, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import type { EggDiscard, EggDiscardType, EggDiscardReason } from '../store';
@@ -53,10 +54,12 @@ export default function DiscardFormModal(props: Props) {
       onClose={() => setOpen(false)}
       title="ثبت دور ریخت تخم"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
-          <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: onSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+          ]}
+        />
       }
     >
       <FormSection icon="egg" title="دورریخت" divided={false}>

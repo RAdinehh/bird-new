@@ -12,7 +12,7 @@ function chipIn(active: boolean): CSSProperties {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
     height: 38, minHeight: 38, padding: '0 12px',
     boxSizing: 'border-box',
-    background: active ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+    background: active ? 'var(--accent-soft)' : 'var(--card-solid)',
     border: '1px solid ' + (active ? 'var(--accent-border)' : 'var(--border)'),
     borderRadius: 'var(--r-md)',
     boxShadow: 'none', opacity: 1,
@@ -49,7 +49,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 height: 38, minHeight: 38, padding: '0 8px', boxSizing: 'border-box', boxShadow: 'none', opacity: 1,
-                background: noneActive ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+                background: noneActive ? 'var(--accent-soft)' : 'var(--card-solid)',
                 border: '1px solid ' + (noneActive ? 'var(--accent-border)' : 'var(--border)'),
                 borderRadius: 'var(--r-md)',
                 color: noneActive ? 'var(--accent)' : 'var(--text)',
@@ -75,7 +75,7 @@ export function FilterGroupBody<T>({ def, value, setFilter, clearFilter, filterS
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
                     height: 38, minHeight: 38, padding: '0 8px', boxSizing: 'border-box', boxShadow: 'none', opacity: 1,
-                    background: active ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+                    background: active ? 'var(--accent-soft)' : 'var(--card-solid)',
                     border: '1px solid ' + (active ? 'var(--accent-border)' : 'var(--border)'),
                     borderRadius: 'var(--r-md)',
                     color: active ? 'var(--accent)' : 'var(--text)',

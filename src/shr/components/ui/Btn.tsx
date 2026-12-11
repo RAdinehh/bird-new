@@ -16,7 +16,7 @@ export const Btn = forwardRef<HTMLButtonElement, BtnProps>(({  variant = 'ghost'
   const variants: Record<BtnVariant, React.CSSProperties> = {
     primary: { background: 'var(--accent)', color: 'var(--avatar-text)' },
     ghost: { background: 'var(--btn-bg)', color: 'var(--muted)', border: '1px solid var(--border)' },
-    danger: { background: 'var(--danger)', color: '#fff' },
+    danger: { background: 'var(--danger)', color: 'var(--on-solid)' },
     outline: { background: 'transparent', color: 'var(--accent)', border: '1.5px solid var(--accent-border)' },
     subtle: { background: 'transparent', color: 'var(--muted)', border: 'none' },
     'danger-outline': { background: 'transparent', color: 'var(--danger)', border: '1.5px solid var(--danger)' }

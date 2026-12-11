@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -8,7 +9,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect } from 'react';
-import { Btn, BtnRow, Field, Grid2, MoneyField, Modal, SectionTitle, Select, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, MoneyField, Modal, SectionTitle, Select, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { toEn } from '../../../shr/utils/fa';
@@ -211,10 +212,12 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
       onClose={() => { reset(); onClose(); }}
       title={kind ==='sale'?'دریافت گروهی':'پرداخت گروهی'}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleConfirm}>ثبت پرداخت</Btn>
-          <Btn onClick={() => { reset(); onClose(); }}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت پرداخت', role: 'primary', onClick: handleConfirm },
+            { label: t('action_cancel'), role: 'secondary', onClick: () => { reset(); onClose(); } },
+          ]}
+        />
       }
     >
       <FormSection icon="credit_card_blue" title={t('payment')} divided={false}>

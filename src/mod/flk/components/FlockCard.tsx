@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { findFlockPurchaseInvoice } from '../../tra/invoiceLinks';
@@ -569,9 +570,7 @@ export default function FlockCard(props: FlockCardProps) {
  })()}
 
  {isArchived && f.archivedReason && (
- <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--warn-soft)', border: '1px solid var(--warn)', borderRadius: 'var(--r-sm)', color: 'var(--warn)'}}>
- <b>دلیل آرشیو:</b>{f.archivedReason}
- </div>
+ <AlertBox tone="warn" variant="solid"><b>دلیل آرشیو:</b> {f.archivedReason}</AlertBox>
  )}
 
  {f.notes && (

@@ -95,7 +95,7 @@ export default function UpcomingFlocks({ flocks, breedStd, fmt, tab }: UpcomingF
         </span>
         <span className="pm-ui-upcoming-badge" style={{
           fontSize: 'var(--fs-2xs)', fontWeight: 700,
-          background: 'var(--accent)', color: 'var(--avatar-text, #fff)',
+          background: 'var(--accent)', color: 'var(--on-solid)',
           padding: '1px 7px', borderRadius: 'var(--r-sm)',
         }}>{fmt.count(items.length)}</span>
       </div>

@@ -325,8 +325,8 @@ export default function ExpandableCard({
           style={{
             position: 'absolute', top: 10, right: 10, zIndex: 10,
             width: 22, height: 22, borderRadius: '50%',
-            background: isSelected ? '#3b82f6' : 'rgba(255,255,255,0.95)',
-            border: '2px solid ' + (isSelected ? '#3b82f6' : 'var(--border)'),
+            background: isSelected ? 'var(--info)' : 'var(--card)',
+            border: '2px solid ' + (isSelected ? 'var(--info)' : 'var(--border)'),
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer',
             transition: 'all 150ms cubic-bezier(.4,0,.2,1)',

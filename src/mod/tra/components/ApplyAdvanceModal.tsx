@@ -1,3 +1,5 @@
+import { SummaryCard, SummaryRow } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * ApplyAdvanceModal.tsx — تخصیص پیش‌پرداخت به فاکتور موجود
@@ -6,7 +8,7 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect } from 'react';
-import { Modal, Btn, BtnRow, Input } from '../../../shr/components/ui';
+import { Modal, Input } from '../../../shr/components/ui';
 import { useTra, buildAdvanceAllocations, computeUnappliedAdvances, type Invoice } from '../store';
 import { useCtc } from '../../ctc/store';
 import { toEn } from '../../../shr/utils/fa';
@@ -96,12 +98,12 @@ export default function ApplyAdvanceModal({ open, onClose, invoice }: Props) {
       title="مصرف پیش‌پرداخت"
       size="md"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={() => void handleSave()} disabled={totalAllocated <= 0}>
-            تخصیص {fmt.money(totalAllocated)}
-          </Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: `تخصیص ${fmt.money(totalAllocated)}`, role: 'primary', onClick: () => void handleSave(), disabled: totalAllocated <= 0 },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <div style={{ padding: 12, background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', marginBottom: 12 }}>

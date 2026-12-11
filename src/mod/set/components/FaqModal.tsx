@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * FaqModal — مودال سؤالات متداول
@@ -5,7 +6,7 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState } from 'react';
-import { Btn, Modal } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { FAQS } from '../data-about';
 
 interface Props {
@@ -23,14 +24,14 @@ export default function FaqModal({ open, onClose }: Props) {
       open={open}
       onClose={handleClose}
       title="سؤالات متداول"
-      footer={<Btn variant="primary" full onClick={handleClose}>{t('action_close')}</Btn>}
+      footer={<ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: handleClose }]} />}
     >
       {/* ═══ مودال سوالات متداول ═══ */}
       <Modal
         open={open}
         onClose={handleClose}
         title="سؤالات متداول"
-        footer={<Btn variant="primary" full onClick={handleClose}>{t('action_close')}</Btn>}
+        footer={<ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: handleClose }]} />}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {FAQS.map((f: any, i: number) => {

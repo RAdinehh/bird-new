@@ -1,9 +1,10 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * MaintenanceModal.tsx — ثبت رکورد تعمیر برای دستگاه
  */
-import { Btn, BtnRow, Field, Input, Modal, MoneyField, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { Field, Input, Modal, MoneyField, Textarea, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 
 export interface MaintForm {
@@ -30,10 +31,12 @@ export default function MaintenanceModal(props: MaintenanceModalProps) {
       onClose={onClose}
       title="ثبت تعمیر"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: onSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}

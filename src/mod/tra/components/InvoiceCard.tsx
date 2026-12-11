@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { useInc } from '../../inc/store';
 import { useWhs } from '../../whs/store';
@@ -288,14 +289,9 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
  اقساط — {fmt.count(paidCount)} از {fmt.count(totalCount)} پرداخت شده
  </SectionTitle>
  {overdueCount >0 && (
- <div style={{
- padding: 'var(--pad-tight)', background: 'var(--danger-soft)',
- color: 'var(--danger)', borderRadius: 'var(--r-sm)',
- fontSize: 'var(--fs-xs)', fontWeight: 600, textAlign: 'center',
- marginBottom: 'var(--sp-1)',
- }}>
- {fmt.count(overdueCount)} قسط معوق
- </div>
+ <AlertBox tone="danger" variant="flat" align="center" style={{ marginBottom: 'var(--sp-1)' }}>
+  {fmt.count(overdueCount)} قسط معوق
+  </AlertBox>
  )}
  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-1)'}}>
  {inv.installments.map(inst =>{

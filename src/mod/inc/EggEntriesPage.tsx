@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -222,19 +223,14 @@ export default function EggEntriesPage({ initialDevice = '', onGoTo, active = tr
         tone="info"
       />
       {undoRow && (
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '10px 14px', marginBottom: 8,
-          background: 'var(--warn-soft)', border: '1px solid var(--warn)',
-          borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)',
-        }}>
+        <AlertBox tone="warn" variant="solid" style={{ marginBottom: 8 }}><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span>ردیف حذف شد</span>
           <button type="button" onClick={undoRemoveRow} aria-label="بازگردانی ردیف" style={{
             background: 'none', border: 'none', color: 'var(--warn)',
             fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             fontSize: 'var(--fs-sm)', padding: '4px 10px',
           }}>{t('action_restore')}</button>
-        </div>
+        </div></AlertBox>
       )}
       <FilterBar
         filterDefs={config.filterDefs}

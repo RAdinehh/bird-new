@@ -16,7 +16,7 @@
     "check:catch": "grep -rn 'catch (e) {}' src/mod --include='*.ts*' || true",
     "lint": "eslint src",
     "icons:sync": "node scripts/sync-icons.mjs && npx tsc --noEmit",
-    "verify:guards": "vitest run --pool=vmThreads --no-color src/test/engineering-ratchet-guard.test.ts src/test/icon-integrity.test.ts src/test/optical-icon-guard.test.ts src/test/domain-dictionary-guard.test.ts src/test/architecture-rca-guard.test.ts src/test/constitution-laws.test.ts",
+    "verify:guards": "vitest run --pool=vmThreads --no-color --testTimeout=15000 src/test/engineering-ratchet-guard.test.ts src/test/icon-integrity.test.ts src/test/optical-icon-guard.test.ts src/test/domain-dictionary-guard.test.ts src/test/architecture-rca-guard.test.ts src/test/constitution-laws.test.ts src/test/bento-ui-guard.test.ts",
     "verify": "npm run typecheck && npm run verify:guards && npm run build",
     "inspect": "node scripts/inspect.ts",
     "impact": "node scripts/impact.ts",

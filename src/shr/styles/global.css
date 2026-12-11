@@ -63,6 +63,16 @@ body {
   --primary: var(--accent);
   --primary-soft: var(--accent-soft);
   --primary-border: var(--accent-border);
+  --on-solid: var(--avatar-text);
+
+  /* ═══ رنگ دسته‌بندی نمودارها و تحلیل‌ها (Categorical Palette) ═══ */
+  --chart-1: var(--success);
+  --chart-2: var(--info);
+  --chart-3: var(--purple);
+  --chart-4: #d97706;
+  --chart-5: var(--danger);
+  --chart-6: var(--muted);
+  --chart-7: #0891b2;
 
   /* ═══ سرگروه SelectSheet (استاندارد اپل) ═══ */
   --group-bg: #f2f2f7;

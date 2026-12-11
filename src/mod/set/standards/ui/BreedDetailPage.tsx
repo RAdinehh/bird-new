@@ -58,7 +58,7 @@ export default function BreedDetailPage() {
             style={{
               display: 'block', margin: '16px auto 0',
               padding: '10px 20px',
-              background: 'var(--accent)', color: '#fff',
+              background: 'var(--accent)', color: 'var(--on-solid)',
               border: 'none', borderRadius: 'var(--r-md)',
               fontFamily: 'inherit', fontWeight: 700, cursor: 'pointer',
             }}

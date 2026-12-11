@@ -1,3 +1,6 @@
+import { QuickChips } from '../../../shr/components/ui/QuickChips';
+import { SummaryCard, SummaryRow } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -7,7 +10,7 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useState, useEffect, useMemo } from 'react';
-import { Modal, Btn, BtnRow, Field, Grid2, MoneyField, Select, Textarea } from '../../../shr/components/ui';
+import { Modal, Field, Grid2, MoneyField, Select, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { toEn } from '../../../shr/utils/fa';
 import { getTodayJalali, remaining } from '../calc';
@@ -109,11 +112,25 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
   const title = isIn ? 'ثبت دریافت' : 'ثبت پرداخت';
 
   return (
-    <Modal open={open} onClose={onClose} title={title} size="md">
-      <div style={{ padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-sm)', marginBottom: 'var(--sp-3)', fontSize: 'var(--fs-sm)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ color: 'var(--muted)' }}>مانده فاکتور</span>
-        <b style={{ fontVariantNumeric: 'tabular-nums' }}>{fmt.money(rem)}</b>
-      </div>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      size="md"
+      summary={
+        <SummaryCard tone="neutral">
+          <SummaryRow label="مانده فاکتور" value={fmt.money(rem)} />
+        </SummaryCard>
+      }
+      footer={
+        <ModalFooter
+          actions={[
+            { label: 'ثبت', role: 'primary', onClick: handleSave },
+            { label: 'انصراف', role: 'secondary', onClick: onClose },
+          ]}
+        />
+      }
+    >
 
       <FormSection icon="cash" title={t('payment')} divided={false}>
 
@@ -128,14 +145,14 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
 
       {entered > 0 && <FieldHint fieldPath="tra.invoice.payment" value={entered} />}
 
-      <div style={{ display: 'flex', gap: 4, marginTop: 6, marginBottom: 8, flexWrap: 'wrap' }}>
-        {[25, 50, 75, 100].map(pct => (
-          <button key={pct} type="button" onClick={() => quickSet(pct / 100)}
-            style={{ flex: 1, minWidth: 56, padding: '6px 4px', fontSize: 'var(--fs-xs)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit' }}>
-            {pct === 100 ? 'کل' : `${fmt.num(pct)}٪`}
-          </button>
-        ))}
-      </div>
+      <QuickChips
+        items={[25, 50, 75, 100].map(pct => ({
+          value: pct,
+          label: pct === 100 ? 'کل' : `${fmt.num(pct)}٪`,
+          active: entered > 0 && Math.abs(entered - Math.round(rem * (pct / 100))) <= 1,
+          onClick: () => quickSet(pct / 100),
+        }))}
+      />
 
       {entered > 0 && entered < rem && (
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', marginBottom: 8 }}>
@@ -183,11 +200,6 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
       </Field>
 
       </FormSection>
-
-      <BtnRow>
-        <Btn variant="outline" onClick={onClose}>انصراف</Btn>
-        <Btn variant="primary" onClick={handleSave}>ثبت</Btn>
-      </BtnRow>
     </Modal>
   );
 }

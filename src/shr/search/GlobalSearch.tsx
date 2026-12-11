@@ -203,8 +203,8 @@ export default function GlobalSearch({ open, onClose }: Props) {
             borderBottom: '1px solid var(--border)',
             scrollbarWidth: 'none',
             position: 'relative',
-            maskImage: 'linear-gradient(to left, #000 0, #000 calc(100% - 24px), transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to left, #000 0, #000 calc(100% - 24px), transparent 100%)',
+            maskImage: 'linear-gradient(to left, black 0, black calc(100% - 24px), transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to left, black 0, black calc(100% - 24px), transparent 100%)',
           }}>
             <ScopeChip
               active={scope === 'all'}
@@ -356,7 +356,7 @@ function ScopeChip({ active, onClick, label, icon, count }: {
         background: active
           ? 'linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%)'
           : 'var(--btn-bg)',
-        color: active ? '#fff' : 'var(--muted)',
+        color: active ? 'var(--on-solid)' : 'var(--muted)',
         fontFamily: 'inherit', fontSize: 12, fontWeight: 700,
         cursor: 'pointer',
         transition: 'all .22s cubic-bezier(.32,.72,0,1)',

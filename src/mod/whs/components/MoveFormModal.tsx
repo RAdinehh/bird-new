@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -5,7 +6,7 @@ import { t } from '../../../shr/domain/dictionary';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, BtnRow, Field, Grid2, Modal, MoneyField, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { Field, Grid2, Modal, MoneyField, NumField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { getWhsItemIcon } from '../helpers';
@@ -63,7 +64,14 @@ export default function MoveFormModal(props: Props) {
         open={open}
         onClose={() => setOpen(false)}
         title="ثبت گردش انبار"
-        footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
+        footer={
+          <ModalFooter
+            actions={[
+              { label: t('action_save'), role: 'primary', onClick: onSave },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+            ]}
+          />
+        }
       >
         <FormSection icon="whs" title="گردش" divided={false}>
           <Grid2>
@@ -209,17 +217,9 @@ export default function MoveFormModal(props: Props) {
               onTouch={() => partyRequired && markTouched?.('partyId')}
             >
               {filteredContacts.length === 0 ? (
-                <div style={{
-                  padding: 'var(--pad-normal)',
-                  background: 'var(--warn-soft)',
-                  border: '1px dashed var(--warn)',
-                  borderRadius: 'var(--r-sm)',
-                  fontSize: 'var(--fs-xs)',
-                  color: 'var(--warn)',
-                  fontWeight: 600,
-                }}>
+                <AlertBox tone="warn" variant="dashed">
                   {isPurchase ? 'هیچ فروشنده‌ای تعریف نشده' : isSale ? 'هیچ مشتری‌ای تعریف نشده' : 'مخاطبی تعریف نشده'}
-                </div>
+                </AlertBox>
               ) : (
                 <SmartSelect
                   value={form.partyId}

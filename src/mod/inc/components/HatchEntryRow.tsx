@@ -1,3 +1,4 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -164,15 +165,9 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
             <InfoRow l="روز انکوباسیون" v={`روز ${fmt.day(daysAgo(e.entryDate))}`} accent />
             <InfoRow l="نطفه‌دار فعلی" v={`${fmt.count(aliveAfter)} تخم`} />
             {isLockdown(e) && (
-              <div style={{
-                padding: '3px 6px',
-                background: 'var(--warn-soft)',
-                border: '1px solid var(--warn)',
-                borderRadius: 'var(--r-sm)',
-                color: 'var(--warn)', fontWeight: 700, textAlign: 'center', marginTop: 2,
-              }}>
+              <AlertBox tone="warn" variant="solid" align="center" style={{ marginTop: 2 }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> Lock-down</span> (روز {fmt.day(daysAgo(e.entryDate))} از ۱۸)
-              </div>
+              </AlertBox>
             )}
           </div>
 
@@ -246,16 +241,9 @@ export default function HatchEntryRow(props: HatchEntryRowProps) {
 
           {/* تفکیک کیفی */}
           {hatchedNum === 0 ? (
-            <div style={{
-              padding: 'var(--pad-normal)',
-              background: 'var(--warn-soft)',
-              border: '1px dashed var(--warn)',
-              borderRadius: 'var(--r-md)',
-              fontSize: 'var(--fs-xs)', color: 'var(--warn)',
-              fontWeight: 700, textAlign: 'center',
-            }}>
+            <AlertBox tone="warn" variant="dashed" align="center">
               <AppIcon name="profit_trend" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />اول «جوجه هچ‌شده» را وارد کن — سپس می‌توانی کیفیت، جنسیت و وزن را تکمیل کنی
-            </div>
+            </AlertBox>
           ) : (
             <>
               <SectionLabel label="تفکیک کیفی (اختیاری)" suffix={`از ${fmt.count(hatchedNum)} هچ‌شده`} />

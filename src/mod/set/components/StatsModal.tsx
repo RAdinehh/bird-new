@@ -1,10 +1,11 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * StatsModal — مودال آمار داده‌ها
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, Modal } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { formatSize } from '../../../shr/utils/backup';
 
 interface Props {
@@ -21,7 +22,7 @@ export default function StatsModal({ open, onClose, stats }: Props) {
         open={open}
         onClose={() => onClose()}
         title="آمار داده‌ها"
-        footer={<Btn variant="primary" full onClick={() => onClose()}>{t('action_close')}</Btn>}
+        footer={<ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: () => onClose() }]} />}
       >
         <div style={{
           padding: 'var(--pad-comfy)',

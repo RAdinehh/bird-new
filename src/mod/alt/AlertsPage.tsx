@@ -70,7 +70,7 @@ export default function AlertsPage() {
             <span style={{
               fontSize: 12,
               background: counts.critical > 0 ? 'var(--danger)' : 'var(--warn)',
-              color: '#fff',
+              color: 'var(--on-solid)',
               padding: '1px 6px',
               borderRadius: 8,
               fontWeight: 700,

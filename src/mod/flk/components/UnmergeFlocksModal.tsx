@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -12,7 +13,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 
 import { useState, useMemo } from 'react';
-import { Modal, Btn, BtnRow } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { toastMsg } from '../../../cor/store/toast';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toFa, formatNumWhileTyping } from '../../../shr/utils/fa';
@@ -160,9 +161,16 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
       title="بازگردانی گله ادغام‌شده"
       size="lg"
       footer={
-        sortedSources.length > 0
-          ? <BtnRow><Btn variant="primary" onClick={handleConfirm} disabled={!effectiveSelectedId}>{t('action_restore')}</Btn><Btn onClick={onClose}>انصراف</Btn></BtnRow>
-          : <BtnRow><Btn onClick={onClose}>{t('action_close')}</Btn></BtnRow>
+        sortedSources.length > 0 ? (
+          <ModalFooter
+            actions={[
+              { label: t('action_restore'), role: 'primary', onClick: handleConfirm, disabled: !effectiveSelectedId },
+              { label: 'انصراف', role: 'secondary', onClick: onClose },
+            ]}
+          />
+        ) : (
+          <ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: onClose }]} />
+        )
       }
     >
       {sourceItems.length === 0 && !targetItem ? (
@@ -177,7 +185,7 @@ export default function UnmergeFlocksModal({ open, onClose, targetFlockId }: Pro
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
                 <span style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="flock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> گله اصلی (فعلی)</span>
-                <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--info, #0284c7)', background: 'var(--info-soft, rgba(2,132,199,.08))', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>{t('status_active')}</span>
+                <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--info)', background: 'var(--info-soft)', padding: '1px 6px', borderRadius: 4, fontWeight: 600 }}>{t('status_active')}</span>
               </div>
               <div style={{ padding: 'var(--pad-normal)', background: 'var(--input-bg)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 700, fontSize: 'var(--fs-sm)', marginBottom: 8 }}>{targetItem.flockName}</div>

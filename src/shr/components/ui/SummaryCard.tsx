@@ -1,7 +1,7 @@
 /** SummaryCard — کارت خلاصه استاندارد (accent/info/warn/danger) */
 import React from 'react';
 
-type Tone = 'accent' | 'info' | 'warn' | 'danger';
+type Tone = 'neutral' | 'accent' | 'info' | 'warn' | 'danger';
 
 interface SummaryCardProps {
   tone?: Tone;
@@ -22,14 +22,14 @@ export function SummaryCard({
       data-tone={tone}
       style={{
         padding: '8px 12px',
-        background: `var(--${tone}-soft)`,
-        border: `1px solid var(--${tone}-border)`,
+        background: tone === 'neutral' ? 'var(--bg)' : `var(--${tone}-soft)`,
+        border: tone === 'neutral' ? '1px solid var(--border)' : `1px solid var(--${tone}-border)`,
         borderRadius: 'var(--r-md)',
         display: 'flex',
         flexDirection: 'column',
         gap: 4,
         fontSize: 'var(--fs-sm)',
-        color: `var(--${tone})`,
+        color: tone === 'neutral' ? 'var(--text)' : `var(--${tone})`,
         ...style,
       }}
     >
@@ -74,7 +74,7 @@ export function SummaryRow({ label, value, detail }: { label: React.ReactNode; v
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
       <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 500, color: 'var(--muted)', flexShrink: 0 }}>{label}</span>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 1, minWidth: 0 }}>
-        <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', textAlign: 'left', wordBreak: 'break-word' }}>{value}</span>
+        <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', textAlign: 'left', wordBreak: 'break-word', fontVariantNumeric: 'tabular-nums' }}>{value}</span>
         {detail && <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--muted)', textAlign: 'left', wordBreak: 'break-word' }}>{detail}</span>}
       </div>
     </div>

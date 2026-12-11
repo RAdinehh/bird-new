@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -8,7 +9,7 @@ import { useState } from 'react';
 /**
  * FormulaFormModal — فرم ساخت/ویرایش جیره
  */
-import { Field, Grid2, Input, Modal, NumField, Select, Textarea, ErrorBox, BtnRow, Btn } from '../../../shr/components/ui';
+import { Field, Grid2, Input, Modal, NumField, Select, Textarea, ErrorBox, Btn } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { toFa, toEn } from '../../../shr/utils/fa';
@@ -50,7 +51,14 @@ export default function FormulaFormModal(props: Props) {
     open={open}
     onClose={() => setOpen(false)}
     title={form.id ? 'ویرایش جیره' : 'ساخت جیره جدید'}
-    footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
+    footer={
+      <ModalFooter
+        actions={[
+          { label: t('action_save'), role: 'primary', onClick: save, disabled: Object.keys(vErrors).length > 0 },
+          { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+        ]}
+      />
+    }
    >
     <FormSection icon="tag" title="جیره" divided={false}>
       <Field label="نام جیره" required>

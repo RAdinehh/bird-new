@@ -1,9 +1,10 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
  * GuideModal — مودال راهنمای کاربری
  */
-import { Btn, Modal } from '../../../shr/components/ui';
+import { Modal } from '../../../shr/components/ui';
 import { GUIDE_SECTIONS } from '../data-about';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 import { AppIcon } from '../../../shr/icons/AppIcons';
@@ -19,7 +20,7 @@ export default function GuideModal({ open, onClose }: Props) {
       open={open}
       onClose={onClose}
       title="راهنمای کاربری"
-      footer={<Btn variant="primary" full onClick={onClose}>{t('action_close')}</Btn>}
+      footer={<ModalFooter actions={[{ label: t('action_close'), role: 'secondary', onClick: onClose }]} />}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {GUIDE_SECTIONS.map((sec: any, i: number) => (

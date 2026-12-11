@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -7,7 +8,7 @@ import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { useFormat } from '../../../shr/units/useFormat';
 
 import { useEffect, useState } from 'react';
-import { Btn, Field, Grid2, Input, Modal, NumField } from '../../../shr/components/ui';
+import { Field, Grid2, Input, Modal, NumField } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { todayJ } from '../../flk/api/flocksCalc';
 import { toFa, toEn } from '../../../shr/utils/fa';
@@ -71,21 +72,21 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
       onClose={handleClose}
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="ui_update_sync" size={UI_TOKENS.icon.fieldControl} moduleId="hal" /><span>جابجایی: {equipment.name}</span></span>}
       footer={
-        <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
-          <Btn
-            variant="primary"
-            onClick={() => {
-              if (!canSave) return;
-              onConfirm(equipment, toHallId, toZoneId, qtyNum, date, note);
-              handleClose();
-            }}
-            style={{ flex: 1 }}
-            disabled={!canSave}
-          >
-            تایید جابجایی
-          </Btn>
-          <Btn onClick={handleClose} style={{ flex: 1 }}>{t('action_cancel')}</Btn>
-        </div>
+        <ModalFooter
+          actions={[
+            {
+              label: 'تایید جابجایی',
+              role: 'primary',
+              disabled: !canSave,
+              onClick: () => {
+                if (!canSave) return;
+                onConfirm(equipment, toHallId, toZoneId, qtyNum, date, note);
+                handleClose();
+              },
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: handleClose },
+          ]}
+        />
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

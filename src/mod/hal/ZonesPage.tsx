@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -353,16 +354,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
         if (offenders.length === 0) return null;
 
         return (
-          <div style={{
-            padding: 'var(--pad-normal)',
-            background: 'var(--warn-soft)',
-            border: '1px solid var(--warn)',
-            borderRadius: 'var(--r-md)',
-            fontSize: 'var(--fs-xs)',
-            color: 'var(--warn)',
-            fontWeight: 600,
-            lineHeight: 1.7,
-          }}>
+          <AlertBox tone="warn" variant="solid">
             <div style={{ marginBottom: 4, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="hal" /><span>مجموع بخش‌ها بیشتر از ظرفیت سالن است</span></div>
             {offenders.map(o => (
               <div key={o.hall.name}>
@@ -372,7 +364,7 @@ export default function ZonesPage({ active = true }: { active?: boolean } = {}) 
             <div style={{ marginTop: 4, fontStyle: 'italic', opacity: 0.9 }}>
               ظرفیت سالن یا بخش‌ها رو اصلاح کن (اگه عمدی ئه، ادامه بده — فقط یادآوری ئه)
             </div>
-          </div>
+          </AlertBox>
         );
       })()}
 

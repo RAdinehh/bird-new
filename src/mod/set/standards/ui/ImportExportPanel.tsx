@@ -184,7 +184,7 @@ function ActionBtn({
         minHeight: 38,
         padding: '8px 14px',
         background: isPrimary ? 'var(--accent)' : 'var(--input-bg)',
-        color: isPrimary ? '#fff' : 'var(--text)',
+        color: isPrimary ? 'var(--on-solid)' : 'var(--text)',
         border: '1px solid ' + (isPrimary ? 'var(--accent)' : 'var(--border)'),
         borderRadius: 'var(--r-md)',
         fontFamily: 'inherit',
@@ -227,7 +227,7 @@ function ImportPreviewModal({
       <div
         onClick={e => e.stopPropagation()}
         style={{
-          background: 'var(--card-solid, #fff)',
+          background: 'var(--card-solid)',
           borderRadius: 16,
           width: '100%',
           maxWidth: 480,

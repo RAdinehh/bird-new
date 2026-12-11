@@ -385,8 +385,8 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
   const activeFlocks = flocks.filter((f) => f.status === 'active' && !f.paused);
   const showFlockSelect = activeFlocks.length > 1;
   const stickyDivider = '1px solid var(--border)';
-  const opaqueSurfaceBg = 'var(--surface-2, var(--card-solid, #fff))';
-  const opaqueCardBg = 'var(--card-solid, #fff)';
+  const opaqueSurfaceBg = 'var(--card-solid)';
+  const opaqueCardBg = 'var(--card-solid)';
   const activePickedCount = selectedPeriodKeys.filter((k) =>
     buckets.some((b) => b.key === k)
   ).length;
@@ -854,7 +854,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
               )}
 
               <thead style={{ position: 'sticky', top: 0, zIndex: 5 }}>
-                <tr style={{ background: 'var(--surface-2, var(--input-bg, var(--card-solid, #fff)))' }}>
+                <tr style={{ background: 'var(--input-bg)' }}>
                   <th
                     style={{
                       ...TH,
@@ -863,7 +863,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                       position: 'sticky',
                       insetInlineStart: 0,
                       zIndex: 4,
-                      background: 'var(--surface-2, var(--input-bg, var(--card-solid, #fff)))',
+                      background: 'var(--input-bg)',
                       paddingInline: showAllCols ? 4 : 6, borderInlineEnd: stickyDivider,
                     }}
                   >
@@ -884,7 +884,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
 
               <tbody>
                 {visibleBuckets.slice(0, visibleCount).map((b) => (
-                  <tr key={b.key} style={{ background: 'var(--card-solid, #fff)' }}>
+                  <tr key={b.key} style={{ background: 'var(--card-solid)' }}>
                     <td
                       style={{
                         ...TD,
@@ -1025,7 +1025,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
               <tfoot style={{ position: 'sticky', bottom: 0, zIndex: 5 }}>
                 <tr
                   style={{
-                    background: 'var(--surface-2, var(--input-bg, var(--card-solid, #fff)))',
+                    background: 'var(--input-bg)',
                     fontWeight: 700,
                   }}
                 >
@@ -1037,7 +1037,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                       position: 'sticky',
                       insetInlineStart: 0,
                       zIndex: 4,
-                      background: 'var(--surface-2, var(--input-bg, var(--card-solid, #fff)))',
+                      background: 'var(--input-bg)',
                       paddingInline: showAllCols ? 4 : 6, borderInlineEnd: stickyDivider,
                       borderTop: '1px solid var(--border)',
                       color: 'var(--text)',
@@ -1210,7 +1210,7 @@ function periodBtn(active: boolean): CSSProperties {
     height: '100%',
     padding: '0 8px',
     background: active ? 'var(--accent)' : 'transparent',
-    color: active ? '#fff' : 'var(--text)',
+    color: active ? 'var(--on-solid)' : 'var(--text)',
     border: 'none',
     borderRadius: 'calc(var(--r-md) - 3px)',
     cursor: 'pointer',

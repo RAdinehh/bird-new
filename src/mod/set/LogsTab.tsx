@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
@@ -266,9 +267,7 @@ export default function LogsTab() {
  </div>
 
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', marginTop: 4 }}>پیام</div>
- <div style={{ fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: 'var(--danger-soft)', color: 'var(--danger)', borderRadius: 'var(--r-sm)', lineHeight: 1.7, wordBreak: 'break-word'}}>
- {log.message}
- </div>
+ <AlertBox tone="danger" variant="flat" style={{ wordBreak: 'break-word' }}>{log.message}</AlertBox>
 
  {log.componentStack ? (
  <>

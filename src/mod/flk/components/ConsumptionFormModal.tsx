@@ -1,3 +1,5 @@
+import { SummaryCard, SummaryRow } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -6,7 +8,7 @@ import SmartSelect from '../../../shr/components/SmartSelect';
  * استایل بنتو با خلاصه زنده مصرف، اعتبارسنجی دقیق محدوده (شامل اعداد بزرگ)، کلیدهای دیکشنری و رعایت مرزهای معماری
  */
 import { useState, useEffect } from 'react';
-import { Modal, Btn, BtnRow, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
+import { Modal, Field, Grid2, Select, NumField, Textarea } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { useFlk, type Flock } from '../store';
 import { todayJ } from '../api/flocksCalc';
@@ -304,15 +306,20 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
     <Modal
       open={open}
       onClose={onClose}
-      title={'ثبت دان/آب — ' + activeFlock.name}
+      title="ثبت دان و آب"
+      summary={
+        <SummaryCard tone="neutral">
+          <SummaryRow label={t('flock')} value={activeFlock.name} />
+        </SummaryCard>
+      }
       size="md"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave} disabled={!canSubmit}>
-            ثبت
-          </Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت', role: 'primary', onClick: handleSave, disabled: !canSubmit },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="feed" title="مصرف" divided={false}>

@@ -1,5 +1,6 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { useState, useEffect, useMemo } from 'react';
-import { Modal, Btn, BtnRow, NumField, Tag } from '../../../shr/components/ui';
+import { Modal, Btn, NumField, Tag } from '../../../shr/components/ui';
 import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -111,13 +112,19 @@ export default function StocktakeModal({ open, onClose }: Props) {
             console.error('[StocktakeModal] save failed:', err);
         }
     };
-    return (<Modal open={open} onClose={onClose} title="انبارگردانی هوشمند" footer={<BtnRow>
-          <Btn variant="primary" onClick={handleSave} disabled={summary.changed === 0}>
-            {t('action_save')}{' '}
-            {summary.changed > 0 ? `(${fmt.count(summary.changed)})` : ''}
-          </Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>}>
+    return (<Modal open={open} onClose={onClose} title="انبارگردانی هوشمند" footer={
+        <ModalFooter
+          actions={[
+            {
+              label: summary.changed > 0 ? `${t('action_save')} (${fmt.count(summary.changed)})` : t('action_save'),
+              role: 'primary',
+              onClick: handleSave,
+              disabled: summary.changed === 0,
+            },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
+      }>
       <div style={{
             display: 'flex',
             flexDirection: 'column',

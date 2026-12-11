@@ -195,7 +195,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                                   alignItems: 'center',
                                   justifyContent: 'center',
                                   background: progressColor,
-                                  color: 'var(--avatar-text, #fff)',
+                                  color: 'var(--on-solid)',
                                   borderRadius: 5,
                                   fontSize: 'var(--fs-xs)',
                                   fontWeight: 700,

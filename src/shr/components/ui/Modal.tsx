@@ -9,6 +9,8 @@ interface ModalProps {
   title: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** نوار خلاصه/آمار کانتکست در بالای بدنه مودال */
+  summary?: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
   preventClose?: boolean;
   contentGap?: number;
@@ -26,7 +28,7 @@ const MODAL_SIZES: Record<'sm' | 'md' | 'lg', number> = {
   lg: 640,
 };
 export function Modal({
-  open, onClose, title, children, footer,
+  open, onClose, title, children, footer, summary,
   size = 'md', preventClose = false, contentGap, headerAction,
   center = false,
   z,
@@ -364,6 +366,7 @@ export function Modal({
             gap: contentGap ?? 12,
           }}
         >
+          {summary && <div className="pm-ui-modal-summary">{summary}</div>}
           <div className="pm-ui-modal-surface" style={{ display: 'contents' }}>
             {children}
           </div>

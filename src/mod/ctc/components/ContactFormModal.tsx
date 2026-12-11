@@ -1,6 +1,7 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
-import { Btn, BtnRow, DigitField, Field, Grid2, Input, Modal, PhoneField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
+import { DigitField, Field, Grid2, Input, Modal, PhoneField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { ROLE_LABEL, CUSTOMER_TYPES, SUPPLIER_TYPES, SALARY_TYPES, useCtc, type Role, type Gender } from '../store';
 import { toEn } from '../../../shr/utils/fa';
@@ -40,10 +41,12 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
   const modalFooter = (
     <div className="flex flex-col gap-3 w-full">
       {err && <ErrorBox>{err}</ErrorBox>}
-      <BtnRow>
-        <Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn>
-        <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
-      </BtnRow>
+      <ModalFooter
+        actions={[
+          { label: t('action_save'), role: 'primary', onClick: onSave },
+          { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+        ]}
+      />
     </div>
   );
 

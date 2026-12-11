@@ -20,14 +20,6 @@ const TYPE_COLOR: Record<ToastType, string> = {
   warn: 'var(--warn)',
   info: 'var(--info)',
 };
-
-const TYPE_SOFT: Record<ToastType, string> = {
-  success: 'var(--accent-soft)',
-  error: 'var(--danger-soft)',
-  warn: 'var(--warn-soft)',
-  info: 'var(--info-soft)',
-};
-
 export default function ToastHost() {
   const toasts = useToast((s: any) => s.toasts);
   const remove = useToast((s: any) => s.remove);
@@ -75,7 +67,7 @@ export default function ToastHost() {
               gap: 8,
               fontSize: 'var(--fs-sm)',
               fontWeight: 600,
-              color: isSuccess ? 'var(--avatar-text, #fff)' : 'var(--text)',
+              color: isSuccess ? 'var(--on-solid)' : 'var(--text)',
               pointerEvents: 'auto',
               cursor: 'pointer',
               animation: 'pmToastIn 220ms cubic-bezier(.16,1,.3,1)',
@@ -88,7 +80,7 @@ export default function ToastHost() {
               style={{
                 width: 22, height: 22, borderRadius: '50%',
                 background: isSuccess ? 'rgba(255,255,255,0.22)' : 'var(--card-solid)',
-                color: isSuccess ? 'var(--avatar-text, #fff)' : color,
+                color: isSuccess ? 'var(--on-solid)' : color,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 12, flexShrink: 0,
               }}

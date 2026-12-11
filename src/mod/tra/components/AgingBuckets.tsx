@@ -121,7 +121,7 @@ export default function AgingBuckets<T extends { id: string }>({
                           cursor: 'pointer',
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
                           ...(action.primary
-                            ? { background: 'var(--accent)', color: '#fff', border: '1px solid var(--accent)' }
+                            ? { background: 'var(--accent)', color: 'var(--on-solid)', border: '1px solid var(--accent)' }
                             : { background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)' }),
                         }}
                       >
@@ -139,7 +139,7 @@ export default function AgingBuckets<T extends { id: string }>({
                       <div
                         key={item.id}
                         style={{
-                          background: 'var(--card-solid, #fff)',
+                          background: 'var(--card-solid)',
                           border: '1px solid var(--border)',
                           borderRadius: 'var(--r-sm)',
                           boxShadow: '0 1px 2px rgba(0,0,0,0.04)',

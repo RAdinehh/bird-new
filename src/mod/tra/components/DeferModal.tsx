@@ -1,10 +1,12 @@
+import { SummaryCard, SummaryRow } from '../../../shr/components/ui/SummaryCard';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * DeferModal — تعویق سرسید (فاکتور/معامله)
  * استاندارد: Zod + useFormErrors (الگوی Reward Early, Punish Late)
  */
 import { useMemo } from 'react';
-import { Btn, BtnRow, Field, Input, Modal } from '../../../shr/components/ui';
+import { Field, Input, Modal } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import { useValidation } from '../../../shr/validation/useValidation';
 import { getDeferSchema } from '../../../shr/validation/rules/tra';
@@ -37,17 +39,19 @@ export default function DeferModal({ deferModal, onClose, deferDate, setDeferDat
       onClose={() => onClose()}
       title="تعویق سرسید"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleConfirm}>{t('action_confirm')}</Btn>
-          <Btn onClick={() => onClose()}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_confirm'), role: 'primary', onClick: handleConfirm },
+            { label: t('action_cancel'), role: 'secondary', onClick: () => onClose() },
+          ]}
+        />
       }
     >
       {deferModal ? (
         <>
-          <div style={{ marginBottom: 12, fontSize: 'var(--fs-sm)', color: 'var(--muted)', background: 'var(--input-bg)', padding: '8px 12px', borderRadius: 'var(--r-sm)' }}>
-            سرسید فعلی: <b>{deferModal.oldDate || '—'}</b>
-          </div>
+          <SummaryCard tone="neutral">
+            <SummaryRow label="سرسید فعلی" value={deferModal.oldDate || '—'} />
+          </SummaryCard>
           
           <Field 
             label="سرسید جدید" 

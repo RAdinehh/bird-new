@@ -1,9 +1,10 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * DisputeModal.tsx — ثبت اختلاف روی فاکتور
  */
 import { useState, useEffect } from 'react';
-import { Modal, Btn, BtnRow, Field, Textarea, AlertBox } from '../../../shr/components/ui';
+import { Modal, Field, Textarea, AlertBox } from '../../../shr/components/ui';
 import { useTra } from '../store';
 import { toastMsg } from '../../../cor/store/toast';
 import type { Invoice } from '../types';
@@ -81,10 +82,12 @@ export default function DisputeModal({ open, onClose, invoice }: Props) {
       title="ثبت اختلاف"
       size="md"
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave}>ثبت اختلاف</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: 'ثبت اختلاف', role: 'primary', onClick: handleSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <Field label="دلیل اختلاف">

@@ -15,7 +15,7 @@ export function RowItem({
       display: 'flex', alignItems: 'center', gap: 8,
       height: 38, minHeight: 38, padding: '0 10px', width: '100%',
       boxSizing: 'border-box',
-      background: active ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+      background: active ? 'var(--accent-soft)' : 'var(--card-solid)',
       border: '1px solid ' + (active ? 'var(--accent-border)' : 'var(--border)'),
       borderRadius: 'var(--r-md)',
       boxShadow: 'none', opacity: 1,
@@ -57,7 +57,7 @@ export function RowItem({
         background: active ? 'var(--accent)' : 'var(--input-bg)',
         border: '2px solid ' + (active ? 'var(--accent)' : 'var(--border)'),
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        color: '#fff',
+        color: 'var(--on-solid)',
         transition: 'all var(--dur-fast) var(--ease-out)',
       }}>
         {active && (multi

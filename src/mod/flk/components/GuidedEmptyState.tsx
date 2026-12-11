@@ -12,9 +12,9 @@ export default function GuidedEmptyState({ onManualAdd }: Props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 'var(--sp-3)', textAlign: 'center', width: '100%' }}>
       <div style={{ marginBottom: 'var(--sp-1)' }}><OptionIcon icon="flock" size={UI_TOKENS.icon.galleryCard} moduleId="flk" /></div>
-      <h2 style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', marginBottom: 'var(--sp-1)' }}>
+      <div role="heading" aria-level={2} style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', marginBottom: 'var(--sp-1)' }}>
         هنوز گله‌ای ندارید
-      </h2>
+      </div>
       <p style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', marginBottom: 'var(--sp-3)' }}>
         اولین گله خود را از یکی از این سه راه بسازید.
       </p>

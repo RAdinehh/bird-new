@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -8,7 +9,7 @@ import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
 import { toEn } from '../../../shr/utils/fa';
 import {
-  Btn, BtnRow, ErrorBox, Field, Grid2, Input, Modal,
+  ErrorBox, Field, Grid2, Input, Modal,
   MoneyField, NumField, SectionTitle, Textarea,
 } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
@@ -113,10 +114,12 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
       onClose={() => setOpen(false)}
       title={form.id ? 'ویرایش قلم' : 'افزودن قلم'}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={save}>{t('action_save')}</Btn>
-          <Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: save },
+            { label: t('action_cancel'), role: 'secondary', onClick: () => setOpen(false) },
+          ]}
+        />
       }
     >
       <FormSection icon="inventory" title="قلم" divided={false}>

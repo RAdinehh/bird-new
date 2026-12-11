@@ -7,13 +7,11 @@ import { renderMaybeIcon } from '../components/OptionIcon';
 import { getGlobalFormat } from '../units/useFormat';
 
 import { useState, useEffect, useRef, type ReactNode } from 'react';
-import { Sheet, Input, Btn } from '../components/ui';
+import { Sheet, Btn } from '../components/ui';
 import { AppIcon, IconFilter, IconSort, IconX, IconArrowUp, IconArrowDown, IconCheck, IconCalendar, IconUser, IconTag, IconDollar, IconActivity } from '../icons';
 import type { FilterDef, SortDef, FilterState, SortState } from './types';
 import { summarizeChip, isEmptyVal } from './filterHelpers';
 import { FilterGroupBody } from './FilterGroupBody';
-import { toFa } from '../utils/fa';
-import { resolveTermIcon } from '../icons/semanticConcepts';
 import { UI_TOKENS } from '../ui/uiTokens';
 
 interface Props<T> {
@@ -304,7 +302,7 @@ export function FilterBar<T>({
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 3,
                   padding: '3px 6px 3px 8px',
-                  background: 'var(--card-solid, #fff)',
+                  background: 'var(--card-solid)',
                   border: '1px solid var(--accent-border)',
                   borderRadius: 'var(--r-md)',
                   color: 'var(--accent)', fontSize: 10.5, fontWeight: 700,
@@ -378,7 +376,7 @@ export function FilterBar<T>({
           marginTop: 4,
           position: 'sticky',
           bottom: 0,
-          background: 'var(--card-solid, #fff)',
+          background: 'var(--card-solid)',
           zIndex: 10,
         }}>
           <Btn variant="primary" onClick={() => setOpenFilters(false)} full>
@@ -434,7 +432,7 @@ export function FilterBar<T>({
                   style={{
                     display: 'flex', alignItems: 'center', gap: 10,
                     width: '100%', padding: '6px 10px', minHeight: 48,
-                    background: isSel ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+                    background: isSel ? 'var(--accent-soft)' : 'var(--card-solid)',
                     border: '1px solid ' + (isSel ? 'var(--accent-border)' : 'var(--border)'),
                     borderRadius: 'var(--r-md)', color: 'var(--text)', fontFamily: 'inherit', cursor: 'pointer',
                     textAlign: 'right', transition: 'all var(--dur-fast) var(--ease-out)',
@@ -477,7 +475,7 @@ export function FilterBar<T>({
                     width: '100%', height: 52, minHeight: 52,
                     padding: '0 10px', paddingLeft: isPrimary && appendSort ? 40 : 10,
                     boxSizing: 'border-box', boxShadow: 'none', opacity: 1,
-                    background: isActive ? 'var(--accent-soft)' : 'var(--card-solid, #fff)',
+                    background: isActive ? 'var(--accent-soft)' : 'var(--card-solid)',
                     border: '1px solid ' + (isActive ? 'var(--accent-border)' : 'var(--border)'),
                     borderRadius: 'var(--r-md)',
                     color: 'var(--text)',

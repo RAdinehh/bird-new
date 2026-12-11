@@ -1,10 +1,12 @@
+import { AlertBox } from '../../../shr/components/ui/AlertBox';
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * RestoreModal — مودال بازیابی پشتیبان
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, BtnRow, Field, Modal, Select } from '../../../shr/components/ui';
+import { Field, Modal, Select } from '../../../shr/components/ui';
 
 interface Props {
   open: boolean;
@@ -25,10 +27,12 @@ export default function RestoreModal({ open, onClose, preview, previewTotalRecor
         onClose={() => { onClose() }}
         title="بازیابی پشتیبان"
         footer={
-          <BtnRow>
-            <Btn variant="primary" onClick={onConfirm}>بازیابی کن</Btn>
-            <Btn onClick={() => { onClose() }}>{t('action_cancel')}</Btn>
-          </BtnRow>
+          <ModalFooter
+            actions={[
+              { label: 'بازیابی کن', role: 'primary', onClick: onConfirm },
+              { label: t('action_cancel'), role: 'secondary', onClick: () => { onClose(); } },
+            ]}
+          />
         }
       >
         {preview ? (
@@ -69,20 +73,11 @@ export default function RestoreModal({ open, onClose, preview, previewTotalRecor
               </Select>
             </Field>
 
-            <div style={{
-              padding: 'var(--pad-normal)',
-              background: 'var(--warn-soft)',
-              border: '1px solid var(--warn)',
-              borderRadius: 'var(--r-md)',
-              fontSize: 'var(--fs-xs)',
-              color: 'var(--warn)',
-              lineHeight: 1.7,
-              marginTop: 12,
-            }}>
+            <AlertBox tone="warn" variant="solid" style={{ marginTop: 12 }}>
               {mergeMode === 'merge'
                 ? 'داده‌های جدید به داده‌های فعلی اضافه می‌شوند — رکوردهای تکراری بر اساس شناسه ادغام می‌شوند.'
                 : 'تمام داده‌های فعلی پاک می‌شوند و با فایل پشتیبان جایگزین می‌شوند.'}
-            </div>
+            </AlertBox>
           </>
         ) : null}
       </Modal>

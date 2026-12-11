@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
@@ -6,7 +7,7 @@ import { t } from '../../../shr/domain/dictionary';
  */
 import { useFormat } from '../../../shr/units/useFormat';
 
-import { Btn, BtnRow, ErrorBox, Field, Grid2, Input, Modal, NumField, Textarea } from '../../../shr/components/ui';
+import { ErrorBox, Field, Grid2, Input, Modal, NumField, Textarea } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import type { Hall } from '../store';
 import { toFa } from '../../../shr/utils/fa';
@@ -51,10 +52,12 @@ export default function ZoneFormModal({
       onClose={onClose}
       title={isEdit ? 'ویرایش بخش' : 'افزودن بخش'}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={save}>{t('action_save')}</Btn>
-          <Btn onClick={onClose}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: save },
+            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+          ]}
+        />
       }
     >
       <FormSection icon="hall" title={t('hall_section')} divided={false}>

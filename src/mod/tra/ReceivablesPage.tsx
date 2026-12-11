@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
@@ -487,10 +488,12 @@ renderDetails={(inv) => {
             return (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
                 {isLockedFromSettlement && (
-                  <div style={{ padding: '6px 8px', background: 'var(--warn-soft)', border: '1px solid var(--warn-border, rgba(234,88,12,.35))', borderRadius: 'var(--r-sm)', display: 'flex', flexDirection: 'column', gap: 2, marginBottom: 8 }}>
-                    <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>از تسویه <AppIcon name="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span>
+                  <AlertBox tone="warn" variant="solid" style={{ marginBottom: 8 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>از تسویه <AppIcon name="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} /></span>
                     <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>برای تغییر، تسویه را ویرایش کنید</span>
-                  </div>
+                    </div>
+                  </AlertBox>
                 )}
                 <div>
                   <Line l="جمع فاکتور" v={fmt.money(inv.total, { withUnit: false }) + t('unit_toman')} />

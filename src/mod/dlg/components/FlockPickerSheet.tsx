@@ -82,7 +82,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
                 borderRadius: 10,
                 border: 'none',
                 background: 'var(--accent)',
-                color: '#fff',
+                color: 'var(--on-solid)',
                 fontWeight: 700,
                 fontSize: 'var(--fs-sm)',
                 cursor: 'pointer',
@@ -132,7 +132,7 @@ export default function FlockPickerSheet({ open, onClose, flocks, logs, todayStr
  flex: '1 1 calc(50% - 6px)', minWidth: 110,
  padding: '8px 10px', background: 'var(--accent)',
  border: '1px solid var(--accent)', borderRadius: 'var(--r-sm)',
- color: '#fff', fontFamily: 'inherit', fontSize: 'var(--fs-sm)',
+ color: 'var(--on-solid)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)',
  fontWeight: 600, cursor: 'pointer',
  }}
  >

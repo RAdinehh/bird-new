@@ -49,7 +49,7 @@ export function ToggleRow({ label, sub, value, onChange }: any) {
           position: 'absolute', top: 3,
           right: value ? 19 : 3,
           width: 18, height: 18, borderRadius: '50%',
-          background: '#fff',
+          background: 'var(--card-solid)',
           transition: 'right .2s',
           boxShadow: '0 1px 3px rgba(0,0,0,.25)',
         }} />
@@ -73,7 +73,7 @@ export function ColorBtn({ color, active, onClick }: any) {
     }}>
       {active && (
         <span style={{
-          color: '#ffffff',
+          color: 'var(--on-solid)',
           fontSize: 28,
           fontWeight: 800,
           lineHeight: 1,
@@ -98,7 +98,7 @@ export function RowToggle({ label, sub, value, onChange }: { label: string; sub?
       }}>
         <span style={{
           position: 'absolute', top: 2, right: value ? 18 : 2,
-          width: 18, height: 18, borderRadius: '50%', background: '#fff',
+          width: 18, height: 18, borderRadius: '50%', background: 'var(--card-solid)',
           transition: 'right .2s'
         }} />
       </button>

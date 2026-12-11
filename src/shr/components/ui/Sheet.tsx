@@ -65,7 +65,7 @@ export function Sheet({
         style={{
           width: '100%',
           maxWidth: '100%',
-          background: 'var(--card-solid, #fff)',
+          background: 'var(--card-solid)',
           borderTopLeftRadius: 20,
           borderTopRightRadius: 20,
           padding: '10px 14px 18px',

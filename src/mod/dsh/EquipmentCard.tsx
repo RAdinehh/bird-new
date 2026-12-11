@@ -1,3 +1,4 @@
+import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -105,23 +106,15 @@ export default function EquipmentCard({ nav }: Props) {
       </div>
 
       {stats.broken > 0 && (
-        <div style={{
-          marginTop: 8, padding: '8px 12px', background: 'var(--danger-soft)',
-          color: 'var(--danger)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
-          fontWeight: 700, textAlign: 'center',
-        }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /> {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید</span>
-        </div>
+        <AlertBox tone="danger" variant="flat" align="center" style={{ marginTop: 8 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="equip_broken" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /> {fmt.count(stats.broken)} تجهیز خراب — بررسی کنید</span>
+          </AlertBox>
       )}
 
       {stats.warrantySoon > 0 && (
-        <div style={{
-          marginTop: 8, padding: '8px 12px', background: 'var(--warn-soft)',
-          color: 'var(--warn)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-sm)',
-          fontWeight: 700, textAlign: 'center',
-        }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /><span>{fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)</span></span>
-        </div>
+        <AlertBox tone="warn" variant="flat" align="center" style={{ marginTop: 8 }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="expiring_soon" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /><span>{fmt.count(stats.warrantySoon)} تجهیز — گارانتی نزدیک پایان (کمتر از ۳۰ روز)</span></span>
+          </AlertBox>
       )}
 
       {hallRows.length > 0 && (

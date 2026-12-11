@@ -25,7 +25,7 @@ function Toggle({ enabled, disabled, onToggle }: { enabled: boolean; disabled?: 
         position: 'absolute', top: 3,
         right: enabled ? 19 : 3,
         width: 16, height: 16, borderRadius: '50%',
-        background: '#fff',
+        background: 'var(--card-solid)',
         boxShadow: '0 1px 2px rgba(0,0,0,.25)',
         transition: 'right .2s',
       }} />

@@ -240,4 +240,245 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
     expect(read('shr/components/ui/Segmented.tsx')).toContain('pm-ui-seg-tab');
     expect(read('shr/components/ui/Segmented.tsx')).toContain('pm-ui-show-more');
   });
+  it('[PHASE-6:OPERATIONAL-MODAL-CONTRACT] Enforces unified Modal summary, QuickChips, ModalFooter & anti-bypass ratchet', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+
+    // 1) Shared infrastructure contract
+    const modalSrc = read('shr/components/ui/Modal.tsx');
+    expect(modalSrc).toContain('summary?: React.ReactNode');
+    expect(modalSrc).toContain('pm-ui-modal-summary');
+
+    const summarySrc = read('shr/components/ui/SummaryCard.tsx');
+    expect(summarySrc).toContain("'neutral'");
+    expect(summarySrc).toContain('tabular-nums');
+
+    const chipsSrc = read('shr/components/ui/QuickChips.tsx');
+    expect(chipsSrc).toContain('pm-ui-quick-chips');
+    expect(chipsSrc).toContain('pm-ui-quick-chip');
+
+    const bentoCss = read('shr/styles/bento/bento-core.css');
+    expect(bentoCss).toContain('.pm-ui-summary-box[data-tone="neutral"]');
+    expect(bentoCss).toContain('.pm-ui-modal-summary');
+    expect(bentoCss).toContain('.pm-ui-quick-chips');
+    expect(bentoCss).toContain('.pm-ui-actions > [data-role="primary"]');
+
+    // 2) Migrated operational modals must NEVER regress to raw footer={<BtnRow> / footer={<div>
+    const lockedOperationalModals = [
+      'mod/flk/components/ConsumptionFormModal.tsx',
+      'mod/flk/components/SexingModal.tsx',
+      'mod/flk/components/WithdrawalModal.tsx',
+      'mod/flk/components/MergeFlocksModal.tsx',
+      'mod/flk/components/UnmergeFlocksModal.tsx',
+      'mod/tra/components/InvoicePayModal.tsx',
+      'mod/tra/components/DealPayModal.tsx',
+      'mod/tra/components/MultiPayModal.tsx',
+      'mod/tra/components/ApplyAdvanceModal.tsx',
+      'mod/tra/components/DeferModal.tsx',
+      'mod/tra/components/DisputeModal.tsx',
+      'mod/tra/components/SettlementModal.tsx',
+      'mod/tra/components/TransferModal.tsx',
+      'mod/tra/components/ReminderModal.tsx',
+      'mod/whs/components/MoveFormModal.tsx',
+      'mod/whs/components/StocktakeModal.tsx',
+      'mod/hal/components/TransferEquipModal.tsx',
+      'mod/hal/components/RetireEquipModal.tsx',
+      'mod/inc/components/CandlingFormModal.tsx',
+      'mod/inc/components/HatchFormModal.tsx',
+      'mod/inc/components/SellModal.tsx',
+      'mod/inc/components/MaintenanceModal.tsx',
+      'mod/inc/components/FlockCreateModal.tsx',
+      'mod/egg/components/DiscardFormModal.tsx',
+      'mod/egg/components/ProductionFormModal.tsx',
+      'mod/doc/UploadModal.tsx',
+      'mod/cal/AddEventModal.tsx',
+    ];
+
+    for (const rel of lockedOperationalModals) {
+      const src = read(rel);
+      expect(src, `${rel} must use <ModalFooter> from shr/components/ui/ModalFooter`).toContain('<ModalFooter');
+      expect(src, `${rel} must not use raw <BtnRow> in Modal footer`).not.toMatch(/footer=\{\s*<BtnRow/);
+    }
+
+    // 3) Payment modals must keep standard summary + QuickChips
+    for (const rel of ['mod/tra/components/InvoicePayModal.tsx', 'mod/tra/components/DealPayModal.tsx']) {
+      const src = read(rel);
+      expect(src, `${rel} must use Modal summary slot with SummaryCard`).toContain('<SummaryCard');
+      expect(src, `${rel} must use <QuickChips> instead of inline percentage buttons`).toContain('<QuickChips');
+    }
+  });
+  it('[PHASE-6B:GLOBAL-MODAL-FOOTER-RATCHET] Zero bypass: every *Modal*.tsx in src/mod/ with a footer prop must use <ModalFooter> (max 0 raw footers)', () => {
+    const modRoot = path.resolve(__dirname, '..', 'mod');
+    const walk = (dir: string): string[] => {
+      let out: string[] = [];
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) out = out.concat(walk(full));
+        else if (e.name.includes('Modal') && e.name.endsWith('.tsx')) out.push(full);
+      }
+      return out;
+    };
+    const offenders: string[] = [];
+    for (const full of walk(modRoot)) {
+      const src = fs.readFileSync(full, 'utf8');
+      if (!src.includes('<Modal')) continue;
+      if (!/footer\s*=\s*\{/.test(src)) continue;
+      if (!src.includes('<ModalFooter') || /footer\s*=\s*\{\s*<BtnRow/.test(src)) {
+        offenders.push(path.relative(modRoot, full));
+      }
+    }
+    expect(
+      offenders,
+      `Raw Modal footer detected! Use <ModalFooter> from shr/components/ui/ModalFooter in: ${offenders.join(', ')}`
+    ).toEqual([]);
+  });
+  it('[PHASE-7:COLOR-TOKEN-RATCHET] Zero bypass: live TSX components in src/shr and src/mod must use semantic CSS tokens instead of raw #hex colors', () => {
+    const srcRoot = path.resolve(__dirname, '..');
+    const walkTsx = (dir: string): string[] => {
+      let out: string[] = [];
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) out = out.concat(walkTsx(full));
+        else if (e.name.endsWith('.tsx') && !e.name.endsWith('Print.tsx')) out.push(full);
+      }
+      return out;
+    };
+    const hexRe = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/;
+    const offenders: string[] = [];
+    for (const rootName of ['shr', 'mod']) {
+      for (const full of walkTsx(path.join(srcRoot, rootName))) {
+        const rel = path.relative(srcRoot, full);
+        const lines = fs.readFileSync(full, 'utf8').split('\n');
+        lines.forEach((line, idx) => {
+          const trimmed = line.trim();
+          if (trimmed.startsWith('//') || trimmed.startsWith('*')) return;
+          // Exclude standalone white-paper HTML print template in StatementModal
+          if (rel.endsWith('StatementModal.tsx') && idx + 1 >= 270 && idx + 1 <= 410) return;
+          if (hexRe.test(line)) offenders.push(`${rel}:${idx + 1}`);
+        });
+      }
+    }
+    expect(
+      offenders,
+      `Raw #hex color detected in live UI! Use semantic CSS tokens (--accent, --success, --danger, --warn, --info, --on-solid, --card-solid, --chart-1..7) in: ${offenders.join(', ')}`
+    ).toEqual([]);
+  });
+  it('[PHASE-7B:AST-PAGE-AND-HEADING-RATCHET] Every *Page.tsx in src/mod/ must use standard page shell (PageContainer/Tabs/useCarousel/Modal/InvoicePage) and zero raw <h1>/<h2> JSX tags (verified via TypeScript AST)', () => {
+    const modRoot = path.resolve(__dirname, '..', 'mod');
+    const walkTsx = (dir: string): string[] => {
+      let out: string[] = [];
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) out = out.concat(walkTsx(full));
+        else if (e.name.endsWith('.tsx') && !e.name.endsWith('Print.tsx')) out.push(full);
+      }
+      return out;
+    };
+    const missingLayoutPages: string[] = [];
+    const rawHeadingOffenders: string[] = [];
+
+    for (const full of walkTsx(modRoot)) {
+      const rel = path.relative(modRoot, full);
+      const src = fs.readFileSync(full, 'utf8');
+      const sf = ts.createSourceFile(full, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+      const jsxTags = new Set<string>();
+      const callNames = new Set<string>();
+
+      const visit = (node: ts.Node) => {
+        if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+          const tag = node.tagName.getText(sf);
+          jsxTags.add(tag);
+          if (tag === 'h1' || tag === 'h2') {
+            const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+            rawHeadingOffenders.push(`${rel}:${line + 1} (<${tag}>)`);
+          }
+        } else if (ts.isCallExpression(node)) {
+          callNames.add(node.expression.getText(sf));
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+
+      if (path.basename(full).endsWith('Page.tsx')) {
+        const hasStandardShell =
+          jsxTags.has('PageContainer') ||
+          jsxTags.has('Tabs') ||
+          jsxTags.has('Modal') ||
+          jsxTags.has('InvoicePage') ||
+          callNames.has('useCarousel');
+        if (!hasStandardShell) {
+          missingLayoutPages.push(rel);
+        }
+      }
+    }
+
+    expect(missingLayoutPages, `Pages missing standard shell: ${missingLayoutPages.join(', ')}`).toEqual([]);
+    expect(rawHeadingOffenders, `Raw <h1>/<h2> JSX tags detected! Use SectionTitle/FormSection instead: ${rawHeadingOffenders.join(', ')}`).toEqual([]);
+  });
+
+  it('[PHASE-7C:AST-ALERTBOX-RATCHET] Zero bypass: live modules in src/mod/ must use <AlertBox> instead of raw bordered danger/warn callout <div>s (verified via TypeScript AST)', () => {
+    const modRoot = path.resolve(__dirname, '..', 'mod');
+    const walkTsx = (dir: string): string[] => {
+      let out: string[] = [];
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, e.name);
+        if (e.isDirectory()) out = out.concat(walkTsx(full));
+        else if (e.name.endsWith('.tsx') && !e.name.endsWith('Print.tsx')) out.push(full);
+      }
+      return out;
+    };
+    const offenders: string[] = [];
+
+    for (const full of walkTsx(modRoot)) {
+      const rel = path.relative(modRoot, full);
+      const src = fs.readFileSync(full, 'utf8');
+      const sf = ts.createSourceFile(full, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+      const visit = (node: ts.Node) => {
+        if (ts.isJsxOpeningElement(node) && node.tagName.getText(sf) === 'div') {
+          let isInteractiveButton = false;
+          let styleExpr: ts.ObjectLiteralExpression | null = null;
+
+          for (const prop of node.attributes.properties) {
+            if (!ts.isJsxAttribute(prop)) continue;
+            const attrName = prop.name.getText(sf);
+            if (attrName === 'role' && prop.initializer && ts.isStringLiteral(prop.initializer) && prop.initializer.text === 'button') {
+              isInteractiveButton = true;
+            }
+            if (attrName === 'style' && prop.initializer && ts.isJsxExpression(prop.initializer) && prop.initializer.expression && ts.isObjectLiteralExpression(prop.initializer.expression)) {
+              styleExpr = prop.initializer.expression;
+            }
+          }
+
+          if (styleExpr && !isInteractiveButton) {
+            let hasAlertBg = false;
+            let hasBorder = false;
+            let isContainerCard = false;
+
+            for (const p of styleExpr.properties) {
+              if (!ts.isPropertyAssignment(p)) continue;
+              const k = p.name.getText(sf);
+              const v = p.initializer.getText(sf);
+              if (k === 'background' && (v === "'var(--danger-soft)'" || v === "'var(--warn-soft)'")) hasAlertBg = true;
+              if (k === 'border' && (v.includes('1px solid') || v.includes('1px dashed'))) hasBorder = true;
+              if (k === 'flexDirection' && v === "'column'") isContainerCard = true;
+              if (k === 'borderRadius' && v === "'var(--r-lg)'") isContainerCard = true;
+              if (k === 'padding' && v === "'var(--pad-comfy)'") isContainerCard = true;
+            }
+
+            if (hasAlertBg && hasBorder && !isContainerCard) {
+              const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+              offenders.push(`${rel}:${line + 1}`);
+            }
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+    }
+
+    expect(
+      offenders,
+      `Raw alert <div> detected in live UI! Use <AlertBox> from shr/components/ui/AlertBox in: ${offenders.join(', ')}`
+    ).toEqual([]);
+  });
 });

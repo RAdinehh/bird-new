@@ -287,7 +287,7 @@ export default function DatePicker({
             style={{
               flex: 1.5, height: 34,
               background: view === 'months' ? 'var(--accent)' : 'var(--input-bg)',
-              color: view === 'months' ? '#fff' : 'var(--text)',
+              color: view === 'months' ? 'var(--on-solid)' : 'var(--text)',
               border: '1px solid var(--border)', borderRadius: 'var(--r-md)',
               padding: '0 8px', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700,
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', minWidth: 0,
@@ -303,7 +303,7 @@ export default function DatePicker({
             style={{
               flex: 1, height: 34,
               background: view === 'years' ? 'var(--accent)' : 'var(--input-bg)',
-              color: view === 'years' ? '#fff' : 'var(--text)',
+              color: view === 'years' ? 'var(--on-solid)' : 'var(--text)',
               border: '1px solid var(--border)', borderRadius: 'var(--r-md)',
               padding: '0 8px', fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 700,
               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', minWidth: 0,
@@ -333,7 +333,7 @@ export default function DatePicker({
                   style={{
                     height: 38,
                     background: active ? 'var(--accent)' : 'var(--input-bg)',
-                    color: active ? '#fff' : 'var(--text)',
+                    color: active ? 'var(--on-solid)' : 'var(--text)',
                     border: active ? '1px solid var(--accent)' : '1px solid var(--border)',
                     borderRadius: 'var(--r-md)',
                     fontFamily: 'inherit',
@@ -362,7 +362,7 @@ export default function DatePicker({
                   style={{
                     height: 36,
                     background: active ? 'var(--accent)' : 'var(--input-bg)',
-                    color: active ? '#fff' : 'var(--text)',
+                    color: active ? 'var(--on-solid)' : 'var(--text)',
                     border: active ? '1px solid var(--accent)' : '1px solid var(--border)',
                     borderRadius: 'var(--r-md)',
                     fontFamily: 'inherit',
@@ -416,7 +416,7 @@ export default function DatePicker({
                       padding: 0,
                       background: isSelected ? 'var(--accent)' : 'transparent',
                       color: isSelected
-                        ? '#fff'
+                        ? 'var(--on-solid)'
                         : isDisabled
                           ? 'var(--dim)'
                           : isFriday

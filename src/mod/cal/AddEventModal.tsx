@@ -1,3 +1,4 @@
+import { ModalFooter } from '../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
@@ -6,7 +7,7 @@ import { IconCalendar, IconNote, IconSyringe, IconLeaf, IconEgg, IconDollar, Ico
 import { useState } from 'react';
 import { useManual, TYPE_OPTIONS } from './manual';
 import { todayJalali, type EventType } from './store';
-import { Btn, BtnRow, Field, Grid2, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
+import { Field, Grid2, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
 import DatePicker from '../../shr/components/DatePicker';
 import TimePicker from '../../shr/components/TimePicker';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
@@ -71,10 +72,12 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
       onClose={handleCancel}
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><IconCalendar size={16} /> افزودن رویداد</span>}
       footer={
-        <BtnRow>
-          <Btn variant="primary" onClick={handleSave}>{t('action_save')}</Btn>
-          <Btn onClick={handleCancel}>{t('action_cancel')}</Btn>
-        </BtnRow>
+        <ModalFooter
+          actions={[
+            { label: t('action_save'), role: 'primary', onClick: handleSave },
+            { label: t('action_cancel'), role: 'secondary', onClick: handleCancel },
+          ]}
+        />
       }
     >
       <FormSection icon="cal_today" title="رویداد" divided={false}>
