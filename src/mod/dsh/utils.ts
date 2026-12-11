@@ -1,3 +1,4 @@
+import { resolveMetricTone, toCssToneVars } from '../../shr/ui/uiTokens';
 // utils.ts — توابع کمکی Dashboard
 import { format as formatJ, parse as parseJ } from 'date-fns-jalali';
 
@@ -33,8 +34,6 @@ export function dateDiffDays(jalaliDate: string): number {
 
 
 export function fcrBg(diff: number): string {
-  if (diff <= 0) return 'var(--accent-soft)';
-  if (diff <= 10) return 'var(--warn-soft)';
-  return 'var(--danger-soft)';
+  return toCssToneVars(resolveMetricTone({ actual: 100 + diff, target: 100, polarity: 'lower-is-better' })).soft;
 }
 

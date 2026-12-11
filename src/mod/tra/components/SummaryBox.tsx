@@ -1,3 +1,4 @@
+import { getDomainSemantic, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { useState } from 'react';
 import { t } from '../../../shr/domain/dictionary';
 import { useFormat } from '../../../shr/units/useFormat';
@@ -17,9 +18,11 @@ export default function SummaryBox({ kind, totalInvoiced, totalOpen, settledAmou
   if (totalInvoiced <= 0) return null;
   const isSale = kind === 'sale';
   const isDeal = kind === 'deal';
-  const accent = isDeal ? 'var(--purple)' : isSale ? 'var(--accent)' : 'var(--warn)';
-  const accentSoft = isDeal ? 'var(--purple-soft, rgba(124,58,237,.12))' : isSale ? 'var(--accent-soft)' : 'var(--warn-soft)';
-  const accentBorder = isDeal ? 'var(--purple)' : isSale ? 'var(--accent-border)' : 'var(--warn)';
+  const domainTone = getDomainSemantic(isDeal ? 'tra.partnership' : isSale ? 'tra.sale' : 'tra.purchase').tone;
+  const toneVars = toCssToneVars(domainTone);
+  const accent = toneVars.fg;
+  const accentSoft = toneVars.soft;
+  const accentBorder = toneVars.border;
   const accentLabel = isDeal ? 'کل سهم شما' : 'کل فاکتور';
 
   return (

@@ -1,3 +1,4 @@
+import { resolveMetricTone, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * useDashboardData — state و محاسبات Dashboard
@@ -22,9 +23,7 @@ import { aggregateEggMetrics } from '../../../shr/calc/formulas/egg';
 import { calculateWaterMetrics } from '../../../shr/calc/formulas/water';
 
 function fcrBorder(diff: number): string {
-  if (diff <= 0) return 'var(--accent-border)';
-  if (diff <= 10) return 'var(--warn)';
-  return 'var(--danger)';
+  return toCssToneVars(resolveMetricTone({ actual: 100 + diff, target: 100, polarity: 'lower-is-better' })).border;
 }
 
 function moneyUnit(change: number): string {

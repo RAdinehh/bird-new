@@ -8,7 +8,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 import { Tag } from '../../../shr/components/ui';
 import { toFa } from '../../../shr/utils/fa';
 import { daysToHatch, isLockdown, isHatchWindow } from '../../inc/store';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, getDomainSemantic, toCssToneVars, toTagTone } from '../../../shr/ui/uiTokens';
 
 interface Props {
   activeEntries: any[];
@@ -57,7 +57,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                       >
                         <div style={{
                           width: 36, height: 36, borderRadius: 'var(--r-md)',
-                          background: window ? 'var(--purple-soft)' : locked ? 'var(--warn-soft)' : 'var(--accent-soft)',
+                          background: toCssToneVars(window ? getDomainSemantic('inc.lockdown').tone : locked ? 'warn' : getDomainSemantic('inc.fertile').tone).soft,
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontSize: 'var(--fs-md)', flexShrink: 0
                         }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.sectionHeader} moduleId="dsh" /></div>
@@ -72,7 +72,7 @@ export default function ActiveIncubations({ activeEntries, birds, nav }: Props) 
                             {window ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /> پنجره هچ</span> : locked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="dsh" /> قرنطینه هچ</span> : fmt.day(days) + ' روز مانده'}
                           </div>
                         </div>
-                        {window ? <Tag tone="purple">{t('hatch')}</Tag> : locked ? <Tag tone="amber">قفل</Tag> : <Tag tone="blue">{fmt.day(days)} {t('unit_day')}</Tag>}
+                        {window ? <Tag tone={toTagTone(getDomainSemantic('inc.lockdown').tone)}>{t('hatch')}</Tag> : locked ? <Tag tone={toTagTone('warn')}>قفل</Tag> : <Tag tone={toTagTone(getDomainSemantic('inc.near_hatch').tone)}>{fmt.day(days)} {t('unit_day')}</Tag>}
                       </div>
                     );
                   })}

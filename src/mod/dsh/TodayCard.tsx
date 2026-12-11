@@ -8,7 +8,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { KpiCard, SectionTitle, MiniEmpty } from './cards';
 import { toFa } from '../../shr/utils/fa';
 import { Select } from '../../shr/components/ui/Select';
-import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import { UI_TOKENS, resolveMetricTone, toCssToneVars } from '../../shr/ui/uiTokens';
 
 interface Props {
   benchmarkData: any;
@@ -118,7 +118,7 @@ export default function TodayCard({
                             <div style={{
                               fontSize: 'var(--fs-md)',
                               fontWeight: 700,
-                              color: benchmarkData.fcrDiff <= 0 ? 'var(--accent)' : benchmarkData.fcrDiff <= 10 ? 'var(--warn)' : 'var(--danger)',
+                              color: toCssToneVars(resolveMetricTone({ actual: 100 + benchmarkData.fcrDiff, target: 100, polarity: 'lower-is-better' })).fg,
                               fontVariantNumeric: 'tabular-nums',
                             }}>
                               {fmt.num(benchmarkData.fcrActual)}
@@ -145,12 +145,12 @@ export default function TodayCard({
 
                         <div style={{
                           padding: 'var(--pad-inner)',
-                          background: benchmarkData.fcrDiff <= 0 ? 'var(--accent-soft)' : benchmarkData.fcrDiff <= 10 ? 'var(--warn-soft)' : 'var(--danger-soft)',
-                          border: `1px solid ${benchmarkData.fcrDiff <= 0 ? 'var(--accent-border)' : benchmarkData.fcrDiff <= 10 ? 'var(--warn)' : 'var(--danger)'}`,
+                          background: toCssToneVars(resolveMetricTone({ actual: 100 + benchmarkData.fcrDiff, target: 100, polarity: 'lower-is-better' })).soft,
+                          border: `1px solid ${toCssToneVars(resolveMetricTone({ actual: 100 + benchmarkData.fcrDiff, target: 100, polarity: 'lower-is-better' })).border}`,
                           borderRadius: 'var(--r-sm)',
                           fontSize: 'var(--fs-xs)',
                           fontWeight: 700,
-                          color: benchmarkData.fcrDiff <= 0 ? 'var(--accent)' : benchmarkData.fcrDiff <= 10 ? 'var(--warn)' : 'var(--danger)',
+                          color: toCssToneVars(resolveMetricTone({ actual: 100 + benchmarkData.fcrDiff, target: 100, polarity: 'lower-is-better' })).fg,
                           textAlign: 'center',
                         }}>
                           {benchmarkData.fcrDiff <= 0
@@ -171,7 +171,7 @@ export default function TodayCard({
                             <span style={{ color: 'var(--muted)' }}>نرخ تخم‌گذاری این گله</span>
                             <span style={{
                               fontWeight: 700,
-                              color: benchmarkData.henDay >= 80 ? 'var(--accent)' : benchmarkData.henDay >= 60 ? 'var(--warn)' : 'var(--danger)',
+                              color: toCssToneVars(resolveMetricTone({ actual: benchmarkData.henDay, target: 80, polarity: 'higher-is-better', warnThresholdPct: 25 })).fg,
                             }}>
                               {fmt.num(benchmarkData.henDay)}٪
                             </span>

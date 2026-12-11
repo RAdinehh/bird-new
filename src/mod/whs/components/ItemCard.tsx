@@ -1,3 +1,4 @@
+import { getDomainSemantic, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 import { useFlk } from '../../flk/store';
 import { useHal } from '../../hal/store';
@@ -143,7 +144,7 @@ export default function ItemCard(props: ItemCardProps) {
 {it.dosePerBird ? <Row l="دوز هر پرنده" v={`${fmt.num(it.dosePerBird)} ml`}/> : null}
 {it.productionDate ? <Row l="تاریخ تولید" v={fmt.date(it.productionDate)}/> : null}
 </RowGrid>
-{days !== null ? (<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: days < 0 ? 'var(--danger-soft)' : days <= 30 ? 'var(--warn-soft)' : 'var(--input-bg)', color: days < 0 ? 'var(--danger)' : days <= 30 ? 'var(--warn)' : 'var(--muted)', borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
+{days !== null ? (<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fs-sm)', padding: 'var(--pad-normal)', background: toCssToneVars(days < 0 ? 'danger' : days <= 30 ? getDomainSemantic('whs.expiring_soon').tone : 'neutral').soft, color: toCssToneVars(days < 0 ? 'danger' : days <= 30 ? getDomainSemantic('whs.expiring_soon').tone : 'neutral').fg, borderRadius: 'var(--r-sm)', fontWeight: 700 }}>
  <span>وضعیت انقضا:</span>
  <span>{days < 0 ? `${fmt.day(Math.abs(days))} روز گذشته` : `${fmt.day(days)} روز مانده`}</span>
  </div>) : null}

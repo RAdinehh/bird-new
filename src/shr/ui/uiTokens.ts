@@ -35,3 +35,4 @@ export * from './contracts/ui-layout';
 export * from './contracts/ui-motion';
 export * from './contracts/ui-accessibility';
 export * from './contracts/ui-breed-module';
+export * from './semanticDomain';

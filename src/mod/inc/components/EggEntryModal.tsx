@@ -28,7 +28,7 @@ import { FieldHint } from '../../../shr/intelligence';
 import type { Bird } from '../../brd/store';
 import type { Flock } from '../../flk/store';
 import type { Person } from '../../ctc/store';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, getDomainSemantic, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { AppIcon } from '../../../shr/icons/AppIcons';
 
 export interface EggEntryModalProps {
@@ -115,11 +115,11 @@ export default function EggEntryModal(props: EggEntryModalProps) {
         {liveUsage && liveUsage.total > 0 && (
           <div style={{
             padding: 'var(--pad-normal)',
-            background: liveUsage.percent > 100 ? 'var(--danger-soft)' : liveUsage.percent > 90 ? 'var(--warn-soft)' : 'var(--accent-soft)',
-            border: '1px solid ' + (liveUsage.percent > 100 ? 'var(--danger)' : liveUsage.percent > 90 ? 'var(--warn)' : 'var(--accent)'),
+            background: toCssToneVars(liveUsage.percent > 100 ? getDomainSemantic('hal.over_capacity').tone : liveUsage.percent > 90 ? getDomainSemantic('hal.near_capacity').tone : getDomainSemantic('hal.healthy').tone).soft,
+            border: '1px solid ' + toCssToneVars(liveUsage.percent > 100 ? getDomainSemantic('hal.over_capacity').tone : liveUsage.percent > 90 ? getDomainSemantic('hal.near_capacity').tone : getDomainSemantic('hal.healthy').tone).border,
             borderRadius: 'var(--r-md)',
             fontSize: 'var(--fs-xs)',
-            color: liveUsage.percent > 100 ? 'var(--danger)' : liveUsage.percent > 90 ? 'var(--warn)' : 'var(--accent)',
+            color: toCssToneVars(liveUsage.percent > 100 ? getDomainSemantic('hal.over_capacity').tone : liveUsage.percent > 90 ? getDomainSemantic('hal.near_capacity').tone : getDomainSemantic('hal.healthy').tone).fg,
             fontWeight: 700,
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>

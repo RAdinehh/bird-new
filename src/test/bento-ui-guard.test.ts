@@ -481,4 +481,52 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
       `Raw alert <div> detected in live UI! Use <AlertBox> from shr/components/ui/AlertBox in: ${offenders.join(', ')}`
     ).toEqual([]);
   });
+
+  it('[PHASE-8:SEMANTIC-DOMAIN-RATCHET] Migrated modules must use semanticDomain resolvers instead of nested ternary CSS var color chains (verified via TypeScript AST)', () => {
+    const migratedFiles = [
+      'dsh/utils.ts',
+      'dsh/TodayCard.tsx',
+      'dsh/hooks/useDashboardData.ts',
+      'dsh/sections/ActiveIncubations.tsx',
+      'tra/components/SummaryBox.tsx',
+      'whs/components/ItemCard.tsx',
+      'inc/components/EggEntryModal.tsx',
+    ];
+    const modRoot = path.resolve(__dirname, '..', 'mod');
+    const missingResolver: string[] = [];
+    const ternaryRegressions: string[] = [];
+
+    for (const rel of migratedFiles) {
+      const full = path.join(modRoot, rel);
+      const src = fs.readFileSync(full, 'utf8');
+      const sf = ts.createSourceFile(full, src, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+
+      let usesSemanticHelper = false;
+      const visit = (node: ts.Node) => {
+        if (ts.isCallExpression(node)) {
+          const name = node.expression.getText(sf);
+          if (name === 'resolveMetricTone' || name === 'getDomainSemantic' || name === 'resolveCompositeTone' || name === 'toCssToneVars') {
+            usesSemanticHelper = true;
+          }
+        }
+        if (ts.isConditionalExpression(node)) {
+          const text = node.getText(sf);
+          const hasSoftChain =
+            (text.includes('var(--danger-soft)') && text.includes('var(--warn-soft)')) ||
+            (text.includes('var(--accent-soft)') && text.includes('var(--warn-soft)'));
+          if (hasSoftChain) {
+            const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+            ternaryRegressions.push(`${rel}:${line + 1}`);
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(sf);
+
+      if (!usesSemanticHelper) missingResolver.push(rel);
+    }
+
+    expect(missingResolver, `Migrated files must call semanticDomain helpers: ${missingResolver.join(', ')}`).toEqual([]);
+    expect(ternaryRegressions, `Raw nested ternary soft-color chains detected in migrated files: ${ternaryRegressions.join(', ')}`).toEqual([]);
+  });
 });
