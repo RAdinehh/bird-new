@@ -158,7 +158,7 @@ export default function AnalyticsCards({
                       label="آب/دان"
                       value={waterFeedRatio}
                       suffix=""
-                      color={waterFeedRatio === 0 ? 'info' : waterFeedRatio >= 1.6 && waterFeedRatio <= 2.2 ? 'accent' : 'warn'}
+                      color={waterFeedRatio === 0 ? 'info' : (() => { const t = toKpiTone(evaluateMetric({ value: waterFeedRatio, polarity: 'target-band', optMin: 1.6, optMax: 2.2, zeroIsNeutral: true, favorableTone: 'accent' }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                     <MiniStat
                       label="هزینه/تخم"
@@ -180,7 +180,7 @@ export default function AnalyticsCards({
                       label="آب/دان"
                       value={waterFeedRatio}
                       suffix=""
-                      color={waterFeedRatio === 0 ? 'info' : waterFeedRatio >= 1.6 && waterFeedRatio <= 2.2 ? 'accent' : 'warn'}
+                      color={waterFeedRatio === 0 ? 'info' : (() => { const t = toKpiTone(evaluateMetric({ value: waterFeedRatio, polarity: 'target-band', optMin: 1.6, optMax: 2.2, zeroIsNeutral: true, favorableTone: 'accent' }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                     <MiniStat
                       label="هزینه/تخم"
@@ -224,7 +224,7 @@ export default function AnalyticsCards({
                     value={fmt.money(salesThisMonth, { compact: true, withUnit: false })}
           fullValue={fmt.money(salesThisMonth)}
                     unit={`تومان${momComparison.salesChange !== 0 ? ` • ${momComparison.salesChange > 0 ? '+' : ''}${fmt.num(momComparison.salesChange)}٪` : ''}`}
-                    color={salesThisMonth === 0 ? 'neutral' : 'accent'}
+                    color={toKpiTone(evaluateMetric({ value: salesThisMonth, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'accent' }).tone)}
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
@@ -233,7 +233,7 @@ export default function AnalyticsCards({
                     value={fmt.money(purchasesThisMonth, { compact: true, withUnit: false })}
           fullValue={fmt.money(purchasesThisMonth)}
                     unit={`تومان${momComparison.purchaseChange !== 0 ? ` • ${momComparison.purchaseChange > 0 ? '+' : ''}${fmt.num(momComparison.purchaseChange)}٪` : ''}`}
-                    color={purchasesThisMonth === 0 ? 'neutral' : 'warn'}
+                    color={toKpiTone(evaluateMetric({ value: purchasesThisMonth, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'warn' }).tone)}
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
@@ -251,7 +251,7 @@ export default function AnalyticsCards({
                     value={fmt.money(inventoryValue, { compact: true, withUnit: false })}
           fullValue={fmt.money(inventoryValue)}
                     unit={t('unit_toman')}
-                    color={inventoryValue === 0 ? 'neutral' : 'info'}
+                    color={toKpiTone(evaluateMetric({ value: inventoryValue, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'info' }).tone)}
                     onClick={() => nav('/whs')}
                   />
                 </div>

@@ -1,3 +1,4 @@
+import { toTagTone } from '../../../shr/ui/uiTokens';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveAlertIcon } from '../../alt/resolveAlertIcon';
 /**
@@ -65,7 +66,7 @@ export default function AlertList({ active, counts, nav }: Props) {
                           {a.message}
                         </div>
                       </div>
-                      <Tag tone={a.level === 'critical' ? 'red' : a.level === 'important' ? 'amber' : 'blue'}>
+                      <Tag tone={toTagTone(a.level === 'critical' ? 'danger' : a.level === 'important' ? 'warn' : 'info')}>
                         {LEVEL_LABEL[a.level]}
                       </Tag>
                     </div>

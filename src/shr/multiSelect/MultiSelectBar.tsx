@@ -223,7 +223,7 @@ export default function MultiSelectBar<T>({
  onClick={ms.doDelete}
  style={{
  ...btnBase,
- background: 'rgba(220,38,38,0.1)',
+ background: 'var(--danger-soft)',
  border: '1px solid var(--danger)',
  color: 'var(--danger)',
  fontWeight: 700,

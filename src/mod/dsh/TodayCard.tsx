@@ -1,3 +1,4 @@
+import { evaluateMetric, toKpiTone } from '../../shr/ui/uiTokens';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -44,7 +45,7 @@ export default function TodayCard({
   humidToday,
 }: Props) {
   const fmt = useFormat();
-  const deathTone: 'accent' | 'warn' | 'danger' = deathsToday === 0 ? 'accent' : deathsToday <= 3 ? 'warn' : 'danger';
+  const deathTone = toKpiTone(evaluateMetric({ value: deathsToday, polarity: 'lower-is-better', optMax: 0, warnHigh: 3, critHigh: 4, zeroIsNeutral: true }).tone);
   if (activeFlocks.length === 0) {
     return (
       <>
@@ -203,7 +204,7 @@ export default function TodayCard({
                     label="تخم امروز"
                     value={eggsToday}
                     unit={t('unit_pcs')}
-                    color={eggsToday === 0 ? 'neutral' : 'accent'}
+                    color={toKpiTone(evaluateMetric({ value: eggsToday, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'accent' }).tone)}
                     onClick={() => nav('/egg')}
                   />
                   <KpiCard
@@ -219,15 +220,15 @@ export default function TodayCard({
                     label="دان امروز"
                     value={feedToday}
                     unit="kg"
-                    color={feedToday === 0 ? 'neutral' : 'warn'}
+                    color={toKpiTone(evaluateMetric({ value: feedToday, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'warn' }).tone)}
                     onClick={() => nav('/dlg')}
                   />
                   <KpiCard
                     icon="climate"
                     label="دمای سالن"
-                    value={tempToday}
+                    value={tempToday > 0 ? tempToday : '—'}
                     unit={tempToday > 0 ? '°C' : t('not_recorded')}
-                    color={tempToday === 0 ? 'neutral' : (tempToday > 26 || tempToday < 18) ? 'warn' : 'info'}
+                    color={tempToday === 0 ? 'neutral' : toKpiTone(evaluateMetric({ value: tempToday, polarity: 'target-band', optMin: 18, optMax: 26, favorableTone: 'info' }).tone)}
                     noFormat
                     onClick={() => nav('/dlg')}
                   />
@@ -253,7 +254,7 @@ export default function TodayCard({
               icon="broken_egg" label={t('broken_egg')}
               value={brokenToday}
               unit={t('unit_pcs')}
-              color={brokenToday > 0 ? 'warn' : 'info'}
+              color={brokenToday > 0 ? 'warn' : 'neutral'}
               onClick={() => nav('/egg')}
             />
             <KpiCard
@@ -261,14 +262,14 @@ export default function TodayCard({
               label="آب مصرفی"
               value={waterToday}
               unit={t('unit_liter')}
-              color={waterToday === 0 ? 'neutral' : 'info'}
+              color={toKpiTone(evaluateMetric({ value: waterToday, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'info' }).tone)}
               onClick={() => nav('/dlg')}
             />
             <KpiCard
               icon="humidity" label="رطوبت سالن"
-              value={humidToday}
+              value={humidToday > 0 ? humidToday : '—'}
               unit={humidToday > 0 ? '٪' : t('not_recorded')}
-              color={humidToday === 0 ? 'neutral' : humidToday > 70 ? 'warn' : 'info'}
+              color={humidToday === 0 ? 'neutral' : toKpiTone(evaluateMetric({ value: humidToday, polarity: 'lower-is-better', optMax: 70, warnHigh: 70, favorableTone: 'info' }).tone)}
               noFormat
               onClick={() => nav('/dlg')}
             />

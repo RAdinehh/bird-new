@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';import { isValidIconKey } from '../../shr
 import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
 import { UI_TOKENS, type SemanticTone } from '../../shr/ui/uiTokens';
 
-export function SectionTitle({ children, icon, tone = 'accent' }: { children: ReactNode; icon?: string; tone?: SemanticTone }) {
+export function SectionTitle({ children, icon }: { children: ReactNode; icon?: string }) {
   return (
     <div style={{
       paddingTop: 12, marginTop: 4,

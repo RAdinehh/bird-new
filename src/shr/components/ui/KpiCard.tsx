@@ -47,14 +47,17 @@ export interface KpiCardProps {
   progress?: number;
   /** برجسته‌سازی کارت شاخص در چیدمان Bento+ */
   featured?: boolean;
+  allowZeroColor?: boolean;
 }
 
 export function KpiCard({
   icon, label, value, unit, sub, color, tone, onClick, noFormat,
-  size = 'md', fullValue, moduleId, prefer, progress, featured = false,
+  size = 'md', fullValue, moduleId, prefer, progress, featured = false, allowZeroColor = false,
 }: KpiCardProps) {
   const [showExact, setShowExact] = useState(false);
-  const finalColor: KpiTone = color || tone || 'accent';
+  const rawTone: KpiTone = color || tone || 'accent';
+  const isZeroNeutral = typeof value === 'number' && value === 0 && !allowZeroColor;
+  const finalColor: KpiTone = isZeroNeutral ? 'neutral' : rawTone;
   const tv = toCssToneVars(finalColor);
   const c = { bg: tv.soft, fg: tv.fg, border: tv.border };
   const displayValue = typeof value === 'number'
@@ -248,16 +251,16 @@ export function KpiCard({
         style={{
           position: 'relative',
           overflow: 'visible',
-          padding: '16px 10px', background: c.bg,
-          border: `1px solid ${c.border}`, borderRadius: 'var(--r-md)',
+          padding: '14px 10px', background: 'var(--card)',
+        border: '1px solid var(--border)', borderRadius: 'var(--r-md)',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
           gap: 4, textAlign: 'center', minHeight: 118,
         }}
       >
         <OptionIcon icon={icon} prefer={prefer} size={UI_TOKENS.icon.kpiCard} moduleId={moduleId} style={{ marginBottom: 2 }} />
-        <div className="pm-ui-kpi-label" style={{ fontSize: 'var(--fs-xs)', color: c.fg, fontWeight: 700 }}>{label}</div>
-        <div className="pm-ui-kpi-value" style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>
+        <div className="pm-ui-kpi-label" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600 }}>{label}</div>
+        <div className="pm-ui-kpi-value" style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, color: c.fg, fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>
           <span className="pm-ui-kpi-num">{displayValue}</span>
           {unit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 4 }}>{unit}</span> : null}
         </div>
@@ -293,8 +296,7 @@ export function KpiCard({
         overflow: 'visible',
         zIndex: showExact ? 20 : undefined,
         background: 'var(--card)',
-        border: `1px solid ${finalColor === 'danger' || finalColor === 'warn' ? `color-mix(in srgb, ${c.border} 35%, var(--border))` : 'var(--border)'}`,
-        borderTop: finalColor === 'neutral' ? '2px solid var(--border)' : `3px solid ${c.fg}`,
+        border: '1px solid var(--border)',
         borderRadius: 'var(--r-md)', padding: '10px 8px 11px',
         cursor: isInteractive ? 'pointer' : 'default', minHeight: 92,
         display: 'flex', flexDirection: 'column',

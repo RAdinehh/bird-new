@@ -1,4 +1,4 @@
-import { resolveMetricTone, toCssToneVars } from '../../../shr/ui/uiTokens';
+import { resolveMetricTone, toCssToneVars, evaluateMetric, toKpiTone } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * useDashboardData — state و محاسبات Dashboard
@@ -461,7 +461,7 @@ const [, _setTick] = useState(0);
       }
     }
     if (stopped > 0) {
-      list.push({ icon: 'egg', label: 'تخم‌گذاری متوقف', count: stopped, tone: 'muted', route: '/flk' });
+      list.push({ icon: 'egg', label: 'تخم‌گذاری متوقف', count: stopped, tone: 'neutral', route: '/flk' });
     }
     if (endingSoon > 0) {
       list.push({ icon: 'alert_important', label: 'پایان چرخه نزدیک', count: endingSoon, tone: 'danger', route: '/flk' });
@@ -494,9 +494,9 @@ const [, _setTick] = useState(0);
   const hasData = aliveCount > 0 || invoices.length > 0 || productions.length > 0;
 
   // رنگ تلفات
-  const survivalTone: 'accent' | 'warn' | 'danger' = survivalRate >= 95 ? 'accent' : survivalRate >= 90 ? 'warn' : 'danger';
-  const henDayTone: 'accent' | 'warn' | 'danger' = henDay7 >= 80 ? 'accent' : henDay7 >= 60 ? 'warn' : 'danger';
-  const brokenTone: 'accent' | 'warn' | 'danger' = brokenRate7 <= 3 ? 'accent' : brokenRate7 <= 6 ? 'warn' : 'danger';
+  const survivalTone: 'accent' | 'warn' | 'danger' = (() => { const t = toKpiTone(evaluateMetric({ value: survivalRate, polarity: 'higher-is-better', optMin: 95, warnLow: 95, critLow: 90 }).tone); return t === 'warn' || t === 'danger' ? t : 'accent'; })();
+  const henDayTone: 'accent' | 'warn' | 'danger' = (() => { const t = toKpiTone(evaluateMetric({ value: henDay7, polarity: 'higher-is-better', optMin: 80, warnLow: 80, critLow: 60 }).tone); return t === 'warn' || t === 'danger' ? t : 'accent'; })();
+  const brokenTone: 'accent' | 'warn' | 'danger' = (() => { const t = toKpiTone(evaluateMetric({ value: brokenRate7, polarity: 'lower-is-better', optMax: 3, warnHigh: 3, critHigh: 6 }).tone); return t === 'warn' || t === 'danger' ? t : 'accent'; })();
 
   return {
     nav,

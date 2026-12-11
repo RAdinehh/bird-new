@@ -87,7 +87,7 @@ export default function TopAlerts({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {upcomingDues.map(({ inv, days }) => {
                     const party = contacts.find((c) => c.id === inv.partyId);
-                    const tone = (days ?? 0) < 0 ? 'danger' : (days ?? 0) <= 2 ? 'warn' : 'amber';
+                    const tone = (days ?? 0) < 0 ? 'danger' : (days ?? 0) <= 2 ? 'warn' : 'info';
                     return (
                       <div
                         key={inv.id}
