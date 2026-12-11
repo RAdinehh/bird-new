@@ -192,3 +192,44 @@ describe("Enterprise Metric Engine (Phase 1.5.C Edge Cases)", () => {
     expect(toKpiTone("success")).toBe("accent");
   });
 });
+
+describe("Domain Semantics vs Metric Threshold Guard (Phase 5 Lock)", () => {
+  it("preserves categorical/flow domain tones independently from numeric threshold evaluation", () => {
+    expect(DOMAIN_STATE_SEMANTICS["tra.sale"].tone).toBe("accent");
+    expect(DOMAIN_STATE_SEMANTICS["tra.purchase"].tone).toBe("warn");
+    expect(DOMAIN_STATE_SEMANTICS["tra.overdue"].tone).toBe("danger");
+
+    const zeroFlow = evaluateMetric({
+      value: 0,
+      polarity: "categorical-presence",
+      zeroIsNeutral: true,
+      favorableTone: "accent",
+    });
+    expect(zeroFlow.tone).toBe("neutral");
+    expect(zeroFlow.status).toBe("no_data");
+  });
+
+  it("keeps threshold polarity consistent for min/max and band metrics", () => {
+    const maxBreach = evaluateMetric({
+      value: 15,
+      polarity: "lower-is-better",
+      optMax: 2,
+      warnHigh: 5,
+      critHigh: 10,
+    });
+    expect(maxBreach.status).toBe("critical");
+    expect(maxBreach.tone).toBe("danger");
+    expect(maxBreach.direction).toBe("above");
+
+    const minBreach = evaluateMetric({
+      value: 50,
+      polarity: "higher-is-better",
+      optMin: 85,
+      warnLow: 75,
+      critLow: 60,
+    });
+    expect(minBreach.status).toBe("critical");
+    expect(minBreach.tone).toBe("danger");
+    expect(minBreach.direction).toBe("below");
+  });
+});

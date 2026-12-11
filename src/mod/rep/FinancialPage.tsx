@@ -1,3 +1,4 @@
+import { evaluateMetric, toKpiTone } from '../../shr/ui/uiTokens';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -132,7 +133,7 @@ export default function FinancialPage() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
         <StatCard label="فروش کل" value={totalSales} color="accent" />
         <StatCard label="خرید کل" value={totalPurchases} color="warn" />
-        <StatCard label={profit >= 0 ? 'سود' : 'زیان'} value={Math.abs(profit)} color={profit >= 0 ? 'accent' : 'danger'} />
+        <StatCard label={profit >= 0 ? 'سود' : 'زیان'} value={Math.abs(profit)} color={(() => { const t = toKpiTone(evaluateMetric({ value: profit, polarity: 'higher-is-better', optMin: 0, zeroIsNeutral: true }).tone); return t === 'accent' || t === 'warn' || t === 'danger' || t === 'info' ? t : 'info'; })()} />
       </div>
 
       {/* طلب و بدهی */}

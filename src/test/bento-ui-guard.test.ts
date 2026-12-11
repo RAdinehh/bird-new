@@ -534,4 +534,28 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
     expect(missingResolver, `Migrated files must call semanticDomain helpers: ${missingResolver.join(', ')}`).toEqual([]);
     expect(ternaryRegressions, `Raw nested ternary soft-color chains detected in migrated files: ${ternaryRegressions.join(', ')}`).toEqual([]);
   });
+
+  it("[PHASE-9:BENTO-10-30-60-TOKEN-LOCK] locks TONE_CSS_TOKENS to CSS custom properties and verifies expanded migrated modules", () => {
+    const semPath = path.resolve(__dirname, "..", "shr", "ui", "semanticDomain.ts");
+    const semSrc = fs.readFileSync(semPath, "utf8");
+    expect(semSrc).toContain("TONE_CSS_TOKENS");
+    expect(semSrc).toContain("var(--accent)");
+    expect(semSrc).toContain("var(--warn)");
+    expect(semSrc).toContain("var(--danger)");
+
+    const expandedFiles = [
+      "dsh/AnalyticsCards.tsx",
+      "dsh/BenchmarkCard.tsx",
+      "flk/components/FlockCard.tsx",
+      "tra/DealsPage.tsx",
+      "dlg/components/HealthSection.tsx",
+      "rep/FinancialPage.tsx",
+      "alt/rules.ts",
+    ];
+    const modRoot = path.resolve(__dirname, "..", "mod");
+    for (const rel of expandedFiles) {
+      const content = fs.readFileSync(path.join(modRoot, rel), "utf8");
+      expect(content.includes("evaluateMetric") || content.includes("toCssToneVars") || content.includes("toKpiTone")).toBe(true);
+    }
+  });
 });
