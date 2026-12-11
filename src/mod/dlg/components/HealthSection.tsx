@@ -1,3 +1,4 @@
+import { evaluateMetric, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * HealthSection — تلفات + واکسن + دارو
@@ -285,7 +286,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  </Field>
  );
  const vCalcMsg = vCalc ? (
- <div style={{ fontSize: 'var(--fs-xs)', color: vCalc.hasData ? 'var(--accent)': 'var(--muted)', fontWeight: 600, marginTop: 8, textAlign: 'center'}}>
+ <div style={{ fontSize: 'var(--fs-xs)', color: toCssToneVars(evaluateMetric({ value: vCalc.hasData ? 1 : 0, polarity: 'categorical-presence', zeroIsNeutral: true }).tone).fg, fontWeight: 600, marginTop: 8, textAlign: 'center'}}>
  {vCalc.hasData ? `نیاز محاسبه‌شده: ${fmt.num(vCalc.requiredMl ?? 0)} میلی‌لیتر (${vCalc.reason})`: !v.method ? 'لطفاً برای محاسبه خودکار، روش مصرف را انتخاب کنید.': `${vCalc.reason}`}
  </div>
  ) : null;
@@ -426,7 +427,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
  </Field>
  ) : null;
  const mCalcMsg = mCalc ? (
- <div style={{ fontSize: 'var(--fs-xs)', color: mCalc.hasData ? 'var(--accent)': 'var(--muted)', fontWeight: 600, marginTop: 8, textAlign: 'center'}}>
+ <div style={{ fontSize: 'var(--fs-xs)', color: toCssToneVars(evaluateMetric({ value: mCalc.hasData ? 1 : 0, polarity: 'categorical-presence', zeroIsNeutral: true }).tone).fg, fontWeight: 600, marginTop: 8, textAlign: 'center'}}>
  {mCalc.hasData ? `نیاز محاسبه‌شده: ${fmt.num(mCalc.requiredMl ?? 0)} میلی‌لیتر (${mCalc.reason})`: !m.method ? 'لطفاً برای محاسبه خودکار، روش مصرف را انتخاب کنید.': `${mCalc.reason}`}
  </div>
  ) : null;
@@ -464,7 +465,7 @@ export default function HealthSection({ form, setForm, vErrors, flockAliveCount,
               title="تلفات:"
               meta={
                 <>
-                  <span style={{ color: exceeds ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
+                  <span style={{ color: toCssToneVars(evaluateMetric({ value: exceeds ? 10 : 5, polarity: 'lower-is-better', optMax: 2, warnHigh: 5, critHigh: 9 }).tone).fg, fontWeight: 700 }}>
                     {fmt.count(totalDeaths)} {t('bird')}
                   </span>
                   {flockAliveCount ? ` از ${fmt.count(flockAliveCount)}` : ''} {exceeds && <AppIcon name="alert_important" size={UI_TOKENS.icon.inlineHint} />}

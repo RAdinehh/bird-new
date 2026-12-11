@@ -31,7 +31,7 @@ import { aggregateConsumptionEvents } from '../consumptionEventsCalc';
 import { useBrd } from '../../brd/store';
 import { getAgeDays } from '../helpers-store';
 import { getStandardFor } from '../../set/standards/resolve';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, toCssToneVars, evaluateMetric } from '../../../shr/ui/uiTokens';
 import { calculateEPEF } from '../../../shr/calc/formulas/epef';
 import { calculateMortality } from '../../../shr/calc/formulas/mortality';
 import { calculateStockingDensity } from '../../../shr/calc/formulas/stocking';
@@ -423,7 +423,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <span style={{ color: 'var(--muted)' }}>اولیه {getGlobalFormat().count(initial)}</span>
           </span>
           {losses > 0 && (
-            <span style={{ color: lossesPct > 5 ? 'var(--danger)' : 'var(--warn)', fontWeight: 700 }}>
+            <span style={{ color: toCssToneVars(evaluateMetric({ value: lossesPct, polarity: 'lower-is-better', optMax: 2, warnHigh: 5, critHigh: 10 }).tone).fg, fontWeight: 700 }}>
               {fmt.count(losses)} کاهش ({fmt.num(lossesPct)}٪)
             </span>
           )}
@@ -597,12 +597,12 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           {fcrResult.fcr !== null && (
             <div>
               <SectionHeader icon="profit_trend" title="FCR" />
-              <div style={{ padding: '8px 10px', background: fcrResult.confidence === 'exact' ? 'var(--accent-soft)' : 'var(--warn-soft)', border: `1px solid ${fcrResult.confidence === 'exact' ? 'var(--accent-border)' : 'var(--warn)'}`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
+              <div style={{ padding: '8px 10px', background: toCssToneVars(fcrResult.confidence === 'exact' ? 'accent' : 'warn').soft, border: `1px solid ${toCssToneVars(fcrResult.confidence === 'exact' ? 'accent' : 'warn').border}`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: fcrResult.confidence === 'exact' ? 'var(--accent)' : 'var(--warn)' }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: toCssToneVars(fcrResult.confidence === 'exact' ? 'accent' : 'warn').fg }}>
                     {fmt.num(fcrResult.fcr)}
                   </span>
-                  <span style={{ fontSize: 9, padding: '1px 5px', borderRadius: 3, background: fcrResult.confidence === 'exact' ? 'var(--accent)' : 'var(--warn)', color: 'white', fontWeight: 700 }}>
+                  <span style={{ fontSize: 9, padding: '1px 5px', borderRadius: 3, background: toCssToneVars(fcrResult.confidence === 'exact' ? 'accent' : 'warn').fg, color: 'white', fontWeight: 700 }}>
                     {fcrResult.confidence === 'exact' ? 'دقیق' : fcrResult.confidence === 'standard' ? 'استاندارد' : 'ناقص'}
                   </span>
                 </div>
@@ -616,10 +616,10 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           {epefResult.epef > 0 && (
         <div>
           <SectionHeader icon="trophy" title="EPEF" />
-          <div style={{ padding: '8px 10px', background: `var(--${epefResult.tone === 'accent' ? 'accent-soft' : epefResult.tone === 'warn' ? 'warn-soft' : 'danger-soft'})`, border: `1px solid var(--${epefResult.tone === 'accent' ? 'accent-border' : epefResult.tone === 'warn' ? 'warn' : 'danger'})`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
+          <div style={{ padding: '8px 10px', background: toCssToneVars(epefResult.tone).soft, border: `1px solid ${toCssToneVars(epefResult.tone).border}`, borderRadius: 'var(--r-md)', fontSize: 11 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
               <span style={{ fontSize: 14, fontWeight: 700 }}>{fmt.num(epefResult.epef)}</span>
-              <span style={{ fontSize: 9, padding: '1px 5px', borderRadius: 3, background: `var(--${epefResult.tone === 'accent' ? 'accent' : epefResult.tone === 'warn' ? 'warn' : 'danger'})`, color: 'white', fontWeight: 700 }}>
+              <span style={{ fontSize: 9, padding: '1px 5px', borderRadius: 3, background: toCssToneVars(epefResult.tone).fg, color: 'white', fontWeight: 700 }}>
                 {epefResult.tone === 'accent' ? 'خوب' : epefResult.tone === 'warn' ? 'متوسط' : 'ضعیف'}
               </span>
             </div>

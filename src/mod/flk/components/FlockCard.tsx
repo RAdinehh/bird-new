@@ -1,3 +1,4 @@
+import { evaluateMetric, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -303,7 +304,7 @@ export default function FlockCard(props: FlockCardProps) {
                 </span>
               )}
               {deaths > 0 && (
-                <span style={{ color: danger ? 'var(--danger)' : 'var(--warn)', fontWeight: danger ? 700 : 500 }} title={t('mortality')}>
+                <span style={{ color: toCssToneVars(evaluateMetric({ value: danger ? 12 : 4, polarity: 'lower-is-better', optMax: 2, warnHigh: 5, critHigh: 10 }).tone).fg, fontWeight: danger ? 700 : 500 }} title={t('mortality')}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="mortality" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <b>{fmt.int(deaths)}</b></span>{deathsPct > 0 ? ` (${fmt.num(deathsPct)}٪)` : ''}
                 </span>
               )}
@@ -460,7 +461,7 @@ export default function FlockCard(props: FlockCardProps) {
  const profit = revenue - totalCost;
  const roi = totalCost >0 ? (profit / totalCost) * 100 : 0;
  const isProfit = profit >= 0;
- const color = isProfit ? 'var(--accent)': 'var(--danger)';
+ const color = toCssToneVars(evaluateMetric({ value: profit, polarity: 'higher-is-better', optMin: 0, zeroIsNeutral: true }).tone).fg;
  return (
  <>
  <div className="pm-ui-section-label" style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>درآمد و سود</div>

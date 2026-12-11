@@ -1,3 +1,4 @@
+import { evaluateMetric, toCssToneVars } from '../../shr/ui/uiTokens';
 import { AlertBox } from '../../shr/components/ui/AlertBox';
 import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
@@ -495,8 +496,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </div>
       </div>
       {stats.totalBalance !== 0 && (
-        <div style={{ padding: 'var(--pad-normal)', background: stats.totalBalance > 0 ? 'var(--warn-soft)' : 'var(--accent-soft)', borderRadius: 'var(--r-md)', textAlign: 'center', marginBottom: 8, fontSize: 'var(--fs-sm)' }}>
-          مجموع مانده‌های فعال: <b style={{ color: stats.totalBalance > 0 ? 'var(--warn)' : 'var(--accent)' }}>{fmt.money(Math.abs(stats.totalBalance))}</b>
+        <div style={{ padding: 'var(--pad-normal)', background: toCssToneVars(evaluateMetric({ value: stats.totalBalance, polarity: 'lower-is-better', optMax: 0, zeroIsNeutral: true, favorableTone: 'accent' }).tone).soft, borderRadius: 'var(--r-md)', textAlign: 'center', marginBottom: 8, fontSize: 'var(--fs-sm)' }}>
+          مجموع مانده‌های فعال: <b style={{ color: toCssToneVars(evaluateMetric({ value: stats.totalBalance, polarity: 'lower-is-better', optMax: 0, zeroIsNeutral: true, favorableTone: 'accent' }).tone).fg }}>{fmt.money(Math.abs(stats.totalBalance))}</b>
         </div>
       )}
 

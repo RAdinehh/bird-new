@@ -1,3 +1,4 @@
+import { evaluateMetric, toKpiTone } from '../../shr/ui/uiTokens';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -225,7 +226,7 @@ export default function AnalyticsCards({
                     value={fmt.money(salesThisMonth, { compact: true, withUnit: false })}
           fullValue={fmt.money(salesThisMonth)}
                     unit={`تومان${momComparison.salesChange !== 0 ? ` • ${momComparison.salesChange > 0 ? '+' : ''}${fmt.num(momComparison.salesChange)}٪` : ''}`}
-                    color="accent"
+                    color={salesThisMonth === 0 ? 'neutral' : 'accent'}
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
@@ -234,7 +235,7 @@ export default function AnalyticsCards({
                     value={fmt.money(purchasesThisMonth, { compact: true, withUnit: false })}
           fullValue={fmt.money(purchasesThisMonth)}
                     unit={`تومان${momComparison.purchaseChange !== 0 ? ` • ${momComparison.purchaseChange > 0 ? '+' : ''}${fmt.num(momComparison.purchaseChange)}٪` : ''}`}
-                    color="warn"
+                    color={purchasesThisMonth === 0 ? 'neutral' : 'warn'}
                     onClick={() => nav('/tra')}
                   />
                   <KpiCard
@@ -243,7 +244,7 @@ export default function AnalyticsCards({
                     value={fmt.money(Math.abs(profit), { compact: true, withUnit: false })}
           fullValue={fmt.money(Math.abs(profit))}
                     unit={t('unit_toman')}
-                    color={profit >= 0 ? 'accent' : 'danger'}
+                    color={profit === 0 ? 'neutral' : profit > 0 ? 'accent' : 'danger'}
                     onClick={() => nav('/rep')}
                   />
                   <KpiCard
@@ -252,7 +253,7 @@ export default function AnalyticsCards({
                     value={fmt.money(inventoryValue, { compact: true, withUnit: false })}
           fullValue={fmt.money(inventoryValue)}
                     unit={t('unit_toman')}
-                    color="info"
+                    color={inventoryValue === 0 ? 'neutral' : 'info'}
                     onClick={() => nav('/whs')}
                   />
                 </div>
