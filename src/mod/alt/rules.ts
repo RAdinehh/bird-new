@@ -1,3 +1,4 @@
+import { evaluateMetric } from '../../shr/ui/metricEngine';
 import { t } from '../../shr/domain/dictionary';
 import { getGlobalFormat } from '../../shr/units/useFormat';
 import { useAlt, type AlertLevel, type AlertCategory } from './store';
@@ -33,8 +34,10 @@ export function detectAllAlerts(): RuleAlert[] {
   const whsItems = useWhs.getState().items;
   whsItems.forEach(item => {
     const sw = stockWarning(item);
-
-    if (sw === 'critical') {
+    const stockEval = typeof item.minStock === "number" && item.minStock > 0
+      ? evaluateMetric({ value: Number(item.currentStock ?? 0), polarity: "higher-is-better", optMin: item.minStock, warnLow: item.minStock * 0.5, critLow: 0 })
+      : null;
+    if (sw === 'critical' || stockEval?.status === 'critical') {
       alerts.push({
         level: 'critical',
         category: 'stock',
@@ -44,7 +47,7 @@ export function detectAllAlerts(): RuleAlert[] {
         sourceId: item.id + ':stock-critical',
         date: today(), notes: ''
       });
-    } else if (sw === 'low') {
+    } else if (sw === 'low' || stockEval?.status === 'warn') {
       alerts.push({
         level: 'important',
         category: 'stock',
@@ -65,8 +68,11 @@ export function detectAllAlerts(): RuleAlert[] {
 
     const ew = expiryWarning(item);
     const days = daysToExpiry(item.expireDate);
+    const expiryEval = days !== null
+      ? evaluateMetric({ value: days, polarity: "higher-is-better", optMin: 30, warnLow: 1, critLow: 0 })
+      : null;
     const alertCat: AlertCategory = isVaccine ? 'vaccine' : isMedicine ? 'other' : 'stock';
-    if (ew === 'expired') {
+    if (ew === 'expired' || expiryEval?.status === 'critical') {
       alerts.push({
         level: 'critical',
         category: alertCat,
@@ -76,7 +82,7 @@ export function detectAllAlerts(): RuleAlert[] {
         sourceId: item.id + ':expired',
         date: today(), notes: ''
       });
-    } else if (ew === 'soon' && days !== null) {
+    } else if ((ew === 'soon' || expiryEval?.status === 'warn') && days !== null) {
       alerts.push({
         level: 'important',
         category: alertCat,
