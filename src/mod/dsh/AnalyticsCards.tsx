@@ -7,9 +7,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 
 import { SectionTitle, KpiCard, MiniStat, MiniEmpty } from './cards';
-import { LineChart } from '../../shr/components/Charts';
-import { toFa } from '../../shr/utils/fa';
-import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import { LineChart } from '../../shr/components/Charts';import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
   survivalRate: number;
@@ -148,13 +146,13 @@ export default function AnalyticsCards({
                       label="FCR گوشتی"
                       value={fcrBroiler}
                       suffix=""
-                      color={fcrBroiler <= 1.9 ? 'accent' : fcrBroiler <= 2.3 ? 'warn' : 'danger'}
+                      color={(() => { const t = toKpiTone(evaluateMetric({ value: fcrBroiler, polarity: 'lower-is-better', optMax: 1.9, warnHigh: 1.9, critHigh: 2.3 }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                     <MiniStat
                       label="FCR تخم"
                       value={fcrLayer}
                       suffix=""
-                      color={fcrLayer <= 1.9 ? 'accent' : fcrLayer <= 2.3 ? 'warn' : 'danger'}
+                      color={(() => { const t = toKpiTone(evaluateMetric({ value: fcrLayer, polarity: 'lower-is-better', optMax: 1.9, warnHigh: 1.9, critHigh: 2.3 }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                     <MiniStat
                       label="آب/دان"
@@ -176,7 +174,7 @@ export default function AnalyticsCards({
                       label={fcrBroiler > 0 ? 'FCR گوشتی' : fcrLayer > 0 ? 'FCR تخم' : 'FCR ماه'}
                       value={fcr}
                       suffix=""
-                      color={fcr === 0 ? 'info' : fcr <= 1.9 ? 'accent' : fcr <= 2.3 ? 'warn' : 'danger'}
+                      color={fcr === 0 ? 'info' : (() => { const t = toKpiTone(evaluateMetric({ value: fcr, polarity: 'lower-is-better', optMax: 1.9, warnHigh: 1.9, critHigh: 2.3 }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                     <MiniStat
                       label="آب/دان"
@@ -212,7 +210,7 @@ export default function AnalyticsCards({
                       label="CV"
                       value={weightMetrics.cv}
                       suffix="٪"
-                      color={weightMetrics.cv <= 10 ? 'accent' : weightMetrics.cv <= 15 ? 'warn' : 'danger'}
+                      color={(() => { const t = toKpiTone(evaluateMetric({ value: weightMetrics.cv, polarity: 'lower-is-better', optMax: 10, warnHigh: 10, critHigh: 15 }).tone); return t === 'warn' || t === 'danger' || t === 'info' ? t : 'accent'; })()}
                     />
                   </div>
                 )}
@@ -244,7 +242,7 @@ export default function AnalyticsCards({
                     value={fmt.money(Math.abs(profit), { compact: true, withUnit: false })}
           fullValue={fmt.money(Math.abs(profit))}
                     unit={t('unit_toman')}
-                    color={profit === 0 ? 'neutral' : profit > 0 ? 'accent' : 'danger'}
+                    color={toKpiTone(evaluateMetric({ value: profit, polarity: 'higher-is-better', optMin: 0, zeroIsNeutral: true }).tone)}
                     onClick={() => nav('/rep')}
                   />
                   <KpiCard

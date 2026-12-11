@@ -1,5 +1,5 @@
 import { evaluateMetric } from '../../../shr/ui/uiTokens';
-import { getDomainSemantic, toCssToneVars } from '../../../shr/ui/uiTokens';
+import { toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 import { useFlk } from '../../flk/store';
 import { useHal } from '../../hal/store';
@@ -9,10 +9,8 @@ import { formatInvoiceNumber } from '../../tra/calc';
 /**
  * ItemCard — کارت نمایش قلم انبار
  */
-import { useFormat } from '../../../shr/units/useFormat';
-import { toFa } from '../../../shr/utils/fa';
-import { VET_METHOD_LABEL } from '../../../shr/constants/vetMethods';
-import { Btn, Tag } from '../../../shr/components/ui';
+import { useFormat } from '../../../shr/units/useFormat';import { VET_METHOD_LABEL } from '../../../shr/constants/vetMethods';
+import { Tag } from '../../../shr/components/ui';
 import { BadgeOverflow, type BadgeItem } from '../../../shr/components/ui/BadgeOverflow';
 import { RowGrid } from '../../../shr/components/ui/Row';
 import ExpandableCard from '../../../shr/components/ExpandableCard';

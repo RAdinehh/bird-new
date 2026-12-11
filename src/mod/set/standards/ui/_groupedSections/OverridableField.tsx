@@ -210,7 +210,7 @@ export default function OverridableField({
             boxSizing: 'border-box',
             direction: 'rtl',
             transition: 'background .15s ease, border-color .15s ease, box-shadow .15s ease',
-            boxShadow: focused && !error ? '0 0 0 3px var(--accent-soft)' : error ? '0 0 0 3px rgba(220,38,38,.15)' : 'none',
+            boxShadow: focused && !error ? '0 0 0 3px var(--accent-soft)' : error ? '0 0 0 3px var(--danger-soft)' : 'none',
           }}
         />
         {unit && (

@@ -7,7 +7,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import type { HallCapacityResult, ZoneBreakdown } from '../api/hallCapacity';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, getDomainSemantic, toCssToneVars } from '../../../shr/ui/uiTokens';
 
 interface Props {
   hallCapacity: HallCapacityResult | null | undefined;
@@ -20,11 +20,11 @@ export default function FlockCapacityCard({ hallCapacity }: Props) {
   return (
     <div className="pm-ui-callout" data-tone={hallCapacity.ok ? 'ok' : 'warn'} style={{
       padding: 'var(--pad-normal)',
-      background: hallCapacity.ok ? 'var(--accent-soft)' : 'var(--warn-soft)',
-      border: '1px solid ' + (hallCapacity.ok ? 'var(--accent-border)' : 'var(--warn)'),
+      background: toCssToneVars(hallCapacity.ok ? getDomainSemantic('hal.healthy').tone : getDomainSemantic('hal.near_capacity').tone).soft,
+      border: '1px solid ' + toCssToneVars(hallCapacity.ok ? getDomainSemantic('hal.healthy').tone : getDomainSemantic('hal.near_capacity').tone).border,
       borderRadius: 'var(--r-md)',
       fontSize: 'var(--fs-xs)',
-      color: hallCapacity.ok ? 'var(--accent)' : 'var(--warn)',
+      color: toCssToneVars(hallCapacity.ok ? getDomainSemantic('hal.healthy').tone : getDomainSemantic('hal.near_capacity').tone).fg,
       fontWeight: 600,
       lineHeight: 1.7,
       direction: 'rtl',

@@ -2,13 +2,11 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * cards.tsx — helperهای مشترک: SectionTitle، KpiCard، MiniStat، MiniEmpty
  */
-import type { ReactNode } from 'react';
-import { toFa } from '../../shr/utils/fa';
-import { isValidIconKey } from '../../shr/icons/AppIcons';
+import type { ReactNode } from 'react';import { isValidIconKey } from '../../shr/icons/AppIcons';
 import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
-import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import { UI_TOKENS, type SemanticTone } from '../../shr/ui/uiTokens';
 
-export function SectionTitle({ children, icon }: { children: ReactNode; icon?: string }) {
+export function SectionTitle({ children, icon, tone = 'accent' }: { children: ReactNode; icon?: string; tone?: SemanticTone }) {
   return (
     <div style={{
       paddingTop: 12, marginTop: 4,

@@ -517,7 +517,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
               cursor: buckets.length === 0 ? 'not-allowed' : 'pointer',
               background:
                 activePickedCount > 0 || periodPickerOpen
-                  ? 'var(--accent-soft, rgba(22, 163, 74, 0.10))'
+                  ? 'var(--accent-soft)'
                   : 'var(--card)',
               color:
                 activePickedCount > 0 || periodPickerOpen
@@ -543,7 +543,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
               flexShrink: 0,
               padding: '0 11px',
               background: showAllCols
-                ? 'var(--accent-soft, rgba(22, 163, 74, 0.10))'
+                ? 'var(--accent-soft)'
                 : 'var(--card)',
               color: showAllCols ? 'var(--accent)' : 'var(--text)',
               border: showAllCols
@@ -637,7 +637,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                     fontFamily: 'inherit',
                     borderRadius: 'var(--r-md)',
                     border: '1px solid var(--accent)',
-                    background: 'var(--accent-soft, rgba(22, 163, 74, 0.10))',
+                    background: 'var(--accent-soft)',
                     color: 'var(--accent)',
                     cursor: 'pointer',
                   }}
@@ -692,7 +692,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                       fontFamily: 'inherit',
                       borderRadius: 'var(--r-md)',
                       border: pickerYearFilter === "" ? '1px solid var(--accent)' : '1px solid var(--border)',
-                      background: pickerYearFilter === "" ? 'var(--accent-soft, rgba(22, 163, 74, 0.10))' : 'var(--card)',
+                      background: pickerYearFilter === "" ? 'var(--accent-soft)' : 'var(--card)',
                       color: pickerYearFilter === "" ? 'var(--accent)' : 'var(--text)',
                       cursor: 'pointer',
                     }}
@@ -713,7 +713,7 @@ export default function AggregateTabPanel({ active, logs, flocks }: Props) {
                           fontFamily: 'inherit',
                           borderRadius: 'var(--r-md)',
                           border: activeYr ? '1px solid var(--accent)' : '1px solid var(--border)',
-                          background: activeYr ? 'var(--accent-soft, rgba(22, 163, 74, 0.10))' : 'var(--card)',
+                          background: activeYr ? 'var(--accent-soft)' : 'var(--card)',
                           color: activeYr ? 'var(--accent)' : 'var(--text)',
                           cursor: 'pointer',
                         }}

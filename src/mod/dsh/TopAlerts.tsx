@@ -149,7 +149,7 @@ export default function TopAlerts({
                         <span style={{ color: 'var(--muted)', fontSize: 'var(--fs-xs)' }}>
                           {t('pay_check')} {pay.checkNo || '—'} • {pay.bank || '—'}
                         </span>
-                        <span style={{ fontWeight: 700, color: 'var(--amber)' }}>
+                        <span style={{ fontWeight: 700, color: 'var(--warn)' }}>
                           {fmt.money(pay.amount)}
                         </span>
                       </div>

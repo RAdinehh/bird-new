@@ -9,10 +9,10 @@ import { UI_TOKENS } from '../../../shr/ui/uiTokens';
 
 function CalloutBox({ tone, text }: { tone: string; text: string }) {
   const colors: Record<string, { bg: string; color: string; icon: string }> = {
-    info:    { bg: 'rgba(2,132,199,.08)',   color: 'var(--info)',   icon: 'alert_info' },
-    warn:    { bg: 'rgba(217,119,6,.08)',   color: 'var(--warn)',   icon: 'alert_important' },
+    info:    { bg: 'var(--info-soft)',   color: 'var(--info)',   icon: 'alert_info' },
+    warn:    { bg: 'var(--warn-soft)',   color: 'var(--warn)',   icon: 'alert_important' },
     accent:  { bg: 'var(--accent-soft)',    color: 'var(--accent)', icon: 'alert_info' },
-    danger:  { bg: 'rgba(220,38,38,.08)',   color: 'var(--danger)', icon: 'alert_critical' },
+    danger:  { bg: 'var(--danger-soft)',   color: 'var(--danger)', icon: 'alert_critical' },
   };
   const c = colors[tone] || colors.info;
   return (

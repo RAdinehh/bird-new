@@ -1,3 +1,4 @@
+import { toCssToneVars } from '../../shr/ui/uiTokens';
 /**
  * helpers.tsx — helperهای مشترک ماژول flk
  */
@@ -7,9 +8,10 @@ export { Row, RowGrid } from '../../shr/components/ui';
 
 
 export function DepBox({ title, children, tone = 'accent' }: { title: string; children: ReactNode; tone?: 'accent' | 'purple' }) {
-  const c = tone === 'purple' ? 'var(--purple)' : 'var(--accent)';
-  const s = tone === 'purple' ? 'var(--purple-soft)' : 'var(--accent-soft)';
-  const b = tone === 'purple' ? 'var(--purple)' : 'var(--accent-border)';
+  const tv = toCssToneVars(tone);
+  const c = tv.fg;
+  const s = tv.soft;
+  const b = tv.border;
   return (
     <div className="pm-ui-sub-box" style={{ background: s, border: `1px dashed ${b}`, borderRadius: 'var(--r-md)', padding: 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)', marginTop: 4 }}>
       <div style={{ fontSize: 'var(--fs-xs)', color: c, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 'var(--sp-2)', paddingBottom: 'var(--sp-2)', borderBottom: '1px solid var(--border)' }}>

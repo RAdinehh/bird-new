@@ -15,16 +15,16 @@ import SmartSelect from '../../../shr/components/SmartSelect';
 
 
 import { useEffect, useState, useMemo, type ReactNode } from 'react';
-import { Btn, Select } from '../../../shr/components/ui';
+import { Btn } from '../../../shr/components/ui';
 import { HistoryModalShell } from '../../../shr/components/history/HistoryModalShell';
 import type { Flock, FlockEvent, FlockEventType, FlockEventReasonCode, FlockSexBalanceEvent } from '../store';
-import { SEX_AUDIT_META, formatSexDelta, aggregateDeathsBySex, toneFromRate, eventsToCSV, auditToCSV, calculateFCR, weightBySexFromLogs, consumptionToCSV } from '../helpers-audit';
+import { SEX_AUDIT_META, aggregateDeathsBySex, eventsToCSV, auditToCSV, calculateFCR, weightBySexFromLogs, consumptionToCSV } from '../helpers-audit';
 import { useFlk } from '../store';
 import { todayJ } from '../api/flocksCalc';
 import { showConfirmAsync } from '../../../cor/store/dialog';
 import { toastMsg } from '../../../cor/store/toast';
 import { downloadCSV } from '../../../shr/utils/export';
-import { toFa, toEn } from '../../../shr/utils/fa';
+import { toEn } from '../../../shr/utils/fa';
 import type { DailyLog as DlgLog } from '../../dlg/store';
 import { applyCorrections } from '../../dlg/api/applyCorrections';
 import { aggregateConsumptionEvents } from '../consumptionEventsCalc';
@@ -37,7 +37,7 @@ import { calculateMortality } from '../../../shr/calc/formulas/mortality';
 import { calculateStockingDensity } from '../../../shr/calc/formulas/stocking';
 import { useHal } from '../../hal/store';
 import { AppIcon } from '../../../shr/icons/AppIcons';
-import { BentoGrid, BentoStatTile, formatEventReasonFa, formatEventTypeFa } from '../../../shr/components/bento/BentoPrimitives';
+import { formatEventReasonFa, formatEventTypeFa } from '../../../shr/components/bento/BentoPrimitives';
 
 const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string }[] = [
   { value: 'data_entry_error', label: 'خطای ثبت', icon: 'invoice' },

@@ -203,7 +203,7 @@ export default function TodayCard({
                     label="تخم امروز"
                     value={eggsToday}
                     unit={t('unit_pcs')}
-                    color="accent"
+                    color={eggsToday === 0 ? 'neutral' : 'accent'}
                     onClick={() => nav('/egg')}
                   />
                   <KpiCard
@@ -219,7 +219,7 @@ export default function TodayCard({
                     label="دان امروز"
                     value={feedToday}
                     unit="kg"
-                    color="warn"
+                    color={feedToday === 0 ? 'neutral' : 'warn'}
                     onClick={() => nav('/dlg')}
                   />
                   <KpiCard
@@ -227,7 +227,7 @@ export default function TodayCard({
                     label="دمای سالن"
                     value={tempToday}
                     unit={tempToday > 0 ? '°C' : t('not_recorded')}
-                    color={tempToday > 26 || (tempToday > 0 && tempToday < 18) ? 'warn' : 'info'}
+                    color={tempToday === 0 ? 'neutral' : (tempToday > 26 || tempToday < 18) ? 'warn' : 'info'}
                     noFormat
                     onClick={() => nav('/dlg')}
                   />
@@ -236,7 +236,7 @@ export default function TodayCard({
                     label="دان/پرنده"
                     value={feedPerBirdGrams}
                     unit="گرم در روز"
-                    color={feedPerBirdGrams > 0 && feedPerBirdGrams <= 150 ? 'accent' : 'warn'}
+                    color={feedPerBirdGrams === 0 ? 'neutral' : feedPerBirdGrams <= 150 ? 'accent' : 'warn'}
                     noFormat
                     onClick={() => nav('/dlg')}
                   />
@@ -245,7 +245,7 @@ export default function TodayCard({
                     label="آب/پرنده"
                     value={waterPerBirdMl}
                     unit="میلی‌لیتر در روز"
-                    color={waterPerBirdMl > 0 && waterPerBirdMl <= 300 ? 'info' : 'warn'}
+                    color={waterPerBirdMl === 0 ? 'neutral' : waterPerBirdMl <= 300 ? 'info' : 'warn'}
                     noFormat
                     onClick={() => nav('/dlg')}
                   />
@@ -261,14 +261,14 @@ export default function TodayCard({
               label="آب مصرفی"
               value={waterToday}
               unit={t('unit_liter')}
-              color="info"
+              color={waterToday === 0 ? 'neutral' : 'info'}
               onClick={() => nav('/dlg')}
             />
             <KpiCard
               icon="humidity" label="رطوبت سالن"
               value={humidToday}
               unit={humidToday > 0 ? '٪' : t('not_recorded')}
-              color={humidToday > 70 ? 'warn' : 'info'}
+              color={humidToday === 0 ? 'neutral' : humidToday > 70 ? 'warn' : 'info'}
               noFormat
               onClick={() => nav('/dlg')}
             />

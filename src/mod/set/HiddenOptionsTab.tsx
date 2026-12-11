@@ -99,7 +99,7 @@ export default function HiddenOptionsTab() {
                   <span style={{
                     fontSize: 10, fontWeight: 700,
                     padding: '3px 8px', borderRadius: 6,
-                    background: 'rgba(217,119,6,.12)', color: 'var(--warn)',
+                    background: 'var(--warn-soft)', color: 'var(--warn)',
                     flexShrink: 0,
                   }}>{fmt.count(usageCheck(o.name))} {t('label_item_count')}</span>
                 )}

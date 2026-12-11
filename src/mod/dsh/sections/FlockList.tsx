@@ -1,3 +1,4 @@
+import { evaluateMetric, toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -107,7 +108,7 @@ export default function FlockList({ activeFlocks, birds, productions, nav }: Pro
                           if (!cycleDays) return null;
                           
                           const stageMilestones = (CYCLE_MILESTONES[f.type] || []).filter(m => m.day > 0 && m.day < cycleDays);
-                          const progressColor = lc.progress >= 95 ? 'var(--danger)' : lc.progress >= 80 ? 'var(--warn)' : 'var(--accent)';
+                          const progressColor = toCssToneVars(evaluateMetric({ value: lc.progress, polarity: 'lower-is-better', optMax: 80, warnHigh: 80, critHigh: 95 }).tone).fg;
                           const markerPct = Math.min(100, Math.max(0, lc.progress));
                           const visibleMilestones: Array<{ mk: typeof stageMilestones[0]; pct: number }> = [];
                           { let ld = -1;

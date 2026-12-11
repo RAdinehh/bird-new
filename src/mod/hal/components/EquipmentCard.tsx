@@ -1,3 +1,4 @@
+import { toCssToneVars } from '../../../shr/ui/uiTokens';
 import { t } from '../../../shr/domain/dictionary';
 import { findEquipmentPurchaseInvoice } from '../../tra/invoiceLinks';
 import { useTra } from '../../tra/store';
@@ -109,7 +110,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  {/* طبقه‌بندی */}
  <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px'}}>طبقه‌بندی</div>
  <RowGrid>
- <Row l={t('label_type')}v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{meta.name}{_isDeleted && (<span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, padding: 'var(--pad-chip-xs)', borderRadius: 'var(--r-sm)', background: 'rgba(217,119,6,.14)', color: 'var(--warn)', letterSpacing: '.3px'}}>حذف‌شده</span>)}</span>} />
+ <Row l={t('label_type')}v={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{meta.name}{_isDeleted && (<span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, padding: 'var(--pad-chip-xs)', borderRadius: 'var(--r-sm)', background: 'var(--warn-soft)', color: 'var(--warn)', letterSpacing: '.3px'}}>حذف‌شده</span>)}</span>} />
  <Row l={t('label_category')}v={`${getCategoryLabel(e.category)?.icon || ''} ${getCategoryLabel(e.category)?.name || ''}`} />
  <Row l="نوع دارایی"v={`${getKindLabel(kindForType(e.type))?.icon || ''} ${getKindLabel(kindForType(e.type))?.name || ''}`} />
  </RowGrid>
@@ -181,8 +182,8 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  </div>
  <div style={{
  padding: '10px 12px',
- background: e.saleInfo.profit >= 0 ? 'var(--accent-soft)': 'var(--danger-soft)',
- border: '1px solid '+ (e.saleInfo.profit >= 0 ? 'var(--accent-border)': 'var(--danger-border)'),
+ background: toCssToneVars(e.saleInfo.profit >= 0 ? 'accent' : 'danger').soft,
+ border: '1px solid ' + toCssToneVars(e.saleInfo.profit >= 0 ? 'accent' : 'danger').border,
  borderRadius: 'var(--r-md)',
  display: 'flex',
  flexDirection: 'column',
@@ -211,7 +212,7 @@ export default function EquipmentCard(props: EquipmentCardProps) {
  borderTop: '1px solid var(--border)',
  paddingTop: 6,
  marginTop: 2,
- color: e.saleInfo.profit >= 0 ? 'var(--accent)': 'var(--danger)',
+ color: toCssToneVars(e.saleInfo.profit >= 0 ? 'accent' : 'danger').fg,
  }}>
  <span>{e.saleInfo.profit >= 0 ? 'سود:': 'ضرر:'}</span>
  <b>{fmt.money(Math.abs(e.saleInfo.profit))}</b>

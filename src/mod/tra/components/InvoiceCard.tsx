@@ -1,3 +1,4 @@
+import { getDomainSemantic, toTagTone } from '../../../shr/ui/uiTokens';
 import { AlertBox } from '../../../shr/components/ui/AlertBox';
 import { t } from '../../../shr/domain/dictionary';
 import { useInc } from '../../inc/store';
@@ -175,7 +176,7 @@ export default function InvoiceCard({ inv, partyName, isOpen, ms, onToggle, onTr
               <Tag tone="amber">در اختلاف</Tag>
             )}
             {inv.writtenOff && (inv.writtenOffAmount || 0) > 0 && (
-              <Tag tone={inv.type === 'purchase' ? 'amber' : 'red'}>
+              <Tag tone={toTagTone(getDomainSemantic(inv.type === 'purchase' ? 'tra.purchase' : 'tra.sale').tone)}>
                 {inv.type === 'purchase' ? 'بخشش مانده' : 'حذف بدحساب'}
               </Tag>
             )}

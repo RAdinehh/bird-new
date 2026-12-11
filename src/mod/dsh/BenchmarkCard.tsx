@@ -1,4 +1,3 @@
-import { evaluateMetric } from '../../shr/ui/uiTokens';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -6,9 +5,7 @@ import { useFormat, getGlobalFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
 import { useFlk, getAgeDays } from '../flk/store';
 import { useDlg } from '../dlg/store';
-import { applyCorrections } from '../dlg/api/applyCorrections';
-import { toFa } from '../../shr/utils/fa';
-import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
+import { applyCorrections } from '../dlg/api/applyCorrections';import { resolveSemanticIconKey } from '../../shr/icons/semanticConcepts';
 import { UI_TOKENS, toCssToneVars } from '../../shr/ui/uiTokens';
 
 export default function BenchmarkCard() {

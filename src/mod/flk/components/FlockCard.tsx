@@ -10,19 +10,12 @@ import { useInc } from '../../inc/store';
  * FlockCard.tsx — کارت نمایش یک گله
  * طراحی: Grid2 برای فیلدهای کوتاه + EntityLink بین‌ماژولی
  */
-import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';
-
-
-
-import { showConfirmAsync } from '../../../cor/store/dialog';
-import {
+import { useFormat, getGlobalFormat } from '../../../shr/units/useFormat';import {
   type Flock, SOURCE_LABEL, getAgeDays, getLifecycle,
   sexRatio, daysUntilLaying, isLayingReady, calcCosts,
   DEFAULT_LAYING_START,
 } from '../store';
-import { getSchedule } from '../../cal/vaccineSchedules';
-import { toFa } from '../../../shr/utils/fa';
-import { Btn, Tag } from '../../../shr/components/ui';
+import { getSchedule } from '../../cal/vaccineSchedules';import { Tag } from '../../../shr/components/ui';
 import ExpandableCard from '../../../shr/components/ExpandableCard';
 import EntityLink from '../../../shr/components/EntityLink';
 import { Row, RowGrid, computeFlockConsumption } from '../helpers';

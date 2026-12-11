@@ -114,7 +114,7 @@ export default function FlockGroupsModal({ open, onClose, flock }: Props) {
                     {isSmart && (
                       <span style={{
                         marginRight: 6, fontSize: 9, fontWeight: 700,
-                        color: 'var(--purple)', background: 'rgba(168,85,247,.15)',
+                        color: 'var(--purple)', background: 'var(--purple-soft)',
                         padding: '1px 6px', borderRadius: 4,
                       }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> خودکار</span></span>
                     )}

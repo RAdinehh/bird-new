@@ -314,7 +314,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
                 style={{
                   fontSize: 'var(--fs-2xs, 10px)',
                   color: 'var(--accent)',
-                  background: 'var(--accent-soft, rgba(59,130,246,0.15))',
+                  background: 'var(--accent-soft)',
                   padding: '1px 6px',
                   borderRadius: '999px',
                   fontWeight: 700,
@@ -481,7 +481,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
                       background: isCh
                         ? 'var(--accent)'
                         : isSel
-                          ? 'var(--accent-soft, rgba(59,130,246,0.12))'
+                          ? 'var(--accent-soft)'
                           : 'var(--card)',
                       color: isCh ? 'white' : isSel ? 'var(--accent)' : 'var(--muted)',
                       border: `1px solid ${isSel ? 'var(--accent)' : 'var(--border)'}`,
@@ -536,7 +536,7 @@ export default function CorrectionModal({ open, onClose, log, onSave }: Props) {
                 <span style={{
                   fontSize: 'var(--fs-2xs, 11px)',
                   color: 'var(--accent)',
-                  background: 'var(--accent-soft, rgba(59,130,246,0.12))',
+                  background: 'var(--accent-soft)',
                   padding: '2px 8px',
                   borderRadius: '999px',
                   fontWeight: 700,

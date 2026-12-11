@@ -7,7 +7,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 import { toFa } from '../../../shr/utils/fa';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, toCssToneVars } from '../../../shr/ui/uiTokens';
 
 interface Props {
   total: number;
@@ -25,7 +25,7 @@ interface KpiCardProps {
 
 function KpiCard({ icon, label, value, tone }: KpiCardProps) {
   const color = `var(--${tone})`;
-  const soft = tone === 'accent' ? 'var(--accent-soft)' : tone === 'warn' ? 'var(--warn-soft)' : 'var(--danger-soft)';
+  const soft = toCssToneVars(tone).soft;
   return (
     <div className="pm-ui-kpi-card" data-tone={tone} style={{
       padding: 'var(--pad-tight)',
