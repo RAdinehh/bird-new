@@ -90,3 +90,105 @@ describe('Semantic Domain Color & State Governance (Phase 1)', () => {
     }
   });
 });
+
+import {
+  evaluateMetric,
+  evaluateWithBand,
+  combineEvaluations,
+  toKpiTone,
+} from "../shr/ui/metricEngine";
+
+describe("Enterprise Metric Engine (Phase 1.5.C Edge Cases)", () => {
+  it("handles null/undefined and zeroIsNeutral cleanly", () => {
+    expect(evaluateMetric({ value: null, optMin: 10 }).status).toBe("no_data");
+    expect(evaluateMetric({ value: undefined, optMin: 10 }).tone).toBe("neutral");
+
+    const zeroInactive = evaluateMetric({
+      value: 0,
+      polarity: "categorical-presence",
+      zeroIsNeutral: true,
+      favorableTone: "accent",
+    });
+    expect(zeroInactive.status).toBe("no_data");
+    expect(zeroInactive.tone).toBe("neutral");
+    expect(zeroInactive.reasonCode).toBe("ZERO_INACTIVE");
+  });
+
+  it("detects NaN/Infinity and physical sanity outliers without false alerts", () => {
+    const invalid = evaluateMetric({ value: Number.NaN, optMax: 5 });
+    expect(invalid.status).toBe("invalid");
+    expect(invalid.isAnomaly).toBe(true);
+    expect(invalid.tone).toBe("neutral");
+
+    const outlier = evaluateMetric({
+      value: 500,
+      polarity: "target-band",
+      optMin: 18,
+      optMax: 26,
+      sanityBounds: { min: -20, max: 60 },
+    });
+    expect(outlier.status).toBe("data_anomaly");
+    expect(outlier.tone).toBe("warn");
+    expect(outlier.isAnomaly).toBe(true);
+    expect(outlier.reasonCode).toBe("SANITY_OUTLIER");
+  });
+
+  it("marks expired telemetry as stale neutral", () => {
+    const stale = evaluateMetric({
+      value: 22,
+      polarity: "target-band",
+      optMin: 18,
+      optMax: 26,
+      ageHours: 72,
+      maxAgeHours: 24,
+    });
+    expect(stale.status).toBe("stale");
+    expect(stale.tone).toBe("neutral");
+    expect(stale.reasonCode).toBe("STALE_DATA");
+  });
+
+  it("evaluates lower-is-better, higher-is-better, and target-band thresholds", () => {
+    // Mortality (lower-is-better)
+    expect(evaluateMetric({ value: 1.5, polarity: "lower-is-better", optMax: 2, warnHigh: 5, critHigh: 10 }).tone).toBe("accent");
+    expect(evaluateMetric({ value: 6, polarity: "lower-is-better", optMax: 2, warnHigh: 5, critHigh: 10 }).tone).toBe("warn");
+    expect(evaluateMetric({ value: 12, polarity: "lower-is-better", optMax: 2, warnHigh: 5, critHigh: 10 }).tone).toBe("danger");
+
+    // Production (higher-is-better)
+    expect(evaluateMetric({ value: 92, polarity: "higher-is-better", optMin: 85, warnLow: 75, critLow: 60 }).tone).toBe("accent");
+    expect(evaluateMetric({ value: 50, polarity: "higher-is-better", optMin: 85, warnLow: 75, critLow: 60 }).tone).toBe("danger");
+
+    // Band adapter
+    const bandRes = evaluateWithBand(22, { min: 18, max: 26, target: 22 }, { favorableTone: "info" });
+    expect(bandRes.status).toBe("optimal");
+    expect(bandRes.tone).toBe("info");
+  });
+
+  it("applies hysteresis deadband, trend detection, and composite severity", () => {
+    const held = evaluateMetric({
+      value: 25.5,
+      polarity: "target-band",
+      optMin: 18,
+      optMax: 26,
+      previousStatus: "warn",
+      hysteresis: 1,
+    });
+    expect(held.reasonCode).toBe("HYSTERESIS_HOLD");
+    expect(held.tone).toBe("warn");
+
+    const trendingUpMortality = evaluateMetric({
+      value: 4,
+      polarity: "lower-is-better",
+      optMax: 5,
+      previousValue: 1,
+    });
+    expect(trendingUpMortality.trend).toBe("worsening");
+
+    const combined = combineEvaluations([
+      evaluateMetric({ value: 22, polarity: "target-band", optMin: 18, optMax: 26 }),
+      evaluateMetric({ value: 12, polarity: "lower-is-better", optMax: 2, critHigh: 10 }),
+    ]);
+    expect(combined.tone).toBe("danger");
+    expect(combined.breachCount).toBe(1);
+    expect(toKpiTone("success")).toBe("accent");
+  });
+});

@@ -6,16 +6,13 @@
  * - پشتیبانی از وارونگی قطبیت شاخص‌ها (FCR، تلفات، هزینه در برابر تولید و سود)
  */
 
-export type SemanticTone =
-  | 'accent'
-  | 'success'
-  | 'warn'
-  | 'danger'
-  | 'info'
-  | 'purple'
-  | 'neutral';
+import {
+  TONE_SEVERITY_RANK,
+  type SemanticTone,
+  type MetricPolarity,
+} from "./metricEngine";
+export { TONE_SEVERITY_RANK, type SemanticTone, type MetricPolarity };
 
-export type MetricPolarity = 'higher-is-better' | 'lower-is-better' | 'target-band';
 
 export type AlertBoxTone = 'warn' | 'danger' | 'info' | 'success' | 'accent';
 export type TagTone =
@@ -46,17 +43,6 @@ export const TONE_CSS_TOKENS: Record<SemanticTone, ToneCssVars> = {
   info:    { fg: 'var(--info)',    soft: 'var(--info-soft)',    border: 'var(--info)' },
   purple:  { fg: 'var(--purple)',  soft: 'var(--purple-soft)',  border: 'var(--purple)' },
   neutral: { fg: 'var(--muted)',   soft: 'var(--input-bg)',     border: 'var(--border)' },
-};
-
-/** رتبه قطعی برای حل تعارض زمانی که چند وضعیت هم‌زمان روی یک کارت وجود دارند */
-export const TONE_SEVERITY_RANK: Record<SemanticTone, number> = {
-  danger: 6,
-  warn: 5,
-  purple: 4,
-  info: 3,
-  success: 2,
-  accent: 2,
-  neutral: 1,
 };
 
 /** کاهش چند وضعیت هم‌زمان به بالاترین سطح ریسک/اولویت بدون از دست دادن قطعیت */
@@ -212,3 +198,19 @@ export function toTagTone(tone: SemanticTone): TagTone {
 export function toCssToneVars(tone: SemanticTone): ToneCssVars {
   return TONE_CSS_TOKENS[tone];
 }
+
+export {
+  evaluateMetric,
+  evaluateWithBand,
+  combineEvaluations,
+  toKpiTone,
+  type EnginePolarity,
+  type MetricStatus,
+  type MetricDirection,
+  type MetricTrend,
+  type MetricConfidence,
+  type MetricReasonCode,
+  type MetricEvaluation,
+  type CompositeEvaluation,
+  type EvaluateMetricParams,
+} from './metricEngine';

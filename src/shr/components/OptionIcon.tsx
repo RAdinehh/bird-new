@@ -4,6 +4,7 @@ import { CONCEPT_REGISTRY, type ConceptId } from '../icons/concepts';
 import { detectConcept } from '../icons/detect';
 import { EXTRA_ICON_MAP, resolveTermIcon, SEMANTIC_CONCEPTS } from '../icons/semanticConcepts';
 import { resolveIconHierarchy } from '../icons/iconHierarchy';
+import { toCssToneVars, type SemanticTone } from '../ui/uiTokens';
 
 interface OptionIconProps {
   icon?: string | React.ReactNode;
@@ -23,6 +24,8 @@ interface OptionIconProps {
   isDark?: boolean;
   inline?: boolean;
   rtlFlip?: boolean;
+  /** پس‌زمینه کپسول معنایی یکدست برای آیکون یا ایموجی */
+  capsuleTone?: SemanticTone;
 }
 
 const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
@@ -59,6 +62,7 @@ export function OptionIcon({
   strict = false,
   subgroup,
   moduleId,
+  capsuleTone,
 }: OptionIconProps) {
   const explicitConceptDef = concept ? CONCEPT_REGISTRY[concept] : undefined;
 
@@ -75,7 +79,21 @@ export function OptionIcon({
     return null;
   }
 
+  const capsuleStyle: React.CSSProperties | undefined = capsuleTone ? (() => {
+    const tv = toCssToneVars(capsuleTone);
+    const pad = Math.max(4, Math.round(size * 0.22));
+    return {
+      padding: pad,
+      borderRadius: frameShape === 'circle' ? '50%' : 'var(--r-sm)',
+      background: tv.soft,
+      border: `1px solid color-mix(in srgb, ${tv.border} 35%, transparent)`,
+      color: tv.fg,
+      boxSizing: 'content-box',
+    };
+  })() : undefined;
+
   const baseSpanStyle: React.CSSProperties = {
+    ...capsuleStyle,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',

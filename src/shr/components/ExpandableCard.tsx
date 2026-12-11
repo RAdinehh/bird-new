@@ -1,3 +1,4 @@
+import { toCssToneVars } from '../ui/uiTokens';
 import { t } from '../domain/dictionary';
 import { renderMaybeIcon } from './OptionIcon';
 import { OptionIcon } from './OptionIcon';
@@ -357,15 +358,7 @@ export default function ExpandableCard({
 
 /** آیتم کوچیک برای ردیف summary — بدون ارتفاع اضافی */
 export function InfoItem({ icon, value, tone = 'default' }: { icon?: string; value: string; tone?: 'default' | 'accent' | 'warn' | 'danger' | 'info' | 'purple' }) {
-  const colorMap: Record<string, string> = {
-    default: 'var(--muted)',
-    accent: 'var(--accent)',
-    warn: 'var(--warn)',
-    danger: 'var(--danger)',
-    info: 'var(--info)',
-    purple: 'var(--purple)',
-  };
-  const fg = colorMap[tone] || colorMap.default;
+  const fg = tone === 'default' ? 'var(--muted)' : toCssToneVars(tone).fg;
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, whiteSpace: 'nowrap', maxWidth: '35%', overflow: 'hidden' }}>
       {icon && <span style={{ flexShrink: 0 }}>{renderMaybeIcon(icon, 18)}</span>}

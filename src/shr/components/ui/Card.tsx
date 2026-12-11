@@ -1,12 +1,14 @@
 /** components/ui/Card.tsx */
 import React from 'react';
+import { toCssToneVars, type SemanticTone } from '../../ui/uiTokens';
 
 interface CardProps {
   accent?: 'accent' | 'warn' | 'dim' | 'purple';
   onClick?: () => void; children: React.ReactNode; style?: React.CSSProperties;
 }
 export function Card({ accent = 'accent', onClick, children, style }: CardProps) {
-  const colors = { accent: 'var(--accent)', warn: 'var(--warn)', dim: 'var(--dim)', purple: 'var(--purple)' };
+  const accentTone: SemanticTone = accent === 'dim' ? 'neutral' : accent;
+  const accentColor = accent === 'dim' ? 'var(--dim)' : toCssToneVars(accentTone).fg;
   return (
     <div className="pm-ui-card" data-accent={accent} onClick={onClick} style={{
       position: 'relative', background: 'var(--card)',
@@ -14,7 +16,7 @@ export function Card({ accent = 'accent', onClick, children, style }: CardProps)
       padding: 'var(--sp-3) var(--sp-4)', overflow: 'hidden',
       cursor: onClick ? 'pointer' : 'default', minWidth: 0, ...style
     }}>
-      <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 4, background: colors[accent] }} />
+      <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 4, background: accentColor }} />
       {children}
     </div>
   );
@@ -36,20 +38,14 @@ export function Tag({
   style?: React.CSSProperties;
   children: React.ReactNode;
 }) {
-  const tones: Record<string, { bg: string; color: string; border: string }> = {
-    green: { bg: 'var(--success-soft)', color: 'var(--success)', border: 'var(--success-border, var(--success))' },
-    accent: { bg: 'var(--accent-soft)', color: 'var(--accent)', border: 'var(--accent-border, var(--accent))' },
-    amber: { bg: 'var(--warn-soft)', color: 'var(--warn)', border: 'var(--warn-border, var(--warn))' },
-    warn: { bg: 'var(--warn-soft)', color: 'var(--warn)', border: 'var(--warn-border, var(--warn))' },
-    red: { bg: 'var(--danger-soft)', color: 'var(--danger)', border: 'var(--danger-border, var(--danger))' },
-    danger: { bg: 'var(--danger-soft)', color: 'var(--danger)', border: 'var(--danger-border, var(--danger))' },
-    blue: { bg: 'var(--info-soft)', color: 'var(--info)', border: 'var(--info-border, var(--info))' },
-    info: { bg: 'var(--info-soft)', color: 'var(--info)', border: 'var(--info-border, var(--info))' },
-    gray: { bg: 'var(--input-bg)', color: 'var(--muted)', border: 'var(--border)' },
-    dim: { bg: 'var(--input-bg)', color: 'var(--dim)', border: 'var(--border)' },
-    purple: { bg: 'var(--purple-soft)', color: 'var(--purple)', border: 'var(--purple-border, var(--purple))' },
-  };
-  const t = tones[tone] || tones.gray;
+  const normTone: SemanticTone =
+    tone === 'green' || tone === 'accent' ? 'accent' :
+    tone === 'amber' || tone === 'warn' ? 'warn' :
+    tone === 'red' || tone === 'danger' ? 'danger' :
+    tone === 'blue' || tone === 'info' ? 'info' :
+    tone === 'purple' ? 'purple' : 'neutral';
+  const tv = toCssToneVars(normTone);
+  const t = { bg: tv.soft, color: tone === 'dim' ? 'var(--dim)' : tv.fg, border: tv.border };
   const sharedStyle: React.CSSProperties = {
     display: 'inline-flex',
     alignItems: 'center',

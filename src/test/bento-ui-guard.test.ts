@@ -491,6 +491,11 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
       'tra/components/SummaryBox.tsx',
       'whs/components/ItemCard.tsx',
       'inc/components/EggEntryModal.tsx',
+      'flk/helpers.tsx',
+      'flk/components/FlockCapacityCard.tsx',
+      'flk/components/FlockHistoryModal.tsx',
+      'hal/components/EquipmentKpiCards.tsx',
+      'hal/components/EquipmentCard.tsx',
     ];
     const modRoot = path.resolve(__dirname, '..', 'mod');
     const missingResolver: string[] = [];

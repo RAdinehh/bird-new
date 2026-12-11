@@ -1,9 +1,9 @@
 import { getGlobalFormat } from '../../units/useFormat';
 import React, { useEffect, useState } from 'react';
 import { OptionIcon } from '../OptionIcon';
-import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import { UI_TOKENS, toCssToneVars } from '../../../shr/ui/uiTokens';
 
-export type KpiTone = 'accent' | 'warn' | 'danger' | 'info' | 'purple';
+export type KpiTone = 'accent' | 'warn' | 'danger' | 'info' | 'purple' | 'neutral';
 
 export interface KpiGridProps {
   children: React.ReactNode;
@@ -55,14 +55,8 @@ export function KpiCard({
 }: KpiCardProps) {
   const [showExact, setShowExact] = useState(false);
   const finalColor: KpiTone = color || tone || 'accent';
-  const colors: Record<KpiTone, { bg: string; fg: string; border: string }> = {
-    accent: { bg: 'var(--accent-soft)', fg: 'var(--accent)', border: 'var(--accent-border)' },
-    warn:   { bg: 'var(--warn-soft)',   fg: 'var(--warn)',   border: 'var(--warn)' },
-    danger: { bg: 'var(--danger-soft)', fg: 'var(--danger)', border: 'var(--danger)' },
-    info:   { bg: 'var(--info-soft)',   fg: 'var(--info)',   border: 'var(--info)' },
-    purple: { bg: 'var(--purple-soft)', fg: 'var(--purple)', border: 'var(--purple)' },
-  };
-  const c = colors[finalColor] || colors.accent;
+  const tv = toCssToneVars(finalColor);
+  const c = { bg: tv.soft, fg: tv.fg, border: tv.border };
   const displayValue = typeof value === 'number'
     ? (noFormat ? getGlobalFormat().code(String(value)) : getGlobalFormat().num(value))
     : String(value);
@@ -298,7 +292,9 @@ export function KpiCard({
         position: 'relative',
         overflow: 'visible',
         zIndex: showExact ? 20 : undefined,
-        background: 'var(--card)', border: '1px solid var(--border)',
+        background: 'var(--card)',
+        border: `1px solid ${finalColor === 'danger' || finalColor === 'warn' ? `color-mix(in srgb, ${c.border} 35%, var(--border))` : 'var(--border)'}`,
+        borderTop: finalColor === 'neutral' ? '2px solid var(--border)' : `3px solid ${c.fg}`,
         borderRadius: 'var(--r-md)', padding: '10px 8px 11px',
         cursor: isInteractive ? 'pointer' : 'default', minHeight: 92,
         display: 'flex', flexDirection: 'column',
@@ -310,7 +306,7 @@ export function KpiCard({
       <div
         className="pm-ui-kpi-icon"
         style={{
-          width: 30, height: 30, borderRadius: 9, background: c.bg,
+          width: 36, height: 36, borderRadius: 10, background: `color-mix(in srgb, ${c.fg} 16%, transparent)`, border: `1px solid color-mix(in srgb, ${c.border} 30%, transparent)`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 16, lineHeight: 1, flexShrink: 0,
         }}
@@ -339,7 +335,7 @@ export function KpiCard({
         <span className="pm-ui-kpi-num" style={{
           fontSize: 'var(--fs-sm)',
           fontWeight: 700,
-          color: 'var(--text)',
+          color: c.fg,
           fontVariantNumeric: 'tabular-nums',
           lineHeight: 1.15,
         }}>{displayValue}</span>

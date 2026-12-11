@@ -1,3 +1,4 @@
+import { toCssToneVars } from '../../ui/uiTokens';
 import { renderMaybeIcon } from '../OptionIcon';
 /** AlertBox — کادر هشدار/اطلاع/موفقیت استاندارد */
 import React from 'react';
@@ -7,13 +8,7 @@ type Variant = 'dashed' | 'solid' | 'flat';
 type Size = 'xs' | 'sm';
 type Align = 'start' | 'center';
 
-const TONE_MAP: Record<Tone, { color: string; soft: string }> = {
-  warn:    { color: 'var(--warn)',    soft: 'var(--warn-soft)' },
-  danger:  { color: 'var(--danger)',  soft: 'var(--danger-soft)' },
-  info:    { color: 'var(--info)',    soft: 'var(--info-soft)' },
-  success: { color: 'var(--success)', soft: 'var(--success-soft)' },
-  accent:  { color: 'var(--accent)',  soft: 'var(--accent-soft)' },
-};
+const TONE_MAP = (tone: Tone) => { const tv = toCssToneVars(tone); return { color: tv.fg, soft: tv.soft }; };
 
 interface AlertBoxProps {
   tone?: Tone;
@@ -35,7 +30,7 @@ export function AlertBox({
   style,
 }: AlertBoxProps) {
   void size;
-  const t = TONE_MAP[tone];
+  const t = TONE_MAP(tone);
   const borderStyle =
     variant === 'dashed' ? `1px dashed ${t.color}`
     : variant === 'solid' ? `1px solid ${t.color}`
