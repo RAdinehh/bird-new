@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t as dt } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { resolveBirdIcon, resolveSpecificBreedIcon } from '../../brd/BreedNameField';
@@ -194,8 +195,8 @@ export default function HallsFormModal(props: HallsFormModalProps) {
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش سالن' : 'افزودن سالن'}
         footer={<BtnRow><Btn variant="primary" onClick={save}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{dt('action_cancel')}</Btn></BtnRow>}>
-        <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="tag" size={UI_TOKENS.icon.sectionHeader} moduleId="hal" /><span>هویت و مدیریت</span></span></div>
-        <Grid2>
+        <FormSection icon="hall" title={dt('hall')} divided={false}>
+          <Grid2>
           <Field label="نام سالن" required error={vErrors.name}>
             <Input placeholder={dt('label_name')} value={form.name} onChange={e => { onErrorClear?.(); setForm({...form, name: e.target.value}); }} />
           </Field>
@@ -268,8 +269,9 @@ export default function HallsFormModal(props: HallsFormModalProps) {
               />
             </Field>
         </Grid2>
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="hall" size={UI_TOKENS.icon.sectionHeader} moduleId="hal" /><span>ابعاد و ظرفیت</span></span></div>
-        <Grid3>
+        </FormSection>
+        <FormSection icon="stats" title="ابعاد" divided={false}>
+          <Grid3>
           <Field label="طول" required error={vErrors.length}><NumField placeholder="۰" value={form.length} onChange={e => setForm({...form, length: e.target.value})} unit="m" min={1} max={500} /></Field>
           <Field label="عرض" required error={vErrors.width}><NumField placeholder="۰" value={form.width} onChange={e => setForm({...form, width: e.target.value})} unit="m" min={1} max={200} /></Field>
           <Field label="ارتفاع" required error={vErrors.height}><NumField placeholder="۰" value={form.height} onChange={e => setForm({...form, height: e.target.value})} unit="m" min={1} max={20} /></Field>
@@ -287,7 +289,7 @@ export default function HallsFormModal(props: HallsFormModalProps) {
             : undefined;
           const calcCap = suggested;
           return (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--sp-2)', alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))', minWidth: 0, gap: 'var(--sp-2)', alignItems: 'start' }}>
               <Field label={dt('hall_capacity')} autoFrom={autoFields.has("capacity") ? "استاندارد" : undefined} error={vErrors.capacity} warning={warnMsg} autoHideMs={0}>
                 <NumField placeholder="۰" value={form.capacity} onChange={e => { setForm({...form, capacity: e.target.value}); clearAuto("capacity"); }} unit={dt('bird')} min={0} />
               </Field>
@@ -344,7 +346,10 @@ export default function HallsFormModal(props: HallsFormModalProps) {
           )}
         
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} moduleId="hal" /><span>شرایط محیطی</span></span></div>
+        </FormSection>
+        
+
+        <FormSection icon="stats" title="محیط" divided={false}>
           <Grid2>
           <Field label="دمای هدف" autoFrom={autoFields.has("targetTemp") ? (currentBreedName ? `استاندارد «${currentBreedName}»` : 'استاندارد') : undefined} help={HELP.hal.targetTemp} error={vErrors.targetTemp}>
             <TempFormField noLabel placeholder="۰" value={form.targetTemp} onChange={(v: string) => { setForm({...form, targetTemp: v}); clearAuto("targetTemp"); }} />
@@ -355,19 +360,22 @@ export default function HallsFormModal(props: HallsFormModalProps) {
             <OverrideHint {...humHint} />
           </Field>
         </Grid2>
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} moduleId="hal" /><span>زمان‌ها و ضدعفونی</span></span></div>
-        <Grid2>
+        </FormSection>
+        <FormSection icon="cal_today" title="زمان" divided={false}>
+          <Grid2>
           <Field label="تاریخ ساخت"><DatePicker value={form.builtAt} onChange={v => setForm({...form, builtAt: v})} placeholder={dt('label_select_date')} /></Field>
           <Field label="آخرین ضدعفونی"><DatePicker value={form.lastSanitizedAt} onChange={v => setForm({...form, lastSanitizedAt: v})} placeholder={dt('label_select_date')} /></Field>
         </Grid2>
         <Field label="یادداشت ضدعفونی">
           <Input placeholder="سرکه سیب ۵٪" value={form.sanitizeNotes || ''} onChange={e => setForm({...form, sanitizeNotes: e.target.value})} />
         </Field>
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginTop: 4 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="hal" /><span>یادداشت و آدرس</span></span></div>
+        </FormSection>
+        <FormSection icon="daily_log" title="تکمیلی" divided={false}>
         <Field label="آدرس سالن"><Input placeholder="آدرس" value={form.address} onChange={e => setForm({...form, address: e.target.value})} /></Field>
         <Field label={dt('label_notes')}>
             <Textarea placeholder={dt('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
           </Field>
+        </FormSection>
         <ErrorBox>{err}</ErrorBox>
       </Modal>
   );

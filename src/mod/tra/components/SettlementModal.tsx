@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -77,9 +78,7 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
         </BtnRow>
       }
     >
-      <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> بازه‌ی تسویه
-      </div>
+      <FormSection icon="date" title="بازه" divided={false}>
 
       <Field label={t('label_date_from')} required>
         <DatePicker value={effectiveStart} onChange={v => { setPeriodStart(v); setErr(''); if (periodEnd && v > periodEnd) setPeriodEnd(v); }} max={effectiveEnd} autoToday />
@@ -88,9 +87,9 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
         <DatePicker value={effectiveEnd} onChange={v => { setPeriodEnd(v); setErr(''); }} min={effectiveStart} autoToday />
       </Field>
 
-      <div style={{ paddingTop: 12, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}>
-        پیش‌نمایش تسویه
-      </div>
+      </FormSection>
+
+      <FormSection icon="export_report" title="پیش‌نمایش" divided={false}>
 
       {computed === null ? (
         <div style={{ padding: 'var(--pad-comfy)', background: 'var(--input-bg)', border: '1px dashed var(--border)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-sm)', color: 'var(--muted)', textAlign: 'center' }}>
@@ -150,6 +149,8 @@ export default function SettlementModal({ open, deal, onClose, onSave }: Props) 
           </div>
         </div>
       )}
+
+      </FormSection>
 
       {err && <ErrorBox>{err}</ErrorBox>}
     </Modal>

@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import SmartSelect from '../../../shr/components/SmartSelect';
 /**
@@ -314,8 +315,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
         </BtnRow>
       }
     >
-      <div className="pm-consumption-section">
-        <div className="pm-consumption-group-title">داده اصلی</div>
+      <FormSection icon="feed" title="مصرف" divided={false}>
 
         <Grid2>
           <Field label={t('label_date')} required error={dateError}>
@@ -417,10 +417,9 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
             )}
           </div>
         )}
-      </div>
+      </FormSection>
 
-      <div className="pm-consumption-section">
-        <div className="pm-consumption-group-title">جزئیات — اختیاری</div>
+      <FormSection icon="daily_log" title="جزئیات" divided={false}>
 
         <Field label="روش توزیع" help={HELP.flk.consumptionSource}>
           <Select value={source} onChange={e => setSource(e.target.value as any)}>
@@ -446,7 +445,7 @@ export default function ConsumptionFormModal({ open, onClose, flock, availableFe
             سنسور سطح — مقدار به‌عنوان «تخمینی» ثبت می‌شود
           </div>
         )}
-      </div>
+      </FormSection>
 
       {err && (
         <div className="pm-consumption-error">

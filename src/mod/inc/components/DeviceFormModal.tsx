@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -41,7 +42,7 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش دستگاه' : 'افزودن دستگاه'}
         footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مشخصات اصلی</span></SectionTitle>
+        <FormSection icon="daily_log" title="هویت" divided={false}>
         <Field label="نام دستگاه" required hint={
           form.name && devices.some(x => x.id !== form.id && x.name.trim() === form.name.trim())
             ? 'این نام قبلاً استفاده شده'
@@ -82,14 +83,18 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> ظرفیت بر اساس پرنده</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="export_report" title={t('hall_capacity')} divided={false}>
         <CapacityEditor
           birds={birds}
           capacityByBird={form.capacityByBird}
           onChange={(next: any) => setForm(f => ({ ...f, capacityByBird: next }))}
         />
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مشخصات فنی</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="gear_config" title="فنی" divided={false}>
         <Grid2>
           <Field label="تعداد راگ" hint="قفسه">
             <NumField placeholder="۰" value={form.racks} onChange={e => setForm({...form, racks: e.target.value})} unit={t('unit_pcs')} min={0} />
@@ -115,7 +120,9 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> پایش زنده</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="climate" title="پایش" divided={false}>
         <Grid2>
           <Field label="EST فعلی" hint="دمای پوسته تخم">
             <NumField placeholder="۰" value={form.estCurrent} onChange={e => setForm({...form, estCurrent: e.target.value})} unit="°C" min={30} max={45} />
@@ -153,7 +160,9 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="cash" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> مالی</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="cash" title="مالی" divided={false}>
         <Grid2>
           <Field label="قیمت خرید">
             <MoneyField placeholder="۰" value={form.price} onChange={e => setForm({...form, price: e.target.value})} />
@@ -176,8 +185,12 @@ export default function DeviceFormModal(props: DeviceFormModalProps) {
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> {t('label_notes')}</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="daily_log" title={t('label_notes')} divided={false}>
         <Input placeholder={t('label_description')} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+
+        </FormSection>
 
         <ErrorBox>{err}</ErrorBox>
       </Modal>

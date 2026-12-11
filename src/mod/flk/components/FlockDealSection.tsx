@@ -131,7 +131,7 @@ export default function FlockDealSection({ form, setForm, showError, markTouched
   });
 
   return (
-    <FormSection icon="deal_partnership" title="مدل بهره‌برداری" divided={false}>
+    <FormSection icon="deal_partnership" title="قرارداد" divided={false}>
 
       <Field label="نوع مالکیت" help={HELP.flk.ownership.type}>
         <SmartSelect

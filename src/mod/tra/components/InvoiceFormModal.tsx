@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { AppIcon } from '../../../shr/icons/AppIcons';
 import { t } from '../../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../../shr/components/uiIconRegistry';
@@ -201,7 +202,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
     >
       {/* ====== اطلاعات پایه ====== */}
 
-      <SectionTitle first><span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>اطلاعات پایه</SectionTitle>
+      <FormSection icon="daily_log" title="هویت" divided={false}>
 
       
       <Grid2>
@@ -311,20 +312,9 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
         </Field>
       )}
 
-      {/* ====== اقلام (گروه) ====== */}
-      <div style={{
-        border: '1.5px solid var(--border)',
-        borderRadius: 'var(--r-md)',
-        padding: 'var(--sp-3)',
-        marginBottom: 'var(--sp-3)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 'var(--sp-2)',
-      }}>
-      {/* ====== اقلام ====== */}
-      <SectionTitle>
-        <span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>اقلام {total >0 &&`— جمع: ${fmt.money(total, { withUnit: false })} تومان`}
-      </SectionTitle>
+      </FormSection>
+
+      <FormSection icon="inventory" title={<>اقلام {total > 0 && `— جمع: ${fmt.money(total, { withUnit: false })} تومان`}</>} divided={false}>
       <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: 'var(--sp-1)', marginBottom: 'var(--sp-2)', paddingRight: 4, lineHeight: 1.4 }}>کالا یا خدمت اضافه کنید</div>
       
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)', marginBottom: 'var(--sp-3)', pointerEvents: form.relatedSettlementId ? 'none' : 'auto', opacity: form.relatedSettlementId ? 0.7 : 1 }}>
@@ -760,7 +750,7 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
                 + {form.items.length === 0 ? 'افزودن اولین قلم' : 'افزودن قلم دیگر'}
               </Btn>
       </div>
-      </div>
+      </FormSection>
 
       {/* + دکمه تنظیم شرایط پرداخت (وقتی قیمت هنوز وارد نشده) */}
       {form.items.length > 0 && total === 0 && !showPaymentSection && (
@@ -840,9 +830,10 @@ export default function InvoiceFormModal(props: InvoiceFormModalProps) {
       
 
       {/* ====== یادداشت ====== */}
-      <SectionTitle><span style={{ fontSize:'var(--fs-sm)', lineHeight: 1, display:'inline-block', marginLeft: 4 }}></span>{t('label_notes')}</SectionTitle>
+      <FormSection icon="daily_log" title={t('label_notes')} divided={false}>
       
       <Textarea placeholder={t('label_description')} rows={3} minRows={3} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value}))} />
+      </FormSection>
     </Modal>
   );
 }

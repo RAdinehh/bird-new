@@ -27,7 +27,7 @@ function KpiCard({ icon, label, value, tone }: KpiCardProps) {
   const color = `var(--${tone})`;
   const soft = tone === 'accent' ? 'var(--accent-soft)' : tone === 'warn' ? 'var(--warn-soft)' : 'var(--danger-soft)';
   return (
-    <div style={{
+    <div className="pm-ui-kpi-card" data-tone={tone} style={{
       padding: 'var(--pad-tight)',
       background: 'var(--card-solid)',
       border: '1px solid var(--border)',

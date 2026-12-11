@@ -23,7 +23,7 @@ export default function SummaryBox({ kind, totalInvoiced, totalOpen, settledAmou
   const accentLabel = isDeal ? 'کل سهم شما' : 'کل فاکتور';
 
   return (
-    <div style={{ padding: '10px 12px', background: accentSoft, border: `1px solid ${accentBorder}`, borderRadius: 'var(--r-md)' }}>
+    <div className="pm-ui-summary-box" data-tone={isDeal ? 'info' : isSale ? 'accent' : 'warn'} style={{ padding: '10px 12px', background: accentSoft, border: `1px solid ${accentBorder}`, borderRadius: 'var(--r-md)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
           <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: accent }}>{accentLabel}</span>

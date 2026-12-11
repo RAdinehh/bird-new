@@ -68,7 +68,7 @@ export default function SettingsGroup({
   const border = 'var(--' + tone + '-border)';
 
   return (
-    <div style={{
+    <div className="pm-ui-settings-group" data-open={open ? "true" : "false"} style={{
       background: 'var(--card)',
       border: '1px solid ' + (open ? border : 'var(--border)'),
       borderRadius: 'var(--r-lg)',

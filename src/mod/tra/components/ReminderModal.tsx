@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -232,7 +233,9 @@ ${farmName}`;
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="tra" /> {daysPhrase}</div>
       </div>
 
-      {/* کانال */}
+      <FormSection icon="reminder" title="یادآوری" divided={false}>
+
+        {/* کانال */}
       <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 500, color: 'var(--muted)', marginBottom: 6 }}>کانال</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, width: '100%' }}>
         {CHANNEL_PRESETS.map(c => (
@@ -321,6 +324,7 @@ ${farmName}`;
       <div>
         <Input value={note} onChange={e => setNote(e.target.value)} placeholder={t('label_description')} />
       </div>
+    </FormSection>
     </Modal>
   );
 }

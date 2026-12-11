@@ -217,4 +217,27 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
     expect(lcSrc).toContain('linear-gradient(270deg');
     expect(panelSrc).toContain('پاک کردن فیلترها');
   });
+
+  it('[PHASE-4:SHARED-MODAL-HOOKS] Shared Modal, AlertBox, SummaryCard, Card & SettingsGroup must expose .pm-ui-* hooks', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+    expect(read('shr/components/ui/Modal.tsx')).toContain('pm-ui-modal-header');
+    expect(read('shr/components/ui/Modal.tsx')).toContain('pm-ui-modal-footer');
+    expect(read('shr/components/ui/AlertBox.tsx')).toContain('pm-ui-callout');
+    expect(read('shr/components/ui/SummaryCard.tsx')).toContain('pm-ui-summary-box');
+    expect(read('shr/components/ui/Card.tsx')).toContain('pm-ui-card');
+    expect(read('shr/components/ui/Card.tsx')).toContain('pm-ui-chip');
+    expect(read('mod/set/SettingsGroup.tsx')).toContain('pm-ui-settings-group');
+  });
+
+  it('[PHASE-5:UNIFIED-UI-SYSTEM] All core shared primitives (Layout, Form, Field, Segmented) must expose .pm-ui-* hooks for any theme', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+    expect(read('shr/components/ui/Layout.tsx')).toContain('pm-ui-grid-2');
+    expect(read('shr/components/ui/Layout.tsx')).toContain('pm-ui-sec-head');
+    expect(read('shr/components/ui/Layout.tsx')).toContain('pm-ui-section-card');
+    expect(read('shr/components/ui/Form.tsx')).toContain('pm-ui-error-box');
+    expect(read('shr/components/ui/Field.tsx')).toContain('pm-ui-field');
+    expect(read('shr/components/ui/Field.tsx')).toContain('pm-ui-locked');
+    expect(read('shr/components/ui/Segmented.tsx')).toContain('pm-ui-seg-tab');
+    expect(read('shr/components/ui/Segmented.tsx')).toContain('pm-ui-show-more');
+  });
 });

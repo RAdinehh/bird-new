@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { resolveSpecificBreedIcon } from '../../brd/BreedNameField';
@@ -199,7 +200,7 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           <span>{editingRowId ? 'ویرایش ردیف انتخاب‌شده' : 'ردیف جدید'}</span>
         </div>
 
-        <div style={{ fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: 700, letterSpacing: '.3px', paddingTop: 4 }}><AppIcon name="hall" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />منبع و طرف مقابل</div>
+        <FormSection icon="hall" title="منبع" divided={false}>
 
         <Field label="نوع منبع" required>
           <SmartSelect
@@ -299,7 +300,9 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </Field>
         )}
 
-        <SectionHeader icon="date" title="زمان" />
+        </FormSection>
+
+        <FormSection icon="date" title="زمان" divided={false}>
         <Grid2>
           <Field label="تاریخ ورود" required>
             <DatePicker value={currentRow.entryDate} onChange={v => setCurrentRow(f => ({ ...f, entryDate: v }))} placeholder={t('label_select_date')} autoToday />
@@ -353,8 +356,9 @@ export default function EggEntryModal(props: EggEntryModalProps) {
           </div>
         )}
 
-        <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-          <SectionHeader icon="egg" title="مشخصات تخم" />
+        </FormSection>
+
+        <FormSection icon="egg" title={t('egg')} divided={false}>
           <Grid2>
             <Field label={t('bird')} required>
               <SmartSelect value={currentRow.birdId} onChange={v => setCurrentRow(f => ({ ...f, birdId: v, breedId: '' }))} options={birds.map((c: any) => { const n = String(c.name || ''); const bIcon = c.icon || (/اردک/i.test(n) ? 'duck' : /بوقلمون/i.test(n) ? 'turkey' : /بلدرچین/i.test(n) ? 'quail' : /غاز/i.test(n) ? 'goose' : 'chicken'); return { value: c.id, label: c.name, icon: bIcon }; })} placeholder={t('label_select_placeholder')} modalTitle="انتخاب پرنده" />
@@ -431,11 +435,10 @@ export default function EggEntryModal(props: EggEntryModalProps) {
             }
             return <div style={{ padding: 'var(--pad-tight)', background: 'var(--input-bg)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', fontSize: 'var(--fs-xs)', color: 'var(--text)', fontWeight: 700 }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="equip_healthy" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" /> قابل قبول —</span> باقی: {fmt.count(liveUsage.remaining)} ({fmt.num(liveUsage.percent)}٪)</div>;
           })()}
-        </div>
+        </FormSection>
 
         {(currentRow.dealType === 'purchase' || currentRow.dealType === 'partnership') && (
-          <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 8, marginTop: 4 }}>
-            <SectionHeader icon="cash" title="مالی" />
+          <FormSection icon="cash" title="مالی" divided={false}>
             <Grid2>
               <Field label="قیمت هر تخم">
                 <MoneyField placeholder="۰" value={currentRow.unitPrice} onChange={e => setCurrentRow(f => ({ ...f, unitPrice: e.target.value }))} />
@@ -454,12 +457,14 @@ export default function EggEntryModal(props: EggEntryModalProps) {
               }
               return null;
             })()}
-          </div>
+          </FormSection>
         )}
 
         <Field label={t('label_notes')}>
-          <Textarea placeholder={t('label_description')} value={currentRow.notes} onChange={e => setCurrentRow(f => ({ ...f, notes: e.target.value }))} />
-        </Field>
+
+                  <Textarea placeholder={t('label_description')} value={currentRow.notes} onChange={e => setCurrentRow(f => ({ ...f, notes: e.target.value }))} />
+
+                </Field>
 
         <div style={{ display: 'flex', gap: 6 }}>
           <Btn full onClick={addRowToList}>

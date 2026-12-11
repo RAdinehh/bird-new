@@ -43,6 +43,8 @@ export function AlertBox({
 
   return (
     <div
+      className="pm-ui-callout"
+      data-tone={tone}
       style={{
         padding: '8px 12px',
         background: t.soft,

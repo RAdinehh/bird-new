@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { SectionHeader } from '../../../shr/components/SectionHeader';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
@@ -79,10 +80,7 @@ export default function HatchFormModal(props: HatchFormModalProps) {
         </BtnRow>
       }
     >
-      <SectionTitle>
-        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
-        {' '}انتخاب ورودی‌ها
-      </SectionTitle>
+      <FormSection icon="inventory" title="ورودی‌ها" divided={false}>
 
       {editingId ? (
         <Field label="ورودی تخم" required>
@@ -153,26 +151,23 @@ export default function HatchFormModal(props: HatchFormModalProps) {
         </>
       )}
 
+      </FormSection>
+
       {editingId && (
-        <>
-          <SectionTitle>
-            <OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
-            {' '}نتیجه
-          </SectionTitle>
+        <FormSection icon="export_report" title="نتیجه" divided={false}>
           <EditFields
             data={dataFor(formEntryId)}
             update={(patch) => updateData(formEntryId, patch)}
           />
-        </>
+        </FormSection>
       )}
 
-      <SectionTitle>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
-        {' '}{t('flock_hatch_date')}
-      </SectionTitle>
+      <FormSection icon="date" title={t('flock_hatch_date')} divided={false}>
       <Field label={t('label_date')} required>
         <DatePicker value={formDate} onChange={v => setFormDate(v)} placeholder={t('label_select_date')} autoToday />
       </Field>
+
+      </FormSection>
 
       <ErrorBox>{err}</ErrorBox>
     </Modal>

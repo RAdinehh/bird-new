@@ -18,6 +18,8 @@ export function SummaryCard({
 }: SummaryCardProps) {
   return (
     <div
+      className="pm-ui-summary-box"
+      data-tone={tone}
       style={{
         padding: '8px 12px',
         background: `var(--${tone}-soft)`,

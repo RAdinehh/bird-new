@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * HallEquipModals — سه Modal (جزئیات، افزودن، ویرایش)
@@ -185,7 +186,8 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
           </div>
         }
       >
-        <Field label="زیرنوع" required>
+        <FormSection icon="gear_config" title={t('equipment_item')} divided={false}>
+          <Field label="زیرنوع" required>
           <EditableSelect
             value={pickerType}
             onChange={setPickerType}
@@ -233,6 +235,7 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
             );
           })()}
         </div>
+        </FormSection>
       </Modal>
       <Modal
         open={!!editId}
@@ -245,7 +248,8 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
           </div>
         }
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <FormSection icon="gear_config" title={t('hall_capacity')} divided={false}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <Field label={t('unit_count')}>
             <NumField placeholder="۰" value={editCount} onChange={e => setEditCount(e.target.value)} unit={t('unit_pcs')} min={0} />
           </Field>
@@ -268,6 +272,7 @@ export default function HallEquipModals(props: HallEquipModalsProps) {
             );
           })()}
         </div>
+        </FormSection>
       </Modal>
     </>
   );

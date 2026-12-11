@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from '../store';
@@ -51,7 +52,8 @@ export default function FormulaFormModal(props: Props) {
     title={form.id ? 'ویرایش جیره' : 'ساخت جیره جدید'}
     footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
    >
-    <Field label="نام جیره" required>
+    <FormSection icon="tag" title="جیره" divided={false}>
+      <Field label="نام جیره" required>
      <Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
     </Field>
 
@@ -74,9 +76,9 @@ export default function FormulaFormModal(props: Props) {
      </Field>
     </Grid2>
 
-    <SectionTitle>
-     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪</span>
-    </SectionTitle>
+    </FormSection>
+
+    <FormSection icon="feed" title={<>مواد تشکیل‌دهنده — مجموع: {fmt.num(total)}٪</>} divided={false}>
 
     {total !== 100 && form.lines.length > 0 ? (
      <div style={{
@@ -155,7 +157,9 @@ export default function FormulaFormModal(props: Props) {
 
     <Btn full onClick={addLine}>+ افزودن ماده</Btn>
 
-    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="export_report" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> مواد مغذی محاسبه‌شده</span></SectionTitle>
+    </FormSection>
+
+    <FormSection icon="export_report" title="آنالیز" divided={false}>
     <Grid2>
      <NutrientRow l={t('nutrient_protein')} value={nutrients.protein} target={selectedReq ? selectedReq.protein : undefined} unit="٪" />
      <NutrientRow l={t('nutrient_energy')} value={nutrients.energy} target={selectedReq ? selectedReq.energy : undefined} unit="kcal" />
@@ -178,7 +182,9 @@ export default function FormulaFormModal(props: Props) {
      </div>
     ) : null}
 
-    <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="gear_config" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> {t('label_status')}</span></SectionTitle>
+    </FormSection>
+
+    <FormSection icon="gear_config" title={t('label_status')} divided={false}>
     <Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value as 'draft' | 'active' | 'archived' })}>
      <option value="draft">پیش‌نویس</option>
      <option value="active">{t('status_active')}</option>
@@ -188,6 +194,8 @@ export default function FormulaFormModal(props: Props) {
     <Field label={t('label_notes')}>
       <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
      </Field>
+
+    </FormSection>
 
     <ErrorBox>{err}</ErrorBox>
    </Modal>

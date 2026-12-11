@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -58,7 +59,8 @@ export default function DiscardFormModal(props: Props) {
         </BtnRow>
       }
     >
-      <Grid2>
+      <FormSection icon="egg" title="دورریخت" divided={false}>
+        <Grid2>
         <Field label={t('label_date')} required>
           <DatePicker
             value={form.date}
@@ -106,28 +108,23 @@ export default function DiscardFormModal(props: Props) {
         </Field>
       </Grid2>
 
-      <Field label={t('label_notes')}>
-        <Textarea
-          rows={2}
-          placeholder={t('label_description')}
-          value={form.notes}
-          onChange={e => setForm({ ...form, notes: e.target.value })}
-        />
-      </Field>
+      </FormSection>
 
-      {num(form.count) > 0 && (
-        <div style={{
-          padding: 'var(--pad-normal)',
-          background: 'var(--warn-soft)',
-          border: '1px solid var(--warn)',
-          borderRadius: 'var(--r-md)',
-          fontSize: 'var(--fs-sm)',
-          color: 'var(--warn)',
-          fontWeight: 600,
-        }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_important" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> {num(form.count)} {t('egg')} {TYPE_LABELS[form.type]} از موجودی کم می‌شود</span>
-        </div>
-      )}
+      <Field label={t('label_notes')}>
+
+              <Textarea
+
+                rows={2}
+
+                placeholder={t('label_description')}
+
+                value={form.notes}
+
+                onChange={e => setForm({ ...form, notes: e.target.value })}
+
+              />
+
+            </Field>
 
       {err && <ErrorBox>{err}</ErrorBox>}
     </Modal>

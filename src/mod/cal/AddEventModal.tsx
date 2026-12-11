@@ -1,3 +1,4 @@
+import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -76,7 +77,8 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
         </BtnRow>
       }
     >
-      <Field label="عنوان" required>
+      <FormSection icon="cal_today" title="رویداد" divided={false}>
+        <Field label="عنوان" required>
         <Input
           placeholder="عنوان"
           value={title}
@@ -101,13 +103,19 @@ export default function AddEventModal({ open, onClose, prefillDate }: Props) {
         </Select>
       </Field>
 
-      <Field label={t('label_notes')}>
+      </FormSection>
+
+      <FormSection icon="daily_log" title={t('label_description')} divided={false}>
+
+        <Field label={t('label_notes')}>
             <Textarea
           placeholder={t('label_description')}
           value={notes}
           onChange={e => setNotes(e.target.value)}
         />
           </Field>
+
+      </FormSection>
 
       <ErrorBox>{err}</ErrorBox>
 

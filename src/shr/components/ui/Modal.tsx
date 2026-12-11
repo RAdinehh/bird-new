@@ -232,6 +232,8 @@ export function Modal({
   return createPortal(
 
     <div
+      className="pm-ui-modal-backdrop"
+      data-center={center ? 'true' : 'false'}
       onClick={(e) => {
         if (e.target === e.currentTarget && !preventClose && document.activeElement?.tagName !== "SELECT") onClose();
       }}
@@ -247,6 +249,8 @@ export function Modal({
       }}
     >
       <div
+        className="pm-ui-modal-dialog"
+        data-full={isFull ? 'true' : 'false'}
         ref={modalRef}
         role="dialog"
         aria-modal="true"
@@ -298,6 +302,7 @@ export function Modal({
         )}
         {/* Header */}
         <div
+          className="pm-ui-modal-header"
           style={{
             padding: 'calc(12px + env(safe-area-inset-top)) 16px 12px',
             borderBottom: '1px solid color-mix(in srgb, var(--border) 80%, transparent)',
@@ -359,12 +364,15 @@ export function Modal({
             gap: contentGap ?? 12,
           }}
         >
-          {children}
+          <div className="pm-ui-modal-surface" style={{ display: 'contents' }}>
+            {children}
+          </div>
         </div>
 
         {/* Footer */}
         {footer && (
           <div
+            className="pm-ui-modal-footer"
             style={{
               padding: '10px 14px 18px',
               borderTop: '1px solid var(--border)',

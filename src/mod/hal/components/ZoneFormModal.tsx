@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * ZoneFormModal — مودال فرم بخش (Zone)
@@ -56,7 +57,8 @@ export default function ZoneFormModal({
         </BtnRow>
       }
     >
-      <Field label={t('hall')} required error={vErrors.hallId}>
+      <FormSection icon="hall" title={t('hall_section')} divided={false}>
+        <Field label={t('hall')} required error={vErrors.hallId}>
         <SmartSelect
           value={form.hallId}
           onChange={v => setForm((f) => ({ ...f, hallId: v }))}
@@ -116,13 +118,21 @@ export default function ZoneFormModal({
         </Field>
       </Grid2>
 
+      </FormSection>
+
       <Field label={t('label_notes')}>
-        <Textarea
-          placeholder={t('label_description')}
-          value={form.notes}
-          onChange={e => setForm({ ...form, notes: e.target.value })}
-        />
-      </Field>
+
+              <Textarea
+
+                placeholder={t('label_description')}
+
+                value={form.notes}
+
+                onChange={e => setForm({ ...form, notes: e.target.value })}
+
+              />
+
+            </Field>
 
       <ErrorBox>{err}</ErrorBox>
     </Modal>

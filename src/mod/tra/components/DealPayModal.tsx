@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * DealPayModal.tsx v2 — ثبت پرداخت/دریافت برای یک معامله
@@ -141,7 +142,9 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
         <b style={{ fontVariantNumeric: 'tabular-nums' }}>{fmt.money(bal)}</b>
       </div>
 
-      <Grid2>
+      <FormSection icon="cash" title={t('payment')} divided={false}>
+
+        <Grid2>
         <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={date} onChange={setDate} />
         </Field>
@@ -208,8 +211,10 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
         </Field>
       </Grid2>
 
+      </FormSection>
+
       {method === 'check' && (
-        <>
+        <FormSection icon="credit_card_blue" title={t('pay_check')} divided={false}>
           <Grid2>
             <Field label={t('check_number')} required error={showError('checkNo')} onTouch={() => markTouched('checkNo')}>
               <input
@@ -249,12 +254,16 @@ export default function DealPayModal({ open, onClose, deal }: Props) {
           <Field label="سرسید چک">
             <DatePicker value={checkDue} onChange={setCheckDue} />
           </Field>
-        </>
+        </FormSection>
       )}
 
-      <Field label={t('label_description')}>
+      <FormSection icon="daily_log" title={t('label_description')} divided={false}>
+
+        <Field label={t('label_description')}>
         <Textarea placeholder={t('label_description')} value={notes} onChange={e => setNotes(e.target.value)} />
       </Field>
+
+      </FormSection>
 
       <BtnRow>
         <Btn variant="outline" onClick={onClose}>انصراف</Btn>

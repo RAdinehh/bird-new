@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -8,7 +9,7 @@ import { useFormat } from '../../../shr/units/useFormat';
 
 
 import { useEffect, useState } from 'react';
-import { Btn, Field, Grid2, Input, Modal, NumField, Select } from '../../../shr/components/ui';
+import { Btn, Field, Grid2, Input, Modal, NumField, Select , SummaryCard } from '../../../shr/components/ui';
 import DatePicker from '../../../shr/components/DatePicker';
 import SmartSelect from '../../../shr/components/SmartSelect';
 import { todayJ } from '../../flk/api/flocksCalc';
@@ -116,7 +117,8 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Grid2>
+        <FormSection icon="equip" title="خروج" divided={false}>
+          <Grid2>
           <Field label="نوع خروج" required>
             <SmartSelect
               value={reason}
@@ -197,7 +199,11 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
           </>
         )}
 
-        <Field label="تاریخ خروج">
+        </FormSection>
+
+        <FormSection icon="cal_today" title="زمان" divided={false}>
+
+          <Field label="تاریخ خروج">
           <DatePicker value={soldAt} onChange={setSoldAt} placeholder={t('label_select_date')} autoToday />
         </Field>
 
@@ -209,16 +215,9 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
           />
         </Field>
 
-        <div style={{
-          padding: '10px 12px',
-          background: 'var(--bg)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--r-md)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 6,
-          fontSize: 'var(--fs-sm)',
-        }}>
+        </FormSection>
+
+        <SummaryCard tone={isProfit ? 'accent' : isLoss ? 'danger' : 'info'}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--muted)' }}>قیمت خرید ({fmt.num(validQty ? qtyNum : 0)} {getUnitLabel(equipment.unit)}):</span>
             <b>{fmt.money(totalCost)}</b>
@@ -242,7 +241,7 @@ export default function RetireEquipModal({ open, onClose, equipment, onConfirm }
               {fmt.money(Math.abs(profit))}
             </b>
           </div>
-        </div>
+        </SummaryCard>
       </div>
     </Modal>
   );

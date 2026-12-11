@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -96,10 +97,7 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
         </BtnRow>
       }
     >
-      <SectionTitle>
-        <OptionIcon icon="date" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
-        {' '}زمان‌بندی
-      </SectionTitle>
+      <FormSection icon="date" title="زمان‌بندی" divided={false}>
 
       {firstSelectedBirdName && profile.totalDays ? (
         <div style={{
@@ -133,10 +131,9 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
         </Field>
       </Grid2>
 
-      <SectionTitle>
-        <OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="inc" />
-        {' '}انتخاب ورودی‌ها
-      </SectionTitle>
+      </FormSection>
+
+      <FormSection icon="inventory" title="ورودی‌ها" divided={false}>
 
       <Field label="فیلتر دستگاه">
         <SmartSelect
@@ -207,6 +204,8 @@ export default function CandlingFormModal(props: CandlingFormModalProps) {
           })}
         </div>
       )}
+
+      </FormSection>
 
       <ErrorBox>{err}</ErrorBox>
     </Modal>

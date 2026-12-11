@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * InvoicePayModal — ثبت سریع پرداخت/دریافت برای یک فاکتور
@@ -114,7 +115,9 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
         <b style={{ fontVariantNumeric: 'tabular-nums' }}>{fmt.money(rem)}</b>
       </div>
 
-      <Grid2>
+      <FormSection icon="cash" title={t('payment')} divided={false}>
+
+        <Grid2>
         <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={date} onChange={setDate} />
         </Field>
@@ -153,8 +156,10 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
         </Select>
       </Field>
 
+      </FormSection>
+
       {method === 'check' && (
-        <>
+        <FormSection icon="credit_card_blue" title={t('pay_check')} divided={false}>
           <Grid2>
             <Field label={t('check_number')} required error={showError('checkNo')} onTouch={() => markTouched('checkNo')}>
               <input value={checkNo} onChange={e => setCheckNo(e.target.value)} placeholder={t('label_number')}
@@ -168,12 +173,16 @@ export default function InvoicePayModal({ open, onClose, invoice }: Props) {
           <Field label="سرسید چک">
             <DatePicker value={checkDue} onChange={setCheckDue} />
           </Field>
-        </>
+        </FormSection>
       )}
 
-      <Field label={t('label_description')}>
+      <FormSection icon="daily_log" title={t('label_description')} divided={false}>
+
+        <Field label={t('label_description')}>
         <Textarea placeholder={t('label_description')} value={notes} onChange={e => setNotes(e.target.value)} />
       </Field>
+
+      </FormSection>
 
       <BtnRow>
         <Btn variant="outline" onClick={onClose}>انصراف</Btn>

@@ -169,9 +169,7 @@ export default function FilesPage() {
           desc="عبارت دیگری امتحان کنید یا فیلتر را بردارید."
         />
       ) : viewMode === 'grid' ? (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))', minWidth: 0,
           gap: 8
         }}>
           {filtered.map(f => <GridCard key={f.id} file={f} onPreview={() => setPreviewId(f.id)} onDelete={async () => {

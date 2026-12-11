@@ -1,5 +1,5 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t as dt } from '../../../shr/domain/dictionary';
-import { SectionHeader } from '../../../shr/components/SectionHeader';
 /**
  * EquipmentFormModal — فرم افزودن/ویرایش تجهیز
  */
@@ -65,8 +65,8 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
   return (
       <Modal open={open} onClose={() => setOpen(false)} title={form.id ? 'ویرایش تجهیز' : 'افزودن تجهیز'}
         footer={<div style={{ display: "flex", gap: 'var(--sp-2)' }}><Btn variant="primary" onClick={save} style={{ flex: 1 }}>{dt('action_save')}</Btn><Btn onClick={() => setOpen(false)} style={{ flex: 1 }}>{dt('action_cancel')}</Btn></div>}>
-        <div style={{ fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', marginBottom: 8 }}><AppIcon name="zone" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />محل نصب</div>
-        <Grid2>
+        <FormSection icon="zone" title="مکان" divided={false}>
+          <Grid2>
           <Field label={dt('hall')} required error={vErrors.hallId}>
             <SmartSelect
               value={form.hallId}
@@ -92,7 +92,9 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
 
         </Grid2>
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><AppIcon name="tag" size={UI_TOKENS.icon.inlineHint} style={{ marginLeft: 4 }} />هویت</div>
+        </FormSection>
+
+        <FormSection icon="tag" title="هویت" divided={false}>
         <Grid2>
           <Field label={dt('label_category')} required error={vErrors.category}>
             <SmartSelect
@@ -177,12 +179,13 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
           </Field>
         )}
 
-        <div style={{ paddingTop: 8, fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px', borderTop: '1px dashed var(--border)', marginBottom: 8, marginTop: 8 }}><AppIcon name="stats" size={UI_TOKENS.icon.sectionHeader} style={{ marginLeft: 4 }} />مشخصات فنی</div>
+        </FormSection>
         {(() => {
           const def = getEquipUnit(form.type || 'other');
           const hasSec = !!def.secondary;
           return (
             <>
+                <FormSection icon="stats" title="فنی" divided={false}>
               <Grid2>
                 <Field label={def.primary.label || dt('unit_count')} error={vErrors.count}>
                   <NumField placeholder="۰" value={form.count} onChange={e => setForm({...form, count: e.target.value})} unit={def.primary.unit || getUnitLabel(form.unit || 'pcs')} min={1} max={5000} />
@@ -431,7 +434,9 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                 </Grid2>
               )}
 
-              <SectionHeader icon="cash" title="مالی و وضعیت" />
+              </FormSection>
+
+              <FormSection icon="cash" title="مالی" divided={false}>
               <Grid2>
                 <Field label={dt('label_status')}>
                   <SmartSelect
@@ -455,6 +460,9 @@ export default function EquipmentFormModal(props: EquipmentFormModalProps) {
                   <div />
                 </Grid2>
               )}
+
+
+              </FormSection>
 
 
             </>

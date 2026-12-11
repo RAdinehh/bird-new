@@ -29,6 +29,7 @@ export function GroupKpiRow({ group, onOpen }: GroupKpiRowProps) {
 
   return (
     <div
+      className="pm-ui-kpi-row"
       onClick={onOpen}
       style={{
         marginTop: 8,

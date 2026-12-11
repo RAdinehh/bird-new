@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * MoveFormModal — فرم افزودن/ویرایش حرکت انبار
@@ -64,7 +65,8 @@ export default function MoveFormModal(props: Props) {
         title="ثبت گردش انبار"
         footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
-        <Grid2>
+        <FormSection icon="whs" title="گردش" divided={false}>
+          <Grid2>
           <Field label="نوع گردش" required error={showError?.('type')} onTouch={() => markTouched?.('type')}>
             <SmartSelect
               value={form.type}
@@ -120,6 +122,8 @@ export default function MoveFormModal(props: Props) {
           />
         </Field>
 
+        </FormSection>
+        <FormSection icon="stats" title="جزئیات" divided={false}>
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
             <Field
@@ -240,9 +244,15 @@ export default function MoveFormModal(props: Props) {
           </Field>
         )}
 
-        <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
+        </FormSection>
+
+        <FormSection icon="daily_log" title={t('label_description')} divided={false}>
+
+          <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
             <Textarea placeholder={t('label_description')} value={form.notes} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, notes: e.target.value })} />
           </Field>
+
+        </FormSection>
 
         {err && <ErrorBox>{err}</ErrorBox>}
       </Modal>

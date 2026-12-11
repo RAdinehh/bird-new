@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -216,7 +217,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         </BtnRow>
       }
     >
-      <SectionTitle><OptionIcon icon="credit_card_blue" size={UI_TOKENS.icon.sectionHeader} style={{ marginLeft: 4 }} moduleId="tra" /> اطلاعات پرداخت</SectionTitle>
+      <FormSection icon="credit_card_blue" title={t('payment')} divided={false}>
 
       <Grid2>
         <Field label="طرف حساب" required>
@@ -310,9 +311,10 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
         />
       </Field>
 
+      </FormSection>
+
       {partyId && (
-        <>
-          <SectionTitle><AppIcon name="receipt_invoice_doc" size={UI_TOKENS.icon.sectionHeader} style={{ marginLeft: 4 }} /> فاکتورهای بدهکار ({fmt.count(unpaid.length)})</SectionTitle>
+        <FormSection icon="receipt_invoice_doc" title={<>فاکتورهای بدهکار ({fmt.count(unpaid.length)})</>} divided={false}>
           {unpaid.length === 0 ? (
             <div style={{ padding: 'var(--pad-normal)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)', background: 'var(--input-bg)', borderRadius: 'var(--r-md)' }}>
               این طرف حساب فاکتور بدهکاری ندارد
@@ -416,7 +418,7 @@ export default function MultiPayModal({ open, onClose, kind, prefillPartyId, pre
               )}
             </div>
           )}
-        </>
+        </FormSection>
       )}
 
       <ErrorBox>{err}</ErrorBox>

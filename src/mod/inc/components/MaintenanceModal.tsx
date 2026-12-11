@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * MaintenanceModal.tsx — ثبت رکورد تعمیر برای دستگاه
@@ -36,7 +37,8 @@ export default function MaintenanceModal(props: MaintenanceModalProps) {
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+      <FormSection icon="gear_config" title="تعمیر" divided={false}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <Field label={t('label_date')} required>
           <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
         </Field>
@@ -62,6 +64,7 @@ export default function MaintenanceModal(props: MaintenanceModalProps) {
           />
         </Field>
       </div>
+      </FormSection>
     </Modal>
   );
 }

@@ -8,7 +8,7 @@ interface CardProps {
 export function Card({ accent = 'accent', onClick, children, style }: CardProps) {
   const colors = { accent: 'var(--accent)', warn: 'var(--warn)', dim: 'var(--dim)', purple: 'var(--purple)' };
   return (
-    <div onClick={onClick} style={{
+    <div className="pm-ui-card" data-accent={accent} onClick={onClick} style={{
       position: 'relative', background: 'var(--card)',
       border: '1px solid var(--border)', borderRadius: 'var(--r-lg)',
       padding: 'var(--sp-3) var(--sp-4)', overflow: 'hidden',
@@ -193,7 +193,7 @@ export function Chip({
   };
 
   return (
-    <button
+    <button className="pm-ui-chip" data-active={active ? "true" : "false"}
       type="button"
       onClick={onClick}
       aria-pressed={active}

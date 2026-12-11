@@ -1,3 +1,4 @@
+import { FormSection } from '../../../../shr/components/ui/FormSection';
 import { t } from '../../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../../shr/components/OptionIcon';
 import { useState } from 'react';
@@ -60,7 +61,8 @@ export function AddBirdModal({
         </div>
       }
     >
-      <Field label="پرنده مادر" required hint="انتخاب یا تایپ">
+      <FormSection icon="chicken" title="نژاد" divided={false}>
+        <Field label="پرنده مادر" required hint="انتخاب یا تایپ">
         <Input
           value={customBirdName}
           onChange={e => setCustomBirdName(e.target.value)}
@@ -110,6 +112,7 @@ export function AddBirdModal({
       }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="set" /> تمام مقادیر از نژاد انتخاب‌شده کپی می‌شود.</span>
       </div>
+      </FormSection>
       <ErrorBox>{err}</ErrorBox>
     </Modal>
   );

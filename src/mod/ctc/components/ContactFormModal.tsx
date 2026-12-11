@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { Btn, BtnRow, DigitField, Field, Grid2, Input, Modal, PhoneField, Select, Textarea, ErrorBox } from '../../../shr/components/ui';
 import SmartSelect from '../../../shr/components/SmartSelect';
@@ -55,6 +56,8 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
       footer={modalFooter}
     >
       <div className="flex flex-col gap-4 p-4">
+        
+        <FormSection icon="contact_user" title="هویت" divided={false}>
         
         {/* ۱. نقش‌ها */}
         <Field label="نقش‌ها" required>
@@ -124,10 +127,11 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
           </div>
         </Grid2>
 
+        </FormSection>
+
         {/* ۳. بخش مشتری/فروشنده */}
         {(hasCustomer || hasSupplier) && (
-          <div className="border-t border-dashed pt-4 mt-2">
-            <div className="text-sm font-bold mb-3 text-gray-700">اطلاعات تجاری</div>
+          <FormSection icon="cash" title="تجاری" divided={false}>
             <Grid2>
               {hasCustomer && (
                 <Field label="نوع مشتری">
@@ -151,13 +155,12 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
                 </Field>
               </div>
             </Grid2>
-          </div>
+          </FormSection>
         )}
 
         {/* ۴. بخش کارگر */}
         {hasWorker && (
-          <div className="border-t border-dashed pt-4 mt-2">
-            <div className="text-sm font-bold mb-3 text-gray-700">مشخصات کارگر</div>
+          <FormSection icon="gear_config" title={t('role_worker')} divided={false}>
             <Grid2>
               <Field label="سمت / عنوان شغلی">
                 <Input placeholder="کارگر خط تولید" value={form.position || ''} onChange={e => setForm({ ...form, position: e.target.value })} />
@@ -176,16 +179,22 @@ export default function ContactFormModal({ open, setOpen, form, setForm, err, on
               <input type="checkbox" id="insurance" checked={form.insurance || false} onChange={e => setForm({...form, insurance: e.target.checked})} className="w-5 h-5 text-green-600 rounded border-gray-300 focus:ring-green-500" />
               <label htmlFor="insurance" className="text-sm font-semibold text-gray-700 cursor-pointer">تحت پوشش بیمه است</label>
             </div>
-          </div>
+          </FormSection>
         )}
 
         {/* ۵. اطلاعات بانکی (تک‌ستونه) */}
-        <BankAccountSection form={form} setForm={setForm} />
+        <FormSection icon="bank_building_gold" title={t('bank')} divided={false}>
+          <BankAccountSection form={form} setForm={setForm} />
+        </FormSection>
+
+        <FormSection icon="daily_log" title={t('label_notes')} divided={false}>
 
         {/* ۶. یادداشت */}
         <Field label={t('label_notes')}>
           <Textarea placeholder="یادداشت‌های خاص..." value={form.notes || ''} onChange={e => setForm({...form, notes: e.target.value})} />
         </Field>
+
+        </FormSection>
 
       </div>
     </Modal>

@@ -380,3 +380,90 @@ html[data-ui="bento"] .pm-ui-btn--primary {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+/* ─── Bento+ Unified Hooks for Layout, Form, Field & Segmented ─── */
+html[data-ui="bento"] .pm-ui-section-card {
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 3.5%, var(--card-solid)) 0%, var(--card-solid) 70%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 3px 10px -4px rgba(15, 23, 42, 0.08);
+}
+html[data-ui="bento"] .pm-ui-error-box {
+  border-radius: var(--r-md) !important;
+  border-inline-start: 3px solid var(--danger) !important;
+}
+html[data-ui="bento"] .pm-ui-locked {
+  border-radius: var(--r-md) !important;
+  background: color-mix(in srgb, var(--bg) 82%, var(--card-solid)) !important;
+}
+html[data-ui="bento"] .pm-ui-seg-tab {
+  border-radius: 11px !important;
+}
+html[data-ui="bento"] .pm-ui-seg-tab[data-active="true"] {
+  background: var(--card-solid) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-ui="bento"] .pm-ui-show-more {
+  border-radius: var(--r-md) !important;
+  background: var(--card-solid) !important;
+}
+html[data-ui="bento"].pm-low-power .pm-ui-section-card,
+html[data-ui="bento"].pm-low-power .pm-ui-seg-tab[data-active="true"] {
+  box-shadow: none !important;
+}
+
+/* ─── Bento+ Auto-Card Surface for Plain Modals (matching FormSection) & Module KPIs ─── */
+html[data-ui="bento"] .pm-ui-modal-surface:not(:has(.pm-ui-form-section)) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  box-shadow: var(--elev-1);
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-modal-surface:not(:has(.pm-ui-form-section)) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--elev-1);
+}
+html[data-ui="bento"] .pm-ui-kpi-card {
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, var(--card-solid)) 0%, var(--card-solid) 68%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 3px 10px -4px rgba(15, 23, 42, 0.08);
+}
+html[data-ui="bento"][data-theme="dark"] .pm-ui-kpi-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--elev-1);
+}
+html[data-ui="bento"] .pm-ui-kpi-row {
+  background: color-mix(in srgb, var(--bg) 70%, var(--card-solid)) !important;
+  border-radius: 12px;
+  padding: 8px 10px !important;
+  border-top: 1px solid var(--border) !important;
+}
+html[data-ui="bento"].pm-low-power .pm-ui-modal-surface:not(:has(.pm-ui-form-section)),
+html[data-ui="bento"].pm-low-power .pm-ui-kpi-card {
+  box-shadow: none !important;
+}
+
+/* [PHASE-1:MODAL-ANCHOR-AND-TYPE] */
+html[data-ui="bento"] .pm-ui-modal-backdrop[data-center="true"] {
+  align-items: flex-start !important;
+  padding-top: 8vh !important;
+}
+html[data-ui="bento"] .pm-ui-modal-dialog[data-full="false"]:has(.pm-ui-form-section) {
+  min-height: min(64vh, 540px);
+}
+html[data-ui="bento"] .pm-ui-modal-body {
+  overflow-anchor: none;
+}
+html[data-ui="bento"] .pm-ui-form-section > .pm-ui-sec-head {
+  font-size: var(--fs-sm, 13px) !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+  text-align: start;
+}
+html[data-ui="bento"] .pm-ui-modal-body label {
+  font-size: var(--fs-xs, 12px) !important;
+  font-weight: 600 !important;
+  color: var(--text-2, var(--muted)) !important;
+  opacity: 0.88;
+  text-align: start;
+}

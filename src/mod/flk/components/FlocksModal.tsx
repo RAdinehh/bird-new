@@ -235,7 +235,7 @@ export default function FlocksModal(props: FlocksModalProps) {
 
       <FlockDealSection form={form} setForm={setForm} showError={showError} markTouched={markTouched} />
 
-            <FormSection icon="breed" title="پرنده و نژاد" divided={false}>
+            <FormSection icon="breed" title={dt('breed')} divided={false}>
       <Grid2>
         <Field label={isSourceLinked ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="ui_privacy_lock" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> {dt('bird')}</span> : dt('bird')} required error={isSourceLinked ? undefined : showError('birdId')} onTouch={() => !isSourceLinked && markTouched('birdId')}>
           <SmartSelect

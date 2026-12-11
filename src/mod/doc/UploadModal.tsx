@@ -1,3 +1,4 @@
+import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
@@ -152,7 +153,8 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       </button>
 
       {/* دسته */}
-      <Field label="دسته‌ی فایل">
+      <FormSection icon="tag" title="دسته‌بندی" divided={false}>
+        <Field label="دسته‌ی فایل">
         <Select value={category} onChange={e => setCategory(e.target.value as DocCategory)}>
           {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map(c => (
             <option key={c} value={c} data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{CATEGORY_LABEL[c]}</option>
@@ -181,7 +183,9 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       ) : null}
 
       {/* برچسب‌ها */}
-      <Field label="برچسب‌ها" hint="با کاما جدا کن — فاکتور، رسید، ۱۴۰۵">
+      </FormSection>
+      <FormSection icon="daily_log" title={t('label_description')} divided={false}>
+        <Field label="برچسب‌ها" hint="با کاما جدا کن — فاکتور، رسید، ۱۴۰۵">
         <Input value={tags} onChange={e => setTags(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />
       </Field>
 
@@ -189,6 +193,8 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       <Field label={t('label_notes')}>
             <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
           </Field>
+
+      </FormSection>
 
       <ErrorBox>{err}</ErrorBox>
     </Modal>

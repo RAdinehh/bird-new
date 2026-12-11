@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * SexingModal — تفکیک جنسیت گله (اولین یا بازشماری)
@@ -198,7 +199,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
         </BtnRow>
       }
     >
-      <div className="pm-ui-form-section pm-sexing-section">
+      <FormSection icon="scale" title={t('unit_count')} divided={false}>
         <Grid2>
           <Field label="تعداد نر" required>
             <NumField
@@ -248,9 +249,9 @@ export default function SexingModal({ open, onClose, flock }: Props) {
             {guideMessage}
           </div>
         )}
-      </div>
+      </FormSection>
 
-      <div className="pm-ui-form-section pm-sexing-section">
+      <FormSection icon="date" title="زمان" divided={false}>
         <Field label="تاریخ تفکیک">
           <DatePicker value={date} onChange={setDate} />
         </Field>
@@ -258,7 +259,7 @@ export default function SexingModal({ open, onClose, flock }: Props) {
         <Field label={t('label_notes')}>
           <Input value={note} onChange={e => setNote(e.target.value)} placeholder={t('label_description')} />
         </Field>
-      </div>
+      </FormSection>
 
       <div className="pm-sexing-status-note">
         {isFirst

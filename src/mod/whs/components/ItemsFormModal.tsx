@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * ItemsFormModal — فرم افزودن/ویرایش قلم انبار
@@ -118,7 +119,8 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </BtnRow>
       }
     >
-      <Grid2>
+      <FormSection icon="inventory" title="قلم" divided={false}>
+        <Grid2>
         <Field
           label={t('label_category')}
           required
@@ -386,9 +388,10 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
         </div>
       )}
 
-      {!!extras && (
-        <>
-          {extras.title && <SectionTitle>{extras.title}</SectionTitle>}
+      </FormSection>
+
+      {!!extras && ((extras.needsExpiry && initStockNum > 0) || extras.needsWithdrawal || extras.needsStorage || isMedicine) && (
+        <FormSection icon="tag" title="تکمیلی" divided={false}>
           {extras.needsExpiry && initStockNum > 0 && (
             <Grid2>
               <Field label="تاریخ انقضا" error={showError?.('expireDate')} onTouch={() => markTouched?.('expireDate')}>
@@ -446,29 +449,32 @@ export default function ItemsFormModal(props: ItemsFormModalProps) {
               markTouched={markTouched}
             />
           )}
-        </>
+        </FormSection>
       )}
 
       {currentCat === 'herbal' && (
-        <div style={{ marginTop: 12, marginBottom: 12 }}>
-          <SectionTitle>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <OptionIcon icon="herbal" size={UI_TOKENS.icon.sectionHeader} moduleId="whs" /> اطلاعات گیاهی (طب سنتی)
-            </span>
-          </SectionTitle>
+        <FormSection icon="herbal" title="گیاهی" divided={false}>
           <HerbalForm item={form} hideIdentityFields updateItem={(patch: any) => setForm({ ...form, ...patch, herbalDetails: { ...(form.herbalDetails || {}), ...(patch.herbalDetails || {}), name: form.name, form: form.subCategory || (patch.herbalDetails?.form ?? '') } })} />
-        </div>
+        </FormSection>
       )}
 
-      {currentCat === 'feed' && <FeedNutritionFields form={form} update={(patch) => setForm({ ...form, ...patch })} />}
+      {currentCat === 'feed' && (
+        <FormSection icon="feed" title="تغذیه" divided={false}>
+          <FeedNutritionFields form={form} update={(patch) => setForm({ ...form, ...patch })} />
+        </FormSection>
+      )}
 
       {currentCat === 'equipment' && (
-        <EquipmentInfoFields form={form} update={(patch) => setForm({ ...form, ...patch })} halls={halls} />
+        <FormSection icon="gear_config" title={t('equipment_item')} divided={false}>
+          <EquipmentInfoFields form={form} update={(patch) => setForm({ ...form, ...patch })} halls={halls} />
+        </FormSection>
       )}
 
       <Field label={t('label_notes')} error={showError?.('notes')} onTouch={() => markTouched?.('notes')}>
-        <Textarea placeholder="مثلاً یادداشت یا توضیح تکمیلی" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
-      </Field>
+
+              <Textarea placeholder="مثلاً یادداشت یا توضیح تکمیلی" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+
+            </Field>
 
       {err && <ErrorBox>{err}</ErrorBox>}
     </Modal>

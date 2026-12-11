@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -59,7 +60,8 @@ export default function ProductionFormModal(props: Props) {
         title={form.id ? 'ویرایش تخم‌گذاری' : 'ثبت تخم‌گذاری'}
         footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
-        <Grid2>
+        <FormSection icon="flock" title="زمان" divided={false}>
+          <Grid2>
           <Field label={t('flock')} required>
             <SmartSelect
               value={form.flockId}
@@ -80,7 +82,9 @@ export default function ProductionFormModal(props: Props) {
           </div>
         ) : null}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} moduleId="egg" /> تخم‌گذاری</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="egg" title="تخم‌گذاری" divided={false}>
 
         <Grid2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0, minWidth: 0 }}>
@@ -183,7 +187,9 @@ export default function ProductionFormModal(props: Props) {
           </div>
         )}
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.sectionHeader} moduleId="egg" /> وزن (اختیاری)</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="scale" title="تکمیلی" divided={false}>
         <Field label="وزن میانگین تخم" hint={t('label_optional')} error={vErrors.avgWeight}>
           <NumField placeholder="۰" value={form.avgWeight} onChange={(e: any) => setForm({ ...form, avgWeight: e.target.value })} unit={t('unit_gram')} min={0} />
         </Field>
@@ -192,6 +198,8 @@ export default function ProductionFormModal(props: Props) {
         <Field label={t('label_notes')}>
             <Textarea placeholder={t('label_description')} value={form.notes} onChange={(e: any) => setForm({ ...form, notes: e.target.value })} />
           </Field>
+
+        </FormSection>
 
         <ErrorBox>{err}</ErrorBox>
       </Modal>

@@ -16,7 +16,7 @@ export default function WarehouseKpiBar({ items, movements }: Props) {
         kpi.lowStockCount +
         kpi.expiringSoonCount +
         kpi.expiredCount;
-    return (<div style={{
+    return (<div className="pm-ui-kpi-grid" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
             gap: 'var(--sp-2)',

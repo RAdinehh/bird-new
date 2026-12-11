@@ -1,3 +1,4 @@
+import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -794,7 +795,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
         {/* ═══  اطلاعات قرارداد ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="handshake_deal_green" size={UI_TOKENS.icon.fieldControl} style={{ marginLeft: 6 }} />اطلاعات قرارداد</div>
+        <FormSection icon="handshake_deal_green" title="قرارداد" divided={false}>
 
         <Grid2>
           <Field label="شماره قرارداد" error={showError?.('dealNumber')} onTouch={() => markTouched?.('dealNumber')}>
@@ -836,7 +837,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </Field>
 
         {/* ═══ محدوده زمانی ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="date" size={UI_TOKENS.icon.fieldControl} style={{ marginLeft: 6 }} />محدوده زمانی</div>
+        </FormSection>
+        <FormSection icon="date" title="زمان" divided={false}>
 
         <Grid2>
           <Field label="تاریخ شروع" error={showError?.('startDate')} onTouch={() => markTouched?.('startDate')}>
@@ -848,7 +850,8 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         </Grid2>
 
         {/* ═══  مالی و تسویه ═══ */}
-        <div style={{ paddingTop: 8, marginTop: 4, borderTop: '1px dashed var(--border)', fontSize: 'var(--fs-base)', fontWeight: 700, color: 'var(--text)', letterSpacing: '.3px' }}><AppIcon name="coin_stack_gold" size={UI_TOKENS.icon.fieldControl} style={{ marginLeft: 6 }} />مالی و تسویه</div>
+        </FormSection>
+        <FormSection icon="cash" title="مالی" divided={false}>
 
         <Grid2>
           <Field label="مبلغ قرارداد" error={showError?.('value')} onTouch={() => markTouched?.('value')}>
@@ -1603,6 +1606,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
           </Field>
 
         {err && <ErrorBox>{err}</ErrorBox>}
+      </FormSection>
       </Modal>
     </PageContainer>
   );

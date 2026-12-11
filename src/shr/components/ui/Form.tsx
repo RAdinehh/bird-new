@@ -6,7 +6,7 @@ export function Checkbox({ checked, onChange, label, disabled, ariaLabel }: {
   label?: string; disabled?: boolean; ariaLabel?: string;
 }) {
   return (
-    <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8,
+    <label className="pm-ui-checkbox" style={{ display: 'inline-flex', alignItems: 'center', gap: 8,
       cursor: disabled ? 'not-allowed' : 'pointer',
       opacity: disabled ? 0.55 : 1, userSelect: 'none' }}>
       <input type="checkbox" checked={checked}
@@ -27,7 +27,7 @@ export function RadioGroup<T extends string | number>({
 }) {
   const groupName = name || 'radio-' + Math.random().toString(36).slice(2, 8);
   return (
-    <div role="radiogroup" style={{ display: 'flex',
+    <div className="pm-ui-radio-group" role="radiogroup" style={{ display: 'flex',
       flexDirection: direction === 'row' ? 'row' : 'column',
       gap: direction === 'row' ? 16 : 8, flexWrap: 'wrap' }}>
       {options.map(opt => (
@@ -49,7 +49,7 @@ export function RadioGroup<T extends string | number>({
 export function ErrorBox({ children }: { children: React.ReactNode }) {
   if (!children) return null;
   return (
-    <div style={{
+    <div className="pm-ui-error-box" role="alert" style={{
       padding: '8px 12px',
       background: 'var(--danger-soft)',
       border: '1px solid var(--danger)',

@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * SettlementDetailModal.tsx — نمایش جزئیات تسویه دوره‌ای
@@ -90,7 +91,7 @@ export default function SettlementDetailModal({
       </div>
 
       {/*  اطلاعات */}
-      <SectionTitle>اطلاعات</SectionTitle>
+      <FormSection icon="daily_log" title="اطلاعات" divided={false}>
       <Row l="شماره قرارداد" v={deal.dealNumber || '—'} />
       <Row l="نوع معامله" v={DEAL_LABEL[deal.type] || deal.type} />
       <Row l="طرف حساب" v={party?.name || '—'} />
@@ -98,7 +99,8 @@ export default function SettlementDetailModal({
       <Row l={t('label_date_to')} v={fmt.date(settlement.periodEnd)} />
 
       {/*  فروش‌های دوره */}
-      <SectionTitle>فروش‌های دوره ({fmt.count(salesSnapshot.length)})</SectionTitle>
+      </FormSection>
+      <FormSection icon="export_report" title={<>فروش‌های دوره ({fmt.count(salesSnapshot.length)})</>} divided={false}>
       {salesSnapshot.length === 0 ? (
         <div style={{ padding: 'var(--sp-4)', textAlign: 'center', color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>
           فروشی در این دوره ثبت نشده است
@@ -120,7 +122,8 @@ export default function SettlementDetailModal({
       )}
 
       {/*  خلاصه مالی */}
-      <SectionTitle>خلاصه مالی</SectionTitle>
+      </FormSection>
+      <FormSection icon="cash" title="مالی" divided={false}>
       <Row l="فروش کل" v={`${fmt.money(settlement.grossSales || 0)}`} />
       <Row l="کمیسیون" v={`${fmt.money(settlement.commission || 0)}`} />
       <Row l="خالص قابل پرداخت" v={`${fmt.money(settlement.netPayable || 0)}`} />
@@ -172,6 +175,8 @@ export default function SettlementDetailModal({
           </BtnRow>
         </>
       )}
+
+      </FormSection>
 
       <BtnRow>
         <Btn variant="primary" onClick={onClose}>{t('action_close')}</Btn>

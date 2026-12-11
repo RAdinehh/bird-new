@@ -5,7 +5,7 @@ export function Grid2({ children }: { children: React.ReactNode }) {
   const count = React.Children.toArray(children).filter(Boolean).length;
   const cols = count >= 2 ? 2 : 1;
   return (
-    <div style={{
+    <div className="pm-ui-grid pm-ui-grid-2" style={{
       display: 'grid',
       gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
       gap: 'var(--sp-2)',
@@ -16,7 +16,7 @@ export function Grid3({ children }: { children: React.ReactNode }) {
   const count = React.Children.toArray(children).filter(Boolean).length;
   const cols = count >= 3 ? 3 : count >= 2 ? 2 : 1;
   return (
-    <div style={{
+    <div className="pm-ui-grid pm-ui-grid-3" style={{
       display: 'grid',
       gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
       gap: 'var(--sp-2)',
@@ -24,11 +24,11 @@ export function Grid3({ children }: { children: React.ReactNode }) {
   );
 }
 export function PageContainer({ children, bottomPad }: { children: React.ReactNode; bottomPad?: number }) {
-  return <div style={{ padding: 'var(--sp-3)', paddingBottom: bottomPad ? `calc(var(--sp-3) + ${bottomPad}px)` : 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>{children}</div>;
+  return <div className="pm-ui-page" style={{ padding: 'var(--sp-3)', paddingBottom: bottomPad ? `calc(var(--sp-3) + ${bottomPad}px)` : 'var(--sp-3)', display: 'flex', flexDirection: 'column', gap: 'var(--sp-3)' }}>{children}</div>;
 }
 export function SectionTitle({ children, first }: { children: React.ReactNode; first?: boolean }) {
   return (
-    <div style={{
+    <div className="pm-ui-sec-head" data-divided={first ? 'false' : 'true'} style={{
       paddingTop: first ? 0 : 12,
       marginTop: first ? 0 : 4,
       borderTop: first ? 'none' : '1px dashed var(--border)',
@@ -47,7 +47,7 @@ export function SectionTitle({ children, first }: { children: React.ReactNode; f
  */
 export function Section({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div style={{
+    <div className="pm-ui-section-card" style={{
       background: 'var(--card)',
       border: '1px solid var(--border)',
       borderRadius: 'var(--r-lg)',

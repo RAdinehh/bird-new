@@ -68,36 +68,62 @@ export default function BottomNav() {
           50%  { transform: translateX(44%); opacity: 0.92; }
           100% { transform: translateX(-44%); opacity: 0.62; }
         }
+        /* ─── حالت کلاسیک: نوار پایین ساده، چسبیده به کف و بدون افکت بنتو ─── */
         .pm-bottom-nav-wrap {
           position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          max-width: 480px;
+          margin: 0 auto;
+          z-index: 20;
+          pointer-events: none;
+        }
+        .pm-bottom-nav-bento-frame {
+          position: relative;
+          border-radius: 0;
+          padding: 0;
+          overflow: hidden;
+          pointer-events: auto;
+          background: transparent;
+          border-top: 1px solid var(--border);
+        }
+        .pm-bottom-nav-gradient-track {
+          display: none;
+        }
+        .pm-bottom-nav-shell {
+          position: relative;
+          z-index: 1;
+          background: var(--card-solid, #fff);
+          border-radius: 0;
+          display: flex;
+          padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+          box-shadow: none;
+        }
+
+        /* ─── حالت بنتو: نوار شناور کپسولی با قاب و هاله‌ی متحرک ─── */
+        html[data-ui="bento"] .pm-bottom-nav-wrap {
           bottom: calc(14px + env(safe-area-inset-bottom));
           left: 14px;
           right: 14px;
           max-width: 452px;
-          margin: 0 auto;
-          z-index: 20;
-          pointer-events: none;
-          box-shadow: none;
-          filter: none;
         }
-        .pm-bottom-nav-bento-frame {
-          position: relative;
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame {
           border-radius: 25px;
           padding: 1px;
-          overflow: hidden;
-          pointer-events: auto;
-          box-shadow: none;
-          filter: none;
+          border-top: none;
           background: color-mix(in srgb, var(--border) 74%, transparent);
+          box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.16);
         }
-        .pm-bottom-nav-gradient-track {
+        html[data-ui="bento"] .pm-bottom-nav-gradient-track {
+          display: block;
           position: absolute;
           inset: 0;
           border-radius: inherit;
           overflow: hidden;
           pointer-events: none;
         }
-        .pm-bottom-nav-gradient-comet {
+        html[data-ui="bento"] .pm-bottom-nav-gradient-comet {
           position: absolute;
           top: -50%;
           bottom: -50%;
@@ -118,27 +144,27 @@ export default function BottomNav() {
           animation: pmBorderCometGlide 9.5s ease-in-out infinite;
           pointer-events: none;
         }
-        .pm-bottom-nav-shell {
-          position: relative;
-          z-index: 1;
-          background: var(--card-solid, #fff);
+        html[data-ui="bento"] .pm-bottom-nav-shell {
           -webkit-backdrop-filter: blur(20px) saturate(1.3);
           backdrop-filter: blur(20px) saturate(1.3);
           border-radius: 24px;
-          display: flex;
           padding: 7px 6px;
-          box-shadow: none;
-        }
-        html[data-ui="bento"] .pm-bottom-nav-shell {
           background: linear-gradient(
             180deg,
-            color-mix(in srgb, var(--accent) 2.5%, var(--card-solid, #fff)) 0%,
-            var(--card-solid, #fff) 60%
+            color-mix(in srgb, var(--accent) 5%, var(--card-solid, #fff)) 0%,
+            var(--card-solid, #fff) 65%
           );
         }
-        html[data-ui="bento"].pm-low-power .pm-bottom-nav-gradient-comet,
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-bento-frame {
+          box-shadow: none;
+        }
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-gradient-comet {
+          animation: none !important;
+          transform: translateX(0%);
+          opacity: 0.45;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .pm-bottom-nav-gradient-comet {
+          html[data-ui="bento"] .pm-bottom-nav-gradient-comet {
             animation: none !important;
             transform: translateX(0%);
             opacity: 0.45;

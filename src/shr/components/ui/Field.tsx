@@ -64,6 +64,7 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
 
   return (
     <div
+      className="pm-ui-field"
       style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}
       onInput={handleInput}
       onBlurCapture={handleBlur}
@@ -170,7 +171,7 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
 /** کادر نمایشی استاندارد برای فیلدهای قفل‌شده و فقط-خواندنی */
 export function LockedValue({ value }: { value: React.ReactNode }) {
   return (
-    <div style={{
+    <div className="pm-ui-locked" style={{
       height: 38,
       display: 'flex',
       alignItems: 'center',

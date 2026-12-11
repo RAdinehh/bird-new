@@ -1,3 +1,4 @@
+import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { detectConceptId } from '../../shr/icons/detect';
@@ -190,7 +191,8 @@ export default function BreedForm({
       title={initialData.id ? 'ویرایش نژاد' : 'افزودن نژاد'}
       footer={<BtnRow><Btn variant="primary" onClick={onSubmit}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
     >
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+      <FormSection icon="chicken" title={t('breed')} divided={false}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <Field label={t('bird')} required error={errors.birdId?.message}>
           <Controller
             name="birdId"
@@ -297,7 +299,11 @@ export default function BreedForm({
           </StandardInfoBox>
         )}
 
-      <Field
+      </FormSection>
+
+      <FormSection icon="scale" title="رشد" divided={false}>
+
+        <Field
         label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
           ضریب تبدیل غذایی (FCR)
           {(() => {
@@ -338,6 +344,8 @@ export default function BreedForm({
           }}
         />
       </Field>
+
+      </FormSection>
 
       <ErrorBox>{businessError}</ErrorBox>
     </Modal>

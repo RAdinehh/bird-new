@@ -17,6 +17,8 @@ export function TabButton({ active, onClick, children }: {
   return (
     <button
       type="button"
+      className="pm-ui-seg-tab"
+      data-active={active ? 'true' : 'false'}
       onClick={onClick}
       style={{
         flex: 1,
@@ -42,6 +44,7 @@ export function ShowMoreButton({ count, onClick }: { count: number; onClick: () 
   return (
     <button
       type="button"
+      className="pm-ui-show-more"
       onClick={onClick}
       style={{
         width: '100%',

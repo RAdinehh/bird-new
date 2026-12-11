@@ -36,7 +36,7 @@ import { calculateMortality } from '../../../shr/calc/formulas/mortality';
 import { calculateStockingDensity } from '../../../shr/calc/formulas/stocking';
 import { useHal } from '../../hal/store';
 import { AppIcon } from '../../../shr/icons/AppIcons';
-import { BentoGrid, BentoStatTile, formatEventReasonFa } from '../../../shr/components/bento/BentoPrimitives';
+import { BentoGrid, BentoStatTile, formatEventReasonFa, formatEventTypeFa } from '../../../shr/components/bento/BentoPrimitives';
 
 const REASON_OPTIONS: { value: FlockEventReasonCode; label: string; icon: string }[] = [
   { value: 'data_entry_error', label: 'خطای ثبت', icon: 'invoice' },
@@ -468,15 +468,15 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
               <span style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 600, marginLeft: 4 }}>فیلتر:</span>
               <Chip active={filter === 'all'} onClick={() => setFilter('all')}>{t('label_all')}</Chip>
-              {FILTER_TYPES.map(t => {
-                const n = typeCounts.get(t) || 0;
-                if (n === 0) return null;
-                return (
-                  <Chip key={t} active={filter === t} onClick={() => setFilter(filter === t ? 'all' : t)}>
-                    {TYPE_INFO[t].icon} {TYPE_INFO[t].label} ({fmt.count(n)})
-                  </Chip>
-                );
-              })}
+              {FILTER_TYPES.map(evType => {
+                  const n = typeCounts.get(evType) || 0;
+                  if (n === 0) return null;
+                  return (
+                    <Chip key={evType} active={filter === evType} onClick={() => setFilter(filter === evType ? 'all' : evType)}>
+                      <OptionIcon icon={TYPE_INFO[evType].icon} prefer="svg" size={UI_TOKENS.icon.inlineHint} moduleId="flk" /> <span>{(() => { const formatted = formatEventTypeFa(TYPE_INFO[evType].label) || TYPE_INFO[evType].label; return formatted.toLowerCase() === 'mortality' ? String(t('mortality')) : formatted; })()}</span> ({fmt.count(n)})
+                    </Chip>
+                  );
+                })}
             </div>
           ) : (
             <div />
@@ -534,7 +534,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
           </div>
 
           {/* فیلد ۲ — دلیل + توضیح */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(130px, 100%), 1fr))', gap: 8 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 700 }}>دلیل</span>
               <SmartSelect
@@ -555,7 +555,7 @@ export default function FlockHistoryModal({ open, onClose, flock }: Props) {
             <div style={{ padding: 'var(--sp-2) var(--sp-3)', background: 'var(--danger-soft)', border: '1px solid rgba(239,68,68,.3)', borderRadius: 'var(--r-md)', color: 'var(--danger)', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>{validationError}</div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(130px, 100%), 1fr))', gap: 8 }}>
             <button type="button" onClick={handleSaveCorrection} disabled={num === 0 || newCount < 0} style={{
               height: 40,
               background: (num === 0 || newCount < 0) ? 'var(--input-bg)' : 'var(--accent)',
@@ -951,7 +951,7 @@ function AuditRow({ ev }: { ev: FlockSexBalanceEvent }) {
 }
 
 function EventRow({ e, onRevoke }: { e: FlockEvent; onRevoke: () => void }) {
-  const info = TYPE_INFO[e.type] || { icon: 'daily_log', label: e.type, tone: 'var(--muted)' };
+  const info = TYPE_INFO[e.type] || { icon: 'daily_log', label: formatEventTypeFa(e.type) || e.type, tone: 'var(--muted)' };
   const isRevoked = e.revoked === true;
   const isRevokeAction = !!e.linkedEventId;
   const canRevoke = !isRevoked && !isRevokeAction && e.type !== 'add' && e.type !== 'correction';

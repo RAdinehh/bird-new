@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -67,7 +68,8 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
-      <Field label="نام گله" required>
+      <FormSection icon="flock" title={t('flock')} divided={false}>
+        <Field label="نام گله" required>
         <Input
           placeholder={t('label_name')}
           value={form.name}
@@ -113,8 +115,10 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
         </Field>
       </Grid2>
 
+      </FormSection>
+
       {sourceData && (sourceData.maleCount || sourceData.femaleCount || sourceData.unknownCount) ? (
-        <>
+        <FormSection icon="scale" title={t('label_gender')} divided={false}>
           <div style={{ padding: 8, background: 'var(--accent-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--accent)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> جنسیت از نتیجه هچ</span> — در صورت نیاز اصلاح کنید
           </div>
@@ -129,11 +133,11 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
           <Field label={t('status_unknown')} hint="پرنده‌هایی که جنسیتشان معلوم نیست">
             <Input type="text" inputMode="numeric" placeholder="۰" value={form.unknownCount ?? ''} onChange={e => setForm({ ...form, unknownCount: e.target.value })} />
           </Field>
-        </>
+        </FormSection>
       ) : null}
 
       {sourceData && sourceData.unitPrice ? (
-        <>
+        <FormSection icon="cash" title="هزینه‌ها" divided={false}>
           <div style={{ padding: 8, background: 'var(--warn-soft)', borderRadius: 'var(--r-md)', fontSize: 'var(--fs-xs)', color: 'var(--warn)', fontWeight: 600, marginTop: 4, marginBottom: 6 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="purchase" size={UI_TOKENS.icon.inlineHint} moduleId="inc" /> هزینه‌های تخم خریداری‌شده</span>
           </div>
@@ -161,13 +165,15 @@ export default function FlockCreateModal(props: FlockCreateModalProps) {
               </div>
             );
           })()}
-        </>
+        </FormSection>
       ) : null}
 
       {sourceData && sourceData.layingStartDay ? (
-        <Field label="سن تخم‌گذاری (روز)" hint="از استاندارد نژاد — قابل ویرایش">
+        <FormSection icon="egg" title="تخم‌گذاری" divided={false}>
+          <Field label="سن تخم‌گذاری (روز)" hint="از استاندارد نژاد — قابل ویرایش">
           <Input type="text" inputMode="numeric" placeholder="۰" value={form.layingStartDay ?? ''} onChange={e => setForm({ ...form, layingStartDay: e.target.value })} />
         </Field>
+        </FormSection>
       ) : null}
     </Modal>
   );

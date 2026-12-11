@@ -115,7 +115,7 @@ export default function FlockDetailsSection({ form, setForm, showError, markTouc
 
       </FormSection>
 
-      <FormSection icon="daily_log" title="تنظیمات تکمیلی" divided={false}>
+      <FormSection icon="daily_log" title="تکمیلی" divided={false}>
       {vaccineEnabled && (
         <Field
           label="برنامه واکسن"

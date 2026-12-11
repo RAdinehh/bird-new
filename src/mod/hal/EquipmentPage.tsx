@@ -342,6 +342,7 @@ export default function EquipmentPage({ active = true }: { active?: boolean } = 
             );
           })}
 
+          <div data-bottom-spacer="hal-equip" style={{ height: 84 }} aria-hidden="true" />
         </>
       )}
 

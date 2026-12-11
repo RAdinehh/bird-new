@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -57,7 +58,8 @@ export default function FormModal(props: FormModalProps) {
   return (
     <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش ثبت روزانه' : 'ثبت روزانه جدید'}
       footer={<BtnRow><Btn variant="primary" onClick={save}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}>
-      <Grid2>
+      <FormSection icon="cal_today" title="زمان" divided={false}>
+        <Grid2>
         <Field label={t('label_date')} required error={showError('date')} onTouch={() => markTouched('date')}>
           <DatePicker value={form.date} onChange={v => setForm({ ...form, date: v })} autoToday />
         </Field>
@@ -87,39 +89,53 @@ export default function FormModal(props: FormModalProps) {
       </Field>
 
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="climate" size={UI_TOKENS.icon.sectionHeader} moduleId="dlg" /> محیط و پرنده</span></SectionTitle>
+      </FormSection>
+
+
+      <FormSection icon="climate" title="محیط" divided={false}>
       <EnvironmentSection form={form} setForm={setForm} vErrors={vErrors} showError={showError} markTouched={markTouched} />
 
-      <SectionTitle><span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="dlg" /><span>تغذیه و آب</span></span></SectionTitle>
+      </FormSection>
+
+      <FormSection icon="feed" title="تغذیه" divided={false}>
       <FeedSection form={form} setForm={setForm} vErrors={vErrors} showError={showError} markTouched={markTouched} />
+
+      </FormSection>
 
       {isLayerType && !isFlockMature && selectedFlock && (
         <AlertBox tone="warn" variant="dashed" style={{ marginBottom: 8 }}>گله هنوز به سن تخم‌گذاری نرسیده ({fmt.int(getAgeDays(selectedFlock))} از {fmt.int(selectedFlock.layingStartDay)} روز)؛ فرم پس از بلوغ فعال می‌شود.</AlertBox>
       )}
 
       {isLayerFlock && (
-        <>
-          <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.sectionHeader} moduleId="dlg" /> تخم و وزن</span></SectionTitle>
+        <FormSection icon="egg" title="تولید" divided={false}>
           <EggsWeightSection form={form} setForm={setForm} vErrors={vErrors} flockAliveCount={flockAliveCount} showError={showError} markTouched={markTouched} />
-        </>
+        </FormSection>
       )}
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="meds" size={UI_TOKENS.icon.sectionHeader} moduleId="dlg" /> سلامت</span></SectionTitle>
+      <FormSection icon="meds" title="سلامت" divided={false}>
       <HealthSection
         form={form} setForm={setForm} vErrors={vErrors}
         flockAliveCount={flockAliveCount}
         vaccineEnabled={vaccineEnabled}
         medicineEnabled={medicineEnabled} showError={showError} markTouched={markTouched} />
 
-      <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="daily_log" size={UI_TOKENS.icon.sectionHeader} moduleId="dlg" /> یادداشت روز</span></SectionTitle>
+      </FormSection>
+
       <Field label={t('label_notes')}>
-        <Textarea
-          rows={3}
-          placeholder={t('label_description')}
-          value={form.notes}
-          onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-        />
-      </Field>
+
+              <Textarea
+
+                rows={3}
+
+                placeholder={t('label_description')}
+
+                value={form.notes}
+
+                onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
+
+              />
+
+            </Field>
 
 
       {err && <ErrorBox>{err}</ErrorBox>}

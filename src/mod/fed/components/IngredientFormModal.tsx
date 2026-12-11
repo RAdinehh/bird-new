@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 import { getWhsItemIcon } from '../../whs/helpers';
@@ -35,7 +36,8 @@ export default function IngredientFormModal(props: Props) {
         title={form.id ? 'ویرایش ماده' : 'افزودن ماده اولیه'}
         footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
       >
-        {!form.id && (
+        <FormSection icon="tag" title="هویت" divided={false}>
+          {!form.id && (
           <Field label="انتخاب از کتابخانه" hint="یکی از مواد پیش‌فرض را انتخاب کنید">
             <SmartSelect
               value={form.standardKey}
@@ -73,7 +75,9 @@ export default function IngredientFormModal(props: Props) {
           </Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> ترکیبات</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="feed" title="ترکیبات" divided={false}>
         <Grid2>
           <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="انرژی (kcal/kg)"><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} min={0} unit="kcal" /></Field>
@@ -91,13 +95,17 @@ export default function IngredientFormModal(props: Props) {
           <Field label={t('nutrient_lysine')}><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="scale" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> محدوده استفاده در جیره</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="scale" title="مصرف" divided={false}>
         <Grid2>
           <Field label="حداقل" hint="۰ = بدون محدودیت"><NumField value={form.minPercent} onChange={e => setForm({ ...form, minPercent: e.target.value })} unit="٪" min={0} /></Field>
           <Field label="حداکثر" hint="۰ = بدون محدودیت"><NumField value={form.maxPercent} onChange={e => setForm({ ...form, maxPercent: e.target.value })} unit="٪" max={100} min={0} /></Field>
         </Grid2>
 
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="inventory" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> اتصال به انبار</span></SectionTitle>
+        </FormSection>
+
+        <FormSection icon="inventory" title={t('inventory')} divided={false}>
         <Field label="کالای مرتبط" hint="اگر وصل شود، موجودی خودکار کم و قیمت از انبار خونده می‌شود">
 <SmartSelect
               value={form.stockItemId}
@@ -116,6 +124,8 @@ export default function IngredientFormModal(props: Props) {
         <Field label={t('label_notes')}>
             <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </Field>
+
+        </FormSection>
 
         <ErrorBox>{err}</ErrorBox>
       </Modal>

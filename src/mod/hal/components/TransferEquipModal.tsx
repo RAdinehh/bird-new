@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -88,7 +89,8 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
       }
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Field label="مبدأ فعلی">
+        <FormSection icon="hall" title="مسیر" divided={false}>
+          <Field label="مبدأ فعلی">
           <div style={{
             height: 38, display: 'flex', alignItems: 'center',
             padding: '0 12px', background: 'var(--bg)',
@@ -126,7 +128,11 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
           </Field>
         )}
 
-        <Grid2>
+        </FormSection>
+
+        <FormSection icon="cal_today" title="جزئیات" divided={false}>
+
+          <Grid2>
           {maxQty > 1 && (
             <Field label={`تعداد جابجایی (از ${fmt.count(maxQty)} ${getUnitLabel(equipment.unit)})`} required>
               <NumField
@@ -149,6 +155,7 @@ export default function TransferEquipModal({ open, onClose, equipment, halls, zo
             placeholder={t('label_description')}
           />
         </Field>
+        </FormSection>
       </div>
     </Modal>
   );

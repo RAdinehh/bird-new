@@ -1,3 +1,4 @@
+import { FormSection } from '../../../shr/components/ui/FormSection';
 import { t } from '../../../shr/domain/dictionary';
 import { OptionIcon } from '../../../shr/components/OptionIcon';
 /**
@@ -54,7 +55,8 @@ export default function SellModal(props: SellModalProps) {
       }
     >
       {err && <ErrorBox>{err}</ErrorBox>}
-      <Field label={t('buyer')} required>
+      <FormSection icon="cash" title={t('sale')} divided={false}>
+        <Field label={t('buyer')} required>
         {customers.length === 0 ? (
           <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--muted)', padding: 10, textAlign: 'center' }}>
             مخاطبی نیست
@@ -104,6 +106,7 @@ export default function SellModal(props: SellModalProps) {
           <span>{fmt.money(total)}</span>
         </div>
       )}
+      </FormSection>
     </Modal>
   );
 }
