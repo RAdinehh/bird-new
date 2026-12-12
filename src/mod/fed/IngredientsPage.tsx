@@ -6,8 +6,6 @@ import { getSmartFeedIcon, type AppIconKey } from '../../shr/icons/AppIcons';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo, useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
-import { useValidation } from '../../shr/validation/useValidation';
-import { IngredientSchema } from '../../shr/validation/rules/fed';
 import { emptyForm as empty, type F } from './types-ingredients';
 import IngredientFormModal from './components/IngredientFormModal';
 import { useFed, CATEGORY_LABEL, CATEGORY_ICON, type Ingredient } from './store';
@@ -35,7 +33,6 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<F>(empty());
-  const [err, setErr] = useState('');
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showHidden, setShowHidden] = useState(false);
@@ -89,7 +86,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
   const openNew = () => {
     const lastR = ingredients.filter(x => x.category).slice().reverse()[0];
-    setForm({ ...empty(), ...(lastR?.category ? { category: lastR.category } : {}) }); setErr(''); setOpen(true);
+    setForm({ ...empty(), ...(lastR?.category ? { category: lastR.category } : {}) }); setOpen(true);
   };
   useFab(active && ingredients.length > 0 ? { label: 'افزودن ماده اولیه', onClick: openNew } : null);
 
@@ -126,7 +123,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
       standardKey: it.standardKey || '',
       notes: it.notes || ''
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
 
   const toggleHide = (it: Ingredient) => {
@@ -135,30 +132,6 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫','.')) || 0 : 0;
 
-  // ═══ اعتبارسنجی زنده ═══
-  const { errors: vErrors } = useValidation(
-    IngredientSchema,
-    {
-      name: form.name || '',
-      category: form.category || 'energy',
-      protein: num(form.protein),
-      energy: num(form.energy),
-      fat: num(form.fat),
-      fiber: num(form.fiber),
-      calcium: num(form.calcium),
-      phosphorus: num(form.phosphorus),
-      methionine: num(form.methionine),
-      lysine: num(form.lysine),
-      minPercent: num(form.minPercent),
-      maxPercent: num(form.maxPercent),
-      price: num(form.price),
-      stockItemId: form.stockItemId || '',
-      isCore: false,
-      isHidden: false,
-      standardKey: '',
-      notes: form.notes || '',
-    },
-  );
 
   // ─── Multi-Select ───
   const ms = useMultiSelect({
@@ -186,32 +159,27 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
     if (ms.selectionMode) setExpandedId(null);
   }, [ms.selectionMode]);
 
-  const save = async () => {
-
-    // جلوگیری قاطع از نام تکراری ماده اولیه
-    if (!form.id) {
-      const _trimmed = form.name.trim();
-      const _dup = ingredients.find((x) => x.name.trim() === _trimmed);
-      if (_dup) {
-        toastMsg.error(`ماده اولیهای با نام «${_dup.name}» قبلاً ثبت شده. لطفاً نام دیگری انتخاب کنید یا همان را ویرایش کنید.`);
-        return;
-      }
-    }
-
-    if (form.name.trim() === '') { setErr('نام ماده را وارد کنید'); return; }
+  const save = (formData: F) => {
     const data = {
-      name: form.name.trim(), category: form.category,
-      protein: num(form.protein), energy: num(form.energy),
-      fat: num(form.fat), fiber: num(form.fiber),
-      calcium: num(form.calcium), phosphorus: num(form.phosphorus),
-      methionine: num(form.methionine), lysine: num(form.lysine),
-      minPercent: num(form.minPercent), maxPercent: num(form.maxPercent),
-      price: num(form.price), stockItemId: form.stockItemId,
-      standardKey: form.standardKey,
-      notes: form.notes.trim()
+      name: formData.name.trim(),
+      category: formData.category,
+      protein: num(formData.protein),
+      energy: num(formData.energy),
+      fat: num(formData.fat),
+      fiber: num(formData.fiber),
+      calcium: num(formData.calcium),
+      phosphorus: num(formData.phosphorus),
+      methionine: num(formData.methionine),
+      lysine: num(formData.lysine),
+      minPercent: num(formData.minPercent),
+      maxPercent: num(formData.maxPercent),
+      price: num(formData.price),
+      stockItemId: formData.stockItemId,
+      standardKey: formData.standardKey,
+      notes: formData.notes.trim(),
     };
-    if (form.id === undefined) addIngredient(data);
-    else updateIngredient(form.id, data);
+    if (formData.id === undefined) addIngredient(data);
+    else updateIngredient(formData.id, data);
     setOpen(false);
   };
 
@@ -409,14 +377,11 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
 
       <IngredientFormModal
         open={open}
-        setOpen={setOpen}
-        form={form}
-        setForm={setForm}
-        err={err}
-        vErrors={vErrors}
+        onClose={() => setOpen(false)}
+        initialData={form}
+        ingredients={ingredients}
         items={items}
-        pickFromLibrary={pickFromLibrary}
-        save={save}
+        onSave={save}
       />
     </PageContainer>
   );

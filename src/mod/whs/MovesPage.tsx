@@ -8,7 +8,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo, useEffect } from 'react';
 import MoveFormModal from './components/MoveFormModal';
 import { useFab } from '../../shr/hooks/useFab';
-import { useWhs, UNIT_LABEL, MOVEMENT_REASON, CATEGORY_ICON, type Movement, type MovementType, type MovementReason } from './store';
+import { useWhs, getStockAt, UNIT_LABEL, MOVEMENT_REASON, CATEGORY_ICON, type Movement, type MovementType, type MovementReason } from './store';
 import { getMovementMeta } from './movementMeta';
 import { formatQty } from '../../shr/utils/fa';
 import { useCtc } from '../ctc/store';
@@ -25,10 +25,7 @@ import HelpBanner from '../../shr/components/HelpBanner';
 import { useNavigate } from 'react-router-dom';
 import { Row, SectionTitle } from './helpers';
 import { logAction } from '../../cor/logger/auditLog';
-import { useValidation } from '../../shr/validation/useValidation';
 import { useFilterSort, FilterBar, getWhsMovesConfig } from '../../shr/filter';
-import { createMovementSchema } from '../../shr/validation/rules/whs';
-import { useFormErrors } from '../../shr/hooks/useFormErrors';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { BadgeOverflow, type BadgeItem } from '../../shr/components/ui/BadgeOverflow';
 import { RowGrid } from '../../shr/components/ui/Row';
@@ -63,7 +60,6 @@ export default function MovesPage({ active = true }: {
         itemId: '', type: 'in', quantity: '', unitPrice: '',
         reason: 'purchase', date: '', partyId: '', notes: ''
     });
-    const [err, setErr] = useState('');
     const [undoData, setUndoData] = useState<{
         item: Movement | Movement[];
     } | null>(null);
@@ -135,8 +131,6 @@ export default function MovesPage({ active = true }: {
             itemId: items[0].id, type: 'in', quantity: '', unitPrice: '',
             reason: 'purchase', date: '', partyId: '', notes: ''
         });
-        setErr('');
-        reset();
         setOpen(true);
     };
     useFab(active && movements.length > 0 ? { label: 'ثبت تراکنش', onClick: openNew } : null);
@@ -148,61 +142,33 @@ export default function MovesPage({ active = true }: {
             reason: m.reason, date: m.date,
             partyId: m.partyId || '', notes: m.notes || ''
         });
-        setErr('');
-        reset();
         setOpen(true);
     };
     const num = (s: string) => s ? parseFloat(toEn(s).replace('٫', '.')) || 0 : 0;
-    // ═══ اعتبارسنجی زنده ═══
-    const { errors: vErrors } = useValidation(createMovementSchema(), {
-        itemId: form.itemId || '',
-        type: form.type,
-        quantity: num(form.quantity),
-        unitPrice: num(form.unitPrice),
-        reason: form.reason,
-        date: form.date || '',
-        partyId: form.partyId || '',
-        notes: form.notes || '',
-        flockId: '',
-        sourceModule: 'manual',
-        sourceId: '',
-        batchNo: '',
-    });
     const selectedItem = items.find(i => i.id === form.itemId);
     const currentStock = selectedItem ? selectedItem.currentStock : 0;
-    const { showError, markTouched, attemptSave, reset } = useFormErrors(vErrors);
-    const save = async () => {
-        attemptSave();
-        if (Object.keys(vErrors).length > 0)
-            return;
-        const qty = num(form.quantity);
-        if (form.type === 'out' && qty > currentStock) {
-            const ok = await showConfirmAsync('موجودی کافی نیست', `موجودی فعلی: ${selectedItem ? formatQty(currentStock, selectedItem.unit) : ''}\n` +
-                `مقدار خروج: ${fmt.num(qty)}\n\n` +
-                `با ثبت این گردش، موجودی منفی می‌شود. ادامه می‌دهید؟`, { danger: true });
-            if (!ok)
-                return;
+    const save = (formData: F): string | void => {
+      const qty = parseFloat(toEn(formData.quantity).replace('٫', '.')) || 0;
+      const price = formData.unitPrice ? parseFloat(toEn(formData.unitPrice).replace('٫', '.')) || 0 : 0;
+      const item = items.find((i) => i.id === formData.itemId);
+      if (!item) return 'کالای انتخاب‌شده یافت نشد.';
+      if (formData.type === 'out') {
+        const curStock = getStockAt(item, 'stock');
+        if (qty > curStock) {
+          return `موجودی کافی نیست (موجودی فعلی: ${fmt.num(curStock)} ${UNIT_LABEL[item.unit]})`;
         }
-        const data = {
-            itemId: form.itemId,
-            type: form.type,
-            quantity: qty,
-            unitPrice: num(form.unitPrice),
-            reason: form.reason,
-            date: form.date.trim(),
-            partyId: form.partyId,
-            notes: form.notes.trim()
-        };
-        addMovement(data);
-        // 🆕 ثبت تاریخچه برای Intelligence
-        try {
-            const qty = num(form.quantity);
-            if (selectedItem && qty !== null && Number.isFinite(qty) && qty > 0) {
-                recordHistory(`whs.qty_${selectedItem.unit}`, qty, { itemId: form.itemId });
-            }
-        }
-        catch { /* silent */ }
-        setOpen(false);
+      }
+      addMovement({
+        type: formData.type,
+        reason: formData.reason,
+        itemId: formData.itemId,
+        quantity: qty,
+        unitPrice: price,
+        date: formData.date,
+        partyId: formData.partyId || '',
+        notes: formData.notes.trim(),
+      });
+      setOpen(false);
     };
     // فیلتر مخاطبین بر اساس دلیل
     const isPurchase = form.reason === 'purchase';
@@ -340,6 +306,13 @@ export default function MovesPage({ active = true }: {
 
       {ms.selectionMode && <div style={{ height: 90 }}/>}
 
-      <MoveFormModal open={open} setOpen={setOpen} form={form} setForm={setForm} err={err} vErrors={vErrors} showError={showError} markTouched={markTouched} items={items} filteredContacts={filteredContacts} onSave={save}/>
+      <MoveFormModal
+        open={open}
+        onClose={() => setOpen(false)}
+        initialData={form}
+        items={items}
+        filteredContacts={filteredContacts}
+        onSave={save}
+      />
     </PageContainer>);
 }

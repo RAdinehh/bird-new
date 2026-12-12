@@ -51,8 +51,21 @@ export interface Signal {
 
 export type ExpectedSourceKind = 'context' | 'cross_field' | 'pattern' | 'history';
 
+export type WarningCode =
+  | 'hard_min'
+  | 'hard_max'
+  | 'typo_high'
+  | 'typo_low'
+  | 'price_jump'
+  | 'price_drop'
+  | 'out_of_standard'
+  | 'cross_field'
+  | 'pattern_shift'
+  | 'generic';
+
 export interface Warning {
   level: AlertLevel;
+  code?: WarningCode;
   field: string;
   value: number;
   reason: string;
@@ -110,6 +123,7 @@ export interface FieldStats {
   lastApproach: number | null;
   structuralBreak: boolean;
   recentMean?: number;
+  ewma?: number;
 }
 
 export interface FieldHistory {

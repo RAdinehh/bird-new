@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 /**
  * validation/types.ts — تایپ‌های مشترک
  */
@@ -45,3 +46,6 @@ export interface ValidationIssue {
   message: string;
   severity: Severity;
 }
+
+/** الگوی استاندارد ساخت اسکیمای پویا با کانتکست */
+export type SchemaFactory<T> = (ctx?: ValidationContext) => z.ZodType<T>;

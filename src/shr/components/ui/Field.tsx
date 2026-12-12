@@ -12,6 +12,8 @@ interface FieldProps {
   /** منبع قفل شدن (مثلاً «گله» یا «تسویه») — متن راهنمای ثابت زیر کادر را یکدست می‌سازد */
   lockedFrom?: string;
   hint?: string;
+  /** در موارد نادرِ حیاتی، راهنما حتی هنگام نمایش خطا هم حفظ می‌شود (پیش‌فرض: false) */
+  persistentHint?: boolean;
   /** 🆕 اگه فیلد خودکار از ماژول دیگه پر شده — نام ماژول */
   autoFrom?: string;
   /** 🆕 پیام خطای اعتبارسنجی — قرمز */
@@ -25,7 +27,7 @@ interface FieldProps {
   children: React.ReactNode;
 }
 
-export function Field({ label, required, locked, lockedFrom, hint, autoFrom, error, warning, onTouch, help, autoHideMs = 4000, children }: FieldProps) {
+export function Field({ label, required, locked, lockedFrom, hint, persistentHint = false, autoFrom, error, warning, onTouch, help, autoHideMs = 4000, children }: FieldProps) {
   const [showError, setShowError] = useState(false);
   const [showWarning, setShowWarning] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -61,6 +63,10 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
   }, [warning, autoHideMs, isTyping]);
 
   const resolvedHint = hint ?? (lockedFrom ? `از ${lockedFrom} انتخاب‌شده` : undefined);
+  const activeError = error && showError ? error : undefined;
+  const activeWarning = !activeError && warning && showWarning ? warning : undefined;
+  const showHintText = Boolean(resolvedHint && (persistentHint || (!activeError && !activeWarning)));
+  const hasAssistiveRow = Boolean(activeError || activeWarning || showHintText || autoFrom);
 
   return (
     <div
@@ -95,15 +101,64 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
             error: showError ? (typeof error === 'string' ? error : 'error') : undefined,
           })
         : children}
-      {(resolvedHint || autoFrom) && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          gap: 'var(--sp-2)',
-          paddingRight: 2,
-        }}>
+      {hasAssistiveRow && (
+        <div
+          className="pm-ui-field-assistive"
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: 'var(--sp-2)',
+            paddingRight: 2,
+          }}
+          dir="rtl"
+        >
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {activeError && (
+              <div
+                role="alert"
+                style={{
+                  fontSize: 'var(--fs-xs)',
+                  color: 'var(--danger)',
+                  fontWeight: 600,
+                  lineHeight: 1.5,
+                  textAlign: 'right',
+                }}
+              >
+                {activeError}
+              </div>
+            )}
+            {activeWarning && (
+              <div
+                role="status"
+                style={{
+                  fontSize: 'var(--fs-xs)',
+                  color: 'var(--warn)',
+                  fontWeight: 600,
+                  lineHeight: 1.5,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  gap: 4,
+                  textAlign: 'right',
+                }}
+              >
+                <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
+                <span>{activeWarning}</span>
+              </div>
+            )}
+            {showHintText && (
+              <span style={{
+                fontSize: 'var(--fs-xs)',
+                color: 'var(--dim)',
+                lineHeight: 1.5,
+                textAlign: 'right',
+              }}>
+                {resolvedHint}
+              </span>
+            )}
+          </div>
           {autoFrom && (
             <span style={{
               display: 'inline-flex',
@@ -123,45 +178,6 @@ export function Field({ label, required, locked, lockedFrom, hint, autoFrom, err
               <span>از {autoFrom}</span>
             </span>
           )}
-          {resolvedHint && (
-            <span style={{
-              fontSize: 'var(--fs-xs)',
-              color: 'var(--dim)',
-              lineHeight: 1.5,
-            }}>{resolvedHint}</span>
-          )}
-        </div>
-      )}
-      {error && showError && (
-        <div style={{
-          fontSize: 'var(--fs-xs)',
-          color: 'var(--danger)',
-          fontWeight: 600,
-          paddingRight: 2,
-          marginTop: 2,
-          lineHeight: 1.5,
-          textAlign: 'right',
-        }} dir="rtl">
-          {error}
-        </div>
-      )}
-
-      {!error && warning && (
-        <div style={{
-          fontSize: 'var(--fs-xs)',
-          color: 'var(--warn)',
-          fontWeight: 600,
-          paddingRight: 2,
-          lineHeight: 1.5,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-start',
-          gap: 4,
-          textAlign: 'right',
-          width: '100%',
-        }} dir="rtl">
-          <AppIcon name="alert_info" size={UI_TOKENS.icon.inlineHint} aria-hidden="true" />
-          <span>{warning}</span>
         </div>
       )}
     </div>

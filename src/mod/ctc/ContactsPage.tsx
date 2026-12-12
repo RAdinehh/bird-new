@@ -11,10 +11,9 @@ import { useCarousel } from '../../shr/hooks/useCarousel';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
 import { toFa, toEn } from '../../shr/utils/fa';
 import { showConfirmAsync } from '../../cor/store/dialog';
-import ContactFormModal from './components/ContactFormModal';
+import ContactFormModal, { type ContactModalValues } from './components/ContactFormModal';
 import ContactTabPanel from './components/ContactTabPanel';
 import HelpBanner from '../../shr/components/HelpBanner';
-import { cardValidation, shabaValidation, accountValidation } from './validators';
 
 interface F {
   id?: string; name: string; phone: string; phone2: string; email: string;
@@ -44,9 +43,8 @@ export default function ContactsPage() {
   const tabsBarRef = useAutoCenterTab(tab);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<F>(empty);
-  const [err, setErr] = useState('');
 
-  const openNew = () => { setForm(empty); setErr(''); setOpen(true); };
+  const openNew = () => { setForm(empty); setOpen(true); };
 
   const openEdit = (p: Person) => {
     setForm({
@@ -64,37 +62,18 @@ export default function ContactsPage() {
       gender: p.gender || 'unspecified',
       bankAccount: p.bankAccount || {},
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
 
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫', '.')) || null : null;
 
-  const save = async () => {
-    if (!form.name.trim()) { setErr('نام را وارد کنید'); return; }
-    if (form.roles.length === 0) { setErr('حداقل یک نقش انتخاب کنید'); return; }
+  const save = async (submitted?: ContactModalValues) => {
+    const f = { ...form, ...submitted } as typeof form;
+    const bkInput = f.bankAccount;
 
-    const bkInput = form.bankAccount;
-    if (bkInput) {
-      const cardCheck = cardValidation(bkInput.cardNumber || '');
-      if (cardCheck.state !== 'empty' && cardCheck.state !== 'valid') {
-        setErr(cardCheck.message || 'شماره کارت معتبر نیست');
-        return;
-      }
-      const shabaCheck = shabaValidation(bkInput.shaba || '');
-      if (shabaCheck.state !== 'empty' && shabaCheck.state !== 'valid') {
-        setErr(shabaCheck.message || 'شماره شبا معتبر نیست');
-        return;
-      }
-      const accCheck = accountValidation(bkInput.accountNumber || '');
-      if (accCheck.state !== 'empty' && accCheck.state !== 'valid') {
-        setErr(accCheck.message || 'شماره حساب معتبر نیست');
-        return;
-      }
-    }
-
-    if (!form.id) {
-      const trimmedName = form.name.trim();
-      const trimmedPhone = form.phone.trim();
+    if (!f.id) {
+      const trimmedName = f.name.trim();
+      const trimmedPhone = f.phone.trim();
       const nameDup = contacts.find(c => c.name.trim() === trimmedName);
       const phoneDup = trimmedPhone ? contacts.find(c => c.phone.trim() === trimmedPhone) : null;
 
@@ -120,18 +99,18 @@ export default function ContactsPage() {
     }
 
     const data: Omit<Person, 'id' | 'createdAt' | 'updatedAt'> = {
-      name: form.name.trim(), phone: form.phone.trim(), phone2: form.phone2.trim(), email: form.email.trim(),
-      address: form.address.trim(), city: form.city.trim(), nationalId: form.nationalId.trim(),
-      roles: form.roles, notes: form.notes.trim(),
-      customerTypes: form.customerTypes,
-      trustScore: form.trustScore ? parseInt(toEn(form.trustScore)) || null : null,
-      defaultDiscount: num(form.defaultDiscount), supplierTypes: form.supplierTypes,
-      position: form.position.trim(), startDate: form.startDate.trim(), salaryType: form.salaryType,
-      salaryAmount: num(form.salaryAmount), insurance: form.insurance,
-      creditLimit: form.creditLimit ?? null,
-      gender: form.gender || 'unspecified',
+      name: f.name.trim(), phone: f.phone.trim(), phone2: f.phone2.trim(), email: f.email.trim(),
+      address: f.address.trim(), city: f.city.trim(), nationalId: f.nationalId.trim(),
+      roles: f.roles, notes: f.notes.trim(),
+      customerTypes: f.customerTypes,
+      trustScore: f.trustScore ? parseInt(toEn(f.trustScore)) || null : null,
+      defaultDiscount: num(f.defaultDiscount), supplierTypes: f.supplierTypes,
+      position: f.position.trim(), startDate: f.startDate.trim(), salaryType: f.salaryType,
+      salaryAmount: num(f.salaryAmount), insurance: f.insurance,
+      creditLimit: f.creditLimit ?? null,
+      gender: f.gender || 'unspecified',
       bankAccount: (() => {
-        const bk = form.bankAccount;
+        const bk = f.bankAccount;
         if (!bk) return undefined;
         if (!bk.bank && !bk.accountHolder && !bk.accountNumber && !bk.cardNumber && !bk.shaba) return undefined;
         const result: BankAccount = {
@@ -144,7 +123,7 @@ export default function ContactsPage() {
         return result;
       })(),
     };
-    if (form.id) update(form.id, data); else add(data);
+    if (f.id) update(f.id, data); else add(data);
     setOpen(false);
   };
 
@@ -255,8 +234,6 @@ export default function ContactsPage() {
         open={open}
         setOpen={setOpen}
         form={form}
-        setForm={setForm}
-        err={err}
         onSave={save}
       />
     </div>

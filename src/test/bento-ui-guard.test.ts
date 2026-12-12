@@ -558,4 +558,12 @@ describe('Bento+ UI Architecture & Phase Guards', () => {
       expect(content.includes("evaluateMetric") || content.includes("toCssToneVars") || content.includes("toKpiTone")).toBe(true);
     }
   });
+
+  it('[PHASE-8:ASSISTIVE-INDICATOR-CONTRACT] Keeps checkmark inside input control and blocks green+red border overlap', () => {
+    const autoSrc = read('src/shr/components/AutocompleteSheet.tsx');
+    const badgeSrc = read('src/shr/components/SourceBadge.tsx');
+    expect(autoSrc).toContain('showMatched');
+    expect(autoSrc).toContain('!error');
+    expect(badgeSrc).not.toContain('polyline points="20 6 9 17 4 12"');
+  });
 });

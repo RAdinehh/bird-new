@@ -3,7 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 /**
  * DailyLogsPage — ثبت روزانه (carousel tabs مثل hal)
  */
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useDlg, type DailyLog } from './store';
 import { useFlk } from '../flk/store';
 import { useSet } from '../set/store';
@@ -15,9 +15,8 @@ import { useEgg } from '../egg/store';
 import { useFormat } from '../../shr/units';
 import { useCarousel } from '../../shr/hooks/useCarousel';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
-import { useValidation } from '../../shr/validation/useValidation';
-import { useFormErrors } from '../../shr/hooks/useFormErrors';
 import { createDlgSchema } from '../../shr/validation/rules/dlg';
+import { runSchemaValidation } from '../../shr/validation/helpers';
 import { getDlgLogsConfig } from '../../shr/filter';
 import { toastMsg } from '../../cor/store/toast';
 import { format as formatJ } from 'date-fns-jalali';
@@ -111,44 +110,70 @@ export default function DailyLogsPage() {
     flockFemaleCount: selectedFlock?.femaleCount ?? undefined,
     flockMaleCount: selectedFlock?.maleCount ?? undefined,
   };
-  const { errors: vErrors } = useValidation(
-    createDlgSchema(validationContext),
-    {
-      flockId: form.flockId || '',
-      date: form.date || '',
-      entryTime: form.entryTime || '',
-      temperature: num(form.temperature),
-      temperatureMin: num(form.temperatureMin),
-      temperatureMax: num(form.temperatureMax),
-      humidity: num(form.humidity),
-      humidityMin: num(form.humidityMin),
-      humidityMax: num(form.humidityMax),
-      feedDelivered: num(form.feedDelivered),
-      feedRemaining: num(form.feedRemaining),
-      feedSourceId: form.feedSourceId || '',
-      feedSources: form.feedSources || [],
-      feedMethod: form.feedMethod || '',
-      waterMethod: form.waterMethod || '',
-      feedMethodSource: form.feedMethodSource,
-      waterMethodSource: form.waterMethodSource,
-      feedMethodFromHall: form.feedMethodFromHall,
-      waterMethodFromHall: form.waterMethodFromHall,
-      waterAmount: num(form.waterAmount),
-      waterFillCount: int(form.waterFillCount),
-      waterFillVolume: num(form.waterFillVolume),
-      eatingEggs: int(form.eatingEggs) ?? 0,
-      fertileEggs: int(form.fertileEggs) ?? 0,
-      brokenEggs: int(form.brokenEggs) ?? 0,
-      otherEggs: int(form.otherEggs) ?? 0,
-      deathsCount: form.deaths.reduce((a, x) => a + (x.count || 0), 0),
-      deaths: form.deaths,
-      vaccines: form.vaccines,
-      medications: form.medications,
-      weightSamples: form.weightSamples.map(w => ({ id: w.id, weight: num(w.weight) || 0 })),
-      notes: form.notes || '',
-    },
+  const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setTouchedFields({});
+      setSubmitted(false);
+    }
+  }, [open]);
+
+  const vErrors = useMemo<Record<string, string>>(
+    () =>
+      runSchemaValidation(createDlgSchema(validationContext), {
+        flockId: form.flockId || '',
+        date: form.date || '',
+        entryTime: form.entryTime || '',
+        temperature: num(form.temperature),
+        temperatureMin: num(form.temperatureMin),
+        temperatureMax: num(form.temperatureMax),
+        humidity: num(form.humidity),
+        humidityMin: num(form.humidityMin),
+        humidityMax: num(form.humidityMax),
+        feedDelivered: num(form.feedDelivered),
+        feedRemaining: num(form.feedRemaining),
+        feedSourceId: form.feedSourceId || '',
+        feedSources: form.feedSources || [],
+        feedMethod: form.feedMethod || '',
+        waterMethod: form.waterMethod || '',
+        feedMethodSource: form.feedMethodSource,
+        waterMethodSource: form.waterMethodSource,
+        feedMethodFromHall: form.feedMethodFromHall,
+        waterMethodFromHall: form.waterMethodFromHall,
+        waterAmount: num(form.waterAmount),
+        waterFillCount: int(form.waterFillCount),
+        waterFillVolume: num(form.waterFillVolume),
+        eatingEggs: int(form.eatingEggs) ?? 0,
+        fertileEggs: int(form.fertileEggs) ?? 0,
+        brokenEggs: int(form.brokenEggs) ?? 0,
+        otherEggs: int(form.otherEggs) ?? 0,
+        deathsCount: form.deaths.reduce((a, x) => a + (x.count || 0), 0),
+        deaths: form.deaths,
+        vaccines: form.vaccines,
+        medications: form.medications,
+        weightSamples: form.weightSamples.map(w => ({ id: w.id, weight: num(w.weight) || 0 })),
+        notes: form.notes || '',
+      }),
+    [
+      validationContext.flockCount,
+      validationContext.flockCurrentCount,
+      validationContext.flockType,
+      validationContext.flockFemaleCount,
+      validationContext.flockMaleCount,
+      form,
+    ],
   );
-  const { showError, markTouched, attemptSave } = useFormErrors(vErrors);
+
+  const markTouched = useCallback((field: string) => {
+    setTouchedFields((prev) => (prev[field] ? prev : { ...prev, [field]: true }));
+  }, []);
+
+  const showError = useCallback(
+    (field: string) => (submitted || touchedFields[field] ? vErrors[field] : undefined),
+    [submitted, touchedFields, vErrors],
+  );
 
   // ─── carousel ───
   const tabIds: TabId[] = [
@@ -164,9 +189,8 @@ export default function DailyLogsPage() {
   );
 
   const handleSave = async () => {
-    attemptSave();
+    setSubmitted(true);
     if (Object.keys(vErrors).length > 0) {
-      toastMsg.error('لطفاً خطاها را برطرف کنید');
       return;
     }
     await save();
@@ -288,6 +312,7 @@ export default function DailyLogsPage() {
         vErrors={vErrors}
         showError={showError}
         markTouched={markTouched}
+        isSubmitted={submitted}
         selectedFlock={selectedFlock}
         flockAliveCount={flockAliveCount}
         isLayerFlock={isLayerFlock}

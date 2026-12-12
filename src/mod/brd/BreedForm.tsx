@@ -3,10 +3,11 @@ import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { detectConceptId } from '../../shr/icons/detect';
 import { useFormat } from '../../shr/units/useFormat';
-import { useEffect, useState } from 'react';
-import { useForm, Controller, useWatch } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useMemo, useRef } from 'react';
+import { Controller, useWatch } from 'react-hook-form';
+import { useAppForm, FormErrorSummary, countErrorsInPaths, useAutoSelectSingle } from '../../shr/components/form';
 import { z } from 'zod';
+import { MSG } from '../../shr/validation/errorMessages';
 import type { Bird, Breed } from './store';
 import { getKindInfo } from './_display';
 import { toFa, toEn } from '../../shr/utils/fa';
@@ -19,7 +20,7 @@ import BreedNameField, { type BreedPick } from './BreedNameField';
 import SmartSelect from '../../shr/components/SmartSelect';
 import { FieldHint } from '../../shr/intelligence';
 import { DEFAULT_STANDARDS } from '../set/standards/data';
-import { Btn, BtnRow, Field, Modal, NumField, ErrorBox } from '../../shr/components/ui';
+import { Btn, BtnRow, Field, Modal, NumField } from '../../shr/components/ui';
 import { toastMsg } from '../../cor/store/toast';
 import { HELP } from '../../shr/help/helpTexts';
 import StandardInfoBox from '../../shr/components/StandardInfoBox';
@@ -39,29 +40,55 @@ export const EMPTY_BREED_FORM: BreedFormData = {
 };
 
 const PURPOSE_OPTIONS = [
-  { key: 'layer',       label: t('farm_layer'), icon: 'farm_layer' },
-  { key: 'breeder',     label: t('farm_breeder'),     icon: 'farm_breeder' },
-  { key: 'broiler',     label: t('farm_broiler'),    icon: 'farm_broiler' },
-  { key: 'ornamental',  label: t('breed_ornamental'),   icon: 'ornamental' },
-  { key: 'racing',      label: 'مسافتی',   icon: 'breed_pigeon_racing' },
-  { key: 'high_flying', label: 'پرشی',     icon: 'pigeon' },
+  { key: 'layer',       label: t('farm_layer'), icon: 'farm_layer', pigeonOnly: false },
+  { key: 'breeder',     label: t('farm_breeder'),     icon: 'farm_breeder', pigeonOnly: false },
+  { key: 'broiler',     label: t('farm_broiler'),    icon: 'farm_broiler', pigeonOnly: false },
+  { key: 'ornamental',  label: t('breed_ornamental'),   icon: 'ornamental', pigeonOnly: false },
+  { key: 'racing',      label: 'مسافتی',   icon: 'breed_pigeon_racing', pigeonOnly: true },
+  { key: 'high_flying', label: 'پرشی',     icon: 'pigeon', pigeonOnly: true },
 ];
 
-const BreedFormSchema = z.object({
-  id: z.string(),
-  birdId: z.string().min(1, 'پرنده را انتخاب کنید'),
-  name: z.string().trim().min(1, 'نام نژاد را وارد کنید').max(100, 'نام نژاد بیش از حد طولانی است'),
-  fcr: z.string().optional().default('').refine(
-    (v) => {
-      if (!v) return true;
-      const n = parseFloat(String(v).replace('٫', '.').replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))));
-      return Number.isFinite(n) && n >= 0.5 && n <= 5;
-    },
-    { message: 'FCR باید بین ۰.۵ و ۵ باشد' }
-  ),
-  standardKey: z.string().optional().default(''),
-  purposes: z.array(z.string()).min(1, 'حداقل یک هدف انتخاب کنید').default([]),
-});
+function createBreedFormSchema(existingBreeds: Breed[], editingId?: string) {
+  return z.object({
+    id: z.string(),
+    birdId: z.string().min(1, MSG.required(t('bird'))),
+    name: z.string().trim().min(1, MSG.required('نام نژاد')).max(100, MSG.maxLength('نام نژاد', 100)),
+    fcr: z.string().optional().default('').refine(
+      (v) => {
+        if (!v) return true;
+        const n = parseFloat(String(v).replace('٫', '.').replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))));
+        return Number.isFinite(n) && n >= 0.5 && n <= 5;
+      },
+      { message: MSG.range('ضریب تبدیل غذایی (FCR)', 0.5, 5) }
+    ),
+    standardKey: z.string().optional().default(''),
+    purposes: z.array(z.string()).max(2, MSG.maxSelect('هدف پرورش', 2)).default([]),
+  }).superRefine((val, ctx) => {
+    const trimmed = val.name.trim();
+    if (!trimmed || !val.birdId) return;
+    const newPurposes = (val.purposes || []).slice().sort().join(',');
+    const dup = existingBreeds.find((x) => {
+      if (editingId && x.id === editingId) return false;
+      if (x.birdId !== val.birdId) return false;
+      if (x.name.trim().toLowerCase() !== trimmed.toLowerCase()) return false;
+      if (!newPurposes) return true;
+      return (x.purposes || []).slice().sort().join(',') === newPurposes;
+    });
+    if (dup) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['name'],
+        message: 'این نژاد با این هدف قبلاً ثبت شده است.',
+      });
+    } else if (!val.purposes || val.purposes.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['purposes'],
+        message: MSG.minSelect('هدف پرورش', 1),
+      });
+    }
+  });
+}
 
 interface Props {
   open: boolean;
@@ -80,17 +107,32 @@ export default function BreedForm({
   customStandards = {}, customOverrides = {},
 }: Props) {
   const fmt = useFormat();
-  const methods = useForm<BreedFormData>({
-    resolver: zodResolver(BreedFormSchema),
-    mode: 'onSubmit',
-    reValidateMode: 'onChange',
+  const schema = useMemo(
+    () => createBreedFormSchema(breeds, initialData.id),
+    [breeds, initialData.id],
+  );
+  const methods = useAppForm<BreedFormData>({
+    schema,
     defaultValues: initialData,
+    liveValidateFields: ['name', 'fcr', 'purposes'],
   });
-  const { control, setValue, setError, clearErrors, handleSubmit, formState: { errors } } = methods;
-  const [businessError] = useState('');
+  const {
+    control, setValue, setError, clearErrors, handleSubmit, isSaveDisabled,
+    formState: { errors, isSubmitted },
+  } = methods;
+  useAutoSelectSingle(
+    methods,
+    'birdId',
+    birds.map((b) => ({ value: b.id })),
+    open && !initialData.id,
+  );
 
+  const wasOpenRef = useRef(false);
   useEffect(() => {
-    if (open) methods.reset(initialData);
+    if (open && !wasOpenRef.current) {
+      methods.reset(initialData);
+    }
+    wasOpenRef.current = open;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, initialData]);
 
@@ -100,6 +142,12 @@ export default function BreedForm({
   const watchedBirdId = useWatch({ control, name: 'birdId' }) || '';
 
   const parentBird = birds.find(x => x.id === watchedBirdId);
+  const rawKind = String((parentBird as any)?.birdKind || (parentBird as any)?.kind || parentBird?.name || '').toLowerCase();
+  const isPigeonBird = rawKind.includes('pigeon') || rawKind.includes(t('pigeon'));
+  const allowedPurposeKeys = useMemo(
+    () => new Set(PURPOSE_OPTIONS.filter((o) => !o.pigeonOnly || isPigeonBird).map((o) => o.key)),
+    [isPigeonBird],
+  );
   const fcrBaseline = getBreedFcrBaseline(watchedStandardKey, null);
   const fcrCurrent = watchedFcr ? parseFloat(toEn(watchedFcr).replace('٫', '.')) || null : null;
   const { hint: fcrHint } = useOverride({
@@ -115,7 +163,7 @@ export default function BreedForm({
   const togglePurpose = (key: string) => {
     const has = watchedPurposes.includes(key);
     if (!has && watchedPurposes.length >= 2) {
-      toastMsg.info('حداکثر ۲ هدف می‌تونی انتخاب کنی — یکی رو بردار');
+      
       return;
     }
     setValue('purposes', has
@@ -189,9 +237,17 @@ export default function BreedForm({
       open={open}
       onClose={onClose}
       title={initialData.id ? 'ویرایش نژاد' : 'افزودن نژاد'}
-      footer={<BtnRow><Btn variant="primary" onClick={onSubmit}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}
+      footer={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+          <FormErrorSummary errors={errors} isSubmitted={isSubmitted} />
+          <BtnRow>
+            <Btn variant="primary" disabled={isSaveDisabled(Boolean(initialData.id))} onClick={onSubmit}>{t('action_save')}</Btn>
+            <Btn onClick={onClose}>{t('action_cancel')}</Btn>
+          </BtnRow>
+        </div>
+      }
     >
-      <FormSection icon="chicken" title={t('breed')} divided={false}>
+      <FormSection icon="chicken" title={t('breed')} divided={false} errorCount={countErrorsInPaths(errors, ['birdId', 'name', 'purposes'])}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <Field label={t('bird')} required error={errors.birdId?.message}>
           <Controller
@@ -254,7 +310,10 @@ export default function BreedForm({
                     setValue('standardKey', pick.standardKey);
                     const pickedStd = resolveStandard(pick.standardKey, customStandards, customOverrides);
                     if (pickedStd?.purposes?.length) {
-                      setValue('purposes', pickedStd.purposes.filter((p: string) => p !== 'dual'));
+                      const nextPurposes = pickedStd.purposes
+                        .filter((p: string) => p !== 'dual' && allowedPurposeKeys.has(p))
+                        .slice(0, 2);
+                      setValue('purposes', nextPurposes, { shouldDirty: true, shouldValidate: true });
                     }
                   }
                   if (pick.fcr !== null) setValue('fcr', fmt.num(pick.fcr));
@@ -269,17 +328,23 @@ export default function BreedForm({
         </Field>
       </div>
 
-      <Field label="هدف پرورش" hint="می‌تونی چند تا انتخاب کنی" error={errors.purposes?.message}>
+      <Field label="هدف پرورش" required hint={MSG.maxSelect('هدف پرورش', 2)} error={errors.purposes?.message}>
         <div className="pm-brd-purpose-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           {PURPOSE_OPTIONS.map(opt => {
-            const active = watchedPurposes.includes(opt.key);
+            const disallowedByBird = !allowedPurposeKeys.has(opt.key);
+            const active = watchedPurposes.includes(opt.key) && !disallowedByBird;
+            const atLimit = !active && watchedPurposes.length >= 2;
+            const disabled = disallowedByBird || atLimit;
             return (
-              <button key={opt.key} type="button" onClick={() => togglePurpose(opt.key)}
+              <button key={opt.key} type="button" disabled={disabled} onClick={() => togglePurpose(opt.key)}
+                title={disallowedByBird ? 'فقط مخصوص کبوتر' : undefined}
                 style={{ padding: '7px 12px', background: active ? 'var(--accent-soft)' : 'var(--input-bg)',
                   border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
                   borderRadius: 'var(--r-md)', color: active ? 'var(--accent)' : 'var(--muted)',
                   fontFamily: 'inherit', fontSize: 'var(--fs-sm)',
-                  fontWeight: active ? 700 : 500, cursor: 'pointer' }}>
+                  fontWeight: active ? 700 : 500,
+                  cursor: disabled ? 'not-allowed' : 'pointer',
+                  opacity: disabled ? 0.4 : 1 }}>
                 <OptionIcon icon={opt.icon} size={UI_TOKENS.icon.fieldControl} moduleId="brd" /> <span>{opt.label}</span>
               </button>
             );
@@ -287,21 +352,49 @@ export default function BreedForm({
         </div>
       </Field>
 
-      {std && (
+      {std && (() => {
+        const stdStats = [
+          std.production?.eggsPerYear ? { icon: 'egg', text: `${fmt.count(std.production.eggsPerYear)} تخم/سال` } : null,
+          std.biology?.layingStartDay ? { icon: 'date', text: `${t('unit_day')} ${fmt.day(std.biology.layingStartDay)}` } : null,
+          std.production?.peakLayingPct ? { icon: 'stats', text: `اوج ${fmt.num(std.production.peakLayingPct)}٪` } : null,
+          std.production?.fertilityPct ? { icon: 'fertile_egg', text: `باروری ${fmt.num(std.production.fertilityPct)}٪` } : null,
+          std.production?.hatchabilityPct ? { icon: 'hatch', text: `${t('hatch')} ${fmt.num(std.production.hatchabilityPct)}٪` } : null,
+        ].filter(Boolean) as { icon: string; text: string }[];
+        return (
           <StandardInfoBox title={std.nameFa} source={std.source} publishYear={std.publishYear}>
-            <div className="pm-brd-std-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px 8px' }}>
-            {std.production?.eggsPerYear && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {fmt.count(std.production.eggsPerYear)} تخم/سال</div>}
-            {std.biology?.layingStartDay && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="date" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('unit_day')} {fmt.day(std.biology.layingStartDay)}</div>}
-            {std.production?.peakLayingPct && <div className="pm-brd-std-grid" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اوج {fmt.num(std.production.peakLayingPct)}٪</div>}
-            {std.production?.fertilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="fertile_egg" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> باروری {fmt.num(std.production.fertilityPct)}٪</div>}
-            {std.production?.hatchabilityPct && <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><OptionIcon icon="hatch" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> {t('hatch')} {fmt.num(std.production.hatchabilityPct)}٪</div>}
-          </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+              {stdStats.map((st, idx) => {
+                const isLastOdd = stdStats.length % 2 === 1 && idx === stdStats.length - 1;
+                return (
+                  <div
+                    key={st.icon}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: isLastOdd ? 'center' : 'flex-start',
+                      gap: 5,
+                      padding: '6px 10px',
+                      background: 'var(--input-bg)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--r-sm)',
+                      fontSize: 'var(--fs-xs)',
+                      fontWeight: 600,
+                      gridColumn: isLastOdd ? '1 / -1' : undefined,
+                    }}
+                  >
+                    <OptionIcon icon={st.icon} size={UI_TOKENS.icon.inlineHint} moduleId="brd" />
+                    <span>{st.text}</span>
+                  </div>
+                );
+              })}
+            </div>
           </StandardInfoBox>
-        )}
+        );
+      })()}
 
       </FormSection>
 
-      <FormSection icon="scale" title="رشد" divided={false}>
+      <FormSection icon="scale" title="رشد" divided={false} errorCount={countErrorsInPaths(errors, ['fcr'])}>
 
         <Field
         label={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -333,6 +426,7 @@ export default function BreedForm({
         <OverrideHint {...fcrHint} />
         <FieldHint
           fieldPath="brd.fcr"
+          hasError={Boolean(errors.fcr)}
           value={fcrCurrent}
           context={{
             standardKey: watchedStandardKey,
@@ -346,8 +440,6 @@ export default function BreedForm({
       </Field>
 
       </FormSection>
-
-      <ErrorBox>{businessError}</ErrorBox>
     </Modal>
   );
 }

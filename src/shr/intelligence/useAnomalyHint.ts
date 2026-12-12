@@ -1,19 +1,44 @@
 /**
- * intelligence/useAnomalyHint.ts — hook نمایش هشدار
+ * intelligence/useAnomalyHint.ts — hook نمایش هشدار هوشمند (Read-only حین تایپ)
  */
 import { useState, useEffect } from 'react';
 import type { AnalysisContext, Warning } from './types';
 import { analyzeAnomaly } from './anomalyDetector';
 
-/** تبدیل مقدار به عدد (پشتیبانی از ارقام فارسی و جداکننده) */
+const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+/** تبدیل مقدار به عدد (پشتیبانی کامل از ارقام فارسی/عربی و جداکننده هزارگان) */
 export function parseNumericValue(v: number | string | null | undefined): number | null {
   if (v === null || v === undefined) return null;
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
   const s = String(v).trim();
   if (!s) return null;
-  const en = s.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
-  const n = parseFloat(en.replace('٫', '.'));
+
+  const normalized = s
+    .replace(/[۰-۹]/g, d => String(FA_DIGITS.indexOf(d)))
+    .replace(/[٠-٩]/g, d => String(AR_DIGITS.indexOf(d)))
+    .replace(/[,٬_\s\u200c]/g, '')
+    .replace(/[٫/]/g, '.');
+
+  if (!normalized || normalized === '-' || normalized === '.') return null;
+  const n = Number(normalized);
   return Number.isFinite(n) ? n : null;
+}
+
+/** کلید سبک برای مقایسه context بدون سربار JSON.stringify */
+function buildContextKey(ctx: AnalysisContext): string {
+  const keys = Object.keys(ctx);
+  if (keys.length === 0) return '';
+  keys.sort();
+  let out = '';
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const val = ctx[k];
+    if (val === undefined) continue;
+    out += (i ? '|' : '') + k + '=' + (typeof val === 'object' && val !== null ? '[obj]' : String(val));
+  }
+  return out;
 }
 
 export function useAnomalyHint(
@@ -22,7 +47,7 @@ export function useAnomalyHint(
   context: AnalysisContext = {},
 ): Warning | null {
   const [warning, setWarning] = useState<Warning | null>(null);
-  const ctxKey = JSON.stringify(context);
+  const ctxKey = buildContextKey(context);
   const valueKey = typeof value === 'number' ? value : String(value ?? '');
 
   useEffect(() => {
@@ -35,7 +60,7 @@ export function useAnomalyHint(
       } catch {
         setWarning(null);
       }
-    }, 800);
+    }, 700);
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldPath, valueKey, ctxKey]);

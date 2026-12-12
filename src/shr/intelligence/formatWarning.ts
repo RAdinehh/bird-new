@@ -170,83 +170,118 @@ export function formatWarningDetail(w: Warning): string {
   return parts.join(' · ');
 }
 
+/**
+ * فرهنگ‌نامه واحد قالب‌های هشدار هوشمند (تغییر هر خط = اعمال در کل نرم‌افزار)
+ */
+export const WARNING_TEMPLATES = {
+  hardMin: (label: string, minVal: string) => `${label} از حداقل مجاز${minVal} کمتر است`,
+  hardMax: (label: string, maxVal: string) => `${label} از سقف مجاز${maxVal} بیشتر است`,
+  typoHigh: (mult: string, base: string) => `${mult} برابر نرخ قبلی (${base}) — صفر اضافه نیست؟`,
+  typoLow: (base: string) => `یک‌دهم نرخ قبلی (${base}) — صفر کم نیست؟`,
+  crossExceed: (label: string, refLabel: string, refVal: string) => `${label} بیشتر از ${refLabel} (${refVal}) است`,
+  tempDiff: (label: string, diff: string, dir: 'بالاتر' | 'پایین‌تر', target: string) =>
+    `${label} ${diff} درجه از هدف (${target}) ${dir} است`,
+  humidityDiff: (label: string, diff: string, dir: 'بالاتر' | 'پایین‌تر', target: string) =>
+    `${label} ${diff}٪ از هدف (${target}٪) ${dir} است`,
+  weightDiff: (label: string, pct: string, dir: 'بیشتر' | 'کمتر') =>
+    `${label} ${pct}٪ ${dir} از استاندارد نژاد است`,
+  priceJump: (pct: string, base: string) => `${pct}٪ گران‌تر از ثبت‌های اخیر (${base})`,
+  priceDrop: (pct: string, base: string) => `${pct}٪ ارزان‌تر از ثبت‌های اخیر (${base})`,
+  ratioMult: (label: string, mult: string, source: string) => `${label} ${mult} برابر ${source} است`,
+  ratioPct: (label: string, pct: string, dir: 'بیشتر' | 'کمتر', source: string) =>
+    `${label} ${pct}٪ ${dir} از ${source} است`,
+  bioRange: (label: string, min: string, max: string) => `${label} معمولاً بین ${min} تا ${max} است`,
+  patternShift: (label: string) => `${label} با روال همیشگی شما متفاوت است`,
+  statShift: () => `این عدد با ثبت‌های قبلی شما فاصله زیادی دارد`,
+  fallback: (label: string) => `${label} نیاز به بررسی دارد`,
+} as const;
+
 export function formatWarning(w: Warning): string {
   const { value, expected, signals, field } = w;
   const label = getLabel(field);
   const profile = getProfile(field);
   const kind = profile?.kind ?? 'count';
+  const isPrice = kind === 'price' || kind === 'money';
 
   // ═══ ۱. سقف و کف سخت ═══
   if (signals.some(s => s.type === 'hard_min')) {
     const minVal = typeof profile?.hardMin === 'number' ? ` (${fmtNum(profile.hardMin)})` : '';
-    return `${label} از حداقل مجاز${minVal} کمتر است`;
+    return WARNING_TEMPLATES.hardMin(label, minVal);
   }
   if (signals.some(s => s.type === 'hard_max')) {
     const maxVal = typeof profile?.hardMax === 'number' ? ` (${fmtNum(profile.hardMax)})` : '';
-    return `${label} از سقف مجاز${maxVal} بیشتر است`;
+    return WARNING_TEMPLATES.hardMax(label, maxVal);
   }
 
-  // ═══ ۲. بیش از موجودی/ظرفیت ═══
+  // ═══ ۲. اشتباه تایپی (صفر اضافه یا کم) ═══
+  if (expected !== undefined && expected > 0) {
+    if (signals.some(s => s.type === 'typo_high')) {
+      return WARNING_TEMPLATES.typoHigh(fmtMult(value / expected), fmtNum(expected));
+    }
+    if (signals.some(s => s.type === 'typo_low')) {
+      return WARNING_TEMPLATES.typoLow(fmtNum(expected));
+    }
+  }
+
+  // ═══ ۳. بیش از موجودی/ظرفیت ═══
   if (signals.some(s => s.type === 'cross_absolute') && expected !== undefined) {
-    return `${label} از ${crossFieldLabel(profile?.crossFieldRule)} (${fmtNum(expected)}) بیشتر است`;
+    return WARNING_TEMPLATES.crossExceed(label, crossFieldLabel(profile?.crossFieldRule), fmtNum(expected));
   }
 
-  // ═══ ۳. الگوی نامعمول (pattern) ═══
+  // ═══ ۴. الگوی نامعمول (pattern) ═══
   if (signals.some(s => s.type === 'pattern')) {
-    return `${label} با الگوی همیشگی شما تفاوت دارد`;
+    return WARNING_TEMPLATES.patternShift(label);
   }
 
-  // ═══ ۴. مقایسه با expected (ratio) ═══
+  // ═══ ۵. مقایسه با expected (ratio / price / temp / humidity / weight) ═══
   if (expected !== undefined && expected > 0) {
     if (kind === 'temperature') {
       const diff = Math.round(value - expected);
-      return diff > 0
-        ? `${label} ${fmtNum(diff)} درجه از هدف (${fmtNum(expected)}) بالاتر است`
-        : `${label} ${fmtNum(-diff)} درجه از هدف (${fmtNum(expected)}) پایین‌تر است`;
+      return WARNING_TEMPLATES.tempDiff(label, fmtNum(Math.abs(diff)), diff > 0 ? 'بالاتر' : 'پایین‌تر', fmtNum(expected));
     }
     if (kind === 'humidity') {
       const diff = Math.round(value - expected);
-      return diff > 0
-        ? `${label} ${fmtNum(diff)}٪ از هدف (${fmtNum(expected)}٪) بالاتر است`
-        : `${label} ${fmtNum(-diff)}٪ از هدف (${fmtNum(expected)}٪) پایین‌تر است`;
+      return WARNING_TEMPLATES.humidityDiff(label, fmtNum(Math.abs(diff)), diff > 0 ? 'بالاتر' : 'پایین‌تر', fmtNum(expected));
     }
     if (kind === 'weight') {
       const pct = Math.round(Math.abs(1 - value / expected) * 100);
-      return value > expected
-        ? `${label} ${fmtNum(pct)}٪ بیشتر از استاندارد نژاد است`
-        : `${label} ${fmtNum(pct)}٪ کمتر از استاندارد نژاد است`;
+      return WARNING_TEMPLATES.weightDiff(label, fmtNum(pct), value > expected ? 'بیشتر' : 'کمتر');
     }
-    // 🆕 تشخیص منبع برای متن دقیق (استاندارد نژاد / تاریخچه / cross-field / ...)
+
+    const ratio = value / expected;
+    if (isPrice && (!w.expectedSource || w.expectedSource === 'history')) {
+      if (ratio >= 1) {
+        const pctUp = Math.round((ratio - 1) * 100);
+        return WARNING_TEMPLATES.priceJump(fmtNum(pctUp), fmtNum(expected));
+      }
+      const pctDown = Math.round((1 - ratio) * 100);
+      return WARNING_TEMPLATES.priceDrop(fmtNum(pctDown), fmtNum(expected));
+    }
+
     const sourceLabel = w.expectedLabel
       ?? (w.expectedSource === 'context' ? 'مقدار مرجع'
         : w.expectedSource === 'cross_field' ? crossFieldLabel(profile?.crossFieldRule)
-        : w.expectedSource === 'pattern' ? 'الگوی همیشگی شما'
-        : 'میانگین قبلی شما');
-    
-    const ratio = value / expected;
+        : w.expectedSource === 'pattern' ? 'روال همیشگی شما'
+        : 'ثبت‌های اخیر شما');
+
     if (ratio >= 1) {
-      if (ratio >= 1.5) return `${label} ${fmtMult(ratio)} برابر ${sourceLabel} است`;
-      return `${label} ${fmtNum(Math.round((ratio - 1) * 100))}٪ بیشتر از ${sourceLabel} است`;
+      if (ratio >= 1.5) return WARNING_TEMPLATES.ratioMult(label, fmtMult(ratio), sourceLabel);
+      return WARNING_TEMPLATES.ratioPct(label, fmtNum(Math.round((ratio - 1) * 100)), 'بیشتر', sourceLabel);
     }
     const pctDown = Math.round((1 - ratio) * 100);
-    return `${label} ${fmtNum(pctDown)}٪ کمتر از ${sourceLabel} است`;
+    return WARNING_TEMPLATES.ratioPct(label, fmtNum(pctDown), 'کمتر', sourceLabel);
   }
 
-  // ═══ ۵. محدوده زیستی ═══
+  // ═══ ۶. محدوده زیستی ═══
   if (signals.some(s => s.type === 'biological') && profile?.biologicalRange) {
-    return `${label} خارج از محدوده طبیعی است`;
+    return WARNING_TEMPLATES.bioRange(label, fmtNum(profile.biologicalRange.min), fmtNum(profile.biologicalRange.max));
   }
 
-  // ═══ ۶. Z-Score ═══
-  if (signals.some(s => s.type === 'zscore')) {
-    return `این مقدار با ثبت‌های قبلی شما تفاوت چشمگیری دارد`;
-  }
-
-  // ═══ ۷. IQR ═══
-  if (signals.some(s => s.type === 'iqr')) {
-    return `این مقدار خارج از محدوده معمول شماست`;
+  // ═══ ۷. Z-Score / IQR ═══
+  if (signals.some(s => s.type === 'zscore' || s.type === 'iqr')) {
+    return WARNING_TEMPLATES.statShift();
   }
 
   // ═══ ۸. Fallback ═══
-  return `${label} نیاز به بررسی دارد`;
+  return WARNING_TEMPLATES.fallback(label);
 }

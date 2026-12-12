@@ -130,6 +130,8 @@ export default function AutocompleteSheet({
     return options.find(o => o.label.trim().toLowerCase() === v) || (pickedOpt && pickedOpt.label.trim().toLowerCase() === v ? pickedOpt : null);
   }, [options, value, pickedOpt]);
 
+  const showMatched = Boolean(matched && !error && !typedError);
+
   return (
     <>
       {/* فیلد اصلی: input + دکمه ▼ */}
@@ -137,7 +139,7 @@ export default function AutocompleteSheet({
         display: 'flex', alignItems: 'stretch', width: '100%', minWidth: 0, maxWidth: '100%',
         position: 'relative',
         background: 'var(--input-bg)',
-        border: `1px solid ${typedError ? 'var(--warn)' : error ? 'var(--danger)' : 'var(--border)'}`,
+        border: `1px solid ${error ? 'var(--danger)' : typedError ? 'var(--warn)' : 'var(--border)'}`,
         borderRadius: 'var(--r-md, 8px)',
         transition: 'border-color .15s ease',
       }}>
@@ -182,32 +184,41 @@ export default function AutocompleteSheet({
           placeholder={placeholder || 'تایپ کن یا ▼ بزن'}
           autoComplete="off"
           style={{
-            flex: '1 1 0%', minWidth: 0, height: 38, padding: (selectedOpt?.icon || (value.trim() && defaultIcon)) ? (matched ? '0 6px 0 28px' : '0 6px 0 12px') : (matched ? '0 12px 0 28px' : '0 12px'),
+            flex: '1 1 0%', minWidth: 0, height: 38, padding: (selectedOpt?.icon || (value.trim() && defaultIcon)) ? (showMatched ? '0 6px 0 28px' : '0 6px 0 12px') : (showMatched ? '0 12px 0 28px' : '0 12px'),
             background: 'transparent',
             border: 'none',
             color: 'var(--text)', fontFamily: 'inherit', fontSize: 'var(--fs-base)',
             textAlign: 'right', direction: 'rtl', outline: 'none',
           }}
         />
-        {matched && (
-          <span style={{
-            position: 'absolute',
-            left: 8,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            width: 16,
-            height: 16,
-            borderRadius: '50%',
-            background: 'var(--accent)',
-            color: 'var(--on-solid)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 11,
-            fontWeight: 900,
-            pointerEvents: 'none',
-            lineHeight: 1,
-          }}></span>
+        {showMatched && (
+          <span
+            style={{
+              position: 'absolute',
+              left: 36,
+              top: '50%',
+              transform: 'translateY(-50%)',
+              color: 'var(--accent)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+            }}
+          >
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
         )}
         <button
           type="button"

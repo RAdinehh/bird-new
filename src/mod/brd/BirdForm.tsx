@@ -1,8 +1,12 @@
 import { t } from '../../shr/domain/dictionary';
-import { useMemo } from 'react';
+import { useEffect, useMemo , useRef } from 'react';
+import { useWatch } from 'react-hook-form';
+import { z } from 'zod';
+import { MSG } from '../../shr/validation/errorMessages';
 import type { Bird } from './store';
 import BirdNameField, { type BirdPresetPick } from './BirdNameField';
-import { Btn, BtnRow, Field, Modal, ErrorBox } from '../../shr/components/ui';
+import { Btn, BtnRow, Modal } from '../../shr/components/ui';
+import { useAppForm, FormField, FormErrorSummary } from '../../shr/components/form';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { toFa } from '../../shr/utils/fa';
 import { DEFAULT_STANDARDS } from '../set/standards/data';
@@ -19,20 +23,43 @@ export interface BirdFormData {
 }
 
 export const EMPTY_BIRD_FORM: BirdFormData = {
-  name: '', standardKey: '',
+  name: '',
+  standardKey: '',
 };
+
+function createBirdFormSchema(existingBirds: Bird[], editingId?: string) {
+  return z.object({
+    id: z.string().optional(),
+    name: z.string()
+      .trim()
+      .min(1, MSG.required('نام پرنده'))
+      .max(100, MSG.maxLength('نام پرنده', 100)),
+    standardKey: z.string().optional().default(''),
+    birdKind: z.string().optional(),
+  }).superRefine((val, ctx) => {
+    const trimmed = val.name.trim().toLowerCase();
+    if (!trimmed) return;
+    const dup = existingBirds.find(
+      (b) => b.id !== editingId && b.name.trim().toLowerCase() === trimmed
+    );
+    if (dup) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['name'],
+        message: MSG.duplicate(t('bird'), dup.name),
+      });
+    }
+  });
+}
 
 interface Props {
   open: boolean;
   onClose: () => void;
-  form: BirdFormData;
-  setForm: React.Dispatch<React.SetStateAction<BirdFormData>>;
-  error: string;
-  showError?: (f: string) => string | undefined;
-  markTouched?: (f: string) => void;
+  initialData: BirdFormData;
   birds: Bird[];
-  onSave: () => void;
-  onErrorClear?: () => void;
+  /** در صورت خطای بیزینسی (مثلاً نام تکراری)، متن خطا را برمی‌گرداند */
+  onSave: (data: BirdFormData) => string | void;
+  onDraftChange?: (data: BirdFormData) => void;
   openManageSignal?: number;
 }
 
@@ -60,17 +87,55 @@ function StatBox({ icon, label, value }: { icon: string; label: string; value: s
   );
 }
 
-export default function BirdForm({ open, onClose, form, setForm, error, showError, markTouched, birds, onSave, onErrorClear, openManageSignal }: Props) {
+export default function BirdForm({
+  open,
+  onClose,
+  initialData,
+  birds,
+  onSave,
+  onDraftChange,
+  openManageSignal,
+}: Props) {
   const customSpecies = useSet((st: any) => st.customSpecies || []);
   const customStandards = useSet((st: any) => st.customStandards || {});
   const customOverrides = useSet((st: any) => st.customOverrides || {});
 
+  const schema = useMemo(
+    () => createBirdFormSchema(birds, initialData.id),
+    [birds, initialData.id],
+  );
+
+  const methods = useAppForm<BirdFormData>({
+    schema,
+    defaultValues: initialData,
+    liveValidateFields: ['name'],
+  });
+
+  const {
+    control,
+    setValue,
+    handleSubmit,
+    setBusinessError,
+    clearBusinessError,
+    isSaveDisabled,
+    formState: { errors, isSubmitted },
+  } = methods;
+
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      methods.reset(initialData);
+    }
+    wasOpenRef.current = open;
+  }, [open, initialData, methods]);
+
+  const watchedName = useWatch({ control, name: 'name' }) || '';
+
   // آمار runtime — بر اساس نام فعلی (نه birdKind قدیمی)
   const stats = useMemo(() => {
-    const trimmed = form.name.trim();
+    const trimmed = watchedName.trim();
     if (!trimmed) return null;
 
-    // نام فعلی رو با species ها match کن
     const allSpecies = [...DEFAULT_SPECIES, ...customSpecies];
     const matched = allSpecies.find(
       (s: any) => s.nameFa.trim().toLowerCase() === trimmed.toLowerCase()
@@ -91,7 +156,6 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
     const industrial = matching.filter((s) => s.category === 'industrial').length;
     const fancy = matching.filter((s) => s.category === 'fancy').length;
 
-    // بازه سن (cullDay)
     const culls = matching
       .map((s) => s.biology?.cullDay)
       .filter((c) => typeof c === 'number' && c > 0) as number[];
@@ -107,33 +171,66 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
       minAge,
       maxAge,
     };
-  }, [form.name, customSpecies]);
+  }, [watchedName, customSpecies, customStandards, customOverrides]);
+
+  const onSubmit = handleSubmit((data) => {
+    clearBusinessError();
+    const businessErr = onSave(data);
+    if (businessErr) {
+      setBusinessError(businessErr);
+    }
+  });
 
   return (
-    <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش پرنده' : 'افزودن پرنده'} contentGap={14}
-      footer={<BtnRow><Btn variant="primary" onClick={onSave}>{t('action_save')}</Btn><Btn onClick={onClose}>{t('action_cancel')}</Btn></BtnRow>}>
-      <Field label="نام پرنده" required hint="انتخاب یا تایپ" error={showError?.('name')} onTouch={() => markTouched?.('name')}>
-        <BirdNameField
-          value={form.name}
-          onChange={v => {
-            onErrorClear?.();
-            setForm(f => ({ ...f, name: v }));
-          }}
-          onPick={(pick: BirdPresetPick) => {
-            onErrorClear?.();
-            setForm(f => ({
-              ...f,
-              name: pick.name,
-              standardKey: pick.standardKey || f.standardKey,
-              birdKind: pick.birdKind || f.birdKind,
-            }));
-          }}
-          error={error || undefined}
-          openManageSignal={openManageSignal}
-        />
-      </Field>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={initialData.id ? 'ویرایش پرنده' : 'افزودن پرنده'}
+      contentGap={14}
+      footer={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+          <FormErrorSummary errors={errors} isSubmitted={isSubmitted} />
+          <BtnRow>
+            <Btn variant="primary" disabled={isSaveDisabled(Boolean(initialData.id))} onClick={onSubmit}>
+              {t('action_save')}
+            </Btn>
+            <Btn onClick={onClose}>{t('action_cancel')}</Btn>
+          </BtnRow>
+        </div>
+      }
+    >
+      <FormField
+        control={control}
+        name="name"
+        label="نام پرنده"
+        required
+        hint="انتخاب یا تایپ"
+        render={(field, { error }) => (
+          <BirdNameField
+            value={field.value}
+            onChange={(v) => {
+              clearBusinessError();
+              field.onChange(v);
+              onDraftChange?.({ ...methods.getValues(), name: v });
+            }}
+            onPick={(pick: BirdPresetPick) => {
+              clearBusinessError();
+              field.onChange(pick.name);
+              if (pick.standardKey) setValue('standardKey', pick.standardKey, { shouldDirty: true });
+              if (pick.birdKind) setValue('birdKind', pick.birdKind, { shouldDirty: true });
+              onDraftChange?.({
+                ...methods.getValues(),
+                name: pick.name,
+                standardKey: pick.standardKey || methods.getValues('standardKey'),
+                birdKind: pick.birdKind || methods.getValues('birdKind'),
+              });
+            }}
+            error={error}
+            openManageSignal={openManageSignal}
+          />
+        )}
+      />
 
-      {/* 🆕 کارت اطلاعات (پویا — فقط بعد از انتخاب پرنده) */}
       {stats && (
         <div className="pm-brd-info-section" style={{ marginTop: 8 }}>
           <div style={{
@@ -145,7 +242,7 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
             alignItems: 'center',
             gap: 4,
           }}>
-            <OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اطلاعات {form.name}
+            <OptionIcon icon="stats" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /> اطلاعات {watchedName}
           </div>
           <div className="pm-brd-stats-grid" style={{
             display: 'grid',
@@ -180,9 +277,11 @@ export default function BirdForm({ open, onClose, form, setForm, error, showErro
         borderRadius: 'var(--r-sm)',
         marginTop: 8,
       }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="brd" /><span>بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.</span></span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+          <OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="brd" />
+          <span>بعد از ذخیره، برو تب <b>نژادها</b> تا نژادهای این پرنده رو اضافه کنی.</span>
+        </span>
       </div>
-      <ErrorBox>{error}</ErrorBox>
     </Modal>
   );
 }

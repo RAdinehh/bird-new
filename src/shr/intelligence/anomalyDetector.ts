@@ -23,11 +23,23 @@ function resolveLimit(limit: number | string, ctx: AnalysisContext): number | nu
   const trimmed = limit.trim();
   // date offsets — برای state فعلی نادیده می‌گیریم (لایه date جدا)
   if (/^[+-]\d+d$/.test(trimmed)) return null;
-  // ${var}
-  const m = trimmed.match(/^\$\{(\w+)\}$/);
+  // ${var} یا ${nested.var}
+  const m = trimmed.match(/^\$\{([\w.]+)\}$/);
   if (m) {
-    const v = ctx[m[1]];
-    if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v;
+    const parts = m[1].split('.');
+    let cur: unknown = ctx;
+    for (const part of parts) {
+      if (cur && typeof cur === 'object' && part in (cur as Record<string, unknown>)) {
+        cur = (cur as Record<string, unknown>)[part];
+      } else {
+        cur = undefined;
+        break;
+      }
+    }
+    if (cur === undefined && parts.length > 1) {
+      cur = ctx[parts[parts.length - 1]];
+    }
+    if (typeof cur === 'number' && Number.isFinite(cur) && cur > 0) return cur;
     return null;
   }
   return null;
@@ -142,7 +154,7 @@ export function analyzeAnomaly(
 
   // ═══ ۲.۵ Rule mode (n>=2): last vs prev (برای تجهیزات/اجاره با خرید نادر) ═══
   if (profile.mode === 'rule') {
-    const hist = getHistory(profile.fieldPath, opts);
+    const hist = getHistory(profile.fieldPath, { ...opts, ctx: context });
     const values = hist?.values ?? [];
     if (values.length < 2) return null;
     const last = values[values.length - 1].v;
@@ -249,11 +261,11 @@ export function analyzeAnomaly(
     if (pattern) expected = pattern.mean;
   }
   if (expected === null) {
-    const histFb = getHistory(fieldPath, opts);
+    const histFb = getHistory(fieldPath, { ...opts, ctx: context });
     if (histFb?.stats) {
       expected = histFb.stats.structuralBreak && histFb.stats.recentMean
         ? histFb.stats.recentMean
-        : histFb.stats.mean;
+        : (profile.structuralBreakAware && histFb.stats.ewma ? histFb.stats.ewma : histFb.stats.mean);
     }
   }
 
@@ -315,7 +327,9 @@ export function analyzeAnomaly(
     // ─── بقیه (price, count, weight, ...): آستانه‌های ratio فعلی ───
     else {
       const ratio = value / expected;
-      if (ratio > 5) signals.push({ type: 'ratio', weight: 3, detail: `${ratio.toFixed(1)}x (خیلی بالا)` });
+      if (ratio >= 8 && ratio <= 15) signals.push({ type: 'typo_high', weight: 4, detail: `${ratio.toFixed(1)}x (احتمال صفر اضافه)` });
+      else if (ratio >= 0.05 && ratio <= 0.15) signals.push({ type: 'typo_low', weight: 4, detail: `${ratio.toFixed(2)}x (احتمال صفر کم)` });
+      else if (ratio > 5) signals.push({ type: 'ratio', weight: 3, detail: `${ratio.toFixed(1)}x (خیلی بالا)` });
       else if (ratio > 3) signals.push({ type: 'ratio', weight: 2, detail: `${ratio.toFixed(1)}x (بالا)` });
       else if (ratio > 1.5) signals.push({ type: 'ratio', weight: 1, detail: `${ratio.toFixed(1)}x` });
       else if (ratio < 0.3) signals.push({ type: 'ratio', weight: 2, detail: `${ratio.toFixed(2)}x (پایین)` });
@@ -324,17 +338,20 @@ export function analyzeAnomaly(
   }
 
   // ─── سیگنال ۲: Z-Score ───
-  const hist = getHistory(fieldPath, opts);
+  const hist = getHistory(fieldPath, { ...opts, ctx: context });
   if (hist?.stats && hist.stats.count >= 3) {
-    const effectiveStd = Math.max(hist.stats.std, hist.stats.mean * 0.10);
-    const z = Math.abs(value - hist.stats.mean) / effectiveStd;
+    const baselineMean = (hist.stats.structuralBreak && hist.stats.recentMean)
+      ? hist.stats.recentMean
+      : (profile.structuralBreakAware && hist.stats.ewma ? hist.stats.ewma : hist.stats.mean);
+    const effectiveStd = Math.max(hist.stats.std, baselineMean * 0.10);
+    const z = Math.abs(value - baselineMean) / effectiveStd;
     if (z > 4) signals.push({ type: 'zscore', weight: 3, detail: `z=${z.toFixed(1)}` });
     else if (z > 3) signals.push({ type: 'zscore', weight: 2, detail: `z=${z.toFixed(1)}` });
     else if (z > 2) signals.push({ type: 'zscore', weight: 1, detail: `z=${z.toFixed(1)}` });
   }
 
   // ─── سیگنال ۳: IQR ───
-  if (hist?.stats && hist.stats.count >= 5) {
+  if (hist?.stats && hist.stats.count >= 5 && !hist.stats.structuralBreak) {
     const iqr = hist.stats.p75 - hist.stats.p25;
     if (iqr > 0 && (value > hist.stats.p75 + 3 * iqr || value < hist.stats.p25 - 3 * iqr)) {
       signals.push({ type: 'iqr', weight: 2, detail: 'خارج IQR' });

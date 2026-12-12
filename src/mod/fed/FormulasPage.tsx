@@ -4,8 +4,6 @@ import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo , useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
-import { useValidation } from '../../shr/validation/useValidation';
-import { createFormulaSchema } from '../../shr/validation/rules/fed';
 import { format as formatJalali } from 'date-fns-jalali';
 import { emptyForm as empty, type F } from './types-formulas';
 import FormulaFormModal from './components/FormulaFormModal';
@@ -31,7 +29,6 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<F>(empty());
-  const [err, setErr] = useState('');
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -87,7 +84,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
       date: formatJalali(new Date(), 'yyyy/MM/dd'),
       ...(lastF?.requirementId ? { requirementId: lastF.requirementId } : {}),
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
   useFab(active && formulas.length > 0 ? { label: 'افزودن فرمول', onClick: openNew } : null);
 
@@ -97,7 +94,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
       lines: f.lines || [], date: f.date,
       status: f.status, notes: f.notes || ''
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
 
   const total = useMemo(() => formulaTotal(form.lines), [form.lines]);
@@ -140,52 +137,24 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
     setForm(f => ({ ...f, lines: newLines }));
   };
 
-  // ═══ اعتبارسنجی زنده ═══
-  const { errors: vErrors } = useValidation(
-    createFormulaSchema({}),
-    {
-      name: form.name || '',
-      requirementId: form.requirementId || '',
-      date: form.date || '',
-      status: form.status || 'active',
-      lines: (form.lines || []).map(l => ({
-        id: l.id,
-        ingredientId: l.ingredientId || '',
-        percent: Number(l.percent) || 0,
-      })),
-      notes: form.notes || '',
-    },
-  );
 
-  const save = () => {
-    // جلوگیری قاطع از نام تکراری جیره
-    if (!form.id) {
-      const _trimmed = form.name.trim();
-      const _dup = formulas.find((x) => x.name.trim() === _trimmed);
-      if (_dup) {
-        toastMsg.error(`جیرهای با نام «${_dup.name}» قبلاً ثبت شده. لطفاً نام دیگری انتخاب کنید یا همان را ویرایش کنید.`);
-        return;
-      }
+  const save = (formData: F): string | void => {
+    const v = formulaValid(formData.lines, ingredients);
+    if (!v.valid) {
+      return v.errors[0];
     }
-
-    if (form.name.trim() === '') { setErr('نام جیره را وارد کنید'); return; }
-    if (form.lines.length === 0) { setErr('حداقل یک ماده اضافه کنید'); return; }
-    const v = formulaValid(form.lines, ingredients);
-    if (!v.valid) { setErr(v.errors[0]); return; }
-
     const data = {
-      name: form.name.trim(),
-      requirementId: form.requirementId,
-      lines: form.lines,
-      date: form.date.trim(),
-      status: form.status,
-      notes: form.notes.trim()
+      name: formData.name.trim(),
+      requirementId: formData.requirementId,
+      lines: formData.lines,
+      date: formData.date.trim(),
+      status: formData.status,
+      notes: formData.notes.trim(),
     };
-
-    if (form.id === undefined) {
+    if (formData.id === undefined) {
       addFormula(data);
     } else {
-      updateFormula(form.id, data);
+      updateFormula(formData.id, data);
     }
     setOpen(false);
   };
@@ -367,11 +336,10 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
 
       <FormulaFormModal
         open={open}
-        setOpen={setOpen}
+        onClose={() => setOpen(false)}
         form={form}
         setForm={setForm}
-        err={err}
-        vErrors={vErrors}
+        formulas={formulas}
         ingredients={ingredients}
         requirements={requirements}
         total={total}
@@ -381,7 +349,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
         updateLine={updateLine}
         removeLine={removeLine}
         autoBalance={autoBalance}
-        save={save}
+        onSave={save}
       />
     </PageContainer>
   );

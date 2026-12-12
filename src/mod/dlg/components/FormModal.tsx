@@ -13,7 +13,8 @@ import { useFlk } from '../../flk/store';
 import type { F } from '../types';
 import type { Flock } from '../../flk/store';
 import SmartSelect from '../../../shr/components/SmartSelect';
-import { Field, Grid2, Modal, ErrorBox, SectionTitle, AlertBox, Textarea } from '../../../shr/components/ui';
+import { Field, Grid2, Modal, AlertBox, Textarea } from '../../../shr/components/ui';
+import { FormErrorSummary } from '../../../shr/components/form/FormErrorSummary';
 import DatePicker from '../../../shr/components/DatePicker';
 import TimePicker from '../../../shr/components/TimePicker';
 import { getAgeDays } from '../../flk/store';
@@ -42,12 +43,13 @@ export interface FormModalProps {
   onFlockChange: (id: string) => void;
   showError: (field: string) => string | undefined;
   markTouched: (field: string) => void;
+  isSubmitted?: boolean;
 }
 
 export default function FormModal(props: FormModalProps) {
   const {
     open, onClose, form, setForm, save, err, vErrors,
-    showError, markTouched,
+    showError, markTouched, isSubmitted = false, saving,
     selectedFlock, flockAliveCount, isLayerFlock, isLayerType,
     isFlockMature, vaccineEnabled, medicineEnabled, onFlockChange,
   } = props;
@@ -56,15 +58,27 @@ export default function FormModal(props: FormModalProps) {
   const fmt = useFormat();
   const activeFlocks = useMemo(() => flocks.filter(f => f.status === 'active' && !f.paused && !f.hidden), [flocks]);
 
+  const summaryErrors = useMemo(() => {
+    const out: Record<string, { type: string; message: string }> = {};
+    for (const [k, msg] of Object.entries(vErrors)) {
+      if (msg) out[k] = { type: 'manual', message: msg };
+    }
+    if (err) out.root = { type: 'manual', message: err };
+    return out;
+  }, [vErrors, err]);
+
   return (
     <Modal open={open} onClose={onClose} title={form.id ? 'ویرایش ثبت روزانه' : 'ثبت روزانه جدید'}
       footer={
-        <ModalFooter
-          actions={[
-            { label: t('action_save'), role: 'primary', onClick: save },
-            { label: t('action_cancel'), role: 'secondary', onClick: onClose },
-          ]}
-        />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+          <FormErrorSummary errors={summaryErrors} isSubmitted={isSubmitted || Boolean(err)} />
+          <ModalFooter
+            actions={[
+              { label: t('action_save'), role: 'primary', onClick: save, disabled: saving },
+              { label: t('action_cancel'), role: 'secondary', onClick: onClose },
+            ]}
+          />
+        </div>
       }>
       <FormSection icon="cal_today" title="زمان" divided={false}>
         <Grid2>
@@ -144,9 +158,6 @@ export default function FormModal(props: FormModalProps) {
               />
 
             </Field>
-
-
-      {err && <ErrorBox>{err}</ErrorBox>}
     </Modal>
   );
 }

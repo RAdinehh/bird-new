@@ -11,8 +11,6 @@ import { useSet } from '../set/store';
 import { useMasterRedirect } from '../../shr/hooks/useMasterRedirect';
 import BirdForm, { EMPTY_BIRD_FORM, type BirdFormData } from './BirdForm';
 import { BirdSchema } from '../../shr/validation/rules/brd';
-import { useValidation } from '../../shr/validation/useValidation';
-import { useFormErrors } from '../../shr/hooks/useFormErrors';
 import BirdCard from './BirdCard';
 import {
   Btn, Empty,
@@ -38,12 +36,7 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
   const { redirect: masterRedirect, MasterRedirectModal } = useMasterRedirect();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<BirdFormData>(EMPTY_BIRD_FORM);
-  const [error, setError] = useState('');
-  const { errors: vErrors } = useValidation(
-    BirdSchema,
-    { name: form.name || '', standardKey: form.standardKey || undefined, birdKind: form.birdKind || undefined },
-  );
-  const { showError, markTouched, attemptSave, reset: resetErrors } = useFormErrors(vErrors);
+
   const [openManageSignal, setOpenManageSignal] = useState(0);
   const [undoData, setUndoData] = useState<{ item: any } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -112,48 +105,39 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
   }, [ms.selectionMode]);
 
 
-  const openNew = () => { if (!draft.hasDraft) setForm(EMPTY_BIRD_FORM); setError(''); resetErrors(); setOpen(true);  };
+  const openNew = () => { if (!draft.hasDraft) setForm(EMPTY_BIRD_FORM); setOpen(true); };
   const openEdit = (b: Bird) => {
     setForm({ id: b.id, name: b.name, standardKey: (b as any).standardKey || '', birdKind: (b as any).birdKind });
     
-    setError(''); setOpen(true);
+    setOpen(true);
   };
   useFab(active && birds.length > 0 ? { label: 'افزودن پرنده', onClick: openNew } : null);
-  const save = () => {
-    attemptSave();
-    if (!form.name.trim()) return;
+  const save = (data: BirdFormData): string | void => {
+    const trimmed = data.name.trim();
 
     // جلوگیری قاطع از نام تکراری پرنده
-    if (!form.id) {
-      const _trimmed = form.name.trim();
-      const _dup = birds.find((x) => x.name.trim() === _trimmed);
+    if (!data.id) {
+      const _dup = birds.find((x) => x.name.trim() === trimmed);
       if (_dup) {
-        setError(`نام «${_dup.name}» تکراریه — یا ویرایشش کن یا اسم دیگه بذار`);
-        return;
+        return `نام «${_dup.name}» تکراریه — یا ویرایشش کن یا اسم دیگه بذار`;
       }
     }
 
-    // 🆕 lookup species — همیشه بر اساس نام فعلی
-    const trimmed = form.name.trim();
+    // lookup species — همیشه بر اساس نام فعلی
     const allSpecies = [...DEFAULT_SPECIES, ...customSpecies];
-
-    // آیا نام فعلی با species قبلی match می‌کنه؟
-    const currentKindSpecies = form.birdKind
-      ? allSpecies.find((s) => s.kind === form.birdKind)
+    const currentKindSpecies = data.birdKind
+      ? allSpecies.find((sp) => sp.kind === data.birdKind)
       : null;
     const nameMatchesCurrentKind = currentKindSpecies &&
       currentKindSpecies.nameFa.trim().toLowerCase() === trimmed.toLowerCase();
 
     let birdKind: string;
     if (nameMatchesCurrentKind) {
-      // نام و birdKind هر دو درستن → قبول
-      birdKind = form.birdKind!;
+      birdKind = data.birdKind!;
     } else {
-      // نام عوض شده — از نو lookup کن
       const existing = allSpecies.find(
-        (s: any) => s.nameFa.trim().toLowerCase() === trimmed.toLowerCase()
+        (sp: any) => sp.nameFa.trim().toLowerCase() === trimmed.toLowerCase()
       );
-
       if (!existing) {
         setOpenManageSignal(Date.now());
         return;
@@ -161,16 +145,15 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
       birdKind = existing.kind;
     }
 
-    // اعتبارسنجی با Zod
     const result = BirdSchema.safeParse({
-      ...form,
+      ...data,
       birdKind,
     });
     if (!result.success) {
-      return;   // inline errors shown by useFormErrors
+      return result.error.issues[0]?.message || 'اطلاعات واردشده معتبر نیست';
     }
     const payload = result.data as any;
-    if (form.id) updateBird(form.id, payload); else addBird(payload);
+    if (data.id) updateBird(data.id, payload); else addBird(payload);
     draft.clear();
     setForm(EMPTY_BIRD_FORM);
     setOpen(false);
@@ -287,15 +270,11 @@ export default function BirdsPage({ active = true }: { active?: boolean } = {}) 
       <BirdForm
         open={open}
         onClose={() => setOpen(false)}
-        form={form}
-        setForm={setForm}
-        error={error}
-        onErrorClear={() => setError('')}
+        initialData={form}
+        onDraftChange={setForm}
         openManageSignal={openManageSignal}
         birds={birds}
         onSave={save}
-        showError={showError}
-        markTouched={markTouched}
       />
     </PageContainer>
   );

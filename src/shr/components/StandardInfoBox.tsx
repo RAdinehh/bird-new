@@ -52,9 +52,9 @@ export default function StandardInfoBox({
     <div
       style={{
         padding: "var(--pad-normal)",
-        background: "var(--accent-soft)",
-        border: "1px solid var(--accent-border)",
-        borderRadius: "var(--r-sm)",
+        background: "var(--card-solid)",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--r-md)",
         fontSize: "var(--fs-xs)",
         color: "var(--muted)",
         lineHeight: 1.5,
@@ -66,7 +66,7 @@ export default function StandardInfoBox({
             <div
               style={{
                 fontWeight: 700,
-                color: "var(--accent)",
+                color: "var(--text)",
                 fontSize: "var(--fs-sm)",
                 marginBottom: sourceLine || children ? 2 : 0,
               }}

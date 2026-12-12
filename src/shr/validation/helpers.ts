@@ -255,3 +255,17 @@ export function avgWeight(totalKg: number, count: number): number {
   if (count <= 0) return 0;
   return (totalKg * 1000) / count; // گرم
 }
+
+export function runSchemaValidation<T>(
+  schema: { safeParse: (input: unknown) => { success: boolean; error?: { issues: { path: (string | number)[]; message: string }[] } } },
+  input: T,
+): Record<string, string> {
+  const res = schema.safeParse(input);
+  if (res.success || !res.error) return {};
+  const out: Record<string, string> = {};
+  for (const issue of res.error.issues) {
+    const key = issue.path.join('.') || 'root';
+    if (!out[key]) out[key] = issue.message;
+  }
+  return out;
+}

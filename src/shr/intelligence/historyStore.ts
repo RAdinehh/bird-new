@@ -98,7 +98,14 @@ export function computeStats(values: number[]): FieldStats | null {
   const std = Math.sqrt(variance);
   const cv = mean > 0 ? std / mean : 0;
 
-  // Structural break: ۳ داده آخر > ۳۰٪ بالاتر از میانگین قبلی
+  // EWMA (وزن بیشتر به داده‌های جدیدتر برای جذب تورم تدریجی)
+  const alpha = 0.35;
+  let ewma = values[0];
+  for (let i = 1; i < n; i++) {
+    ewma = alpha * values[i] + (1 - alpha) * ewma;
+  }
+
+  // Structural break دوطرفه: جهش تورمی (+۳۰٪) یا افت فصلی (-۳۰٪) در ۳ داده آخر
   let structuralBreak = false;
   let recentMean: number | undefined;
   if (n >= 6) {
@@ -106,7 +113,9 @@ export function computeStats(values: number[]): FieldStats | null {
     const recent = values.slice(-3);
     const olderMean = older.reduce((s, x) => s + x, 0) / older.length;
     const rMean = recent.reduce((s, x) => s + x, 0) / recent.length;
-    if (olderMean > 0 && rMean > olderMean * 1.3 && recent.every(v => v > olderMean * 1.1)) {
+    const isUpShift = olderMean > 0 && rMean > olderMean * 1.3 && recent.every(v => v > olderMean * 1.1);
+    const isDownShift = olderMean > 0 && rMean < olderMean * 0.7 && recent.every(v => v < olderMean * 0.9);
+    if (isUpShift || isDownShift) {
       structuralBreak = true;
       recentMean = rMean;
     }
@@ -125,6 +134,7 @@ export function computeStats(values: number[]): FieldStats | null {
     lastApproach: values.length > 0 ? values[values.length - 1] : null,
     structuralBreak,
     recentMean,
+    ewma,
   };
 }
 
@@ -134,6 +144,30 @@ export function computeStats(values: number[]): FieldStats | null {
 export interface HistoryOptions {
   store?: HistoryStorage;
   today?: string;  // برای تست
+  ctx?: AnalysisContext;
+}
+
+/** ساخت کلید تفکیک‌شده برای جلوگیری از تداخل کالاها و نژادها */
+export function resolveHistoryKey(fieldPath: string, ctx?: AnalysisContext): string {
+  if (!ctx) return fieldPath;
+  if (ctx.itemId) return `${fieldPath}::item:${ctx.itemId}`;
+  if (ctx.breedKey) return `${fieldPath}::breed:${ctx.breedKey}`;
+  if (ctx.species) return `${fieldPath}::sp:${ctx.species}`;
+  return fieldPath;
+}
+
+/** محاسبه آمار همراه با گارد ۷ روزه (برای یکسان‌سازی recordHistory و getHistory) */
+function computeStatsGuarded(entries: FieldHistoryEntry[]): FieldStats | null {
+  const stats = computeStats(entries.map(e => e.v));
+  if (stats && stats.structuralBreak && entries.length >= 2) {
+    const firstDate = entries[0].date;
+    const lastDate = entries[entries.length - 1].date;
+    if (daysBetween(firstDate, lastDate) < 7) {
+      stats.structuralBreak = false;
+      stats.recentMean = undefined;
+    }
+  }
+  return stats;
 }
 
 function isExpired(dateStr: string, todayStr: string): boolean {
@@ -186,7 +220,8 @@ export function recordHistory(
 ): void {
   const store = opts.store ?? localHistoryStore;
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
-  const existing = store.get(fieldPath);
+  const storageKey = resolveHistoryKey(fieldPath, ctx);
+  const existing = store.get(storageKey);
 
   // حذف مقادیر منقضی
   const freshValues: FieldHistoryEntry[] = (existing?.values ?? [])
@@ -209,20 +244,10 @@ export function recordHistory(
   // محدود به HISTORY_LIMIT
   const trimmed = freshValues.slice(-HISTORY_LIMIT);
 
-  // محاسبه stats جدید
-  const stats = computeStats(trimmed.map(e => e.v));
+  // محاسبه stats جدید با گارد ۷ روزه
+  const stats = computeStatsGuarded(trimmed);
 
-  // Time-span guard: structural break requires >= 7 days between first/last
-  if (stats && stats.structuralBreak && trimmed.length >= 2) {
-    const firstDate = trimmed[0].date;
-    const lastDate = trimmed[trimmed.length - 1].date;
-    if (daysBetween(firstDate, lastDate) < 7) {
-      stats.structuralBreak = false;
-      stats.recentMean = undefined;
-    }
-  }
-
-  store.set(fieldPath, {
+  store.set(storageKey, {
     values: trimmed,
     stats,
     lastUpdate: today,
@@ -231,7 +256,8 @@ export function recordHistory(
 
 export function getHistory(fieldPath: string, opts: HistoryOptions = {}): FieldHistory | null {
   const store = opts.store ?? localHistoryStore;
-  const h = store.get(fieldPath);
+  const scopedKey = resolveHistoryKey(fieldPath, opts.ctx);
+  const h = store.get(scopedKey) ?? (scopedKey !== fieldPath ? store.get(fieldPath) : null);
   if (!h) return null;
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
   const fresh = h.values.filter(e => !isExpired(e.date, today));
@@ -239,7 +265,7 @@ export function getHistory(fieldPath: string, opts: HistoryOptions = {}): FieldH
   return {
     ...h,
     values: fresh,
-    stats: computeStats(fresh.map(e => e.v)),
+    stats: computeStatsGuarded(fresh),
   };
 }
 

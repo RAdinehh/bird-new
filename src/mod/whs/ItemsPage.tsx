@@ -49,9 +49,6 @@ const CATEGORY_SVG: Record<string, (props: { size?: number }) => React.ReactElem
   equipment: IconTool,
   consumable: IconBox,
 };
-import { useValidation } from '../../shr/validation/useValidation';
-import { createItemSchema } from '../../shr/validation/rules/whs';
-import { useFormErrors } from '../../shr/hooks/useFormErrors';
 
 interface F {
   id?: string;
@@ -125,7 +122,6 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
   const [open, setOpen] = useState(false);
   const [stocktakeOpen, setStocktakeOpen] = useState(false);
   const [form, setForm] = useState<F>(empty());
-  const [err, setErr] = useState('');
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -201,7 +197,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
 
   const openNew = () => {
     const lastR = items.filter(x => x.category).slice().reverse()[0];
-    setForm({ ...empty(), ...(lastR?.category ? { category: lastR.category } : {}) }); setErr(''); reset(); setOpen(true);
+    setForm({ ...empty(), ...(lastR?.category ? { category: lastR.category } : {}) }); setOpen(true);
   };
   useFab(active && items.length > 0 ? { label: 'افزودن کالا', onClick: openNew } : null);
 
@@ -276,148 +272,35 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
       methionine: it.methionine ? fmt.code(it.methionine) : '',
       lysine: it.lysine ? fmt.code(it.lysine) : ''
     });
-    setErr(''); reset(); setOpen(true);
+    setOpen(true);
   };
 
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫','.')) || 0 : 0;
   const int = (s: string) => s ? parseInt(toEn(s)) || 0 : 0;
 
-  // ═══ اعتبارسنجی زنده ═══
-  const { errors: vErrors } = useValidation(
-    createItemSchema(),
-    {
-      name: form.name || '',
-      category: form.category,
-      unit: form.unit,
-      minStock: num(form.minStock),
-      currentStock: form.id ? 0 : num(form.initialStock),
-      lastPrice: num(form.initialPrice),
-      supplierId: form.supplierId || '',
-      expireDate: form.expireDate || '',
-      withdrawalDays: form.withdrawalDays ? int(form.withdrawalDays) : null,
-      storage: form.storage || 'room',
-      notes: form.notes || '',
-    },
-  );
 
-  const { showError, markTouched, attemptSave, reset } = useFormErrors(vErrors);
-
-  const save = () => {
-    attemptSave();
-    if (Object.keys(vErrors).length > 0) return;
-
-    // جلوگیری قاطع از نام تکراری کالا
-    if (!form.id) {
-      const _trimmed = form.name.trim();
-      const _dup = items.find((x) => x.name.trim() === _trimmed);
-      if (_dup) {
-        setErr(`کالایی با نام «${_dup.name}» قبلاً ثبت شده. لطفاً نام دیگری انتخاب کنید یا همان را ویرایش کنید.`);
-        return;
-      }
-    }
-    const isMed = form.category === 'medicine' || form.category === 'vaccine';
-    const hasExpiry = ['medicine', 'vaccine', 'herbal', 'egg'].includes(form.category);
-
-    if (form.id === undefined) {
-      // ایجاد جدید: موجودی اولیه از فرم + قیمت صفر
-      addItem({
-        name: form.name.trim(),
-        category: form.category,
-        subCategory: form.subCategory || undefined,
-        icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
-        unit: form.unit,
-        subUnits: form.subUnits || [],
-        minStock: num(form.minStock),
-        currentStock: num(form.initialStock),   // ← موجودی اولیه
-        initialPrice: num(form.initialPrice),   // ← قیمت هر واحد پایه در موجودی اولیه
-        lastPrice: num(form.initialPrice),      // ← هم‌تراز با قیمت اولیه تا زمان اولین خرید
-        supplierId: form.supplierId,
-        expireDate: hasExpiry ? form.expireDate : '',
-        withdrawalDays: isMed && form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null,
-        storage: form.storage,
-        notes: form.notes.trim(),
-        purchaseDate: form.category === 'equipment' ? form.purchaseDate : '',
-        purchasePrice: form.category === 'equipment' ? num(form.purchasePrice) : 0,
-        hallId: form.category === 'equipment' ? form.hallId : '',
-        equipmentStatus: form.category === 'equipment' ? form.equipmentStatus : '',
-        warrantyUntil: form.category === 'equipment' ? form.warrantyUntil : '',
-        usageTypes: isMed ? form.usageTypes : [],
-        productionDate: isMed ? form.productionDate : '',
-        dosePerBird: isMed && form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : 0,
-        dosePerLiter: isMed && form.dosePerLiter.trim() !== '' ? num(form.dosePerLiter) : null,
-        dosePerKgFeed: isMed && form.dosePerKgFeed.trim() !== '' ? num(form.dosePerKgFeed) : null,
-        feedType: form.feedType || '',
-        brand: form.brand || '',
-        protein: num(form.protein),
-        energy: num(form.energy),
-        fat: num(form.fat),
-        fiber: num(form.fiber),
-        calcium: num(form.calcium),
-        phosphorus: num(form.phosphorus),
-        methionine: num(form.methionine),
-        lysine: num(form.lysine)
-      });
-    } else {
-      // ویرایش: currentStock و lastPrice نباید تغییر کنن
-      updateItem(form.id, {
-        ...(!movements.some((m) => m.itemId === form.id)
-          ? { initialStock: num(form.initialStock), currentStock: num(form.initialStock), stockByLocation: { stock: num(form.initialStock) } }
-          : {}),
-        name: form.name.trim(),
-        category: form.category,
-        icon: form.icon || getWhsItemIcon(form.name, form.category, (CATEGORY_ICON as any)[form.category]),
-        unit: form.unit,
-        subUnits: form.subUnits || [],
-        minStock: num(form.minStock),
-        supplierId: form.supplierId,
-        expireDate: hasExpiry ? form.expireDate : '',
-        withdrawalDays: isMed && form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null,
-        storage: form.storage,
-        notes: form.notes.trim(),
-        purchaseDate: form.category === 'equipment' ? form.purchaseDate : '',
-        purchasePrice: form.category === 'equipment' ? num(form.purchasePrice) : 0,
-        hallId: form.category === 'equipment' ? form.hallId : '',
-        equipmentStatus: form.category === 'equipment' ? form.equipmentStatus : '',
-        warrantyUntil: form.category === 'equipment' ? form.warrantyUntil : '',
-        usageTypes: isMed ? form.usageTypes : [],
-        productionDate: isMed ? form.productionDate : '',
-        dosePerBird: isMed && form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : 0,
-        dosePerLiter: isMed && form.dosePerLiter.trim() !== '' ? num(form.dosePerLiter) : null,
-        dosePerKgFeed: isMed && form.dosePerKgFeed.trim() !== '' ? num(form.dosePerKgFeed) : null,
-        feedType: form.feedType || '',
-        brand: form.brand || '',
-        protein: num(form.protein),
-        energy: num(form.energy),
-        fat: num(form.fat),
-        fiber: num(form.fiber),
-        calcium: num(form.calcium),
-        phosphorus: num(form.phosphorus),
-        methionine: num(form.methionine),
-        lysine: num(form.lysine)
-      });
-    // 🆕 Intelligence — ثبت تاریخچه
-    try {
-      if (form.category === 'feed') {
-        const rn = (p: string, v: number | null) => {
-          if (v !== null && Number.isFinite(v) && v > 0) recordHistory(p, v, {});
-        };
-        rn('feed.protein', num(form.protein));
-        rn('feed.energy', num(form.energy));
-        rn('feed.fat', num(form.fat));
-        rn('feed.fiber', num(form.fiber));
-        rn('feed.calcium', num(form.calcium));
-        rn('feed.phosphorus', num(form.phosphorus));
-        rn('feed.methionine', num(form.methionine));
-        rn('feed.lysine', num(form.lysine));
-      }
-      if (form.category === 'medicine' || form.category === 'vaccine') {
-        const dose = form.dosePerBird.trim() !== '' ? num(form.dosePerBird) : null;
-        const wd = form.withdrawalDays.trim() !== '' ? int(form.withdrawalDays) : null;
-        if (dose !== null && Number.isFinite(dose) && dose > 0) recordHistory('whs.dosePerBird', dose, {});
-        if (wd !== null && Number.isFinite(wd) && wd > 0) recordHistory('whs.withdrawalDays', wd, {});
-      }
-    } catch { /* silent */ }
-    }
+  const save = (formData: any) => {
+    const data = {
+      name: String(formData.name || '').trim(),
+      category: formData.category,
+      subCategory: formData.subCategory || '',
+      unit: formData.unit,
+      icon: formData.icon || '',
+      iconManual: Boolean(formData.iconManual),
+      subUnits: Array.isArray(formData.subUnits) ? formData.subUnits : [],
+      initialStock: num(formData.initialStock),
+      minStock: num(formData.minStock),
+      initialPrice: num(formData.initialPrice),
+      supplierId: formData.supplierId || '',
+      expireDate: formData.expireDate || '',
+      withdrawalDays: num(formData.withdrawalDays),
+      storage: formData.storage || '',
+      herbalDetails: formData.herbalDetails,
+      notes: String(formData.notes || '').trim(),
+      _manual: formData._manual,
+    };
+    if (formData.id === undefined) addItem(data as any);
+    else updateItem(formData.id, data as any);
     setOpen(false);
   };
 
@@ -541,23 +424,14 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
 
       <ItemsFormModal
         open={open}
-        setOpen={setOpen}
-        form={form}
-        setForm={setForm}
-        vErrors={vErrors}
-        showError={showError}
-        markTouched={markTouched}
-        err={err}
+        onClose={() => setOpen(false)}
+        initialData={form}
+        items={items}
         suppliers={suppliers}
         halls={halls}
         currentStockForEdit={currentStockForEdit}
         hasMovementsForEdit={hasMovementsForEdit}
-        onOpenAdjust={() => {
-          const target = items.find((x) => x.id === form.id);
-          setOpen(false);
-          if (target) adjustStock(target);
-        }}
-        save={save}
+        onSave={save}
       />
           <div style={{ marginTop: 12 }}>
         <Btn full variant="primary" onClick={() => {

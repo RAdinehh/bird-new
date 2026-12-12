@@ -7,8 +7,8 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
 import { useFormat } from '../../shr/units/useFormat';
 
 import { useState, useMemo, useEffect } from 'react';
-import ProductionFormModal from './components/ProductionFormModal';
-import DiscardFormModal from './components/DiscardFormModal';
+import ProductionFormModal, { EMPTY_PRODUCTION_FORM, type ProductionFormData } from './components/ProductionFormModal';
+import DiscardFormModal, { type DiscardFormData } from './components/DiscardFormModal';
 import { format as formatJ } from 'date-fns-jalali';
 import { useFab } from '../../shr/hooks/useFab';
 import { useWhs } from '../whs/store';
@@ -22,36 +22,13 @@ import MultiSelectBar from '../../shr/multiSelect/MultiSelectBar';
 import { useFilterSort, FilterBar, getEggProductionsConfig } from '../../shr/filter';
 import ExpandableCard from '../../shr/components/ExpandableCard';
 import { toFa, toEn } from '../../shr/utils/fa';
-import { showAlert } from '../../cor/store/dialog';
 import UndoBar from '../../cor/ui/UndoBar';
 import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { Row, SectionTitle } from './helpers';
 import { logAction } from '../../cor/logger/auditLog';
-import { useValidation } from '../../shr/validation/useValidation';
-import { createEggSchema } from '../../shr/validation/rules/egg';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import { showToast } from '../../cor/store/toast';
-
-interface F {
-  id?: string;
-  flockId: string;
-  date: string;
-  eatingCount: string;
-  fertileCount: string;
-  brokenCount: string;
-  softCount: string;
-  dirtyCount: string;
-  avgWeight: string;
-  notes: string;
-}
-
-const empty = (): F => ({
-  flockId: '', date: '',
-  eatingCount: '', fertileCount: '',
-  brokenCount: '', softCount: '', dirtyCount: '',
-  avgWeight: '', notes: '',
-});
 
 export default function ProductionsPage({ active = true }: { active?: boolean } = {}) {
   const fmt = useFormat();
@@ -62,13 +39,11 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
   const activeFlocks = flocks.filter(f => f.status === 'active' && !f.paused && (f.type === 'layer' || f.type === 'breeder'));
 
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState<F>(empty());
-  const [err, setErr] = useState('');
+  const [form, setForm] = useState<ProductionFormData>(EMPTY_PRODUCTION_FORM);
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [openDiscard, setOpenDiscard] = useState(false);
-  const [discardForm, setDiscardForm] = useState<{ date: string; type: 'broken' | 'soft' | 'dirty'; count: string; reason: 'rotten' | 'broken_handling' | 'expired' | 'contaminated' | 'other'; notes: string }>({ date: '', type: 'broken', count: '', reason: 'rotten', notes: '' });
-  const [discardErr, setDiscardErr] = useState('');
+  const [discardForm, setDiscardForm] = useState<DiscardFormData>({ date: '', type: 'broken', count: '', reason: 'rotten', notes: '' });
 
   // فیلتر/مرتب
   const config = useMemo(
@@ -143,21 +118,18 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
 
   const openNew = () => {
     if (activeFlocks.length === 0) { showToast('اول یک گله تخم‌گذار بسازید', 'warn'); return; }
-    setForm({ ...empty(), flockId: activeFlocks[0].id });
-    setErr(''); setOpen(true);
+    setForm({ ...EMPTY_PRODUCTION_FORM, flockId: activeFlocks[0].id });
+    setOpen(true);
   };
   const openDiscardNew = () => {
     const today = formatJ(new Date(), 'yyyy/MM/dd');
     setDiscardForm({ date: today, type: 'broken', count: '', reason: 'rotten', notes: '' });
-    setDiscardErr('');
     setOpenDiscard(true);
   };
 
-  const handleSaveDiscard = () => {
-    const count = parseInt(discardForm.count) || 0;
-    if (count <= 0) { setDiscardErr('تعداد باید بیشتر از ۰ باشد'); return; }
-    if (!discardForm.date) { setDiscardErr('تاریخ را انتخاب کنید'); return; }
-    addDiscard({ date: discardForm.date, type: discardForm.type, count, reason: discardForm.reason, notes: discardForm.notes });
+  const handleSaveDiscard = (data: DiscardFormData): string | void => {
+    const count = parseInt(toEn(data.count), 10) || 0;
+    addDiscard({ date: data.date, type: data.type, count, reason: data.reason, notes: data.notes.trim() });
     toastMsg.saved('دور ریخت تخم');
     setOpenDiscard(false);
   };
@@ -175,106 +147,37 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
       avgWeight: p.avgWeight !== null && p.avgWeight !== undefined ? fmt.code(p.avgWeight) : '',
       notes: p.notes || '',
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
 
   const int = (s: string) => s ? parseInt(toEn(s)) || 0 : 0;
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫','.')) || 0 : 0;
 
-  const selectedFlock = activeFlocks.find(f => f.id === form.flockId) || flocks.find(f => f.id === form.flockId);
-  const flockCount = selectedFlock ? (selectedFlock.currentCount || selectedFlock.initialCount || 0) : 0;
-
-  /* liveErrorApplied */
-  // اعتبارسنجی زنده
-  const liveErrors = (() => {
-    const errs: { field: string; msg: string }[] = [];
-    const e = int(form.eatingCount);
-    const f = int(form.fertileCount);
-    const b = int(form.brokenCount);
-    const s = int(form.softCount);
-    const d = int(form.dirtyCount);
-    if (e < 0 || f < 0 || b < 0 || s < 0 || d < 0) errs.push({ field: 'all', msg: 'مقادیر منفی مجاز نیست' });
-    if (flockCount > 0 && (e + f) > flockCount) errs.push({ field: 'healthy', msg: `مجموع سالم (${fmt.count(e + f)}) از تعداد گله (${fmt.count(flockCount)}) بیشتره` });
-    if (e > 0 && e > flockCount) errs.push({ field: 'eating', msg: 'تخم خوراکی از تعداد گله بیشتره' });
-    if (f > 0 && f > flockCount) errs.push({ field: 'fertile', msg: 'تخم نطفه‌دار از تعداد گله بیشتره' });
-    return errs;
-  })();
-  const healthySum = int(form.eatingCount) + int(form.fertileCount);
-  const totalSum = healthySum + int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount);
-
-  const totalEggs = int(form.eatingCount) + int(form.fertileCount) + int(form.brokenCount) + int(form.softCount) + int(form.dirtyCount);
-  const healthy = int(form.eatingCount) + int(form.fertileCount);
-  const liveRate = flockCount > 0 && healthy > 0 ? ((healthy / flockCount) * 100).toFixed(1) : '0';
-  const fertilePercent = healthy > 0 ? Math.round((int(form.fertileCount) / healthy) * 100) : 0;
-  const eatingPercent = healthy > 0 ? Math.round((int(form.eatingCount) / healthy) * 100) : 0;
-
-  const save = () => {
-    if (form.flockId === '') { setErr('گله را انتخاب کنید'); return; }
-    if (form.date.trim() === '') { setErr('تاریخ را وارد کنید'); return; }
-    const eating = int(form.eatingCount);
-    const fertile = int(form.fertileCount);
-    const broken = int(form.brokenCount);
-    const soft = int(form.softCount);
-    const dirty = int(form.dirtyCount);
+  const save = (formData: ProductionFormData): string | void => {
+    const eating = int(formData.eatingCount);
+    const fertile = int(formData.fertileCount);
+    const broken = int(formData.brokenCount);
+    const soft = int(formData.softCount);
+    const dirty = int(formData.dirtyCount);
     const total = eating + fertile + broken + soft + dirty;
-    if (total === 0) { setErr('حداقل یک عدد وارد کنید'); return; }
-    if (flockCount > 0 && (eating + fertile) > flockCount) {
-      setErr('تخم سالم (' + fmt.count(eating + fertile) + ') نمی‌تواند از تعداد گله (' + fmt.count(flockCount) + ') بیشتر باشد');
-      return;
-    }
-    // Duplicate check (فقط برای ثبت جدید — نه ویرایش)
-    if (form.id === undefined) {
-      const dup = productions.find(
-        (p) => p.flockId === form.flockId &&
-               p.date === form.date.trim() &&
-               (p.sourceType === 'manual' || (!p.sourceType && !p.sourceLogId)),
-      );
-      if (dup) {
-        setErr('برای این گله و تاریخ قبلاً ثبت دستی شده. از ویرایش استفاده کنید.');
-        return;
-      }
-    }
 
     const data = {
-      flockId: form.flockId,
-      date: form.date.trim(),
+      flockId: formData.flockId,
+      date: formData.date.trim(),
       eatingCount: eating,
       fertileCount: fertile,
       totalCount: total,
       brokenCount: broken,
       softCount: soft,
       dirtyCount: dirty,
-      avgWeight: form.avgWeight ? num(form.avgWeight) : null,
-      notes: form.notes.trim(),
+      avgWeight: formData.avgWeight ? num(formData.avgWeight) : null,
+      notes: formData.notes.trim(),
       sourceType: 'manual' as const,
     };
-    if (form.id === undefined) { addProduction(data); }
-    else { updateProduction(form.id, data); }
+    if (formData.id === undefined) { addProduction(data); }
+    else { updateProduction(formData.id, data); }
     setOpen(false);
   };
-
-  // ═══ اعتبارسنجی زنده ═══
-  const validationContext = {
-    flockCount: selectedFlock?.initialCount || 0,
-    flockCurrentCount: selectedFlock?.currentCount || flockCount,
-    flockType: selectedFlock?.type,
-  };
-  const { errors: vErrors } = useValidation(
-    createEggSchema(validationContext),
-    {
-      flockId: form.flockId || '',
-      date: form.date || '',
-      eatingCount: int(form.eatingCount),
-      fertileCount: int(form.fertileCount),
-      brokenCount: int(form.brokenCount),
-      softCount: int(form.softCount),
-      dirtyCount: int(form.dirtyCount),
-      avgWeight: form.avgWeight ? num(form.avgWeight) : null,
-      notes: form.notes || '',
-    },
-  );
-
-
 
   return (
     <PageContainer>
@@ -428,22 +331,17 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
 
       <ProductionFormModal
         open={open}
-        setOpen={setOpen}
-        form={form}
-        setForm={setForm}
-        err={err}
-        vErrors={vErrors}
+        onClose={() => setOpen(false)}
+        initialData={form}
         activeFlocks={activeFlocks}
-        flockCount={flockCount}
+        productions={productions}
         onSave={save}
       />
 
       <DiscardFormModal
         open={openDiscard}
-        setOpen={setOpenDiscard}
-        form={discardForm}
-        setForm={setDiscardForm}
-        err={discardErr}
+        onClose={() => setOpenDiscard(false)}
+        initialData={discardForm}
         onSave={handleSaveDiscard}
       />
 

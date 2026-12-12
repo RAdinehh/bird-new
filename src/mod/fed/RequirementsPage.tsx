@@ -5,8 +5,6 @@ import SmartSelect from '../../shr/components/SmartSelect';
 import { useFormat } from '../../shr/units/useFormat';
 import { useState, useMemo , useEffect } from 'react';
 import { useFab } from '../../shr/hooks/useFab';
-import { useValidation } from '../../shr/validation/useValidation';
-import { RequirementSchema } from '../../shr/validation/rules/fed';
 import { useFed, STAGE_LABEL, STAGE_LABEL_LONG, type Requirement } from './store';
 import { Btn, BtnRow, Empty, Field, Grid2, Input, Modal, NumField, PageContainer, Select, Tag, ErrorBox , Textarea } from '../../shr/components/ui';
 import ExpandableCard from '../../shr/components/ExpandableCard';
@@ -20,6 +18,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import HelpBanner from '../../shr/components/HelpBanner';
+import RequirementFormModal, { type ReqForm } from './components/RequirementFormModal';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 import FedKpiBar from './components/FedKpiBar';
 
@@ -64,7 +63,6 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<F>(empty());
-  const [err, setErr] = useState('');
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -113,7 +111,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
   const openNew = () => {
     const lastR = requirements.filter(x => x.birdType).slice().reverse()[0];
-    setForm({ ...empty(), ...(lastR?.birdType ? { birdType: lastR.birdType } : {}) }); setErr(''); setOpen(true);
+    setForm({ ...empty(), ...(lastR?.birdType ? { birdType: lastR.birdType } : {}) }); setOpen(true);
   };
   useFab(active && requirements.length > 0 ? { label: 'افزودن نیاز', onClick: openNew } : null);
 
@@ -128,59 +126,29 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
       lysine: r.lysine ? fmt.num(r.lysine) : '',
       notes: r.notes || ''
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
 
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫','.')) || 0 : 0;
 
-  // ═══ اعتبارسنجی زنده ═══
-  const { errors: vErrors } = useValidation(
-    RequirementSchema,
-    {
-      name: form.name || '',
-      birdType: form.birdType || '',
-      stage: form.stage || '',
-      protein: num(form.protein),
-      energy: num(form.energy),
-      calcium: num(form.calcium),
-      phosphorus: num(form.phosphorus),
-      methionine: num(form.methionine),
-      lysine: num(form.lysine),
-      notes: form.notes || '',
-    },
-  );
 
-  const save = async () => {
-
-    // جلوگیری قاطع از نام تکراری نیاز
-    if (!form.id) {
-      const _trimmed = form.name.trim();
-      const _dup = requirements.find((x) => x.name.trim() === _trimmed);
-      if (_dup) {
-        toastMsg.error(`نیازای با نام «${_dup.name}» قبلاً ثبت شده. لطفاً نام دیگری انتخاب کنید یا همان را ویرایش کنید.`);
-        return;
-      }
-    }
-
-    if (form.name.trim() === '') { setErr('نام نیاز را وارد کنید'); return; }
-
+  const save = (formData: ReqForm) => {
     const data = {
-      name: form.name.trim(),
-      birdType: form.birdType.trim(),
-      stage: form.stage,
-      protein: num(form.protein),
-      energy: num(form.energy),
-      calcium: num(form.calcium),
-      phosphorus: num(form.phosphorus),
-      methionine: num(form.methionine),
-      lysine: num(form.lysine),
-      notes: form.notes.trim()
+      name: formData.name.trim(),
+      birdType: formData.birdType.trim(),
+      stage: formData.stage,
+      protein: num(formData.protein),
+      energy: num(formData.energy),
+      calcium: num(formData.calcium),
+      phosphorus: num(formData.phosphorus),
+      methionine: num(formData.methionine),
+      lysine: num(formData.lysine),
+      notes: formData.notes.trim(),
     };
-
-    if (form.id === undefined) {
+    if (formData.id === undefined) {
       addRequirement(data);
     } else {
-      updateRequirement(form.id, data);
+      updateRequirement(formData.id, data);
     }
     setOpen(false);
   };
@@ -334,60 +302,19 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
 
       {ms.selectionMode && <div style={{ height: 90 }} />}
 
-      <Modal
+      <RequirementFormModal
         open={open}
         onClose={() => setOpen(false)}
-        title={form.id ? 'ویرایش نیاز' : 'افزودن نیاز غذایی'}
-        footer={<BtnRow><Btn variant="primary" onClick={save} disabled={Object.keys(vErrors).length > 0}>{t('action_save')}</Btn><Btn onClick={() => setOpen(false)}>{t('action_cancel')}</Btn></BtnRow>}
-      >
-        <Field label="نام نیاز" required>
-          <Input placeholder={t('label_name')} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-        </Field>
-
-        <Grid2>
-          <Field label={t('bird')}>
-            <Input placeholder={t('bird')} value={form.birdType} onChange={e => setForm({ ...form, birdType: e.target.value })} />
-          </Field>
-          <Field label={t('growth_stage')}>
-            <SmartSelect
-              value={form.stage}
-              onChange={v => v && setForm({ ...form, stage: String(v) })}
-              options={(Object.keys(STAGE_LABEL)).map(st => ({
-                value: st,
-                label: STAGE_LABEL_LONG[st],
-                icon: ({ starter: 'fed_stage_starter', grower: 'fed_stage_grower', developer: 'fed_stage_developer', prelayer: 'fed_stage_prelayer', layer: 'fed_stage_layer', finisher: 'fed_stage_finisher', breeder: 'fed_stage_breeder' } as Record<string, string>)[st] || 'fed_stage_starter',
-              }))}
-              modalTitle="انتخاب مرحله"
-            />
-          </Field>
-        </Grid2>
-
-        {presetAvailable ? (
-          <Btn size="sm" full onClick={applyPreset}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="alert_info" size={UI_TOKENS.icon.inlineHint} moduleId="fed" /> پر کردن خودکار با مقادیر پیش‌فرض</span>
-          </Btn>
-        ) : null}
-
-        <SectionTitle><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><OptionIcon icon="feed" size={UI_TOKENS.icon.sectionHeader} moduleId="fed" /> نیازهای مغذی</span></SectionTitle>
-        <Grid2>
-          <Field label="پروتئین خام"><NumField value={form.protein} onChange={e => setForm({ ...form, protein: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label={t('nutrient_energy')}><NumField value={form.energy} onChange={e => setForm({ ...form, energy: e.target.value })} unit="kcal" min={0} /></Field>
-        </Grid2>
-        <Grid2>
-          <Field label={t('calcium')}><NumField value={form.calcium} onChange={e => setForm({ ...form, calcium: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label={t('nutrient_phosphorus')}><NumField value={form.phosphorus} onChange={e => setForm({ ...form, phosphorus: e.target.value })} unit="٪" min={0} /></Field>
-        </Grid2>
-        <Grid2>
-          <Field label={t('nutrient_methionine')}><NumField value={form.methionine} onChange={e => setForm({ ...form, methionine: e.target.value })} unit="٪" min={0} /></Field>
-          <Field label={t('nutrient_lysine')}><NumField value={form.lysine} onChange={e => setForm({ ...form, lysine: e.target.value })} unit="٪" min={0} /></Field>
-        </Grid2>
-
-        <Field label={t('label_notes')}>
-            <Textarea placeholder={t('label_description')} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
-          </Field>
-
-        <ErrorBox>{err}</ErrorBox>
-      </Modal>
+        initialData={form}
+        requirements={requirements}
+        stageOptions={Object.keys(STAGE_LABEL).map((st) => ({
+          value: st,
+          label: STAGE_LABEL_LONG[st],
+          icon: ({ starter: 'fed_stage_starter', grower: 'fed_stage_grower', developer: 'fed_stage_developer', prelayer: 'fed_stage_prelayer', layer: 'fed_stage_layer', finisher: 'fed_stage_finisher', breeder: 'fed_stage_breeder' } as Record<string, string>)[st] || 'fed_stage_starter',
+        }))}
+        presets={PRESETS}
+        onSave={save}
+      />
     </PageContainer>
   );
 }

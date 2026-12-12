@@ -11,6 +11,8 @@ export interface FormSectionProps {
   /** برای بخش‌های نادر/پیشرفته که بهتر است قابل جمع شدن باشند */
   collapsible?: boolean;
   defaultOpen?: boolean;
+  /** تعداد خطاهای داخل این بخش (برای نمایش نشانگر قرمز وقتی بخش بسته است) */
+  errorCount?: number;
   children: React.ReactNode;
 }
 
@@ -22,6 +24,7 @@ export function FormSection({
   extra,
   collapsible = false,
   defaultOpen = true,
+  errorCount = 0,
   children,
 }: FormSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
@@ -47,8 +50,32 @@ export function FormSection({
     </button>
   ) : null;
 
-  const mergedExtra = (extra || toggleBtn) ? (
+  const errorBadge = errorCount > 0 ? (
+    <span
+      role="status"
+      aria-label={`${errorCount} خطا`}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minWidth: 18,
+        height: 18,
+        padding: '0 5px',
+        borderRadius: 'var(--r-pill, 999px)',
+        background: 'var(--danger)',
+        color: 'var(--on-solid)',
+        fontSize: 'var(--fs-2xs)',
+        fontWeight: 700,
+        lineHeight: 1,
+      }}
+    >
+      {errorCount}
+    </span>
+  ) : null;
+
+  const mergedExtra = (extra || errorBadge || toggleBtn) ? (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      {errorBadge}
       {extra}
       {toggleBtn}
     </div>

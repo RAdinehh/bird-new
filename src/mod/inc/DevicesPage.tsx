@@ -9,8 +9,6 @@ import { useFab } from '../../shr/hooks/useFab';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
 import { useState, useMemo, useEffect } from 'react';
 import { useInc, type Device, type DeviceStatus } from './store';
-import { useValidation } from '../../shr/validation/useValidation';
-import { createDeviceSchema } from '../../shr/validation/rules/inc';
 import { useSet } from '../set/store';
 import { useBrd } from '../brd/store';
 import { Btn, Empty, PageContainer, Select, Tag } from '../../shr/components/ui';
@@ -41,8 +39,6 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<F>(empty);
-  const [err, setErr] = useState('');
-  const [maintErr, setMaintErr] = useState('');
   const [undoDevice, setUndoDevice] = useState<{ device: any | any[] } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   useFocusParam();
@@ -64,32 +60,10 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
   const num = (s: string) => s ? parseFloat(toEn(s).replace('٫', '.')) || null : null;
 
-  // ═══ اعتبارسنجی زنده ═══
   const [chartMetric, setChartMetric] = useState<'temp' | 'humidity' | 'est' | 'co2' | 'o2'>('temp');
-  const { errors: vErrors } = useValidation(
-    createDeviceSchema(),
-    {
-      name: form.name || '',
-      mode: form.mode,
-      status: form.status,
-      temp: num(form.temp),
-      humidity: num(form.humidity),
-      purchasedAt: form.purchasedAt || '',
-      price: num(form.price),
-      warranty: num(form.warranty),
-      racks: num(form.racks),
-      trays: num(form.trays),
-      fans: num(form.fans),
-      tempSensors: num(form.tempSensors),
-      humiditySensors: num(form.humiditySensors),
-      motorPower: num(form.motorPower),
-      extraCost: num(form.extraCost),
-      notes: form.notes || '',
-    },
-  );
   const int = (s: string) => s ? parseInt(toEn(s)) || null : null;
 
-  const openNew = () => { setForm(empty); setErr(''); setOpen(true); };
+  const openNew = () => { setForm(empty); setOpen(true); };
 
   const openEdit = (d: Device) => {
     setForm({
@@ -114,7 +88,7 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
       o2Current: d.o2Current ? fmt.code(d.o2Current) : '',
       turningCurrent: d.turningCurrent || 'auto',
     });
-    setErr(''); setOpen(true);
+    setOpen(true);
   };
   const recordReading = (d: Device) => {
     const reading = {
@@ -139,49 +113,42 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
 
 
-  const save = () => {
-    setErr('');
-    if (!form.id) {
-      const dup = devices.find((x: any) => x.name.trim() === form.name.trim());
-      if (dup) { setErr('دستگاهی با نام «' + dup.name + '» قبلاً ثبت شده'); return; }
-    }
-    if (!form.name.trim()) { setErr('نام دستگاه را وارد کنید'); return; }
+    const save = (formData: F): string | void => {
     const data = {
-      name: form.name.trim(),
+      name: formData.name.trim(),
       code: '',
       capacity: null,
-      capacityByBird: form.capacityByBird,
-      mode: form.mode,
-      status: form.status,
-      temp: num(form.temp),
-      humidity: num(form.humidity),
-      purchasedAt: form.purchasedAt.trim(),
-      price: num(form.price),
-      warranty: int(form.warranty),
-      racks: int(form.racks),
-      trays: int(form.trays),
-      fans: int(form.fans),
-      tempSensors: int(form.tempSensors),
-      humiditySensors: int(form.humiditySensors),
-      motorPower: num(form.motorPower),
-      extraCost: num(form.extraCost),
-      estCurrent: num(form.estCurrent),
-      co2Current: num(form.co2Current),
-      o2Current: num(form.o2Current),
-      turningCurrent: (form.turningCurrent as 'on' | 'off' | 'auto') || 'auto',
+      capacityByBird: formData.capacityByBird,
+      mode: formData.mode,
+      status: formData.status,
+      temp: num(formData.temp),
+      humidity: num(formData.humidity),
+      purchasedAt: formData.purchasedAt.trim(),
+      price: num(formData.price),
+      warranty: int(formData.warranty),
+      racks: int(formData.racks),
+      trays: int(formData.trays),
+      fans: int(formData.fans),
+      tempSensors: int(formData.tempSensors),
+      humiditySensors: int(formData.humiditySensors),
+      motorPower: num(formData.motorPower),
+      extraCost: num(formData.extraCost),
+      estCurrent: num(formData.estCurrent),
+      co2Current: num(formData.co2Current),
+      o2Current: num(formData.o2Current),
+      turningCurrent: (formData.turningCurrent as 'on' | 'off' | 'auto') || 'auto',
       maintenanceLogs: [],
       equipmentId: '',
-      notes: form.notes.trim(),
+      notes: formData.notes.trim(),
     };
-    if (form.id) {
-      updateDevice(form.id, data);
-      toastMsg.saved(form.name || 'دستگاه')
+    if (formData.id) {
+      updateDevice(formData.id, data);
+      toastMsg.saved(formData.name || 'دستگاه');
     } else {
       addDevice(data);
-      toastMsg.added(data.name, 'دستگاه')
+      toastMsg.added(data.name, 'دستگاه');
     }
     setForm(empty);
-    setErr('');
     setOpen(false);
   };
 
@@ -197,21 +164,19 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
     setUndoDevice(null);
   };
 
-  const addMaintenance = (deviceId: string) => {
+    const addMaintenance = (deviceId: string, data: { date: string; type: string; cost: string; description: string }): void => {
     const dev = devices.find(d => d.id === deviceId);
     if (!dev) return;
-    if (!maintForm.date || !maintForm.type) { setMaintErr('تاریخ و نوع تعمیر را وارد کنید'); return; }
     const log = {
       id: Date.now().toString(),
-      date: maintForm.date,
-      type: maintForm.type.trim(),
-      cost: parseFloat(toEn(maintForm.cost).replace('٫', '.')) || null,
-      description: maintForm.description.trim(),
+      date: data.date,
+      type: data.type.trim(),
+      cost: parseFloat(toEn(data.cost).replace('٫', '.')) || null,
+      description: data.description.trim(),
     };
     const logs = [...((dev as any).maintenanceLogs || []), log];
     updateDevice(deviceId, { maintenanceLogs: logs } as any);
     setMaintForm({ date: '', type: '', cost: '', description: '' });
-    setMaintErr('');
     setMaintDeviceId(null);
     toastMsg.success('تعمیر ثبت شد');
   };
@@ -370,22 +335,17 @@ export default function DevicesPage({ active = true }: { active?: boolean } = {}
 
       <DeviceFormModal
         open={open}
-        setOpen={setOpen}
-        form={form}
-        setForm={setForm}
-        err={err}
-        vErrors={vErrors}
+        onClose={() => setOpen(false)}
+        initialData={form}
         devices={devices}
         birds={birds}
-        save={save}
+        onSave={save}
       />
 
       <MaintenanceModal
         open={!!maintDeviceId}
-        form={maintForm}
-        err={maintErr}
-        setForm={setMaintForm}
-        onSave={() => { if (maintDeviceId) addMaintenance(maintDeviceId); }}
+        initialData={maintForm}
+        onSave={(d) => maintDeviceId && addMaintenance(maintDeviceId, d)}
         onClose={() => setMaintDeviceId(null)}
       />
     </PageContainer>

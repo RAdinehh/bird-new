@@ -67,18 +67,20 @@ export default function SourceBadge({ source, label }: Props) {
         width: 16,
         height: 16,
         borderRadius: '50%',
-        background: c.bg,
-        color: c.color,
+        background: source === 'standard' ? 'transparent' : c.bg,
+        color: source === 'standard' ? 'var(--accent)' : c.color,
         fontSize: '10px',
         fontWeight: 700,
         lineHeight: 1,
-        marginInlineStart: 5,
+        marginInlineStart: 4,
         flexShrink: 0,
         verticalAlign: 'middle',
         cursor: 'help',
       }}
     >
-      {c.icon}
+      {source === 'standard' ? (
+        <AppIcon name="book_guide" size={12} aria-hidden="true" />
+      ) : c.icon}
     </span>
   );
 }

@@ -38,6 +38,7 @@ import ShortcutsModal from './shr/components/ShortcutsModal';
 import DialogHost from './shr/components/DialogHost';
 import ToastHost from './shr/components/ToastHost';
 import AppRouter from './cor/router/AppRouter';
+import ErrorBoundary from './shr/components/ErrorBoundary';
 import { useKeyboard } from './shr/hooks/useKeyboard';
 import { OptionIcon } from './shr/components/OptionIcon';
 import { useKeyboardSafeFocus } from './shr/hooks/useKeyboardSafeFocus';
@@ -86,7 +87,9 @@ function Layout() {
       <ToastHost />
       <DialogHost />
       <main>
-        <AppRouter />
+        <ErrorBoundary key={loc.pathname}>
+          <AppRouter />
+        </ErrorBoundary>
       </main>
       <BottomNav />
       <DebugPanel />
