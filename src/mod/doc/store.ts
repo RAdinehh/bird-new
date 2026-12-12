@@ -1,3 +1,4 @@
+import { validateFileContent } from './meta';
 import { t } from '../../shr/domain/dictionary';
 import { openDB, type IDBPDatabase } from 'idb';
 import type { SyncState } from '../../cor/context/types';
@@ -7,11 +8,12 @@ export { formatSize };
 
 const DB_NAME = 'pm-docs';
 const DB_VERSION = 1;
-const STORE_NAME = 'files';
+export const STORE_NAME = 'files';
 
-export const MAX_DOC_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+export const MAX_DOC_FILE_BYTES = 35 * 1024 * 1024;
+export const MAX_FILE_SIZE = 35 * 1024 * 1024; // 10 MB
 
-const BLOCKED_EXTENSIONS = new Set([
+export const BLOCKED_EXTENSIONS = new Set([
   '.exe', '.apk', '.aab', '.bat', '.cmd', '.com', '.msi', '.scr',
   '.sh', '.bash', '.ps1', '.vbs', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.html', '.htm'
 ]);
@@ -112,6 +114,7 @@ export function validateFileCandidate(file: { name: string; type?: string; size:
   return { ok: true };
 }
 
+
 export function canPreviewInline(category: DocCategory, mime?: string): boolean {
   if (category === 'image' || category === 'audio' || category === 'video') return true;
   if (category === 'pdf' || mime === 'application/pdf') return true;
@@ -158,7 +161,7 @@ export function isQuotaError(err: unknown): boolean {
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
 
-function getDB() {
+export function getDB() {
   if (dbPromise === null) {
     dbPromise = openDB(DB_NAME, DB_VERSION, {
       upgrade(db) {
@@ -197,7 +200,7 @@ export async function addFile(
   notes: string,
   meta?: { archived?: boolean; expiresAt?: string; syncState?: SyncState }
 ): Promise<DocFile> {
-  const check = validateFileCandidate(file);
+  const check = await validateFileContent(file);
   if (!check.ok) {
     throw new Error(check.reason || 'فایل انتخاب‌شده معتبر نیست.');
   }
@@ -237,54 +240,6 @@ export async function filesOfLinked(linkedType: string, linkedId: string): Promi
   return all.filter(f => f.linkedType === linkedType && f.linkedId === linkedId);
 }
 
-
-export interface DocFileMetaPatch {
-  category?: DocCategory;
-  linkedType?: string;
-  linkedId?: string;
-  tags?: string[];
-  notes?: string;
-  expiresAt?: string;
-  archived?: boolean;
-}
-
-export type DocExpiryStatus = 'none' | 'valid' | 'expiring' | 'expired';
-
-/** محاسبه وضعیت اعتبار/انقضای سند (آستانه هشدار: ۳۰ روز) */
-export function getExpiryStatus(expiresAt?: string, nowMs: number = Date.now(), warnDays = 30): DocExpiryStatus {
-  if (!expiresAt || !expiresAt.trim()) return 'none';
-  const normalized = expiresAt
-    .trim()
-    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/\//g, '-');
-  const ts = new Date(normalized).getTime();
-  if (Number.isNaN(ts)) return 'none';
-  const diffMs = ts - nowMs;
-  if (diffMs < 0) return 'expired';
-  if (diffMs <= warnDays * 24 * 60 * 60 * 1000) return 'expiring';
-  return 'valid';
-}
-
-/** ویرایش متادیتای فایل بدون نیاز به بارگذاری مجدد */
-export async function updateFileMeta(id: string, patch: DocFileMetaPatch): Promise<DocFile | null> {
-  const db = await getDB();
-  const existing = (await db.get(STORE_NAME, id)) as DocFile | undefined;
-  if (!existing) return null;
-  const updated: DocFile = {
-    ...existing,
-    ...(patch.category !== undefined ? { category: patch.category } : {}),
-    ...(patch.linkedType !== undefined ? { linkedType: patch.linkedType || 'none' } : {}),
-    ...(patch.linkedId !== undefined ? { linkedId: (patch.linkedId || '').trim() } : {}),
-    ...(patch.tags !== undefined ? { tags: patch.tags.map(s => s.trim()).filter(Boolean) } : {}),
-    ...(patch.notes !== undefined ? { notes: (patch.notes || '').trim() } : {}),
-    ...(patch.expiresAt !== undefined ? { expiresAt: patch.expiresAt ? patch.expiresAt.trim() : undefined } : {}),
-    ...(patch.archived !== undefined ? { archived: Boolean(patch.archived) } : {}),
-    updatedAt: new Date().toISOString(),
-    syncState: existing.syncState === 'synced' ? 'pending' : existing.syncState ?? 'pending',
-  };
-  await db.put(STORE_NAME, updated);
-  return updated;
-}
 
 /** تغییر وضعیت آرشیو فایل و ثبت زمان به‌روزرسانی */
 export async function setFileArchived(id: string, archived: boolean): Promise<void> {
@@ -347,3 +302,5 @@ export function openFile(doc: DocFile): boolean {
 export function fileURL(blob: Blob): string {
   return URL.createObjectURL(blob);
 }
+
+export * from './meta';

@@ -17,6 +17,7 @@ import {
   openFile,
   updateFileMeta,
   getExpiryStatus,
+  getFileExtension,
   type DocCategory,
   type DocFile
 } from './store';
@@ -37,6 +38,13 @@ const LINKED_TYPE_ICON: Record<string, string> = {
   none: 'action_deselect_all',
 };
 
+function stripExtension(name: string): string {
+  const ext = getFileExtension(name);
+  if (!ext || !name.toLowerCase().endsWith(ext)) return name;
+  const base = name.slice(0, name.length - ext.length);
+  return base || name;
+}
+
 export default function PreviewModal({ file, onClose, onUpdated }: PreviewModalProps) {
   const previewInline = file ? canPreviewInline(file.category, file.type) : false;
   const imgUrl = useSafeBlobUrl(file?.blob, Boolean(file && file.category === 'image'));
@@ -46,6 +54,7 @@ export default function PreviewModal({ file, onClose, onUpdated }: PreviewModalP
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState('');
+  const [fileName, setFileName] = useState('');
   const [category, setCategory] = useState<DocCategory>('image');
   const [linkedType, setLinkedType] = useState('none');
   const [linkedId, setLinkedId] = useState('');
@@ -58,6 +67,7 @@ export default function PreviewModal({ file, onClose, onUpdated }: PreviewModalP
     setErr('');
     setSaving(false);
     if (!file) return;
+    setFileName(stripExtension(file.name));
     setCategory(file.category);
     setLinkedType(file.linkedType || 'none');
     setLinkedId(file.linkedId || '');
@@ -76,6 +86,7 @@ export default function PreviewModal({ file, onClose, onUpdated }: PreviewModalP
         .map((s) => s.trim())
         .filter(Boolean);
       await updateFileMeta(file.id, {
+        name: fileName,
         category,
         linkedType,
         linkedId,
@@ -159,43 +170,62 @@ export default function PreviewModal({ file, onClose, onUpdated }: PreviewModalP
       {file ? (
         editing ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <Field label="دسته‌ی فایل">
-              <Select value={category} onChange={(e) => setCategory(e.target.value as DocCategory)}>
-                {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map((c) => (
-                  <option
-                    key={c}
-                    value={c}
-                    data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}
-                  >
-                    {CATEGORY_LABEL[c]}
-                  </option>
-                ))}
-              </Select>
+            <Field label="نام فایل">
+              <Input
+                value={fileName}
+                onChange={(e) => setFileName(e.target.value)}
+                placeholder="نام فایل"
+                dir="auto"
+              />
             </Field>
 
-            <Field label="اتصال به">
-              <Select value={linkedType} onChange={(e) => setLinkedType(e.target.value)}>
-                {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
-                  <option
-                    key={k}
-                    value={k}
-                    data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}
-                  >
-                    {v}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-
-            {linkedType !== 'none' ? (
-              <Field label="شناسه‌ی رکورد">
-                <Input value={linkedId} onChange={(e) => setLinkedId(e.target.value)} placeholder="شناسه" dir="ltr" />
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+              <Field label="دسته‌ی فایل">
+                <Select value={category} onChange={(e) => setCategory(e.target.value as DocCategory)}>
+                  {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map((c) => (
+                    <option
+                      key={c}
+                      value={c}
+                      data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}
+                    >
+                      {CATEGORY_LABEL[c]}
+                    </option>
+                  ))}
+                </Select>
               </Field>
-            ) : null}
 
-            <Field label="تاریخ انقضا">
-              <DatePicker value={expiresAt} onChange={setExpiresAt} placeholder="بدون تاریخ انقضا" />
-            </Field>
+              <Field label="تاریخ انقضا">
+                <DatePicker value={expiresAt} onChange={setExpiresAt} placeholder="بدون تاریخ" />
+              </Field>
+            </div>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: linkedType !== 'none' ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)',
+                gap: 8,
+              }}
+            >
+              <Field label="اتصال به">
+                <Select value={linkedType} onChange={(e) => setLinkedType(e.target.value)}>
+                  {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
+                    <option
+                      key={k}
+                      value={k}
+                      data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}
+                    >
+                      {v}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+
+              {linkedType !== 'none' ? (
+                <Field label="شناسه‌ی رکورد">
+                  <Input value={linkedId} onChange={(e) => setLinkedId(e.target.value)} placeholder="شناسه" dir="ltr" />
+                </Field>
+              ) : null}
+            </div>
 
             <Field label="برچسب‌ها">
               <Input value={tagsText} onChange={(e) => setTagsText(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />

@@ -12,6 +12,7 @@ import {
 import UploadModal from './UploadModal';
 import PreviewModal from './PreviewModal';
 import { Btn, Empty, PageContainer } from '../../shr/components/ui';
+import { WindowedList } from '../../shr/components/ui/WindowedList';
 import { useFab } from '../../shr/hooks/useFab';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { toastMsg } from '../../cor/store/toast';
@@ -389,10 +390,15 @@ export default function FilesPage({ scopeTab = 'active', files: externalFiles, l
           ))}
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {filtered.map((f) => (
+        <WindowedList
+          items={filtered}
+          getKey={(f) => f.id}
+          initialBatch={30}
+          batchSize={30}
+          estimatedItemHeight={78}
+          style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+          renderItem={(f) => (
             <ListCard
-              key={f.id}
               file={f}
               selectionMode={ms.selectionMode}
               selected={ms.isSelected(f.id)}
@@ -402,8 +408,8 @@ export default function FilesPage({ scopeTab = 'active', files: externalFiles, l
               shouldSuppressClick={consumeLongPressSuppress}
               onPreview={() => setPreviewId(f.id)}
             />
-          ))}
-        </div>
+          )}
+        />
       )}
 
       {ms.selectionMode && <div style={{ height: 90 }} />}

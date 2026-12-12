@@ -10,7 +10,9 @@ import {
   CATEGORY_ICON,
   LINKED_TYPE_LABEL,
   formatSize,
+  listLinkedRecordOptions,
   validateFileCandidate,
+  validateFileContent,
   canPreviewInline,
   formatDisplayFileName,
   getDocStorageQuota,
@@ -84,13 +86,21 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
     if (fileRef.current) fileRef.current.value = '';
   };
 
-  const handleSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     const validation = validateFileCandidate(f);
     if (!validation.ok) {
       setFile(null);
       setErr(validation.reason || 'فایل انتخاب‌شده معتبر نیست.');
+      setInfoNotice('');
+      if (fileRef.current) fileRef.current.value = '';
+      return;
+    }
+    const contentCheck = await validateFileContent(f);
+    if (!contentCheck.ok) {
+      setFile(null);
+      setErr(contentCheck.reason || 'محتوای فایل معتبر نیست.');
       setInfoNotice('');
       if (fileRef.current) fileRef.current.value = '';
       return;
@@ -111,9 +121,9 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       setErr('لطفاً یک فایل انتخاب کنید');
       return;
     }
-    const validation = validateFileCandidate(file);
-    if (!validation.ok) {
-      setErr(validation.reason || 'فایل انتخاب‌شده معتبر نیست.');
+    const contentCheck = await validateFileContent(file);
+    if (!contentCheck.ok) {
+      setErr(contentCheck.reason || 'محتوای فایل معتبر نیست.');
       return;
     }
 
@@ -215,24 +225,25 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
         )}
       </button>
 
-      {/* دسته */}
+      {/* دسته و اتصال */}
       <FormSection icon="tag" title="دسته‌بندی" divided={false}>
-        <Field label="دسته‌ی فایل">
-          <Select value={category} onChange={e => setCategory(e.target.value as DocCategory)}>
-            {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map(c => (
-              <option key={c} value={c} data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{CATEGORY_LABEL[c]}</option>
-            ))}
-          </Select>
-        </Field>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+          <Field label="دسته‌ی فایل">
+            <Select value={category} onChange={e => setCategory(e.target.value as DocCategory)}>
+              {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map(c => (
+                <option key={c} value={c} data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{CATEGORY_LABEL[c]}</option>
+              ))}
+            </Select>
+          </Field>
 
-        {/* اتصال به رکورد */}
-        <Field label="اتصال به" hint="اختیاری — فایل را به یک رکورد وصل کن">
-          <Select value={linkedType} onChange={e => setLinkedType(e.target.value)}>
-            {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
-              <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{v}</option>
-            ))}
-          </Select>
-        </Field>
+          <Field label="اتصال به">
+            <Select value={linkedType} onChange={e => setLinkedType(e.target.value)}>
+              {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
+                <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{v}</option>
+              ))}
+            </Select>
+          </Field>
+        </div>
 
         {linkedType !== 'none' ? (
           <Field label="شناسه‌ی رکورد" hint="اگر نمی‌دانید خالی بگذارید">
@@ -246,13 +257,18 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
         ) : null}
       </FormSection>
 
-      {/* برچسب‌ها */}
+      {/* اعتبار، برچسب‌ها و یادداشت */}
       <FormSection icon="daily_log" title={t('label_description')} divided={false}>
-        <Field label="برچسب‌ها" hint="با کاما جدا کن — فاکتور، رسید، ۱۴۰۵">
-          <Input value={tags} onChange={e => setTags(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />
-        </Field>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+          <Field label="تاریخ انقضا">
+            <DatePicker value={expiresAt} onChange={setExpiresAt} placeholder="بدون تاریخ" />
+          </Field>
 
-        {/* یادداشت */}
+          <Field label="برچسب‌ها">
+            <Input value={tags} onChange={e => setTags(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />
+          </Field>
+        </div>
+
         <Field label={t('label_notes')}>
           <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
         </Field>

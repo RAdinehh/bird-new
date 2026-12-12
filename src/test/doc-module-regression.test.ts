@@ -2,7 +2,16 @@ import { describe, it, expect } from 'vitest';
 import * as ts from 'typescript';
 import fs from 'fs';
 import path from 'path';
-import { getExpiryStatus, fileCategory, formatSize, LINKED_TYPE_LABEL, CATEGORY_LABEL } from '../mod/doc/store';
+import {
+  getExpiryStatus,
+  fileCategory,
+  formatSize,
+  LINKED_TYPE_LABEL,
+  CATEGORY_LABEL,
+  MAX_FILE_SIZE,
+  validateFileContent,
+  listLinkedRecordOptions,
+} from '../mod/doc/store';
 
 const ROOT = process.cwd();
 
@@ -38,7 +47,7 @@ function collectIdentifiersAndStringLiterals(sf: ts.SourceFile): {
 }
 
 describe('Doc Module Strict AST & Behavioral Regression Lock', () => {
-  it('enforces single-source data flow and MultiSelect wiring in index.tsx and FilesPage.tsx via AST', () => {
+  it('enforces single-source data flow, WindowedList, and MultiSelect wiring via AST', () => {
     const indexAst = parseTsAst('src/mod/doc/index.tsx');
     const pageAst = parseTsAst('src/mod/doc/FilesPage.tsx');
 
@@ -51,11 +60,12 @@ describe('Doc Module Strict AST & Behavioral Regression Lock', () => {
 
     expect(pageData.identifiers.has('useMultiSelect')).toBe(true);
     expect(pageData.identifiers.has('MultiSelectBar')).toBe(true);
+    expect(pageData.identifiers.has('WindowedList')).toBe(true);
     expect(pageData.identifiers.has('getDocFilesConfig')).toBe(true);
     expect(pageData.jsxAttributes.has('onUpdated')).toBe(true);
   });
 
-  it('enforces mobile long-press safety, selection aura, and absence of single-card action clutter in helpers.tsx via AST', () => {
+  it('enforces mobile long-press safety and absence of single-card action clutter in helpers.tsx via AST', () => {
     const helpersAst = parseTsAst('src/mod/doc/helpers.tsx');
     const helpersData = collectIdentifiersAndStringLiterals(helpersAst);
 
@@ -64,19 +74,22 @@ describe('Doc Module Strict AST & Behavioral Regression Lock', () => {
     expect(helpersData.jsxAttributes.has('onContextMenu')).toBe(true);
     expect(helpersData.identifiers.has('touchAction')).toBe(true);
 
-    // Ensure single-card action icons (archive_box / action_delete) are not rendered as inline card buttons
     expect(helpersData.strings).not.toContain('archive_box');
     expect(helpersData.strings).not.toContain('action_delete');
   });
 
-  it('enforces metadata editing & expiry tracking in store.ts, UploadModal.tsx, PreviewModal.tsx, and doc filter config', () => {
-    const storeAst = parseTsAst('src/mod/doc/store.ts');
+  it('enforces metadata editing, linked record options, and expiry tracking via AST', () => {
+    const metaAst = parseTsAst('src/mod/doc/meta.ts');
     const uploadAst = parseTsAst('src/mod/doc/UploadModal.tsx');
     const previewAst = parseTsAst('src/mod/doc/PreviewModal.tsx');
     const filterAst = parseTsAst('src/shr/filter/configs/doc.tsx');
 
-    expect(collectIdentifiersAndStringLiterals(storeAst).identifiers.has('updateFileMeta')).toBe(true);
-    expect(collectIdentifiersAndStringLiterals(storeAst).identifiers.has('getExpiryStatus')).toBe(true);
+    const metaIds = collectIdentifiersAndStringLiterals(metaAst).identifiers;
+    expect(metaIds.has('updateFileMeta')).toBe(true);
+    expect(metaIds.has('getExpiryStatus')).toBe(true);
+    expect(metaIds.has('validateFileContent')).toBe(true);
+    expect(metaIds.has('listLinkedRecordOptions')).toBe(true);
+
     expect(collectIdentifiersAndStringLiterals(uploadAst).identifiers.has('DatePicker')).toBe(true);
     expect(collectIdentifiersAndStringLiterals(previewAst).identifiers.has('DatePicker')).toBe(true);
     expect(collectIdentifiersAndStringLiterals(previewAst).strings).not.toContain('ویرایش');
@@ -91,6 +104,25 @@ describe('Doc Module Strict AST & Behavioral Regression Lock', () => {
     expect(getExpiryStatus('2026-12-25', now)).toBe('expiring');
     expect(getExpiryStatus('2027-06-01', now)).toBe('valid');
     expect(getExpiryStatus('2026/12/20', now)).toBe('expiring');
+  });
+
+  it('rejects corrupted binary headers and enforces 35MB limit and linked options safely', async () => {
+    expect(MAX_FILE_SIZE).toBe(35 * 1024 * 1024);
+
+    const corruptJpg = new File([new Uint8Array([0x00, 0x01, 0x02, 0x03, 0x04])], 'corrupt.jpg', {
+      type: 'image/jpeg',
+    });
+    const jpgCheck = await validateFileContent(corruptJpg);
+    expect(jpgCheck.ok).toBe(false);
+
+    const corruptPdf = new File([new Uint8Array([0x4e, 0x4f, 0x54, 0x50, 0x44])], 'corrupt.pdf', {
+      type: 'application/pdf',
+    });
+    const pdfCheck = await validateFileContent(corruptPdf);
+    expect(pdfCheck.ok).toBe(false);
+
+    expect(Array.isArray(listLinkedRecordOptions('flk'))).toBe(true);
+    expect(listLinkedRecordOptions('none')).toEqual([]);
   });
 
   it('verifies core doc taxonomies and formatting helpers remain intact', () => {
