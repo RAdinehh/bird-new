@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useSet, MODULE_LABELS } from '../../mod/set/store';
 
@@ -18,6 +18,7 @@ export default function BottomNav() {
   const modules = useSet(s => s.modules);
   const [pressed, setPressed] = useState<string | null>(null);
   const [selectedSoft, setSelectedSoft] = useState<string | null>(null);
+  const [cometPattern, setCometPattern] = useState<number>(() => Math.floor(Math.random() * 4));
 
   const safeNav = Array.isArray(bottomNav) && bottomNav.length === 5
     ? bottomNav
@@ -50,17 +51,53 @@ export default function BottomNav() {
           55%  { transform: scale(1.09); }
           100% { transform: scale(1); }
         }
+        @keyframes pmSelectedIconGentle {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          33%      { transform: translateY(-1.2px) rotate(-1.5deg); }
+          66%      { transform: translateY(-0.6px) rotate(1.5deg); }
+        }
+                @keyframes pmActiveIconIdle {
+          0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+          25%      { transform: translateY(-2px) rotate(-4deg) scale(1.05); }
+          75%      { transform: translateY(-1px) rotate(4deg) scale(1.05); }
+        }
         @keyframes pmNavIconFloat {
           0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
           35%      { transform: translateY(-2.5px) scale(1.06) rotate(-2.5deg); }
           70%      { transform: translateY(-1.5px) scale(1.03) rotate(2deg); }
         }
-          50%      { transform: translateY(-1.5px); }
+        @keyframes pmActiveTabBreath {
+          0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 24%, transparent); }
+          50%      { transform: scale(1.03); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 34%, transparent); }
+        }
+                @keyframes pmSelectedIconBackdrop {
+          0%, 100% { transform: scale(0.86) rotate(0deg); opacity: 0.28; }
+          50%      { transform: scale(1.16) rotate(6deg); opacity: 0.68; }
+        }
+        @keyframes pmCometMeetLeft {
+          0%   { transform: translateX(-46%); opacity: 0.25; }
+          46%  { transform: translateX(-2%);  opacity: 0.92; }
+          56%  { transform: translateX(0%);   opacity: 0.96; }
+          86%  { transform: translateX(-26%); opacity: 0.24; }
+          100% { transform: translateX(-46%); opacity: 0.25; }
+        }
+        @keyframes pmCometMeetRight {
+          0%   { transform: translateX(46%);  opacity: 0.25; }
+          46%  { transform: translateX(2%);   opacity: 0.92; }
+          56%  { transform: translateX(0%);   opacity: 0.96; }
+          86%  { transform: translateX(26%);  opacity: 0.24; }
+          100% { transform: translateX(46%);  opacity: 0.25; }
+        }
+        @keyframes pmCometLeftward {
+          0%   { transform: translateX(36%);  opacity: 0.48; }
+          55%  { transform: translateX(-44%); opacity: 0.85; }
+          100% { transform: translateX(36%);  opacity: 0.48; }
         }
         @keyframes pmBorderCometGlide {
-          0%   { transform: translateX(-44%); opacity: 0.62; }
-          50%  { transform: translateX(44%); opacity: 0.92; }
-          100% { transform: translateX(-44%); opacity: 0.62; }
+          0%   { transform: translateX(-38%); opacity: 0.52; }
+          28%  { transform: translateX(14%);  opacity: 0.72; }
+          63%  { transform: translateX(38%);  opacity: 0.58; }
+          100% { transform: translateX(-38%); opacity: 0.52; }
         }
         /* ─── حالت کلاسیک: نوار پایین ساده، چسبیده به کف و بدون افکت بنتو ─── */
         .pm-bottom-nav-wrap {
@@ -147,17 +184,33 @@ export default function BottomNav() {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            transparent 23%,
-            color-mix(in srgb, var(--accent-soft) 68%, transparent) 34%,
-            color-mix(in srgb, var(--accent) 26%, var(--accent-soft) 74%) 46%,
-            color-mix(in srgb, var(--accent) 32%, white 18%) 50%,
-            color-mix(in srgb, var(--accent) 26%, var(--accent-soft) 74%) 54%,
-            color-mix(in srgb, var(--accent-soft) 68%, transparent) 66%,
-            transparent 77%,
+            transparent 26%,
+            color-mix(in srgb, var(--accent) 30%, transparent) 37%,
+            color-mix(in srgb, var(--accent) 56%, rgba(255, 255, 255, 0.20)) 47%,
+            color-mix(in srgb, rgba(255, 255, 255, 0.48) 56%, var(--accent) 44%) 50%,
+            color-mix(in srgb, var(--accent) 56%, rgba(255, 255, 255, 0.20)) 53%,
+            color-mix(in srgb, var(--accent) 30%, transparent) 63%,
+            transparent 74%,
             transparent 100%
           );
-          animation: pmBorderCometGlide 9.5s ease-in-out infinite;
+          animation: pmBorderCometGlide 13s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+          will-change: transform, opacity;
           pointer-events: none;
+        }
+        html[data-ui="bento"][data-theme="dark"] .pm-bottom-nav-gradient-comet,
+        html[data-theme="dark"] .pm-bottom-nav-gradient-comet {
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 26%,
+            color-mix(in srgb, var(--accent) 28%, transparent) 37%,
+            color-mix(in srgb, var(--accent) 48%, rgba(255, 255, 255, 0.14)) 47%,
+            color-mix(in srgb, rgba(255, 255, 255, 0.34) 52%, var(--accent) 48%) 50%,
+            color-mix(in srgb, var(--accent) 48%, rgba(255, 255, 255, 0.14)) 53%,
+            color-mix(in srgb, var(--accent) 28%, transparent) 63%,
+            transparent 74%,
+            transparent 100%
+          );
         }
         html[data-ui="bento"] .pm-bottom-nav-shell {
           -webkit-backdrop-filter: blur(10px) saturate(1.25);
@@ -183,14 +236,83 @@ export default function BottomNav() {
         .pm-bottom-nav-shell a[aria-current="page"] svg {
           animation:
             pmNavIconPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 1,
-            pmNavIconFloat 2.6s ease-in-out 340ms infinite;
+            pmActiveIconIdle 3.2s ease-in-out 340ms infinite;
+          transform-origin: center;
           will-change: transform;
         }
-        html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] svg {
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] svg,
+        html.pm-no-anim .pm-bottom-nav-shell a[aria-current="page"] svg,
+        html.pm-no-anim .pm-bottom-nav-gradient-comet {
           animation: none !important;
         }
+        .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
+          animation: pmActiveTabBreath 2.8s ease-in-out infinite;
+        }
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"],
+        html.pm-no-anim .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
+          animation: none !important;
+        }
+
+        html[data-ui="bento"] .pm-bottom-nav-gradient-track::after {
+          content: "";
+          position: absolute;
+          top: -50%;
+          bottom: -50%;
+          left: -35%;
+          right: -35%;
+          opacity: 0;
+          pointer-events: none;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 31%,
+            color-mix(in srgb, var(--accent) 26%, transparent) 42%,
+            color-mix(in srgb, rgba(255, 255, 255, 0.42) 55%, var(--accent) 45%) 50%,
+            color-mix(in srgb, var(--accent) 26%, transparent) 58%,
+            transparent 69%,
+            transparent 100%
+          );
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="0"] .pm-bottom-nav-gradient-comet {
+          animation: pmCometMeetRight 7.5s cubic-bezier(0.35, 0.05, 0.25, 0.95) infinite;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="0"] .pm-bottom-nav-gradient-track::after {
+          animation: pmCometMeetLeft 7.5s cubic-bezier(0.35, 0.05, 0.25, 0.95) infinite;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="1"] .pm-bottom-nav-gradient-comet {
+          animation: pmBorderCometGlide 8s ease-in-out infinite;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="1"] .pm-bottom-nav-gradient-track::after {
+          animation: pmBorderCometGlide 8s ease-in-out -1.2s infinite;
+          opacity: 0.58;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="2"] .pm-bottom-nav-gradient-comet {
+          animation: pmCometLeftward 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="3"] .pm-bottom-nav-gradient-comet {
+          animation: pmBorderCometGlide 10.5s cubic-bezier(0.37, 0, 0.63, 1) -3s infinite;
+        }
+        .pm-bottom-nav-shell a[aria-current="page"] [data-nav-icon-backdrop="true"] {
+          animation: pmSelectedIconBackdrop 4.6s ease-in-out infinite;
+        }
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-gradient-track::after,
+        html.pm-no-anim .pm-bottom-nav-gradient-track::after,
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] [data-nav-icon-backdrop="true"],
+        html.pm-no-anim .pm-bottom-nav-shell a[aria-current="page"] [data-nav-icon-backdrop="true"] {
+          animation: none !important;
+          opacity: 0;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .pm-bottom-nav-shell a[aria-current="page"] svg {
+          .pm-bottom-nav-gradient-track::after,
+          .pm-bottom-nav-shell a[aria-current="page"] [data-nav-icon-backdrop="true"] {
+            animation: none !important;
+            opacity: 0;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .pm-bottom-nav-shell a[aria-current="page"] svg,
+          .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
             animation: none !important;
           }
           html[data-ui="bento"] .pm-bottom-nav-gradient-comet {
@@ -202,7 +324,7 @@ export default function BottomNav() {
       `}</style>
 
       <div className="pm-bottom-nav-wrap">
-        <div className="pm-bottom-nav-bento-frame">
+        <div className="pm-bottom-nav-bento-frame" data-comet-pattern={String(cometPattern)}>
           <div className="pm-bottom-nav-gradient-track" aria-hidden="true">
             <span className="pm-bottom-nav-gradient-comet" />
           </div>
@@ -220,6 +342,7 @@ export default function BottomNav() {
                   to={path}
                   end={path === '/'}
                   onClick={() => {
+                    setCometPattern((prev) => (prev + Math.floor(Math.random() * 3) + 1) % 4);
                     setPressed(id);
                     setSelectedSoft(id);
                     setTimeout(() => setPressed(null), 150);
@@ -256,6 +379,7 @@ export default function BottomNav() {
                         {/* قرص انتخاب‌شده با ظاهر شدن نرم و بدون پرش */}
                         {isActive ? (
                           <div
+                            data-nav-pill="true"
                             style={{
                               position: 'absolute',
                               inset: 0,
