@@ -23,6 +23,7 @@ import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import HelpBanner from '../../shr/components/HelpBanner';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import FedKpiBar from './components/FedKpiBar';
 
 export default function FormulasPage({ active = true }: { active?: boolean }) {
   const fmt = useFormat();
@@ -211,6 +212,7 @@ export default function FormulasPage({ active = true }: { active?: boolean }) {
         description="ترکیب اقلام خوراکی و نسبت‌های جیره را بسازید و ارزش غذایی نهایی را با نیازهای دوره مقایسه کنید."
         tone="info"
       />
+      <FedKpiBar activeTab="formulas" />
       {undoData && (
         <UndoBar
           label="حذف شد"

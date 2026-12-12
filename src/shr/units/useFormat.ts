@@ -100,11 +100,11 @@ export function createFormatter(units: Units) {
         suffix = isUsd ? 'M' : 'میلیون';
       }
       if (suffix) {
-        const d = opts?.decimals ?? 1;
-        const formatted = formatNumberRaw(scaled, nf, sep, d);
-        const core = isUsd ? `${formatted}${suffix}` : `${formatted} ${suffix}`;
-        return opts?.withUnit === false ? core : `${core} ${unit}`.trim();
-      }
+          const d = opts?.decimals ?? 1;
+          const formatted = formatNumberRaw(scaled, nf, sep, d, false);
+          const core = isUsd ? `${formatted}${suffix}` : `${formatted} ${suffix}`;
+          return core.trim();
+        }
     }
     const defaultDec = units.currency === 'usd' ? 2 : 0;
     const d = opts?.decimals ?? defaultDec;

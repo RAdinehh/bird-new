@@ -18,11 +18,13 @@ export function KpiGrid({ children, columns = 3, className, style }: KpiGridProp
       className={className ? `pm-ui-kpi-grid ${className}` : 'pm-ui-kpi-grid'}
       data-cols={columns}
       style={{
-        display: 'grid',
-        gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-        gap: 'var(--sp-2)',
-        ...style,
-      }}
+          display: 'grid',
+          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          gap: 'var(--sp-2)',
+          marginTop: 6,
+          marginBottom: 10,
+          ...style,
+        }}
     >
       {children}
     </div>
@@ -113,7 +115,7 @@ export function KpiCard({
         boxShadow: 'var(--elev-2, 0 6px 16px rgba(15, 23, 42, 0.14))',
         color: 'var(--text)',
         fontSize: 'var(--fs-xs)',
-        fontWeight: 700,
+        fontWeight: 600,
         fontVariantNumeric: 'tabular-nums',
         whiteSpace: 'nowrap',
         pointerEvents: 'auto',
@@ -167,7 +169,7 @@ export function KpiCard({
               alignItems: 'center',
               justifyContent: 'center',
               background: c.bg,
-              color: c.fg,
+              color: 'var(--text)',
               overflow: 'hidden',
               flexShrink: 0,
             }}
@@ -175,14 +177,13 @@ export function KpiCard({
             <OptionIcon icon={icon} prefer={prefer} size={UI_TOKENS.icon.inlineHint} moduleId={moduleId} />
           </span>
           <span
-            className="pm-ui-kpi-label"
-            style={{
-              fontSize: 'var(--fs-2xs)',
-              opacity: 0.9,
+            className="pm-ui-kpi-label" style={{
+              fontSize: 'var(--fs-xs)',
+              
               color: 'var(--muted)',
-              fontWeight: 600,
+              fontWeight: 500,
               overflow: 'hidden',
-              textOverflow: 'ellipsis',
+              overflowWrap: 'anywhere',
               whiteSpace: 'nowrap',
             }}
           >
@@ -190,38 +191,20 @@ export function KpiCard({
           </span>
         </div>
         <div
-          className="pm-ui-kpi-value"
-          data-exact="false"
-          style={{
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: 4,
-            minWidth: 0,
-            overflow: 'hidden',
-            whiteSpace: 'nowrap',
-          }}
+          className="pm-ui-kpi-value" data-exact="false" style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 3, minWidth: 0 }}
         >
           <span
-            className="pm-ui-kpi-num"
-            style={{
-              fontSize: 'var(--fs-sm)',
-              fontWeight: 700,
-              color: c.fg,
-              fontVariantNumeric: 'tabular-nums',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              lineHeight: 1.2,
-            }}
+            className="pm-ui-kpi-num" style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere', lineHeight: 1.25 }}
           >
             {displayValue}
           </span>
           {unit ? (
             <span
-              className="pm-ui-kpi-unit"
-              style={{
+              className="pm-ui-kpi-unit" style={{
                 fontSize: 'var(--fs-2xs)',
+                
                 color: 'var(--muted)',
-                fontWeight: 600,
+                fontWeight: 500,
                 flexShrink: 0,
               }}
             >
@@ -251,16 +234,16 @@ export function KpiCard({
         style={{
           position: 'relative',
           overflow: 'visible',
-          padding: '14px 10px', background: 'var(--card)',
+          padding: '8px 6px', background: 'var(--card)',
         border: '1px solid var(--border)', borderRadius: 'var(--r-md)',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
-          gap: 4, textAlign: 'center', minHeight: 118,
+          gap: 4, textAlign: 'center', minHeight: 84,
         }}
       >
         <OptionIcon icon={icon} prefer={prefer} size={UI_TOKENS.icon.kpiCard} moduleId={moduleId} style={{ marginBottom: 2 }} />
-        <div className="pm-ui-kpi-label" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600 }}>{label}</div>
-        <div className="pm-ui-kpi-value" style={{ fontSize: 'var(--fs-lg)', fontWeight: 800, color: c.fg, fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>
+        <div className="pm-ui-kpi-label" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{label}</div>
+        <div className="pm-ui-kpi-value" style={{ fontSize: 'var(--fs-base)', fontWeight: 600, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>
           <span className="pm-ui-kpi-num">{displayValue}</span>
           {unit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 4 }}>{unit}</span> : null}
         </div>
@@ -297,18 +280,18 @@ export function KpiCard({
         zIndex: showExact ? 20 : undefined,
         background: 'var(--card)',
         border: '1px solid var(--border)',
-        borderRadius: 'var(--r-md)', padding: '10px 8px 11px',
-        cursor: isInteractive ? 'pointer' : 'default', minHeight: 92,
+        borderRadius: 'var(--r-md)', padding: '8px 6px',
+        cursor: isInteractive ? 'pointer' : 'default', minHeight: 78,
         display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center',
-        gap: 5, textAlign: 'center', width: '100%', boxSizing: 'border-box',
+        gap: 3, textAlign: 'center', width: '100%', boxSizing: 'border-box',
       }}
     >
       {exactPopover}
       <div
         className="pm-ui-kpi-icon"
         style={{
-          width: 36, height: 36, borderRadius: 10, background: `color-mix(in srgb, ${c.fg} 16%, transparent)`, border: `1px solid color-mix(in srgb, ${c.border} 30%, transparent)`,
+          width: 36, height: 36, borderRadius: 10, background: finalColor === 'neutral' ? 'var(--input-bg)' : `color-mix(in srgb, ${c.fg} 14%, transparent)`, border: '1px solid var(--border)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: 16, lineHeight: 1, flexShrink: 0,
         }}
@@ -316,10 +299,9 @@ export function KpiCard({
         <OptionIcon icon={icon} prefer={prefer} size={UI_TOKENS.icon.modalOption} moduleId={moduleId} />
       </div>
       <div
-        className="pm-ui-kpi-label"
-        style={{
-          fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 600,
-          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%',
+        className="pm-ui-kpi-label" style={{
+          fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500,
+          overflowWrap: 'anywhere', wordBreak: 'break-word', lineHeight: 1.2, maxWidth: '100%',
         }}
       >
         {label}
@@ -328,16 +310,13 @@ export function KpiCard({
         className="pm-ui-kpi-value"
         data-exact="false"
         style={{
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
+          overflowWrap: 'anywhere', wordBreak: 'break-word', lineHeight: 1.2,
           maxWidth: '100%',
         }}
       >
         <span className="pm-ui-kpi-num" style={{
-          fontSize: 'var(--fs-sm)',
-          fontWeight: 700,
-          color: c.fg,
+          fontSize: 'var(--fs-base)', fontWeight: 700,
+          color: 'var(--text)',
           fontVariantNumeric: 'tabular-nums',
           lineHeight: 1.15,
         }}>{displayValue}</span>

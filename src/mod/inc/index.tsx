@@ -10,6 +10,7 @@ import DevicesPage from './DevicesPage';
 import EggEntriesPage from './EggEntriesPage';
 import CandlingsPage from './CandlingsPage';
 import HatchesPage from './HatchesPage';
+import IncKpiBar from './components/IncKpiBar';
 
 const tabs = [
   { id: 'devices', label: 'دستگاه‌ها' },
@@ -94,8 +95,8 @@ export default function Inc() {
         ))}
       </div>
 
-      <div
-        ref={containerRef}
+      <IncKpiBar activeTab={tab} />
+      <div ref={containerRef}
         style={{
           overflow: 'hidden',
           overflowX: 'hidden',

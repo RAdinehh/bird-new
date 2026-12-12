@@ -5,6 +5,7 @@ import { t } from '../../shr/domain/dictionary';
  */
 import { useState, useMemo, useEffect } from 'react';
 import HallCard from './components/HallCard';
+import HallsKpiBar from './components/HallsKpiBar';
 import HallsFormModal from './components/HallsFormModal';
 import { useFab } from '../../shr/hooks/useFab';
 import { useFocusParam } from '../../shr/hooks/useFocusParam';
@@ -300,7 +301,8 @@ export default function HallsPage({ active = true }: { active?: boolean } = {}) 
         description="سالن‌های مرغداری را تعریف و مدیریت کنید؛ برای هر سالن ظرفیت، ابعاد، شرایط محیطی، بخش‌ها و تجهیزات مربوط را ثبت کنید."
         tone="info"
       />
-      <FilterBar
+      <HallsKpiBar halls={halls} flocks={flocks} />
+          <FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}
         filterState={filters}

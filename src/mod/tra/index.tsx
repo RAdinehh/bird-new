@@ -10,7 +10,6 @@ import PurchasesPage from './PurchasesPage';
 import SalesPage from './SalesPage';
 import DealsPage from './DealsPage';
 import ReceivablesPage from './ReceivablesPage';
-
 const tabs = [
   { id: 'purchases', label: t('purchase') },
   { id: 'sales', label: t('sale') },
@@ -77,9 +76,7 @@ export default function Tra() {
           </div>
         ))}
       </div>
-
-      <div
-        ref={containerRef}
+      <div ref={containerRef}
         style={{
           overflow: 'hidden',
           overflowX: 'hidden',

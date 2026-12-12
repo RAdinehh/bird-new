@@ -47,6 +47,7 @@ import RecycleBinModal from './components/RecycleBinModal';
 import { AccordionSection } from '../../shr/components/AccordionSection';
 import FlockCreateStandalone from '../flk/components/FlockCreateStandalone';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import TraKpiBar from './components/TraKpiBar';
 
 export default function InvoicePage({ kind, active = true }: { kind: 'purchase' | 'sale'; active?: boolean }) {
   const fmt = useFormat();
@@ -509,6 +510,7 @@ return (
           : 'فاکتورهای فروش محصول (تخم، مرغ، جوجه و...) را ثبت، وضعیت تسویه و مانده طلب از مشتری را پیگیری و در صورت مرتبط بودن، درآمد را به گله وصل کنید.'}
         tone="info"
       />
+      <TraKpiBar activeTab={isPurchase ? 'purchases' : 'sales'} />
 
 
       {/* 🆕 Deep Link banner */}

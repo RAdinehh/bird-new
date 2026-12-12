@@ -451,7 +451,7 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
           </div>
         ) : null}
         <StocktakeModal open={stocktakeOpen} onClose={() => setStocktakeOpen(false)} />
-        <FilterBar
+<FilterBar
           filterDefs={config.filterDefs}
           sortDefs={config.sortDefs}
           filterState={filters}

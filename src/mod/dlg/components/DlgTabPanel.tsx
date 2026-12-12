@@ -30,6 +30,7 @@ import DlgHistoryModal from './DlgHistoryModal';
 import type { Flock } from '../../flk/store';
 import type { Bird } from '../../brd/store';
 import { UI_TOKENS } from '../../../shr/ui/uiTokens';
+import DailyLogsKpiBar from './DailyLogsKpiBar';
 
 type TabId = 'today' | 'history' | 'archive';
 
@@ -359,6 +360,7 @@ useEffect(() => {
         description="دما، رطوبت، دان، آب، تلفات، وزن‌کشی و تخم را ثبت کنید. برای هر گله یک ثبت جدا انجام دهید."
         tone="info"
       />
+      <DailyLogsKpiBar todaysLogs={logs || []} activeFlocks={activeFlocks || []} tab={tab} />
       <FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}

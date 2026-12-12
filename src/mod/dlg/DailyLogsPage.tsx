@@ -23,6 +23,7 @@ import { format as formatJ } from 'date-fns-jalali';
 import FormModal from './components/FormModal';
 import { Tabs } from '../../shr/components/ui';
 import DlgTabPanel from './components/DlgTabPanel';
+import DailyLogsKpiBar from './components/DailyLogsKpiBar';
 import AggregateTabPanel from './components/AggregateTabPanel';
 import { useDlgForm } from './hooks/useDlgForm';
 import { useDlgSave } from './hooks/useDlgSave';

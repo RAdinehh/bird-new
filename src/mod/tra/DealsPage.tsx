@@ -58,6 +58,7 @@ import { useDealCalc, useDealStats } from './deals/useDealCalc';
 import { type F, empty, STATUS_LABEL, isSameIdentity } from './deals/types';
 import { AppIcon } from '../../shr/icons/AppIcons';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import TraKpiBar from './components/TraKpiBar';
 function resolveUnitLabel(unit: unknown): string {
   if (typeof unit !== "string") return "";
   const validKeys = Object.keys(UNIT_LABEL) as Array<keyof typeof UNIT_LABEL>;
@@ -473,6 +474,7 @@ const handleConvertSettlement = async (settlement: Settlement, deal: Deal) => {
         description="معاملات مشارکتی یا قراردادی را با طرف‌های حساب ثبت کنید، سهم هر طرف و وضعیت تسویه را دنبال کنید و در صورت نیاز به مانده‌حساب منتقل شوید."
         tone="info"
       />
+      <TraKpiBar activeTab="deals" />
       {undoData && (
         <UndoBar
           label="حذف شد"

@@ -1,3 +1,4 @@
+import EggKpiBar from './components/EggKpiBar';
 import { t } from '../../shr/domain/dictionary';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
@@ -291,10 +292,11 @@ export default function ProductionsPage({ active = true }: { active?: boolean } 
         description="هر روز تعداد تخم‌ها را بین خوراکی، نطفه‌دار و مصرفی تقسیم کنید."
         tone="info"
       />
-      <div style={{ display: 'flex', gap: 6, padding: '0 8px 8px' }}>
+      <EggKpiBar records={productions || []} />
+<div style={{ display: 'flex', gap: 6, padding: '0 8px 8px' }}>
         <Btn size="sm" onClick={openDiscardNew}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><OptionIcon icon="broken" size={UI_TOKENS.icon.inlineHint} moduleId="egg" /> ثبت دور ریخت</span></Btn>
       </div>
-      <FilterBar
+<FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}
         filterState={filters}

@@ -26,6 +26,7 @@ import { toastMsg } from '../../cor/store/toast';
 import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import FedKpiBar from './components/FedKpiBar';
 
 export default function IngredientsPage({ active = true }: { active?: boolean }) {
   const fmt = useFormat();
@@ -243,6 +244,7 @@ export default function IngredientsPage({ active = true }: { active?: boolean })
           description="ذرت، کنجاله، سبوس و... را اینجا تعریف کنید. درصد پروتئین و انرژی هر ماده برای ساخت جیره لازم است."
           tone="info"
         />
+      <FedKpiBar activeTab="ingredients" />
       <FilterBar
         filterDefs={config.filterDefs}
         sortDefs={config.sortDefs}

@@ -1,13 +1,8 @@
-/**
- * EquipmentKpiCards — ۳ کارت KPI بالای لیست تجهیزات
- * الگو: FOUNDATION-PATTERNS ب۲۲ (KPI Cards)
- */
-import { OptionIcon } from '../../../shr/components/OptionIcon';
+import { KpiCard, KpiGrid } from '../../../shr/components/ui/KpiCard';
 import { useFormat } from '../../../shr/units/useFormat';
-
-import { toFa } from '../../../shr/utils/fa';
-import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
-import { UI_TOKENS, toCssToneVars } from '../../../shr/ui/uiTokens';
+import { t } from '../../../shr/domain/dictionary';
+import { evaluateMetric, toKpiTone } from '../../../shr/ui/uiTokens';
+import { resolveMetricTone } from '../../../shr/ui/semanticDomain';
 
 interface Props {
   total: number;
@@ -16,93 +11,55 @@ interface Props {
   needRepair: number;
 }
 
-interface KpiCardProps {
-  icon: string | React.ReactNode;
-  label: string;
-  value: string;
-  tone: 'accent' | 'warn' | 'danger';
-}
-
-function KpiCard({ icon, label, value, tone }: KpiCardProps) {
-  const color = `var(--${tone})`;
-  const soft = toCssToneVars(tone).soft;
-  return (
-    <div className="pm-ui-kpi-card" data-tone={tone} style={{
-      padding: 'var(--pad-tight)',
-      background: 'var(--card-solid)',
-      border: '1px solid var(--border)',
-      borderRadius: 'var(--r-md)',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 4,
-      minWidth: 0,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{
-          width: 24, height: 24,
-          borderRadius: 'var(--r-sm)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: soft, color,
-          overflow: 'hidden',
-          flexShrink: 0,
-        }}>{typeof icon === 'string' ? <OptionIcon icon={resolveSemanticIconKey(icon)} size={UI_TOKENS.icon.inlineHint} moduleId="hal" /> : icon}</span>
-        <span style={{
-          fontSize: 'var(--fs-2xs)',
-          opacity: 0.9,
-          color: 'var(--muted)',
-          fontWeight: 600,
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}>{label}</span>
-      </div>
-      <div style={{
-        fontSize: 'var(--fs-sm)',
-        fontWeight: 700,
-        color,
-        fontVariantNumeric: 'tabular-nums',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-        whiteSpace: 'nowrap',
-      }}>{value}</div>
-    </div>
-  );
-}
-
 export default function EquipmentKpiCards({ total, categories, totalValue, needRepair }: Props) {
   const fmt = useFormat();
-  if (total === 0) return null;
 
-  const valueText = totalValue >= 1_000_000_000
-    ? `${fmt.money(totalValue)}`
-    : totalValue >= 1_000_000
-      ? `${fmt.money(totalValue)}`
-      : `${fmt.money(totalValue)}`;
+  const repairMetric = evaluateMetric({
+    value: needRepair,
+    polarity: 'lower-is-better',
+    optMax: 0,
+    warnHigh: 1,
+    critHigh: 3,
+    zeroIsNeutral: true,
+  });
+  const repairTone = toKpiTone(repairMetric.tone);
+  const semanticRepairTone = resolveMetricTone({
+    actual: needRepair,
+    target: 0,
+    polarity: 'lower-is-better',
+  });
+  void semanticRepairTone;
 
   return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: '1fr 1fr 1fr',
-      gap: 'var(--sp-2)',
-    }}>
+    <KpiGrid columns={3}>
       <KpiCard
-        icon="equipment"
-        label="کل تجهیزات"
-        value={`${fmt.count(total)} مورد در ${fmt.count(categories)} دسته`}
-        tone="accent"
+        size="sm"
+        icon="wrench"
+        moduleId="hal"
+        label={t('equipment')}
+        value={fmt.count(total)}
+        unit={categories > 0 ? `${fmt.count(categories)} ${t('label_item_count')}` : undefined}
+        tone={total > 0 ? 'info' : 'neutral'}
       />
       <KpiCard
+        size="sm"
         icon="coin_stack_gold"
+        moduleId="hal"
         label="ارزش کل"
-        value={valueText}
-        tone="accent"
+        value={fmt.money(totalValue, { compact: true, withUnit: false })}
+        unit={totalValue > 0 ? t('unit_toman') : undefined}
+        fullValue={fmt.money(totalValue)}
+        tone={totalValue > 0 ? 'accent' : 'neutral'}
       />
       <KpiCard
-        icon="equip_service"
+        size="sm"
+        icon="alert"
+        moduleId="hal"
         label="نیاز به سرویس"
         value={fmt.count(needRepair)}
-        tone={needRepair > 0 ? 'danger' : 'accent'}
+        unit={needRepair > 0 ? t('label_item_count') : undefined}
+        tone={repairTone}
       />
-    </div>
+    </KpiGrid>
   );
 }

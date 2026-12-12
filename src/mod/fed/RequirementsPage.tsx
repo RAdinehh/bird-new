@@ -21,6 +21,7 @@ import { showConfirmAsync } from '../../cor/store/dialog';
 import { logAction } from '../../cor/logger/auditLog';
 import HelpBanner from '../../shr/components/HelpBanner';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
+import FedKpiBar from './components/FedKpiBar';
 
 interface F {
   id?: string;
@@ -215,6 +216,7 @@ export default function RequirementsPage({ active = true }: { active?: boolean }
         description="استانداردهای پروتئین، انرژی و مواد مغذی هر دوره و نوع پرنده را اینجا تعریف کنید تا در فرمول‌نویسی جیره ملاک محاسبه باشند."
         tone="info"
       />
+      <FedKpiBar activeTab="requirements" />
       {undoData && (
         <UndoBar
           label="حذف شد"
