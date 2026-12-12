@@ -1,11 +1,25 @@
 import { ModalFooter } from '../../shr/components/ui/ModalFooter';
 import { FormSection } from '../../shr/components/ui/FormSection';
 import { t } from '../../shr/domain/dictionary';
-import { resolveCategoryIconKey } from '../../shr/components/uiIconRegistry';
 import { OptionIcon } from '../../shr/components/OptionIcon';
-import { useState, useRef } from 'react';
-import { addFile, fileCategory, CATEGORY_LABEL, CATEGORY_ICON, LINKED_TYPE_LABEL, formatSize, type DocCategory } from './store';
-import { Field, Input, Modal, Select, ErrorBox , Textarea } from '../../shr/components/ui';
+import { useState, useRef, useEffect } from 'react';
+import {
+  addFile,
+  fileCategory,
+  CATEGORY_LABEL,
+  CATEGORY_ICON,
+  LINKED_TYPE_LABEL,
+  formatSize,
+  validateFileCandidate,
+  canPreviewInline,
+  formatDisplayFileName,
+  getDocStorageQuota,
+  isQuotaError,
+  MAX_DOC_FILE_BYTES,
+  type DocCategory
+} from './store';
+import { Field, Input, Modal, Select, ErrorBox, Textarea } from '../../shr/components/ui';
+import DatePicker from '../../shr/components/DatePicker';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {
@@ -26,7 +40,7 @@ const LINKED_TYPE_ICON: Record<string, string> = {
   none: 'action_deselect_all',
 };
 
-const ACCEPT = 'image/*,application/pdf,audio/*,video/*,.xlsx,.xls,.csv';
+const ACCEPT = 'image/*,application/pdf,audio/*,video/*,.xlsx,.xls,.csv,.txt,.doc,.docx';
 
 export default function UploadModal({ open, onClose, onUploaded, prefillType, prefillId }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -36,8 +50,25 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
   const [linkedId, setLinkedId] = useState(prefillId || '');
   const [tags, setTags] = useState('');
   const [notes, setNotes] = useState('');
+  const [expiresAt, setExpiresAt] = useState('');
   const [err, setErr] = useState('');
+  const [infoNotice, setInfoNotice] = useState('');
   const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    setLinkedType(prefillType || 'none');
+    setLinkedId(prefillId || '');
+      setExpiresAt('');
+    let active = true;
+    getDocStorageQuota().then((q) => {
+      if (!active || !q) return;
+      if (q.nearLimit) {
+        setInfoNotice(`هشدار فضا: ${formatSize(q.usageBytes)} از فضای ذخیره‌سازی مرورگر/گوشی استفاده شده است.`);
+      }
+    });
+    return () => { active = false; };
+  }, [open, prefillType, prefillId]);
 
   const reset = () => {
     setFile(null);
@@ -46,36 +77,59 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
     setLinkedId(prefillId || '');
     setTags('');
     setNotes('');
+    setExpiresAt('');
     setErr('');
+    setInfoNotice('');
     setUploading(false);
     if (fileRef.current) fileRef.current.value = '';
   };
 
   const handleSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
-    if (f) {
-      setFile(f);
-      setCategory(fileCategory(f.type, f.name));
-      setErr('');
+    if (!f) return;
+    const validation = validateFileCandidate(f);
+    if (!validation.ok) {
+      setFile(null);
+      setErr(validation.reason || 'فایل انتخاب‌شده معتبر نیست.');
+      setInfoNotice('');
+      if (fileRef.current) fileRef.current.value = '';
+      return;
+    }
+    const detectedCat = fileCategory(f.type, f.name);
+    setFile(f);
+    setCategory(detectedCat);
+    setErr('');
+    if (!canPreviewInline(detectedCat, f.type)) {
+      setInfoNotice('این فرمت در داخل برنامه پیش‌نمایش تصویری/پخش مستقیم ندارد؛ پس از ذخیره می‌توانید آن را دانلود یا با برنامه مرتبط باز کنید.');
+    } else {
+      setInfoNotice('');
     }
   };
 
   const handleUpload = async () => {
-    if (file === null) { setErr('لطفاً یک فایل انتخاب کنید'); return; }
-    if (file.size > 10 * 1024 * 1024) {
-      setErr('حجم فایل بیشتر از ۱۰ مگابایت است');
+    if (file === null) {
+      setErr('لطفاً یک فایل انتخاب کنید');
+      return;
+    }
+    const validation = validateFileCandidate(file);
+    if (!validation.ok) {
+      setErr(validation.reason || 'فایل انتخاب‌شده معتبر نیست.');
       return;
     }
 
     setUploading(true);
     try {
       const tagList = tags.split(',').map(t => t.trim()).filter(t => t.length > 0);
-      await addFile(file, category, linkedType, linkedId, tagList, notes);
+      await addFile(file, category, linkedType, linkedId, tagList, notes, expiresAt ? { expiresAt } : undefined);
       reset();
       onUploaded();
       onClose();
     } catch (e) {
-      setErr('خطا در ذخیره‌ی فایل');
+      if (isQuotaError(e)) {
+        setErr('فضای ذخیره‌سازی دستگاه/مرورگر پر شده است. برخی فایل‌های قدیمی یا آرشیو را آزاد یا پشتیبان‌گیری کنید.');
+      } else {
+        setErr(e instanceof Error && e.message ? e.message : 'خطا در ذخیره‌ی فایل');
+      }
     }
     setUploading(false);
   };
@@ -136,20 +190,23 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
               برای انتخاب فایل بزنید
             </div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-              تصویر، PDF، صدا، ویدیو یا Excel — حداکثر ۱۰ مگابایت
+              تصویر، PDF، Excel، صدا، ویدیو یا سند متنی — حداکثر {formatSize(MAX_DOC_FILE_BYTES)}
             </div>
           </>
         ) : (
           <>
             <div style={{ display: 'flex', justifyContent: 'center' }}><OptionIcon icon={CATEGORY_ICON[category]} size={UI_TOKENS.icon.galleryCard} moduleId="doc" /></div>
-            <div style={{
-              fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)',
-              maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
-            }}>
-              {file.name}
+            <div
+              title={file.name}
+              style={{
+                fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)',
+                maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
+              }}
+            >
+              {formatDisplayFileName(file.name)}
             </div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>
-              {formatSize(file.size)} • {CATEGORY_LABEL[category]}
+              {formatSize(file.size)} • {CATEGORY_LABEL[category]} • {canPreviewInline(category, file.type) ? 'قابل پیش‌نمایش در اپ' : 'ذخیره/باز کردن بیرونی'}
             </div>
             <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent)', marginTop: 4 }}>
               برای تغییر، دوباره بزنید
@@ -161,46 +218,51 @@ export default function UploadModal({ open, onClose, onUploaded, prefillType, pr
       {/* دسته */}
       <FormSection icon="tag" title="دسته‌بندی" divided={false}>
         <Field label="دسته‌ی فایل">
-        <Select value={category} onChange={e => setCategory(e.target.value as DocCategory)}>
-          {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map(c => (
-            <option key={c} value={c} data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{CATEGORY_LABEL[c]}</option>
-          ))}
-        </Select>
-      </Field>
-
-      {/* اتصال به رکورد */}
-      <Field label="اتصال به" hint="اختیاری — فایل را به یک رکورد وصل کن">
-        <Select value={linkedType} onChange={e => setLinkedType(e.target.value)}>
-          {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
-            <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{v}</option>
-          ))}
-        </Select>
-      </Field>
-
-      {linkedType !== 'none' ? (
-        <Field label="شناسه‌ی رکورد" hint="اگر نمی‌دانید خالی بگذارید">
-          <Input
-            value={linkedId}
-            onChange={e => setLinkedId(e.target.value)}
-            placeholder="شناسه"
-            dir="ltr"
-          />
+          <Select value={category} onChange={e => setCategory(e.target.value as DocCategory)}>
+            {(Object.keys(CATEGORY_LABEL) as DocCategory[]).map(c => (
+              <option key={c} value={c} data-icon={<OptionIcon icon={CATEGORY_ICON[c]} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{CATEGORY_LABEL[c]}</option>
+            ))}
+          </Select>
         </Field>
-      ) : null}
+
+        {/* اتصال به رکورد */}
+        <Field label="اتصال به" hint="اختیاری — فایل را به یک رکورد وصل کن">
+          <Select value={linkedType} onChange={e => setLinkedType(e.target.value)}>
+            {Object.entries(LINKED_TYPE_LABEL).map(([k, v]) => (
+              <option key={k} value={k} data-icon={<OptionIcon icon={LINKED_TYPE_ICON[k] || 'action_deselect_all'} size={UI_TOKENS.icon.fieldControl} moduleId="doc" />}>{v}</option>
+            ))}
+          </Select>
+        </Field>
+
+        {linkedType !== 'none' ? (
+          <Field label="شناسه‌ی رکورد" hint="اگر نمی‌دانید خالی بگذارید">
+            <Input
+              value={linkedId}
+              onChange={e => setLinkedId(e.target.value)}
+              placeholder="شناسه"
+              dir="ltr"
+            />
+          </Field>
+        ) : null}
+      </FormSection>
 
       {/* برچسب‌ها */}
-      </FormSection>
       <FormSection icon="daily_log" title={t('label_description')} divided={false}>
         <Field label="برچسب‌ها" hint="با کاما جدا کن — فاکتور، رسید، ۱۴۰۵">
-        <Input value={tags} onChange={e => setTags(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />
-      </Field>
+          <Input value={tags} onChange={e => setTags(e.target.value)} placeholder="فاکتور، آذر ۱۴۰۵" />
+        </Field>
 
-      {/* یادداشت */}
-      <Field label={t('label_notes')}>
-            <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
-          </Field>
-
+        {/* یادداشت */}
+        <Field label={t('label_notes')}>
+          <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('label_description')} />
+        </Field>
       </FormSection>
+
+      {infoNotice ? (
+        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.6, marginTop: 8 }}>
+          {infoNotice}
+        </div>
+      ) : null}
 
       <ErrorBox>{err}</ErrorBox>
     </Modal>

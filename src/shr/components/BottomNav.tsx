@@ -56,10 +56,14 @@ export default function BottomNav() {
           33%      { transform: translateY(-1.2px) rotate(-1.5deg); }
           66%      { transform: translateY(-0.6px) rotate(1.5deg); }
         }
-                @keyframes pmActiveIconIdle {
-          0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
-          25%      { transform: translateY(-2px) rotate(-4deg) scale(1.05); }
-          75%      { transform: translateY(-1px) rotate(4deg) scale(1.05); }
+                        @keyframes pmSelectedPillIdle {
+          0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+          50%      { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent); }
+        }
+        @keyframes pmActiveIconIdle {
+          0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+          32%      { transform: translate3d(0, -2px, 0) rotate(-4.5deg) scale(1.045); }
+          68%      { transform: translate3d(0, -1px, 0) rotate(4.5deg) scale(1.04); }
         }
         @keyframes pmNavIconFloat {
           0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
@@ -71,8 +75,8 @@ export default function BottomNav() {
           50%      { transform: scale(1.03); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 34%, transparent); }
         }
                 @keyframes pmSelectedIconBackdrop {
-          0%, 100% { transform: scale(0.86) rotate(0deg); opacity: 0.28; }
-          50%      { transform: scale(1.16) rotate(6deg); opacity: 0.68; }
+          0%, 100% { transform: scale(0.90) rotate(-6deg); opacity: 0.35; }
+          50%      { transform: scale(1.16) rotate(6deg); opacity: 0.84; }
         }
         @keyframes pmCometMeetLeft {
           0%   { transform: translateX(-46%); opacity: 0.25; }
@@ -236,21 +240,24 @@ export default function BottomNav() {
         .pm-bottom-nav-shell a[aria-current="page"] svg {
           animation:
             pmNavIconPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 1,
-            pmActiveIconIdle 3.2s ease-in-out 340ms infinite;
+            pmActiveIconIdle 3.8s ease-in-out 240ms infinite;
           transform-origin: center;
           will-change: transform;
         }
+
         html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] svg,
         html.pm-no-anim .pm-bottom-nav-shell a[aria-current="page"] svg,
         html.pm-no-anim .pm-bottom-nav-gradient-comet {
           animation: none !important;
         }
         .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
-          animation: pmActiveTabBreath 2.8s ease-in-out infinite;
+          animation: pmActiveTabBreath 3.2s ease-in-out infinite;
         }
         html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"],
         html.pm-no-anim .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
           animation: none !important;
+          filter: none !important;
+          box-shadow: none !important;
         }
 
         html[data-ui="bento"] .pm-bottom-nav-gradient-track::after {
@@ -274,26 +281,26 @@ export default function BottomNav() {
           );
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="0"] .pm-bottom-nav-gradient-comet {
-          animation: pmCometMeetRight 7.5s cubic-bezier(0.35, 0.05, 0.25, 0.95) infinite;
+          animation: pmCometMeetRight 9.5s ease-in-out infinite;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="0"] .pm-bottom-nav-gradient-track::after {
-          animation: pmCometMeetLeft 7.5s cubic-bezier(0.35, 0.05, 0.25, 0.95) infinite;
+          animation: pmCometMeetLeft 9.5s ease-in-out infinite;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="1"] .pm-bottom-nav-gradient-comet {
-          animation: pmBorderCometGlide 8s ease-in-out infinite;
+          animation: pmBorderCometGlide 10.5s ease-in-out infinite;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="1"] .pm-bottom-nav-gradient-track::after {
-          animation: pmBorderCometGlide 8s ease-in-out -1.2s infinite;
-          opacity: 0.58;
+          animation: pmBorderCometGlide 10.5s ease-in-out -2.4s infinite;
+          opacity: 0.52;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="2"] .pm-bottom-nav-gradient-comet {
-          animation: pmCometLeftward 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+          animation: pmCometLeftward 9s ease-in-out infinite;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame[data-comet-pattern="3"] .pm-bottom-nav-gradient-comet {
-          animation: pmBorderCometGlide 10.5s cubic-bezier(0.37, 0, 0.63, 1) -3s infinite;
+          animation: pmBorderCometGlide 11.5s cubic-bezier(0.37, 0, 0.63, 1) -3s infinite;
         }
         .pm-bottom-nav-shell a[aria-current="page"] [data-nav-icon-backdrop="true"] {
-          animation: pmSelectedIconBackdrop 4.6s ease-in-out infinite;
+          animation: pmSelectedIconBackdrop 4.2s ease-in-out infinite;
         }
         html[data-ui="bento"].pm-low-power .pm-bottom-nav-gradient-track::after,
         html.pm-no-anim .pm-bottom-nav-gradient-track::after,
@@ -314,6 +321,7 @@ export default function BottomNav() {
           .pm-bottom-nav-shell a[aria-current="page"] svg,
           .pm-bottom-nav-shell a[aria-current="page"] [data-nav-pill="true"] {
             animation: none !important;
+            filter: none !important;
           }
           html[data-ui="bento"] .pm-bottom-nav-gradient-comet {
             animation: none !important;
@@ -408,7 +416,7 @@ export default function BottomNav() {
                             position: 'relative',
                             zIndex: 1,
                             color: isActive ? 'var(--on-solid)' : 'var(--muted)',
-                            animation: isPressed ? 'pmNavPressSubtle 140ms ease-out' : 'none',
+                            animation: isPressed ? 'pmNavPressSubtle 140ms ease-out' : undefined,
                             transition: 'color 180ms ease, stroke-width 180ms ease',
                             filter: 'none',
                             boxShadow: 'none'

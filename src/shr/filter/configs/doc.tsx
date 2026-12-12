@@ -1,10 +1,20 @@
 import { t } from '../../domain/dictionary';
 /** filter/configs/doc.tsx */
-import { IconFolder, IconActivity, IconTag, IconChart, IconCalendar } from '../../icons';
-import { type DocFile, CATEGORY_LABEL as DOC_CAT_LABEL, CATEGORY_ICON as DOC_CAT_ICON } from '../../../mod/doc/store';
+import { IconFolder, IconActivity, IconTag, IconChart, IconCalendar, IconPin } from '../../icons';
+import { type DocFile, CATEGORY_LABEL as DOC_CAT_LABEL, CATEGORY_ICON as DOC_CAT_ICON, LINKED_TYPE_LABEL, getExpiryStatus } from '../../../mod/doc/store';
 import type { FilterConfig } from './_types';
 
-export function getDocFilesConfig(): FilterConfig<DocFile> {
+const LINKED_TYPE_ICON: Record<string, string> = {
+  flk: 'flock',
+  hal: 'hall',
+  ctc: 'contact_user',
+  inc: 'hatch',
+  whs: 'inventory',
+  tra: 'invoice',
+  none: 'unknown',
+};
+
+export function getDocFilesConfig(scope: 'active' | 'archived' = 'active'): FilterConfig<DocFile> {
   return {
     filterDefs: [
       {
@@ -20,16 +30,12 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
       },
       {
         key: 'linkedType', label: 'اتصال', kind: 'enum',
-        icon: <IconTag size={18} />,
-        options: [
-          { value: 'flk', label: t('flock'), icon: 'flock' },
-          { value: 'hal', label: t('hall'), icon: 'hall' },
-          { value: 'ctc', label: 'مخاطب', icon: 'contact_user' },
-          { value: 'inc', label: 'جوجه‌کشی', icon: 'hatch' },
-          { value: 'whs', label: t('inventory'), icon: 'inventory' },
-          { value: 'tra', label: t('trades'), icon: 'invoice' },
-          { value: 'none', label: 'بدون اتصال', icon: 'unknown' },
-        ],
+        icon: <IconPin size={18} />,
+        options: Object.keys(LINKED_TYPE_LABEL).map(k => ({
+          value: k,
+          label: k === 'tra' ? t('trade') : LINKED_TYPE_LABEL[k],
+          icon: LINKED_TYPE_ICON[k] || 'unknown',
+        })),
         getValue: (f: DocFile) => f.linkedType || 'none',
         multi: true,
       },
@@ -41,6 +47,17 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
           { value: 'no', label: t('label_has_not') },
         ],
         getValue: (f: DocFile) => (f.tags && f.tags.length > 0) ? 'yes' : 'no',
+      },
+      {
+        key: 'expiryStatus', label: 'اعتبار', kind: 'enum',
+        icon: <IconCalendar size={18} />,
+        options: [
+          { value: 'expired', label: 'منقضی‌شده' },
+          { value: 'expiring', label: 'نزدیک انقضا' },
+          { value: 'valid', label: 'معتبر' },
+          { value: 'none', label: 'بدون تاریخ' },
+        ],
+        getValue: (f: DocFile) => getExpiryStatus(f.expiresAt),
       },
     ],
     sortDefs: [
@@ -64,8 +81,13 @@ export function getDocFilesConfig(): FilterConfig<DocFile> {
         hint: 'بر اساس نوع فایل',
         compare: (a: DocFile, b: DocFile) => (a.category || '').localeCompare(b.category || ''),
       },
+      {
+        key: 'linkedType', label: 'اتصال', icon: <IconPin size={18} />,
+        hint: 'بر اساس بخش مرتبط',
+        compare: (a: DocFile, b: DocFile) => (a.linkedType || 'none').localeCompare(b.linkedType || 'none', 'fa'),
+      },
     ],
-    persistKey: 'doc-files',
+    persistKey: `doc-files-${scope}`,
     initialSort: { key: 'uploadedAt', dir: 'desc' },
   };
 }
