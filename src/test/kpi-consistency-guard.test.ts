@@ -108,4 +108,97 @@ describe("KPI Architecture, Typography, Spacing & Compact Money Guard", () => {
     expect(eggSrc).toContain("brokenCount");
     expect(eggSrc).toContain("totalCount");
   });
+
+  it("protects exact-value Popover edge cases across light/dark themes and large numbers", () => {
+    const kpiCardPath = path.resolve(__dirname, "../shr/components/ui/KpiCard.tsx");
+    const cssPath = path.resolve(__dirname, "../shr/styles/bento/bento-kpi.css");
+    const cardSrc = fs.readFileSync(kpiCardPath, "utf8");
+    const cssSrc = fs.readFileSync(cssPath, "utf8");
+
+    expect(cardSrc).toContain("pm-ui-kpi-popover");
+    expect(cardSrc).toContain("popoverOffsetX");
+    expect(cardSrc).toContain("tabular-nums");
+    expect(cssSrc).toContain(".pm-ui-kpi-popover");
+    expect(cssSrc).toContain('html[data-theme="dark"] .pm-ui-kpi-popover');
+    expect(cssSrc).toContain("tabular-nums");
+    expect(cssSrc).toContain("calc(100vw - 24px)");
+    expect(cssSrc).toContain(".pm-ui-kpi-scale");
+  });
+});
+
+describe('KPI Standardization & Anti-Duplication Guards (Phase 4 Lock)', () => {
+  const fsMod = require('fs');
+  const pathMod = require('path');
+
+  function walkTsx(dir: string, acc: string[] = []): string[] {
+    if (!fsMod.existsSync(dir)) return acc;
+    for (const entry of fsMod.readdirSync(dir, { withFileTypes: true })) {
+      if (['node_modules', 'dist', '.git', 'test'].includes(entry.name)) continue;
+      const full = pathMod.join(dir, entry.name);
+      if (entry.isDirectory()) walkTsx(full, acc);
+      else if (/\.(ts|tsx)$/.test(entry.name)) acc.push(full);
+    }
+    return acc;
+  }
+
+  it('prevents duplicate static KpiCard labels within the same module', () => {
+    const violations: string[] = [];
+    const modDir = pathMod.resolve(process.cwd(), 'src/mod');
+    for (const modName of fsMod.readdirSync(modDir)) {
+      const fullMod = pathMod.join(modDir, modName);
+      if (!fsMod.statSync(fullMod).isDirectory()) continue;
+      const seen = new Map<string, string>();
+      for (const file of walkTsx(fullMod)) {
+        const src = fsMod.readFileSync(file, 'utf8');
+        const regex = /<KpiCard[\s\S]*?\blabel="([^"]+)"[\s\S]*?\/>/g;
+        let m: RegExpExecArray | null;
+        while ((m = regex.exec(src)) !== null) {
+          const label = m[1].trim();
+          const rel = pathMod.relative(process.cwd(), file);
+          if (seen.has(label)) {
+            violations.push(`[${modName}] duplicate KpiCard label "${label}" in ${seen.get(label)} and ${rel}`);
+          } else {
+            seen.set(label, rel);
+          }
+        }
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('prevents hardcoded English unit="kg" on KpiCard', () => {
+    const violations: string[] = [];
+    for (const file of walkTsx(pathMod.resolve(process.cwd(), 'src/mod'))) {
+      const src = fsMod.readFileSync(file, 'utf8');
+      if (/<KpiCard[\s\S]*?unit="kg"[\s\S]*?\/>/.test(src)) {
+        violations.push(pathMod.relative(process.cwd(), file));
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('prevents duplicating splitCompactValue outside shared KpiCard.tsx', () => {
+    const violations: string[] = [];
+    for (const file of walkTsx(pathMod.resolve(process.cwd(), 'src/mod'))) {
+      const src = fsMod.readFileSync(file, 'utf8');
+      if (/function\s+splitCompactValue\s*\(/.test(src)) {
+        violations.push(pathMod.relative(process.cwd(), file));
+      }
+    }
+    expect(violations).toEqual([]);
+  });
+
+  it('prevents pairing compact money formatting with redundant toman unit on KpiCard', () => {
+    const violations: string[] = [];
+    for (const file of walkTsx(pathMod.resolve(process.cwd(), 'src/mod'))) {
+      const src = fsMod.readFileSync(file, 'utf8');
+      const cards = src.match(/<KpiCard[\s\S]*?\/>/g) || [];
+      for (const card of cards) {
+        if (/compact:\s*true/.test(card) && /(unit_toman|unit="تومان"|unit=\{`تومان)/.test(card)) {
+          violations.push(pathMod.relative(process.cwd(), file));
+        }
+      }
+    }
+    expect(violations).toEqual([]);
+  });
 });

@@ -102,7 +102,7 @@ export default function TraKpiBar({ activeTab = 'purchases' }: { activeTab?: Tra
     return (
       <KpiGrid columns={3}>
         <KpiCard size="sm" icon="sale" moduleId="tra" label="جمع فروش" value={m1.value} unit={m1.unit} fullValue={m1.fullValue} tone={saleTone} />
-        <KpiCard size="sm" icon="invoice" moduleId="tra" label="تعداد فروش" value={fmt.count(data.saleCount)} tone="neutral" />
+        <KpiCard size="sm" icon="invoice" moduleId="tra" label="تعداد فروش" value={fmt.count(data.saleCount)} unit={t('label_item_count')} tone="neutral" />
         <KpiCard size="sm" icon="receivable" moduleId="tra" label="دریافتنی باز" value={m3.value} unit={m3.unit} fullValue={m3.fullValue} tone={openTone} />
       </KpiGrid>
     );
@@ -135,7 +135,7 @@ export default function TraKpiBar({ activeTab = 'purchases' }: { activeTab?: Tra
     return (
       <KpiGrid columns={3}>
         <KpiCard size="sm" icon="receivable" moduleId="tra" label="مطالبات باز" value={m1.value} unit={m1.unit} fullValue={m1.fullValue} tone={recTone} />
-        <KpiCard size="sm" icon="invoice" moduleId="tra" label="فاکتورهای باز" value={fmt.count(data.openInvoicesCount)} tone={data.openInvoicesCount > 0 ? 'warn' : 'neutral'} />
+        <KpiCard size="sm" icon="invoice" moduleId="tra" label="فاکتورهای باز" value={fmt.count(data.openInvoicesCount)} unit={t('label_item_count')} tone={data.openInvoicesCount > 0 ? 'warn' : 'neutral'} />
         <KpiCard size="sm" icon="alert" moduleId="tra" label="بیشترین مانده" value={m3.value} unit={m3.unit} fullValue={m3.fullValue} tone={recTone} />
       </KpiGrid>
     );
@@ -154,7 +154,7 @@ export default function TraKpiBar({ activeTab = 'purchases' }: { activeTab?: Tra
   return (
     <KpiGrid columns={3}>
       <KpiCard size="sm" icon="purchase" moduleId="tra" label="جمع خرید" value={m1.value} unit={m1.unit} fullValue={m1.fullValue} tone={purchaseTone} />
-      <KpiCard size="sm" icon="invoice" moduleId="tra" label="تعداد خرید" value={fmt.count(data.purchaseCount)} tone="neutral" />
+      <KpiCard size="sm" icon="invoice" moduleId="tra" label="تعداد خرید" value={fmt.count(data.purchaseCount)} unit={t('label_item_count')} tone="neutral" />
       <KpiCard size="sm" icon="payable" moduleId="tra" label="پرداختنی باز" value={m3.value} unit={m3.unit} fullValue={m3.fullValue} tone={payTone} />
     </KpiGrid>
   );

@@ -14,7 +14,7 @@
  * ============================================================================
  */
 import { t } from './shr/domain/dictionary';
-import { useEffect, useState } from 'react';
+import {useEffect, useState, useLayoutEffect } from 'react';
 import { safeStorage } from './shr/utils/storage';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { useSet } from './mod/set/store';
@@ -70,7 +70,7 @@ function Layout() {
   useAutoBackup();
 
   // اسکرول به بالا موقع ناوبری (بجای remount کردن main)
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
 

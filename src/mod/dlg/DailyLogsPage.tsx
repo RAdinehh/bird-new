@@ -1,4 +1,5 @@
 import { t } from '../../shr/domain/dictionary';
+import { useShallow } from 'zustand/react/shallow';
 /**
  * DailyLogsPage — ثبت روزانه (carousel tabs مثل hal)
  */
@@ -23,7 +24,6 @@ import { format as formatJ } from 'date-fns-jalali';
 import FormModal from './components/FormModal';
 import { Tabs } from '../../shr/components/ui';
 import DlgTabPanel from './components/DlgTabPanel';
-import DailyLogsKpiBar from './components/DailyLogsKpiBar';
 import AggregateTabPanel from './components/AggregateTabPanel';
 import { useDlgForm } from './hooks/useDlgForm';
 import { useDlgSave } from './hooks/useDlgSave';
@@ -32,16 +32,16 @@ import HelpBanner from '../../shr/components/HelpBanner';
 type TabId = 'today' | 'history' | 'archive' | 'aggregate';
 
 export default function DailyLogsPage() {
-  const { logs, add } = useDlg();
+  const { logs, add } = useDlg(useShallow((st) => ({ logs: st.logs, add: st.add })));
   const vaccineEnabled = useSet(s => s.features?.vaccine !== false);
   const medicineEnabled = useSet(s => s.features?.medicine !== false);
   const fmt = useFormat();
-  const { flocks } = useFlk();
-  const { birds, breeds } = useBrd();
-  const { items: whsItems } = useWhs();
-  const { formulas: _formulas, ingredients: _ingredients } = useFed();
-  const { halls } = useHal();
-  const { addProduction: _addProduction, updateProduction: _updateProduction, deleteProduction: _deleteProduction, findByLogId: _findByLogId } = useEgg();
+  const flocks = useFlk((st) => st.flocks);
+  const { birds, breeds } = useBrd(useShallow((st) => ({ birds: st.birds, breeds: st.breeds })));
+  const whsItems = useWhs((st) => st.items);
+  const { formulas: _formulas, ingredients: _ingredients } = useFed(useShallow((st) => ({ formulas: st.formulas, ingredients: st.ingredients })));
+  const halls = useHal((st) => st.halls);
+  const { addProduction: _addProduction, updateProduction: _updateProduction, deleteProduction: _deleteProduction, findByLogId: _findByLogId } = useEgg(useShallow((st) => ({ addProduction: st.addProduction, updateProduction: st.updateProduction, deleteProduction: st.deleteProduction, findByLogId: st.findByLogId })));
 
   const [tab, setTab] = useState<TabId>('today');
   useFocusParam();

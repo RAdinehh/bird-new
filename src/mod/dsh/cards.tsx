@@ -27,3 +27,5 @@ export { MiniStat } from '../../shr/components/ui/MiniStat';
 
 
 export { MiniEmpty } from '../../shr/components/ui/MiniEmpty';
+
+export { formatKpiMoney } from '../../shr/components/ui/KpiCard';

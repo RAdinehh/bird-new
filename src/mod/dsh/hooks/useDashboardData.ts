@@ -1,4 +1,5 @@
 import { resolveMetricTone, toCssToneVars, evaluateMetric, toKpiTone } from '../../../shr/ui/uiTokens';
+import { useShallow } from 'zustand/react/shallow';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * useDashboardData — state و محاسبات Dashboard
@@ -47,14 +48,14 @@ const [, _setTick] = useState(0);
   const [selectedFlockId, setSelectedFlockId] = useState<string>('');
   const [trendDays, setTrendDays] = useState<7 | 30 | 90>(7);
 
-  const { invoices } = useTra();
-  const { contacts } = useCtc();
-  const { productions } = useEgg();
-  const { flocks } = useFlk();
-  const { eggEntries } = useInc();
-  const { items: whsItems } = useWhs();
+  const invoices = useTra((st) => st.invoices);
+  const contacts = useCtc((st) => st.contacts);
+  const productions = useEgg((st) => st.productions);
+  const flocks = useFlk((st) => st.flocks);
+  const eggEntries = useInc((st) => st.eggEntries);
+  const whsItems = useWhs((st) => st.items);
   const { alerts } = useAlt();
-  const { birds, breeds } = useBrd();
+  const { birds, breeds } = useBrd(useShallow((st) => ({ birds: st.birds, breeds: st.breeds })));
   const rawLogs = useDlg(s => s.logs);
   const logs = useMemo(() => rawLogs.map(applyCorrections), [rawLogs]);
 

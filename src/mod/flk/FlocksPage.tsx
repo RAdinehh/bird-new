@@ -1,4 +1,5 @@
 import { t as dt } from '../../shr/domain/dictionary';
+import { useShallow } from 'zustand/react/shallow';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 /**
  * FlocksPage — گله‌ها (carousel tabs مثل hal)
@@ -42,12 +43,12 @@ import HelpBanner from '../../shr/components/HelpBanner';
 export default function FlocksPage() {
   const fmt = useFormat();
   const breedStd = useBreedStandard();
-  const { flocks, add, update, archive, restore } = useFlk();
+  const { flocks, add, update, archive, restore } = useFlk(useShallow((st) => ({ flocks: st.flocks, add: st.add, update: st.update, archive: st.archive, restore: st.restore })));
   const vaccineEnabled = useSet(s => s.features?.vaccine !== false);
   const withdrawalEnabled = useSet(s => s.features?.withdrawal === true);
-  const { birds: _birdsRaw, breeds } = useBrd();
-  const { halls: _hallsRaw, zones } = useHal();
-  const { invoices } = useTra();
+  const { birds: _birdsRaw, breeds } = useBrd(useShallow((st) => ({ birds: st.birds, breeds: st.breeds })));
+  const { halls: _hallsRaw, zones } = useHal(useShallow((st) => ({ halls: st.halls, zones: st.zones })));
+  const invoices = useTra((st) => st.invoices);
 
   const [tab, setTab] = useState<TabId>('all');
   const focusId = useFocusParam();

@@ -1,4 +1,5 @@
 import { OptionIcon } from '../../shr/components/OptionIcon';
+import { useShallow } from 'zustand/react/shallow';
 import { t } from '../../shr/domain/dictionary';
 import { useFormat } from '../../shr/units/useFormat';
 import { useHal } from '../hal/store';
@@ -52,15 +53,15 @@ import TraKpiBar from './components/TraKpiBar';
 export default function InvoicePage({ kind, active = true }: { kind: 'purchase' | 'sale'; active?: boolean }) {
   const fmt = useFormat();
   const isPurchase = kind === 'purchase';
-  const { invoices: _allInvoices, deals, addInvoice, updateInvoice, deleteInvoice, reopenInvoice, allocations, resolveDispute, writeOffInvoice, settlements } = useTra();
-  const { contacts } = useCtc();
-  const { flocks } = useFlk();
-  const { items: whsItems } = useWhs();
+  const { invoices: _allInvoices, deals, addInvoice, updateInvoice, deleteInvoice, reopenInvoice, allocations, resolveDispute, writeOffInvoice, settlements } = useTra(useShallow((st) => ({ invoices: st.invoices, deals: st.deals, addInvoice: st.addInvoice, updateInvoice: st.updateInvoice, deleteInvoice: st.deleteInvoice, reopenInvoice: st.reopenInvoice, allocations: st.allocations, resolveDispute: st.resolveDispute, writeOffInvoice: st.writeOffInvoice, settlements: st.settlements })));
+  const contacts = useCtc((st) => st.contacts);
+  const flocks = useFlk((st) => st.flocks);
+  const whsItems = useWhs((st) => st.items);
   const [undoData, setUndoData] = useState<{ item: any | any[] } | null>(null);
   const [recycleOpen, setRecycleOpen] = useState(false);
   const [disputeTarget, setDisputeTarget] = useState<Invoice | null>(null);
   const [groupBy, setGroupBy] = useState<string>('none');
-  const { listDeletedInvoices } = useTra();
+  const listDeletedInvoices = useTra((st) => st.listDeletedInvoices);
   const recycleCount = listDeletedInvoices().length;
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [printId, setPrintId] = useState<string | null>(null);

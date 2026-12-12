@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 
 /**
  * useCarousel v3 — transform-based swipe با تشخیص جهت
@@ -60,7 +60,7 @@ export function useCarousel(
   }, []);
 
   // measure container + resize
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     // اطمینان: هیچ انیمیشنی روی track نباشه
@@ -84,7 +84,7 @@ export function useCarousel(
   }, [apply]);
 
   // sync on active change — همیشه animate
-  useEffect(() => {
+  useLayoutEffect(() => {
     const i = idsRef.current.indexOf(active);
     if (i < 0) return;
     const w = wRef.current;
@@ -98,7 +98,7 @@ export function useCarousel(
 
   // ═══ تنظیم ارتفاع container به اندازه تب فعال (نه بلندترین تب) ═══
   // چرا: تو flex row، همه‌ی پنل‌ها به بلندترین کشیده می‌شن → فضای سفید می‌سازه
-  useEffect(() => {
+  useLayoutEffect(() => {
     const c = containerRef.current;
     const t = trackRef.current;
     if (!c || !t) return;
@@ -123,10 +123,6 @@ export function useCarousel(
     };
 
     apply();
-    requestAnimationFrame(apply);
-    const t1 = window.setTimeout(apply, 60);
-    const t2 = window.setTimeout(apply, 300);
-    const t3 = window.setTimeout(apply, 600);  // 🆕 برای موارد پیچیده
 
     const ro = new ResizeObserver(apply);
     ro.observe(panel);
@@ -136,9 +132,7 @@ export function useCarousel(
     mo.observe(panel, { childList: true, subtree: true });
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
+      
       ro.disconnect();
       mo.disconnect();
     };

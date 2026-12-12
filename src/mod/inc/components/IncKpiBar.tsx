@@ -57,22 +57,22 @@ export default function IncKpiBar({ activeTab = 'devices' }: { activeTab?: IncKp
 
   if (activeTab === 'eggs') {
     if ([stats.totalEggs, stats.activeEggs, (eggEntries || []).length].every(v => v <= 0)) return null;
+  const fertilityPct = stats.totalEggs > 0
+    ? Math.max(0, Math.min(100, ((stats.totalEggs - stats.infertileSum) / stats.totalEggs) * 100))
+    : 0;
     return (
       <KpiGrid columns={3}>
         <KpiCard size="sm" icon="egg" moduleId="inc" label="کل تخم ورودی" value={fmt.count(stats.totalEggs)} tone={stats.totalEggs > 0 ? 'info' : 'neutral'} />
         <KpiCard size="sm" icon="active" moduleId="inc" label="تخم‌های فعال" value={fmt.count(stats.activeEggs)} tone={stats.activeEggs > 0 ? 'accent' : 'neutral'} />
-        <KpiCard size="sm" icon="list" moduleId="inc" label="تعداد ورودی" value={fmt.count((eggEntries || []).length)} tone="neutral" />
-      </KpiGrid>
-    );
-  }
-
-  if (activeTab === 'candlings') {
-    if ([stats.candlingCount, stats.infertileSum, stats.activeEggs].every(v => v <= 0)) return null;
-    return (
-      <KpiGrid columns={3}>
-        <KpiCard size="sm" icon="check" moduleId="inc" label="کندلینگ ثبت‌شده" value={fmt.count(stats.candlingCount)} tone={stats.candlingCount > 0 ? 'info' : 'neutral'} />
-        <KpiCard size="sm" icon="egg" moduleId="inc" label="بدون نطفه" value={fmt.count(stats.infertileSum)} tone={stats.infertileSum > 0 ? 'warn' : 'neutral'} />
-        <KpiCard size="sm" icon="active" moduleId="inc" label="تخم‌های فعال" value={fmt.count(stats.activeEggs)} tone="neutral" />
+        <KpiCard
+            size="sm"
+            icon="percent"
+            moduleId="inc"
+            label="نرخ باروری"
+            value={fertilityPct > 0 ? fmt.num(fertilityPct) : fmt.count(0)}
+            unit="٪"
+            tone={fertilityPct >= 80 ? 'accent' : fertilityPct > 0 ? 'warn' : 'neutral'}
+          />
       </KpiGrid>
     );
   }

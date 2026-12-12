@@ -2,25 +2,7 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useSet, MODULE_LABELS } from '../../mod/set/store';
 
-const ICONS: Record<string, string> = {
-  dsh: 'M3 11.5 12 3l9 8.5 M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10',
-  dlg: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 3h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M9 14l2 2 4-4',
-  flk: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2 M16 5a4 4 0 0 1 0 8 M21 21v-2a4 4 0 0 0-3-3.87',
-  inc: 'M12 3c-4.2 5-6.2 8.2-6.2 11.5a6.2 6.2 0 0 0 12.4 0C18.2 11.2 16.2 8 12 3z M6.5 13l3.2 2 2.3-2.5 3.8 2',
-  egg: 'M12 3a9 9 0 0 0-9 9 9 9 0 0 0 18 0 9 9 0 0 0-9-9z',
-  rep: 'M3 3v18h18 M7 14V9 M11 14V5 M15 14v-3 M19 14v-7',
-  set: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
-  whs: 'M21 8v13H3V8 M1 3h22v5H1z M10 12h4',
-  fed: 'M12 2v20 M5 8h14 M5 16h14',
-  tra: 'M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
-  alt: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0',
-  arc: 'M21 8v13H3V8 M1 3h22v5H1z',
-  cal: 'M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
-  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6',
-  brd: 'M12 2v20 M5 8h14 M5 16h14',
-  hal: 'M3 3h18v18H3z M3 9h18 M9 21V9',
-  ctc: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75'
-};
+import { NAV_ICONS as ICONS } from './navIcons';
 
 const PATHS: Record<string, string> = {
   dsh: '/', brd: '/brd', hal: '/hal', ctc: '/ctc', flk: '/flk',
@@ -62,6 +44,18 @@ export default function BottomNav() {
         @keyframes pmLabelSmoothIn {
           0%   { opacity: 0.45; }
           100% { opacity: 1; }
+        }
+        @keyframes pmNavIconPop {
+          0%   { transform: scale(0.86); }
+          55%  { transform: scale(1.09); }
+          100% { transform: scale(1); }
+        }
+        @keyframes pmNavIconFloat {
+          0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+          35%      { transform: translateY(-2.5px) scale(1.06) rotate(-2.5deg); }
+          70%      { transform: translateY(-1.5px) scale(1.03) rotate(2deg); }
+        }
+          50%      { transform: translateY(-1.5px); }
         }
         @keyframes pmBorderCometGlide {
           0%   { transform: translateX(-44%); opacity: 0.62; }
@@ -106,16 +100,37 @@ export default function BottomNav() {
           bottom: calc(14px + env(safe-area-inset-bottom));
           left: 14px;
           right: 14px;
-          max-width: 452px;
+          max-width: 448px;
+        }
+        html[data-ui="bento"] .pm-bottom-nav-wrap::before {
+          content: "";
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: calc(96px + env(safe-area-inset-bottom));
+          background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 86%, transparent) 72%, var(--bg) 100%);
+          pointer-events: none;
+          z-index: -1;
         }
         html[data-ui="bento"] .pm-bottom-nav-bento-frame {
-          border-radius: 25px;
-          padding: 1px;
+          border-radius: 26px;
+          padding: 1.5px;
           border-top: none;
-          background: color-mix(in srgb, var(--border) 74%, transparent);
-          box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.16);
+          background: rgba(15, 23, 42, 0.14);
+          box-shadow:
+            0 6px 16px -4px rgba(15, 23, 42, 0.14),
+            0 18px 38px -8px rgba(15, 23, 42, 0.24);
+        }
+        html[data-ui="bento"][data-theme="dark"] .pm-bottom-nav-bento-frame,
+        html[data-theme="dark"] .pm-bottom-nav-bento-frame {
+          background: rgba(255, 255, 255, 0.18);
+          box-shadow:
+            0 6px 18px -4px rgba(0, 0, 0, 0.52),
+            0 20px 42px -8px rgba(0, 0, 0, 0.80);
         }
         html[data-ui="bento"] .pm-bottom-nav-gradient-track {
+          contain: layout paint;
           display: block;
           position: absolute;
           inset: 0;
@@ -145,15 +160,17 @@ export default function BottomNav() {
           pointer-events: none;
         }
         html[data-ui="bento"] .pm-bottom-nav-shell {
-          -webkit-backdrop-filter: blur(20px) saturate(1.3);
-          backdrop-filter: blur(20px) saturate(1.3);
-          border-radius: 24px;
-          padding: 7px 6px;
-          background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--accent) 5%, var(--card-solid)) 0%,
-            var(--card-solid) 65%
-          );
+          -webkit-backdrop-filter: blur(10px) saturate(1.25);
+          backdrop-filter: blur(10px) saturate(1.25);
+          border-radius: 24.5px;
+          min-height: 62px;
+          padding: 8px 8px;
+          background: var(--card-solid);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        html[data-ui="bento"][data-theme="dark"] .pm-bottom-nav-shell,
+        html[data-theme="dark"] .pm-bottom-nav-shell {
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         html[data-ui="bento"].pm-low-power .pm-bottom-nav-bento-frame {
           box-shadow: none;
@@ -163,7 +180,19 @@ export default function BottomNav() {
           transform: translateX(0%);
           opacity: 0.45;
         }
+        .pm-bottom-nav-shell a[aria-current="page"] svg {
+          animation:
+            pmNavIconPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 1,
+            pmNavIconFloat 2.6s ease-in-out 340ms infinite;
+          will-change: transform;
+        }
+        html[data-ui="bento"].pm-low-power .pm-bottom-nav-shell a[aria-current="page"] svg {
+          animation: none !important;
+        }
         @media (prefers-reduced-motion: reduce) {
+          .pm-bottom-nav-shell a[aria-current="page"] svg {
+            animation: none !important;
+          }
           html[data-ui="bento"] .pm-bottom-nav-gradient-comet {
             animation: none !important;
             transform: translateX(0%);

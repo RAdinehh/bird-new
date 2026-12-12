@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { KpiCard, KpiGrid } from '../../../shr/components/ui/KpiCard';
+import { KpiCard, formatKpiMoney, KpiGrid } from '../../../shr/components/ui/KpiCard';
 import { useFormat } from '../../../shr/units/useFormat';
 import { t } from '../../../shr/domain/dictionary';
 import type { Item, Movement } from '../store';
@@ -48,8 +48,7 @@ export default function WarehouseKpiBar({ items, movements }: Props) {
         icon="coin_stack_gold"
         moduleId="whs"
         label="ارزش کل انبار"
-        value={fmt.money(kpi.totalValue, { compact: true, withUnit: false })}
-        fullValue={fmt.money(kpi.totalValue)}
+        {...formatKpiMoney(kpi.totalValue, fmt)}
         tone={kpi.totalValue > 0 ? 'accent' : 'neutral'}
       />
       <KpiCard

@@ -1,4 +1,6 @@
 import { t } from '../../shr/domain/dictionary';
+import { WindowedList } from '../../shr/components/ui';
+import { useShallow } from 'zustand/react/shallow';
 import { OptionIcon } from '../../shr/components/OptionIcon';
 import { CATEGORY_ICON } from './store';
 import { getWhsItemIcon } from './helpers';
@@ -115,9 +117,9 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
   const fmt = useFormat();
   const focusId = useFocusParam();
   const navigate = useNavigate();
-  const { items, movements, addItem, updateItem, deleteItem, archiveItem, unarchiveItem } = useWhs();
-  const { contacts } = useCtc();
-  const { halls } = useHal();
+  const { items, movements, addItem, updateItem, deleteItem, archiveItem, unarchiveItem } = useWhs(useShallow((st) => ({ items: st.items, movements: st.movements, addItem: st.addItem, updateItem: st.updateItem, deleteItem: st.deleteItem, archiveItem: st.archiveItem, unarchiveItem: st.unarchiveItem })));
+  const contacts = useCtc((st) => st.contacts);
+  const halls = useHal((st) => st.halls);
   const suppliers = contacts.filter(c => c.roles.includes('supplier'));
 
   const [open, setOpen] = useState(false);
@@ -497,8 +499,12 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
           />
         )
       ) : (
-        <>
-          {list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived).map((it, i) => {
+        <WindowedList
+          items={list.filter(it => archiveOnly ? Boolean(it.archived) : !it.archived)}
+          getKey={(it) => it.id}
+          focusKey={expandedId}
+          estimatedItemHeight={108}
+          renderItem={(it, i) => {
             const sup = contacts.find(c => c.id === it.supplierId);
             const hall = it.hallId ? halls.find(h => h.id === it.hallId) : null;
             const myMovements = movements.filter(m => m.itemId === it.id);
@@ -525,8 +531,8 @@ export default function ItemsPage({ active = true, archiveOnly = false }: { acti
                 }}
               />
             );
-          })}
-        </>
+          }}
+        />
       )}
 
       <MultiSelectBar ms={ms} deleteLabel={t('action_delete')} />

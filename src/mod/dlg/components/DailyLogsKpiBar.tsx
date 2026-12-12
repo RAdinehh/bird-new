@@ -73,9 +73,6 @@ export default function DailyLogsKpiBar({ todaysLogs, activeFlocks, tab = 'today
     !isHistory && stats.totalActive > 0
       ? fmt.count(stats.loggedCount) + ' / ' + fmt.count(stats.totalActive)
       : fmt.count(stats.loggedCount);
-
-  if ([stats.loggedCount, stats.deathsSum, stats.feedSum].every(v => v <= 0)) return null;
-
   const cleanFeed = Math.round(stats.feedSum * 10) / 10;
   const feedStr = Number.isInteger(cleanFeed) ? String(cleanFeed) : String(cleanFeed).replace(/(\.\d*?[1-9])0+$/, '$1');
 
@@ -87,7 +84,7 @@ export default function DailyLogsKpiBar({ todaysLogs, activeFlocks, tab = 'today
         moduleId="dlg"
         label={isHistory ? 'تعداد ثبت‌ها' : 'ثبت امروز'}
         value={coverageDisplay}
-        unit={isHistory ? 'ركورد' : t('flock')}
+        unit={isHistory ? 'ثبت' : t('flock')}
         tone={coverageTone}
       />
       <KpiCard

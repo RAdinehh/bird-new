@@ -35,3 +35,6 @@ export * from './HelpIcon';
 export * from './CardSection';
 
 export { QuickChips } from './QuickChips';
+
+export { formatKpiMoney } from './KpiCard';
+export { WindowedList, type WindowedListProps } from './WindowedList';

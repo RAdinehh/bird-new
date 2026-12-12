@@ -1,5 +1,6 @@
+import { createPortal } from 'react-dom';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { getGlobalFormat } from '../../units/useFormat';
-import React, { useEffect, useState } from 'react';
 import { OptionIcon } from '../OptionIcon';
 import { UI_TOKENS, toCssToneVars } from '../../../shr/ui/uiTokens';
 
@@ -52,11 +53,47 @@ export interface KpiCardProps {
   allowZeroColor?: boolean;
 }
 
+
+function splitCompactValue(raw: string): { numPart: string; scalePart?: string } {
+  const match = raw.match(/^(.*?)\s+(هزار\s+میلیارد|میلیارد|میلیون|[TBM])$/);
+  if (!match) return { numPart: raw };
+  return { numPart: match[1].trim(), scalePart: match[2].trim() };
+}
+
+export interface KpiMoneyParts {
+  value: string;
+  unit?: string;
+  fullValue?: string;
+}
+
+/**
+ * Canonical money formatter for KpiCard across all modules:
+ * - Splits compact scale ("میلیون", "میلیارد", ...) into `unit` (no redundant "تومان")
+ * - Always provides `fullValue` for the exact-value popover when compact differs from full
+ */
+export function formatKpiMoney(
+  amount: number,
+  fmt: { money: (v: number, opts?: { compact?: boolean; withUnit?: boolean }) => string }
+): KpiMoneyParts {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const compactStr = fmt.money(safe, { compact: true, withUnit: false });
+  const fullStr = fmt.money(safe);
+  const { numPart, scalePart } = splitCompactValue(compactStr);
+  return {
+    value: numPart,
+    unit: scalePart,
+    fullValue: fullStr !== compactStr ? fullStr : undefined,
+  };
+}
+
+
 export function KpiCard({
   icon, label, value, unit, sub, color, tone, onClick, noFormat,
   size = 'md', fullValue, moduleId, prefer, progress, featured = false, allowZeroColor = false,
 }: KpiCardProps) {
   const [showExact, setShowExact] = useState(false);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const rawTone: KpiTone = color || tone || 'accent';
   const isZeroNeutral = typeof value === 'number' && value === 0 && !allowZeroColor;
   const finalColor: KpiTone = isZeroNeutral ? 'neutral' : rawTone;
@@ -66,12 +103,76 @@ export function KpiCard({
     ? (noFormat ? getGlobalFormat().code(String(value)) : getGlobalFormat().num(value))
     : String(value);
 
+  const parsedCompact = !unit && typeof value === 'string'
+    ? splitCompactValue(displayValue)
+    : { numPart: displayValue, scalePart: undefined };
+  const renderedValue = parsedCompact.numPart;
+  const effectiveUnit = unit || parsedCompact.scalePart;
+
   const clampedProgress = typeof progress === 'number'
     ? Math.max(0, Math.min(100, progress))
     : undefined;
 
   const hasExact = Boolean(fullValue && fullValue !== displayValue);
   const isInteractive = Boolean(onClick || hasExact);
+
+  useLayoutEffect(() => {
+    if (!showExact) return;
+
+    const positionNow = () => {
+      const el = popoverRef.current;
+      const cardEl = cardRef.current;
+      if (!el || !cardEl) return;
+
+      const SAFE_MARGIN = 12;
+      const GAP = 6;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const cardRect = cardEl.getBoundingClientRect();
+
+      // Match at least card width, measure natural unscaled size
+      el.style.minWidth = `${Math.round(cardRect.width)}px`;
+      const popWidth = el.offsetWidth;
+      const popHeight = el.offsetHeight;
+
+      const nearRightEdge = vw - cardRect.right < 40;
+      const nearLeftEdge = cardRect.left < 40;
+
+      let left: number;
+      if (nearRightEdge && !nearLeftEdge) {
+        left = cardRect.right - popWidth;
+      } else if (nearLeftEdge && !nearRightEdge) {
+        left = cardRect.left;
+      } else {
+        left = cardRect.left + (cardRect.width - popWidth) / 2;
+      }
+
+      // Clamp strictly within viewport safe margins
+      left = Math.max(SAFE_MARGIN, Math.min(left, vw - SAFE_MARGIN - popWidth));
+
+      // Vertical placement (auto-flip if near bottom)
+      const spaceBelow = vh - cardRect.bottom - GAP;
+      const spaceAbove = cardRect.top - GAP;
+      const placeTop = spaceBelow < popHeight + SAFE_MARGIN && spaceAbove > spaceBelow;
+      const top = placeTop ? cardRect.top - GAP - popHeight : cardRect.bottom + GAP;
+
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(Math.max(SAFE_MARGIN, top))}px`;
+      el.dataset.placement = placeTop ? 'top' : 'bottom';
+      const cardCenterX = cardRect.left + cardRect.width / 2;
+      const caretX = Math.max(14, Math.min(popWidth - 14, Math.round(cardCenterX - left)));
+      el.style.setProperty('--kpi-caret-x', `${caretX}px`);
+    };
+
+    positionNow();
+    const closeOnScroll = () => setShowExact(false);
+    window.addEventListener('resize', positionNow);
+    window.addEventListener('scroll', closeOnScroll, true);
+    return () => {
+      window.removeEventListener('resize', positionNow);
+      window.removeEventListener('scroll', closeOnScroll, true);
+    };
+  }, [showExact, fullValue]);
 
   useEffect(() => {
     if (!showExact) return;
@@ -93,41 +194,59 @@ export function KpiCard({
     }
   };
 
-  const exactPopover = showExact && hasExact ? (
-    <div
-      className="pm-ui-kpi-popover"
-      role="status"
-      aria-live="polite"
-      onClick={(e) => {
-        e.stopPropagation();
-        setShowExact(false);
-      }}
-      style={{
-        position: 'absolute',
-        top: 'calc(100% + 6px)',
-        insetInlineEnd: 0,
-        transform: 'none',
-        zIndex: 30,
-        padding: '6px 10px',
-        borderRadius: 'var(--r-md)',
-        background: 'var(--card-solid)',
-        border: '1px solid var(--border)',
-        boxShadow: 'var(--elev-2, 0 6px 16px rgba(15, 23, 42, 0.14))',
-        color: 'var(--text)',
-        fontSize: 'var(--fs-xs)',
-        fontWeight: 600,
-        fontVariantNumeric: 'tabular-nums',
-        whiteSpace: 'nowrap',
-        pointerEvents: 'auto',
-      }}
-    >
-      {fullValue}
-    </div>
-  ) : null;
+  const exactPopover = showExact && hasExact && typeof document !== 'undefined'
+    ? createPortal(
+        <div
+          ref={popoverRef}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            zIndex: 9999,
+            pointerEvents: 'auto',
+          }}
+        >
+          <div
+            className="pm-ui-kpi-popover"
+            role="status"
+            aria-live="polite"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowExact(false);
+            }}
+            style={{
+              padding: '5px 11px',
+              borderRadius: '8px',
+              minWidth: '100%',
+              maxWidth: 'min(260px, calc(100vw - 24px))',
+              width: 'max-content',
+              boxSizing: 'border-box',
+              fontSize: '12px',
+              fontWeight: 600,
+              lineHeight: 1.45,
+              fontVariantNumeric: 'tabular-nums',
+              whiteSpace: 'normal',
+              overflowWrap: 'break-word',
+              wordBreak: 'break-word',
+              textWrap: 'balance',
+              textAlign: 'center',
+            }}
+          >
+            {fullValue}
+          </div>
+        </div>,
+        document.body
+      )
+    : null;
 
   if (size === 'sm') {
     return (
       <div
+        ref={cardRef}
         className="pm-ui-kpi-card pm-ui-kpi-card--sm"
         data-tone={finalColor}
         data-interactive={isInteractive ? 'true' : 'false'}
@@ -157,7 +276,6 @@ export function KpiCard({
           boxSizing: 'border-box',
         }}
       >
-        {exactPopover}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
           <span
             className="pm-ui-kpi-icon"
@@ -196,9 +314,9 @@ export function KpiCard({
           <span
             className="pm-ui-kpi-num" style={{ fontSize: 'var(--fs-sm)', fontWeight: 600, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere', lineHeight: 1.25 }}
           >
-            {displayValue}
+            {renderedValue}
           </span>
-          {unit ? (
+          {effectiveUnit ? (
             <span
               className="pm-ui-kpi-unit" style={{
                 fontSize: 'var(--fs-2xs)',
@@ -208,7 +326,7 @@ export function KpiCard({
                 flexShrink: 0,
               }}
             >
-              {unit}
+              {effectiveUnit}
             </span>
           ) : null}
         </div>
@@ -221,6 +339,7 @@ export function KpiCard({
             />
           </div>
         )}
+              {exactPopover}
       </div>
     );
   }
@@ -228,6 +347,7 @@ export function KpiCard({
   if (size === 'lg') {
     return (
       <div
+        ref={cardRef}
         className="pm-ui-kpi-card pm-ui-kpi-card--lg"
         data-tone={finalColor}
         data-featured={featured ? 'true' : 'false'}
@@ -244,8 +364,8 @@ export function KpiCard({
         <OptionIcon icon={icon} prefer={prefer} size={UI_TOKENS.icon.kpiCard} moduleId={moduleId} style={{ marginBottom: 2 }} />
         <div className="pm-ui-kpi-label" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', fontWeight: 500 }}>{label}</div>
         <div className="pm-ui-kpi-value" style={{ fontSize: 'var(--fs-base)', fontWeight: 600, color: 'var(--text)', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15 }}>
-          <span className="pm-ui-kpi-num">{displayValue}</span>
-          {unit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 4 }}>{unit}</span> : null}
+          <span className="pm-ui-kpi-num">{renderedValue}</span>
+          {effectiveUnit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 4 }}>{effectiveUnit}</span> : null}
         </div>
         {sub && <div className="pm-ui-kpi-sub" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', lineHeight: 1.3 }}>{sub}</div>}
         {clampedProgress !== undefined && (
@@ -256,13 +376,15 @@ export function KpiCard({
             />
           </div>
         )}
+              {exactPopover}
       </div>
     );
   }
 
   return (
     <div
-      className="pm-ui-kpi-card pm-ui-kpi-card--md"
+      ref={cardRef}
+        className="pm-ui-kpi-card pm-ui-kpi-card--md"
       data-tone={finalColor}
       data-interactive={isInteractive ? 'true' : 'false'}
       data-featured={featured ? 'true' : 'false'}
@@ -287,7 +409,6 @@ export function KpiCard({
         gap: 3, textAlign: 'center', width: '100%', boxSizing: 'border-box',
       }}
     >
-      {exactPopover}
       <div
         className="pm-ui-kpi-icon"
         style={{
@@ -319,8 +440,8 @@ export function KpiCard({
           color: 'var(--text)',
           fontVariantNumeric: 'tabular-nums',
           lineHeight: 1.15,
-        }}>{displayValue}</span>
-        {unit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 3 }}>{unit}</span> : null}
+        }}>{renderedValue}</span>
+        {effectiveUnit ? <span className="pm-ui-kpi-unit" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginRight: 3 }}>{effectiveUnit}</span> : null}
       </div>
       {sub ? <div className="pm-ui-kpi-sub" style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)' }}>{sub}</div> : null}
       {clampedProgress !== undefined && (
@@ -331,6 +452,7 @@ export function KpiCard({
           />
         </div>
       )}
-    </div>
+            {exactPopover}
+      </div>
   );
 }

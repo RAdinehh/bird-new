@@ -6,7 +6,7 @@ import { OptionIcon } from '../../shr/components/OptionIcon';
  */
 import { useFormat } from '../../shr/units/useFormat';
 
-import { SectionTitle, KpiCard, MiniStat, MiniEmpty } from './cards';
+import { SectionTitle, KpiCard, formatKpiMoney, MiniStat, MiniEmpty } from './cards';
 import { LineChart } from '../../shr/components/Charts';import { UI_TOKENS } from '../../shr/ui/uiTokens';
 
 interface Props {

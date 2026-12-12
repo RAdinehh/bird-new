@@ -27,6 +27,7 @@ export function Tabs<T extends string = string>({
   tabs, activeTab, onTabChange, newTabBadge, rightAction,
 }: Props<T>) {
   const barRef = useRef<HTMLDivElement>(null);
+  const mountedRef = useRef(false);
 
   useEffect(() => {
     const bar = barRef.current;
@@ -37,8 +38,9 @@ export function Tabs<T extends string = string>({
     const elRect = el.getBoundingClientRect();
     const offset = (elRect.left + elRect.width / 2) - (barRect.left + barRect.width / 2);
     if (Math.abs(offset) > 2) {
-      bar.scrollBy({ left: offset, behavior: 'smooth' });
+      bar.scrollBy({ left: offset, behavior: mountedRef.current ? 'smooth' : 'auto' });
     }
+    mountedRef.current = true;
   }, [activeTab, tabs.length]);
   return (
     <>

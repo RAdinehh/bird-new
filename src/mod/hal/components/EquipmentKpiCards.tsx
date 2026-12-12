@@ -1,4 +1,4 @@
-import { KpiCard, KpiGrid } from '../../../shr/components/ui/KpiCard';
+import { KpiCard, formatKpiMoney, KpiGrid } from '../../../shr/components/ui/KpiCard';
 import { useFormat } from '../../../shr/units/useFormat';
 import { t } from '../../../shr/domain/dictionary';
 import { evaluateMetric, toKpiTone } from '../../../shr/ui/uiTokens';
@@ -46,8 +46,7 @@ export default function EquipmentKpiCards({ total, categories, totalValue, needR
         icon="coin_stack_gold"
         moduleId="hal"
         label="ارزش کل"
-        value={fmt.money(totalValue, { compact: true, withUnit: false })}
-        unit={totalValue > 0 ? t('unit_toman') : undefined}
+        {...formatKpiMoney(totalValue, fmt)}
         fullValue={fmt.money(totalValue)}
         tone={totalValue > 0 ? 'accent' : 'neutral'}
       />

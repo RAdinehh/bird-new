@@ -10,7 +10,7 @@ import { useFormat } from '../../shr/units/useFormat';
 import { useMemo } from 'react';
 import { useWhs } from '../whs/store';
 import { useHal } from '../hal/store';
-import { SectionTitle, KpiCard, MiniStat, MiniEmpty } from './cards';
+import { SectionTitle, KpiCard, formatKpiMoney, MiniStat, MiniEmpty } from './cards';
 import { toFa } from '../../shr/utils/fa';
 import { UI_TOKENS } from '../../shr/ui/uiTokens';
 

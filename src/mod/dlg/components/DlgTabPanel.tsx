@@ -1,4 +1,5 @@
 import { OptionIcon } from '../../../shr/components/OptionIcon';
+import { useShallow } from 'zustand/react/shallow';
 import { t } from '../../../shr/domain/dictionary';
 /**
  * DlgTabPanel — محتوای یک تب از ثبت روزانه (carousel)
@@ -61,7 +62,7 @@ export default function DlgTabPanel({
   onEdit, onAdd, onDeleteLog, onRestoreLogFull, onApplyCorrection, onRevokeCorrection,
 }: Props) {
   const fmt = useFormat();
-  const { add, archive, restore, restoreArchived, countArchivedLogs } = useDlg();
+  const { add, archive, restore, restoreArchived, countArchivedLogs } = useDlg(useShallow((st) => ({ add: st.add, archive: st.archive, restore: st.restore, restoreArchived: st.restoreArchived, countArchivedLogs: st.countArchivedLogs })));
   const [coldCount, setColdCount] = useState<number>(0);
   const [coldOpen, setColdOpen] = useState<boolean>(false);
   const [coldLoading, setColdLoading] = useState<boolean>(false);

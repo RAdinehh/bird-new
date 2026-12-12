@@ -132,7 +132,7 @@ export function FilterBar<T>({
     color: active ? 'var(--avatar-text)' : 'var(--text)',
     fontFamily: 'inherit', fontSize: 'var(--fs-xs)', fontWeight: 700,
     cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
-    transition: 'all var(--dur-fast) var(--ease-out)',
+    transition: 'transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)',
   });
 
 
@@ -225,7 +225,7 @@ export function FilterBar<T>({
               borderRadius: 'var(--r-md)',
               color: 'var(--muted)',
               cursor: 'pointer', flexShrink: 0,
-              transition: 'all var(--dur-fast) var(--ease-out)',
+              transition: 'transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)',
             }}>
             <IconX size={13} />
           </button>
@@ -435,7 +435,7 @@ export function FilterBar<T>({
                     background: isSel ? 'var(--accent-soft)' : 'var(--card-solid)',
                     border: '1px solid ' + (isSel ? 'var(--accent-border)' : 'var(--border)'),
                     borderRadius: 'var(--r-md)', color: 'var(--text)', fontFamily: 'inherit', cursor: 'pointer',
-                    textAlign: 'right', transition: 'all var(--dur-fast) var(--ease-out)',
+                    textAlign: 'right', transition: 'transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)',
                   }}>
                   <span style={{
                     width: 38, height: 38, borderRadius: 'var(--r-sm)',
@@ -481,7 +481,7 @@ export function FilterBar<T>({
                     color: 'var(--text)',
                     fontFamily: 'inherit', cursor: 'pointer',
                     textAlign: 'right',
-                    transition: 'all var(--dur-fast) var(--ease-out)',
+                    transition: 'transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)',
                   }}>
                   {def.icon && typeof def.icon !== 'string' && (
                     <span style={{

@@ -3,7 +3,7 @@ import { t } from '../../../shr/domain/dictionary';
  * FlocksKpiCards — ۳ کارت KPI بالای لیست گله‌ها
  * الگو: FOUNDATION-PATTERNS ب۲۲ (KPI Cards) — متصل به KpiGrid/KpiCard مشترک
  */
-import { KpiCard, KpiGrid } from '../../../shr/components/ui/KpiCard';
+import { KpiCard, formatKpiMoney, KpiGrid } from '../../../shr/components/ui/KpiCard';
 import { useFormat } from '../../../shr/units/useFormat';
 import { resolveSemanticIconKey } from '../../../shr/icons/semanticConcepts';
 
@@ -13,17 +13,11 @@ interface Props {
   totalValue: number;
 }
 
-function splitCompactValue(formatted: string): { num: string; unit?: string } {
-  const parts = formatted.trim().split(/\s+/);
-  if (parts.length <= 1) return { num: formatted.trim() };
-  return { num: parts[0], unit: parts.slice(1).join(' ') };
-}
-
 export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: Props) {
   const fmt = useFormat();
   if (totalFlocks === 0) return null;
 
-  const compactMoney = splitCompactValue(fmt.money(totalValue, { compact: true, withUnit: false }));
+  const compactMoney = formatKpiMoney(totalValue, fmt);
 
   return (
     <KpiGrid columns={3}>
@@ -53,9 +47,7 @@ export default function FlocksKpiCards({ totalFlocks, totalBirds, totalValue }: 
         prefer="svg"
         moduleId="flk"
         label="ارزش کل"
-        value={compactMoney.num}
-        unit={compactMoney.unit}
-        fullValue={fmt.money(totalValue)}
+        {...compactMoney}
         tone="info"
       />
     </KpiGrid>

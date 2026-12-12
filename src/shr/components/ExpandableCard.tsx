@@ -83,7 +83,7 @@ export default function ExpandableCard({
           border: '1px solid ' + (isOpen ? innerColor : 'var(--border)'),
           borderRadius: 'var(--r-md)',
           marginBottom: 8,
-          transition: 'border-color var(--dur-base)',
+          transition: 'border-color var(--dur-base)', contain: 'layout style',
         }}
       >
         <div
@@ -183,7 +183,7 @@ export default function ExpandableCard({
       borderRadius: 'var(--r-lg)',
       overflow: 'hidden',
       marginBottom: 8,
-      transition: 'border-color var(--dur-base)',
+      transition: 'border-color var(--dur-base)', contain: 'layout style',
     }}>
       <div className="pm-ui-ec-rail" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 4, background: color, zIndex: 1 }} />
 
@@ -330,7 +330,7 @@ export default function ExpandableCard({
             border: '2px solid ' + (isSelected ? 'var(--info)' : 'var(--border)'),
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             cursor: 'pointer',
-            transition: 'all 150ms cubic-bezier(.4,0,.2,1)',
+            transition: 'transform 150ms cubic-bezier(.4,0,.2,1), background-color 150ms ease, border-color 150ms ease',
             boxShadow: isSelected ? '0 2px 6px rgba(59,130,246,0.35)' : '0 1px 3px rgba(0,0,0,0.12)',
           }}
         >

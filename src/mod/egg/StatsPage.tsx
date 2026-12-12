@@ -229,9 +229,13 @@ export default function StatsPage({ active = true }: { active?: boolean } = {}) 
           {/* خلاصه */}
           <StatsCard icon="stats" title={`خلاصه ${rangeLabel}`} />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <KpiCard size="lg" icon="egg" label="کل تخم" value={fmt.count(stats.total)} sub={`در ${fmt.day(coverage.days)} روز`} tone="accent" />
+            <KpiCard size="lg" icon="egg" label="ثبت‌ها"
+            value={fmt.count(filtered.length)}
+            unit={t('label_item_count')} sub={`در ${fmt.day(coverage.days)} روز`} tone="accent" />
             <KpiCard size="lg" icon="cal_30" label="میانگین روزانه" value={canAvg ? fmt.num(stats.avgHealthy) : '—'} sub={canAvg ? 'تخم سالم' : 'داده کم'} tone="info" />
-            <KpiCard size="lg" icon="weighing" label="توده تخم" value={`${fmt.num(eggMassKg)} kg`} sub="میانگین ۶۰ گرم" tone="purple" />
+            <KpiCard size="lg" icon="weighing" label="توده تخم"
+            value={fmt.num(eggMassKg)}
+            unit={t('unit_kg')} sub="میانگین ۶۰ گرم" tone="purple" />
             <KpiCard size="lg" icon={<AppIcon name="ui_sparkles" size={UI_TOKENS.icon.fieldControl} />} label="نرخ نطفه‌دار" value={`${fmt.num(stats.fertilePct)}٪`} sub={`${fmt.count(stats.fertile)} تخم`} tone="purple" />
           </div>
 

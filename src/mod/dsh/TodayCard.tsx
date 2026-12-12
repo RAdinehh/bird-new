@@ -219,7 +219,7 @@ export default function TodayCard({
                     icon="feed"
                     label="دان امروز"
                     value={feedToday}
-                    unit="kg"
+                    unit={t('unit_kg')}
                     color={toKpiTone(evaluateMetric({ value: feedToday, polarity: 'categorical-presence', zeroIsNeutral: true, favorableTone: 'warn' }).tone)}
                     onClick={() => nav('/dlg')}
                   />

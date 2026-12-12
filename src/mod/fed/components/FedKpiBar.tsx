@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { KpiCard, KpiGrid } from '../../../shr/components/ui/KpiCard';
+import { KpiCard, formatKpiMoney, KpiGrid } from '../../../shr/components/ui/KpiCard';
 import { useFormat } from '../../../shr/units/useFormat';
 import { t } from '../../../shr/domain/dictionary';
 import { useFed, type Formula, type Ingredient, type Requirement } from '../store';
@@ -62,7 +62,7 @@ export default function FedKpiBar({ activeTab = 'ingredients' }: { activeTab?: F
     <KpiGrid columns={3}>
       <KpiCard size="sm" icon="feed" moduleId="fed" label="مواد اولیه" value={fmt.count(ingStats.total)} tone="neutral" />
       <KpiCard size="sm" icon="warehouse" moduleId="fed" label="متصل به انبار" value={fmt.count(ingStats.linked)} tone={ingStats.linked > 0 ? 'accent' : 'neutral'} />
-      <KpiCard size="sm" icon="coin_stack_gold" moduleId="fed" label="میانگین نرخ" value={fmt.money(ingStats.avgPrice, { compact: true, withUnit: false })} unit={t('unit_toman')} fullValue={fmt.money(ingStats.avgPrice)} tone={ingStats.avgPrice > 0 ? 'info' : 'neutral'} />
+      <KpiCard size="sm" icon="coin_stack_gold" moduleId="fed" label="میانگین نرخ" {...formatKpiMoney(ingStats.avgPrice, fmt)} fullValue={fmt.money(ingStats.avgPrice)} tone={ingStats.avgPrice > 0 ? 'info' : 'neutral'} />
     </KpiGrid>
   );
 }

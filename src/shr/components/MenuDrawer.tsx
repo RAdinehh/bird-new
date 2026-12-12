@@ -1,5 +1,6 @@
 import { t } from '../domain/dictionary';
 import { OptionIcon } from './OptionIcon';
+import { NAV_ICONS } from './navIcons';
 import { getGlobalFormat } from '../units/useFormat';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useUI } from '../../cor/store/ui';
@@ -47,9 +48,9 @@ export default function MenuDrawer() {
       icon: 'hall',
       tone: 'accent',
       items: [
-        { to: '/', label: t('dashboard_overview'), icon: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10' },
-        { to: '/dlg', label: t('action_daily_log'), icon: 'M12 6v6l4 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z' },
-        { to: '/cal', label: t('calendar_view'), icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' },
+        { to: '/', label: t('dashboard_overview'), icon: NAV_ICONS.dsh },
+        { to: '/dlg', label: t('action_daily_log'), icon: NAV_ICONS.dlg },
+        { to: '/cal', label: t('calendar_view'), icon: NAV_ICONS.cal },
       ]
     },
     {
@@ -58,9 +59,9 @@ export default function MenuDrawer() {
       tone: 'accent',
       items: [
         { to: '/brd', label: 'پرنده‌ها و نژادها', icon: 'M17 9c0-2.5-2-4-4.5-4-1.5 0-2.8.7-3.5 1.8L7 6l1 2.5C6.5 10 6 12 6 14c0 2.8 2.2 5 5 5h4c2.8 0 4-1.8 4-4l2-2-4-4z' },
-        { to: '/hal', label: 'سالن‌ها', icon: 'M3 21h18 M5 21V7l8-4v18 M19 21V11l-6-4 M9 9v.01 M9 12v.01 M9 15v.01 M9 18v.01' },
-        { to: '/flk', label: 'گله‌ها', icon: 'M5 9l3-2 3 2 M13 7l4-2.5 4 2.5 M9 16l4-2.5 4 2.5' },
-        { to: '/inc', label: 'جوجه‌کشی', icon: 'M12 3c-4.2 5-6.2 8.2-6.2 11.5a6.2 6.2 0 0 0 12.4 0C18.2 11.2 16.2 8 12 3z M6.5 13l3.2 2 2.3-2.5 3.8 2' },
+        { to: '/hal', label: 'سالن‌ها', icon: NAV_ICONS.hal },
+        { to: '/flk', label: 'گله‌ها', icon: NAV_ICONS.flk },
+        { to: '/inc', label: 'جوجه‌کشی', icon: NAV_ICONS.inc },
         { to: '/egg', label: 'تخم‌ها', icon: 'M9.5 4.5C6.8 8 5.2 11 5.2 14a4.3 4.3 0 0 0 8.6 0c0-3-1.6-6-4.3-9.5z M16.8 8.5c-2 2.6-3.2 4.9-3.2 7.2a3.2 3.2 0 0 0 6.4 0c0-2.3-1.2-4.6-3.2-7.2z' },
       ]
     },
@@ -69,7 +70,7 @@ export default function MenuDrawer() {
       icon: 'pallet_sacks',
       tone: 'info',
       items: [
-        { to: '/whs', label: t('inventory'), icon: 'M3 7l9-4 9 4v11l-9 4-9-4V7z M3 7l9 4 9-4 M12 11v11', badge: stockCount > 0 ? 'stock' : null },
+        { to: '/whs', label: t('inventory'), icon: NAV_ICONS.whs, badge: stockCount > 0 ? 'stock' : null },
         { to: '/fed', label: 'جیره‌نویسی', icon: 'M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M7 21h10 M12 3v18 M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2' },
       ]
     },
@@ -78,7 +79,7 @@ export default function MenuDrawer() {
       icon: 'wallet_coins',
       tone: 'warn',
       items: [
-        { to: '/tra', label: t('trades'), icon: 'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z M8 7h8 M8 11h8 M8 15h5' },
+        { to: '/tra', label: t('trades'), icon: NAV_ICONS.tra },
         { to: '/ctc', label: 'مخاطبین', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75' },
       ]
     },
@@ -87,10 +88,10 @@ export default function MenuDrawer() {
       icon: 'stats',
       tone: 'purple',
       items: [
-        { to: '/rep', label: 'گزارش‌ها', icon: 'M3 3v18h18 M19 9l-5 5-4-4-3 3' },
+        { to: '/rep', label: 'گزارش‌ها', icon: NAV_ICONS.rep },
         { to: '/alt', label: 'هشدارها', icon: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0', badge: alertCount > 0 ? 'alerts' : null },
-        { to: '/doc', label: 'اسناد و فایل‌ها', icon: 'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z' },
-        { to: '/arc', label: t('action_archive'), icon: 'M21 8 21 21 3 21 3 8 M1 3h22v5H1z M10 12h4' },
+        { to: '/doc', label: 'اسناد و فایل‌ها', icon: NAV_ICONS.doc },
+        { to: '/arc', label: t('action_archive'), icon: NAV_ICONS.arc },
       ]
     },
     {

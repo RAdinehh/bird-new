@@ -41,12 +41,18 @@ export default function HelpBanner({
   id, icon, title, description, tone = 'info', actionLabel, onAction,
 }: Props) {
   const noAnim = useNoAnim();
-  const [hidden, setHidden] = useState(false);
   const storageKey = 'help-banner-' + id;
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return localStorage.getItem(storageKey) === 'hidden';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(storageKey) === 'hidden') setHidden(true);
+      setHidden(localStorage.getItem(storageKey) === 'hidden');
     } catch {
       /* silent */
     }

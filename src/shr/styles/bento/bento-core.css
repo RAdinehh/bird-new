@@ -262,8 +262,8 @@ html[data-ui="bento"] .pm-ui-date-trigger:not(:disabled):active {
 /* ۳. شفافیت نرم شیشه‌ای برای داک پایین (Frosted Glass) */
 html[data-ui="bento"] nav[style*="position: fixed"] {
   background: color-mix(in srgb, var(--card-solid) 88%, transparent) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 /* ۴. نور لبه بالا در حالت شب برای عمق تمیز کارت‌ها (Dark Specular Edge) */
